@@ -1,0 +1,1194 @@
+{
+ "case": "W9",
+ "folder": "c09-office-services",
+ "seed": 4909,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0074:legal_name}}",
+ "policy": {
+  "number": "WC-VA-2208815",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "VA",
+  "states_3a": [
+   "VA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.95",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "VA",
+    "class_code": "8810",
+    "amount": "900000"
+   },
+   {
+    "state": "VA",
+    "class_code": "8742",
+    "amount": "230000"
+   },
+   {
+    "state": "VA",
+    "class_code": "8803",
+    "amount": "190000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0063:legal_name}}",
+   "trade": "{{ORG-0063:names.1}}",
+   "address": "{{ORG-0063:street.street}}",
+   "city": "{{ORG-0063:street.csz}}",
+   "state": "VA",
+   "ui_account": "0912447-3",
+   "area_code": 804,
+   "signer": "{{PER-0043:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0044:legal_name}}",
+   "ein": "{{ORG-0063:fein}}",
+   "phone": "{{ORG-0063:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "VA",
+   "city": "Richmond"
+  }
+ ],
+ "state_forms": {
+  "VA": {
+   "agency": "VIRGINIA EMPLOYMENT COMMISSION",
+   "title": "EMPLOYER'S QUARTERLY PAYROLL REPORT",
+   "taxable_wage_base": 8000,
+   "rate": 1.1
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "{{PER-0044:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 48000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Team Lead",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "940-45-1694"
+  },
+  {
+   "id": "101",
+   "name": "Brandon Cole",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 50600,
+   "state": "VA",
+   "location": "L1",
+   "title": "Team Lead",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "939-48-5935"
+  },
+  {
+   "id": "102",
+   "name": "Carmen Ruiz",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 53200,
+   "state": "VA",
+   "location": "L1",
+   "title": "Team Lead",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "916-45-8537"
+  },
+  {
+   "id": "103",
+   "name": "Derek Lam",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 55800,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "926-42-8532"
+  },
+  {
+   "id": "104",
+   "name": "Elena Petrova",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 58400,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "996-49-4531"
+  },
+  {
+   "id": "105",
+   "name": "Faith Okonkwo",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 61000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "940-40-7562"
+  },
+  {
+   "id": "106",
+   "name": "Gavin Hart",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 63600,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "985-40-3718"
+  },
+  {
+   "id": "107",
+   "name": "Hannah Liu",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 66200,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "990-40-1776"
+  },
+  {
+   "id": "108",
+   "name": "Isaiah Brooks",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 68800,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "981-45-9698"
+  },
+  {
+   "id": "109",
+   "name": "Jasmine Tate",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 71400,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "974-45-9121"
+  },
+  {
+   "id": "110",
+   "name": "Kevin Nolan",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 74000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "927-49-9103"
+  },
+  {
+   "id": "111",
+   "name": "Lauren Pike",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 76600,
+   "state": "VA",
+   "location": "L1",
+   "title": "Office Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "959-47-8657"
+  },
+  {
+   "id": "200",
+   "name": "Marcus Reid",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 72000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "973-47-9671"
+  },
+  {
+   "id": "201",
+   "name": "Nora Vance",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 77000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "923-42-9307"
+  },
+  {
+   "id": "202",
+   "name": "Omar Haddad",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 82000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "937-46-5036"
+  },
+  {
+   "id": "300",
+   "name": "Priya Raman",
+   "entity": "E1",
+   "dept": "CONSULT",
+   "kind": "salary",
+   "rate": 88000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Systems Consultant",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8803",
+    "audited": "8803"
+   },
+   "ssn": "988-42-1965"
+  },
+  {
+   "id": "301",
+   "name": "Quentin Doyle",
+   "entity": "E1",
+   "dept": "CONSULT",
+   "kind": "salary",
+   "rate": 94000,
+   "state": "VA",
+   "location": "L1",
+   "title": "Systems Consultant",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8803",
+    "audited": "8803"
+   },
+   "ssn": "923-44-2986"
+  },
+  {
+   "id": "401",
+   "name": "{{PER-0043:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 150000,
+   "state": "VA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.22,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "964-44-9077"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-04-24"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-1702",
+  "operations_description": "Business process and office services. Sales staff and systems consultants travel to client offices.",
+  "answers": {
+   "uses_subcontractors": "No"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0043:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0063:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [
+   {
+    "state": "VA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "853000.00"
+   },
+   {
+    "state": "VA",
+    "class_code": "8742",
+    "basis": "payroll",
+    "amount": "221500.00"
+   },
+   {
+    "state": "VA",
+    "class_code": "8803",
+    "basis": "payroll",
+    "amount": "179000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000506",
+  "engagement_id": "ENG-2026-000270",
+  "audit_type": "telephone",
+  "completed_at": "2026-05-20T00:00:00Z",
+  "records_received_date": "2026-05-07",
+  "requested_date": "2026-04-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "irs_w3",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-06",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Business process and office services",
+ "operations_source": "cover",
+ "officer_source": "officers",
+ "self_audit_doc": "selfaudit",
+ "source_documents": {
+  "w3": "w3"
+ },
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Commonwealth Office Solutions - audit documents.pdf",
+   "lines": [
+    "From: {{PER-0044:legal_name}} <awhitaker@commonwealthoffice.com>",
+    "Sent: Thursday, May 7, 2026 3:02 PM",
+    "To: Premium Audit",
+    "Subject: Audit documents",
+    "",
+    "Attached are the documents for our workers compensation audit. Everyone works from our Byrd Street office except the sales team and our two consultants, who visit client offices.",
+    "We do not use subcontractors or temporary staff.",
+    "{{PER-0044:legal_name}}",
+    "Team Lead, Finance"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "COS 941 and VEC reports.pdf",
+   "treatment": "native",
+   "order": [
+    "941-Q2",
+    "941-Q3",
+    "941-Q4",
+    "941-2026Q1",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4",
+    "ui-2026Q1"
+   ]
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "941-2026Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "ui-2026Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "COS 941 and VEC reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "James River Payroll",
+   "client_id": "JRP-6620",
+   "from": "2025-04-01",
+   "to": "2026-03-31",
+   "file": "Payroll register Apr 2025 - Mar 2026.xlsx"
+  },
+  {
+   "key": "w3",
+   "type": "irs_w3",
+   "entity": "E1",
+   "year": "2025",
+   "file": "2025 W-3 transmittal.pdf"
+  },
+  {
+   "key": "officers",
+   "type": "officer_record",
+   "file": "Officer resolution 2025.pdf",
+   "record": {
+    "letterhead": [
+     "{{ORG-0063:legal_name}}",
+     "{{ORG-0063:street.street}}, {{ORG-0063:street.csz}}"
+    ],
+    "title": "RESOLUTION OF THE BOARD OF DIRECTORS",
+    "paragraphs": [
+     "Adopted March 18, 2025.",
+     [
+      "field",
+      "officer_salary",
+      "The salary of the President, {{PER-0043:legal_name}}, is set at $150,000 per year.",
+      150000
+     ],
+     "The President remains included under the workers compensation policy. Her duties are management and office work."
+    ],
+    "sign": [
+     [
+      "{{PER-0043:legal_name}}",
+      "President",
+      "03/18/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form COS.pdf",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0063:legal_name}}",
+    "policy": "WC-VA-2208815",
+    "period": "04/01/2025 - 04/01/2026",
+    "class_rows": [],
+    "officers": [
+     "{{PER-0043:legal_name}} - President - included - 150,000"
+    ],
+    "subs": [],
+    "title": "Team Lead, Finance",
+    "date": "5/7/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-VA-2208815.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0074:legal_name}}",
+    "policy_number": "WC-VA-2208815",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0063:legal_name}}",
+    "fein": "{{ORG-0063:fein}}",
+    "address": "{{ORG-0063:street.street}}",
+    "city": "{{ORG-0063:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "VA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "2,125.95"
+   }
+  },
+  {
+   "key": "sos-va",
+   "type": "business_registration",
+   "file": "VA SCC annual report Commonwealth Office Solutions 2025.pdf",
+   "content": {
+    "state_title": "Virginia State Corporation Commission, Clerk's Office",
+    "form_title": "Annual Report, Stock Corporation",
+    "control_number": "07112846",
+    "name": "{{ORG-0063:legal_name}}",
+    "jurisdiction": "Virginia",
+    "year": "2025",
+    "principal_address": "{{ORG-0063:street.street}}",
+    "principal_city": "{{ORG-0063:street.csz}}",
+    "agent_name": "{{PER-0043:legal_name}}",
+    "agent_address": "{{ORG-0063:street.street}}",
+    "agent_city": "{{ORG-0063:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0043:legal_name}}",
+      "President",
+      "{{ORG-0063:street.street}}, {{ORG-0063:street.csz}}"
+     ],
+     [
+      "{{PER-0043:legal_name}}",
+      "Director",
+      "{{ORG-0063:street.street}}, {{ORG-0063:street.csz}}"
+     ]
+    ],
+    "filed": "03/31/2025"
+   }
+  },
+  {
+   "key": "eml-loc",
+   "type": "email_eml",
+   "file": "RE Where our staff work.eml",
+   "content": {
+    "from": "{{PER-0044:legal_name}} <awhitaker@commonwealthoffice.com>",
+    "to": "Premium Audit <premiumaudit@peachstatemutual.com>",
+    "date": "Mon, 11 May 2026 10:22:47 -0400",
+    "subject": "RE: Where our staff work",
+    "message_id": "<20260511102247.4410@commonwealthoffice.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "You asked where our staff work. Everyone is based at our office in Suite 1100,",
+     "under the attached lease. The sales team and our two consultants visit clients",
+     "around Virginia, and the mileage log attached lists their trips for the policy year.",
+     "",
+     "{{PER-0044:legal_name}}",
+     "Team Lead, Finance, {{ORG-0063:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "lease",
+   "type": "agreement_docx",
+   "in_email": "eml-loc",
+   "attachment_name": "Office lease Suite 1100.docx",
+   "content": {
+    "doc_type": "lease_agreement",
+    "author": "{{PER-0044:legal_name}}",
+    "created": [
+     2022,
+     11,
+     14,
+     9,
+     30,
+     0
+    ],
+    "paragraphs": [
+     [
+      "h",
+      "Office Lease"
+     ],
+     "This lease is made on November 14, 2022 between {{ORG-0088:legal_name}}, {{ORG-0088:street.street}}, {{ORG-0088:street.csz}} (\"Landlord\"), and {{ORG-0063:legal_name}}, a Virginia corporation (\"Tenant\").",
+     [
+      "h",
+      "1. Premises"
+     ],
+     [
+      "field",
+      "premises",
+      "{{ORG-0063:street.street}}, {{ORG-0063:street.csz}}, about 6,800 rentable square feet of office space."
+     ],
+     [
+      "h",
+      "2. Term"
+     ],
+     [
+      "field",
+      "lease_term",
+      "January 1, 2023 through December 31, 2027."
+     ],
+     [
+      "h",
+      "3. Rent"
+     ],
+     [
+      "field",
+      "monthly_rent",
+      "Tenant shall pay rent of $14,200.00 each month, due on the first day of the month."
+     ],
+     [
+      "field",
+      "signature_landlord",
+      "For {{ORG-0088:legal_name}}: Property Manager"
+     ],
+     [
+      "field",
+      "signature_tenant",
+      "{{PER-0043:legal_name}}, President, {{ORG-0063:legal_name}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "miles",
+   "type": "table_xlsx",
+   "in_email": "eml-loc",
+   "attachment_name": "Mileage log Apr25-Mar26.xlsx",
+   "content": {
+    "sheet": "Mileage",
+    "doc_type": "travel_records",
+    "header": [
+     "{{ORG-0063:legal_name}}",
+     "Mileage reimbursement log",
+     "April 1, 2025 to March 31, 2026"
+    ],
+    "cols": [
+     "Trip",
+     "Date",
+     "Employee",
+     "Destination",
+     "Purpose",
+     "Miles",
+     "Reimbursed"
+    ],
+    "row_fields": [
+     "trip",
+     "date",
+     "employee",
+     "destination",
+     "purpose",
+     "miles",
+     "reimbursed"
+    ],
+    "money_cols": [
+     6
+    ],
+    "total_cols": [
+     5,
+     6
+    ],
+    "rows": [
+     [
+      "T-001",
+      "04/07/2025",
+      "Priya Raman",
+      "Roanoke VA",
+      "Client onboarding",
+      382,
+      267.4
+     ],
+     [
+      "T-002",
+      "04/24/2025",
+      "Omar Haddad",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-003",
+      "05/22/2025",
+      "Marcus Reid",
+      "Williamsburg VA",
+      "Sales call",
+      104,
+      72.8
+     ],
+     [
+      "T-004",
+      "05/13/2025",
+      "Omar Haddad",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-005",
+      "06/15/2025",
+      "Quentin Doyle",
+      "Harrisonburg VA",
+      "Client systems review",
+      290,
+      203.0
+     ],
+     [
+      "T-006",
+      "06/25/2025",
+      "Marcus Reid",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-007",
+      "07/08/2025",
+      "Priya Raman",
+      "Charlottesville VA",
+      "Process mapping workshop",
+      142,
+      99.4
+     ],
+     [
+      "T-008",
+      "07/04/2025",
+      "Quentin Doyle",
+      "Charlottesville VA",
+      "Process mapping workshop",
+      142,
+      99.4
+     ],
+     [
+      "T-009",
+      "08/25/2025",
+      "Marcus Reid",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-010",
+      "08/26/2025",
+      "Nora Vance",
+      "Williamsburg VA",
+      "Sales call",
+      104,
+      72.8
+     ],
+     [
+      "T-011",
+      "09/24/2025",
+      "Marcus Reid",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-012",
+      "09/26/2025",
+      "Omar Haddad",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-013",
+      "10/09/2025",
+      "Priya Raman",
+      "Roanoke VA",
+      "Client onboarding",
+      382,
+      267.4
+     ],
+     [
+      "T-014",
+      "10/11/2025",
+      "Marcus Reid",
+      "Williamsburg VA",
+      "Sales call",
+      104,
+      72.8
+     ],
+     [
+      "T-015",
+      "11/25/2025",
+      "Omar Haddad",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-016",
+      "11/16/2025",
+      "Marcus Reid",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-017",
+      "12/07/2025",
+      "Marcus Reid",
+      "Williamsburg VA",
+      "Sales call",
+      104,
+      72.8
+     ],
+     [
+      "T-018",
+      "12/10/2025",
+      "Priya Raman",
+      "Norfolk VA",
+      "Client systems review",
+      184,
+      128.8
+     ],
+     [
+      "T-019",
+      "01/03/2026",
+      "Priya Raman",
+      "Lynchburg VA",
+      "Systems implementation",
+      230,
+      161.0
+     ],
+     [
+      "T-020",
+      "01/21/2026",
+      "Marcus Reid",
+      "Fredericksburg VA",
+      "Sales call",
+      118,
+      82.6
+     ],
+     [
+      "T-021",
+      "02/03/2026",
+      "Nora Vance",
+      "Williamsburg VA",
+      "Sales call",
+      104,
+      72.8
+     ],
+     [
+      "T-022",
+      "02/07/2026",
+      "Quentin Doyle",
+      "Norfolk VA",
+      "Client systems review",
+      184,
+      128.8
+     ],
+     [
+      "T-023",
+      "03/05/2026",
+      "Quentin Doyle",
+      "Lynchburg VA",
+      "Systems implementation",
+      230,
+      161.0
+     ],
+     [
+      "T-024",
+      "03/20/2026",
+      "Marcus Reid",
+      "Williamsburg VA",
+      "Sales call",
+      104,
+      72.8
+     ]
+    ],
+    "params": [
+     [
+      "Report",
+      "Mileage reimbursement log"
+     ],
+     [
+      "Company",
+      "{{ORG-0063:legal_name}}"
+     ],
+     [
+      "Period",
+      "April 1, 2025 to March 31, 2026"
+     ],
+     [
+      "Rate",
+      "0.70 per mile"
+     ],
+     [
+      "Employees",
+      "Sales and consulting"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [],
+ "expected": {
+  "reason_code": "within_tolerance"
+ },
+ "narrative": "# Case W9: {{ORG-0063:names.1}}, Richmond, Virginia\n\nWorkers' compensation final audit by telephone. Policy WC-VA-2208815, 1 April 2025 to 1 April 2026, written by {{ORG-0012:legal_name}}. Virginia only (NCCI).\n\n## The insured's year\n\nTwelve office staff and the President work in the Byrd Street office (8810). Three account executives sell outside (8742). Two systems consultants travel to client offices (8803). There are no subcontractors, temporary workers or officers excluded.\n\n## The records\n\nThe 941s, Virginia Employment Commission reports, payroll register and W-3 agree. The officer resolution confirms the President's salary and inclusion. The records carry no defects.\n\n## Expected results\n\nEach class differs slightly from its estimate, so F1 is recorded for each. The premium change is within the carrier tolerance of 500.00, and the outcome is complete with no material change. This case tests that the system raises nothing beyond what the records show.\n",
+ "registration_doc": "sos-va",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ],
+  [
+   "miles",
+   "row[T-001].purpose"
+  ]
+ ],
+ "other_parties": [
+  {
+   "ref": "OP-L1",
+   "role": "landlord",
+   "related_to": "E1",
+   "name": "{{ORG-0088:legal_name}}",
+   "name_at": [
+    "lease",
+    "para[1]"
+   ],
+   "address": {
+    "street": "{{ORG-0088:street.street}}",
+    "city": "{{ORG-0088:street.city}}",
+    "state": "{{ORG-0088:street.state}}",
+    "zip": "{{ORG-0088:street.zip}}"
+   },
+   "address_at": [
+    "lease",
+    "para[1]"
+   ]
+  }
+ ],
+ "guide": {
+  "summary": "An office services company in Richmond, Virginia, with a clean audit and no material change. Its interest lies outside the audit: in October 2025 its president formed another company at the same suite, which only the public registry shows.",
+  "scenario": "Commonwealth Office Solutions, Inc. runs business process and office services from Suite 1100 at 901 East Byrd Street in Richmond. Its policy with Peachstate Mutual ran from 1 April 2025 to 1 April 2026 and charged three Virginia classes:\n\n| Class | Applies to | Staff |\n| --- | --- | --- |\n| 8810 | Clerical office employees | Twelve team leads and office associates |\n| 8742 | Outside salespersons | Three account executives |\n| 8803 | Office systems consultants who travel to client premises | Two systems consultants |\n\nThe records agree with each other and with the insured's report, so the audit makes only small adjustments for the difference between estimated and actual payroll and closes with no material change. The mileage log, attached to the team lead's email, shows the sales and consulting staff visiting clients around Virginia, which supports their classes.\n\nFor the party matching service, W9 tests a successor company found during a clean audit. On 15 October 2025, mid-term, Stephanie Moreau, the president, formed Commonwealth Office Partners LLC at the insured's own suite. Nothing in the audit records mentions it. The lease puts the suite in the records, and the registry gives the new company the same address and the same officer. The service should report a successor company, which holds the audit for an auditor without changing the premium. It should also find no link to the landlord, Riverfront Tower Associates LP.",
+  "files": {
+   "cover": "The team lead's email with the records. Everyone works from the office except the sales team and the consultants",
+   "941-Q2": "Form 941, second quarter 2025",
+   "941-Q3": "Form 941, third quarter 2025",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "941-2026Q1": "Form 941, first quarter 2026",
+   "ui-Q2": "Virginia wage report, second quarter 2025",
+   "ui-Q3": "Virginia wage report, third quarter 2025",
+   "ui-Q4": "Virginia wage report, fourth quarter 2025",
+   "ui-2026Q1": "Virginia wage report, first quarter 2026",
+   "reg": "The payroll register for April 2025 to March 2026, by department",
+   "w3": "Form W-3 for 2025",
+   "officers": "The board resolution of 2025 on the president's salary",
+   "selfaudit": "The insured's payroll report by class",
+   "pip": "The policy information page with the three Virginia classes",
+   "sos-va": "The Virginia annual report, naming Stephanie Moreau as president and director",
+   "eml-loc": "The team lead's email explaining where staff work, with two attachments",
+   "lease": "The office lease for Suite 1100, as a Word file attached to the email",
+   "miles": "The mileage log of client visits for the policy year, a spreadsheet attached to the email"
+  },
+  "provenance_examples": [
+   "Two values show the evidence W9 adds.",
+   "",
+   "The landlord, an other party the records name, with its address cited to the lease paragraph that prints it:",
+   "",
+   "```json\n{\n  \"party_ref\": \"OP-L1\",\n  \"role\": \"landlord\",\n  \"related_to\": \"E1\",\n  \"name\": {\n    \"status\": \"stated\",\n    \"raw\": \"This lease is made on November 14, 2022 between Riverfront Tower Associates LP, 1021 East Cary Street, Suite 400, Richmond, VA 23219 (\\\"Landlord\\\"), and Commonwealth Office Solutions, Inc., a Virginia corporation (\\\"Tenant\\\").\",\n    \"value\": \"Riverfront Tower Associates LP\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D017\",\n      \"paragraph\": 2,\n      \"attachment\": \"Office lease Suite 1100.docx\"\n    }\n  }\n}\n```",
+   "",
+   "The first trip in the mileage log, each cell labelled where it sits in the attached spreadsheet:",
+   "",
+   "```json\n[\n  {\n    \"field\": \"row[T-001].trip\",\n    \"raw\": \"T-001\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"A6\"\n  },\n  {\n    \"field\": \"row[T-001].date\",\n    \"raw\": \"04/07/2025\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"B6\"\n  },\n  {\n    \"field\": \"row[T-001].employee\",\n    \"raw\": \"Priya Raman\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"C6\"\n  },\n  {\n    \"field\": \"row[T-001].destination\",\n    \"raw\": \"Roanoke VA\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"D6\"\n  },\n  {\n    \"field\": \"row[T-001].purpose\",\n    \"raw\": \"Client onboarding\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"E6\"\n  },\n  {\n    \"field\": \"row[T-001].miles\",\n    \"raw\": \"382\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"F6\"\n  },\n  {\n    \"field\": \"row[T-001].reimbursed\",\n    \"raw\": \"267.40\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"G6\"\n  }\n]\n```"
+  ]
+ }
+}

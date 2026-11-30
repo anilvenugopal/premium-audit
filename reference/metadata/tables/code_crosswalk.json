@@ -1,0 +1,68 @@
+{
+  "table": "code_crosswalk",
+  "description": "Class code correspondence between bureaus",
+  "file": "data/code_crosswalk.csv",
+  "grain": "one row per pair",
+  "key": [
+    "from_state",
+    "from_code",
+    "to_state",
+    "to_code"
+  ],
+  "effective_dated": false,
+  "columns": [
+    {
+      "name": "from_state",
+      "type": "string",
+      "required": true,
+      "description": "From state, or NCCI for the national code",
+      "code_list": "state_or_ncci"
+    },
+    {
+      "name": "from_code",
+      "type": "string",
+      "required": true,
+      "description": "From code"
+    },
+    {
+      "name": "to_state",
+      "type": "string",
+      "required": true,
+      "description": "To state",
+      "code_list": "state_or_ncci"
+    },
+    {
+      "name": "to_code",
+      "type": "string",
+      "required": true,
+      "description": "To code"
+    },
+    {
+      "name": "match_type",
+      "type": "enum",
+      "required": true,
+      "description": "exact or partial",
+      "code_list": "match_type"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "Bureau cross-reference tables"
+}

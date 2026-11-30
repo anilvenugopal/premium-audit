@@ -1,0 +1,78 @@
+{
+  "table": "jurisdictions",
+  "description": "Every state and DC: rating organization, market type, pricing type, cycle date",
+  "file": "data/jurisdictions.csv",
+  "grain": "one row per state",
+  "key": [
+    "state"
+  ],
+  "effective_dated": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "Two-letter state code",
+      "code_list": "state"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "State name"
+    },
+    {
+      "name": "bureau",
+      "type": "enum",
+      "required": true,
+      "description": "Rating organization",
+      "code_list": "bureau"
+    },
+    {
+      "name": "market",
+      "type": "enum",
+      "required": true,
+      "description": "Market type",
+      "code_list": "market"
+    },
+    {
+      "name": "pricing_type",
+      "type": "enum",
+      "required": true,
+      "description": "What the bureau publishes",
+      "code_list": "pricing_type"
+    },
+    {
+      "name": "loss_cost_cycle",
+      "type": "string",
+      "required": false,
+      "description": "Usual effective date of the annual filing, MM-DD"
+    },
+    {
+      "name": "build_phase",
+      "type": "string",
+      "required": false,
+      "description": "Build phase"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "None"
+}

@@ -1,0 +1,74 @@
+{
+  "account": {
+    "name": "Hudson Ridge Builders, Inc.",
+    "producer": "Tarrytown Brokerage Group"
+  },
+  "policy": {
+    "policy_number": "GL-NY-7718203",
+    "line": "GL",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-06-01",
+        "expiration_date": "2026-06-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Hudson Ridge Builders, Inc.",
+            "fein": "19-5648665",
+            "address": "44 Mamaroneck Avenue, Suite 300",
+            "city": "White Plains, NY 10601"
+          }
+        ],
+        "states_3a": [
+          "NY"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NY",
+            "city": "White Plains"
+          }
+        ],
+        "classes": [
+          {
+            "state": "NY",
+            "class_code": "91580",
+            "basis": "payroll",
+            "estimated_exposure": "380000",
+            "rate": "11.368"
+          },
+          {
+            "state": "NY",
+            "class_code": "91342",
+            "basis": "payroll",
+            "estimated_exposure": "360000",
+            "rate": "34.162"
+          },
+          {
+            "state": "NY",
+            "class_code": "91585",
+            "basis": "total_cost",
+            "estimated_exposure": "1400000",
+            "rate": "2.923"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NY",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

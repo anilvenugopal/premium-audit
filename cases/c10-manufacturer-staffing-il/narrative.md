@@ -1,0 +1,23 @@
+# Case W10: Prairie Ridge Precision, Rockford, Illinois
+
+Workers' compensation final audit, field audit. Policy WC-IL-7731406, 1 January 2025 to 1 January 2026, written by Prairie Shield Casualty Company. Illinois only (NCCI).
+
+## The insured's year
+
+Prairie Ridge Precision machines parts on CNC equipment (3632). From February to September 2025 Lakefront Staffing supplied six temporary machinists for a large order. The staffing agreement sets pay at 19.00 and the bill rate at 27.55 an hour, so the labor portion of each invoice is 0.6897 of the amount.
+
+Lakefront's certificate of insurance expires on 30 June 2025 and shows no alternate employer endorsement naming the insured.
+
+## Defects in the records
+
+| Issue | What the records show |
+| --- | --- |
+| DQ1 | The staffing certificate ends before the temporary workers do |
+| DQ2 | The insured's payroll report treats the staffing firm as insured throughout |
+| DQ3 | One 941 arrives twice, once as a phone photo |
+
+## Expected results
+
+The labor portion of the July, August and September invoices is held under F9 for the auditor to decide. The outcome is complete, auditor review needed. The other findings are F1 by class.
+
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee.

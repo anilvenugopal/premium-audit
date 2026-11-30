@@ -1,0 +1,1097 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000108",
+    "engagement_id": "ENG-2026-000051",
+    "policy_number": "WC-MN-4410876",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-02-12T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_return_premium",
+    "reason_code": "payroll_reduction_and_reclassification",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-MN-5191",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "MN",
+      "class_code": "5191",
+      "exposure_change": 129146.0,
+      "premium_change": 1704.08,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].class_code",
+          "raw": "8810",
+          "value": "8810",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "policy.estimated_exposure[1].class_code",
+          "raw": "8742",
+          "value": "8742",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-MN-8742",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "MN",
+      "class_code": "8742",
+      "exposure_change": -159692.36,
+      "premium_change": -595.81,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "380000",
+          "value": 380000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-MN-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "MN",
+      "class_code": "8810",
+      "exposure_change": -2064384.84,
+      "premium_change": -3005.74,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "3800000",
+          "value": 3800000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -1453.0,
+      "premium_change": -19.18,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[300].overtime[0].premium_portion",
+          "raw": null,
+          "value": 93.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "46.50",
+                "sheet": "Payroll Register",
+                "cell": "H66"
+              },
+              {
+                "document_id": "D010",
+                "raw": "139.50",
+                "sheet": "Payroll Register",
+                "cell": "H98"
+              },
+              {
+                "document_id": "D010",
+                "raw": "46.50",
+                "sheet": "Payroll Register",
+                "cell": "H130"
+              },
+              {
+                "document_id": "D010",
+                "raw": "46.50",
+                "sheet": "Payroll Register",
+                "cell": "H194"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[300].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[301].overtime[0].premium_portion",
+          "raw": null,
+          "value": 208.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "48.00",
+                "sheet": "Payroll Register",
+                "cell": "H35"
+              },
+              {
+                "document_id": "D010",
+                "raw": "48.00",
+                "sheet": "Payroll Register",
+                "cell": "H99"
+              },
+              {
+                "document_id": "D010",
+                "raw": "240.00",
+                "sheet": "Payroll Register",
+                "cell": "H131"
+              },
+              {
+                "document_id": "D010",
+                "raw": "240.00",
+                "sheet": "Payroll Register",
+                "cell": "H163"
+              },
+              {
+                "document_id": "D010",
+                "raw": "48.00",
+                "sheet": "Payroll Register",
+                "cell": "H195"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[301].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-300",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "MN",
+      "class_code": "5191",
+      "exposure_change": 63674.0,
+      "premium_change": 747.46,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification by duties",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[300].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department SUPPORT",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "SUPPORT",
+                "sheet": "Payroll Register",
+                "cell": "D34"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Install and repair servers, terminals and network hardware at client offices"
+        },
+        {
+          "check": "clerical exception",
+          "result": "failed",
+          "note": "Work outside the office"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-301",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "MN",
+      "class_code": "5191",
+      "exposure_change": 65472.0,
+      "premium_change": 768.57,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification by duties",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[301].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department SUPPORT",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "SUPPORT",
+                "sheet": "Payroll Register",
+                "cell": "D35"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Install and repair servers, terminals and network hardware at client offices"
+        },
+        {
+          "check": "clerical exception",
+          "result": "failed",
+          "note": "Work outside the office"
+        }
+      ],
+      "missing_signals": []
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "MN",
+      "class_code": "5191",
+      "basis": "payroll",
+      "estimated": 0.0,
+      "audited": 129146.0,
+      "difference": 129146.0,
+      "computed_from": [
+        "workers of named insureds in MN class 5191, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "MN",
+      "class_code": "8742",
+      "basis": "payroll",
+      "estimated": 380000.0,
+      "audited": 220307.64,
+      "difference": -159692.36,
+      "computed_from": [
+        "workers of named insureds in MN class 8742, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "MN",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 3800000.0,
+      "audited": 1735615.16,
+      "difference": -2064384.84,
+      "computed_from": [
+        "workers of named insureds in MN class 8810, check dates 2025-01-01 to 2025-12-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "MN",
+        "input": 2085068.8,
+        "output": 5552.86,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "MN",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "MN",
+        "input": 5552.86,
+        "factor": 0.91,
+        "output": 5053.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "MN",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "MN",
+        "output": 5053.1
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "MN",
+        "input": 5053.1,
+        "output": 5053.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "MN",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "MN",
+        "input": 5053.1,
+        "output": 5213.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "MN",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "MN",
+        "input": 5213.1,
+        "output": 5213.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "MN",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "MN",
+        "input": 5213.1,
+        "output": 5213.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "MN",
+          "edition_effective_date": "2025-01-01"
+        }
+      }
+    ],
+    "standard_premium": 5053.1,
+    "final_premium": 5213.1,
+    "deposit": 7110.58,
+    "interim_billed": 0.0,
+    "adjustment": -1897.48,
+    "reconciliation": {
+      "estimated_premium": 7110.58,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -19.17,
+          "running_total": 7091.41
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F3-300",
+          "description": "Classification by duties",
+          "amount": 747.47,
+          "running_total": 7838.88
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F3-301",
+          "description": "Classification by duties",
+          "amount": 768.57,
+          "running_total": 8607.45
+        },
+        {
+          "order": 4,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": -3394.35,
+          "running_total": 5213.1
+        }
+      ],
+      "final_premium": 5213.1,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "MN",
+        "bureau": "MWCIA-MN",
+        "edition_effective_date": "2025-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 871567.47,
+        "amount_b": 871567.47,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 827989.3,
+        "amount_b": 871567.47,
+        "difference": -43578.17,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 382566.42,
+        "amount_b": 382566.42,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 363438.17,
+        "amount_b": 382566.42,
+        "difference": -19128.25,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 448493.49,
+        "amount_b": 448493.49,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 426068.89,
+        "amount_b": 448493.49,
+        "difference": -22424.6,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 383894.42,
+        "amount_b": 383894.42,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 364699.76,
+        "amount_b": 383894.42,
+        "difference": -19194.66,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 64150.57,
+        "amount_b": 64150.57,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 60943.05,
+        "amount_b": 64150.57,
+        "difference": -3207.52,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "MN",
+        "amount": 2085068.8,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "MN",
+        "class_code": "5191"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ3",
+      "rule": 18,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "sources.payroll[payroll_register E1 2025-Q4]"
+      ],
+      "description": "The fourth quarter total in the register is 900.00 higher than its check date totals",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "workers[300].class_assignments",
+        "workers[301].class_assignments"
+      ],
+      "description": "The payroll report places the two field hardware technicians in 8810. Their job description puts most of their time at client sites",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 12,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "prior_audit"
+      ],
+      "description": "The prior audit placed all staff except sales in 8810",
+      "resolution": "no_effect",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-MN-5191",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].class_code",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure[1].class_code",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-MN-8742",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-MN-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[300].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[300].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-300",
+        "fields": [
+          {
+            "field": "workers[300].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-301",
+        "fields": [
+          {
+            "field": "workers[301].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "MN",
+      "class_code": "5191",
+      "basis": "payroll",
+      "amount": 129146.0
+    },
+    {
+      "state": "MN",
+      "class_code": "8742",
+      "basis": "payroll",
+      "amount": 220307.64
+    },
+    {
+      "state": "MN",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 1735615.16
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+ "response_id": "RSP-AUD-2026-000452",
+ "request_id": "REQ-AUD-2026-000452",
+ "case_id": "AUD-2026-000452",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0086",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Marcus Delaney",
+     "mdm_party_id": "MDM-P0004",
+     "resolution_status": "resolved",
+     "reused": true
+    },
+    {
+     "name": "Ruth Delaney",
+     "mdm_party_id": "MDM-P0065",
+     "resolution_status": "resolved",
+     "reused": true
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0015",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": true,
+   "signals": []
+  },
+  {
+   "party_id": "P3",
+   "mdm_party_id": "MDM-O0084",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "officers": [
+    {
+     "name": "Helen Ashbury",
+     "mdm_party_id": "MDM-P0062",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  }
+ ],
+ "found_parties": [
+  {
+   "mdm_party_id": "MDM-O0016",
+   "kind": "organization",
+   "name": "Copper Kettle Catering LLC",
+   "source": "carrier_book"
+  }
+ ],
+ "relationships": [
+  {
+   "party_a": "P2",
+   "party_b": "MDM-O0016",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Marcus Delaney",
+     "source": "PA_SOS",
+     "entity": "Copper Kettle Hospitality, Inc."
+    },
+    {
+     "officer": "Marcus Delaney",
+     "source": "PA_SOS",
+     "entity": "Copper Kettle Catering LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "P2",
+   "party_b": "P1",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Marcus Delaney",
+     "source": "PA_SOS",
+     "entity": "Copper Kettle Hospitality, Inc."
+    },
+    {
+     "officer": "Marcus Delaney",
+     "source": "PA_SOS",
+     "entity": "Copper Kettle West Chester, Inc."
+    }
+   ]
+  }
+ ],
+ "distinctions": [
+  {
+   "party_a": "P3",
+   "party_b": "P1",
+   "reason": "negative: the landlord of the West Chester restaurant has no link to the insured"
+  }
+ ]
+}

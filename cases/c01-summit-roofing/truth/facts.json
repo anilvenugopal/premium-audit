@@ -1,0 +1,615 @@
+{
+  "entities": {
+    "E1": {
+      "id": "E1",
+      "name": "Summit Roofing LLC",
+      "trade": "Summit Roofing",
+      "address": "2215 Canton Road NE, Suite 4",
+      "city": "Marietta, GA 30066",
+      "state": "GA",
+      "ui_account": "0847-213-09",
+      "area_code": 770,
+      "signer": "Daniel Kessler",
+      "signer_title": "Managing Member",
+      "preparer": "Tasha Greer",
+      "ein": "18-4551255",
+      "phone": "(770) 555-0153"
+    }
+  },
+  "people": [
+    {
+      "id": "1001",
+      "name": "Marcus Bell",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 31.5,
+      "field": true,
+      "k401": 0.05,
+      "fed": 0.11,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "916-42-3378",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "1002",
+      "name": "Tyrell Gaines",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 24.0,
+      "field": true,
+      "k401": 0,
+      "fed": 0.08,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "940-49-6491",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "1003",
+      "name": "Hector Vazquez",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 26.5,
+      "field": true,
+      "k401": 0.03,
+      "fed": 0.09,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "925-46-1115",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "1004",
+      "name": "Dwayne Pruitt",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 22.0,
+      "field": true,
+      "k401": 0,
+      "fed": 0.08,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "972-40-9172",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "1005",
+      "name": "Colby Rains",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 21.0,
+      "field": true,
+      "k401": 0,
+      "fed": 0.07,
+      "hire": "2025-05-04",
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "980-49-3077",
+      "term": null
+    },
+    {
+      "id": "1006",
+      "name": "Javier Mena",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 25.0,
+      "field": true,
+      "k401": 0.04,
+      "fed": 0.09,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "990-41-9608",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "1007",
+      "name": "Shane Whitlock",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 23.5,
+      "field": true,
+      "k401": 0,
+      "fed": 0.08,
+      "term": "2025-09-18",
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "936-46-7337",
+      "hire": null
+    },
+    {
+      "id": "1008",
+      "name": "Andre Lyles",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 22.5,
+      "field": true,
+      "k401": 0,
+      "fed": 0.08,
+      "hire": "2025-09-28",
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Roofer",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "ssn": "934-43-2887",
+      "term": null
+    },
+    {
+      "id": "2001",
+      "name": "Renee Hollister",
+      "dept": "OFFICE",
+      "kind": "salary",
+      "rate": 54600,
+      "k401": 0.04,
+      "fed": 0.1,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Office Manager",
+      "class": {
+        "insured": "8810",
+        "audited": "5551",
+        "finding": "F4",
+        "rule": "1-B-2-a Standard exception, clerical",
+        "checks": [
+          {
+            "check": "time records by task searched",
+            "result": "failed",
+            "note": "No records divide her hours between office and field"
+          },
+          {
+            "check": "prior audit classification considered",
+            "result": "passed",
+            "note": "Prior audit placed her in 8810 without field duties on file"
+          }
+        ],
+        "missing_signals": [
+          {
+            "field": "workers[2001].division_support.records_by_class",
+            "who_supplies": "insured"
+          }
+        ]
+      },
+      "exception_support": {
+        "doc": "jd-om",
+        "duties_field": "field_duties",
+        "location_field": "work_location",
+        "separated": true,
+        "field_duties": true
+      },
+      "division_support": {
+        "records_by_class": false
+      },
+      "ssn": "936-47-7179",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "2002",
+      "name": "Tasha Greer",
+      "dept": "OFFICE",
+      "kind": "hourly",
+      "rate": 23.0,
+      "k401": 0,
+      "fed": 0.08,
+      "part_time": true,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Bookkeeper",
+      "class": {
+        "insured": "8810",
+        "audited": "8810"
+      },
+      "exception_support": {
+        "doc": "jd-bk",
+        "duties_field": "work_location",
+        "location_field": "work_location",
+        "separated": true,
+        "field_duties": false
+      },
+      "ssn": "910-47-7093",
+      "hire": null,
+      "term": null
+    },
+    {
+      "id": "3001",
+      "name": "Daniel Kessler",
+      "dept": "OFFICER",
+      "kind": "salary",
+      "rate": 104000,
+      "k401": 0.1,
+      "fed": 0.18,
+      "entity": "E1",
+      "state": "GA",
+      "location": "L1",
+      "title": "Managing Member",
+      "class": {
+        "insured": "5551",
+        "audited": "5551"
+      },
+      "officer": {
+        "title": "Managing Member",
+        "entity_type": "llc",
+        "owner_type": "llc_member",
+        "election": "excluded"
+      },
+      "ssn": "960-41-6756",
+      "hire": null,
+      "term": null
+    }
+  ],
+  "subcontractors": [
+    {
+      "id": "S01",
+      "name": "Peak Gutter Co",
+      "legal_name": "Peak Gutter Co",
+      "state": "GA",
+      "class_code": "5551",
+      "subcontract_type": "labor_only",
+      "tin": "28-7015824",
+      "payments": [
+        {
+          "date": "2025-04-17",
+          "check": "4410",
+          "amount": 9400,
+          "work_start": "2025-04-01",
+          "work_end": "2025-04-15",
+          "memo": "Seamless gutters - Kemp residence",
+          "covered": true
+        },
+        {
+          "date": "2025-11-10",
+          "check": "4588",
+          "amount": 18000,
+          "work_start": "2025-10-01",
+          "work_end": "2025-10-31",
+          "memo": "Labor - seamless gutters, October jobs",
+          "covered": false
+        }
+      ],
+      "certificate": {
+        "issued": "01/06/2025",
+        "producer": [
+          "Hargrove Insurance Agency",
+          "1120 Roswell St",
+          "Marietta GA 30060",
+          "(770) 555-0188"
+        ],
+        "insurers": [
+          [
+            "A",
+            "Piedmont Casualty Company",
+            "11204"
+          ],
+          [
+            "B",
+            "Southern Workers Mutual",
+            "24117"
+          ]
+        ],
+        "insured": "Peak Gutter Co",
+        "insured_addr": "PO Box 1462",
+        "insured_city": "Woodstock GA 30188",
+        "lines": [
+          {
+            "type": "COMMERCIAL GENERAL LIABILITY",
+            "ctype": "general_liability",
+            "prefix": "GL",
+            "limits": [
+              "EACH OCCURRENCE  $1,000,000",
+              "GENERAL AGGREGATE  $2,000,000"
+            ],
+            "ltr": "A",
+            "eff": "01/01/2025",
+            "exp": "01/01/2026"
+          },
+          {
+            "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+            "ctype": "workers_comp",
+            "prefix": "WC",
+            "limits": [
+              "X PER STATUTE",
+              "E.L. EACH ACCIDENT  $500,000",
+              "E.L. DISEASE - EA EMPLOYEE  $500,000"
+            ],
+            "ltr": "B",
+            "eff": "01/01/2025",
+            "exp": "06/30/2025"
+          }
+        ],
+        "description": "Roofing labor subcontract work. Certificate holder is included as additional insured where required by written contract.",
+        "rep": "R. Hargrove"
+      },
+      "certificate_doc": "coi-s01",
+      "invoice_docs": {
+        "4588": "inv-s01"
+      },
+      "type_doc": "agr-s01",
+      "checks": [
+        {
+          "check": "legal name on certificate matches payee",
+          "result": "passed"
+        },
+        {
+          "check": "certificate dates against work dates",
+          "result": "failed",
+          "note": "Workers compensation expired 06/30/2025, work 10/01/2025 to 10/31/2025"
+        },
+        {
+          "check": "April payment covered",
+          "result": "passed"
+        }
+      ],
+      "w9_doc": "w9-s01"
+    },
+    {
+      "id": "S02",
+      "name": "Luis Ortega dba Ortega Brothers Roofing",
+      "ledger_name": "Luis Ortega",
+      "legal_name": "Luis Ortega",
+      "state": "GA",
+      "class_code": "5551",
+      "subcontract_type": "labor_only",
+      "tin": "938-41-1386",
+      "payments": [
+        {
+          "date": "2025-07-02",
+          "check": "4471",
+          "amount": 7500,
+          "work_start": "2025-06-22",
+          "work_end": "2025-07-01",
+          "memo": "Tear-off and dry-in crew",
+          "covered": false
+        },
+        {
+          "date": "2025-07-17",
+          "check": "4479",
+          "amount": 6000,
+          "work_start": "2025-07-06",
+          "work_end": "2025-07-16",
+          "memo": "Crew labor",
+          "covered": false
+        },
+        {
+          "date": "2025-07-31",
+          "check": "4486",
+          "amount": 8000,
+          "work_start": "2025-07-20",
+          "work_end": "2025-07-30",
+          "memo": "Crew labor - Woodstock job",
+          "covered": false
+        },
+        {
+          "date": "2025-08-14",
+          "check": "4495",
+          "amount": 5000,
+          "work_start": "2025-08-03",
+          "work_end": "2025-08-13",
+          "memo": "Crew labor",
+          "covered": false
+        }
+      ],
+      "certificate": {
+        "issued": "10/02/2025",
+        "producer": [
+          "Lakeside Commercial Insurance",
+          "55 N Main St",
+          "Cartersville GA 30120",
+          "(770) 555-0161"
+        ],
+        "insurers": [
+          [
+            "A",
+            "Piedmont Casualty Company",
+            "11204"
+          ],
+          [
+            "B",
+            "Southern Workers Mutual",
+            "24117"
+          ]
+        ],
+        "insured": "Ortega Construction Services, Inc.",
+        "insured_addr": "88 Gilmer St",
+        "insured_city": "Cartersville GA 30120",
+        "lines": [
+          {
+            "type": "COMMERCIAL GENERAL LIABILITY",
+            "ctype": "general_liability",
+            "prefix": "GL",
+            "limits": [
+              "EACH OCCURRENCE  $1,000,000",
+              "GENERAL AGGREGATE  $2,000,000"
+            ],
+            "ltr": "A",
+            "eff": "09/01/2025",
+            "exp": "09/01/2026"
+          },
+          {
+            "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+            "ctype": "workers_comp",
+            "prefix": "WC",
+            "limits": [
+              "X PER STATUTE",
+              "E.L. EACH ACCIDENT  $500,000",
+              "E.L. DISEASE - EA EMPLOYEE  $500,000"
+            ],
+            "ltr": "B",
+            "eff": "09/01/2025",
+            "exp": "09/01/2026"
+          }
+        ],
+        "description": "Roofing labor subcontract work. Certificate holder is included as additional insured where required by written contract.",
+        "rep": "K. Bassett"
+      },
+      "certificate_doc": "coi-s02",
+      "type_doc": "agr-s02",
+      "checks": [
+        {
+          "check": "legal name on certificate matches payee",
+          "result": "failed",
+          "note": "Certificate names Ortega Construction Services, Inc.; payee is Luis Ortega"
+        },
+        {
+          "check": "certificate dates against work dates",
+          "result": "failed",
+          "note": "Coverage begins 09/01/2025; payments run 07/02/2025 to 08/14/2025"
+        },
+        {
+          "check": "no state exemption on file",
+          "result": "passed"
+        }
+      ],
+      "w9_doc": "w9-s02"
+    },
+    {
+      "id": "S04",
+      "name": "Blue Ridge Sheet Metal LLC",
+      "legal_name": "Blue Ridge Sheet Metal LLC",
+      "state": "GA",
+      "class_code": "5551",
+      "subcontract_type": "labor_and_materials",
+      "tin": "07-3574580",
+      "payments": [
+        {
+          "date": "2025-03-20",
+          "check": "4372",
+          "amount": 26000,
+          "work_start": "2025-03-02",
+          "work_end": "2025-03-18",
+          "memo": "Flashing and coping - Roswell retail",
+          "covered": true
+        },
+        {
+          "date": "2025-06-05",
+          "check": "4431",
+          "amount": 31000,
+          "work_start": "2025-05-11",
+          "work_end": "2025-06-03",
+          "memo": "Metal roof panels - Kennesaw",
+          "covered": true
+        },
+        {
+          "date": "2025-12-04",
+          "check": "4602",
+          "amount": 27000,
+          "work_start": "2025-11-09",
+          "work_end": "2025-12-02",
+          "memo": "Standing seam - Acworth",
+          "covered": true
+        }
+      ],
+      "certificate": {
+        "issued": "02/03/2025",
+        "producer": [
+          "Hargrove Insurance Agency",
+          "1120 Roswell St",
+          "Marietta GA 30060",
+          "(770) 555-0188"
+        ],
+        "insurers": [
+          [
+            "A",
+            "Piedmont Casualty Company",
+            "11204"
+          ],
+          [
+            "B",
+            "Southern Workers Mutual",
+            "24117"
+          ]
+        ],
+        "insured": "Blue Ridge Sheet Metal LLC",
+        "insured_addr": "655 Riverstone Pkwy, Suite 210",
+        "insured_city": "Canton GA 30114",
+        "lines": [
+          {
+            "type": "COMMERCIAL GENERAL LIABILITY",
+            "ctype": "general_liability",
+            "prefix": "GL",
+            "limits": [
+              "EACH OCCURRENCE  $1,000,000",
+              "GENERAL AGGREGATE  $2,000,000"
+            ],
+            "ltr": "A",
+            "eff": "02/01/2025",
+            "exp": "02/01/2026"
+          },
+          {
+            "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+            "ctype": "workers_comp",
+            "prefix": "WC",
+            "limits": [
+              "X PER STATUTE",
+              "E.L. EACH ACCIDENT  $500,000",
+              "E.L. DISEASE - EA EMPLOYEE  $500,000"
+            ],
+            "ltr": "B",
+            "eff": "02/01/2025",
+            "exp": "02/01/2026"
+          }
+        ],
+        "description": "Sheet metal fabrication and installation, including flashing, coping and metal roof panels.",
+        "rep": "R. Hargrove"
+      },
+      "certificate_doc": "coi-s04",
+      "invoice_docs": {
+        "4602": "inv-s04"
+      },
+      "type_doc": "agr-s04",
+      "w9_doc": "w9-s04"
+    }
+  ]
+}

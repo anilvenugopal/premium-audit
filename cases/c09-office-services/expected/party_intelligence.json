@@ -1,0 +1,53 @@
+{
+ "result_id": "PIR-AUD-2026-000506",
+ "case_id": "AUD-2026-000506",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2026-000506",
+  "mdm_response_id": "RSP-AUD-2026-000506",
+  "prior_flags": [],
+  "audit_result": {
+   "audit_id": "AUD-2026-000506",
+   "outcome": "complete_no_material_change",
+   "findings": [
+    "F1"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-0007",
+   "type": "successor_evasion",
+   "parties": [
+    "P1",
+    "MDM-R0003",
+    "MDM-P0043"
+   ],
+   "severity": "high",
+   "recommended_action": "hold_for_auditor",
+   "why": "Stephanie Moreau formed Commonwealth Office Partners LLC on 15 October 2025, mid-term, at the insured's own suite. Nothing in the audit records mentions it",
+   "successor_chain": [
+    {
+     "party": "P1",
+     "event": "insured_active",
+     "date": "2025-04-01"
+    },
+    {
+     "party": "MDM-R0003",
+     "event": "formed",
+     "date": "2025-10-15"
+    }
+   ],
+   "based_on": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": true,
+  "refer_underwriting": false,
+  "premium_changed": false
+ }
+}

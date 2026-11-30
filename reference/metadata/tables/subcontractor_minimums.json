@@ -1,0 +1,80 @@
+{
+  "table": "subcontractor_minimums",
+  "description": "Minimum share of a subcontract price charged when uninsured subcontractor payroll is not available",
+  "file": "data/subcontractor_minimums.csv",
+  "grain": "one row per state, type and effective period",
+  "key": [
+    "state",
+    "subcontract_type",
+    "effective_date"
+  ],
+  "effective_dated": true,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "subcontract_type",
+      "type": "enum",
+      "required": true,
+      "description": "Type of work",
+      "code_list": "subcontract_type"
+    },
+    {
+      "name": "minimum_share",
+      "type": "decimal",
+      "required": true,
+      "description": "Minimum share",
+      "unit": "fraction"
+    },
+    {
+      "name": "rule_ref",
+      "type": "string",
+      "required": false,
+      "description": "Manual rule"
+    },
+    {
+      "name": "effective_date",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "expiration_date",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "NCCI Basic Manual Rule 2-H"
+}

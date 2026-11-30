@@ -1,0 +1,23 @@
+# Case W20: Hoosier Grill Group, Indianapolis, Indiana
+
+Workers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by Prairie Shield Casualty Company. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.
+
+## The insured's year
+
+Hoosier Grill runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.
+
+The August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.
+
+## Defects in the records
+
+| Issue | What the records show |
+| --- | --- |
+| DQ1 | The August monthly report covers one store, about 30 percent of payroll |
+| DQ2 | One 941 arrives twice, once as a phone photo |
+| DQ3 | Two register cells hold numbers as text |
+
+## Expected results
+
+F2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.
+
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee.

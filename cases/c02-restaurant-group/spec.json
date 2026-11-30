@@ -1,0 +1,1603 @@
+{
+ "case": "W2",
+ "folder": "c02-restaurant-group",
+ "seed": 4202,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0021:legal_name}}",
+ "policy": {
+  "number": "WC-TN-883104",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "TN",
+  "states_3a": [
+   "TN"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.97",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "TN",
+    "class_code": "9082",
+    "amount": "620000"
+   },
+   {
+    "state": "TN",
+    "class_code": "9083",
+    "amount": "210000"
+   },
+   {
+    "state": "TN",
+    "class_code": "8810",
+    "amount": "52000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0015:legal_name}}",
+   "trade": "{{ORG-0015:names.1}}",
+   "address": "{{ORG-0015:street.street}}",
+   "city": "{{ORG-0015:street.csz}}",
+   "state": "TN",
+   "ui_account": "0418873",
+   "signer": "{{PER-0004:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0005:legal_name}}",
+   "ein": "{{ORG-0015:fein}}",
+   "phone": "{{ORG-0015:phone}}"
+  },
+  {
+   "id": "E2",
+   "name": "{{ORG-0016:legal_name}}",
+   "trade": "{{ORG-0016:names.1}}",
+   "address": "{{ORG-0016:street.street}}",
+   "city": "{{ORG-0016:street.csz}}",
+   "state": "TN",
+   "ui_account": "0436120",
+   "signer": "{{PER-0004:legal_name}}",
+   "signer_title": "Managing Member",
+   "preparer": "{{PER-0005:legal_name}}",
+   "ein": "{{ORG-0016:fein}}",
+   "phone": "{{ORG-0016:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "TN",
+   "city": "Nashville"
+  },
+  {
+   "location_id": "L2",
+   "state": "TN",
+   "city": "Nashville"
+  }
+ ],
+ "state_forms": {
+  "TN": {
+   "agency": "TENNESSEE DEPARTMENT OF LABOR AND WORKFORCE DEVELOPMENT",
+   "title": "EMPLOYER'S QUARTERLY PREMIUM AND WAGE REPORT",
+   "taxable_wage_base": 7000,
+   "rate": 2.7
+  }
+ },
+ "people": [
+  {
+   "id": "101",
+   "name": "{{PER-0004:legal_name}}",
+   "entity": "E1",
+   "dept": "ADMIN",
+   "kind": "salary",
+   "rate": 310000,
+   "state": "TN",
+   "location": "L1",
+   "title": "President",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.24,
+   "k401": 0.06,
+   "state_rate": 0,
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "hire": null,
+   "term": null,
+   "ssn": "949-45-6410"
+  },
+  {
+   "id": "102",
+   "name": "{{PER-0005:legal_name}}",
+   "entity": "E1",
+   "dept": "ADMIN",
+   "kind": "salary",
+   "rate": 52000,
+   "state": "TN",
+   "location": "L1",
+   "title": "Bookkeeper",
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "hire": null,
+   "term": null,
+   "ssn": "978-44-5604"
+  },
+  {
+   "id": "103",
+   "name": "Graham Pike",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "salary",
+   "rate": 58000,
+   "state": "TN",
+   "location": "L1",
+   "title": "Kitchen Manager",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "hire": null,
+   "term": null,
+   "ssn": "962-41-9497"
+  },
+  {
+   "id": "110",
+   "name": "Dante Reyes",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "TN",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "984-46-9379"
+  },
+  {
+   "id": "111",
+   "name": "Cole Whitfield",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 19.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "993-47-4673"
+  },
+  {
+   "id": "112",
+   "name": "Priya Nand",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "928-43-7628"
+  },
+  {
+   "id": "113",
+   "name": "Tomas Ibarra",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": null,
+   "term": "2025-09-19",
+   "ssn": "986-48-3048"
+  },
+  {
+   "id": "120",
+   "name": "Rosa Mejia",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Dishwasher",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "hire": null,
+   "term": null,
+   "ssn": "930-49-3307"
+  },
+  {
+   "id": "121",
+   "name": "Andre Fulton",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Dishwasher",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "hire": null,
+   "term": null,
+   "ssn": "952-48-5926"
+  },
+  {
+   "id": "130",
+   "name": "Jenna Hale",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "TN",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 21.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "914-45-7686"
+  },
+  {
+   "id": "131",
+   "name": "Kofi Mensah",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "TN",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 22.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "999-42-6187"
+  },
+  {
+   "id": "132",
+   "name": "Ava Lindqvist",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "TN",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 23.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "989-44-5825"
+  },
+  {
+   "id": "133",
+   "name": "Brooke Tanner",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "TN",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 24.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "984-49-5902"
+  },
+  {
+   "id": "134",
+   "name": "Luis Carrasco",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "TN",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 25.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "969-49-8631"
+  },
+  {
+   "id": "135",
+   "name": "Hannah Ruiz",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "TN",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 26.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "910-45-8361"
+  },
+  {
+   "id": "140",
+   "name": "Theo Marsh",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 5.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Bartender",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 17.5,
+   "hire": null,
+   "term": null,
+   "ssn": "979-46-1892"
+  },
+  {
+   "id": "141",
+   "name": "Simone Bell",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 5.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Bartender",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 17.5,
+   "hire": null,
+   "term": null,
+   "ssn": "953-48-4129"
+  },
+  {
+   "id": "150",
+   "name": "Nadia Petrov",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 4.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Host",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 3.0,
+   "hire": "2025-06-09",
+   "term": null,
+   "ssn": "922-49-2252"
+  },
+  {
+   "id": "160",
+   "name": "Ike Danforth",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "TN",
+   "location": "L2",
+   "title": "Shift Lead",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": false,
+   "tips_per_hour": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "950-49-1954"
+  },
+  {
+   "id": "161",
+   "name": "Mara Quinlan",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "TN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "935-41-9170"
+  },
+  {
+   "id": "162",
+   "name": "Jalen Brooks",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "TN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "979-41-2450"
+  },
+  {
+   "id": "163",
+   "name": "Eva Szabo",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "TN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "997-48-5037"
+  },
+  {
+   "id": "164",
+   "name": "Rafael Cota",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "TN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "973-42-2585"
+  },
+  {
+   "id": "170",
+   "name": "Wes Holloway",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "TN",
+   "location": "L2",
+   "title": "Cook",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "963-44-4935"
+  },
+  {
+   "id": "171",
+   "name": "Gina Albrecht",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "TN",
+   "location": "L2",
+   "title": "Cook",
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "910-41-8526"
+  },
+  {
+   "id": "180",
+   "name": "Carla Benning",
+   "entity": "E2",
+   "dept": "EVENTS",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "TN",
+   "location": "L3",
+   "title": "Event Chef",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "field": true,
+   "hire": "2025-04-14",
+   "term": null,
+   "ssn": "978-44-7218"
+  },
+  {
+   "id": "181",
+   "name": "Owen Pratt",
+   "entity": "E2",
+   "dept": "EVENTS",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "TN",
+   "location": "L3",
+   "title": "Event Staff",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "hire": "2025-04-14",
+   "term": null,
+   "ssn": "972-41-5159"
+  },
+  {
+   "id": "182",
+   "name": "Delia Moss",
+   "entity": "E2",
+   "dept": "EVENTS",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "TN",
+   "location": "L3",
+   "title": "Event Staff",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "hire": "2025-04-14",
+   "term": null,
+   "ssn": "997-43-6965"
+  },
+  {
+   "id": "183",
+   "name": "Rex Thornbury",
+   "entity": "E2",
+   "dept": "EVENTS",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "TN",
+   "location": "L3",
+   "title": "Event Staff",
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "part_time": true,
+   "hire": "2025-04-14",
+   "term": null,
+   "ssn": "912-44-4172"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-04-24"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "11": 6,
+  "12": 8
+ },
+ "extras": [
+  {
+   "date": "2025-12-19",
+   "person": "103",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "110",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "111",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "112",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "170",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "171",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "160",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "TN-25-30418",
+   "date_of_loss": "2025-08-22",
+   "claimant_name": "Priya Nand",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "line cook",
+   "accident_state": "TN",
+   "status": "closed"
+  },
+  {
+   "claim_id": "TN-25-31102",
+   "date_of_loss": "2025-10-04",
+   "claimant_name": "Owen Pratt",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E2",
+   "occupation": "event staff",
+   "accident_state": "TN",
+   "status": "open"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-0441",
+  "operations_description": "Full-service restaurant and bar on Division Street, and a counter-service location. No catering.",
+  "answers": {
+   "other_entities": "None",
+   "tipped_employees": "Yes"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0004:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0015:legal_name}}"
+   },
+   {
+    "name": "{{PER-0065:legal_name}}",
+    "title": "Secretary",
+    "company": "{{ORG-0015:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [
+   {
+    "state": "TN",
+    "class_code": "9082",
+    "basis": "payroll",
+    "amount": "598400.00"
+   },
+   {
+    "state": "TN",
+    "class_code": "9083",
+    "basis": "payroll",
+    "amount": "203900.00"
+   },
+   {
+    "state": "TN",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "50000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000418",
+  "engagement_id": "ENG-2026-000207",
+  "audit_type": "field",
+  "completed_at": "2026-05-29T00:00:00Z",
+  "records_received_date": "2026-05-12",
+  "requested_date": "2026-04-08",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "tip_report",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-08",
+    "method": "email"
+   },
+   {
+    "attempt_date": "2026-05-01",
+    "method": "phone"
+   }
+  ]
+ },
+ "operations_description": "Full-service restaurant and bar, a counter-service restaurant, and event catering through a related company",
+ "operations_source": "cover",
+ "officer_source": "officers",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "RE_ Copper Kettle audit - payroll records.pdf",
+   "lines": [
+    "From: {{PER-0005:legal_name}} <lena@copperkettlenash.com>",
+    "Sent: Tuesday, May 12, 2026 9:41 AM",
+    "To: Premium Audit",
+    "Subject: RE: Copper Kettle audit - payroll records",
+    "",
+    "Good morning. Attached are the payroll records for the audit of our workers comp policy.",
+    "1. Our payroll service files the 941s for both companies, Copper Kettle Hospitality and Copper Kettle Catering, so you will see both in the scanned set. Catering started doing private events in April last year.",
+    "2. The third quarter 941 for Hospitality had a typing error in the Medicare wages box. Our accountant filed a 941-X in December, attached.",
+    "3. The 2025 register is the spreadsheet. The first quarter of this year and the catering company are on the quarterly summaries.",
+    "4. Tips are what the servers and bartenders report to us. They are not paid through payroll.",
+    "Thank you,",
+    "{{PER-0005:legal_name}}",
+    "Bookkeeper"
+   ]
+  },
+  {
+   "key": "bundle941",
+   "type": "bundle",
+   "file": "scan0215.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-E1-Q2",
+    "941-E1-Q1",
+    "941-E2-Q2",
+    "941-E1-Q3",
+    "941-E2-Q3",
+    "941-E1-Q4",
+    "941-E2-Q4",
+    "941-E1-2026Q1",
+    "941-E2-2026Q1"
+   ]
+  },
+  {
+   "key": "941-E1-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E1-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E1-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E1-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E1-2026Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E2-Q2",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2025-Q2",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E2-Q3",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2025-Q3",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E2-Q4",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2025-Q4",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "941-E2-2026Q1",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2026-Q1",
+   "bundle": "scan0215.pdf"
+  },
+  {
+   "key": "bundleUI",
+   "type": "bundle",
+   "file": "TN wage reports Hospitality.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-E1-Q1",
+    "ui-E1-Q2",
+    "ui-E1-Q3",
+    "ui-E1-Q4",
+    "ui-E1-2026Q1"
+   ]
+  },
+  {
+   "key": "ui-E1-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "TN wage reports Hospitality.pdf"
+  },
+  {
+   "key": "ui-E1-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "TN wage reports Hospitality.pdf"
+  },
+  {
+   "key": "ui-E1-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "TN wage reports Hospitality.pdf"
+  },
+  {
+   "key": "ui-E1-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "TN wage reports Hospitality.pdf"
+  },
+  {
+   "key": "ui-E1-2026Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "TN wage reports Hospitality.pdf"
+  },
+  {
+   "key": "reg2025",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Harbor Payroll Group",
+   "client_id": "HPG-20417",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Copper Kettle Payroll Register 2025.xlsx"
+  },
+  {
+   "key": "sum-E1-2026Q1",
+   "type": "payroll_summary_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "provider": "Harbor Payroll Group",
+   "file": "Hospitality Payroll Summary Q1 2026.pdf"
+  },
+  {
+   "key": "sum-E2-2025-Q2",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2025-Q2",
+   "provider": "Harbor Payroll Group",
+   "file": "Catering Payroll Summary 2025 Q2.pdf"
+  },
+  {
+   "key": "sum-E2-2025-Q3",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2025-Q3",
+   "provider": "Harbor Payroll Group",
+   "file": "Catering Payroll Summary 2025 Q3.pdf"
+  },
+  {
+   "key": "sum-E2-2025-Q4",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2025-Q4",
+   "provider": "Harbor Payroll Group",
+   "file": "Catering Payroll Summary 2025 Q4.pdf"
+  },
+  {
+   "key": "sum-E2-2026-Q1",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2026-Q1",
+   "provider": "Harbor Payroll Group",
+   "file": "Catering Payroll Summary 2026 Q1.pdf"
+  },
+  {
+   "key": "f8027",
+   "type": "irs_8027",
+   "entity": "E1",
+   "year": "2025",
+   "location": "L1",
+   "establishment": "{{ORG-0015:names.1}}",
+   "address": "{{ORG-0015:street.street}}",
+   "city": "{{ORG-0015:street.csz}}",
+   "gross_receipts": "3184000",
+   "file": "2025 8027 Copper Kettle.pdf",
+   "treatment": "scanned"
+  },
+  {
+   "key": "officers",
+   "type": "officer_record",
+   "file": "Officer compensation 2025.pdf",
+   "record": {
+    "letterhead": [
+     "{{ORG-0015:legal_name}}",
+     "{{ORG-0015:street.street}}, {{ORG-0015:street.csz}}"
+    ],
+    "title": "MINUTES OF THE ANNUAL MEETING OF THE BOARD OF DIRECTORS",
+    "paragraphs": [
+     "The board met on January 14, 2025 at the offices of the corporation. All directors were present.",
+     [
+      "h",
+      "Officers"
+     ],
+     "The board re-elected {{PER-0004:legal_name}} as President and Treasurer for 2025.",
+     [
+      "h",
+      "Compensation"
+     ],
+     [
+      "field",
+      "officer_salary",
+      "The board set the salary of the President at $310,000 per year, paid through the regular payroll.",
+      310000
+     ],
+     [
+      "h",
+      "Workers compensation"
+     ],
+     "The President remains included under the workers compensation policy. No election to exclude has been filed."
+    ],
+    "sign": [
+     [
+      "{{PER-0004:legal_name}}",
+      "President",
+      "01/14/2025"
+     ],
+     [
+      "{{PER-0065:legal_name}}",
+      "Secretary",
+      "01/14/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0015:legal_name}}",
+    "policy": "WC-TN-883104",
+    "period": "04/01/2025 - 04/01/2026",
+    "class_rows": [
+     [
+      "TN",
+      "9082",
+      "Restaurant NOC",
+      "Division St - all staff incl tips",
+      "982,000"
+     ],
+     [
+      "TN",
+      "9083",
+      "Restaurant: Fast Food",
+      "Counter location",
+      "214,500"
+     ],
+     [
+      "TN",
+      "8810",
+      "Clerical Office Employees",
+      "Lena O - bookkeeper",
+      "52,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0004:legal_name}} - President - included - 310,000"
+    ],
+    "subs": [],
+    "title": "Bookkeeper",
+    "date": "5/11/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-TN-883104.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0021:legal_name}}",
+    "policy_number": "WC-TN-883104",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0015:legal_name}}",
+    "fein": "{{ORG-0015:fein}}",
+    "address": "{{ORG-0015:street.street}}",
+    "city": "{{ORG-0015:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "TN"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "8,454.07"
+   }
+  },
+  {
+   "key": "sos-e1",
+   "type": "business_registration",
+   "file": "TN annual report Copper Kettle Hospitality 2025.pdf",
+   "content": {
+    "state_title": "Tennessee Secretary of State, Division of Business and Charitable Organizations",
+    "form_title": "Annual Report, For-Profit Corporation",
+    "control_number": "000761204",
+    "name": "{{ORG-0015:legal_name}}",
+    "year": "2025",
+    "principal_address": "{{ORG-0015:street.street}}",
+    "principal_city": "{{ORG-0015:street.csz}}",
+    "agent_name": "{{PER-0004:legal_name}}",
+    "agent_address": "{{ORG-0015:street.street}}",
+    "agent_city": "{{ORG-0015:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0004:legal_name}}",
+      "President",
+      "{{ORG-0015:street.street}}, {{ORG-0015:street.csz}}"
+     ]
+    ],
+    "filed": "03/19/2025"
+   }
+  },
+  {
+   "key": "eml-cat",
+   "type": "email_eml",
+   "file": "RE Catering company question.eml",
+   "content": {
+    "from": "Marcus Delaney <marcus@copperkettlenash.com>",
+    "to": "Premium Audit <premiumaudit@peachstatemutual.com>",
+    "date": "Thu, 14 May 2026 16:02:31 -0500",
+    "subject": "RE: Catering company question",
+    "message_id": "<20260514160231.7718@copperkettlenash.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "You asked about {{ORG-0016:legal_name}}. I formed it in March 2025 as a separate company",
+     "for private events, and it has its own employer number. It uses our kitchen on",
+     "Division Street under the agreement attached, and it pays its own staff.",
+     "",
+     "I thought our restaurant policy covered the events, so I did not ask our agent",
+     "to add the catering company. Its Tennessee annual report is attached as well.",
+     "",
+     "{{PER-0004:legal_name}}",
+     "President, {{ORG-0015:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "sos-e2",
+   "type": "business_registration",
+   "in_email": "eml-cat",
+   "attachment_name": "Copper Kettle Catering annual report.pdf",
+   "content": {
+    "state_title": "Tennessee Secretary of State, Division of Business and Charitable Organizations",
+    "form_title": "Annual Report, Limited Liability Company",
+    "control_number": "001093377",
+    "name": "{{ORG-0016:legal_name}}",
+    "year": "2025",
+    "principal_address": "{{ORG-0016:street.street}}",
+    "principal_city": "{{ORG-0016:street.csz}}",
+    "agent_name": "{{PER-0004:legal_name}}",
+    "agent_address": "{{ORG-0016:street.street}}",
+    "agent_city": "{{ORG-0016:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0004:legal_name}}",
+      "Managing Member",
+      "{{ORG-0016:street.street}}, {{ORG-0016:street.csz}}"
+     ]
+    ],
+    "filed": "03/10/2025"
+   }
+  },
+  {
+   "key": "agr-kitchen",
+   "type": "agreement_docx",
+   "in_email": "eml-cat",
+   "attachment_name": "Kitchen use agreement.docx",
+   "content": {
+    "doc_type": "service_agreement",
+    "author": "{{PER-0004:legal_name}}",
+    "created": [
+     2025,
+     3,
+     24,
+     14,
+     30,
+     0
+    ],
+    "paragraphs": [
+     [
+      "h",
+      "Kitchen Use and Services Agreement"
+     ],
+     "This agreement is made on March 24, 2025 between {{ORG-0015:legal_name}}, {{ORG-0015:street.street}}, {{ORG-0015:street.csz}} (\"Restaurant\"), and {{ORG-0016:legal_name}}, {{ORG-0016:street.street}}, {{ORG-0016:street.csz}} (\"Caterer\").",
+     [
+      "h",
+      "1. Use of the kitchen"
+     ],
+     [
+      "field",
+      "kitchen_use",
+      "Caterer may prepare food for private events in the Restaurant's kitchen on Division Street on days and hours when the Restaurant is closed, beginning April 1, 2025."
+     ],
+     [
+      "h",
+      "2. Fee"
+     ],
+     [
+      "field",
+      "kitchen_fee",
+      "Caterer shall pay the Restaurant $1,200.00 each month for the use of the kitchen, equipment and storage."
+     ],
+     [
+      "h",
+      "3. Staff"
+     ],
+     [
+      "field",
+      "staff",
+      "Each party employs and pays its own staff. Neither party lends employees to the other."
+     ],
+     [
+      "field",
+      "signature_restaurant",
+      "{{PER-0004:legal_name}}, President, {{ORG-0015:legal_name}}"
+     ],
+     [
+      "field",
+      "signature_caterer",
+      "{{PER-0004:legal_name}}, Managing Member, {{ORG-0016:legal_name}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "froi",
+   "type": "first_report_of_injury",
+   "file": "First report of injury Pratt.pdf",
+   "treatment": "scanned",
+   "content": {
+    "state_title": "Tennessee Bureau of Workers' Compensation",
+    "form_number": "Form C-20",
+    "employer": "Copper Kettle",
+    "employer_fein": "{{ORG-0016:fein}}",
+    "employer_address": "{{ORG-0016:street.street}}",
+    "employer_city": "{{ORG-0016:street.csz}}",
+    "employee": "Owen Pratt",
+    "employee_occupation": "Event staff",
+    "date_of_injury": "10/04/2025",
+    "description": "Slipped on a wet floor while carrying a chafing dish at a private event and injured his left wrist.",
+    "insurer": "{{ORG-0012:legal_name}}",
+    "claim_number": "TN-25-31102",
+    "prepared_by": "Lena Ortiz",
+    "prepared_date": "10/06/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "941-E1-Q2",
+   "file": "IMG_4471.jpg",
+   "treatment": "phone_photo",
+   "description": "The second quarter 941 arrived twice: in the scanned set and as a phone photo",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "transposed_digits",
+   "document": "941-E1-Q3",
+   "field": "l5c",
+   "payload_field": "sources.payroll[form_941 E1 2025-Q3]",
+   "description": "Two digits of the Medicare wages on the third quarter 941 were transposed. The 941-X corrects them",
+   "correction": {
+    "line": "10",
+    "label": "Medicare wages and tips",
+    "rate": "0.029",
+    "file": "941X Q3 2025 Copper Kettle.pdf",
+    "treatment": "native",
+    "date": "12/05/2025",
+    "discovered": "11/20/2025",
+    "explanation": "Medicare wages and tips on line 5c were entered with two digits transposed. Column 1 shows the amount from the payroll records. No change to wages on line 2 or to federal income tax withheld."
+   }
+  },
+  {
+   "id": "DQ3",
+   "op": "missing_part",
+   "bundle": "TN wage reports Hospitality.pdf",
+   "part": "ui-E1-Q4",
+   "description": "The fourth quarter 2025 Tennessee wage report is missing from the set. The 941 and the register cover the quarter",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "sources.payroll[state_ui E1 2025-Q4]"
+   ]
+  },
+  {
+   "id": "DQ4",
+   "op": "wrong_period_label",
+   "document": "sum-E2-2025-Q3",
+   "label": "Quarter 2 2025",
+   "payload_field": "sources.payroll[payroll_register E2 2025-Q3]",
+   "description": "The catering summary for the third quarter is headed Quarter 2. The check dates show the third quarter"
+  },
+  {
+   "id": "DQ5",
+   "op": "total_not_footing",
+   "document": "reg2025",
+   "quarter": "2025-Q2",
+   "delta": 1000,
+   "payload_field": "sources.payroll[payroll_register E1 2025-Q2]",
+   "description": "The second quarter total in the 2025 register is 1,000.00 higher than its check date totals",
+   "affects_premium": true
+  },
+  {
+   "id": "DQ6",
+   "op": "numbers_as_text",
+   "document": "reg2025",
+   "cells": [
+    [
+     "2025-03-14",
+     "110"
+    ],
+    [
+     "2025-08-08",
+     "131"
+    ],
+    [
+     "2025-11-14",
+     "170"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Three gross pay cells in the register are stored as text"
+  },
+  {
+   "id": "DQ7",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report includes reported tips and full overtime pay in class 9082, reports the President at full salary, and leaves out the catering company",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "sources.payroll",
+    "officers"
+   ]
+  },
+  {
+   "id": "DQ8",
+   "op": "declare",
+   "document": "froi",
+   "rule": 5,
+   "kind": "conflicting",
+   "description": "The first report of injury names the employer only as Copper Kettle, a name both companies use. The employer number on the report is Copper Kettle Catering LLC's, so the claim belongs to the catering company",
+   "resolution": "no_effect",
+   "payload_fields": [
+    "claims"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "unlisted_entity_and_officer_limit"
+ },
+ "narrative": "# Case W2: Copper Kettle Hospitality, Nashville, Tennessee\n\nWorkers' compensation final audit, field audit. Policy WC-TN-883104, 1 April 2025 to 1 April 2026, written by {{ORG-0012:legal_name}}. Tennessee only (NCCI). Rating plan: guaranteed cost.\n\n## The insured's year\n\n{{ORG-0015:legal_name}} runs a full-service restaurant and bar on Division Street in Nashville and a counter-service restaurant. Servers and bartenders are paid the tipped wage and report their tips. Large parties carry an automatic service charge, which the restaurant pays out to the servers through payroll. Cooks work overtime in November and December. The President, {{PER-0004:legal_name}}, draws a salary of 310,000, above the Tennessee maximum for executive officers.\n\nIn April 2025 the owner started a catering company, {{ORG-0016:legal_name}}, under its own employer number. The policy does not name it. Its event chef and staff appear in the payroll service's 941s, and one of its staff filed a claim in October.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The second quarter 941 arrives twice, once as a phone photo |\n| DQ2 | The third quarter 941 has two digits transposed in Medicare wages. A 941-X corrects it |\n| DQ3 | The fourth quarter Tennessee wage report is missing |\n| DQ4 | The catering summary for the third quarter is headed Quarter 2 |\n| DQ5 | The register's second quarter total is 1,000.00 too high |\n| DQ6 | Three register cells hold numbers as text |\n| DQ7 | The insured's payroll report includes tips and full overtime, and leaves out catering |\n\n## Expected results\n\nFindings are F1 by class, F8 for the overtime premium excluded, F7 for the President limited to the Tennessee weekly maximum, and F11 for the catering company, held with a coverage flag. The outcome is complete, auditor review needed. The figures are in expected/result.json.\n",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[6]"
+  ],
+  [
+   "cover",
+   "para[6]+1"
+  ],
+  [
+   "cover",
+   "para[6]+2"
+  ],
+  [
+   "cover",
+   "para[9]"
+  ],
+  [
+   "reg2025",
+   "row[2025-01-03][130].dept"
+  ],
+  [
+   "reg2025",
+   "row[2025-01-03][160].dept"
+  ],
+  [
+   "sum-E2-2025-Q2",
+   "emp[2025-Q2][180].dept"
+  ]
+ ],
+ "registration_doc": "sos-e1",
+ "guide": {
+  "summary": "A restaurant group in Nashville, Tennessee, whose owner started a catering company during the policy year under its own employer number. The policy never named it, one of its staff was hurt at an event, and the audit holds its payroll for an auditor to decide.",
+  "scenario": "Copper Kettle Hospitality, Inc. runs a full-service restaurant and bar on Division Street in Nashville and a counter-service restaurant. Its policy with Peachstate Mutual ran from 1 April 2025 to 1 April 2026 and charged three Tennessee classes: 9082 restaurants, 9083 fast-food restaurants and 8810 clerical.\n\nThe payroll is ordinary for a restaurant and full of details the rules treat differently. Servers and bartenders earn the tipped wage and report their tips, which Tennessee leaves out of payroll. Large parties carry a service charge paid out through payroll, which counts. Cooks work overtime in November and December, and only the straight-time part counts. The president, Marcus Delaney, draws 310,000.00, above the Tennessee maximum for an executive officer, so his payroll is limited to that maximum.\n\nIn March 2025 Delaney formed Copper Kettle Catering LLC for private events. It has its own employer number and its own staff, uses the restaurant's kitchen under a written agreement, and was never added to the policy. The records show it in five ways:\n\n| Record | What it shows |\n| --- | --- |\n| The scanned 941s | The payroll service filed for both companies, so the catering company's 941s sit in the same bundle |\n| The catering payroll summaries | Its event chef and staff, by quarter |\n| The Tennessee annual report attached to Delaney's email | Formed in March 2025, principal office in Franklin, Delaney as managing member |\n| The kitchen use agreement, a Word file attached to the same email | Delaney signs for both companies |\n| The first report of injury | Owen Pratt, event staff, hurt on 4 October 2025. The report names the employer only as Copper Kettle, but gives the catering company's employer number |\n\nThe audit cannot decide whether the catering payroll belongs on this policy, so it holds that payroll under F11, raises a coverage gap flag and sends the case to an auditor. The adjustment shown, a return of 1,125.43, is provisional until that decision.\n\nFor the party matching service, the two companies share their owner and their name. They are a family business cluster, which it should report as a note, since the audit already holds the catering payroll.",
+  "files": {
+   "cover": "The bookkeeper's reply to the records request. It explains that the payroll service files 941s for both companies, and mentions the 941-X",
+   "941-E1-Q1": "Hospitality's 941, first quarter 2025, in the scanned bundle",
+   "941-E1-Q2": "Hospitality's 941, second quarter 2025",
+   "941-E1-Q3": "Hospitality's 941, third quarter 2025. Planted: two digits of the Medicare wages transposed",
+   "941-E1-Q4": "Hospitality's 941, fourth quarter 2025",
+   "941-E1-2026Q1": "Hospitality's 941, first quarter 2026",
+   "941-E2-Q2": "The catering company's 941, second quarter 2025, its first quarter of payroll, under its own employer number",
+   "941-E2-Q3": "The catering company's 941, third quarter 2025",
+   "941-E2-Q4": "The catering company's 941, fourth quarter 2025",
+   "941-E2-2026Q1": "The catering company's 941, first quarter 2026",
+   "ui-E1-Q1": "Tennessee wage report, first quarter 2025",
+   "ui-E1-Q2": "Tennessee wage report, second quarter 2025",
+   "ui-E1-Q3": "Tennessee wage report, third quarter 2025",
+   "ui-E1-2026Q1": "Tennessee wage report, first quarter 2026. The fourth quarter 2025 report is missing, as planted",
+   "reg2025": "The 2025 register, one row per check, with service charges, tips and overtime in their own columns. Planted: a second-quarter total 1,000.00 too high, and three amounts stored as text",
+   "sum-E1-2026Q1": "Hospitality's payroll summary by employee, first quarter 2026",
+   "sum-E2-2025-Q2": "The catering company's payroll summary, second quarter 2025",
+   "sum-E2-2025-Q3": "The catering company's payroll summary, third quarter 2025. Planted: headed Quarter 2",
+   "sum-E2-2025-Q4": "The catering company's payroll summary, fourth quarter 2025",
+   "sum-E2-2026-Q1": "The catering company's payroll summary, first quarter 2026",
+   "f8027": "Form 8027 for 2025, the tip report. Scanned",
+   "officers": "Officer compensation for 2025, with Marcus Delaney's salary",
+   "selfaudit": "Hospitality's own payroll report on the carrier's form. Planted: tips and full overtime included, and the president at full salary",
+   "pip": "The policy information page. Only Copper Kettle Hospitality, Inc. is named",
+   "sos-e1": "Hospitality's Tennessee annual report, naming Marcus Delaney as president",
+   "eml-cat": "Marcus Delaney's email explaining the catering company, with two attachments",
+   "sos-e2": "The catering company's Tennessee annual report, attached to the email",
+   "agr-kitchen": "The kitchen use agreement between the two companies, a Word file attached to the email. Delaney signs for both",
+   "froi": "The first report of injury for Owen Pratt. Planted: the employer is named only as Copper Kettle, beside the catering company's employer number. Scanned",
+   "941-E1-Q2-copy": "The second-quarter 941 again, photographed on a phone. Planted duplicate",
+   "941-E1-Q3-941x": "The 941-X correcting the third-quarter Medicare wages"
+  },
+  "provenance_examples": [
+   "Three values from the expected payload show the forms a source takes.",
+   "",
+   "Marcus Delaney's title, read from one box on Hospitality's Tennessee annual report:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"President\",\n  \"value\": \"President\",\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D026\",\n    \"page\": 1,\n    \"box\": [\n      220,\n      237,\n      258.1,\n      248\n    ]\n  }\n}\n```",
+   "",
+   "The catering company's employer number, read from its scanned 941. This is the fact behind F11:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"78-9738118\",\n  \"value\": \"78-9738118\",\n  \"confidence\": 0.97,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D007\",\n    \"page\": 3,\n    \"box\": [\n      196.4,\n      61.4,\n      262.7,\n      75.2\n    ]\n  }\n}\n```",
+   "",
+   "A server's reported tips for a quarter, added from each register cell. Tennessee excludes tips, so this entry is recorded and then left out of exposure:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": 6552.0,\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D016\",\n    \"parts\": [\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"840.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L15\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L40\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L65\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"840.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L90\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L115\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L140\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L165\"\n      }\n    ]\n  }\n}\n```"
+  ]
+ }
+}

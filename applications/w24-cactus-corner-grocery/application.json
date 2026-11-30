@@ -1,0 +1,229 @@
+{
+ "header": {
+  "audit_id": "APP-2026-000071",
+  "application_id": "APP-2026-000071",
+  "policy_number": null,
+  "line": "WC",
+  "audit_type": null,
+  "stage": "application",
+  "format_version": "0.3",
+  "profile": "premium_audit"
+ },
+ "policy": {
+  "named_insureds": [
+   {
+    "entity_id": "E1",
+    "name": {
+     "status": "stated",
+     "raw": "Cactus Corner Grocery LLC",
+     "value": "Cactus Corner Grocery LLC",
+     "confidence": null,
+     "source": {
+      "source_class": "underwriting_system",
+      "system_file": "application.json",
+      "record_id": "APP-1"
+     }
+    },
+    "other_names": [
+     {
+      "use": "trade",
+      "name": {
+       "status": "stated",
+       "raw": "Cactus Corner Grocery",
+       "value": "Cactus Corner Grocery",
+       "confidence": null,
+       "source": {
+        "source_class": "underwriting_system",
+        "system_file": "application.json",
+        "record_id": "APP-1"
+       }
+      }
+     }
+    ],
+    "fein": {
+     "status": "stated",
+     "raw": "89-6604183",
+     "value": "89-6604183",
+     "confidence": null,
+     "source": {
+      "source_class": "underwriting_system",
+      "system_file": "application.json",
+      "record_id": "APP-1"
+     }
+    },
+    "addresses": [
+     {
+      "use": "street",
+      "address": {
+       "status": "stated",
+       "raw": "{'street': '2731 East Main Street', 'city': 'Mesa', 'state': 'AZ', 'zip': '85213'}",
+       "value": {
+        "street": "2731 East Main Street",
+        "city": "Mesa",
+        "state": "AZ",
+        "zip": "85213"
+       },
+       "confidence": null,
+       "source": {
+        "source_class": "underwriting_system",
+        "system_file": "application.json",
+        "record_id": "APP-1"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "period": {
+   "effective_date": {
+    "status": "stated",
+    "raw": "2026-01-01",
+    "value": "2026-01-01",
+    "confidence": null,
+    "source": {
+     "source_class": "underwriting_system",
+     "system_file": "application.json",
+     "record_id": "APP-1"
+    }
+   },
+   "expiration_date": {
+    "status": "stated",
+    "raw": "2027-01-01",
+    "value": "2027-01-01",
+    "confidence": null,
+    "source": {
+     "source_class": "underwriting_system",
+     "system_file": "application.json",
+     "record_id": "APP-1"
+    }
+   }
+  },
+  "states_3a": [
+   {
+    "status": "stated",
+    "raw": "AZ",
+    "value": "AZ",
+    "confidence": null,
+    "source": {
+     "source_class": "underwriting_system",
+     "system_file": "application.json",
+     "record_id": "APP-1"
+    }
+   }
+  ],
+  "endorsements": []
+ },
+ "officers": [
+  {
+   "name": {
+    "status": "stated",
+    "raw": "Rafael Ochoa",
+    "value": "Rafael Ochoa",
+    "confidence": null,
+    "source": {
+     "source_class": "underwriting_system",
+     "system_file": "application.json",
+     "record_id": "APP-2"
+    }
+   },
+   "title": {
+    "status": "stated",
+    "raw": "Managing Member",
+    "value": "Managing Member",
+    "confidence": null,
+    "source": {
+     "source_class": "underwriting_system",
+     "system_file": "application.json",
+     "record_id": "APP-2"
+    }
+   },
+   "entity_id": "E1",
+   "addresses": [
+    {
+     "use": "street",
+     "address": {
+      "status": "stated",
+      "raw": "{'street': '2731 East Main Street', 'city': 'Mesa', 'state': 'AZ', 'zip': '85213'}",
+      "value": {
+       "street": "2731 East Main Street",
+       "city": "Mesa",
+       "state": "AZ",
+       "zip": "85213"
+      },
+      "confidence": null,
+      "source": {
+       "source_class": "underwriting_system",
+       "system_file": "application.json",
+       "record_id": "APP-2"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "workers": [],
+ "subcontractors": [],
+ "payees_1099": [],
+ "leased_labor": [],
+ "records": {
+  "entities_in_records": [],
+  "other_parties": []
+ },
+ "application_answers": {
+  "operated_under_other_name_or_at_this_address": {
+   "status": "stated",
+   "raw": "False",
+   "value": false,
+   "confidence": null,
+   "source": {
+    "source_class": "underwriting_system",
+    "system_file": "application.json",
+    "record_id": "APP-3"
+   }
+  },
+  "prior_workers_compensation_coverage": {
+   "status": "stated",
+   "raw": "None. New business formed 20 August 2025",
+   "value": "None. New business formed 20 August 2025",
+   "confidence": null,
+   "source": {
+    "source_class": "underwriting_system",
+    "system_file": "application.json",
+    "record_id": "APP-3"
+   }
+  },
+  "operations": {
+   "status": "stated",
+   "raw": "Retail grocery and convenience store",
+   "value": "Retail grocery and convenience store",
+   "confidence": null,
+   "source": {
+    "source_class": "underwriting_system",
+    "system_file": "application.json",
+    "record_id": "APP-1"
+   }
+  },
+  "estimated_payroll": {
+   "status": "stated",
+   "raw": "260000.0",
+   "value": 260000.0,
+   "confidence": null,
+   "source": {
+    "source_class": "underwriting_system",
+    "system_file": "application.json",
+    "record_id": "APP-4"
+   }
+  },
+  "formed": {
+   "status": "stated",
+   "raw": "2025-08-20",
+   "value": "2025-08-20",
+   "confidence": null,
+   "source": {
+    "source_class": "underwriting_system",
+    "system_file": "application.json",
+    "record_id": "APP-1"
+   }
+  }
+ }
+}

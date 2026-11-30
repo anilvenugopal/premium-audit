@@ -1,0 +1,973 @@
+{
+ "case": "W14",
+ "folder": "c14-retail-to-warehouse-ga",
+ "seed": 5414,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0080:legal_name}}",
+ "policy": {
+  "number": "WC-GA-7740158",
+  "effective": "2025-03-01",
+  "expiration": "2026-03-01",
+  "primary_state": "GA",
+  "states_3a": [
+   "GA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.00",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "GA",
+    "class_code": "8017",
+    "amount": "190000"
+   },
+   {
+    "state": "GA",
+    "class_code": "8292",
+    "amount": "165000"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "amount": "44000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "PS WC 04 10",
+    "title": "Policy Change Endorsement",
+    "effective_date": "2025-08-04",
+    "change_type": "other",
+    "detail": "Code 8017 replaced by 8292 for store employees"
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0067:legal_name}}",
+   "trade": "{{ORG-0067:names.1}}",
+   "address": "{{ORG-0067:street.street}}",
+   "city": "{{ORG-0067:street.csz}}",
+   "state": "GA",
+   "ui_account": "0611-458-22",
+   "area_code": 706,
+   "signer": "{{PER-0058:legal_name}}",
+   "signer_title": "General Manager",
+   "preparer": "{{PER-0059:legal_name}}",
+   "ein": "{{ORG-0067:fein}}",
+   "phone": "{{ORG-0067:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "GA",
+   "city": "Augusta"
+  }
+ ],
+ "state_forms": {
+  "GA": {
+   "agency": "GEORGIA DEPARTMENT OF LABOR",
+   "title": "EMPLOYER'S QUARTERLY TAX AND WAGE REPORT",
+   "form_id": "DOL-4N (R-2023)",
+   "taxable_wage_base": 9500,
+   "rate": 2.64
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Tonya Beasley",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "947-42-2671"
+  },
+  {
+   "id": "101",
+   "name": "Marcus Greene",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "978-47-8633"
+  },
+  {
+   "id": "102",
+   "name": "Will Parrish",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "977-45-8123"
+  },
+  {
+   "id": "103",
+   "name": "Keisha Lamb",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "963-44-3830"
+  },
+  {
+   "id": "104",
+   "name": "Danny Ruiz",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 14.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "974-42-6949"
+  },
+  {
+   "id": "105",
+   "name": "Cole Hutto",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "937-43-2308"
+  },
+  {
+   "id": "106",
+   "name": "Brianna Shaw",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 14.75,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "998-46-3343"
+  },
+  {
+   "id": "107",
+   "name": "Luis Mendez",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "988-43-7693"
+  },
+  {
+   "id": "108",
+   "name": "Terrell Watts",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.25,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "920-45-6578"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0058:legal_name}}",
+   "entity": "E1",
+   "dept": "MGMT",
+   "kind": "salary",
+   "rate": 58000,
+   "state": "GA",
+   "location": "L1",
+   "title": "Store Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8017",
+    "audited": "8017",
+    "audited_periods": [
+     {
+      "from": "2025-08-09",
+      "code": "8292"
+     }
+    ],
+    "finding": "F3",
+    "rule": "Classification after the change of operations",
+    "checks": [
+     {
+      "check": "endorsement changing the governing class",
+      "result": "passed",
+      "note": "Effective 08/04/2025"
+     },
+     {
+      "check": "duties after the change",
+      "result": "passed",
+      "note": "Receiving, picking and loading in the warehouse"
+     }
+    ]
+   },
+   "ssn": "983-49-4365"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0059:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 44000,
+   "state": "GA",
+   "location": "L1",
+   "title": "Bookkeeper",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.02,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "943-41-5044"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-03-27"
+ },
+ "overtime_hours": {
+  "default": 0,
+  "9": 4,
+  "10": 6,
+  "11": 8,
+  "12": 8
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-0233",
+  "operations_description": "Retail home goods store. No warehouse or distribution operations.",
+  "answers": {
+   "warehouse_operations": "No"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0001:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0067:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-01",
+  "period_end": "2025-03-01",
+  "exposure": [
+   {
+    "state": "GA",
+    "class_code": "8017",
+    "basis": "payroll",
+    "amount": "338000.00"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "42500.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000402",
+  "engagement_id": "ENG-2026-000196",
+  "audit_type": "field",
+  "completed_at": "2026-04-24T00:00:00Z",
+  "records_received_date": "2026-04-09",
+  "requested_date": "2026-03-04",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-03-04",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Retail store until July 2025, then a distribution warehouse",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Peach Belt - audit records.pdf",
+   "lines": [
+    "From: {{PER-0059:legal_name}} <spope@peachbeltsupply.com>",
+    "Sent: Thursday, April 9, 2026 11:12 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are our payroll records. We closed the retail floor at the end of July and reopened as a distribution warehouse for Carolina Home Centers on August 4. The same staff moved over.",
+    "I printed the check journal for January to March since the first quarter 941 is not due yet.",
+    "{{PER-0059:legal_name}}",
+    "Bookkeeper"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "scan_peachbelt_941.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q1",
+    "941-Q2",
+    "941-Q3",
+    "941-Q4",
+    "ui-Q1",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan_peachbelt_941.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Augusta Payroll Services",
+   "client_id": "APS-3302",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Peach Belt register 2025.xlsx"
+  },
+  {
+   "key": "jrn",
+   "type": "payroll_journal_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "provider": "Augusta Payroll Services",
+   "file": "Check journal Jan-Mar 2026.pdf"
+  },
+  {
+   "key": "endt",
+   "type": "text_document",
+   "file": "Endorsement 08-04-2025 class change.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "{{ORG-0012:legal_name}}",
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY"
+    ],
+    "title": "POLICY CHANGE ENDORSEMENT",
+    "paragraphs": [
+     "Policy WC-GA-7740158     Insured: {{ORG-0067:legal_name}}",
+     [
+      "field",
+      "endorsement_effective",
+      "This endorsement changes the policy effective August 4, 2025.",
+      "2025-08-04"
+     ],
+     [
+      "field",
+      "class_change",
+      "Item 4 is amended. Code 8017 Store: Retail NOC is replaced by Code 8292 Warehouse NOC for all store employees.",
+      "8017 to 8292"
+     ],
+     "Estimated annual payroll: Code 8292, $165,000. Code 8017 estimate reduced to $190,000 for the period before the change.",
+     "All other terms remain unchanged."
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Peach Belt.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0067:legal_name}}",
+    "policy": "WC-GA-7740158",
+    "period": "03/01/2025 - 03/01/2026",
+    "class_rows": [
+     [
+      "GA",
+      "8017",
+      "Store: Retail NOC",
+      "All store and warehouse staff",
+      "see register"
+     ],
+     [
+      "GA",
+      "8810",
+      "Clerical",
+      "Sherry",
+      "44,000"
+     ]
+    ],
+    "officers": [],
+    "subs": [],
+    "title": "Bookkeeper",
+    "date": "4/8/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-GA-7740158.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0080:legal_name}}",
+    "policy_number": "WC-GA-7740158",
+    "period_from": "03/01/2025",
+    "period_to": "03/01/2026",
+    "name": "{{ORG-0067:legal_name}}",
+    "fein": "{{ORG-0067:fein}}",
+    "address": "{{ORG-0067:street.street}}",
+    "city": "{{ORG-0067:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "GA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "7,861.45",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 10 03 01",
+      "Georgia Amendatory Endorsement"
+     ],
+     [
+      "PSM WC 04 15",
+      "Policy Change Endorsement, class change effective 08/04/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-ga",
+   "type": "business_registration",
+   "file": "GA annual registration Peach Belt 2025.pdf",
+   "content": {
+    "state_title": "Georgia Secretary of State, Corporations Division",
+    "form_title": "Annual Registration, Domestic Profit Corporation",
+    "control_number": "16042877",
+    "name": "{{ORG-0067:legal_name}}",
+    "jurisdiction": "Georgia",
+    "year": "2025",
+    "principal_address": "{{ORG-0067:street.street}}",
+    "principal_city": "{{ORG-0067:street.csz}}",
+    "agent_name": "{{PER-0001:legal_name}}",
+    "agent_address": "{{ORG-0067:street.street}}",
+    "agent_city": "{{ORG-0067:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0001:legal_name}}",
+      "President",
+      "{{ORG-0067:street.street}}, {{ORG-0067:street.csz}}"
+     ],
+     [
+      "{{PER-0001:legal_name}}",
+      "Secretary",
+      "{{ORG-0067:street.street}}, {{ORG-0067:street.csz}}"
+     ]
+    ],
+    "filed": "03/18/2025"
+   }
+  },
+  {
+   "key": "whsa",
+   "type": "text_document",
+   "file": "Warehouse services agreement - Carolina Home Centers.pdf",
+   "record_type": "service_agreement",
+   "content": {
+    "doc_type": "service_agreement",
+    "letterhead": [
+     "{{ORG-0067:legal_name}}",
+     "{{ORG-0067:street.street}}, {{ORG-0067:street.csz}}"
+    ],
+    "title": "WAREHOUSE SERVICES AGREEMENT",
+    "paragraphs": [
+     "This Warehouse Services Agreement is made on July 21, 2025 between {{ORG-0067:legal_name}} (\"Provider\") and {{ORG-0090:legal_name}}, {{ORG-0090:street.street}}, {{ORG-0090:street.csz}} (\"Client\").",
+     [
+      "h",
+      "1. Services"
+     ],
+     [
+      "field",
+      "services",
+      "Beginning August 4, 2025, Provider shall receive, store, pick, pack and ship home goods for Client's stores in Georgia and South Carolina from Provider's building at {{ORG-0067:street.street}}, Augusta, Georgia.",
+      "warehouse"
+     ],
+     [
+      "h",
+      "2. Staff"
+     ],
+     "Provider shall perform the services with its own employees, under its own supervision, and shall carry workers compensation insurance for them.",
+     [
+      "h",
+      "3. Fees"
+     ],
+     "Client shall pay a monthly storage fee of $9,500.00 and a handling fee of $1.85 for each carton shipped, invoiced monthly.",
+     [
+      "h",
+      "4. Term"
+     ],
+     "The agreement runs for two years from August 4, 2025 and renews from year to year unless either party gives ninety days' notice."
+    ],
+    "sign": [
+     [
+      "{{PER-0001:legal_name}}",
+      "President, {{ORG-0067:legal_name}}",
+      "07/21/2025"
+     ],
+     [
+      "{{PER-0076:legal_name}}",
+      "Vice President, Logistics, {{ORG-0090:legal_name}}",
+      "07/22/2025"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report places all store and warehouse staff in 8017 for the whole year. The endorsement moves them to 8292 from 08/04/2025",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[*].class_assignments"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 12,
+   "kind": "conflicting",
+   "description": "The prior audit and the underwriting submission describe retail only. The current records show the change to warehouse operations",
+   "resolution": "no_effect",
+   "payload_fields": [
+    "prior_audit",
+    "underwriting.operations_description"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "numbers_as_text",
+   "document": "reg",
+   "cells": [
+    [
+     "2025-06-13",
+     "102"
+    ],
+    [
+     "2025-10-24",
+     "107"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Two gross pay cells in the register are stored as text"
+  }
+ ],
+ "expected": {
+  "reason_code": "mid_term_class_change"
+ },
+ "narrative": "# Case W14: {{ORG-0067:names.1}}, Augusta, Georgia\n\nWorkers' compensation final audit, field audit. Policy WC-GA-7740158, 1 March 2025 to 1 March 2026, written by {{ORG-0012:legal_name}}. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0067:names.1}} ran a retail home goods store (8017). It closed the sales floor at the end of July 2025 and reopened on 4 August as a distribution warehouse (8292), with the same staff. An endorsement changed the class from 8017 to 8292 from 4 August and revised the estimates. The underwriting submission describes retail only.\n\nPayroll is cut by check date. The check of 1 August covers work before the change and stays in 8017. The check of 15 August is the first to carry warehouse work.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report keeps everyone in 8017 for the year |\n| DQ2 | The prior audit and the submission describe retail only |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nFindings are F3 for each worker from the change, with payroll split at the endorsement date, and F1 by class. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-ga",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ],
+  [
+   "whsa",
+   "services"
+  ]
+ ],
+ "guide": {
+  "summary": "A home goods store in Augusta, Georgia, that closed its retail floor in July 2025 and reopened in August as a distribution warehouse for a client, with the same staff. An endorsement changed the class on 4 August, and the audit splits each worker's pay at that date.",
+  "scenario": "Peach Belt Supply Co. ran a retail home goods store, rated in Georgia class 8017, with its office in 8810. Its policy with Peachstate Mutual ran from 1 March 2025 to 1 March 2026.\n\n| Date | Event | Record |\n| --- | --- | --- |\n| 21 July 2025 | Peach Belt signs a warehouse services agreement with Carolina Home Centers, to store and ship home goods for the client's stores from 4 August | The agreement |\n| End of July 2025 | The retail floor closes | The bookkeeper's email |\n| 4 August 2025 | The building reopens as a distribution warehouse with the same staff. An endorsement moves the staff from 8017 to 8292 | The endorsement and the information page |\n\nPayroll is cut by check date. The check of 1 August pays for work before the change and stays in 8017. From the check of 15 August, each worker's pay is in 8292, and the audit raises F3 for each worker who moved. The insured's own payroll report keeps everyone in 8017 all year, and the prior audit and the underwriting submission describe retail only.\n\nFor the party matching service, W14 carries a shared executive. Daniel Kessler is Peach Belt's president, and in W1 he is the managing member of Summit Roofing LLC. Both companies are insured by the same carrier and both are properly insured, so the service should note the link and hold neither audit.",
+  "files": {
+   "cover": "The bookkeeper's email explaining the change to a warehouse",
+   "reg": "The payroll register, March 2025 to February 2026. Planted: two gross pay cells stored as text",
+   "jrn": "The check journal for January to March 2026",
+   "endt": "The endorsement changing the class from 8017 to 8292 on 4 August 2025",
+   "selfaudit": "The insured's payroll report. Planted: everyone in 8017 all year. Scanned",
+   "pip": "The policy information page, with the class change endorsement in its forms schedule",
+   "sos-ga": "The Georgia annual registration, naming Daniel Kessler as president and secretary",
+   "whsa": "The warehouse services agreement with Carolina Home Centers, from 4 August 2025"
+  },
+  "provenance_examples": [
+   "Two values show W14's evidence.",
+   "",
+   "One worker's class change, with its premium change computed with and without it:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F3-100-20250815\",\n  \"finding_id\": \"F3\",\n  \"status\": \"confirmed\",\n  \"state\": \"GA\",\n  \"class_code\": \"8292\",\n  \"exposure_change\": 18972.0,\n  \"premium_change\": 349.08\n}\n```",
+   "",
+   "Daniel Kessler as the matching request sends him, with his address from the Georgia registration:",
+   "",
+   "```json\n{\n  \"party_id\": \"P2\",\n  \"kind\": \"person\",\n  \"names\": [\n    {\n      \"name\": \"Daniel Kessler\",\n      \"type\": \"as_printed\",\n      \"evidence\": \"officers[0].name\"\n    }\n  ],\n  \"roles\": [\n    \"officer\"\n  ],\n  \"addresses\": [\n    {\n      \"street\": \"3110 Washington Road\",\n      \"city\": \"Augusta\",\n      \"state\": \"GA\",\n      \"zip\": \"30907\",\n      \"use\": \"street\",\n      \"evidence\": \"officers[0].addresses[0].address\"\n    }\n  ]\n}\n```"
+  ]
+ }
+}

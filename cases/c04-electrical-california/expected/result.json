@@ -1,0 +1,2422 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000877",
+    "engagement_id": "ENG-2026-000502",
+    "policy_number": "WC-CA-2290471",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-10-29T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_additional_premium",
+    "reason_code": "dual_wage_and_division_of_payroll",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "indeterminate",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-CA-5140",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5140",
+      "exposure_change": 85046.05,
+      "premium_change": 4448.93,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "390000",
+          "value": 390000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-CA-5190",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5190",
+      "exposure_change": 43897.8,
+      "premium_change": 4661.24,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "135000",
+          "value": 135000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-CA-5195",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "CA",
+      "class_code": "5195",
+      "exposure_change": -109161.35,
+      "premium_change": -4870.34,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[2].amount",
+          "raw": "300000",
+          "value": 300000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-CA-8742",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "CA",
+      "class_code": "8742",
+      "exposure_change": -12200.04,
+      "premium_change": -112.92,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[4].amount",
+          "raw": "270000",
+          "value": 270000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-CA-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "8810",
+      "exposure_change": 2079.88,
+      "premium_change": 9.52,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[3].amount",
+          "raw": "120000",
+          "value": 120000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -18996.75,
+      "premium_change": -928.28,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1101].overtime[0].premium_portion",
+          "raw": null,
+          "value": 1080.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "972.00",
+                "sheet": "Payroll Register",
+                "cell": "H6"
+              },
+              {
+                "document_id": "D010",
+                "raw": "486.00",
+                "sheet": "Payroll Register",
+                "cell": "H20"
+              },
+              {
+                "document_id": "D010",
+                "raw": "324.00",
+                "sheet": "Payroll Register",
+                "cell": "H34"
+              },
+              {
+                "document_id": "D010",
+                "raw": "486.00",
+                "sheet": "Payroll Register",
+                "cell": "H48"
+              },
+              {
+                "document_id": "D010",
+                "raw": "972.00",
+                "sheet": "Payroll Register",
+                "cell": "H62"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1101].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1102].overtime[0].premium_portion",
+          "raw": null,
+          "value": 1144.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "936.00",
+                "sheet": "Payroll Register",
+                "cell": "H7"
+              },
+              {
+                "document_id": "D010",
+                "raw": "936.00",
+                "sheet": "Payroll Register",
+                "cell": "H21"
+              },
+              {
+                "document_id": "D010",
+                "raw": "624.00",
+                "sheet": "Payroll Register",
+                "cell": "H35"
+              },
+              {
+                "document_id": "D010",
+                "raw": "468.00",
+                "sheet": "Payroll Register",
+                "cell": "H49"
+              },
+              {
+                "document_id": "D010",
+                "raw": "468.00",
+                "sheet": "Payroll Register",
+                "cell": "H63"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1102].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F7-3001",
+      "finding_id": "F7",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "CA",
+      "class_code": "8742",
+      "exposure_change": -19199.88,
+      "premium_change": -161.54,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Executive officer payroll limits",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "officers[3001].title",
+          "raw": "President",
+          "value": "President",
+          "source": {
+            "source_class": "underwriting_system",
+            "system_file": "systems/underwriting.json",
+            "record_id": "SUB"
+          }
+        },
+        {
+          "field": "officers[3001].election",
+          "raw": "included",
+          "value": "included",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "officers[3001].entity_type",
+          "raw": "corporation",
+          "value": "corporation",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "weeks worked in period: 52.14",
+          "result": "passed"
+        },
+        {
+          "check": "officer election on file",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-1101",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5140",
+      "exposure_change": 5681.5,
+      "premium_change": 39.75,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1101].class_assignments[0]",
+          "raw": null,
+          "value": "5140",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D6"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1101].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D6"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1101].division_support.records_by_class",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The task time report gives the worker's hours by class code for each quarter",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "127.50",
+                "page": 1,
+                "box": [
+                  301.9,
+                  92.6,
+                  327.3,
+                  103.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.1,
+                  91.2,
+                  417.3,
+                  101.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "42.50",
+                "page": 1,
+                "box": [
+                  486.5,
+                  89.7,
+                  507.3,
+                  100.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "351.00",
+                "page": 1,
+                "box": [
+                  302.1,
+                  105.6,
+                  327.5,
+                  116.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.3,
+                  104.2,
+                  417.5,
+                  114.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "117.00",
+                "page": 1,
+                "box": [
+                  482.1,
+                  102.7,
+                  507.5,
+                  113.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "418.50",
+                "page": 1,
+                "box": [
+                  302.3,
+                  118.6,
+                  327.7,
+                  129.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.5,
+                  117.2,
+                  417.7,
+                  127.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "139.50",
+                "page": 1,
+                "box": [
+                  482.3,
+                  115.7,
+                  507.7,
+                  126.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "366.75",
+                "page": 1,
+                "box": [
+                  302.6,
+                  131.6,
+                  327.9,
+                  142.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.7,
+                  130.2,
+                  417.9,
+                  140.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "122.25",
+                "page": 1,
+                "box": [
+                  482.5,
+                  128.7,
+                  507.9,
+                  139.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "307.50",
+                "page": 1,
+                "box": [
+                  302.8,
+                  144.6,
+                  328.1,
+                  155.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.0,
+                  143.2,
+                  418.1,
+                  153.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "102.50",
+                "page": 1,
+                "box": [
+                  482.7,
+                  141.7,
+                  508.1,
+                  152.1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "regular hourly wage verified against the 36.00 threshold",
+          "result": "passed"
+        },
+        {
+          "check": "time records by task",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F4-1102",
+      "finding_id": "F4",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5140",
+      "exposure_change": 34298.4,
+      "premium_change": 239.94,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1102].class_assignments[0]",
+          "raw": null,
+          "value": "5140",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D7"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1102].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D7"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1102].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "regular hourly wage verified against the 36.00 threshold",
+          "result": "passed"
+        },
+        {
+          "check": "time records by task searched",
+          "result": "failed",
+          "note": "No records divide hours between wiring and cabling"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "workers[1102].division_support.records_by_class",
+          "who_supplies": "insured"
+        }
+      ]
+    },
+    {
+      "instance_id": "F3-1103",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "CA",
+      "class_code": "5195",
+      "exposure_change": 6254.2,
+      "premium_change": -43.75,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1103].class_assignments[0]",
+          "raw": null,
+          "value": "5140",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D8"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1103].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D8"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1103].division_support.records_by_class",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The task time report gives the worker's hours by class code for each quarter",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "98.80",
+                "page": 1,
+                "box": [
+                  307.6,
+                  157.6,
+                  328.3,
+                  167.9
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.2,
+                  156.2,
+                  418.3,
+                  166.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "53.20",
+                "page": 1,
+                "box": [
+                  487.5,
+                  154.7,
+                  508.3,
+                  165.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "327.60",
+                "page": 1,
+                "box": [
+                  303.2,
+                  170.6,
+                  328.5,
+                  181.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.4,
+                  169.2,
+                  418.5,
+                  179.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "176.40",
+                "page": 1,
+                "box": [
+                  483.2,
+                  167.7,
+                  508.5,
+                  178.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "369.85",
+                "page": 1,
+                "box": [
+                  303.4,
+                  183.6,
+                  328.7,
+                  194.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.6,
+                  182.2,
+                  418.7,
+                  192.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "199.15",
+                "page": 1,
+                "box": [
+                  483.4,
+                  180.7,
+                  508.7,
+                  191.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "312.65",
+                "page": 1,
+                "box": [
+                  303.6,
+                  196.6,
+                  329.0,
+                  207.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.8,
+                  195.2,
+                  418.9,
+                  205.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "168.35",
+                "page": 1,
+                "box": [
+                  483.6,
+                  193.7,
+                  508.9,
+                  204.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "287.30",
+                "page": 1,
+                "box": [
+                  303.8,
+                  209.6,
+                  329.2,
+                  220.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  403.0,
+                  208.2,
+                  419.2,
+                  218.4
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "154.70",
+                "page": 1,
+                "box": [
+                  483.8,
+                  206.7,
+                  509.1,
+                  217.1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "regular hourly wage verified against the 36.00 threshold",
+          "result": "passed"
+        },
+        {
+          "check": "time records by task",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F4-1105",
+      "finding_id": "F4",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5140",
+      "exposure_change": 35460.0,
+      "premium_change": 248.06,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1105].class_assignments[0]",
+          "raw": null,
+          "value": "5140",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D10"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1105].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D10"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1105].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "regular hourly wage verified against the 36.00 threshold",
+          "result": "passed"
+        },
+        {
+          "check": "time records by task searched",
+          "result": "failed",
+          "note": "No records divide hours between wiring and cabling"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "workers[1105].division_support.records_by_class",
+          "who_supplies": "insured"
+        }
+      ]
+    },
+    {
+      "instance_id": "F3-1201",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5190",
+      "exposure_change": 6021.1,
+      "premium_change": 336.97,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1201].class_assignments[0]",
+          "raw": null,
+          "value": "5190",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D11"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1201].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D11"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1201].division_support.records_by_class",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The task time report gives the worker's hours by class code for each quarter",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.3,
+                  287.6,
+                  330.4,
+                  297.9
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "132.80",
+                "page": 1,
+                "box": [
+                  395.1,
+                  286.1,
+                  420.4,
+                  296.6
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "33.20",
+                "page": 1,
+                "box": [
+                  489.6,
+                  284.7,
+                  510.4,
+                  295.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.5,
+                  300.6,
+                  330.6,
+                  310.9
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "376.80",
+                "page": 1,
+                "box": [
+                  395.3,
+                  299.1,
+                  420.6,
+                  309.6
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "94.20",
+                "page": 1,
+                "box": [
+                  489.8,
+                  297.7,
+                  510.6,
+                  308.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.7,
+                  313.6,
+                  330.8,
+                  323.8
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "429.60",
+                "page": 1,
+                "box": [
+                  395.5,
+                  312.1,
+                  420.8,
+                  322.5
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "107.40",
+                "page": 1,
+                "box": [
+                  485.5,
+                  310.7,
+                  510.8,
+                  321.1
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.9,
+                  326.6,
+                  331.0,
+                  336.8
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "376.80",
+                "page": 1,
+                "box": [
+                  395.7,
+                  325.1,
+                  421.0,
+                  335.5
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "94.20",
+                "page": 1,
+                "box": [
+                  490.3,
+                  323.7,
+                  511.0,
+                  334.0
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  315.1,
+                  339.6,
+                  331.3,
+                  349.8
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "331.20",
+                "page": 1,
+                "box": [
+                  395.9,
+                  338.1,
+                  421.2,
+                  348.5
+                ]
+              },
+              {
+                "document_id": "D012",
+                "raw": "82.80",
+                "page": 1,
+                "box": [
+                  490.5,
+                  336.7,
+                  511.2,
+                  347.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "time records by task",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F4-1202",
+      "finding_id": "F4",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5190",
+      "exposure_change": 18432.0,
+      "premium_change": 1031.55,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1202].class_assignments[0]",
+          "raw": null,
+          "value": "5190",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D12"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1202].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D12"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1202].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "time records by task searched",
+          "result": "failed",
+          "note": "No records divide hours between wiring and cabling"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "workers[1202].division_support.records_by_class",
+          "who_supplies": "insured"
+        }
+      ]
+    },
+    {
+      "instance_id": "F4-1203",
+      "finding_id": "F4",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "CA",
+      "class_code": "5190",
+      "exposure_change": 20786.7,
+      "premium_change": 1163.33,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Division of payroll",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1203].class_assignments[0]",
+          "raw": null,
+          "value": "5190",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D13"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1203].class_assignments[1]",
+          "raw": null,
+          "value": "5195",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D13"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1203].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "time records by task searched",
+          "result": "failed",
+          "note": "No records divide hours between wiring and cabling"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "workers[1203].division_support.records_by_class",
+          "who_supplies": "insured"
+        }
+      ]
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "CA",
+      "class_code": "5140",
+      "basis": "payroll",
+      "estimated": 390000.0,
+      "audited": 475046.05,
+      "difference": 85046.05,
+      "computed_from": [
+        "workers of named insureds in CA class 5140, check dates 2025-09-01 to 2026-08-31"
+      ]
+    },
+    {
+      "state": "CA",
+      "class_code": "5190",
+      "basis": "payroll",
+      "estimated": 135000.0,
+      "audited": 178897.8,
+      "difference": 43897.8,
+      "computed_from": [
+        "workers of named insureds in CA class 5190, check dates 2025-09-01 to 2026-08-31"
+      ]
+    },
+    {
+      "state": "CA",
+      "class_code": "5195",
+      "basis": "payroll",
+      "estimated": 300000.0,
+      "audited": 190838.65,
+      "difference": -109161.35,
+      "computed_from": [
+        "workers of named insureds in CA class 5195, check dates 2025-09-01 to 2026-08-31"
+      ]
+    },
+    {
+      "state": "CA",
+      "class_code": "8742",
+      "basis": "payroll",
+      "estimated": 270000.0,
+      "audited": 257799.96,
+      "difference": -12200.04,
+      "computed_from": [
+        "workers of named insureds in CA class 8742, check dates 2025-09-01 to 2026-08-31"
+      ]
+    },
+    {
+      "state": "CA",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 120000.0,
+      "audited": 122079.88,
+      "difference": 2079.88,
+      "computed_from": [
+        "workers of named insureds in CA class 8810, check dates 2025-09-01 to 2026-08-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "CA",
+        "input": 1224662.34,
+        "output": 53178.83,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "CA",
+          "edition_effective_date": "2025-09-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "CA",
+        "input": 53178.83,
+        "factor": 1.04,
+        "output": 55305.98,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "CA",
+          "edition_effective_date": "2025-09-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "CA",
+        "output": 55305.98
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "CA",
+        "input": 55305.98,
+        "output": 51183.14,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "CA",
+          "edition_effective_date": "2025-09-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "CA",
+        "input": 51183.14,
+        "output": 51183.14,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "CA",
+          "edition_effective_date": "2025-09-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "CA",
+        "input": 51183.14,
+        "output": 51183.14,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "CA",
+          "edition_effective_date": "2025-09-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "CA",
+        "input": 51183.14,
+        "output": 51183.14,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "CA",
+          "edition_effective_date": "2025-09-01"
+        }
+      }
+    ],
+    "standard_premium": 55305.98,
+    "final_premium": 51183.14,
+    "deposit": 47423.13,
+    "interim_billed": 0.0,
+    "adjustment": 3760.01,
+    "reconciliation": {
+      "estimated_premium": 47423.13,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -928.29,
+          "running_total": 46494.84
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F7-3001",
+          "description": "Executive officer payroll limits",
+          "amount": -161.54,
+          "running_total": 46333.3
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F3-1101",
+          "description": "Division of payroll",
+          "amount": 39.74,
+          "running_total": 46373.04
+        },
+        {
+          "order": 4,
+          "kind": "finding",
+          "ref": "F4-1102",
+          "description": "Division of payroll",
+          "amount": 239.94,
+          "running_total": 46612.98
+        },
+        {
+          "order": 5,
+          "kind": "finding",
+          "ref": "F3-1103",
+          "description": "Division of payroll",
+          "amount": -43.75,
+          "running_total": 46569.23
+        },
+        {
+          "order": 6,
+          "kind": "finding",
+          "ref": "F4-1105",
+          "description": "Division of payroll",
+          "amount": 248.07,
+          "running_total": 46817.3
+        },
+        {
+          "order": 7,
+          "kind": "finding",
+          "ref": "F3-1201",
+          "description": "Division of payroll",
+          "amount": 336.97,
+          "running_total": 47154.27
+        },
+        {
+          "order": 8,
+          "kind": "finding",
+          "ref": "F4-1202",
+          "description": "Division of payroll",
+          "amount": 1031.56,
+          "running_total": 48185.83
+        },
+        {
+          "order": 9,
+          "kind": "finding",
+          "ref": "F4-1203",
+          "description": "Division of payroll",
+          "amount": 1163.33,
+          "running_total": 49349.16
+        },
+        {
+          "order": 10,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": 1833.98,
+          "running_total": 51183.14
+        }
+      ],
+      "final_premium": 51183.14,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [
+      {
+        "claim_id": "CA-26-11408",
+        "matched_worker_id": "1201",
+        "matched": true
+      }
+    ],
+    "rule_editions": [
+      {
+        "state": "CA",
+        "bureau": "WCIRB-CA",
+        "edition_effective_date": "2025-09-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 345832.79,
+        "amount_b": 345832.79,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 333963.59,
+        "amount_b": 345832.79,
+        "difference": -11869.2,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 288055.57,
+        "amount_b": 288055.57,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 278133.12,
+        "amount_b": 288055.57,
+        "difference": -9922.45,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 335411.29,
+        "amount_b": 335411.29,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 323854.69,
+        "amount_b": 335411.29,
+        "difference": -11556.6,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 290647.32,
+        "amount_b": 290647.32,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 280647.14,
+        "amount_b": 290647.32,
+        "difference": -10000.18,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q3",
+        "amount_a": 346790.29,
+        "amount_b": 346790.29,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q3",
+        "amount_a": 334892.34,
+        "amount_b": 346790.29,
+        "difference": -11897.95,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "CA",
+        "amount": 1224662.34,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "CA",
+        "class_code": "5140"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D005"
+      ],
+      "fields": [
+        "sources.payroll[form_941 E1 2026-Q2]"
+      ],
+      "description": "The 941 for the second quarter of 2026 was not sent. The register and the DE 9C cover the quarter",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 7,
+      "kind": "missing",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[1202].overtime",
+        "workers[1203].overtime"
+      ],
+      "description": "The register shows overtime for apprentices Jordan Pruitt and Marisol Ochoa inside regular pay. The payroll report excludes their overtime premium, which needs overtime shown by employee",
+      "resolution": "requested_record",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 4,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The payroll report puts all electricians in 5190. In California 5190 is the low wage class. Journeymen paid 36.00 an hour or more take 5140",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The payroll report places 30 percent of every electrician in 5195. Time records by task support a split for four of the eight",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ5",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D019"
+      ],
+      "fields": [
+        "workers[1203]"
+      ],
+      "description": "The pay rate list shows apprentice Marisol Ochoa at 27.50, her rate before her last step increase. The register pays her 31.00 throughout the policy year. Both rates are below 36.00, so her class is unchanged",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [
+    {
+      "record_type": "payroll_register",
+      "reason": "The register shows overtime for apprentices Jordan Pruitt and Marisol Ochoa inside regular pay. The payroll report excludes their overtime premium, which needs overtime shown by employee",
+      "settles": [
+        "DQ2"
+      ]
+    }
+  ],
+  "what_would_change": [],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-CA-5140",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-CA-5190",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-CA-5195",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[2].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-CA-8742",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[4].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-CA-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[3].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[1101].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1101].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1102].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1102].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F7-3001",
+        "fields": [
+          {
+            "field": "officers[3001].title",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "officers[3001].election",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "officers[3001].entity_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-1101",
+        "fields": [
+          {
+            "field": "workers[1101].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1101].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1101].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F4-1102",
+        "fields": [
+          {
+            "field": "workers[1102].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1102].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1102].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-1103",
+        "fields": [
+          {
+            "field": "workers[1103].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1103].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1103].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F4-1105",
+        "fields": [
+          {
+            "field": "workers[1105].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1105].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1105].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-1201",
+        "fields": [
+          {
+            "field": "workers[1201].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1201].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1201].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F4-1202",
+        "fields": [
+          {
+            "field": "workers[1202].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1202].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1202].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F4-1203",
+        "fields": [
+          {
+            "field": "workers[1203].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1203].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1203].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "CA",
+      "class_code": "5140",
+      "basis": "payroll",
+      "amount": 475046.05
+    },
+    {
+      "state": "CA",
+      "class_code": "5190",
+      "basis": "payroll",
+      "amount": 178897.8
+    },
+    {
+      "state": "CA",
+      "class_code": "5195",
+      "basis": "payroll",
+      "amount": 190838.65
+    },
+    {
+      "state": "CA",
+      "class_code": "8742",
+      "basis": "payroll",
+      "amount": 257799.96
+    },
+    {
+      "state": "CA",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 122079.88
+    }
+  ]
+}

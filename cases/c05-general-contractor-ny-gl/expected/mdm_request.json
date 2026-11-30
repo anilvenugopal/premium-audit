@@ -1,0 +1,304 @@
+{
+ "request_id": "REQ-AUD-2026-000611",
+ "case_id": "AUD-2026-000611",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "GL",
+ "policy_period": {
+  "from": "2025-06-01",
+  "to": "2026-06-01"
+ },
+ "states": [
+  "NY"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Hudson Ridge Builders, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Hudson Ridge Builders",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "19-5648665",
+   "addresses": [
+    {
+     "street": "44 Mamaroneck Avenue, Suite 300",
+     "city": "White Plains",
+     "state": "NY",
+     "zip": "10601",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Gregory Haines",
+     "title": "President",
+     "evidence": "officers[0].name",
+     "addresses": [
+      {
+       "street": "44 Mamaroneck Avenue, Suite 300",
+       "city": "White Plains",
+       "state": "NY",
+       "zip": "10601",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-06-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Hudson Ridge Builders, Inc.",
+     "fein": "19-5648665",
+     "street": "44 Mamaroneck Avenue, Suite 300"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Lakeview Electric Corp",
+     "type": "legal",
+     "evidence": "subcontractors[0].legal_name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "220 Saw Mill River Road",
+     "city": "Yonkers",
+     "state": "NY",
+     "zip": "10701",
+     "use": "street",
+     "evidence": "subcontractors[0].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P3",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Pinnacle Mechanical LLC",
+     "type": "legal",
+     "evidence": "subcontractors[1].legal_name"
+    }
+   ],
+   "fein": "82-4417093",
+   "addresses": [
+    {
+     "street": "61 Lafayette Avenue",
+     "city": "White Plains",
+     "state": "NY",
+     "zip": "10603",
+     "use": "street",
+     "evidence": "subcontractors[1].addresses[0].address"
+    },
+    {
+     "street": "61 Lafayette Avenue",
+     "city": "White Plains",
+     "state": "NY",
+     "zip": "10603",
+     "use": "street",
+     "evidence": "subcontractors[1].addresses[1].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P4",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Concord Masonry Inc",
+     "type": "legal",
+     "evidence": "subcontractors[2].legal_name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "9 Rockledge Road",
+     "city": "Hartsdale",
+     "state": "NY",
+     "zip": "10530",
+     "use": "street",
+     "evidence": "subcontractors[2].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P5",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Westchester Drywall Systems LLC",
+     "type": "legal",
+     "evidence": "subcontractors[3].legal_name"
+    }
+   ],
+   "fein": "86-3092215",
+   "addresses": [
+    {
+     "street": "17 Tarrytown Road",
+     "city": "Elmsford",
+     "state": "NY",
+     "zip": "10523",
+     "use": "street",
+     "evidence": "subcontractors[3].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Kevin Dwyer",
+     "title": "Member",
+     "evidence": "records.other_parties[0].name"
+    }
+   ]
+  },
+  {
+   "party_id": "P6",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Northside Painting & Decorating LLC",
+     "type": "legal",
+     "evidence": "subcontractors[4].legal_name"
+    }
+   ],
+   "fein": "85-1170642",
+   "addresses": [
+    {
+     "street": "1180 Central Park Avenue",
+     "city": "Scarsdale",
+     "state": "NY",
+     "zip": "10583",
+     "use": "street",
+     "evidence": "subcontractors[4].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P7",
+   "kind": "organization",
+   "roles": [
+    "certificate_insured"
+   ],
+   "names": [
+    {
+     "name": "Northside Painting Corp.",
+     "type": "legal",
+     "evidence": "subcontractors[4].coverage[0].insured_name_on_certificate"
+    }
+   ]
+  },
+  {
+   "party_id": "P8",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Rye Glass & Door Co",
+     "type": "legal",
+     "evidence": "subcontractors[5].legal_name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "41 Purchase Street",
+     "city": "Rye",
+     "state": "NY",
+     "zip": "10580",
+     "use": "street",
+     "evidence": "subcontractors[5].addresses[0].address"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[0].payments"
+  },
+  {
+   "from": "P3",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[1].payments"
+  },
+  {
+   "from": "P4",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[2].payments"
+  },
+  {
+   "from": "P5",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[3].payments"
+  },
+  {
+   "from": "P6",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[4].payments"
+  },
+  {
+   "from": "P7",
+   "to": "P6",
+   "type": "named_on_certificate_for",
+   "declared": true,
+   "evidence": "subcontractors[4].coverage[0]"
+  },
+  {
+   "from": "P8",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[5].payments"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "table": "gl_carrier_rules",
+  "description": "Carrier rules for general liability audits",
+  "file": "data/gl_carrier_rules.csv",
+  "grain": "one row per carrier and rule",
+  "key": [
+    "carrier",
+    "rule_id"
+  ],
+  "effective_dated": false,
+  "columns": [
+    {
+      "name": "carrier",
+      "type": "string",
+      "required": true,
+      "description": "Carrier name",
+      "code_list": "carrier"
+    },
+    {
+      "name": "rule_id",
+      "type": "enum",
+      "required": true,
+      "description": "Rule",
+      "code_list": "gl_rule"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "Rule value"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "Carrier general liability manual"
+}

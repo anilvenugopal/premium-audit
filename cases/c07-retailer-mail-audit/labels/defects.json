@@ -1,0 +1,48 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ1",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D005"
+      ],
+      "fields": [
+        "sources.sales[2025-Q3]"
+      ],
+      "description": "The sales tax return for the third quarter of 2025 was not sent",
+      "resolution": "requested_record",
+      "affects_premium": false,
+      "record_type": "sales_tax_return"
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D006"
+      ],
+      "fields": [
+        "sources.sales[2025-Q4]"
+      ],
+      "description": "The sales tax return for the fourth quarter of 2025 was not sent",
+      "resolution": "requested_record",
+      "affects_premium": false,
+      "record_type": "sales_tax_return"
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "gl.basis_amounts"
+      ],
+      "description": "The sales on the audit report include sales tax collected. Gross sales for this class exclude sales tax",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    }
+  ]
+}

@@ -1,0 +1,1128 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000452",
+    "engagement_id": "ENG-2026-000231",
+    "policy_number": "WC-PA-552091",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-05-29T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_return_premium",
+    "reason_code": "pennsylvania_tips_and_officer_limit",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-PA-0897",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "PA",
+      "class_code": "0897",
+      "exposure_change": -44199.5,
+      "premium_change": -673.11,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "PA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "210000",
+          "value": 210000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-PA-0899",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "PA",
+      "class_code": "0899",
+      "exposure_change": -28957.42,
+      "premium_change": -522.45,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "PA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "620000",
+          "value": 620000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-TIPS",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "up",
+      "exposure_change": 38306.56,
+      "premium_change": 628.23,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, tips up to the federal minimum wage",
+        "state": "PA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[130].pay_components[2].amount",
+          "raw": null,
+          "value": 6468.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "840.00",
+                "sheet": "Payroll Register",
+                "cell": "L15"
+              },
+              {
+                "document_id": "D012",
+                "raw": "1,008.00",
+                "sheet": "Payroll Register",
+                "cell": "L40"
+              },
+              {
+                "document_id": "D012",
+                "raw": "924.00",
+                "sheet": "Payroll Register",
+                "cell": "L65"
+              },
+              {
+                "document_id": "D012",
+                "raw": "840.00",
+                "sheet": "Payroll Register",
+                "cell": "L90"
+              },
+              {
+                "document_id": "D012",
+                "raw": "1,008.00",
+                "sheet": "Payroll Register",
+                "cell": "L115"
+              },
+              {
+                "document_id": "D012",
+                "raw": "924.00",
+                "sheet": "Payroll Register",
+                "cell": "L140"
+              },
+              {
+                "document_id": "D012",
+                "raw": "924.00",
+                "sheet": "Payroll Register",
+                "cell": "L165"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[131].pay_components[2].amount",
+          "raw": null,
+          "value": 6776.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "968.00",
+                "sheet": "Payroll Register",
+                "cell": "L16"
+              },
+              {
+                "document_id": "D012",
+                "raw": "968.00",
+                "sheet": "Payroll Register",
+                "cell": "L41"
+              },
+              {
+                "document_id": "D012",
+                "raw": "968.00",
+                "sheet": "Payroll Register",
+                "cell": "L66"
+              },
+              {
+                "document_id": "D012",
+                "raw": "1,056.00",
+                "sheet": "Payroll Register",
+                "cell": "L91"
+              },
+              {
+                "document_id": "D012",
+                "raw": "880.00",
+                "sheet": "Payroll Register",
+                "cell": "L116"
+              },
+              {
+                "document_id": "D012",
+                "raw": "880.00",
+                "sheet": "Payroll Register",
+                "cell": "L141"
+              },
+              {
+                "document_id": "D012",
+                "raw": "1,056.00",
+                "sheet": "Payroll Register",
+                "cell": "L166"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[132].pay_components[2].amount",
+          "raw": null,
+          "value": 6900.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "1,104.00",
+                "sheet": "Payroll Register",
+                "cell": "L17"
+              },
+              {
+                "document_id": "D012",
+                "raw": "1,104.00",
+                "sheet": "Payroll Register",
+                "cell": "L42"
+              },
+              {
+                "document_id": "D012",
+                "raw": "920.00",
+                "sheet": "Payroll Register",
+                "cell": "L67"
+              },
+              {
+                "document_id": "D012",
+                "raw": "920.00",
+                "sheet": "Payroll Register",
+                "cell": "L92"
+              },
+              {
+                "document_id": "D012",
+                "raw": "1,012.00",
+                "sheet": "Payroll Register",
+                "cell": "L117"
+              },
+              {
+                "document_id": "D012",
+                "raw": "920.00",
+                "sheet": "Payroll Register",
+                "cell": "L142"
+              },
+              {
+                "document_id": "D012",
+                "raw": "920.00",
+                "sheet": "Payroll Register",
+                "cell": "L167"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "tipped hours and cash wage by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F7-101",
+      "finding_id": "F7",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "PA",
+      "class_code": "0899",
+      "exposure_change": -38857.22,
+      "premium_change": -637.26,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Executive officer payroll limits",
+        "state": "PA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "officers[101].title",
+          "raw": "President",
+          "value": "President",
+          "source": {
+            "source_class": "document",
+            "document_id": "D019",
+            "page": 1,
+            "box": [
+              220,
+              237,
+              258.1,
+              248
+            ]
+          }
+        },
+        {
+          "field": "officers[101].election",
+          "raw": "included",
+          "value": "included",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "officers[101].entity_type",
+          "raw": "corporation",
+          "value": "corporation",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "weeks worked in period: 52.14",
+          "result": "passed"
+        },
+        {
+          "check": "officer election on file",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "PA",
+      "class_code": "0897",
+      "basis": "payroll",
+      "estimated": 210000.0,
+      "audited": 165800.5,
+      "difference": -44199.5,
+      "computed_from": [
+        "workers of named insureds in PA class 0897, check dates 2025-04-01 to 2026-03-31"
+      ]
+    },
+    {
+      "state": "PA",
+      "class_code": "0899",
+      "basis": "payroll",
+      "estimated": 620000.0,
+      "audited": 591042.58,
+      "difference": -28957.42,
+      "computed_from": [
+        "workers of named insureds in PA class 0899, check dates 2025-04-01 to 2026-03-31"
+      ]
+    },
+    {
+      "state": "PA",
+      "class_code": "0953",
+      "basis": "payroll",
+      "estimated": 52000.0,
+      "audited": 52000.0,
+      "difference": 0.0,
+      "computed_from": [
+        "workers of named insureds in PA class 0953, check dates 2025-04-01 to 2026-03-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "PA",
+        "input": 808843.08,
+        "output": 13705.66,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "PA",
+          "edition_effective_date": "2025-04-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "PA",
+        "input": 13705.66,
+        "factor": 0.97,
+        "output": 13294.49,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "PA",
+          "edition_effective_date": "2025-04-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "PA",
+        "output": 13294.49
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "PA",
+        "input": 13294.49,
+        "output": 12994.69,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "PA",
+          "edition_effective_date": "2025-04-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "PA",
+        "input": 12994.69,
+        "output": 13154.69,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "PA",
+          "edition_effective_date": "2025-04-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "PA",
+        "input": 13154.69,
+        "output": 13154.69,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "PA",
+          "edition_effective_date": "2025-04-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "PA",
+        "input": 13154.69,
+        "output": 13154.69,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "PA",
+          "edition_effective_date": "2025-04-01"
+        }
+      }
+    ],
+    "standard_premium": 13294.49,
+    "final_premium": 13154.69,
+    "deposit": 14241.46,
+    "interim_billed": 0.0,
+    "adjustment": -1086.77,
+    "reconciliation": {
+      "estimated_premium": 14241.46,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-TIPS",
+          "description": "Payroll rule, tips up to the federal minimum wage",
+          "amount": 628.23,
+          "running_total": 14869.69
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F7-101",
+          "description": "Executive officer payroll limits",
+          "amount": -637.26,
+          "running_total": 14232.43
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": -1077.74,
+          "running_total": 13154.69
+        }
+      ],
+      "final_premium": 13154.69,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [
+      {
+        "claim_id": "PA-25-71834",
+        "matched_worker_id": "112",
+        "matched": true
+      }
+    ],
+    "rule_editions": [
+      {
+        "state": "PA",
+        "bureau": "PCRB-PA",
+        "edition_effective_date": "2025-04-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 275518.65,
+        "amount_b": 220177.05,
+        "difference": 55341.6,
+        "explained": true,
+        "explanation": "Line 5c includes tips reported by employees, which are not paid through payroll"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 270510.99,
+        "amount_b": 275518.65,
+        "difference": -5007.66,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 237924.06,
+        "amount_b": 189599.66,
+        "difference": 48324.4,
+        "explained": true,
+        "explanation": "Line 5c includes tips reported by employees, which are not paid through payroll"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 233631.78,
+        "amount_b": 237924.06,
+        "difference": -4292.28,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 279424.43,
+        "amount_b": 221704.43,
+        "difference": 57720.0,
+        "explained": true,
+        "explanation": "Line 5c includes tips reported by employees, which are not paid through payroll"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 274416.77,
+        "amount_b": 279424.43,
+        "difference": -5007.66,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 235062.64,
+        "amount_b": 186312.24,
+        "difference": 48750.4,
+        "explained": true,
+        "explanation": "Line 5c includes tips reported by employees, which are not paid through payroll"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 230770.36,
+        "amount_b": 235062.64,
+        "difference": -4292.28,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 268953.01,
+        "amount_b": 211777.41,
+        "difference": 57175.6,
+        "explained": true,
+        "explanation": "Line 5c includes tips reported by employees, which are not paid through payroll"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 263945.35,
+        "amount_b": 268953.01,
+        "difference": -5007.66,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 76430.36,
+        "amount_b": 60193.56,
+        "difference": 16236.8,
+        "explained": true,
+        "explanation": "Line 5c includes tips reported by employees, which are not paid through payroll"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 74999.6,
+        "amount_b": 76430.36,
+        "difference": -1430.76,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "PA",
+        "amount": 808843.08,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "PA",
+        "class_code": "0899"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ2",
+      "rule": 5,
+      "kind": "quality",
+      "documents": [
+        "D004"
+      ],
+      "fields": [
+        "records.entities_in_records"
+      ],
+      "description": "The third quarter 941 shows a shortened company name. The employer identification number matches the named insured",
+      "resolution": "corrected_value",
+      "affects_premium": false,
+      "resolved_value": "Copper Kettle West Chester, Inc."
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D010",
+        "D023"
+      ],
+      "fields": [
+        "sources.payroll"
+      ],
+      "description": "The fourth quarter 2025 wage report arrived twice: in the scanned set and by fax from the payroll service",
+      "resolution": "counted_once",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 4,
+      "kind": "conflicting",
+      "documents": [
+        "D017"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The insured payroll report uses NCCI codes 9082, 9083 and 8810. Pennsylvania codes are 0899, 0897 and 0953",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 3,
+      "kind": "quality",
+      "documents": [
+        "D016"
+      ],
+      "fields": [
+        "policy.estimated_exposure"
+      ],
+      "description": "The agent estimate uses loss costs effective 04/01/2024. The policy takes the edition effective 04/01/2025",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ5",
+      "rule": 12,
+      "kind": "conflicting",
+      "documents": [
+        "D017"
+      ],
+      "fields": [
+        "prior_audit"
+      ],
+      "description": "The prior audit placed counter staff in 0899. Current records place them at the counter location, which takes 0897",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ6",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D017"
+      ],
+      "fields": [
+        "sources.payroll",
+        "officers"
+      ],
+      "description": "The payroll report leaves out the tip credit and reports the President at full salary",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ7",
+      "rule": 18,
+      "kind": "quality",
+      "documents": [
+        "D022"
+      ],
+      "fields": [
+        "workers[*].pay_components"
+      ],
+      "description": "The fourth-quarter rows of the tip credit report repeat the third quarter's hours, credit and tips. The register gives each server's fourth-quarter hours and tips",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-PA-0897",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-PA-0899",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-TIPS",
+        "fields": [
+          {
+            "field": "workers[130].pay_components[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[131].pay_components[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[132].pay_components[2].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F7-101",
+        "fields": [
+          {
+            "field": "officers[101].title",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "officers[101].election",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "officers[101].entity_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "PA",
+      "class_code": "0897",
+      "basis": "payroll",
+      "amount": 165800.5
+    },
+    {
+      "state": "PA",
+      "class_code": "0899",
+      "basis": "payroll",
+      "amount": 591042.58
+    },
+    {
+      "state": "PA",
+      "class_code": "0953",
+      "basis": "payroll",
+      "amount": 52000.0
+    }
+  ]
+}

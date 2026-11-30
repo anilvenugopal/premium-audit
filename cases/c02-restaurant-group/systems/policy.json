@@ -1,0 +1,79 @@
+{
+  "account": {
+    "name": "Copper Kettle Hospitality, Inc.",
+    "producer": "Volunteer State Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-TN-883104",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Copper Kettle Hospitality, Inc.",
+            "fein": "18-7586408",
+            "address": "1408 Division Street",
+            "city": "Nashville, TN 37203"
+          }
+        ],
+        "states_3a": [
+          "TN"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "TN",
+            "city": "Nashville"
+          },
+          {
+            "location_id": "L2",
+            "state": "TN",
+            "city": "Nashville"
+          }
+        ],
+        "classes": [
+          {
+            "state": "TN",
+            "class_code": "9082",
+            "basis": "payroll",
+            "estimated_exposure": "620000",
+            "rate": "1.06"
+          },
+          {
+            "state": "TN",
+            "class_code": "9083",
+            "basis": "payroll",
+            "estimated_exposure": "210000",
+            "rate": "0.85"
+          },
+          {
+            "state": "TN",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "52000",
+            "rate": "0.11"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "TN",
+            "experience_mod": "0.97",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

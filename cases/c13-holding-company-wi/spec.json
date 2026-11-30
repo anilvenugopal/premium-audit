@@ -1,0 +1,1172 @@
+{
+ "case": "W13",
+ "folder": "c13-holding-company-wi",
+ "seed": 5313,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0024:legal_name}}",
+ "policy": {
+  "number": "WC-WI-5507219",
+  "effective": "2024-10-01",
+  "expiration": "2025-10-01",
+  "primary_state": "WI",
+  "states_3a": [
+   "WI"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.94",
+  "named_insureds": [
+   "E1",
+   {
+    "id": "E2",
+    "from": "2025-05-01"
+   }
+  ],
+  "estimates": [
+   {
+    "state": "WI",
+    "class_code": "3632",
+    "amount": "610000"
+   },
+   {
+    "state": "WI",
+    "class_code": "8810",
+    "amount": "302000"
+   },
+   {
+    "state": "WI",
+    "class_code": "8742",
+    "amount": "90000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "PSC WC 11 02",
+    "title": "Policy Change Endorsement",
+    "effective_date": "2025-05-01",
+    "change_type": "named_insured",
+    "detail": "Adds {{ORG-0018:legal_name}} as a named insured"
+   }
+  ]
+ },
+ "acquisition": {
+  "E2": "03/03/2025"
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0017:legal_name}}",
+   "trade": "{{ORG-0017:names.1}}",
+   "address": "{{ORG-0017:street.street}}",
+   "city": "{{ORG-0017:street.csz}}",
+   "state": "WI",
+   "ui_account": "018-447210",
+   "area_code": 414,
+   "signer": "{{PER-0006:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0008:legal_name}}",
+   "ein": "{{ORG-0017:fein}}",
+   "phone": "{{ORG-0017:phone}}"
+  },
+  {
+   "id": "E2",
+   "name": "{{ORG-0018:legal_name}}",
+   "trade": "{{ORG-0018:names.1}}",
+   "address": "{{ORG-0018:street.street}}",
+   "city": "{{ORG-0018:street.csz}}",
+   "state": "WI",
+   "ui_account": "019-882305",
+   "area_code": 262,
+   "signer": "{{PER-0006:legal_name}}",
+   "signer_title": "Manager",
+   "preparer": "{{PER-0009:legal_name}}",
+   "ein": "{{ORG-0018:fein}}",
+   "phone": "{{ORG-0018:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "WI",
+   "city": "Milwaukee"
+  },
+  {
+   "location_id": "L2",
+   "state": "WI",
+   "city": "Elm Grove"
+  }
+ ],
+ "state_forms": {
+  "WI": {
+   "agency": "WISCONSIN DEPARTMENT OF WORKFORCE DEVELOPMENT",
+   "title": "QUARTERLY CONTRIBUTION REPORT - EMPLOYEE WAGES",
+   "taxable_wage_base": 14000,
+   "rate": 3.05
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Brian Kessler",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 27.5,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "947-49-3517"
+  },
+  {
+   "id": "101",
+   "name": "Tom Schultz",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 26.0,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "939-42-8949"
+  },
+  {
+   "id": "102",
+   "name": "Gina Novotny",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 25.5,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "950-44-9427"
+  },
+  {
+   "id": "103",
+   "name": "Jake Wendorf",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "983-49-7702"
+  },
+  {
+   "id": "104",
+   "name": "Ray Pfeiffer",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.5,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "993-40-1126"
+  },
+  {
+   "id": "105",
+   "name": "Luis Ocampo",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 23.0,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "980-46-5085"
+  },
+  {
+   "id": "106",
+   "name": "Cory Brandt",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 22.5,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "963-42-8688"
+  },
+  {
+   "id": "107",
+   "name": "Neil Haas",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "943-45-3521"
+  },
+  {
+   "id": "108",
+   "name": "Shawn Ziegler",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "979-42-8258"
+  },
+  {
+   "id": "109",
+   "name": "Paul Mertz",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 21.0,
+   "state": "WI",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "982-46-3561"
+  },
+  {
+   "id": "200",
+   "name": "{{PER-0008:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 62000,
+   "state": "WI",
+   "location": "L1",
+   "title": "Controller",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "927-42-2107"
+  },
+  {
+   "id": "201",
+   "name": "Diane Ruiz",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 48000,
+   "state": "WI",
+   "location": "L1",
+   "title": "Office Coordinator",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "964-40-7641"
+  },
+  {
+   "id": "301",
+   "name": "Mark Ellison",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 91000,
+   "state": "WI",
+   "location": "L1",
+   "title": "Sales Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "912-46-3940"
+  },
+  {
+   "id": "401",
+   "name": "{{PER-0006:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 180000,
+   "state": "WI",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.23,
+   "k401": 0.04,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "950-45-8933"
+  },
+  {
+   "id": "500",
+   "name": "Eric Thiel",
+   "entity": "E2",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 26.5,
+   "state": "WI",
+   "location": "L2",
+   "title": "Machinist",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "962-40-6164"
+  },
+  {
+   "id": "501",
+   "name": "Joe Kaminski",
+   "entity": "E2",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 25.0,
+   "state": "WI",
+   "location": "L2",
+   "title": "Machinist",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "995-40-1597"
+  },
+  {
+   "id": "502",
+   "name": "Dan Marchetti",
+   "entity": "E2",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "WI",
+   "location": "L2",
+   "title": "Machinist",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "916-42-3947"
+  },
+  {
+   "id": "503",
+   "name": "Sam Ortiz",
+   "entity": "E2",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 23.5,
+   "state": "WI",
+   "location": "L2",
+   "title": "Machinist",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "929-45-5538"
+  },
+  {
+   "id": "504",
+   "name": "Adam Hruska",
+   "entity": "E2",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "WI",
+   "location": "L2",
+   "title": "Machinist",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "926-49-8513"
+  },
+  {
+   "id": "505",
+   "name": "Ben Fiedler",
+   "entity": "E2",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "WI",
+   "location": "L2",
+   "title": "Machinist",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "997-48-2634"
+  },
+  {
+   "id": "601",
+   "name": "{{PER-0009:legal_name}}",
+   "entity": "E2",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 46000,
+   "state": "WI",
+   "location": "L2",
+   "title": "Office Manager",
+   "hire": "2025-03-03",
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.053,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "910-42-1813"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2024-07-05",
+  "last": "2025-10-24"
+ },
+ "overtime_hours": {
+  "default": 3,
+  "3": 6,
+  "4": 6
+ },
+ "extras": [],
+ "claims": [
+  {
+   "claim_id": "WI-25-40271",
+   "date_of_loss": "2025-04-10",
+   "claimant_name": "Joe Kaminski",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E2",
+   "occupation": "machinist",
+   "accident_state": "WI",
+   "status": "open"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2024-3002",
+  "operations_description": "Machine shop producing industrial fittings. Single location in Milwaukee.",
+  "answers": {
+   "other_entities": "None"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0006:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0017:legal_name}}"
+   },
+   {
+    "name": "{{PER-0006:legal_name}}",
+    "title": "Manager",
+    "company": "{{ORG-0018:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2023-10-01",
+  "period_end": "2024-10-01",
+  "exposure": [
+   {
+    "state": "WI",
+    "class_code": "3632",
+    "basis": "payroll",
+    "amount": "512000.00"
+   },
+   {
+    "state": "WI",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "280500.00"
+   },
+   {
+    "state": "WI",
+    "class_code": "8742",
+    "basis": "payroll",
+    "amount": "88000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2025-002644",
+  "engagement_id": "ENG-2025-001388",
+  "audit_type": "field",
+  "completed_at": "2025-11-05T00:00:00Z",
+  "records_received_date": "2025-10-22",
+  "requested_date": "2025-10-02",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2025-10-02",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Machine shops in Milwaukee and Elm Grove",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Lakeshore - WC audit 2024-25.pdf",
+   "lines": [
+    "From: {{PER-0008:legal_name}} <kvogel@lakeshoreindustrial.com>",
+    "Sent: Wednesday, October 22, 2025 4:05 PM",
+    "To: Premium Audit",
+    "Subject: WC audit 2024-25",
+    "",
+    "Attached are the records for the policy year ending 10/1/2025.",
+    "We bought {{ORG-0018:names.2}} on March 3, 2025. Badger kept its own employer number and payroll. Our agent added Badger to the policy as of May 1.",
+    "The Badger payroll summaries and 941s start in March.",
+    "{{PER-0008:legal_name}}",
+    "Controller"
+   ]
+  },
+  {
+   "key": "b1",
+   "type": "bundle",
+   "file": "Lakeshore 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-E1-2024-Q4",
+    "941-E1-2025-Q1",
+    "941-E1-2025-Q2",
+    "941-E1-2025-Q3"
+   ]
+  },
+  {
+   "key": "941-E1-2024-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2024-Q4",
+   "bundle": "Lakeshore 941s.pdf"
+  },
+  {
+   "key": "941-E1-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Lakeshore 941s.pdf"
+  },
+  {
+   "key": "941-E1-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Lakeshore 941s.pdf"
+  },
+  {
+   "key": "941-E1-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Lakeshore 941s.pdf"
+  },
+  {
+   "key": "b2",
+   "type": "bundle",
+   "file": "Badger 941s 2025.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-E2-2025-Q1",
+    "941-E2-2025-Q2",
+    "941-E2-2025-Q3"
+   ]
+  },
+  {
+   "key": "941-E2-2025-Q1",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2025-Q1",
+   "bundle": "Badger 941s 2025.pdf"
+  },
+  {
+   "key": "941-E2-2025-Q2",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2025-Q2",
+   "bundle": "Badger 941s 2025.pdf"
+  },
+  {
+   "key": "941-E2-2025-Q3",
+   "type": "irs_941",
+   "entity": "E2",
+   "quarter": "2025-Q3",
+   "bundle": "Badger 941s 2025.pdf"
+  },
+  {
+   "key": "bu1",
+   "type": "bundle",
+   "file": "DWD reports Lakeshore.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-E1-2024-Q4",
+    "ui-E1-2025-Q1",
+    "ui-E1-2025-Q2",
+    "ui-E1-2025-Q3"
+   ]
+  },
+  {
+   "key": "ui-E1-2024-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2024-Q4",
+   "bundle": "DWD reports Lakeshore.pdf"
+  },
+  {
+   "key": "ui-E1-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "DWD reports Lakeshore.pdf"
+  },
+  {
+   "key": "ui-E1-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "DWD reports Lakeshore.pdf"
+  },
+  {
+   "key": "ui-E1-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "DWD reports Lakeshore.pdf"
+  },
+  {
+   "key": "bu2",
+   "type": "bundle",
+   "file": "DWD reports Badger.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-E2-2025-Q1",
+    "ui-E2-2025-Q2",
+    "ui-E2-2025-Q3"
+   ]
+  },
+  {
+   "key": "ui-E2-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E2",
+   "quarter": "2025-Q1",
+   "bundle": "DWD reports Badger.pdf"
+  },
+  {
+   "key": "ui-E2-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E2",
+   "quarter": "2025-Q2",
+   "bundle": "DWD reports Badger.pdf"
+  },
+  {
+   "key": "ui-E2-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E2",
+   "quarter": "2025-Q3",
+   "bundle": "DWD reports Badger.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Cream City Payroll",
+   "client_id": "CCP-7731",
+   "from": "2024-10-01",
+   "to": "2025-09-30",
+   "file": "Lakeshore payroll register Oct24-Sep25.xlsx"
+  },
+  {
+   "key": "sum-E2-2025-Q1",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2025-Q1",
+   "provider": "Waukesha Payroll Group",
+   "file": "Badger payroll summary 2025 Q1.pdf"
+  },
+  {
+   "key": "sum-E2-2025-Q2",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2025-Q2",
+   "provider": "Waukesha Payroll Group",
+   "file": "Badger payroll summary 2025 Q2.pdf"
+  },
+  {
+   "key": "sum-E2-2025-Q3",
+   "type": "payroll_summary_pdf",
+   "entity": "E2",
+   "quarter": "2025-Q3",
+   "provider": "Waukesha Payroll Group",
+   "file": "Badger payroll summary 2025 Q3.pdf"
+  },
+  {
+   "key": "purchase",
+   "type": "text_document",
+   "file": "Badger asset purchase agreement - excerpt.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "ASSET PURCHASE AGREEMENT",
+     "(excerpt)"
+    ],
+    "title": "",
+    "paragraphs": [
+     "This Asset Purchase Agreement is made between {{ORG-0017:legal_name}} (\"Buyer\") and the members of {{ORG-0018:legal_name}} (\"Seller\").",
+     [
+      "h",
+      "Section 2.1 Closing"
+     ],
+     [
+      "field",
+      "acquisition_date",
+      "The closing shall take place on March 3, 2025, at which time Buyer shall acquire all membership interests of {{ORG-0018:legal_name}}.",
+      "2025-03-03"
+     ],
+     [
+      "h",
+      "Section 6.4 Employees"
+     ],
+     "{{ORG-0018:legal_name}} shall continue to employ its employees under its own federal employer identification number after the closing."
+    ],
+    "sign": [
+     [
+      "{{PER-0006:legal_name}}",
+      "President, Buyer",
+      "03/03/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "endt",
+   "type": "text_document",
+   "file": "Policy change endorsement 05-01-2025.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "{{ORG-0025:legal_name}}",
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY"
+    ],
+    "title": "POLICY CHANGE ENDORSEMENT",
+    "paragraphs": [
+     "Policy WC-WI-5507219     Insured: {{ORG-0017:legal_name}}",
+     "Form PSC WC 11 02",
+     [
+      "field",
+      "endorsement_effective",
+      "This endorsement changes the policy effective May 1, 2025.",
+      "2025-05-01"
+     ],
+     [
+      "field",
+      "named_insured_added",
+      "Item 1 is amended to add as a named insured: {{ORG-0018:legal_name}}, {{ORG-0018:street.street}}, Elm Grove, WI 53122.",
+      "{{ORG-0018:legal_name}}"
+     ],
+     "Item 4 is amended to add estimated payroll for {{ORG-0018:legal_name}}: Code 3632, $310,000; Code 8810, $28,000.",
+     "All other terms remain unchanged."
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report Lakeshore and Badger.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0017:legal_name}} and {{ORG-0018:legal_name}}",
+    "policy": "WC-WI-5507219",
+    "period": "10/01/2024 - 10/01/2025",
+    "class_rows": [
+     [
+      "WI",
+      "3632",
+      "Machine Shop",
+      "Lakeshore shop",
+      "see register"
+     ],
+     [
+      "WI",
+      "3632",
+      "Machine Shop",
+      "Badger shop from 5/1/25",
+      "see summaries"
+     ],
+     [
+      "WI",
+      "8810",
+      "Clerical",
+      "Office both companies",
+      "see register"
+     ]
+    ],
+    "officers": [
+     "{{PER-0006:legal_name}} - President - included"
+    ],
+    "subs": [],
+    "title": "Controller",
+    "date": "10/21/25"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-WI-5507219.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0024:legal_name}}",
+    "policy_number": "WC-WI-5507219",
+    "period_from": "10/01/2024",
+    "period_to": "10/01/2025",
+    "name": "{{ORG-0017:legal_name}}",
+    "fein": "{{ORG-0017:fein}}",
+    "address": "{{ORG-0017:street.street}}",
+    "city": "{{ORG-0017:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "WI"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "15,237.97",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 48 03 01",
+      "Wisconsin Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "dfi-lk",
+   "type": "business_registration",
+   "file": "WI DFI annual report Lakeshore 2025.pdf",
+   "content": {
+    "state_title": "Wisconsin Department of Financial Institutions",
+    "form_title": "Annual Report, Domestic Business Corporation",
+    "control_number": "L045219",
+    "name": "{{ORG-0017:legal_name}}",
+    "jurisdiction": "Wisconsin",
+    "year": "2025",
+    "principal_address": "{{ORG-0017:street.street}}",
+    "principal_city": "{{ORG-0017:street.csz}}",
+    "agent_name": "{{PER-0006:legal_name}}",
+    "agent_address": "{{ORG-0017:street.street}}",
+    "agent_city": "{{ORG-0017:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0006:legal_name}}",
+      "President",
+      "{{ORG-0017:street.street}}, {{ORG-0017:street.csz}}"
+     ]
+    ],
+    "filed": "01/30/2025"
+   }
+  },
+  {
+   "key": "dfi-bg",
+   "type": "business_registration",
+   "file": "WI DFI entity record Badger Precision.pdf",
+   "content": {
+    "state_title": "Wisconsin Department of Financial Institutions",
+    "form_title": "Entity Information, Domestic Limited Liability Company",
+    "control_number": "B062318",
+    "name": "{{ORG-0018:legal_name}}",
+    "jurisdiction": "Wisconsin",
+    "year": "2016",
+    "year_label": "Year organized",
+    "status": "Organized",
+    "printed": "10/27/2025",
+    "principal_address": "{{ORG-0018:street.street}}",
+    "principal_city": "{{ORG-0018:street.csz}}",
+    "agent_name": "{{PER-0006:legal_name}}",
+    "agent_address": "{{ORG-0017:street.street}}",
+    "agent_city": "{{ORG-0017:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0006:legal_name}}",
+      "Manager",
+      "{{ORG-0017:street.street}}, {{ORG-0017:street.csz}}"
+     ]
+    ],
+    "filed": "03/14/2025"
+   }
+  },
+  {
+   "key": "froi",
+   "type": "first_report_of_injury",
+   "file": "WKC-12 Kaminski.pdf",
+   "treatment": "scanned",
+   "content": {
+    "state_title": "Wisconsin Department of Workforce Development, Worker's Compensation Division",
+    "form_number": "Form WKC-12",
+    "employer": "{{ORG-0018:legal_name}}",
+    "employer_fein": "{{ORG-0018:fein}}",
+    "employer_address": "{{ORG-0018:street.street}}",
+    "employer_city": "{{ORG-0018:street.csz}}",
+    "employee": "Joe Kaminski",
+    "employee_occupation": "Machinist",
+    "date_of_injury": "04/10/2025",
+    "description": "Caught his right hand between the vise and the workpiece while setting up a milling job, cutting two fingers.",
+    "insurer": "{{ORG-0025:legal_name}}",
+    "claim_number": "WI-25-40271",
+    "prepared_by": "{{PER-0009:legal_name}}",
+    "prepared_date": "04/11/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "override_value",
+   "document": "941-E2-2025-Q1",
+   "field": "name",
+   "value": "{{ORG-0018:names.2}}",
+   "rule": 5,
+   "kind": "quality",
+   "payload_field": "records.entities_in_records",
+   "description": "The first Badger 941 shows the name without LLC. The employer number matches the entity named by endorsement",
+   "resolution": "corrected_value"
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report starts Badger payroll at May 1, 2025. The Badger 941s and summaries start in March",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "ui-E2-2025-Q2",
+   "file": "Badger DWD Q2 resend.pdf",
+   "treatment": "faxed",
+   "description": "The second quarter Badger wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "acquired_entity_gap"
+ },
+ "narrative": "# Case W13: {{ORG-0017:names.1}} Products, Milwaukee, Wisconsin\n\nWorkers' compensation final audit, field audit. Policy WC-WI-5507219, 1 October 2024 to 1 October 2025, written by {{ORG-0025:legal_name}}. Wisconsin only (WCRB, administered rates).\n\n## The insured's year\n\n{{ORG-0017:names.1}} Products runs a machine shop in Milwaukee. On 3 March 2025 it bought {{ORG-0018:legal_name}}, which kept its own employer number and payroll. A policy change endorsement named Badger as an insured from 1 May 2025. A Badger machinist was injured on 10 April 2025, in the gap.\n\nPolicy estimates are the original Lakeshore figures plus the endorsement's Badger figures for the five months from 1 May.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first Badger 941 shows the name without LLC |\n| DQ2 | The insured's payroll report starts Badger payroll at 1 May 2025 |\n| DQ3 | One Badger wage report arrives twice, once by fax |\n\n## Expected results\n\nBadger payroll from 1 May 2025 is rated. Badger payroll from 3 March to 30 April 2025 is held under F11 with a coverage flag, and the claim in the gap is named in the finding. The outcome is complete, auditor review needed.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "dfi-lk",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[6]"
+  ],
+  [
+   "cover",
+   "para[6]+1"
+  ]
+ ],
+ "guide": {
+  "summary": "A Milwaukee machine shop that bought another machine shop in March 2025 and had it named on the policy only from May. The bought company's payroll for the two months in between, and a claim in that gap, are held for an auditor.",
+  "scenario": "Lakeshore Industrial Products, Inc. runs a machine shop in Milwaukee, rated in 3632 with its office in 8810 and a sales manager in 8742. Its policy with Prairie Shield ran from 1 October 2024 to 1 October 2025.\n\n| Date | Event | Record |\n| --- | --- | --- |\n| 3 March 2025 | Lakeshore buys Badger Precision Machining LLC of Elm Grove. Badger keeps its own employer number and payroll | The purchase agreement |\n| 10 April 2025 | Joe Kaminski, a Badger machinist, is injured setting up a milling job | The first report of injury, under Badger's employer number |\n| 1 May 2025 | A policy change endorsement names Badger as an insured | The endorsement |\n\nBadger's payroll from 1 May is rated with Lakeshore's. Its payroll from 3 March to 30 April fell in a gap: owned by the insured but not yet named on the policy. The audit holds it under F11, flags a coverage gap, and names the April claim in the finding, so an auditor can decide how the claim and the gap payroll are treated.\n\nThe Wisconsin records show the relationship plainly: Robert Lindqvist is Lakeshore's president and, from the purchase, Badger's manager. For the party matching service the two companies are two parties, linked by Lindqvist and by the endorsement, and never merged.",
+  "files": {
+   "cover": "The controller's email with the records, explaining the purchase and the endorsement",
+   "reg": "Lakeshore's payroll register, October 2024 to September 2025",
+   "sum-E2-2025-Q1": "Badger's payroll summary, first quarter 2025, starting in March",
+   "sum-E2-2025-Q2": "Badger's payroll summary, second quarter 2025",
+   "sum-E2-2025-Q3": "Badger's payroll summary, third quarter 2025",
+   "purchase": "The asset purchase agreement, closing on 3 March 2025",
+   "endt": "The policy change endorsement naming Badger from 1 May 2025",
+   "selfaudit": "The insured's payroll report. Planted: it starts Badger's payroll in May. Scanned",
+   "pip": "The policy information page as issued, naming Lakeshore only",
+   "dfi-lk": "The Wisconsin annual report, naming Robert Lindqvist as president",
+   "dfi-bg": "The state's record for Badger, naming Lindqvist as manager",
+   "froi": "The first report of injury for Joe Kaminski, 10 April 2025, under Badger's employer number. Scanned"
+  },
+  "provenance_examples": [
+   "The gap finding, and the matching request the payload produces.",
+   "",
+   "The held finding for Badger's payroll before the endorsement:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F11-E2-GAP\",\n  \"finding_id\": \"F11\",\n  \"status\": \"indeterminate\",\n  \"exposure_change\": 53926.92,\n  \"checks_before_raising\": [\n    {\n      \"check\": \"entity named on the policy\",\n      \"result\": \"passed\",\n      \"note\": \"Named from 05/01/2025 by endorsement\"\n    },\n    {\n      \"check\": \"payroll under the entity before the endorsement date\",\n      \"result\": \"failed\",\n      \"note\": \"Payroll from 03/03/2025 to 04/30/2025\"\n    },\n    {\n      \"check\": \"claims in the gap\",\n      \"result\": \"failed\",\n      \"note\": \"WI-25-40271\"\n    }\n  ]\n}\n```",
+   "",
+   "The links in the party matching request: Lindqvist is one person serving both companies, and Badger was added by endorsement:",
+   "",
+   "```json\n[\n  {\n    \"from\": \"P3\",\n    \"to\": \"P1\",\n    \"type\": \"officer_of\",\n    \"title\": \"President\",\n    \"evidence\": \"officers[0].title\"\n  },\n  {\n    \"from\": \"P3\",\n    \"to\": \"P2\",\n    \"type\": \"officer_of\",\n    \"title\": \"Manager\",\n    \"evidence\": \"officers[1].title\"\n  },\n  {\n    \"from\": \"P2\",\n    \"to\": \"P1\",\n    \"type\": \"added_by_endorsement\",\n    \"from_date\": \"2025-05-01\",\n    \"evidence\": \"policy.endorsements[0]\"\n  }\n]\n```"
+  ]
+ }
+}

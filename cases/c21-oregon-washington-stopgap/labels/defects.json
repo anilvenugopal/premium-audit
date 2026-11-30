@@ -1,0 +1,47 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "workers[*].pay_components.state"
+      ],
+      "description": "The payroll report places all crew hours in Oregon. The crew hours by state show about 30 percent in Washington",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D008"
+      ],
+      "fields": [
+        "sources.payroll[state_ui E1 2025-Q3]"
+      ],
+      "description": "The third quarter Oregon report is missing. The 941 and the register cover the quarter",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D002",
+        "D017"
+      ],
+      "fields": [
+        "sources.payroll"
+      ],
+      "description": "The first quarter 941 arrived twice",
+      "resolution": "counted_once",
+      "affects_premium": false
+    }
+  ]
+}

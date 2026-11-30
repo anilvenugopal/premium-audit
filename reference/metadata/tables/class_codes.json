@@ -1,0 +1,126 @@
+{
+  "table": "class_codes",
+  "description": "Workers compensation classifications in use in a state",
+  "file": "data/class_codes.csv",
+  "grain": "one row per state, class code and effective period",
+  "key": [
+    "state",
+    "class_code",
+    "effective_date"
+  ],
+  "effective_dated": true,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "Two-letter state code",
+      "code_list": "state"
+    },
+    {
+      "name": "class_code",
+      "type": "string",
+      "required": true,
+      "description": "Four-character class code as displayed, leading zeros kept"
+    },
+    {
+      "name": "phraseology",
+      "type": "string",
+      "required": true,
+      "description": "Classification phraseology"
+    },
+    {
+      "name": "premium_basis",
+      "type": "enum",
+      "required": true,
+      "description": "Premium basis",
+      "code_list": "premium_basis"
+    },
+    {
+      "name": "industry_group",
+      "type": "enum",
+      "required": true,
+      "description": "Industry group",
+      "code_list": "industry_group"
+    },
+    {
+      "name": "hazard_group",
+      "type": "enum",
+      "required": false,
+      "description": "Hazard group",
+      "code_list": "hazard_group"
+    },
+    {
+      "name": "standard_exception",
+      "type": "boolean",
+      "required": true,
+      "description": "Standard exception classification"
+    },
+    {
+      "name": "federal_flag",
+      "type": "string",
+      "required": false,
+      "description": "F or M where the class carries that designation",
+      "code_list": "federal_flag"
+    },
+    {
+      "name": "dual_wage_side",
+      "type": "enum",
+      "required": false,
+      "description": "For a dual wage class: high or low",
+      "code_list": "dual_wage_side"
+    },
+    {
+      "name": "dual_wage_companion",
+      "type": "string",
+      "required": false,
+      "description": "The other class of the dual wage pair"
+    },
+    {
+      "name": "dual_wage_threshold",
+      "type": "decimal",
+      "required": false,
+      "description": "Regular hourly wage that divides the pair. High side: equals or exceeds it",
+      "unit": "USD per hour"
+    },
+    {
+      "name": "effective_date",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "expiration_date",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "Bureau classification manuals; NCCI Basic Manual Appendix E"
+}

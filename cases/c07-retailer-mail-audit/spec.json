@@ -1,0 +1,900 @@
+{
+ "case": "W7",
+ "folder": "c07-retailer-mail-audit",
+ "seed": 4707,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0055:legal_name}}",
+ "policy": {
+  "line": "GL",
+  "number": "GL-MO-4402917",
+  "effective": "2025-02-01",
+  "expiration": "2026-02-01",
+  "primary_state": "MO",
+  "states_3a": [
+   "MO"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "MO",
+    "class_code": "10100",
+    "basis": "gross_sales",
+    "amount": "860000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0049:legal_name}}",
+   "trade": "{{ORG-0049:names.1}}",
+   "address": "{{ORG-0049:street.street}}",
+   "city": "{{ORG-0049:street.csz}}",
+   "state": "MO",
+   "ui_account": "2240918",
+   "area_code": 314,
+   "signer": "{{PER-0031:legal_name}}",
+   "signer_title": "Owner",
+   "preparer": "{{PER-0031:legal_name}}",
+   "ein": "{{ORG-0049:fein}}",
+   "phone": "{{ORG-0049:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "MO",
+   "city": "Kirkwood"
+  }
+ ],
+ "state_forms": {
+  "MO": {
+   "agency": "MISSOURI DIVISION OF EMPLOYMENT SECURITY",
+   "title": "QUARTERLY CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 9500,
+   "rate": 2.0
+  }
+ },
+ "people": [
+  {
+   "id": "101",
+   "name": "{{PER-0031:legal_name}}",
+   "entity": "E1",
+   "dept": "MGMT",
+   "kind": "salary",
+   "rate": 58000,
+   "state": "MO",
+   "location": "L1",
+   "title": "Owner",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0,
+   "state_rate": 0.045,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "914-43-1017"
+  },
+  {
+   "id": "102",
+   "name": "Jonah Petty",
+   "entity": "E1",
+   "dept": "BAKERY",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "MO",
+   "location": "L1",
+   "title": "Baker",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.045,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "987-41-9896"
+  },
+  {
+   "id": "103",
+   "name": "Rosa Lindqvist",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 14.0,
+   "state": "MO",
+   "location": "L1",
+   "title": "Counter",
+   "part_time": true,
+   "hire": null,
+   "term": null,
+   "fed": 0.07,
+   "k401": 0,
+   "state_rate": 0.045,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "961-47-2791"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-30"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "claims": [],
+ "gl_sales": [
+  {
+   "state": "MO",
+   "class_code": "10100",
+   "months": {
+    "2025-01": {
+     "gross": 64326.27,
+     "sales_tax": 5305.93,
+     "returns": 236.08
+    },
+    "2025-02": {
+     "gross": 71120.66,
+     "sales_tax": 5866.36,
+     "returns": 261.02
+    },
+    "2025-03": {
+     "gross": 76368.49,
+     "sales_tax": 6299.23,
+     "returns": 280.28
+    },
+    "2025-04": {
+     "gross": 83258.71,
+     "sales_tax": 6867.56,
+     "returns": 305.56
+    },
+    "2025-05": {
+     "gross": 85097.6,
+     "sales_tax": 7019.24,
+     "returns": 312.31
+    },
+    "2025-06": {
+     "gross": 74565.99,
+     "sales_tax": 6150.55,
+     "returns": 273.66
+    },
+    "2025-07": {
+     "gross": 78767.44,
+     "sales_tax": 6497.1,
+     "returns": 289.08
+    },
+    "2025-08": {
+     "gross": 76905.09,
+     "sales_tax": 6343.49,
+     "returns": 282.25
+    },
+    "2025-09": {
+     "gross": 82915.91,
+     "sales_tax": 6839.29,
+     "returns": 304.31
+    },
+    "2025-10": {
+     "gross": 90508.99,
+     "sales_tax": 7465.6,
+     "returns": 332.17
+    },
+    "2025-11": {
+     "gross": 100688.49,
+     "sales_tax": 8305.25,
+     "returns": 369.53
+    },
+    "2025-12": {
+     "gross": 128789.52,
+     "sales_tax": 10623.16,
+     "returns": 472.67
+    },
+    "2026-01": {
+     "gross": 67020.62,
+     "sales_tax": 5528.17,
+     "returns": 245.97
+    }
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-0108",
+  "operations_description": "Retail bakery with counter sales. No delivery. No catering.",
+  "answers": {
+   "annual_sales": "860,000"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0031:legal_name}}",
+    "title": "Owner",
+    "company": "{{ORG-0049:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-02-01",
+  "period_end": "2025-02-01",
+  "exposure": [
+   {
+    "state": "MO",
+    "class_code": "10100",
+    "basis": "gross_sales",
+    "amount": "841200.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000164",
+  "engagement_id": "ENG-2026-000081",
+  "audit_type": "mail",
+  "completed_at": "2026-02-27T00:00:00Z",
+  "records_received_date": "2026-02-19",
+  "requested_date": "2026-02-03",
+  "records_requested": [
+   "voluntary_audit_form",
+   "sales_tax_return"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-02-03",
+    "method": "mail"
+   }
+  ]
+ },
+ "operations_description": "Retail bakery",
+ "operations_source": "form",
+ "officer_source": "cover",
+ "self_audit_doc": "form",
+ "ledger_doc": "form",
+ "gl_payload": {
+  "basis_amounts": [
+   {
+    "doc": "form",
+    "field": "basis[10100]",
+    "state": "MO",
+    "class_code": "10100",
+    "basis": "gross_sales"
+   }
+  ]
+ },
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "scan_mail_0219.pdf",
+   "treatment": "scanned",
+   "lines": [
+    "",
+    "",
+    "February 18, 2026",
+    "",
+    "{{ORG-0025:legal_name}}",
+    "Premium Audit Department",
+    "",
+    "Re: General liability audit, policy GL-MO-4402917",
+    "I have filled in the sales form and attached the sales tax returns I could find. I will send the others when my accountant gets back to me.",
+    "{{PER-0031:legal_name}}, Owner"
+   ],
+   "handwritten": true,
+   "letterhead": [
+    "{{ORG-0049:names.1}}",
+    "{{ORG-0049:abbreviated.street}}, {{ORG-0049:street.csz2}}",
+    "{{ORG-0049:phone}}"
+   ]
+  },
+  {
+   "key": "form",
+   "type": "table_document",
+   "file": "scan_mail_0219_2.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "voluntary_audit_form",
+    "header": [
+     "{{ORG-0025:legal_name}}",
+     "Policyholder Audit Report - General Liability",
+     "Insured: {{ORG-0049:legal_name}}     Policy GL-MO-4402917     Period 02/01/2025 - 02/01/2026",
+     "Report total sales for the policy period. Include all locations"
+    ],
+    "cols": [
+     "Class",
+     "Description",
+     "Basis",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "10100",
+      "Bakeries",
+      "Gross sales",
+      "1,016,008"
+     ],
+     [
+      "",
+      "Signed: {{PER-0031:legal_name}}, Owner     2/17/26",
+      "",
+      ""
+     ]
+    ],
+    "widths": [
+     60,
+     250,
+     90,
+     100
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "basis[10100]",
+      "raw": "1,016,008",
+      "value": "1016008"
+     }
+    ],
+    "row_fields": [
+     "class",
+     "description",
+     "basis",
+     "amount"
+    ]
+   }
+  },
+  {
+   "key": "st-Q1",
+   "type": "table_document",
+   "file": "Form 53-1 Q1 2025.pdf",
+   "treatment": "native",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "MISSOURI DEPARTMENT OF REVENUE",
+     "SALES/USE TAX RETURN",
+     "Form 53-1",
+     "{{ORG-0049:legal_name}}     Missouri Tax I.D. 21877340",
+     "Reporting period 01/01/2025 - 03/31/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts",
+      "211,815.42"
+     ],
+     [
+      "2",
+      "Adjustments (sales tax collected included in line 1)",
+      "17,471.52"
+     ],
+     [
+      "3",
+      "Taxable sales (line 1 minus line 2)",
+      "194,343.90"
+     ],
+     [
+      "4",
+      "Tax rate",
+      "8.990%"
+     ],
+     [
+      "5",
+      "Tax due",
+      "17,471.52"
+     ],
+     [
+      "",
+      "Due date",
+      "04/30/2025"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "gross_receipts",
+      "raw": "211,815.42",
+      "value": "211815.42"
+     },
+     {
+      "field": "taxable_sales",
+      "raw": "194,343.90",
+      "value": "194343.9"
+     }
+    ]
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "st-Q2",
+   "type": "table_document",
+   "file": "Form 53-1 Q2 2025.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "MISSOURI DEPARTMENT OF REVENUE",
+     "SALES/USE TAX RETURN",
+     "Form 53-1",
+     "{{ORG-0049:legal_name}}     Missouri Tax I.D. 21877340",
+     "Reporting period 04/01/2025 - 06/30/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts",
+      "242,922.30"
+     ],
+     [
+      "2",
+      "Adjustments (sales tax collected included in line 1)",
+      "20,037.35"
+     ],
+     [
+      "3",
+      "Taxable sales (line 1 minus line 2)",
+      "222,884.95"
+     ],
+     [
+      "4",
+      "Tax rate",
+      "8.990%"
+     ],
+     [
+      "5",
+      "Tax due",
+      "20,037.36"
+     ],
+     [
+      "",
+      "Due date",
+      "07/31/2025"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "gross_receipts",
+      "raw": "242,922.30",
+      "value": "242922.3"
+     },
+     {
+      "field": "taxable_sales",
+      "raw": "222,884.95",
+      "value": "222884.95"
+     }
+    ]
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "st-Q3",
+   "type": "table_document",
+   "file": "Form 53-1 Q3 2025.pdf",
+   "treatment": "native",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "MISSOURI DEPARTMENT OF REVENUE",
+     "SALES/USE TAX RETURN",
+     "Form 53-1",
+     "{{ORG-0049:legal_name}}     Missouri Tax I.D. 21877340",
+     "Reporting period 07/01/2025 - 09/30/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts",
+      "238,588.44"
+     ],
+     [
+      "2",
+      "Adjustments (sales tax collected included in line 1)",
+      "19,679.88"
+     ],
+     [
+      "3",
+      "Taxable sales (line 1 minus line 2)",
+      "218,908.56"
+     ],
+     [
+      "4",
+      "Tax rate",
+      "8.990%"
+     ],
+     [
+      "5",
+      "Tax due",
+      "19,679.88"
+     ],
+     [
+      "",
+      "Due date",
+      "10/31/2025"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "gross_receipts",
+      "raw": "238,588.44",
+      "value": "238588.44"
+     },
+     {
+      "field": "taxable_sales",
+      "raw": "218,908.56",
+      "value": "218908.56"
+     }
+    ]
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "st-Q4",
+   "type": "table_document",
+   "file": "Form 53-1 Q4 2025.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "MISSOURI DEPARTMENT OF REVENUE",
+     "SALES/USE TAX RETURN",
+     "Form 53-1",
+     "{{ORG-0049:legal_name}}     Missouri Tax I.D. 21877340",
+     "Reporting period 10/01/2025 - 12/31/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts",
+      "319,987.00"
+     ],
+     [
+      "2",
+      "Adjustments (sales tax collected included in line 1)",
+      "26,394.01"
+     ],
+     [
+      "3",
+      "Taxable sales (line 1 minus line 2)",
+      "293,592.99"
+     ],
+     [
+      "4",
+      "Tax rate",
+      "8.990%"
+     ],
+     [
+      "5",
+      "Tax due",
+      "26,394.01"
+     ],
+     [
+      "",
+      "Due date",
+      "01/31/2026"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "gross_receipts",
+      "raw": "319,987.00",
+      "value": "319987.0"
+     },
+     {
+      "field": "taxable_sales",
+      "raw": "293,592.99",
+      "value": "293592.99"
+     }
+    ]
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "jan",
+   "type": "table_document",
+   "file": "Register Z report January 2026.pdf",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0049:names.1}}",
+     "Monthly sales summary from register",
+     "January 2026"
+    ],
+    "cols": [
+     "Item",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "Gross receipts including tax",
+      "67,020.62"
+     ],
+     [
+      "Sales tax collected",
+      "5,528.17"
+     ],
+     [
+      "Refunds",
+      "245.97"
+     ]
+    ],
+    "widths": [
+     300,
+     120
+    ],
+    "font": 9,
+    "row_h": 16
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "dec",
+   "type": "gl_declarations",
+   "file": "CGL declarations GL-MO-4402917.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0055:legal_name}}",
+    "policy_number": "GL-MO-4402917",
+    "period_from": "02/01/2025",
+    "period_to": "02/01/2026",
+    "name": "{{ORG-0049:legal_name}}",
+    "address": "{{ORG-0049:street.street}}",
+    "city": "{{ORG-0049:street.csz}}",
+    "form_of_business": "Limited liability company",
+    "limits": [
+     [
+      "Each occurrence",
+      "1,000,000"
+     ],
+     [
+      "General aggregate",
+      "2,000,000"
+     ],
+     [
+      "Products-completed operations aggregate",
+      "2,000,000"
+     ],
+     [
+      "Personal and advertising injury",
+      "1,000,000"
+     ],
+     [
+      "Damage to premises rented to you",
+      "100,000"
+     ],
+     [
+      "Medical expense, any one person",
+      "5,000"
+     ]
+    ]
+   },
+   "record_type": "gl_declarations"
+  },
+  {
+   "key": "req",
+   "type": "text_document",
+   "file": "Prairie Shield audit request 02-03-2026.pdf",
+   "content": {
+    "doc_type": "correspondence",
+    "letterhead": [
+     "{{ORG-0025:legal_name}}",
+     "Premium Audit Department",
+     "{{ORG-0025:mailing.street}}, {{ORG-0025:mailing.csz}}"
+    ],
+    "title": null,
+    "paragraphs": [
+     "February 3, 2026",
+     "",
+     "{{ORG-0049:legal_name}}",
+     "{{ORG-0049:street.street}}",
+     "{{ORG-0049:street.csz}}",
+     "",
+     "Re: General liability premium audit, policy GL-MO-4402917, February 1, 2025 to February 1, 2026",
+     "Your policy is rated on gross sales, and the premium you paid was based on an estimate. To complete the final audit, please fill in the enclosed Policyholder Audit Report and return it with the records listed below by March 3, 2026.",
+     [
+      "h",
+      "Records to send"
+     ],
+     "Sales tax returns for every quarter of the policy period, January 2025 through January 2026.",
+     "The enclosed Policyholder Audit Report, completed and signed by an owner or officer.",
+     [
+      "h",
+      "How to report your sales"
+     ],
+     "Report gross sales for the policy period, before any deduction for returns or discounts. Do not include sales tax you collected, which is not part of gross sales. If you operate at more than one location, report each location separately.",
+     [
+      "h",
+      "If you cannot send the records"
+     ],
+     "Call us at the number on your policy. If we do not receive the records, we may complete the audit from the information we have, and the premium may be estimated.",
+     "Thank you for your help.",
+     "Premium Audit Department"
+    ]
+   },
+   "record_type": "audit_request"
+  },
+  {
+   "key": "sos-mo",
+   "type": "business_registration",
+   "file": "MO SOS business entity Hearthside Bakery.pdf",
+   "content": {
+    "state_title": "Missouri Secretary of State, Business Services",
+    "form_title": "Business Entity Details, Limited Liability Company",
+    "control_number": "LC1528803",
+    "name": "{{ORG-0049:legal_name}}",
+    "jurisdiction": "Missouri",
+    "year": "2019",
+    "year_label": "Year formed",
+    "status": "Active",
+    "principal_address": "{{ORG-0049:street.street}}",
+    "principal_city": "{{ORG-0049:street.csz}}",
+    "agent_name": "{{PER-0031:legal_name}}",
+    "agent_address": "{{ORG-0049:street.street}}",
+    "agent_city": "{{ORG-0049:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0031:legal_name}}",
+      "Organizer",
+      "{{ORG-0049:street.street}}, {{ORG-0049:street.csz}}"
+     ]
+    ],
+    "filed": "04/22/2019"
+   }
+  },
+  {
+   "key": "lic",
+   "type": "business_license",
+   "file": "Kirkwood business license 2025.pdf",
+   "content": {
+    "city": "City of Kirkwood, Missouri",
+    "license_number": "BL-2025-00871",
+    "name": "{{ORG-0049:legal_name}}",
+    "owner": "{{PER-0031:legal_name}}",
+    "location": "{{ORG-0049:street.street}}",
+    "city_line": "{{ORG-0049:street.csz}}",
+    "business_type": "Retail bakery",
+    "period": "January 1, 2025 to December 31, 2025",
+    "issued": "12/18/2024",
+    "fee": "$75.00"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "omit_document",
+   "document": "st-Q3",
+   "description": "The sales tax return for the third quarter of 2025 was not sent",
+   "resolution": "requested_record",
+   "record_type": "sales_tax_return",
+   "payload_fields": [
+    "sources.sales[2025-Q3]"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "omit_document",
+   "document": "st-Q4",
+   "description": "The sales tax return for the fourth quarter of 2025 was not sent",
+   "resolution": "requested_record",
+   "record_type": "sales_tax_return",
+   "payload_fields": [
+    "sources.sales[2025-Q4]"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "declare",
+   "document": "form",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The sales on the audit report include sales tax collected. Gross sales for this class exclude sales tax",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "gl.basis_amounts"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "sales_tax_returns_missing",
+  "requests_block_completion": true
+ },
+ "narrative": "# Case W7: {{ORG-0049:names.1}}, Kirkwood, Missouri\n\nGeneral liability final audit by mail. Policy GL-MO-4402917, 1 February 2025 to 1 February 2026, written by {{ORG-0025:legal_name}}. Class 10100, Bakeries, rated on gross sales.\n\n## The insured's year\n\n{{ORG-0049:names.1}} sells over the counter. Sales rise in November and December. The owner returns the audit report by mail with a total that includes the sales tax she collected, and attaches the sales tax returns she could find.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The third quarter 2025 sales tax return is missing |\n| DQ2 | The fourth quarter 2025 sales tax return is missing |\n| DQ3 | The reported sales include sales tax, which gross sales exclude |\n\n## Expected results\n\nThe audit cannot complete without the missing returns, which cover half the policy year and its busiest months. No finding is raised. The outcome is incomplete, with the two returns requested.\n",
+ "operations_evidence": [
+  [
+   "form",
+   "row[10100].description"
+  ],
+  [
+   "lic",
+   "business_type"
+  ]
+ ],
+ "registration_doc": "sos-mo",
+ "guide": {
+  "summary": "A retail bakery in Kirkwood, Missouri, audited for general liability by mail. The owner returned the audit report with sales that include sales tax, and sent only half the sales tax returns. The audit cannot finish, and the two missing returns are requested.",
+  "scenario": "Hearthside Bakery LLC sells bread and pastry over the counter in Kirkwood. Its general liability policy with Prairie Shield ran from 1 February 2025 to 1 February 2026 and is rated in class 10100, Bakeries, on gross sales.\n\nA mail audit runs on paper. The carrier writes asking for the audit report and the sales tax returns for the policy period. The owner fills in the report, writes a note by hand, and posts what she can find.\n\n| Record | What it shows |\n| --- | --- |\n| The carrier's request | Asks for the completed report and every quarter's sales tax return, and explains that gross sales exclude sales tax |\n| The owner's report | Gross sales of 1,016,008, which include the sales tax she collected |\n| Sales tax returns | The first two quarters of 2025. The third and fourth quarters are missing |\n| The owner's handwritten note | She will send the rest when her accountant returns |\n| A register summary for January 2026 | The last month of the policy |\n\nThe missing returns cover half the year and its busiest months, November and December. The audit cannot correct the reported sales without them, so it raises no finding, ends incomplete and asks for the two returns. The reported figure is also wrong in kind, since it includes sales tax, and the returns are needed to separate the two.\n\nThe declarations, the Missouri business entity record and the Kirkwood business license complete the file. Missouri limited liability companies file no annual report, so the Secretary of State's record shows the company, its status and its registered agent, and lists no officers.",
+  "files": {
+   "cover": "The owner's handwritten note on the bakery's letterhead. Scanned",
+   "form": "The carrier's audit report form, completed by the owner. Planted: the sales include sales tax. Scanned",
+   "st-Q1": "Missouri sales tax return, first quarter 2025",
+   "st-Q2": "Missouri sales tax return, second quarter 2025. Scanned",
+   "jan": "The register's monthly sales summary for January 2026",
+   "dec": "The general liability declarations: class 10100 on gross sales, with the estimate and rate",
+   "req": "The carrier's letter asking for the report and the sales tax returns",
+   "sos-mo": "The Missouri Secretary of State's record of the company: active, with Claire Mondale as registered agent",
+   "lic": "The City of Kirkwood business license for 2025: retail bakery"
+  },
+  "provenance_examples": [
+   "Two values show how a mail audit's evidence is traced.",
+   "",
+   "The gross sales the owner reported, read from its cell on the scanned report form:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"1,016,008\",\n  \"value\": 1016008.0,\n  \"confidence\": 0.9,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D002\",\n    \"page\": 1,\n    \"box\": [\n      498.6,\n      96.3,\n      538.8,\n      108.2\n    ]\n  }\n}\n```",
+   "",
+   "The operations description, summarized from the report's class description and the license's type of business:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": \"Retail bakery\",\n  \"confidence\": null,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"A summary of the operations the records show\",\n    \"parts\": [\n      {\n        \"document_id\": \"D002\",\n        \"raw\": \"Bakeries\",\n        \"page\": 1,\n        \"box\": [\n          102.7,\n          87.3,\n          137.4,\n          99.1\n        ]\n      },\n      {\n        \"document_id\": \"D011\",\n        \"raw\": \"Retail bakery\",\n        \"page\": 1,\n        \"box\": [\n          220,\n          213.5,\n          291.2,\n          226\n        ]\n      }\n    ]\n  }\n}\n```"
+  ]
+ }
+}

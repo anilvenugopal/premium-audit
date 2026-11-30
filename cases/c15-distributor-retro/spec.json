@@ -1,0 +1,1480 @@
+{
+ "case": "W15",
+ "folder": "c15-distributor-retro",
+ "seed": 5515,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0081:legal_name}}",
+ "policy": {
+  "number": "WC-LA-8810452",
+  "effective": "2025-07-01",
+  "expiration": "2026-07-01",
+  "primary_state": "LA",
+  "states_3a": [
+   "LA",
+   "TX",
+   "OK"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "retrospective",
+  "experience_mod": "0.88",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "TX",
+    "class_code": "8018",
+    "amount": "360000"
+   },
+   {
+    "state": "TX",
+    "class_code": "7380",
+    "amount": "150000"
+   },
+   {
+    "state": "OK",
+    "class_code": "8018",
+    "amount": "240000"
+   },
+   {
+    "state": "OK",
+    "class_code": "7380",
+    "amount": "100000"
+   },
+   {
+    "state": "LA",
+    "class_code": "8018",
+    "amount": "250000"
+   },
+   {
+    "state": "LA",
+    "class_code": "7380",
+    "amount": "100000"
+   },
+   {
+    "state": "LA",
+    "class_code": "8810",
+    "amount": "320000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "WC 00 05 03 D",
+    "title": "Retrospective Premium Endorsement One Year Plan",
+    "effective_date": "2025-07-01",
+    "change_type": "other",
+    "detail": "One year retrospective rating plan"
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0068:legal_name}}",
+   "trade": "{{ORG-0068:names.1}}",
+   "address": "{{ORG-0068:street.street}}",
+   "city": "{{ORG-0068:street.csz}}",
+   "state": "LA",
+   "ui_account": "2290447",
+   "ui_accounts": {
+    "LA": "2290447",
+    "TX": "99-881204-3",
+    "OK": "552018"
+   },
+   "area_code": 318,
+   "signer": "{{PER-0052:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0053:legal_name}}",
+   "ein": "{{ORG-0068:fein}}",
+   "phone": "{{ORG-0068:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "LA",
+   "state": "LA",
+   "city": "Shreveport"
+  },
+  {
+   "location_id": "TX",
+   "state": "TX",
+   "city": "Texarkana"
+  },
+  {
+   "location_id": "OK",
+   "state": "OK",
+   "city": "Ardmore"
+  }
+ ],
+ "state_forms": {
+  "LA": {
+   "agency": "LOUISIANA WORKFORCE COMMISSION",
+   "title": "EMPLOYER'S QUARTERLY REPORT OF WAGES PAID",
+   "taxable_wage_base": 7700,
+   "rate": 1.9
+  },
+  "TX": {
+   "agency": "TEXAS WORKFORCE COMMISSION",
+   "title": "EMPLOYER'S QUARTERLY REPORT",
+   "form_id": "C-3",
+   "taxable_wage_base": 9000,
+   "rate": 2.7
+  },
+  "OK": {
+   "agency": "OKLAHOMA EMPLOYMENT SECURITY COMMISSION",
+   "title": "QUARTERLY CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 25000,
+   "rate": 1.5
+  }
+ },
+ "people": [
+  {
+   "id": "TX01",
+   "name": "James Garza",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.03,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "966-48-5276"
+  },
+  {
+   "id": "TX02",
+   "name": "Maria Nguyen",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 20.65,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "924-41-8337"
+  },
+  {
+   "id": "TX03",
+   "name": "Robert Hebert",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 18.58,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "933-41-9232"
+  },
+  {
+   "id": "TX04",
+   "name": "Linda Thibodeaux",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 19.65,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "931-40-7119"
+  },
+  {
+   "id": "TX05",
+   "name": "Michael Walker",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.68,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "946-48-3290"
+  },
+  {
+   "id": "TX06",
+   "name": "Patricia Ramos",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 20.12,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "923-49-3571"
+  },
+  {
+   "id": "TX07",
+   "name": "David Boudreaux",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 18.79,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "959-42-1278"
+  },
+  {
+   "id": "TX08",
+   "name": "Jennifer Tran",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 19.02,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "946-42-9142"
+  },
+  {
+   "id": "TX09",
+   "name": "Carlos Fontenot",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 17.14,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "992-44-9607"
+  },
+  {
+   "id": "TX10",
+   "name": "Angela Castillo",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.18,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "961-41-3457"
+  },
+  {
+   "id": "TX11",
+   "name": "Kevin Henderson",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 19.12,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "993-44-1188"
+  },
+  {
+   "id": "TX12",
+   "name": "Brenda Landry",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 25.56,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "987-42-5152"
+  },
+  {
+   "id": "TX13",
+   "name": "Jose Ortiz",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 23.17,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "998-49-1870"
+  },
+  {
+   "id": "TX14",
+   "name": "Tiffany Guidry",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 23.01,
+   "state": "TX",
+   "ui_state": "TX",
+   "location": "TX",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "925-42-1059"
+  },
+  {
+   "id": "OK01",
+   "name": "Eric Mitchell",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.58,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "966-47-5016"
+  },
+  {
+   "id": "OK02",
+   "name": "Monica Cormier",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.91,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "981-47-3096"
+  },
+  {
+   "id": "OK03",
+   "name": "Juan Delgado",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 17.53,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "914-45-2816"
+  },
+  {
+   "id": "OK04",
+   "name": "Rachel Broussard",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.65,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "956-44-1898"
+  },
+  {
+   "id": "OK05",
+   "name": "Travis Perkins",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 18.11,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "982-47-4853"
+  },
+  {
+   "id": "OK06",
+   "name": "Yolanda Vasquez",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 20.66,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "951-40-6440"
+  },
+  {
+   "id": "OK07",
+   "name": "Derrick Garza",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 23.31,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "966-46-2084"
+  },
+  {
+   "id": "OK08",
+   "name": "Amber Nguyen",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 25.88,
+   "state": "OK",
+   "ui_state": "OK",
+   "location": "OK",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "911-43-5234"
+  },
+  {
+   "id": "LA01",
+   "name": "Victor Hebert",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 20.03,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "949-44-9759"
+  },
+  {
+   "id": "LA02",
+   "name": "Crystal Thibodeaux",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 20.64,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "965-45-1172"
+  },
+  {
+   "id": "LA03",
+   "name": "Roger Walker",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.21,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "998-43-4027"
+  },
+  {
+   "id": "LA04",
+   "name": "Megan Ramos",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.1,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "966-45-3222"
+  },
+  {
+   "id": "LA05",
+   "name": "Hector Boudreaux",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 21.49,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "960-46-3925"
+  },
+  {
+   "id": "LA06",
+   "name": "Shanice Tran",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 19.94,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "945-47-1650"
+  },
+  {
+   "id": "LA07",
+   "name": "Wade Fontenot",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 23.87,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "996-40-9845"
+  },
+  {
+   "id": "LA08",
+   "name": "Lorena Castillo",
+   "entity": "E1",
+   "dept": "DRIVERS",
+   "kind": "hourly",
+   "rate": 22.28,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Delivery Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "973-47-8144"
+  },
+  {
+   "id": "LA09",
+   "name": "Darnell Henderson",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 50000.0,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Office Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "972-48-3375"
+  },
+  {
+   "id": "LA10",
+   "name": "Celeste Landry",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 46000.0,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "Office Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.09,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "933-43-2590"
+  },
+  {
+   "id": "LA11",
+   "name": "{{PER-0052:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 210000,
+   "state": "LA",
+   "ui_state": "LA",
+   "location": "LA",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.24,
+   "k401": 0.03,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "983-46-9898"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-07-24"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "11": 8,
+  "12": 8
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-1880",
+  "operations_description": "Wholesale distributor of building products with warehouses in Shreveport, Texarkana and Ardmore. Delivery by company trucks.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0052:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0068:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-07-01",
+  "period_end": "2025-07-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000733",
+  "engagement_id": "ENG-2026-000412",
+  "audit_type": "field",
+  "completed_at": "2026-08-28T00:00:00Z",
+  "records_received_date": "2026-08-12",
+  "requested_date": "2026-07-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-07-06",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Wholesale distribution of building products",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Gulf Plains - audit package.pdf",
+   "lines": [
+    "From: {{PER-0053:legal_name}} <rcormier@gulfplainsdist.com>",
+    "Sent: Wednesday, August 12, 2026 2:40 PM",
+    "To: Premium Audit",
+    "Subject: Audit package",
+    "",
+    "Attached is the audit package for July 2025 to June 2026: 941s, state wage reports for Louisiana, Texas and Oklahoma, the payroll register and our payroll report.",
+    "Our Texarkana warehouse added a second shift last fall.",
+    "{{PER-0053:legal_name}}",
+    "Payroll Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Gulf Plains 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1",
+    "941-2026-Q2"
+   ]
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Gulf Plains 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Gulf Plains 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Gulf Plains 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Gulf Plains 941s.pdf"
+  },
+  {
+   "key": "bLA",
+   "type": "bundle",
+   "file": "LA wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-LA-2025-Q3",
+    "ui-LA-2025-Q4",
+    "ui-LA-2026-Q1",
+    "ui-LA-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-LA-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2025-Q3",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "ui-LA-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2025-Q4",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "ui-LA-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2026-Q1",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "ui-LA-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2026-Q2",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "bTX",
+   "type": "bundle",
+   "file": "TX wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-TX-2025-Q3",
+    "ui-TX-2025-Q4",
+    "ui-TX-2026-Q1",
+    "ui-TX-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-TX-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TX",
+   "quarter": "2025-Q3",
+   "bundle": "TX wage reports.pdf"
+  },
+  {
+   "key": "ui-TX-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TX",
+   "quarter": "2025-Q4",
+   "bundle": "TX wage reports.pdf"
+  },
+  {
+   "key": "ui-TX-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TX",
+   "quarter": "2026-Q1",
+   "bundle": "TX wage reports.pdf"
+  },
+  {
+   "key": "ui-TX-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TX",
+   "quarter": "2026-Q2",
+   "bundle": "TX wage reports.pdf"
+  },
+  {
+   "key": "bOK",
+   "type": "bundle",
+   "file": "OK wage reports.pdf",
+   "treatment": "scanned",
+   "order": [
+    "ui-OK-2025-Q3",
+    "ui-OK-2025-Q4",
+    "ui-OK-2026-Q1",
+    "ui-OK-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-OK-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "OK",
+   "quarter": "2025-Q3",
+   "bundle": "OK wage reports.pdf"
+  },
+  {
+   "key": "ui-OK-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "OK",
+   "quarter": "2025-Q4",
+   "bundle": "OK wage reports.pdf"
+  },
+  {
+   "key": "ui-OK-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "OK",
+   "quarter": "2026-Q1",
+   "bundle": "OK wage reports.pdf"
+  },
+  {
+   "key": "ui-OK-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "OK",
+   "quarter": "2026-Q2",
+   "bundle": "OK wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Red River Payroll Solutions",
+   "client_id": "RRPS-0418",
+   "from": "2025-07-01",
+   "to": "2026-06-30",
+   "file": "Gulf Plains payroll register FY26.xlsx"
+  },
+  {
+   "key": "retro",
+   "type": "text_document",
+   "file": "WC 00 05 03 D Retrospective Premium Endorsement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY",
+     "WC 00 05 03 D"
+    ],
+    "title": "RETROSPECTIVE PREMIUM ENDORSEMENT ONE YEAR PLAN",
+    "paragraphs": [
+     "Policy WC-LA-8810452     Insured: {{ORG-0068:legal_name}}     Rating period 07/01/2025 to 07/01/2026",
+     "The premium for this policy will be determined by the Retrospective Rating Plan Manual and the Schedule below.",
+     [
+      "h",
+      "Schedule"
+     ],
+     "Basic premium factor 0.210     Loss conversion factor 1.120     Minimum retrospective premium factor 0.680     Maximum retrospective premium factor 1.300     Loss limitation per accident $250,000",
+     "Tax multipliers: Louisiana 1.050     Texas 1.035     Oklahoma 1.045",
+     "Standard premium is determined from the audited exposure. The first retrospective adjustment is computed six months after the end of the rating period."
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Gulf Plains.pdf",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0068:legal_name}}",
+    "policy": "WC-LA-8810452",
+    "period": "07/01/2025 - 07/01/2026",
+    "class_rows": [
+     [
+      "LA",
+      "8018",
+      "Store: Wholesale",
+      "Shreveport warehouse",
+      "see register"
+     ],
+     [
+      "TX",
+      "8018",
+      "Store: Wholesale",
+      "Texarkana and Ardmore warehouses",
+      "see register"
+     ],
+     [
+      "LA",
+      "7380",
+      "Drivers",
+      "All drivers",
+      "see register"
+     ],
+     [
+      "LA",
+      "8810",
+      "Clerical",
+      "Office and Paul",
+      "see register"
+     ]
+    ],
+    "officers": [
+     "{{PER-0052:legal_name}} - President - included - 210,000"
+    ],
+    "subs": [],
+    "title": "Payroll Manager",
+    "date": "8/11/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-LA-8810452.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0081:legal_name}}",
+    "policy_number": "WC-LA-8810452",
+    "period_from": "07/01/2025",
+    "period_to": "07/01/2026",
+    "name": "{{ORG-0068:legal_name}}",
+    "fein": "{{ORG-0068:fein}}",
+    "address": "{{ORG-0068:street.street}}",
+    "city": "{{ORG-0068:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "LA",
+     "TX",
+     "OK"
+    ],
+    "states_3c": "None",
+    "el_limits": "$500,000 each accident / $500,000 policy limit / $500,000 each employee",
+    "rows": [],
+    "deposit": "26,438.64",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 00 05 03 D",
+      "Retrospective Premium Endorsement, One Year Plan"
+     ],
+     [
+      "WC 17 03 01",
+      "Louisiana Amendatory Endorsement"
+     ],
+     [
+      "WC 42 03 01",
+      "Texas Amendatory Endorsement"
+     ],
+     [
+      "WC 35 03 01",
+      "Oklahoma Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-la",
+   "type": "business_registration",
+   "file": "LA SOS annual report Gulf Plains 2025.pdf",
+   "content": {
+    "state_title": "Louisiana Secretary of State, Commercial Division",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "34882117K",
+    "name": "{{ORG-0068:legal_name}}",
+    "jurisdiction": "Louisiana",
+    "year": "2025",
+    "principal_address": "{{ORG-0068:street.street}}",
+    "principal_city": "{{ORG-0068:street.csz}}",
+    "agent_name": "{{PER-0052:legal_name}}",
+    "agent_address": "{{ORG-0068:street.street}}",
+    "agent_city": "{{ORG-0068:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0052:legal_name}}",
+      "President",
+      "{{ORG-0068:street.street}}, {{ORG-0068:street.csz}}"
+     ],
+     [
+      "{{PER-0052:legal_name}}",
+      "Director",
+      "{{ORG-0068:street.street}}, {{ORG-0068:street.csz}}"
+     ]
+    ],
+    "filed": "06/24/2025"
+   }
+  },
+  {
+   "key": "locs",
+   "type": "table_xlsx",
+   "file": "Gulf Plains locations and staff.xlsx",
+   "record_type": "jobsite_records",
+   "content": {
+    "sheet": "Locations",
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0068:legal_name}}",
+     "Locations and staff",
+     "As of June 30, 2026"
+    ],
+    "cols": [
+     "Location",
+     "Street",
+     "City, state, ZIP",
+     "Operation",
+     "Warehouse staff",
+     "Drivers based",
+     "Office staff",
+     "Shifts"
+    ],
+    "row_fields": [
+     "location",
+     "street",
+     "city",
+     "operation",
+     "warehouse_staff",
+     "drivers",
+     "office_staff",
+     "shifts"
+    ],
+    "total_cols": [
+     4,
+     5,
+     6
+    ],
+    "rows": [
+     [
+      "L1",
+      "{{ORG-0068:street.street}}",
+      "{{ORG-0068:street.csz}}",
+      "Warehouse and office",
+      6,
+      2,
+      3,
+      "One"
+     ],
+     [
+      "L2",
+      "4100 Summerhill Road",
+      "Texarkana, TX 75503",
+      "Warehouse",
+      11,
+      3,
+      0,
+      "Two, second shift from October 2025"
+     ],
+     [
+      "L3",
+      "1800 Veterans Boulevard",
+      "Ardmore, OK 73401",
+      "Warehouse",
+      6,
+      2,
+      0,
+      "One"
+     ]
+    ],
+    "params": [
+     [
+      "Report",
+      "Locations and staff"
+     ],
+     [
+      "Company",
+      "{{ORG-0068:legal_name}}"
+     ],
+     [
+      "As of",
+      "June 30, 2026"
+     ],
+     [
+      "Source",
+      "Human resources"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report puts the Ardmore warehouse in Texas and all drivers in Louisiana. The state wage reports place each worker in the state where they work",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[*].pay_components.state"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "total_not_footing",
+   "document": "reg",
+   "quarter": "2026-Q1",
+   "delta": -1800,
+   "payload_field": "sources.payroll[payroll_register E1 2026-Q1]",
+   "description": "The first quarter 2026 total in the register is 1,800.00 lower than its check date totals",
+   "affects_premium": true
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "ui-TX-2025-Q4",
+   "file": "TWC C-3 Q4 2025 copy.pdf",
+   "treatment": "faxed",
+   "description": "The fourth quarter Texas wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "audited_standard_premium_to_retrospective_plan"
+ },
+ "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-la",
+ "operations_evidence": [
+  [
+   "locs",
+   "row[L1].operation"
+  ],
+  [
+   "locs",
+   "row[L2].operation"
+  ],
+  [
+   "locs",
+   "row[L3].operation"
+  ],
+  [
+   "cover",
+   "para[5]"
+  ]
+ ],
+ "guide": {
+  "summary": "A building products distributor with warehouses in Louisiana, Texas and Oklahoma, on a retrospective rating plan. The audit splits payroll by state and class, applies no premium discount because the plan replaces it, and passes the audited standard premium to the plan.",
+  "scenario": "Gulf Plains Distribution, Inc. runs three warehouses, rated in 8018, with company delivery drivers based at each in 7380 and an office in Shreveport in 8810. Its policy with Prairie Shield ran from 1 July 2025 to 1 July 2026, with Louisiana, Texas and Oklahoma in Item 3A, on a one-year retrospective rating plan.\n\n| Location | State | Warehouse staff | Drivers | Office |\n| --- | --- | --- | --- | --- |\n| Shreveport | Louisiana | 6 | 2 | 3 |\n| Texarkana | Texas | 11, two shifts from October 2025 | 3 | |\n| Ardmore | Oklahoma | 6 | 2 | |\n\nThe state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects.\n\nUnder a retrospective plan, the final premium depends on the insured's own losses, calculated after the rating period. The audit's part is to fix the audited standard premium, with no premium discount, which the plan replaces. The plan then computes the retrospective premium later.",
+  "files": {
+   "cover": "The payroll manager's email with the audit package",
+   "reg": "The payroll register for the policy year. Planted: one quarter total 1,800.00 low",
+   "retro": "The retrospective premium endorsement, WC 00 05 03 D",
+   "selfaudit": "The insured's payroll report. Planted: Ardmore in Texas and all drivers in Louisiana",
+   "pip": "The policy information page: three states and the retrospective endorsement",
+   "sos-la": "The Louisiana annual report, naming Paul Doucet as president",
+   "locs": "The location list: each warehouse's address, state, staff and drivers"
+  },
+  "provenance_examples": [
+   "Two values show W15's evidence and pricing.",
+   "",
+   "The Ardmore row of the location list, each cell labelled where it sits:",
+   "",
+   "```json\n[\n  {\n    \"field\": \"row[L3].location\",\n    \"raw\": \"L3\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"A8\"\n  },\n  {\n    \"field\": \"row[L3].street\",\n    \"raw\": \"1800 Veterans Boulevard\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"B8\"\n  },\n  {\n    \"field\": \"row[L3].city\",\n    \"raw\": \"Ardmore, OK 73401\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"C8\"\n  },\n  {\n    \"field\": \"row[L3].operation\",\n    \"raw\": \"Warehouse\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"D8\"\n  },\n  {\n    \"field\": \"row[L3].warehouse_staff\",\n    \"raw\": \"6\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"E8\"\n  },\n  {\n    \"field\": \"row[L3].drivers\",\n    \"raw\": \"2\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"F8\"\n  },\n  {\n    \"field\": \"row[L3].office_staff\",\n    \"raw\": \"0\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"G8\"\n  },\n  {\n    \"field\": \"row[L3].shifts\",\n    \"raw\": \"One\",\n    \"sheet\": \"Locations\",\n    \"cell\": \"H8\"\n  }\n]\n```",
+   "",
+   "The first premium steps, by state, without a premium discount step:",
+   "",
+   "```json\n[\n  {\n    \"order\": 1,\n    \"step\": \"manual_premium\",\n    \"state\": \"LA\",\n    \"output\": 31542.48\n  },\n  {\n    \"order\": 2,\n    \"step\": \"experience_mod\",\n    \"state\": \"LA\",\n    \"output\": 27757.38\n  },\n  {\n    \"order\": 3,\n    \"step\": \"standard_premium\",\n    \"state\": \"LA\",\n    \"output\": 27757.38\n  },\n  {\n    \"order\": 4,\n    \"step\": \"expense_constant\",\n    \"state\": \"LA\",\n    \"output\": 27917.38\n  },\n  {\n    \"order\": 5,\n    \"step\": \"terrorism\",\n    \"state\": \"LA\",\n    \"output\": 28162.58\n  },\n  {\n    \"order\": 6,\n    \"step\": \"minimum_premium\",\n    \"state\": \"LA\",\n    \"output\": 28162.58\n  }\n]\n```"
+  ]
+ }
+}

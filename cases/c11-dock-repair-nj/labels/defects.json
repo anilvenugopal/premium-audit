@@ -1,0 +1,47 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ3",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Two gross pay cells in the register are stored as text",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "jobsites",
+        "workers[*].pay_components"
+      ],
+      "description": "The payroll report describes the dock crew as land based. The job list and crew hours show pier and barge work",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D007"
+      ],
+      "fields": [
+        "sources.payroll[state_ui E1 2025-Q2]"
+      ],
+      "description": "The second quarter WR-30 is missing. The 941 and the register cover the quarter",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+ "request_id": "REQ-AUD-2026-000418",
+ "case_id": "AUD-2026-000418",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-04-01",
+  "to": "2026-04-01"
+ },
+ "states": [
+  "TN"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Copper Kettle Hospitality, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "The Copper Kettle",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "18-7586408",
+   "addresses": [
+    {
+     "street": "1408 Division Street",
+     "city": "Nashville",
+     "state": "TN",
+     "zip": "37203",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Marcus Delaney",
+     "title": "President",
+     "evidence": "workers[0].name",
+     "addresses": [
+      {
+       "street": "1408 Division Street",
+       "city": "Nashville",
+       "state": "TN",
+       "zip": "37203",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    },
+    {
+     "name": "Ruth Delaney",
+     "title": "Secretary",
+     "evidence": "officers[1].name"
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-04-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Copper Kettle Hospitality, Inc.",
+     "fein": "18-7586408",
+     "street": "1408 Division Street"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Copper Kettle Catering LLC",
+     "type": "legal",
+     "evidence": "records.entities_in_records[1].name"
+    },
+    {
+     "name": "Copper Kettle Events",
+     "type": "trade",
+     "evidence": "records.entities_in_records[1].other_names[0].name"
+    }
+   ],
+   "fein": "78-9738118",
+   "addresses": [
+    {
+     "street": "230 Mallory Station Road",
+     "city": "Franklin",
+     "state": "TN",
+     "zip": "37067",
+     "use": "street",
+     "evidence": "records.entities_in_records[1].addresses[0].address"
+    }
+   ]
+  }
+ ],
+ "links": []
+}

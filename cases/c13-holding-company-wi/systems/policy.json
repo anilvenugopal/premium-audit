@@ -1,0 +1,96 @@
+{
+  "account": {
+    "name": "Lakeshore Industrial Products, Inc.",
+    "producer": "Brew City Insurance Partners"
+  },
+  "policy": {
+    "policy_number": "WC-WI-5507219",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2024-10-01",
+        "expiration_date": "2025-10-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Lakeshore Industrial Products, Inc.",
+            "fein": "79-9779315",
+            "address": "4400 West Burnham Street",
+            "city": "Milwaukee, WI 53219"
+          },
+          {
+            "entity_id": "E2",
+            "name": "Badger Precision Machining LLC",
+            "fein": "96-7486271",
+            "address": "1250 Pilgrim Parkway",
+            "city": "Elm Grove, WI 53122",
+            "effective_date": "2025-05-01"
+          }
+        ],
+        "states_3a": [
+          "WI"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "WI",
+            "city": "Milwaukee"
+          },
+          {
+            "location_id": "L2",
+            "state": "WI",
+            "city": "Elm Grove"
+          }
+        ],
+        "classes": [
+          {
+            "state": "WI",
+            "class_code": "3632",
+            "basis": "payroll",
+            "estimated_exposure": "610000",
+            "rate": "2.58"
+          },
+          {
+            "state": "WI",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "302000",
+            "rate": "0.16"
+          },
+          {
+            "state": "WI",
+            "class_code": "8742",
+            "basis": "payroll",
+            "estimated_exposure": "90000",
+            "rate": "0.40"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "WI",
+            "experience_mod": "0.94",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "PSC WC 11 02",
+            "title": "Policy Change Endorsement",
+            "effective_date": "2025-05-01",
+            "change_type": "named_insured",
+            "detail": "Adds Badger Precision Machining LLC as a named insured"
+          }
+        ]
+      }
+    ]
+  }
+}

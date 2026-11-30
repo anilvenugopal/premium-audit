@@ -1,0 +1,47 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ3",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Two gross pay cells in the register are stored as text",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The payroll report places all store and warehouse staff in 8017 for the whole year. The endorsement moves them to 8292 from 08/04/2025",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 12,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "prior_audit",
+        "underwriting.operations_description"
+      ],
+      "description": "The prior audit and the underwriting submission describe retail only. The current records show the change to warehouse operations",
+      "resolution": "no_effect",
+      "affects_premium": false
+    }
+  ]
+}

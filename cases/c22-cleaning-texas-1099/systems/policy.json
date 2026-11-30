@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Lone Star Clean Team LLC",
+    "producer": "Bayou Business Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-TX-5590318",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-07-01",
+        "expiration_date": "2026-07-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Lone Star Clean Team LLC",
+            "fein": "97-8095345",
+            "address": "9550 Westheimer Road, Suite 210",
+            "city": "Houston, TX 77063"
+          }
+        ],
+        "states_3a": [
+          "TX"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "TX",
+            "city": "Houston"
+          }
+        ],
+        "classes": [
+          {
+            "state": "TX",
+            "class_code": "9014",
+            "basis": "payroll",
+            "estimated_exposure": "118000",
+            "rate": "1.82"
+          },
+          {
+            "state": "TX",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "93000",
+            "rate": "0.09"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "TX",
+            "experience_mod": "1.05",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

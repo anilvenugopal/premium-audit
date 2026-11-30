@@ -1,0 +1,1297 @@
+{
+ "case": "W4",
+ "folder": "c04-electrical-california",
+ "seed": 4404,
+ "carrier": "{{ORG-0057:legal_name}}",
+ "producer": "{{ORG-0072:legal_name}}",
+ "policy": {
+  "number": "WC-CA-2290471",
+  "effective": "2025-09-01",
+  "expiration": "2026-09-01",
+  "primary_state": "CA",
+  "states_3a": [
+   "CA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.04",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "CA",
+    "class_code": "5140",
+    "amount": "390000"
+   },
+   {
+    "state": "CA",
+    "class_code": "5190",
+    "amount": "135000"
+   },
+   {
+    "state": "CA",
+    "class_code": "5195",
+    "amount": "300000"
+   },
+   {
+    "state": "CA",
+    "class_code": "8810",
+    "amount": "120000"
+   },
+   {
+    "state": "CA",
+    "class_code": "8742",
+    "amount": "270000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0062:legal_name}}",
+   "trade": "{{ORG-0062:names.1}}",
+   "address": "{{ORG-0062:street.street}}",
+   "city": "{{ORG-0062:street.csz}}",
+   "state": "CA",
+   "ui_account": "412-7730-4",
+   "area_code": 408,
+   "signer": "{{PER-0041:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0042:legal_name}}",
+   "ein": "{{ORG-0062:fein}}",
+   "phone": "{{ORG-0062:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "CA",
+   "city": "San Jose"
+  }
+ ],
+ "state_forms": {
+  "CA": {
+   "agency": "EMPLOYMENT DEVELOPMENT DEPARTMENT",
+   "title": "QUARTERLY CONTRIBUTION RETURN AND REPORT OF WAGES (CONTINUATION)",
+   "form_id": "DE 9C",
+   "taxable_wage_base": 7000,
+   "rate": 3.4
+  }
+ },
+ "people": [
+  {
+   "id": "1101",
+   "name": "Hector Salinas",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 54.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5140": 0.7,
+     "5195": 0.3
+    },
+    "audited": {
+     "5140": 0.75,
+     "5195": 0.25
+    },
+    "finding": "F3",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "regular hourly wage verified against the 36.00 threshold",
+      "result": "passed"
+     },
+     {
+      "check": "time records by task",
+      "result": "passed"
+     }
+    ]
+   },
+   "field": true,
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   },
+   "ssn": "949-42-8681"
+  },
+  {
+   "id": "1102",
+   "name": "Bryce Lindgren",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 52.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5140": 0.7,
+     "5195": 0.3
+    },
+    "audited": "5140",
+    "finding": "F4",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "regular hourly wage verified against the 36.00 threshold",
+      "result": "passed"
+     },
+     {
+      "check": "time records by task searched",
+      "result": "failed",
+      "note": "No records divide hours between wiring and cabling"
+     }
+    ],
+    "missing_signals": [
+     {
+      "field": "workers[1102].division_support.records_by_class",
+      "who_supplies": "insured"
+     }
+    ]
+   },
+   "field": true,
+   "division_support": {
+    "records_by_class": false
+   },
+   "ssn": "946-48-8444"
+  },
+  {
+   "id": "1103",
+   "name": "Wen Zhao",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 58.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5140": 0.7,
+     "5195": 0.3
+    },
+    "audited": {
+     "5140": 0.65,
+     "5195": 0.35
+    },
+    "finding": "F3",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "regular hourly wage verified against the 36.00 threshold",
+      "result": "passed"
+     },
+     {
+      "check": "time records by task",
+      "result": "passed"
+     }
+    ]
+   },
+   "field": true,
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   },
+   "ssn": "955-48-9589"
+  },
+  {
+   "id": "1104",
+   "name": "Caleb Ostrowski",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 49.5,
+   "state": "CA",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5140": 0.7,
+     "5195": 0.3
+    },
+    "audited": {
+     "5140": 0.7,
+     "5195": 0.3
+    },
+    "finding": "F3",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "regular hourly wage verified against the 36.00 threshold",
+      "result": "passed"
+     },
+     {
+      "check": "time records by task",
+      "result": "passed"
+     }
+    ]
+   },
+   "field": true,
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   },
+   "ssn": "943-41-2244"
+  },
+  {
+   "id": "1105",
+   "name": "Isaac Moreno",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 55.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5140": 0.7,
+     "5195": 0.3
+    },
+    "audited": "5140",
+    "finding": "F4",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "regular hourly wage verified against the 36.00 threshold",
+      "result": "passed"
+     },
+     {
+      "check": "time records by task searched",
+      "result": "failed",
+      "note": "No records divide hours between wiring and cabling"
+     }
+    ],
+    "missing_signals": [
+     {
+      "field": "workers[1105].division_support.records_by_class",
+      "who_supplies": "insured"
+     }
+    ]
+   },
+   "field": true,
+   "division_support": {
+    "records_by_class": false
+   },
+   "ssn": "924-44-8683"
+  },
+  {
+   "id": "1201",
+   "name": "Tyler Vang",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 29.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Apprentice Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5190": 0.7,
+     "5195": 0.3
+    },
+    "audited": {
+     "5190": 0.8,
+     "5195": 0.2
+    },
+    "finding": "F3",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "time records by task",
+      "result": "passed"
+     }
+    ]
+   },
+   "field": true,
+   "overtime_shown_separately": true,
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   },
+   "ssn": "927-48-3677"
+  },
+  {
+   "id": "1202",
+   "name": "Jordan Pruitt",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 27.5,
+   "state": "CA",
+   "location": "L1",
+   "title": "Apprentice Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5190": 0.7,
+     "5195": 0.3
+    },
+    "audited": "5190",
+    "finding": "F4",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "time records by task searched",
+      "result": "failed",
+      "note": "No records divide hours between wiring and cabling"
+     }
+    ],
+    "missing_signals": [
+     {
+      "field": "workers[1202].division_support.records_by_class",
+      "who_supplies": "insured"
+     }
+    ]
+   },
+   "field": true,
+   "overtime_shown_separately": false,
+   "division_support": {
+    "records_by_class": false
+   },
+   "ssn": "992-40-6490"
+  },
+  {
+   "id": "1203",
+   "name": "Marisol Ochoa",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 31.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Apprentice Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": {
+     "5190": 0.7,
+     "5195": 0.3
+    },
+    "audited": "5190",
+    "finding": "F4",
+    "rule": "Division of payroll",
+    "checks": [
+     {
+      "check": "time records by task searched",
+      "result": "failed",
+      "note": "No records divide hours between wiring and cabling"
+     }
+    ],
+    "missing_signals": [
+     {
+      "field": "workers[1203].division_support.records_by_class",
+      "who_supplies": "insured"
+     }
+    ]
+   },
+   "field": true,
+   "overtime_shown_separately": false,
+   "division_support": {
+    "records_by_class": false
+   },
+   "ssn": "936-41-4259"
+  },
+  {
+   "id": "1301",
+   "name": "Darnell Pierce",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 34.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Low Voltage Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5195",
+    "audited": "5195"
+   },
+   "field": true,
+   "ssn": "942-40-6551"
+  },
+  {
+   "id": "2001",
+   "name": "{{PER-0042:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 68000,
+   "state": "CA",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "989-47-1363"
+  },
+  {
+   "id": "2002",
+   "name": "Kenji Mori",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "hourly",
+   "rate": 26.0,
+   "state": "CA",
+   "location": "L1",
+   "title": "Dispatcher",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "931-44-1092"
+  },
+  {
+   "id": "2101",
+   "name": "Sean Callahan",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 92000,
+   "state": "CA",
+   "location": "L1",
+   "title": "Estimator",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "940-48-1542"
+  },
+  {
+   "id": "3001",
+   "name": "{{PER-0041:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 185000,
+   "state": "CA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.24,
+   "k401": 0.06,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "956-42-5062"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-07-04",
+  "last": "2026-09-25"
+ },
+ "overtime_hours": {
+  "default": 3,
+  "6": 8,
+  "7": 8,
+  "8": 8
+ },
+ "extras": [
+  {
+   "date": "2025-12-19",
+   "person": "1101",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1102",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1103",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1104",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1105",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1201",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1202",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1203",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1301",
+   "kind": "bonus",
+   "amount": 500,
+   "memo": "Holiday bonus"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "CA-26-11408",
+   "date_of_loss": "2026-02-10",
+   "claimant_name": "Tyler Vang",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "apprentice electrician",
+   "accident_state": "CA",
+   "status": "closed"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-2044",
+  "operations_description": "Commercial and residential electrical contractor. Low voltage voice and data cabling on most jobs.",
+  "answers": {
+   "dual_wage_records": "Time cards kept",
+   "uses_subcontractors": "No"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0041:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0062:legal_name}}"
+   },
+   {
+    "name": "{{PER-0066:legal_name}}",
+    "title": "Secretary",
+    "company": "{{ORG-0062:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-09-01",
+  "period_end": "2025-09-01",
+  "exposure": [
+   {
+    "state": "CA",
+    "class_code": "5190",
+    "basis": "payroll",
+    "amount": "574800.00"
+   },
+   {
+    "state": "CA",
+    "class_code": "5195",
+    "basis": "payroll",
+    "amount": "246300.00"
+   },
+   {
+    "state": "CA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "118200.00"
+   },
+   {
+    "state": "CA",
+    "class_code": "8742",
+    "basis": "payroll",
+    "amount": "259000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000877",
+  "engagement_id": "ENG-2026-000502",
+  "audit_type": "field",
+  "completed_at": "2026-10-29T00:00:00Z",
+  "records_received_date": "2026-10-14",
+  "requested_date": "2026-09-08",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "time_records",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-09-08",
+    "method": "email"
+   },
+   {
+    "attempt_date": "2026-09-30",
+    "method": "phone"
+   }
+  ]
+ },
+ "operations_description": "Electrical contractor, wiring within buildings and low voltage cabling",
+ "operations_source": "cover",
+ "officer_source": "officers",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Bright Circuit - WC audit records.pdf",
+   "lines": [
+    "From: {{PER-0042:legal_name}} <gloria@brightcircuitelectric.com>",
+    "Sent: Wednesday, October 14, 2026 2:18 PM",
+    "To: Premium Audit",
+    "Subject: Bright Circuit - WC audit records",
+    "",
+    "Attached are the records for the workers comp audit for 9/1/2025 to 9/1/2026.",
+    "1. Our electricians also pull low voltage data and phone cable on most jobs. We report about 30 percent of their pay as cabling, which is what our agent suggested.",
+    "2. Some of the crew fill in the job time sheets by task, and those are attached. The others turn in daily hours only.",
+    "3. The third quarter 941 for this year is not filed yet, so I printed the journal for July to September.",
+    "4. The second quarter 941 is with our accountant. The register covers that quarter.",
+    "{{PER-0042:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b941",
+   "type": "bundle",
+   "file": "scan_20261014_0931.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q3",
+    "941-Q4",
+    "941-2026Q1"
+   ]
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan_20261014_0931.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan_20261014_0931.pdf"
+  },
+  {
+   "key": "941-2026Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "scan_20261014_0931.pdf"
+  },
+  {
+   "key": "941-2026Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "file": "941 Q2 2026.pdf"
+  },
+  {
+   "key": "bDE9C",
+   "type": "bundle",
+   "file": "EDD DE 9C filings.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-Q3",
+    "ui-Q4",
+    "ui-2026Q1",
+    "ui-2026Q2"
+   ]
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "EDD DE 9C filings.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "EDD DE 9C filings.pdf"
+  },
+  {
+   "key": "ui-2026Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "EDD DE 9C filings.pdf"
+  },
+  {
+   "key": "ui-2026Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "EDD DE 9C filings.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "{{ORG-0073:legal_name}}",
+   "client_id": "VPC-30871",
+   "from": "2025-07-01",
+   "to": "2026-06-30",
+   "file": "Bright Circuit payroll register Jul25-Jun26.xlsx"
+  },
+  {
+   "key": "jrn",
+   "type": "payroll_journal_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q3",
+   "provider": "{{ORG-0073:legal_name}}",
+   "file": "Payroll journal Jul-Sep 2026.pdf"
+  },
+  {
+   "key": "tasks",
+   "type": "task_time_report",
+   "file": "Job time by task - crew.pdf",
+   "treatment": "scanned",
+   "people": [
+    "1101",
+    "1103",
+    "1104",
+    "1201"
+   ],
+   "codes": [
+    "5140",
+    "5190",
+    "5195"
+   ],
+   "labels": [
+    "Wiring 5140",
+    "Wiring 5190",
+    "Cabling 5195"
+   ],
+   "header": [
+    "{{ORG-0062:legal_name}}",
+    "Job Time Summary by Task",
+    "Hours from daily job time sheets, by quarter",
+    "Wiring = electrical wiring within buildings. Cabling = low voltage voice and data cable"
+   ]
+  },
+  {
+   "key": "officers",
+   "type": "officer_record",
+   "file": "Corporate minutes 2025.pdf",
+   "record": {
+    "letterhead": [
+     "{{ORG-0062:legal_name}}",
+     "{{ORG-0062:street.street}}, {{ORG-0062:street.csz}}"
+    ],
+    "title": "MINUTES OF THE ANNUAL MEETING OF THE BOARD OF DIRECTORS",
+    "paragraphs": [
+     "The board met on August 12, 2025. All directors were present.",
+     [
+      "h",
+      "Officers"
+     ],
+     "{{PER-0041:legal_name}} was re-elected President. His duties are sales and estimating outside the office.",
+     [
+      "h",
+      "Compensation"
+     ],
+     [
+      "field",
+      "officer_salary",
+      "The salary of the President is set at $185,000 per year.",
+      185000
+     ],
+     [
+      "h",
+      "Workers compensation"
+     ],
+     "The President remains covered under the workers compensation policy."
+    ],
+    "sign": [
+     [
+      "{{PER-0041:legal_name}}",
+      "President",
+      "08/12/2025"
+     ],
+     [
+      "{{PER-0066:legal_name}}",
+      "Secretary",
+      "08/12/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Bright Circuit.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0057:mailing.street}}, Sacramento CA 95860",
+    "insured": "{{ORG-0062:legal_name}}",
+    "policy": "WC-CA-2290471",
+    "period": "09/01/2025 - 09/01/2026",
+    "class_rows": [
+     [
+      "CA",
+      "5190",
+      "Electrical Wiring",
+      "Electricians 70%",
+      "612,000"
+     ],
+     [
+      "CA",
+      "5195",
+      "Communications Cabling",
+      "Electricians 30% + Darnell",
+      "331,000"
+     ],
+     [
+      "CA",
+      "8810",
+      "Clerical Office",
+      "Gloria, Kenji",
+      "124,000"
+     ],
+     [
+      "CA",
+      "8742",
+      "Salespersons - Outside",
+      "Sean, Ramon",
+      "277,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0041:legal_name}} - President - included - 185,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "10/13/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-CA-2290471.pdf",
+   "content": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "producer": "{{ORG-0072:legal_name}}",
+    "policy_number": "WC-CA-2290471",
+    "period_from": "09/01/2025",
+    "period_to": "09/01/2026",
+    "name": "{{ORG-0062:legal_name}}",
+    "fein": "{{ORG-0062:fein}}",
+    "address": "{{ORG-0062:street.street}}",
+    "city": "{{ORG-0062:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "CA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$1,000,000 each accident / $1,000,000 policy limit / $1,000,000 each employee",
+    "rows": [],
+    "deposit": "47,423.13"
+   }
+  },
+  {
+   "key": "sos-ca",
+   "type": "business_registration",
+   "file": "CA statement of information 2025.pdf",
+   "content": {
+    "state_title": "California Secretary of State",
+    "form_title": "Statement of Information, Stock Corporation",
+    "control_number": "C4412087",
+    "name": "{{ORG-0062:legal_name}}",
+    "jurisdiction": "California",
+    "year": "2025",
+    "principal_address": "{{ORG-0062:street.street}}",
+    "principal_city": "{{ORG-0062:street.csz}}",
+    "agent_name": "{{PER-0041:legal_name}}",
+    "agent_address": "{{ORG-0062:street.street}}",
+    "agent_city": "{{ORG-0062:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0041:legal_name}}",
+      "Chief Executive Officer",
+      "{{ORG-0062:street.street}}, {{ORG-0062:street.csz}}"
+     ],
+     [
+      "{{PER-0066:legal_name}}",
+      "Secretary",
+      "{{ORG-0062:street.street}}, {{ORG-0062:street.csz}}"
+     ],
+     [
+      "{{PER-0041:legal_name}}",
+      "Chief Financial Officer",
+      "{{ORG-0062:street.street}}, {{ORG-0062:street.csz}}"
+     ]
+    ],
+    "filed": "02/11/2025"
+   }
+  },
+  {
+   "key": "cslb",
+   "type": "license_record",
+   "file": "CSLB license detail 1024587.pdf",
+   "content": {
+    "board": "Contractors State License Board, State of California",
+    "license_number": "1024587",
+    "name": "{{ORG-0062:legal_name}}",
+    "entity_type": "Corporation",
+    "address": "{{ORG-0062:street.street}}",
+    "city": "{{ORG-0062:street.csz}}",
+    "status": "Active",
+    "issued": "03/14/2012",
+    "expires": "03/31/2027",
+    "classes": [
+     [
+      "C-10",
+      "Electrical"
+     ],
+     [
+      "C-7",
+      "Low Voltage Systems"
+     ]
+    ],
+    "personnel": [
+     [
+      "{{PER-0041:legal_name}}",
+      "President, Responsible Managing Officer"
+     ]
+    ],
+    "wc_insurer": "{{ORG-0057:legal_name}}",
+    "wc_policy": "WC-CA-2290471",
+    "wc_effective": "09/01/2025",
+    "wc_expires": "09/01/2026"
+   }
+  },
+  {
+   "key": "eml-rates",
+   "type": "email_eml",
+   "file": "Apprentice agreements and pay rates.eml",
+   "content": {
+    "from": "{{PER-0042:legal_name}} <gloria@brightcircuitelectric.com>",
+    "to": "Premium Audit <premiumaudit@pacificcrestindemnity.com>",
+    "date": "Fri, 16 Oct 2026 10:41:55 -0700",
+    "subject": "Apprentice agreements and pay rates",
+    "message_id": "<20261016104155.3121@brightcircuitelectric.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Here are the apprentice agreements for our three apprentices and our list of",
+     "hourly rates for the field crew, as you asked.",
+     "",
+     "{{PER-0042:legal_name}}",
+     "Office Manager, {{ORG-0062:legal_name}}",
+     "{{ORG-0062:phone}}"
+    ]
+   }
+  },
+  {
+   "key": "rates",
+   "type": "pay_rates_xlsx",
+   "in_email": "eml-rates",
+   "attachment_name": "Field pay rates.xlsx",
+   "content": {
+    "company": "{{ORG-0062:legal_name}}",
+    "title": "Hourly rates, field employees",
+    "note": "Rates as kept in the office file",
+    "effective": "01/01/2025",
+    "override": {
+     "1203": {
+      "rate": 27.5,
+      "effective": "06/02/2025"
+     }
+    }
+   }
+  },
+  {
+   "key": "das-1201",
+   "type": "apprentice_agreement",
+   "in_email": "eml-rates",
+   "attachment_name": "DAS 1 Tyler Vang.pdf",
+   "content": {
+    "agency": "California Division of Apprenticeship Standards",
+    "form_number": "DAS 1",
+    "apprentice": "Tyler Vang",
+    "occupation": "Inside Wireman",
+    "sponsor": "{{ORG-0087:legal_name}}",
+    "employer": "{{ORG-0062:legal_name}}",
+    "employer_address": "{{ORG-0062:street.street}}",
+    "employer_city": "{{ORG-0062:street.csz}}",
+    "start_date": "06/03/2024",
+    "term": "Five years, 8,000 hours of work experience",
+    "wage_rate": "25.50",
+    "wage_note": "Progresses by step as the apprentice completes hours and classes",
+    "signer": "{{PER-0041:legal_name}}",
+    "signer_title": "President",
+    "signed": "06/03/2024"
+   }
+  },
+  {
+   "key": "das-1202",
+   "type": "apprentice_agreement",
+   "in_email": "eml-rates",
+   "attachment_name": "DAS 1 Jordan Pruitt.pdf",
+   "content": {
+    "agency": "California Division of Apprenticeship Standards",
+    "form_number": "DAS 1",
+    "apprentice": "Jordan Pruitt",
+    "occupation": "Inside Wireman",
+    "sponsor": "{{ORG-0087:legal_name}}",
+    "employer": "{{ORG-0062:legal_name}}",
+    "employer_address": "{{ORG-0062:street.street}}",
+    "employer_city": "{{ORG-0062:street.csz}}",
+    "start_date": "06/03/2024",
+    "term": "Five years, 8,000 hours of work experience",
+    "wage_rate": "24.00",
+    "wage_note": "Progresses by step as the apprentice completes hours and classes",
+    "signer": "{{PER-0041:legal_name}}",
+    "signer_title": "President",
+    "signed": "06/03/2024"
+   }
+  },
+  {
+   "key": "das-1203",
+   "type": "apprentice_agreement",
+   "in_email": "eml-rates",
+   "attachment_name": "DAS 1 Marisol Ochoa.pdf",
+   "content": {
+    "agency": "California Division of Apprenticeship Standards",
+    "form_number": "DAS 1",
+    "apprentice": "Marisol Ochoa",
+    "occupation": "Inside Wireman",
+    "sponsor": "{{ORG-0087:legal_name}}",
+    "employer": "{{ORG-0062:legal_name}}",
+    "employer_address": "{{ORG-0062:street.street}}",
+    "employer_city": "{{ORG-0062:street.csz}}",
+    "start_date": "06/03/2024",
+    "term": "Five years, 8,000 hours of work experience",
+    "wage_rate": "26.00",
+    "wage_note": "Progresses by step as the apprentice completes hours and classes",
+    "signer": "{{PER-0041:legal_name}}",
+    "signer_title": "President",
+    "signed": "06/03/2024"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "omit_document",
+   "document": "941-2026Q2",
+   "description": "The 941 for the second quarter of 2026 was not sent. The register and the DE 9C cover the quarter",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "sources.payroll[form_941 E1 2026-Q2]"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "reg",
+   "rule": 7,
+   "kind": "missing",
+   "description": "The register shows overtime for apprentices Jordan Pruitt and Marisol Ochoa inside regular pay. The payroll report excludes their overtime premium, which needs overtime shown by employee",
+   "resolution": "requested_record",
+   "record_type": "payroll_register",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[1202].overtime",
+    "workers[1203].overtime"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 4,
+   "kind": "conflicting",
+   "description": "The payroll report puts all electricians in 5190. In California 5190 is the low wage class. Journeymen paid 36.00 an hour or more take 5140",
+   "resolution": "corrected_value",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[*].class_assignments"
+   ]
+  },
+  {
+   "id": "DQ4",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report places 30 percent of every electrician in 5195. Time records by task support a split for four of the eight",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[*].class_assignments"
+   ]
+  },
+  {
+   "id": "DQ5",
+   "op": "declare",
+   "document": "rates",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The pay rate list shows apprentice Marisol Ochoa at 27.50, her rate before her last step increase. The register pays her 31.00 throughout the policy year. Both rates are below 36.00, so her class is unchanged",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "workers[1203]"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "dual_wage_and_division_of_payroll"
+ },
+ "narrative": "# Case W4: {{ORG-0062:names.1}}, San Jose, California\n\nWorkers' compensation final audit, field audit. Policy WC-CA-2290471, 1 September 2025 to 1 September 2026, written by {{ORG-0057:legal_name}}. California only (WCIRB). Rating plan: guaranteed cost.\n\n## The insured's year\n\n{{ORG-0062:names.1}} wires commercial and residential buildings. Its electricians also pull low voltage voice and data cable on most jobs. Five journeymen earn between 49.50 and 58.00 an hour. Three apprentices earn between 27.50 and 31.00. One technician does only cabling. Two office staff, an estimator and the President, who sells and estimates outside, complete the payroll.\n\nCalifornia rates electrical wiring on a dual wage pair. Class 5140 applies to employees whose regular hourly wage equals or exceeds 36.00, and 5190 to those below it. Low voltage communications cabling within buildings is 5195. Payroll may be divided between wiring and cabling only where time records by task support it.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The second quarter 2026 941 was not sent |\n| DQ2 | Two apprentices' overtime is printed inside regular pay. The insured excluded their overtime premium anyway |\n| DQ3 | The insured's payroll report uses 5190 for all electricians |\n| DQ4 | The insured's payroll report places 30 percent of every electrician in cabling |\n\n## Expected results\n\nThe policy places journeymen in 5140 and apprentices in 5190, each with 30 percent of pay in cabling. The four electricians with time records keep the cabling share their records show (F3). The four without records go wholly to their wiring class (F4). Overtime premium is excluded only where the register shows it by employee. The President is held to the California annual maximum (F7). The figures are in expected/result.json.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[6]"
+  ],
+  [
+   "cover",
+   "para[6]+1"
+  ],
+  [
+   "tasks",
+   "header[3]"
+  ]
+ ],
+ "registration_doc": "sos-ca",
+ "guide": {
+  "summary": "An electrical contractor in San Jose, California, whose electricians also pull low-voltage cable. The audit applies California's wage-based split between classes 5140 and 5190, and divides payroll into cabling, 5195, only for the workers whose time records support it.",
+  "scenario": "Bright Circuit Electric, Inc. wires commercial and residential buildings, and its electricians pull low-voltage voice and data cable on most jobs. Its policy with Pacific Crest ran from 1 September 2025 to 1 September 2026 and charged five California classes.\n\nCalifornia rates electrical wiring as a pair of classes chosen by each worker's regular hourly wage:\n\n| Class | Applies to | Workers |\n| --- | --- | --- |\n| 5140 | Wiring, regular wage of 36.00 an hour or more | Five journeymen, 49.50 to 58.00 |\n| 5190 | Wiring, regular wage below 36.00 | Three apprentices, 27.50 to 31.00 |\n| 5195 | Low-voltage cabling within buildings | The cabling technician, and a share of the electricians where records support it |\n| 8810 and 8742 | Clerical, and outside sales and estimating | The office, the estimator and the president |\n\nThe insured's own payroll report puts every electrician in 5190 and places 30 percent of everyone's pay in cabling, as its agent suggested. The audit corrects both. A worker's payroll may be divided between wiring and cabling only where time records by task support it. The task time report covers four workers, whose shares follow their recorded hours. The others go wholly to the wiring class their wage decides.\n\nThe new records support the wage split and the cabling work. The contractor licence shows both classes of work, C-10 Electrical and C-7 Low Voltage Systems, and the workers compensation policy on file with the licensing board. The apprentice agreements, attached to the office manager's email, show each apprentice's starting wage under the state program. The pay rate list attached to the same email is out of date for one apprentice, which the audit must notice.",
+  "files": {
+   "cover": "The office manager's note with the records. It says the agent suggested reporting 30 percent of pay as cabling",
+   "941-Q3": "Form 941, third quarter 2025, scanned",
+   "941-Q4": "Form 941, fourth quarter 2025, scanned",
+   "941-2026Q1": "Form 941, first quarter 2026, scanned. The second quarter 2026 941 was not sent, as planted",
+   "ui-Q3": "California DE 9C wage report, third quarter 2025",
+   "ui-Q4": "DE 9C, fourth quarter 2025",
+   "ui-2026Q1": "DE 9C, first quarter 2026",
+   "ui-2026Q2": "DE 9C, second quarter 2026",
+   "reg": "The payroll register for July 2025 to June 2026. Planted: two apprentices' overtime printed inside regular pay",
+   "jrn": "The check-date journal for July to September 2026",
+   "tasks": "Job time by task for four of the crew, with hours by class each quarter. Scanned",
+   "officers": "Corporate minutes for 2025, with the president's salary",
+   "selfaudit": "The insured's payroll report. Planted: every electrician in 5190, and 30 percent of everyone in 5195",
+   "pip": "The policy information page with the five California classes and their published wording",
+   "sos-ca": "California Statement of Information. Ramon Velasco is chief executive, secretary and chief financial officer",
+   "cslb": "Contractor licence detail: classes C-10 Electrical and C-7 Low Voltage Systems, and the workers compensation policy on file",
+   "eml-rates": "The office manager's email sending the apprentice agreements and the pay rate list",
+   "rates": "The field pay rate list, a spreadsheet attached to the email. Planted: Marisol Ochoa at 27.50, her rate before her last step increase",
+   "das-1201": "Tyler Vang's apprentice agreement, attached to the email",
+   "das-1202": "Jordan Pruitt's apprentice agreement, attached to the email",
+   "das-1203": "Marisol Ochoa's apprentice agreement, attached to the email"
+  },
+  "provenance_examples": [
+   "Two values from the expected payload show how judgements and splits are traced.",
+   "",
+   "Whether a journeyman's payroll may be divided between wiring and cabling. This is a judgement on the record, so it is derived, and it cites every printed hour by class it rests on:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": true,\n  \"confidence\": null,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"The task time report gives the worker's hours by class code for each quarter\",\n    \"parts\": [\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"127.50\",\n        \"page\": 1,\n        \"box\": [\n          307.7,\n          93.0,\n          332.9,\n          103.1\n        ]\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"0.00\",\n        \"page\": 1,\n        \"box\": [\n          406.9,\n          93.3,\n          422.9,\n          103.4\n        ]\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"42.50\",\n        \"page\": 1,\n        \"box\": [\n          492.3,\n          93.6,\n          512.9,\n          103.6\n        ]\n      },\n      {\n        \"note\": \"and the rest of the worker's rows\"\n      }\n    ]\n  }\n}\n```",
+   "",
+   "An apprentice's regular pay in the low-wage class. The insured reports 70 percent of it in 5190, so the entry is derived from the register cells it adds:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": 7795.2,\n  \"confidence\": null,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"0.7 of the amount, by the share of payroll the insured reports in class 5190\",\n    \"parts\": [\n      {\n        \"document_id\": \"D010\",\n        \"raw\": \"2,320.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"G11\"\n      },\n      {\n        \"document_id\": \"D010\",\n        \"raw\": \"2,320.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"G25\"\n      },\n      {\n        \"note\": \"and the other check dates in the entry\"\n      }\n    ]\n  }\n}\n```"
+  ]
+ }
+}

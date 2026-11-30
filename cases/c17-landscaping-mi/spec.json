@@ -1,0 +1,924 @@
+{
+ "case": "W17",
+ "folder": "c17-landscaping-mi",
+ "seed": 5717,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0058:legal_name}}",
+ "policy": {
+  "number": "WC-MI-6620183",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "MI",
+  "states_3a": [
+   "MI"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.12",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "MI",
+    "class_code": "0042",
+    "amount": "230000"
+   },
+   {
+    "state": "MI",
+    "class_code": "8810",
+    "amount": "46000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0051:legal_name}}",
+   "trade": "{{ORG-0051:names.1}}",
+   "address": "{{ORG-0051:street.street}}",
+   "city": "{{ORG-0051:street.csz}}",
+   "state": "MI",
+   "ui_account": "0921447 000",
+   "area_code": 616,
+   "signer": "{{PER-0034:legal_name}}",
+   "signer_title": "Member",
+   "preparer": "{{PER-0035:legal_name}}",
+   "ein": "{{ORG-0051:fein}}",
+   "phone": "{{ORG-0051:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "MI",
+   "city": "Grand Rapids"
+  }
+ ],
+ "state_forms": {
+  "MI": {
+   "agency": "MICHIGAN UNEMPLOYMENT INSURANCE AGENCY",
+   "title": "EMPLOYER'S QUARTERLY WAGE/TAX REPORT",
+   "form_id": "UIA 1028",
+   "taxable_wage_base": 9500,
+   "rate": 2.7
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Brett Vanderlaan",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Crew Leader",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "984-45-9755"
+  },
+  {
+   "id": "101",
+   "name": "Jesse Kuipers",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Crew Leader",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "958-45-4222"
+  },
+  {
+   "id": "102",
+   "name": "Ivan Morales",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 18.5,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-04-07",
+   "term": "2025-11-21",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "938-48-2010"
+  },
+  {
+   "id": "103",
+   "name": "Nate Brinks",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-04-07",
+   "term": "2025-11-21",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "978-42-6720"
+  },
+  {
+   "id": "104",
+   "name": "Ryan Hofstra",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-04-14",
+   "term": "2025-11-21",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "942-47-1992"
+  },
+  {
+   "id": "105",
+   "name": "Eli Dekker",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-04-14",
+   "term": "2025-11-14",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "961-48-4336"
+  },
+  {
+   "id": "106",
+   "name": "Sam Oosting",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 17.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-05-05",
+   "term": "2025-10-31",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "920-45-4381"
+  },
+  {
+   "id": "107",
+   "name": "Kyle Zuidema",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 17.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-05-05",
+   "term": "2025-10-31",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "968-43-8167"
+  },
+  {
+   "id": "400",
+   "name": "Mateo Alvarez",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 17.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-05-05",
+   "term": "2025-10-31",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "on_register": false,
+   "ssn": "987-44-5214"
+  },
+  {
+   "id": "401",
+   "name": "Luis Herrera",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-05-05",
+   "term": "2025-10-31",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "on_register": false,
+   "ssn": "964-41-1251"
+  },
+  {
+   "id": "402",
+   "name": "Pedro Salas",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-05-05",
+   "term": "2025-10-31",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "on_register": false,
+   "ssn": "935-49-6937"
+  },
+  {
+   "id": "403",
+   "name": "Hugo Ramos",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "MI",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": "2025-05-05",
+   "term": "2025-10-31",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "on_register": false,
+   "ssn": "957-41-3990"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0035:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 46000,
+   "state": "MI",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "956-42-9975"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-04-24"
+ },
+ "overtime_hours": {
+  "default": 0,
+  "5": 6,
+  "6": 8,
+  "7": 8,
+  "8": 8,
+  "9": 6
+ },
+ "extras": [],
+ "cash_payments": [
+  {
+   "date": "2025-05-09",
+   "check": "5101",
+   "amount": 3335.25,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-05-16",
+   "check": "5102",
+   "amount": 3531.17,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-05-23",
+   "check": "5103",
+   "amount": 2539.9,
+   "memo": "Crew labor - cash"
+  },
+  {
+   "date": "2025-05-30",
+   "check": "5104",
+   "amount": 2667.61,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-06-06",
+   "check": "5105",
+   "amount": 3030.36,
+   "memo": "Crew labor - cash"
+  },
+  {
+   "date": "2025-06-13",
+   "check": "5106",
+   "amount": 2938.74,
+   "memo": "Crew labor - cash"
+  },
+  {
+   "date": "2025-06-20",
+   "check": "5107",
+   "amount": 3183.01,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-06-27",
+   "check": "5108",
+   "amount": 3479.0,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-07-04",
+   "check": "5109",
+   "amount": 3333.82,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-07-11",
+   "check": "5110",
+   "amount": 3249.87,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-07-18",
+   "check": "5111",
+   "amount": 3354.03,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-07-25",
+   "check": "5112",
+   "amount": 3441.56,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-08-01",
+   "check": "5113",
+   "amount": 3046.18,
+   "memo": "Crew labor - cash"
+  },
+  {
+   "date": "2025-08-08",
+   "check": "5114",
+   "amount": 2695.53,
+   "memo": "Crew labor - cash"
+  },
+  {
+   "date": "2025-08-15",
+   "check": "5115",
+   "amount": 3039.21,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-08-22",
+   "check": "5116",
+   "amount": 2485.42,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-08-29",
+   "check": "5117",
+   "amount": 2640.32,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-09-05",
+   "check": "5118",
+   "amount": 2876.92,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-09-12",
+   "check": "5119",
+   "amount": 3010.91,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-09-19",
+   "check": "5120",
+   "amount": 2601.11,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-09-26",
+   "check": "5121",
+   "amount": 2842.64,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-10-03",
+   "check": "5122",
+   "amount": 3423.39,
+   "memo": "Cash for crew"
+  },
+  {
+   "date": "2025-10-10",
+   "check": "5123",
+   "amount": 3559.68,
+   "memo": "Crew labor - cash"
+  },
+  {
+   "date": "2025-10-17",
+   "check": "5124",
+   "amount": 2420.99,
+   "memo": "Cash - crew labor"
+  },
+  {
+   "date": "2025-10-24",
+   "check": "5125",
+   "amount": 2609.37,
+   "memo": "Cash - crew labor"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "MI-25-18830",
+   "date_of_loss": "2025-07-17",
+   "claimant_name": "Mateo Alvarez",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "landscape laborer",
+   "accident_state": "MI",
+   "status": "open"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-1206",
+  "operations_description": "Residential and commercial landscaping, lawn care and snow removal. Seasonal crews.",
+  "answers": {}
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [
+   {
+    "state": "MI",
+    "class_code": "0042",
+    "basis": "payroll",
+    "amount": "221000.00"
+   },
+   {
+    "state": "MI",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "45000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000437",
+  "engagement_id": "ENG-2026-000214",
+  "audit_type": "field",
+  "completed_at": "2026-05-08T00:00:00Z",
+  "records_received_date": "2026-04-21",
+  "requested_date": "2026-04-03",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "general_ledger",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-03",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Residential and commercial landscaping",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "ledger_doc": "ledger",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "GLLL audit.pdf",
+   "lines": [
+    "From: {{PER-0035:legal_name}} <office@greatlakeslawn.com>",
+    "Sent: Tuesday, April 21, 2026 10:50 AM",
+    "To: Premium Audit",
+    "Subject: Audit",
+    "",
+    "Attached is our payroll register, the 941s and state reports, and the vendor list from QuickBooks.",
+    "Our crews are seasonal, April to November.",
+    "{{PER-0035:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "GLLL 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1"
+   ]
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "GLLL 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "GLLL 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "GLLL 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "GLLL 941s.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "UIA quarterly reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1"
+   ]
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "UIA quarterly reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "UIA quarterly reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "UIA quarterly reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "UIA quarterly reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "{{ORG-0059:legal_name}}",
+   "client_id": "LPC-2087",
+   "from": "2025-04-01",
+   "to": "2026-03-31",
+   "file": "GLLL payroll register Apr25-Mar26.xlsx"
+  },
+  {
+   "key": "ledger",
+   "type": "vendor_detail_csv",
+   "entity": "E1",
+   "year": "2025",
+   "file": "Vendor transaction detail 2025.csv",
+   "recurring": [
+    {
+     "payee": "Grand River Nursery Supply",
+     "type": "Bill Pmt -Check",
+     "memo": "Plants and mulch",
+     "first": "2025-04-11",
+     "every_days": 14,
+     "count": 16,
+     "low": 4200,
+     "high": 9800,
+     "first_check": 4601,
+     "check_step": 3
+    },
+    {
+     "payee": "West Michigan Equipment Rental",
+     "type": "Credit Card",
+     "memo": "Equipment rental",
+     "first": "2025-05-02",
+     "every_days": 21,
+     "count": 8,
+     "low": 600,
+     "high": 1400
+    }
+   ],
+   "other": []
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form GLLL.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0051:legal_name}}",
+    "policy": "WC-MI-6620183",
+    "period": "04/01/2025 - 04/01/2026",
+    "class_rows": [
+     [
+      "MI",
+      "0042",
+      "Landscape Gardening",
+      "Crews (see register)",
+      "see register"
+     ],
+     [
+      "MI",
+      "8810",
+      "Clerical",
+      "Tammy",
+      "46,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0034:legal_name}} - Member - excluded"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "4/20/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-MI-6620183.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0058:legal_name}}",
+    "policy_number": "WC-MI-6620183",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0051:legal_name}}",
+    "fein": "{{ORG-0051:fein}}",
+    "address": "{{ORG-0051:street.street}}",
+    "city": "{{ORG-0051:street.csz}}",
+    "entity_type": "Limited liability company",
+    "states_3a": [
+     "MI"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "10,093.06",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 21 03 01",
+      "Michigan Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "lara",
+   "type": "business_registration",
+   "file": "MI LARA annual statement Great Lakes Lawn 2025.pdf",
+   "content": {
+    "state_title": "Michigan Department of Licensing and Regulatory Affairs, Corporations Division",
+    "form_title": "Annual Statement, Limited Liability Company",
+    "control_number": "802114639",
+    "name": "{{ORG-0051:legal_name}}",
+    "jurisdiction": "Michigan",
+    "year": "2025",
+    "principal_address": "{{ORG-0051:street.street}}",
+    "principal_city": "{{ORG-0051:street.csz}}",
+    "agent_name": "{{PER-0035:legal_name}}",
+    "agent_address": "{{ORG-0051:street.street}}",
+    "agent_city": "{{ORG-0051:street.csz}}",
+    "officers": [],
+    "filed": "02/11/2025"
+   }
+  },
+  {
+   "key": "froi",
+   "type": "first_report_of_injury",
+   "file": "Form 100 Alvarez.pdf",
+   "treatment": "scanned",
+   "content": {
+    "state_title": "Michigan Workers' Disability Compensation Agency",
+    "form_number": "Form 100, Employer's Basic Report of Injury",
+    "employer": "{{ORG-0051:legal_name}}",
+    "employer_fein": "{{ORG-0051:fein}}",
+    "employer_address": "{{ORG-0051:street.street}}",
+    "employer_city": "{{ORG-0051:street.csz}}",
+    "employee": "Mateo Alvarez",
+    "employee_occupation": "Landscape laborer",
+    "date_of_injury": "07/17/2025",
+    "description": "Struck in the lower leg by a stone thrown from a mower deck while edging a commercial lawn.",
+    "insurer": "{{ORG-0025:legal_name}}",
+    "claim_number": "MI-25-18830",
+    "prepared_by": "{{PER-0035:legal_name}}",
+    "prepared_date": "07/18/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "reg",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "Line 5c of the 941s exceeds the register in the second and third quarters. The UIA reports list four laborers who do not appear in the register",
+   "resolution": "sent_for_review",
+   "affects_premium": true,
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "ledger",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The vendor detail shows weekly cash payments with crew labor memos from May to October. No payroll record accounts for them",
+   "resolution": "sent_for_review",
+   "affects_premium": true,
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "941-2025-Q3",
+   "file": "IMG_2209.jpg",
+   "treatment": "phone_photo",
+   "description": "The third quarter 941 arrived twice, once as a phone photo",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "unreconciled_payroll_and_cash",
+  "fraud_flag": "Four workers on the 941s and UIA reports are missing from the register. Weekly cash payments for crew labor sit outside payroll. A claim comes from one of the missing workers"
+ },
+ "narrative": "# Case W17: {{ORG-0051:names.1}}, Grand Rapids, Michigan\n\nWorkers' compensation final audit, field audit. Policy WC-MI-6620183, 1 April 2025 to 1 April 2026, written by {{ORG-0025:legal_name}}. Michigan only (CAOM).\n\n## The insured's year\n\n{{ORG-0051:names.1}} runs seasonal landscaping crews (0042) from April to November and an office (8810). Four seasonal laborers were paid through the payroll service and appear on the 941s and the UIA reports, but the register given to the auditor leaves them out. From May to October the vendor detail shows weekly cash payments for crew labor. One of the missing laborers filed a claim for an injury in July.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The 941s and UIA reports show four workers missing from the register |\n| DQ2 | Weekly cash payments for crew labor sit outside payroll |\n| DQ3 | One 941 arrives twice, once as a phone photo |\n\n## Expected results\n\nF2 is raised twice and held for review: once for the payroll missing from the register, and once for the cash payments. F1 is recorded for the register payroll. The fraud indicators lead to a referral to special investigations. The outcome is complete, auditor review needed, with a fraud flag.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "lara",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[6]"
+  ],
+  [
+   "froi",
+   "employee_occupation"
+  ]
+ ],
+ "guide": {
+  "summary": "A seasonal landscaping company in Grand Rapids, Michigan, whose payroll register leaves out four laborers that its own tax filings list, and whose ledger shows weekly cash payments for crew labor. One of the missing laborers was injured in July. Both payroll gaps are held, with a referral to special investigations.",
+  "scenario": "Great Lakes Lawn & Landscape LLC runs landscaping crews from April to November, rated in Michigan class 0042, with an office in 8810. Its policy with Prairie Shield ran from 1 April 2025 to 1 April 2026.\n\nThe records do not agree with each other:\n\n| Record | What it shows |\n| --- | --- |\n| Payroll register given to the auditor | Eight crew members and the office manager |\n| Forms 941 and the state wage reports | Four more laborers, paid through the payroll service in the second and third quarters |\n| Vendor ledger | Weekly payments to cash marked crew labor, May to October |\n| Report of injury | Mateo Alvarez, one of the four missing laborers, hurt on a job in July |\n\nThe audit cannot settle either gap from the records it has. It raises F2 twice, once for the payroll missing from the register and once for the cash payments, and holds both. With laborers left off the register, cash wages and a claim from an unlisted worker, it flags the account for special investigations. The outcome is complete, auditor review needed.\n\nFor the party matching service, Doug Brinks, the owner, signs the 941s as Member but has no officer record. The payload and the matching request leave him out, and the service should find his ownership in the registry. A laborer, Nate Brinks, shares his surname.",
+  "files": {
+   "cover": "The office manager's email with the records",
+   "reg": "The payroll register given to the auditor. Planted: four laborers left out",
+   "ledger": "The vendor ledger. Planted: weekly cash payments for crew labor",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page",
+   "lara": "Michigan's annual statement: the resident agent only, as Michigan prints for limited liability companies",
+   "froi": "The employer's basic report of injury for Mateo Alvarez, July 2025. Scanned"
+  },
+  "provenance_examples": [
+   "Two values show W17's evidence.",
+   "",
+   "One cash payment, read from its amount cell in the ledger:",
+   "",
+   "```json\n{\n  \"period\": \"2025-Q2\",\n  \"amount\": {\n    \"status\": \"stated\",\n    \"raw\": \"-3,335.25\",\n    \"value\": 3335.25,\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D011\",\n      \"sheet\": \"csv\",\n      \"cell\": \"F10\"\n    }\n  }\n}\n```",
+   "",
+   "The held finding for the cash payments, with the checks made before raising it:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F2-CASH\",\n  \"finding_id\": \"F2\",\n  \"status\": \"indeterminate\",\n  \"exposure_change\": 75335.99,\n  \"checks_before_raising\": [\n    {\n      \"check\": \"cash payments in the ledger matched to payroll\",\n      \"result\": \"failed\",\n      \"note\": \"25 payments to cash with crew or labor memos\"\n    },\n    {\n      \"check\": \"payments explained by supplier invoices\",\n      \"result\": \"failed\"\n    }\n  ],\n  \"missing_signals\": [\n    {\n      \"field\": \"sources.payroll\",\n      \"who_supplies\": \"insured\"\n    }\n  ]\n}\n```"
+  ]
+ }
+}

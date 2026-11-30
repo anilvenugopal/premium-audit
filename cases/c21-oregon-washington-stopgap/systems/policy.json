@@ -1,0 +1,76 @@
+{
+  "account": {
+    "name": "Cascade Ridge Builders, Inc.",
+    "producer": "Columbia Gorge Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-OR-1180462",
+    "line": "WC",
+    "carrier": "Pacific Crest Indemnity Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Cascade Ridge Builders, Inc.",
+            "fein": "78-7885099",
+            "address": "7420 SE Foster Road",
+            "city": "Portland, OR 97206"
+          }
+        ],
+        "states_3a": [
+          "OR"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "OR",
+            "city": "Portland"
+          }
+        ],
+        "classes": [
+          {
+            "state": "OR",
+            "class_code": "5403",
+            "basis": "payroll",
+            "estimated_exposure": "380000",
+            "rate": "5.76"
+          },
+          {
+            "state": "OR",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "188000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "OR",
+            "experience_mod": "0.97",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "WC 00 03 03 C",
+            "title": "Employers Liability Coverage Endorsement",
+            "effective_date": "2025-01-01",
+            "change_type": "other",
+            "detail": "Stop gap employers liability for Washington. Estimated Washington payroll 90,000"
+          }
+        ]
+      }
+    ]
+  }
+}

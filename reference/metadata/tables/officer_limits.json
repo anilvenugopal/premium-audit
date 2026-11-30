@@ -1,0 +1,102 @@
+{
+  "table": "officer_limits",
+  "description": "Payroll limits for officers, partners and sole proprietors, in the unit the state publishes",
+  "file": "data/officer_limits.csv",
+  "grain": "one row per state, owner type and effective period",
+  "key": [
+    "state",
+    "owner_type",
+    "effective_date"
+  ],
+  "effective_dated": true,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "Two-letter state code",
+      "code_list": "state"
+    },
+    {
+      "name": "owner_type",
+      "type": "enum",
+      "required": true,
+      "description": "Owner type",
+      "code_list": "owner_type"
+    },
+    {
+      "name": "weekly_minimum",
+      "type": "decimal",
+      "required": false,
+      "description": "Weekly minimum",
+      "unit": "USD"
+    },
+    {
+      "name": "weekly_maximum",
+      "type": "decimal",
+      "required": false,
+      "description": "Weekly maximum",
+      "unit": "USD"
+    },
+    {
+      "name": "annual_minimum",
+      "type": "decimal",
+      "required": false,
+      "description": "Annual minimum where the state publishes annual limits",
+      "unit": "USD"
+    },
+    {
+      "name": "annual_maximum",
+      "type": "decimal",
+      "required": false,
+      "description": "Annual maximum",
+      "unit": "USD"
+    },
+    {
+      "name": "annual_payroll",
+      "type": "decimal",
+      "required": false,
+      "description": "Fixed annual payroll assigned",
+      "unit": "USD"
+    },
+    {
+      "name": "effective_date",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "expiration_date",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "Bureau miscellaneous values pages"
+}

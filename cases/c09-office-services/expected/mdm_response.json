@@ -1,0 +1,110 @@
+{
+ "response_id": "RSP-AUD-2026-000506",
+ "request_id": "REQ-AUD-2026-000506",
+ "case_id": "AUD-2026-000506",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0063",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Stephanie Moreau",
+     "mdm_party_id": "MDM-P0043",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": [
+    "address_continuity"
+   ]
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0088",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "signals": []
+  }
+ ],
+ "found_parties": [
+  {
+   "mdm_party_id": "MDM-R0003",
+   "kind": "organization",
+   "name": "Commonwealth Office Partners LLC",
+   "source": "secretary_of_state",
+   "formed": "2025-10-15"
+  }
+ ],
+ "relationships": [
+  {
+   "party_a": "P1",
+   "party_b": "MDM-R0003",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Stephanie Moreau",
+     "source": "VA_SOS",
+     "entity": "Commonwealth Office Solutions, Inc."
+    },
+    {
+     "officer": "Stephanie Moreau",
+     "source": "VA_SOS",
+     "entity": "Commonwealth Office Partners LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-R0003",
+   "signal": "address_continuity",
+   "declared": false,
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "fact": "Same street address",
+     "street": "901eastbyrdstreetsuite1100",
+     "source": "secretary_of_state"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-R0003",
+   "signal": "name_similarity",
+   "declared": false,
+   "confidence": 0.8,
+   "evidence": [
+    {
+     "fact": "Names share their leading words",
+     "names": [
+      "Commonwealth Office Solutions, Inc.",
+      "Commonwealth Office Partners LLC"
+     ]
+    }
+   ]
+  }
+ ],
+ "distinctions": [
+  {
+   "party_a": "P2",
+   "party_b": "P1",
+   "reason": "negative: the office landlord has no link to the insured"
+  }
+ ]
+}

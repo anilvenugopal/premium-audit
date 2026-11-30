@@ -1,0 +1,472 @@
+import json, os
+import re
+"""Expected payload: what a correct extraction and linking stage produces from the case's records.
+
+Values come from the labels, so the payload shows what each document prints, defects included.
+Every value is an envelope with status, raw text, normalized value, confidence and source, as the
+payload schema defines. Relations between records come from the defect plan: a 941-X corrects the
+941 it amends, and a second copy duplicates the first.
+"""
+import datetime as dt
+from decimal import Decimal as D
+from evaluate import m, Evaluation, GLEvaluation
+
+def E(value, raw=None, source=None, conf=None):
+    if value is None: return {'status': 'not_stated', 'raw': None, 'value': None, 'confidence': None, 'source': None}
+    # A system value carries the text the extract holds. A whole number is written without a decimal part.
+    if raw is None: raw = str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
+    return {'status': 'stated', 'raw': raw, 'value': value, 'confidence': conf, 'source': source}
+
+
+ADDR_CSZ = re.compile(r'^(.*?),?\s+([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$')
+def addr_entry(street, csz, source, conf=None, parts=None):
+    """An address as printed: street on one line, city, state and ZIP on the next. A PO box is a mailing address.
+    When both printed lines are labelled, the source lists them as parts and the raw text joins them."""
+    m_ = ADDR_CSZ.match(csz.strip())
+    value = {'street': street, 'city': m_[1], 'state': m_[2], 'zip': m_[3]}
+    use = 'mailing' if re.match(r'(?i)p\.?\s*o\.?\s*box', street) else 'street'
+    parts = [x for x in (parts or []) if x]
+    if len(parts) == 2: source = {'source_class': 'document', 'document_id': parts[0]['document_id'], 'parts': parts}
+    return {'use': use, 'address': E(value, f'{street}, {csz}', source, conf)}
+
+def tax_id(raw, source, conf=0.97):
+    """A printed tax number: an employer number for a company, or a Social Security number for an individual, kept as its last four digits."""
+    if raw and re.fullmatch(r'\d{2}-\d{7}', raw): return {'fein': E(raw, raw, source, conf), 'ssn_last4': E(None)}
+    if raw and re.fullmatch(r'\d{3}-\d{2}-\d{4}', raw): return {'fein': E(None), 'ssn_last4': E(raw[-4:], raw[-4:], source, conf)}
+    return {'fein': E(None), 'ssn_last4': E(None)}
+
+from doctypes import canonical
+
+def build_payload(case, figs):
+    spec, truth, pol = case.spec, case.truth, case.spec['policy']; ev = case.evaluation(); line = pol.get('line', 'WC')
+    by_key = {l['document_key']: l for l in case.labels}
+    def src(key, field=None):
+        l = by_key[key]; s = {'source_class': 'document', 'document_id': l['document_id']}
+        for f in l['fields']:
+            if f['field'] == field:
+                if 'page' in f: s['page'] = f['page']
+                if f.get('box'): s['box'] = f['box']
+                if f.get('sheet'): s.update(sheet=f['sheet'], cell=f.get('cell'))
+                return f, s
+        return None, s
+    def doc_value(key, field, conf=0.97):
+        f, s = src(key, field)
+        return E(float(D(str(f['value']))), f['raw'], s, conf) if f else E(None)
+    sysref = lambda file, rec: {'source_class': {'policy': 'policy_system', 'billing': 'billing_system', 'audit_workflow': 'audit_workflow', 'underwriting': 'underwriting_system', 'claims': 'claims_system', 'prior_audit': 'policy_system'}[file.split('.')[0]], 'system_file': f'systems/{file}', 'record_id': rec}
+    S = lambda v, rec='PP-1', f='policy.json': E(v, None, sysref(f, rec))
+    plan = {d['key']: d for d in spec['documents']}
+    # ---- locations of printed values, and envelopes that cite them
+    def loc(key, field):
+        """The location and printed text of one labelled value, as a source part, or None."""
+        if key not in by_key: return None
+        l = by_key[key]
+        for f in l['fields']:
+            if f['field'] == field:
+                part = {'document_id': l['document_id'], 'raw': f['raw']}
+                for k_ in ('page', 'box', 'sheet', 'cell', 'line', 'paragraph'):
+                    if f.get(k_) is not None: part[k_] = f[k_]
+                if l.get('attachment'): part['attachment'] = l['attachment']
+                return part
+        return None
+    # confidence by how a document arrived; a handwritten value reads least reliably
+    _doc_conf = {l_['document_id']: (0.99 if l_.get('attachment') else {'native': 0.99, 'scanned': 0.95, 'faxed': 0.9, 'phone_photo': 0.9}.get(l_.get('rendering', 'native'), 0.99)) for l_ in by_key.values()}
+    _hand = {(l_['document_id'], tuple(f_['box'])) for l_ in by_key.values() for f_ in l_['fields'] if f_.get('handwritten') and f_.get('box')}
+    def parts_conf(parts):
+        """The lowest confidence among the parts a value rests on, or None when it rests on none."""
+        cs = [0.6 if (x['document_id'], tuple(x.get('box') or ())) in _hand else _doc_conf.get(x['document_id'], 0.99) for x in parts if x]
+        return min(cs) if cs else None
+    def cited(value, parts, conf=0.99, formula=None):
+        """A value read from one place cites it. A sum lists its parts. A computed value is derived and gives its formula."""
+        parts = [x for x in parts if x]
+        if formula: return unprinted(E(value, None, {'source_class': 'derived', 'formula': formula, 'parts': parts}, parts_conf(parts)))
+        if len(parts) == 1:
+            x = parts[0]; s_ = {'source_class': 'document', **{k_: x[k_] for k_ in ('document_id', 'page', 'box', 'sheet', 'cell', 'line', 'paragraph', 'attachment') if k_ in x}}
+            return E(value, x['raw'], s_, conf)
+        return unprinted(E(value, None, {'source_class': 'document', 'document_id': parts[0]['document_id'], 'parts': parts}, min(conf, parts_conf(parts) or conf)))
+    def unprinted(env):
+        """A sum or a derived value has no single printed text, so its raw text stays empty."""
+        env['raw'] = None; return env
+    def derived(value, formula, parts=()):
+        ps = [x for x in parts if x]
+        return unprinted(E(value, None, {'source_class': 'derived', 'formula': formula, 'parts': ps}, parts_conf(ps)))
+
+    def para_parts(key, text):
+        """The printed lines of the paragraph that holds a quoted passage, as source parts."""
+        if key not in by_key: return []
+        fs = by_key[key]['fields']; norm_ = lambda s: re.sub(r'\s+', ' ', s).strip()
+        paras = {}
+        for f in fs:
+            mo = re.match(r'para\[(\d+)\]', f['field'])
+            if mo: paras.setdefault(int(mo[1]), []).append(f)
+        for n_, lines in paras.items():
+            if norm_(text).lower() in norm_(' '.join(x['raw'] for x in lines)).lower(): return [loc(key, x['field']) for x in lines]
+        return []
+
+    sources = []
+    for l in case.labels:
+        d = plan.get(l['document_key'].replace('-copy', ''), {}); t = l['pages'][0]['doc_type'] if l['pages'] else ''
+        if t == 'irs_941' and 'quarter' in d:
+            sources.append({'source_type': 'form_941', 'entity_id': d['entity'], 'period': d['quarter'], 'amount': doc_value(l['document_key'], 'line_5c_medicare_wages')})
+        elif t == 'irs_941x':
+            orig = l['document_key'].replace('-941x', ''); od = plan[orig]
+            sources.append({'source_type': 'form_941', 'entity_id': od['entity'], 'period': od['quarter'], 'amount': doc_value(l['document_key'], f"line_{[x for x in spec['defects'] if x.get('document') == orig][0]['correction']['line']}_corrected")})
+        elif t == 'state_ui_wage_report':
+            sources.append({'source_type': 'state_ui', 'entity_id': d['entity'], 'state': derived(truth.entities[d['entity']]['state'], 'State of the agency that issued the wage report', [loc(l['document_key'], 'employer_name')]), 'period': d['quarter'], 'amount': doc_value(l['document_key'], 'total_gross_wages')})
+        elif t == 'payroll_register':
+            for f in l['fields']:
+                if f['field'].startswith('quarter_total_gross['):
+                    sources.append({'source_type': 'payroll_register', 'entity_id': d['entity'], 'period': f['field'][20:-1], 'amount': doc_value(l['document_key'], f['field'], 0.99)})
+
+    def officer_title(p):
+        """An officer's title as printed on the state registration, or from the underwriting submission."""
+        k_ = spec.get('registration_doc')
+        if k_ in by_key:
+            for f in by_key[k_]['fields']:
+                mo = re.match(r'officer\[(\d+)\]\.name', f['field'])
+                # cite a registration row only when it prints this officer's title
+                if mo and f['raw'] == p['name'] and (loc(k_, f"officer[{mo[1]}].title") or {}).get('raw') == p['officer']['title']:
+                    return cited(p['officer']['title'], [loc(k_, f"officer[{mo[1]}].title")])
+        return E(p['officer']['title'], None, sysref('underwriting.json', 'SUB'))
+    def jobsites_from_list():
+        k_ = spec.get('jobsite_doc')
+        if k_ not in by_key: return []
+        out = []
+        for j in spec.get('jobsites', []):
+            g = lambda col: loc(k_, f"row[{j['jobsite_id']}].{col}")
+            st_, cz_ = g('street'), g('city')
+            iso_ = lambda s_: f'{s_[6:10]}-{s_[0:2]}-{s_[3:5]}'
+            fin_ok = bool(re.fullmatch(r'\d{2}/\d{2}/\d{4}', j['finish']))   # a project still running has no finish date
+            out.append({'jobsite_id': j['jobsite_id'], 'name': cited(j['name'], [g('customer') or g('name')]),
+                        'address': addr_entry(j['street'], j['city'], None, 0.99, [st_, cz_])['address'],
+                        'state': cited(cz_['raw'].split()[-2], [cz_]), 'start_date': cited(iso_(j['start']), [g('start')]), 'end_date': cited(iso_(j['finish']), [g('finish')]) if fin_ok else E(None)})
+        return out
+    def other_parties():
+        """1099 recipients outside the subcontractor and contractor sections, and the parties the case declares, each fact cited."""
+        out, known = [], {s_['legal_name'].upper() for s_ in truth.subcontractors} | {x['name'].upper() for x in spec.get('payees_1099', [])}
+        for name_, (k_, page_, f_) in forms_by_name.items():
+            if name_ in known: continue
+            nm_ = f_['name'].title(); ids_, addrs_ = form_facts(f_['name'])
+            out.append({'party_ref': f'OP-{len(out) + 1}', 'role': 'payee_1099', 'related_to': spec['entities'][0]['id'],
+                        'name': cited(f_['name'], [loc(k_, f'recipient_name[{nm_}]')]), 'title': E(None), **ids_, 'addresses': addrs_})
+        for d_ in spec.get('other_parties', []):
+            at = lambda key: loc(*d_[key]) if d_.get(key) else None
+            # a name read from handwriting, such as a signature, carries lower confidence
+            nconf = 0.6 if (by_key.get(d_['name_at'][0]) and any(f['field'] == d_['name_at'][1] and f.get('handwritten') for f in by_key[d_['name_at'][0]]['fields'])) else 0.99
+            entry = {'party_ref': d_['ref'], 'role': d_['role'], 'related_to': d_['related_to'], 'name': cited(d_['name'], [at('name_at')], nconf) if at('name_at') else E(None),
+                     'title': cited(d_['title'], [at('title_at')]) if d_.get('title') and at('title_at') else E(None), 'fein': E(None), 'ssn_last4': E(None), 'addresses': []}
+            if d_.get('address') and at('address_at'):
+                a_ = d_['address']; part_ = at('address_at')
+                entry['addresses'] = [{'use': 'street', 'address': E({'street': a_['street'], 'city': a_['city'], 'state': a_['state'], 'zip': a_['zip']}, part_['raw'],
+                                                                      {'source_class': 'document', **{k: part_[k] for k in ('document_id', 'page', 'box', 'sheet', 'cell', 'line', 'paragraph', 'attachment') if k in part_}}, 0.95)}]
+            out.append(entry)
+        return out
+    def leased_entry(l, i):
+        """A staffing firm invoice, each fact cited where it is printed: the statement row, the firm's certificate."""
+        k = l.get('statement_doc') or l['invoice_doc']; row = lambda col: loc(k, f"row[{i['invoice']}].{col}")
+        cert = l.get('certificate_doc') if l.get('certificate_doc') in by_key else None
+        exp_ = loc(cert, 'coverage[0].expiration_date') if cert else None; eff_ = loc(cert, 'coverage[0].effective_date') if cert else None
+        covered = i['period_start'] <= l['covered_through'] if l.get('covered_through') else None
+        return {'firm_name': cited(l['firm'], [loc(k, 'header[0]')]) if loc(k, 'header[0]') else E(l['firm'], source={'source_class': 'document', 'document_id': case.doc_ids[k]}),
+                'firm_addresses': [addr_entry(cert_a['raw'], cert_c['raw'], None, 0.95, [cert_a, cert_c])] if cert and (cert_a := loc(cert, 'insured_address')) and (cert_c := loc(cert, 'insured_city')) else [],
+                'period_start': cited(i['period_start'], [row('period')]) if row('period') else E(i['period_start'], source={'source_class': 'document', 'document_id': case.doc_ids[k]}),
+                'period_end': cited(i['period_end'], [row('period')]) if row('period') else E(i['period_end'], source={'source_class': 'document', 'document_id': case.doc_ids[k]}),
+                'amount': cited(float(D(str(i['amount']))), [row('amount')], 0.98) if row('amount') else E(float(D(str(i['amount']))), f"{D(str(i['amount'])):,.2f}", {'source_class': 'document', 'document_id': case.doc_ids[k]}, 0.98),
+                'firm_covers_workers': (derived(covered, 'The invoice period starts within the workers compensation dates on the firm\'s certificate' if covered else 'The invoice period starts after the workers compensation on the firm\'s certificate expired', [eff_, exp_])
+                                        if cert and covered is not None else E(None)),
+                'alternate_employer_endorsement': derived(bool(l.get('alternate_employer')), 'The firm\'s certificate shows no alternate employer endorsement naming the insured' if not l.get('alternate_employer') else 'The certificate shows an alternate employer endorsement', [exp_]) if cert else E(None)}
+    def other_names_for(eid):
+        """Trade names and DBA names printed for an entity, where they differ from its legal name."""
+        legal = re.sub(r'[^a-z0-9]', '', truth.entities[eid]['name'].lower()); out, seen = [], set()
+        first = next(iter(truth.entities))
+        for k_, d_ in plan.items():
+            if k_ not in by_key or d_.get('entity', first) != eid: continue
+            for f_ in by_key[k_]['fields']:
+                if f_['field'] in ('trade_name', 'dba_name') and f_['raw'].strip():
+                    key_ = re.sub(r'[^a-z0-9]', '', f_['raw'].lower())
+                    if key_ != legal and key_ not in seen:
+                        seen.add(key_); out.append({'use': 'trade', 'name': cited(f_['raw'], [loc(k_, f_['field'])], 0.97)})
+        return out
+    def officer_addresses(name):
+        """An officer's address, from the registration row that names the officer."""
+        for k_, l_ in by_key.items():
+            if not any(p_.get('doc_type') == 'business_registration' for p_ in l_['pages']): continue
+            fs = {f_['field']: f_ for f_ in l_['fields']}
+            for fn_, f_ in fs.items():
+                m_ = re.fullmatch(r'officer\[(\d+)\]\.name', fn_)
+                if m_ and f_['raw'] == name and f'officer[{m_[1]}].address' in fs:
+                    part_ = loc(k_, f'officer[{m_[1]}].address'); a_ = re.match(r'^(.*), ([^,]+), ([A-Z]{2}) (\d{5})$', part_['raw'] or '')
+                    if not a_: continue
+                    src_ = {'source_class': 'document', **{k: part_[k] for k in ('document_id', 'page', 'box', 'sheet', 'cell', 'line', 'paragraph', 'attachment') if k in part_}}
+                    return [{'use': 'street', 'address': E({'street': a_[1], 'city': a_[2], 'state': a_[3], 'zip': a_[4]}, part_['raw'], src_, 0.95)}]
+        return []
+    def leased_firm(l):
+        """A staffing firm as one record, with each of its invoices nested."""
+        k = l.get('statement_doc') or l['invoice_doc']
+        inv = [leased_entry(l, i) for i in l['invoices']]
+        return {'firm_id': l['id'], 'firm_name': inv[0]['firm_name'], 'fein': E(None), 'firm_addresses': inv[0]['firm_addresses'],
+                'alternate_employer_endorsement': inv[0]['alternate_employer_endorsement'],
+                'invoices': [{'invoice_ref': cited(i['invoice'], [loc(k, f"row[{i['invoice']}].invoice")], 0.98) if loc(k, f"row[{i['invoice']}].invoice") else E(i['invoice'], source={'source_class': 'document', 'document_id': case.doc_ids[k]}),
+                              **{x: e[x] for x in ('period_start', 'period_end', 'amount', 'firm_covers_workers')}} for i, e in zip(l['invoices'], inv)]}
+    def claim_last4(c):
+        """The claimant's last four digits as the claims extract holds them: taken from the person named, as the extract is built."""
+        from build import claimant_last4
+        l4 = claimant_last4(c, truth.people); l4 = l4 if l4 not in (None, '0000') else None
+        return E(l4, source=sysref('claims.csv', c['claim_id'])) if l4 else E(None)
+    def prior_audit():
+        """The prior year's audit, as the prior audit system holds it."""
+        f_ = os.path.join(case.dir, 'systems', 'prior_audit.json')
+        if not os.path.exists(f_): return None
+        d_ = json.load(open(f_))
+        if not d_.get('period_end'): return None
+        src = lambda rid: sysref('prior_audit.json', rid)
+        return {'period_start': E(d_['period_start'], source=src('PA-1')), 'period_end': E(d_['period_end'], source=src('PA-1')),
+                'exposure': [{'state': E(x['state'], source=src(f'PA-1-{i}')), 'class_code': E(x['class_code'], source=src(f'PA-1-{i}')),
+                              'basis': E(x['basis'], source=src(f'PA-1-{i}')), 'amount': E(float(x['amount']), x['amount'], src(f'PA-1-{i}'))}
+                             for i, x in enumerate(d_.get('exposure', []))],
+                'findings': [x for x in d_.get('findings', []) if isinstance(x, str)]}
+    def reg_key(entity, q):
+        for k, d in plan.items():
+            if d.get('entity') == entity and d['type'] in ('payroll_summary_pdf',) and d.get('quarter') == q: return k
+            if d.get('entity') == entity and d['type'] == 'payroll_register_xlsx' and d['from'][:7] <= f"{q[:4]}-{int(q[-1]) * 3:02d}" and d['to'][:7] >= f"{q[:4]}-{int(q[-1]) * 3 - 2:02d}": return k
+    def reg_key(entity, q):
+        for k, d in plan.items():
+            if d.get('entity') == entity and d['type'] in ('payroll_summary_pdf',) and d.get('quarter') == q: return k
+            if d.get('entity') == entity and d['type'] == 'payroll_journal_pdf' and d.get('quarter') == q: return k
+            if d.get('entity') == entity and d['type'] == 'payroll_register_xlsx' and d['from'][:7] <= f"{q[:4]}-{int(q[-1]) * 3:02d}" and d['to'][:7] >= f"{q[:4]}-{int(q[-1]) * 3 - 2:02d}": return k
+    def cells(k, q, emp, rows_, col):
+        """The printed cells of one column for a worker's rows: one per check in detail registers, one per quarter in summaries."""
+        if plan[k]['type'] == 'payroll_summary_pdf': return [loc(k, f'emp[{q}][{emp}].{col}')]
+        return [loc(k, f"row[{r['pay_date']}][{emp}].{col}") for r in rows_]
+    ui_rows = {}
+    for l in case.labels:
+        for f in l['fields']:
+            if f['field'].startswith('employee_ssn['):
+                ui_rows.setdefault(f['raw'][-4:], []).append((l['document_key'], f['field']))
+    workers = []
+    for p in truth.people:
+        rows = truth.rows_for(person=p['id']); comps, ots = [], []
+        # A worker enters the payload only when a payroll record received shows the worker.
+        if p.get('on_register') is False or not any(reg_key(p['entity'], q) for q in {r['quarter'] for r in rows}): continue
+        first_cell = None
+        for q in sorted({r['quarter'] for r in rows}):
+            k = reg_key(p['entity'], q)
+            if not k: continue
+            qr = [r for r in rows if r['quarter'] == q]
+            spans = [[r for r in qr if r['pay_date'] < truth.period_start], [r for r in qr if truth.period_start <= r['pay_date'] <= truth.period_end], [r for r in qr if r['pay_date'] > truth.period_end]]
+            for xr in [x for x in spans if x]:
+                ps, pe = min(r['pay_date'] for r in xr), max(r['pay_date'] for r in xr)
+                first_cell = first_cell or next((c_ for c_ in cells(k, q, p['id'], xr, 'name') if c_), None)
+                tot = lambda k_: m(sum((r[k_] for r in xr), D(0)))
+                ot = tot('ot_pay'); sep = p.get('overtime_shown_separately', True)
+                reg_c, ot_c, gross_c = cells(k, q, p['id'], xr, 'regular'), cells(k, q, p['id'], xr, 'overtime'), cells(k, q, p['id'], xr, 'gross')
+                entries = [('regular', tot('reg_pay') if sep else tot('reg_pay') + ot, reg_c, None)]
+                if sep and ot:
+                    entries += [('overtime_straight', m(ot * 2 / 3), ot_c, 'Two thirds of the overtime pay printed for the worker'),
+                                ('overtime_premium', m(ot / 3), ot_c, 'One third of the overtime pay printed for the worker')]
+                for comp, col in (('bonus', 'bonus'), ('service_charge', 'service_charge'), ('tips', 'tips')):
+                    amt = tot(col)
+                    if not amt: continue
+                    cs_ = cells(k, q, p['id'], xr, col)
+                    if all(cs_): entries.append((comp, amt, cs_, None))
+                    else: entries.append((comp, amt, gross_c + reg_c + ot_c, f'Gross pay less regular and overtime pay, since the record prints no {col.replace("_", " ")} column'))
+                ins = p['class']['insured']
+                for comp, amt, cs_, formula in entries:
+                    if not amt: continue
+                    for code, share in ([(ins, None)] if not isinstance(ins, dict) else list(ins.items())):
+                        part = amt if share is None else m(D(str(amt)) * D(str(share)))
+                        f_ = formula if share is None else f'{share} of the amount, by the share of payroll the insured reports in class {code}' + (f'. {formula}' if formula else '')
+                        comps.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'component': comp, 'state': p['state'], 'class_code': code,
+                                      'amount': cited(float(part), cs_, formula=f_)})
+                if ot and sep:
+                    ots.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'overtime_total': cited(float(ot), ot_c),
+                                'premium_portion': derived(float(m(ot / 3)), 'One third of the overtime pay printed for the worker', ot_c),
+                                'shown_separately': derived(True, 'The record prints overtime pay in its own column for each worker', [loc(k, 'column[Overtime]')])})
+        ssn = ui_rows.get(p['ssn'][-4:], [])
+        ssn_part = loc(*ssn[0]) if ssn else None
+        if ssn_part: ssn_part = dict(ssn_part, raw=ssn_part['raw'][-4:])   # the full number is masked at extraction
+        dept_part = next((loc(reg_key(p['entity'], q), f"row[{r['pay_date']}][{p['id']}].dept") for q in sorted({r['quarter'] for r in rows}) for r in rows if r['quarter'] == q and reg_key(p['entity'], q)), None)
+        cls_src = {'source_class': 'derived', 'formula': (f"The class the insured reports for department {p.get('dept', '')}" if p['class']['insured'] is not None
+                   else f"Department {p.get('dept', '')} falls in no rated class under this line"), 'parts': [dept_part] if dept_part else []}
+        w = {'worker_id': p['id'], 'name': cited(p['name'], [first_cell]) if first_cell else E(None), 'ssn_last4': cited(p['ssn'][-4:], [ssn_part], 0.95) if ssn_part else E(None),
+             'entity_id': p['entity'], 'title': E(None),
+             'worker_type': derived('officer' if p.get('officer') else 'employee', 'Listed on the officer record' if p.get('officer') else 'Paid through payroll and not listed as an officer', [first_cell]),
+             'pay_components': comps, 'overtime': ots,
+             'class_assignments': [{'state': p['state'], 'class_code': c_, 'source': cls_src} for c_ in ([p['class']['insured']] if not isinstance(p['class']['insured'], dict) else p['class']['insured'])]}
+        workers.append(w)
+
+    iso = lambda t: f'{t[6:10]}-{t[0:2]}-{t[3:5]}'
+    for w, p in [(w, truth.person(w['worker_id'])) for w in workers]:
+        es = p.get('exception_support')
+        if es:
+            fd, sd = src(es['doc'], es['duties_field']); fl, sl = src(es['doc'], es['location_field'])
+            w['exception_support'] = {'class_code': derived(p['class']['insured'], 'The class the insured reports for the worker on its payroll report', [loc(spec['self_audit_doc'], 'insured_name')]),
+                                      'separated_work_area': E(es['separated'], fl['raw'] if fl else None, sl, 0.86), 'field_duties': E(es['field_duties'], fd['raw'] if fd else None, sd, 0.84)}
+        if 'division_support' in p:
+            ds = p['division_support']
+            if ds['records_by_class']:
+                # a judgement on the record: the worker's printed hours by class, each cited
+                hrs = [loc(ds['doc'], f['field']) for f in by_key[ds['doc']]['fields'] if f['field'].startswith(f"row[{p['id']}]") and '.hours[' in f['field']] if ds['doc'] in by_key else []
+                w['division_support'] = {'records_by_class': derived(True, "The task time report gives the worker's hours by class code for each quarter", hrs)}
+            else: w['division_support'] = {'records_by_class': E(False, 'No time records by task among records received', {'source_class': 'derived', 'note': 'All records received were searched'})}
+    forms_by_name = {}
+    for d_ in spec['documents']:
+        if d_['type'] == 'irs_1099_set' and d_['key'] in by_key:
+            for i_, f_ in enumerate(d_['forms']):
+                # the page a recipient's form is on, as the labels record it
+                pg_ = next((fl['page'] for fl in by_key[d_['key']]['fields'] if fl['field'] == f"recipient_name[{f_['name'].title()}]"), i_ + 1)
+                forms_by_name[f_['name'].upper()] = (d_['key'], pg_, f_)
+    def form_facts(name):
+        hit = forms_by_name.get(name.upper())
+        if not hit: return {'fein': E(None), 'ssn_last4': E(None)}, []
+        k_, page, f_ = hit; tin, stin = src(k_, f"recipient_tin[{f_['name'].title()}]")
+        doc_src = {'source_class': 'document', 'document_id': case.doc_ids[k_], 'page': page}
+        nm_ = f_['name'].title()
+        return tax_id(tin['raw'] if tin else None, stin or doc_src), [addr_entry(f_['address'], f_['city'], doc_src, 0.95, [loc(k_, f'recipient_address[{nm_}]'), loc(k_, f'recipient_city[{nm_}]')])]
+    same = lambda a, b: re.sub(r'[^a-z0-9]', '', (a or '').lower()) == re.sub(r'[^a-z0-9]', '', (b or '').lower())
+    subs = []
+    for s_ in truth.subcontractors:
+        cov = []
+        if s_.get('certificate_doc') and s_['certificate_doc'] in by_key:
+            k = s_['certificate_doc']; fi, si = src(k, 'insured_name')
+            for i in range(len(s_['certificate']['lines'])):
+                ct, s0 = src(k, f'coverage[{i}].coverage_type'); ef, s1 = src(k, f'coverage[{i}].effective_date'); xp, s2 = src(k, f'coverage[{i}].expiration_date')
+                cov.append({'coverage_type': E(ct['value'], ct['raw'], s0, 0.97), 'effective_date': E(iso(ef['raw']), ef['raw'], s1, 0.97), 'expiration_date': E(iso(xp['raw']), xp['raw'], s2, 0.97),
+                            'insured_name_on_certificate': E(fi['raw'], source=si, conf=0.97),
+                            'insured_address_on_certificate': addr_entry(s_['certificate']['insured_addr'], s_['certificate']['insured_city'], {'source_class': 'document', 'document_id': case.doc_ids[k], 'page': 1}, 0.95,
+                                                                         [loc(k, 'insured_address'), loc(k, 'insured_city')])['address'] if s_['certificate'].get('insured_addr') else E(None)})
+        pays = []
+        for pm in s_['payments']:
+            f_, sp = src(spec['ledger_doc'], f"payment[{pm['check']}]")
+            row = {'payment_date': cited(pm['date'], [loc(spec['ledger_doc'], f"payment[{pm['check']}].date")]), 'amount': E(float(D(str(pm['amount']))), f_['raw'] if f_ else None, sp, 0.99),
+                   'invoice_ref': cited(pm['memo'], [loc(spec['ledger_doc'], f"payment[{pm['check']}].memo")])}
+            inv = s_.get('invoice_docs', {}).get(pm['check'])
+            # Work dates take their raw text from the invoice's work period as printed.
+            wp = src(inv, 'work_period')[0] if inv else None; ws_src = {'source_class': 'document', 'document_id': case.doc_ids[inv], 'page': 1} if inv else None
+            wp_part = loc(inv, 'work_period') if inv else None
+            row['work_start'] = cited(pm['work_start'], [wp_part], 0.95) if wp_part else E(None)
+            row['work_end'] = cited(pm['work_end'], [wp_part], 0.95) if wp_part else E(None)
+            pays.append(row)
+        st_src = {'source_class': 'document', 'document_id': case.doc_ids[s_['type_doc']]} if s_.get('type_doc') else None
+        ids_, addrs_ = form_facts(s_['legal_name'])
+        w9_ = s_.get('w9_doc') if s_.get('w9_doc') in by_key else None
+        if w9_:
+            tin_part = loc(w9_, 'w9_tin')
+            if tin_part and re.fullmatch(r'\d{2}-\d{7}', tin_part['raw']): ids_ = {'fein': cited(tin_part['raw'], [tin_part]), 'ssn_last4': E(None)}
+            elif tin_part: ids_ = {'fein': E(None), 'ssn_last4': cited(tin_part['raw'][-4:], [dict(tin_part, raw=tin_part['raw'][-4:])], 0.97)}
+            a_, c_ = loc(w9_, 'w9_address'), loc(w9_, 'w9_city')
+            if a_ and c_: addrs_ = addrs_ + [addr_entry(a_['raw'], c_['raw'], None, 0.97, [a_, c_])]
+        cert = s_.get('certificate') or {}
+        # A certificate's address is the subcontractor's own only when the certificate names the subcontractor.
+        if s_.get('certificate_doc') in by_key and cert.get('insured_addr') and same(cert.get('insured'), s_['legal_name']):
+            addrs_ = [addr_entry(cert['insured_addr'], cert['insured_city'], {'source_class': 'document', 'document_id': case.doc_ids[s_['certificate_doc']], 'page': 1}, 0.95,
+                                 [loc(s_['certificate_doc'], 'insured_address'), loc(s_['certificate_doc'], 'insured_city')])] + addrs_
+        name_part = next((x for x in ([loc(w9_, 'w9_name')] if w9_ else []) + [loc(hit_[0], f"recipient_name[{hit_[2]['name'].title()}]") for hit_ in [forms_by_name.get(s_['legal_name'].upper())] if hit_]
+                          + ([loc(s_['certificate_doc'], 'insured_name')] if s_.get('certificate_doc') in by_key and same(cert.get('insured'), s_['legal_name']) else [])
+                          + [loc(spec['ledger_doc'], f"payment[{s_['payments'][0]['check']}].name")] if x), None)
+        subs.append({'sub_id': s_['id'], 'legal_name': cited(s_['legal_name'], [name_part]) if name_part else E(None), **ids_, 'addresses': addrs_, 'payments': pays,
+                     'subcontract_type': (cited(s_['subcontract_type'], [loc(s_['type_doc'], 'subcontract_type')], 0.9) if loc(s_['type_doc'], 'subcontract_type') else derived(s_['subcontract_type'], f"Read from the description of the work on {case.doc_ids[s_['type_doc']]}")) if s_.get('type_doc') in by_key else E(None), 'labor_amount': E(None), 'coverage': cov})
+    payees = []
+    for x in spec.get('payees_1099', []):
+        fn, sn = src(x['doc'], f"recipient_name[{x['name'].title()}]"); fa, sa = src(x['doc'], f"box1_amount[{x['name'].title()}]")
+        ids_, addrs_ = form_facts(x['name'])
+        payees.append({'payee_id': x['payee_id'], 'name': E(fn['raw'], source=sn, conf=0.99), **ids_, 'addresses': addrs_, 'amount': E(float(D(str(fa['value']))), fa['raw'], sa, 0.99),
+                       'own_business_registration': (derived(x['own_business_registration'], 'The W-9 gives the federal tax classification of an individual, not a business', [loc(x['w9_doc'], 'w9_tax_class')])
+                                          if x.get('w9_doc') in by_key else derived(x['own_business_registration'], f"Judged from {case.doc_ids[x['registration_doc']]}, the registration record received")) if x.get('registration_doc') else E(None),
+                       'own_coverage': derived(x.get('own_coverage'), f"Judged from {case.doc_ids[x['coverage_doc']]}, the evidence of coverage received") if x.get('coverage_doc') else E(None),
+                       'written_contract': derived(x.get('written_contract'), f"Judged from {case.doc_ids[x['contract_doc']]}, the agreement received") if x.get('contract_doc') else E(None),
+                       'works_like_employee': derived(x['works_like_employee'], f"Judged from {case.doc_ids[x['conduct_doc']]}, the record of how the work was done") if x.get('conduct_doc') else E(None)})
+    sd = spec.get('source_documents', {})
+    if sd.get('w3') in by_key:
+        y = plan[sd['w3']]['year']; sources.append({'source_type': 'w3', 'entity_id': plan[sd['w3']]['entity'], 'period_start': derived(f'{y}-01-01', f'Calendar year {y} of the Form W-3'), 'period_end': derived(f'{y}-12-31', f'Calendar year {y} of the Form W-3'), 'amount': doc_value(sd['w3'], 'box5_medicare_wages')})
+    if sd.get('general_ledger') in by_key:
+        k = sd['general_ledger']; y = plan[k]['year']; tot = sum((D(str(f['value'])) for f in by_key[k]['fields'] if f['field'].startswith('wages_') or f['field'].startswith('officer_')), D(0))
+        sources.append({'source_type': 'general_ledger', 'entity_id': plan[k]['entity'], 'period_start': derived(f'{y}-01-01', f'Year {y} of the trial balance'), 'period_end': derived(f'{y}-12-31', f'Year {y} of the trial balance'),
+                        'amount': cited(float(tot), [loc(k, f['field']) for f in by_key[k]['fields'] if f['field'].startswith('wages_') or f['field'].startswith('officer_')])})
+    if sd.get('tax_return') in by_key:
+        k = sd['tax_return']; y = plan[k]['year']; tot = sum((D(str(f['value'])) for f in by_key[k]['fields'] if f['field'] in ('officer_compensation', 'salaries_wages')), D(0))
+        sources.append({'source_type': 'tax_return', 'entity_id': plan[k]['entity'], 'period_start': derived(f'{y}-01-01', f'Tax year {y} of the return'), 'period_end': derived(f'{y}-12-31', f'Tax year {y} of the return'),
+                        'amount': cited(float(tot), [loc(k, 'officer_compensation'), loc(k, 'salaries_wages')])})
+
+    ent_by_name = {e['name']: eid for eid, e in truth.entities.items()}
+    ent_seen = []
+    for eid, e in truth.entities.items():
+        k = next((k for k, d in plan.items() if d['type'] == 'irs_941' and d.get('entity') == eid and k in by_key), None)
+        if not k: continue
+        fn, sn = src(k, 'employer_name'); fe, se = src(k, 'employer_ein')
+        page_src = {'source_class': 'document', 'document_id': sn['document_id'], 'page': sn.get('page', 1)}
+        ent_seen.append({'entity_id': eid, 'name': E(fn['raw'], source=sn, conf=0.99), 'other_names': other_names_for(eid), 'fein': E(fe['raw'], fe['raw'], se, 0.97),
+                         'addresses': [addr_entry(e['address'], e['city'], page_src, 0.95, [loc(k, 'employer_address'), loc(k, 'employer_city')])], 'first_period': plan[k]['quarter']})
+    rel = lambda l: [dict(r, source={'source_class': 'document', 'document_id': l['document_id']}) for r in l.get('relations', [])]
+    received = []
+    for l in case.labels:
+        r = {'document_id': l['document_id'], 'record_type': next((p_['doc_type'] for p_ in l['pages'] if p_['doc_type'] != 'blank_page'), 'blank_page') if l['pages'] else 'other',
+             'legibility': derived('partial' if l.get('rendering') in ('scanned', 'faxed', 'phone_photo') else 'clear', 'Judged from the page images. Scanned, faxed and photographed pages are partly legible'),
+             'received_date': E(plan.get(l['document_key'], {}).get('received', spec['audit']['records_received_date']), source=sysref('audit_workflow.json', 'RCV'))}
+        if l.get('relations'): r['relations'] = rel(l)
+        received.append(r)
+    out = {
+     'header': {'audit_id': spec['audit']['audit_id'], 'engagement_id': spec['audit']['engagement_id'], 'policy_number': pol['number'], 'line': line, 'audit_type': spec['audit']['audit_type'], 'stage': 'final', 'format_version': '0.3', 'profile': 'premium_audit'},
+     'policy': {'named_insureds': [{'entity_id': e, 'name': S(truth.entities[e]['name']), 'other_names': other_names_for(e), 'fein': S(truth.entities[e]['ein']),
+                                    'addresses': [addr_entry(truth.entities[e]['address'], truth.entities[e]['city'], sysref('policy.json', 'PP-1'))]} for e, _ in case.named],
+                'period': {'effective_date': S(pol['effective']), 'expiration_date': S(pol['expiration'])}, 'cancellation': ({'is_cancelled': S(True), 'date': S(pol['cancellation']['date']), 'initiated_by': S(pol['cancellation']['initiated_by'])} if pol.get('cancellation') else {'is_cancelled': S(False)}),
+                'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail'])} for x in pol.get('endorsements', [])],
+                'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
+                'rating_plan': S(pol['rating_plan']),
+                'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
+                'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
+                'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])]},
+     'billing': {'deposit_premium': E(float(figs['deposit']), None, sysref('billing.json', 'INV-1')),
+                 'interim_adjustments': [{'period_start': E(r_['month'] + '-01', source=sysref('billing.json', f"MR-{r_['month']}")), 'period_end': E(r_['period_end'], source=sysref('billing.json', f"MR-{r_['month']}")),
+                                          'amount': E(float(r_['billed']), source=sysref('billing.json', f"MR-{r_['month']}"))} for r_ in spec.get('monthly_reports', [])]
+                                        + [{'period_start': E(x['period_start'], source=sysref('billing.json', x['adjustment_id'])), 'period_end': E(x['period_end'], source=sysref('billing.json', x['adjustment_id'])),
+                                            'amount': E(float(x['amount']), x['amount'], sysref('billing.json', x['adjustment_id']))}
+                                           for x in json.load(open(os.path.join(case.dir, 'systems', 'billing.json'))).get('interim_adjustments', [])]},
+     'audit_workflow': {'records_requested': [{'record_type': canonical(t), 'requested_date': E(spec['audit']['requested_date'], source=sysref('audit_workflow.json', 'RQ'))} for t in spec['audit']['records_requested']],
+                        'attempts': [{'attempt_date': E(a['attempt_date'], source=sysref('audit_workflow.json', f'AT{i}')), 'method': E(a['method'], source=sysref('audit_workflow.json', f'AT{i}'))} for i, a in enumerate(spec['audit']['attempts'])]},
+     'records': {'received': received, 'entities_in_records': ent_seen, 'other_parties': other_parties(), 'operations_description': (cited(spec['operations_description'], para_parts(spec['operations_source'], spec['operations_description']), 0.9) if para_parts(spec['operations_source'], spec['operations_description'])
+                                   # a description written from several printed clues is derived, and cites each clue
+                                   else derived(spec['operations_description'], 'A summary of the operations the records show', [loc(k_, f_) for k_, f_ in spec['operations_evidence']]) if spec.get('operations_evidence')
+                                   else E(spec['operations_description'], source={'source_class': 'document', 'document_id': case.doc_ids[spec['operations_source']]}, conf=0.9))},
+     'sources': {'payroll': sources, 'sales': []}, 'workers': workers,
+     'officers': [{'worker_id': p['id'], 'addresses': officer_addresses(p['name']), 'title': officer_title(p), 'entity_type': E(p['officer']['entity_type'], source=sysref('policy.json', 'PP-1')),
+                   'state': E(p['state'], source=sysref('policy.json', 'PP-1')), 'election': E(p['officer']['election'], source=sysref('policy.json', 'PP-1'))} for p in truth.people if p.get('officer')]
+                 + [{'name': E(o['name'], source=sysref('underwriting.json', 'SUB')), 'addresses': officer_addresses(o['name']), 'entity_id': ent_by_name[o['company']], 'title': E(o['title'], source=sysref('underwriting.json', 'SUB')), 'election': E(None)}
+                    for o in spec.get('underwriting', {}).get('officers', [])
+                    # An officer already on the payroll for the same entity is not listed twice.
+                    if (o['name'], ent_by_name[o['company']]) not in {(p['name'], p['entity']) for p in truth.people if p.get('officer')}],
+     'subcontractors': subs, 'payees_1099': payees,
+     'casual_labor': [{'period': f"{c['date'][:4]}-Q{(int(c['date'][5:7]) - 1) // 3 + 1}",
+                       # each cash payment cites its amount cell in the ledger
+                       'amount': cited(float(c['amount']), [loc(spec['ledger_doc'], f"payment[{c['check']}]")], 0.99) if loc(spec['ledger_doc'], f"payment[{c['check']}]")
+                                 else E(float(c['amount']), f"-{float(c['amount']):,.2f}", {'source_class': 'document', 'document_id': case.doc_ids[spec['ledger_doc']], 'note': f"Check {c['check']}, {c['memo']}"}, 0.99)}
+                      for c in spec.get('cash_payments', []) if truth.period_start <= dt.date.fromisoformat(c['date']) <= truth.period_end],
+     'leased_labor': [leased_firm(l) for l in spec.get('leased_labor', [])], 'jobsites': jobsites_from_list(),
+     'underwriting': {'operations_description': E(spec.get('underwriting', {}).get('operations_description'), source=sysref('underwriting.json', 'SUB'))},
+     **({'prior_audit': prior_audit()} if prior_audit() else {}),
+     'claims': [{'claim_id': c['claim_id'], 'date_of_loss': E(c['date_of_loss'], source=sysref('claims.csv', c['claim_id'])), 'claimant_name': E(c['claimant_name'], source=sysref('claims.csv', c['claim_id'])),
+                 'claimant_last4': claim_last4(c),
+                 'employer_entity_id': c['employer_entity_id'], 'occupation': E(c['occupation'], source=sysref('claims.csv', c['claim_id'])), 'accident_state': E(c['accident_state'], source=sysref('claims.csv', c['claim_id']))} for c in truth.claims]}
+    if line == 'GL':
+        g = spec['gl_payload']; rows = []
+        for r_ in g['basis_amounts']:
+            f_, s_ = src(r_['doc'], r_['field']); cell = lambda col: loc(r_['doc'], f"row[{r_['class_code']}].{col}")
+            # class, basis and amount are read from the worksheet row; the state is the policy's
+            rows.append({'state': E(r_['state'], None, sysref('policy.json', 'PP-1')),
+                         'class_code': cited(r_['class_code'], [cell('class')], 0.95) if cell('class') else E(r_['class_code'], source=s_),
+                         'basis': cited(r_['basis'], [cell('basis')], 0.95) if cell('basis') else E(r_['basis'], source=s_),
+                         'amount': cited(float(D(str(f_['value']))), [cell('amount')], 0.9) if cell('amount') else E(float(D(str(f_['value']))), f_['raw'], s_, 0.9), 'exclusions_applied': r_.get('exclusions', [])})
+        cost = []
+        for s__ in truth.subcontractors:
+            tot = m(sum((D(str(p_['amount'])) for p_ in s__['payments'] if truth.period_start <= dt.date.fromisoformat(p_['date']) <= truth.period_end), D(0)))
+            covered = all(p_.get('gl_covered', True) for p_ in s__['payments'])
+            in_period = [p_ for p_ in s__['payments'] if truth.period_start <= dt.date.fromisoformat(p_['date']) <= truth.period_end]
+            pay_parts = [loc(spec['ledger_doc'], f"payment[{p_['check']}]") for p_ in in_period]
+            k_ = s__.get('certificate_doc') if s__.get('certificate_doc') in by_key else None
+            gl_parts = [loc(k_, f'coverage[{i}].{x}') for i, ln in enumerate((s__.get('certificate') or {}).get('lines', [])) if ln.get('ctype') == 'general_liability' for x in ('effective_date', 'expiration_date')] if k_ else []
+            cost.append({'sub_id': s__['id'], 'amount': cited(float(tot), pay_parts) if all(pay_parts) and pay_parts else E(float(tot), source={'source_class': 'document', 'document_id': case.doc_ids[spec['ledger_doc']], 'note': 'Sum of payments in the policy period'}),
+                         'insured_for_gl': (derived(covered, f"The certificate names a different company, {(s__.get('certificate') or {}).get('insured')}", [loc(k_, 'insured_name')] + gl_parts)
+                                            if k_ and not same((s__.get('certificate') or {}).get('insured'), s__['legal_name']) else
+                                            derived(covered, 'Every payment falls within the general liability dates on the certificate' if covered else 'Some work falls outside the general liability dates on the certificate', gl_parts) if k_
+                                            else derived(covered, 'No certificate among the records received'))})
+        out['gl'] = {'basis_amounts': rows, 'subcontract_cost': cost}
+    return out

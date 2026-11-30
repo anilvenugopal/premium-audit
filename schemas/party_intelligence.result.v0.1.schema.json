@@ -1,0 +1,217 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "party_intelligence.result.v0.1",
+ "title": "Party intelligence result, version 0.1",
+ "description": "Whether the parties and relationships MDM returned matter for the audit: each pattern with its severity, recommended action and evidence, and the effect on the audit. It never changes the premium.",
+ "type": "object",
+ "properties": {
+  "result_id": {
+   "type": "string"
+  },
+  "case_id": {
+   "type": "string"
+  },
+  "format_version": {
+   "const": "0.1"
+  },
+  "inputs": {
+   "type": "object",
+   "properties": {
+    "mdm_request_id": {
+     "type": "string"
+    },
+    "mdm_response_id": {
+     "type": "string"
+    },
+    "audit_result": {
+     "type": "object",
+     "properties": {
+      "audit_id": {
+       "type": "string"
+      },
+      "outcome": {
+       "type": "string"
+      },
+      "findings": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "prior_flags": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "flag_id": {
+        "type": "string"
+       },
+       "type": {
+        "enum": [
+         "holding_company",
+         "family_enterprise",
+         "project_entity",
+         "successor_evasion",
+         "undeclared_affiliation",
+         "officer_network",
+         "gc_sub_arbitrage"
+        ]
+       },
+       "raised_in": {
+        "type": "string"
+       },
+       "raised_on": {
+        "type": "string",
+        "format": "date"
+       },
+       "decision": {
+        "enum": [
+         "confirmed",
+         "noted",
+         "dismissed"
+        ]
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "flag_id",
+       "type",
+       "raised_in",
+       "decision"
+      ]
+     }
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "mdm_request_id",
+    "mdm_response_id",
+    "prior_flags"
+   ]
+  },
+  "flags": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "flag_id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "holding_company",
+       "family_enterprise",
+       "project_entity",
+       "successor_evasion",
+       "undeclared_affiliation",
+       "officer_network",
+       "gc_sub_arbitrage"
+      ]
+     },
+     "parties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "severity": {
+      "enum": [
+       "info",
+       "review",
+       "high"
+      ]
+     },
+     "recommended_action": {
+      "enum": [
+       "none",
+       "aggregate_exposure_for_underwriting",
+       "hold_for_auditor",
+       "refer_underwriting"
+      ]
+     },
+     "why": {
+      "type": "string"
+     },
+     "based_on": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Positions of the relationships in the MDM response this pattern rests on"
+     },
+     "successor_chain": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "party": {
+         "type": "string"
+        },
+        "event": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string",
+         "format": "date"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "party",
+        "event",
+        "date"
+       ]
+      }
+     },
+     "previously_reported": {
+      "type": "boolean"
+     },
+     "prior_decision": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "flag_id",
+     "type",
+     "parties",
+     "severity",
+     "recommended_action",
+     "based_on"
+    ]
+   }
+  },
+  "audit_effect": {
+   "type": "object",
+   "properties": {
+    "hold_for_auditor": {
+     "type": "boolean"
+    },
+    "refer_underwriting": {
+     "type": "boolean"
+    },
+    "premium_changed": {
+     "const": false
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "hold_for_auditor",
+    "refer_underwriting",
+    "premium_changed"
+   ]
+  }
+ },
+ "additionalProperties": false,
+ "required": [
+  "result_id",
+  "case_id",
+  "format_version",
+  "inputs",
+  "flags",
+  "audit_effect"
+ ]
+}

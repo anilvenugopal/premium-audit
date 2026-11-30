@@ -1,0 +1,1487 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000219",
+    "engagement_id": "ENG-2026-000102",
+    "policy_number": "WC-NJ-6610288",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-02-24T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_auditor_review",
+    "reason_code": "federal_maritime_exposure",
+    "review_items": [
+      {
+        "item_id": "RV-F10-FED",
+        "text": "Decide with underwriting whether to add the longshore endorsement and how to treat the federal exposure for the expired term",
+        "field": "policy.federal_endorsements",
+        "finding_instance": "F10-FED-100",
+        "who_confirms": "underwriting"
+      }
+    ]
+  },
+  "flags": [
+    {
+      "flag": "coverage_gap",
+      "reason": "Work on piers and vessels may fall under the federal Longshore and Harbor Workers Compensation Act. The policy has no longshore endorsement",
+      "finding_instances": [
+        "F10-FED-100",
+        "F10-FED-101",
+        "F10-FED-102",
+        "F10-FED-103",
+        "F10-FED-104"
+      ]
+    },
+    {
+      "flag": "refer_underwriting",
+      "reason": "Federal maritime exposure not contemplated at underwriting",
+      "finding_instances": [
+        "F10-FED-100",
+        "F10-FED-101",
+        "F10-FED-102",
+        "F10-FED-103",
+        "F10-FED-104"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-NJ-5403",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": 47041.0,
+      "premium_change": 4387.98,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "640000",
+          "value": 640000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-NJ-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "8810",
+      "exposure_change": 3000.0,
+      "premium_change": 7.0,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "270000",
+          "value": 270000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -14274.5,
+      "premium_change": -1210.35,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].overtime[0].premium_portion",
+          "raw": null,
+          "value": 264.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "132.00",
+                "sheet": "Payroll Register",
+                "cell": "H6"
+              },
+              {
+                "document_id": "D010",
+                "raw": "396.00",
+                "sheet": "Payroll Register",
+                "cell": "H18"
+              },
+              {
+                "document_id": "D010",
+                "raw": "264.00",
+                "sheet": "Payroll Register",
+                "cell": "H54"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[100].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].premium_portion",
+          "raw": null,
+          "value": 290.5,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "124.50",
+                "sheet": "Payroll Register",
+                "cell": "H7"
+              },
+              {
+                "document_id": "D010",
+                "raw": "124.50",
+                "sheet": "Payroll Register",
+                "cell": "H31"
+              },
+              {
+                "document_id": "D010",
+                "raw": "249.00",
+                "sheet": "Payroll Register",
+                "cell": "H43"
+              },
+              {
+                "document_id": "D010",
+                "raw": "249.00",
+                "sheet": "Payroll Register",
+                "cell": "H55"
+              },
+              {
+                "document_id": "D010",
+                "raw": "124.50",
+                "sheet": "Payroll Register",
+                "cell": "H79"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F10-FED-100",
+      "finding_id": "F10",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": 41580.0,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Longshore and Harbor Workers Compensation Act exposure",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.states_3a[0]",
+          "raw": "NJ",
+          "value": "NJ",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "workers[100].pay_components[0].amount",
+          "raw": null,
+          "value": 23584.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "3,520.00",
+                "sheet": "Payroll Register",
+                "cell": "G6"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,520.00",
+                "sheet": "Payroll Register",
+                "cell": "G18"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,520.00",
+                "sheet": "Payroll Register",
+                "cell": "G30"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,520.00",
+                "sheet": "Payroll Register",
+                "cell": "G42"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,816.00",
+                "sheet": "Payroll Register",
+                "cell": "G54"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,520.00",
+                "sheet": "Payroll Register",
+                "cell": "G66"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,168.00",
+                "sheet": "Payroll Register",
+                "cell": "G78"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "work on piers or vessels in job records",
+          "result": "passed"
+        },
+        {
+          "check": "federal endorsement on the policy",
+          "result": "failed",
+          "note": "None attached"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "policy.federal_endorsements",
+          "who_supplies": "carrier"
+        }
+      ]
+    },
+    {
+      "instance_id": "F10-FED-101",
+      "finding_id": "F10",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": 43741.0,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Longshore and Harbor Workers Compensation Act exposure",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.states_3a[0]",
+          "raw": "NJ",
+          "value": "NJ",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "workers[101].pay_components[0].amount",
+          "raw": null,
+          "value": 22244.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "2,988.00",
+                "sheet": "Payroll Register",
+                "cell": "G7"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,320.00",
+                "sheet": "Payroll Register",
+                "cell": "G19"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,320.00",
+                "sheet": "Payroll Register",
+                "cell": "G31"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,988.00",
+                "sheet": "Payroll Register",
+                "cell": "G43"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,320.00",
+                "sheet": "Payroll Register",
+                "cell": "G55"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,988.00",
+                "sheet": "Payroll Register",
+                "cell": "G67"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,320.00",
+                "sheet": "Payroll Register",
+                "cell": "G79"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "work on piers or vessels in job records",
+          "result": "passed"
+        },
+        {
+          "check": "federal endorsement on the policy",
+          "result": "failed",
+          "note": "None attached"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "policy.federal_endorsements",
+          "who_supplies": "carrier"
+        }
+      ]
+    },
+    {
+      "instance_id": "F10-FED-102",
+      "finding_id": "F10",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": 31906.0,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Longshore and Harbor Workers Compensation Act exposure",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.states_3a[0]",
+          "raw": "NJ",
+          "value": "NJ",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "workers[102].pay_components[0].amount",
+          "raw": null,
+          "value": 22360.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "2,752.00",
+                "sheet": "Payroll Register",
+                "cell": "G8"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,440.00",
+                "sheet": "Payroll Register",
+                "cell": "G20"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,752.00",
+                "sheet": "Payroll Register",
+                "cell": "G32"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,096.00",
+                "sheet": "Payroll Register",
+                "cell": "G44"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,440.00",
+                "sheet": "Payroll Register",
+                "cell": "G56"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,440.00",
+                "sheet": "Payroll Register",
+                "cell": "G68"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,440.00",
+                "sheet": "Payroll Register",
+                "cell": "G80"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "work on piers or vessels in job records",
+          "result": "passed"
+        },
+        {
+          "check": "federal endorsement on the policy",
+          "result": "failed",
+          "note": "None attached"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "policy.federal_endorsements",
+          "who_supplies": "carrier"
+        }
+      ]
+    },
+    {
+      "instance_id": "F10-FED-103",
+      "finding_id": "F10",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": 34144.0,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Longshore and Harbor Workers Compensation Act exposure",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.states_3a[0]",
+          "raw": "NJ",
+          "value": "NJ",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "workers[103].pay_components[0].amount",
+          "raw": null,
+          "value": 21760.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "2,880.00",
+                "sheet": "Payroll Register",
+                "cell": "G9"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,200.00",
+                "sheet": "Payroll Register",
+                "cell": "G21"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,880.00",
+                "sheet": "Payroll Register",
+                "cell": "G33"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,200.00",
+                "sheet": "Payroll Register",
+                "cell": "G45"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,200.00",
+                "sheet": "Payroll Register",
+                "cell": "G57"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,200.00",
+                "sheet": "Payroll Register",
+                "cell": "G69"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,200.00",
+                "sheet": "Payroll Register",
+                "cell": "G81"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "work on piers or vessels in job records",
+          "result": "passed"
+        },
+        {
+          "check": "federal endorsement on the policy",
+          "result": "failed",
+          "note": "None attached"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "policy.federal_endorsements",
+          "who_supplies": "carrier"
+        }
+      ]
+    },
+    {
+      "instance_id": "F10-FED-104",
+      "finding_id": "F10",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": 27106.5,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Longshore and Harbor Workers Compensation Act exposure",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.states_3a[0]",
+          "raw": "NJ",
+          "value": "NJ",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "workers[104].pay_components[0].amount",
+          "raw": null,
+          "value": 21760.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "3,400.00",
+                "sheet": "Payroll Register",
+                "cell": "G10"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,720.00",
+                "sheet": "Payroll Register",
+                "cell": "G22"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,400.00",
+                "sheet": "Payroll Register",
+                "cell": "G34"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,400.00",
+                "sheet": "Payroll Register",
+                "cell": "G46"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,720.00",
+                "sheet": "Payroll Register",
+                "cell": "G58"
+              },
+              {
+                "document_id": "D010",
+                "raw": "3,400.00",
+                "sheet": "Payroll Register",
+                "cell": "G70"
+              },
+              {
+                "document_id": "D010",
+                "raw": "2,720.00",
+                "sheet": "Payroll Register",
+                "cell": "G82"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "work on piers or vessels in job records",
+          "result": "passed"
+        },
+        {
+          "check": "federal endorsement on the policy",
+          "result": "failed",
+          "note": "None attached"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "policy.federal_endorsements",
+          "who_supplies": "carrier"
+        }
+      ]
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "NJ",
+      "class_code": "5403",
+      "basis": "payroll",
+      "estimated": 640000.0,
+      "audited": 687041.0,
+      "difference": 47041.0,
+      "computed_from": [
+        "workers of named insureds in NJ class 5403, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "NJ",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 270000.0,
+      "audited": 273000.0,
+      "difference": 3000.0,
+      "computed_from": [
+        "workers of named insureds in NJ class 8810, check dates 2025-01-01 to 2025-12-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "NJ",
+        "input": 960041.0,
+        "output": 61060.21,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "NJ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "NJ",
+        "input": 61060.21,
+        "factor": 1.06,
+        "output": 64723.82,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "NJ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "NJ",
+        "output": 64723.82
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "NJ",
+        "input": 64723.82,
+        "output": 59743.95,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "NJ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "NJ",
+        "input": 59743.95,
+        "output": 59903.95,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "NJ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "NJ",
+        "input": 59903.95,
+        "output": 59903.95,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "NJ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "NJ",
+        "input": 59903.95,
+        "output": 59903.95,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "NJ",
+          "edition_effective_date": "2025-01-01"
+        }
+      }
+    ],
+    "standard_premium": 64723.82,
+    "final_premium": 59903.95,
+    "deposit": 55908.92,
+    "interim_billed": 0.0,
+    "adjustment": 3995.03,
+    "reconciliation": {
+      "estimated_premium": 55908.92,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -1210.37,
+          "running_total": 54698.55
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": 5205.4,
+          "running_total": 59903.95
+        }
+      ],
+      "final_premium": 59903.95,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [
+      {
+        "claim_id": "NJ-25-55102",
+        "matched_worker_id": "101",
+        "matched": true
+      }
+    ],
+    "rule_editions": [
+      {
+        "state": "NJ",
+        "bureau": "CRIB-NJ",
+        "edition_effective_date": "2025-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 255398.5,
+        "amount_b": 255398.5,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 247736.49,
+        "amount_b": 255398.5,
+        "difference": -7662.01,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 226416.0,
+        "amount_b": 226416.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 219623.47,
+        "amount_b": 226416.0,
+        "difference": -6792.53,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 268999.5,
+        "amount_b": 268999.5,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 260929.44,
+        "amount_b": 268999.5,
+        "difference": -8070.06,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 223501.5,
+        "amount_b": 223501.5,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 216796.4,
+        "amount_b": 223501.5,
+        "difference": -6705.1,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 36818.0,
+        "amount_b": 36818.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 35713.45,
+        "amount_b": 36818.0,
+        "difference": -1104.55,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "NJ",
+        "amount": 960041.0,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "NJ",
+        "class_code": "5403"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ3",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Two gross pay cells in the register are stored as text",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "jobsites",
+        "workers[*].pay_components"
+      ],
+      "description": "The payroll report describes the dock crew as land based. The job list and crew hours show pier and barge work",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D007"
+      ],
+      "fields": [
+        "sources.payroll[state_ui E1 2025-Q2]"
+      ],
+      "description": "The second quarter WR-30 is missing. The 941 and the register cover the quarter",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [
+    {
+      "target": "F10-FED",
+      "field": "policy.federal_endorsements",
+      "current_status": "stated",
+      "change": "Longshore and Harbor Workers Compensation Act Coverage Endorsement (WC 00 01 06) from the policy effective date",
+      "effect": "Rates for 178,477.50 of payroll increase by the longshore coverage percentage"
+    }
+  ],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-NJ-5403",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-NJ-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[100].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[100].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F10-FED-100",
+        "fields": [
+          {
+            "field": "policy.states_3a[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[100].pay_components[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F10-FED-101",
+        "fields": [
+          {
+            "field": "policy.states_3a[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].pay_components[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F10-FED-102",
+        "fields": [
+          {
+            "field": "policy.states_3a[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[102].pay_components[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F10-FED-103",
+        "fields": [
+          {
+            "field": "policy.states_3a[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[103].pay_components[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F10-FED-104",
+        "fields": [
+          {
+            "field": "policy.states_3a[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[104].pay_components[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": true,
+    "reviewer": null,
+    "decision": "pending",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "NJ",
+      "class_code": "5403",
+      "basis": "payroll",
+      "amount": 687041.0
+    },
+    {
+      "state": "NJ",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 273000.0
+    }
+  ]
+}

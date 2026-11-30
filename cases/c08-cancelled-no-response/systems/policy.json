@@ -1,0 +1,78 @@
+{
+  "account": {
+    "name": "Cactus Corner Market, Inc.",
+    "producer": "Sonoran Desert Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-AZ-5520734",
+    "line": "WC",
+    "carrier": "Pacific Crest Indemnity Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": true,
+        "cancellation_date": "2025-07-15",
+        "cancellation_initiated_by": "carrier",
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Cactus Corner Market, Inc.",
+            "fein": "96-1521321",
+            "address": "2731 East Main Street",
+            "city": "Mesa, AZ 85213"
+          }
+        ],
+        "states_3a": [
+          "AZ"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "AZ",
+            "city": "Mesa"
+          }
+        ],
+        "classes": [
+          {
+            "state": "AZ",
+            "class_code": "8017",
+            "basis": "payroll",
+            "estimated_exposure": "210000",
+            "rate": "1.22"
+          },
+          {
+            "state": "AZ",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "46000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "AZ",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "WC 00 04 24",
+            "title": "Audit Noncompliance Charge Endorsement",
+            "effective_date": "2025-01-01",
+            "change_type": "other",
+            "detail": "Audit noncompliance charge of two times the estimated annual premium"
+          }
+        ]
+      }
+    ]
+  }
+}

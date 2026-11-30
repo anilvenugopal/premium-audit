@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Sawgrass Framing Corp.",
+    "producer": "Caloosahatchee Insurance Group"
+  },
+  "policy": {
+    "policy_number": "WC-FL-4471209",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Sawgrass Framing Corp.",
+            "fein": "69-7532751",
+            "address": "16290 Pine Ridge Road, Unit 4",
+            "city": "Fort Myers, FL 33908"
+          }
+        ],
+        "states_3a": [
+          "FL"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "FL",
+            "city": "Fort Myers"
+          }
+        ],
+        "classes": [
+          {
+            "state": "FL",
+            "class_code": "5645",
+            "basis": "payroll",
+            "estimated_exposure": "420000",
+            "rate": "8.70"
+          },
+          {
+            "state": "FL",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "52000",
+            "rate": "0.15"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "FL",
+            "experience_mod": "0.98",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

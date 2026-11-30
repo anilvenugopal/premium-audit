@@ -1,0 +1,95 @@
+{
+ "response_id": "RSP-AUD-2026-000418",
+ "request_id": "REQ-AUD-2026-000418",
+ "case_id": "AUD-2026-000418",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0015",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Marcus Delaney",
+     "mdm_party_id": "MDM-P0004",
+     "resolution_status": "resolved"
+    },
+    {
+     "name": "Ruth Delaney",
+     "mdm_party_id": "MDM-P0065",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0016",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "signals": []
+  }
+ ],
+ "found_parties": [
+  {
+   "mdm_party_id": "MDM-O0086",
+   "kind": "organization",
+   "name": "Copper Kettle West Chester, Inc.",
+   "source": "carrier_book"
+  }
+ ],
+ "relationships": [
+  {
+   "party_a": "P1",
+   "party_b": "P2",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Marcus Delaney",
+     "source": "TN_SOS",
+     "entity": "Copper Kettle Hospitality, Inc."
+    },
+    {
+     "officer": "Marcus Delaney",
+     "source": "TN_SOS",
+     "entity": "Copper Kettle Catering LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0086",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Marcus Delaney",
+     "source": "TN_SOS",
+     "entity": "Copper Kettle Hospitality, Inc."
+    },
+    {
+     "officer": "Marcus Delaney",
+     "source": "TN_SOS",
+     "entity": "Copper Kettle West Chester, Inc."
+    }
+   ]
+  }
+ ],
+ "distinctions": []
+}

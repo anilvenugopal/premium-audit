@@ -1,0 +1,489 @@
+{
+  "entities": {
+    "E1": {
+      "id": "E1",
+      "name": "Bright Circuit Electric, Inc.",
+      "trade": "Bright Circuit Electric",
+      "address": "1880 Lundy Avenue, Suite 120",
+      "city": "San Jose, CA 95131",
+      "state": "CA",
+      "ui_account": "412-7730-4",
+      "area_code": 408,
+      "signer": "Ramon Velasco",
+      "signer_title": "President",
+      "preparer": "Gloria Esparza",
+      "ein": "97-8316731",
+      "phone": "(408) 555-0116"
+    }
+  },
+  "people": [
+    {
+      "id": "1101",
+      "name": "Hector Salinas",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 54.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Journeyman Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5140": 0.7,
+          "5195": 0.3
+        },
+        "audited": {
+          "5140": 0.75,
+          "5195": 0.25
+        },
+        "finding": "F3",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "regular hourly wage verified against the 36.00 threshold",
+            "result": "passed"
+          },
+          {
+            "check": "time records by task",
+            "result": "passed"
+          }
+        ]
+      },
+      "field": true,
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      },
+      "ssn": "949-42-8681"
+    },
+    {
+      "id": "1102",
+      "name": "Bryce Lindgren",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 52.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Journeyman Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5140": 0.7,
+          "5195": 0.3
+        },
+        "audited": "5140",
+        "finding": "F4",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "regular hourly wage verified against the 36.00 threshold",
+            "result": "passed"
+          },
+          {
+            "check": "time records by task searched",
+            "result": "failed",
+            "note": "No records divide hours between wiring and cabling"
+          }
+        ],
+        "missing_signals": [
+          {
+            "field": "workers[1102].division_support.records_by_class",
+            "who_supplies": "insured"
+          }
+        ]
+      },
+      "field": true,
+      "division_support": {
+        "records_by_class": false
+      },
+      "ssn": "946-48-8444"
+    },
+    {
+      "id": "1103",
+      "name": "Wen Zhao",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 58.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Journeyman Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5140": 0.7,
+          "5195": 0.3
+        },
+        "audited": {
+          "5140": 0.65,
+          "5195": 0.35
+        },
+        "finding": "F3",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "regular hourly wage verified against the 36.00 threshold",
+            "result": "passed"
+          },
+          {
+            "check": "time records by task",
+            "result": "passed"
+          }
+        ]
+      },
+      "field": true,
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      },
+      "ssn": "955-48-9589"
+    },
+    {
+      "id": "1104",
+      "name": "Caleb Ostrowski",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 49.5,
+      "state": "CA",
+      "location": "L1",
+      "title": "Journeyman Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5140": 0.7,
+          "5195": 0.3
+        },
+        "audited": {
+          "5140": 0.7,
+          "5195": 0.3
+        },
+        "finding": "F3",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "regular hourly wage verified against the 36.00 threshold",
+            "result": "passed"
+          },
+          {
+            "check": "time records by task",
+            "result": "passed"
+          }
+        ]
+      },
+      "field": true,
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      },
+      "ssn": "943-41-2244"
+    },
+    {
+      "id": "1105",
+      "name": "Isaac Moreno",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 55.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Journeyman Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5140": 0.7,
+          "5195": 0.3
+        },
+        "audited": "5140",
+        "finding": "F4",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "regular hourly wage verified against the 36.00 threshold",
+            "result": "passed"
+          },
+          {
+            "check": "time records by task searched",
+            "result": "failed",
+            "note": "No records divide hours between wiring and cabling"
+          }
+        ],
+        "missing_signals": [
+          {
+            "field": "workers[1105].division_support.records_by_class",
+            "who_supplies": "insured"
+          }
+        ]
+      },
+      "field": true,
+      "division_support": {
+        "records_by_class": false
+      },
+      "ssn": "924-44-8683"
+    },
+    {
+      "id": "1201",
+      "name": "Tyler Vang",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 29.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Apprentice Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5190": 0.7,
+          "5195": 0.3
+        },
+        "audited": {
+          "5190": 0.8,
+          "5195": 0.2
+        },
+        "finding": "F3",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "time records by task",
+            "result": "passed"
+          }
+        ]
+      },
+      "field": true,
+      "overtime_shown_separately": true,
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      },
+      "ssn": "927-48-3677"
+    },
+    {
+      "id": "1202",
+      "name": "Jordan Pruitt",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 27.5,
+      "state": "CA",
+      "location": "L1",
+      "title": "Apprentice Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5190": 0.7,
+          "5195": 0.3
+        },
+        "audited": "5190",
+        "finding": "F4",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "time records by task searched",
+            "result": "failed",
+            "note": "No records divide hours between wiring and cabling"
+          }
+        ],
+        "missing_signals": [
+          {
+            "field": "workers[1202].division_support.records_by_class",
+            "who_supplies": "insured"
+          }
+        ]
+      },
+      "field": true,
+      "overtime_shown_separately": false,
+      "division_support": {
+        "records_by_class": false
+      },
+      "ssn": "992-40-6490"
+    },
+    {
+      "id": "1203",
+      "name": "Marisol Ochoa",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 31.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Apprentice Electrician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": {
+          "5190": 0.7,
+          "5195": 0.3
+        },
+        "audited": "5190",
+        "finding": "F4",
+        "rule": "Division of payroll",
+        "checks": [
+          {
+            "check": "time records by task searched",
+            "result": "failed",
+            "note": "No records divide hours between wiring and cabling"
+          }
+        ],
+        "missing_signals": [
+          {
+            "field": "workers[1203].division_support.records_by_class",
+            "who_supplies": "insured"
+          }
+        ]
+      },
+      "field": true,
+      "overtime_shown_separately": false,
+      "division_support": {
+        "records_by_class": false
+      },
+      "ssn": "936-41-4259"
+    },
+    {
+      "id": "1301",
+      "name": "Darnell Pierce",
+      "entity": "E1",
+      "dept": "FIELD",
+      "kind": "hourly",
+      "rate": 34.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Low Voltage Technician",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": "5195",
+        "audited": "5195"
+      },
+      "field": true,
+      "ssn": "942-40-6551"
+    },
+    {
+      "id": "2001",
+      "name": "Gloria Esparza",
+      "entity": "E1",
+      "dept": "OFFICE",
+      "kind": "salary",
+      "rate": 68000,
+      "state": "CA",
+      "location": "L1",
+      "title": "Office Manager",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": "8810",
+        "audited": "8810"
+      },
+      "ssn": "989-47-1363"
+    },
+    {
+      "id": "2002",
+      "name": "Kenji Mori",
+      "entity": "E1",
+      "dept": "OFFICE",
+      "kind": "hourly",
+      "rate": 26.0,
+      "state": "CA",
+      "location": "L1",
+      "title": "Dispatcher",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": "8810",
+        "audited": "8810"
+      },
+      "ssn": "931-44-1092"
+    },
+    {
+      "id": "2101",
+      "name": "Sean Callahan",
+      "entity": "E1",
+      "dept": "SALES",
+      "kind": "salary",
+      "rate": 92000,
+      "state": "CA",
+      "location": "L1",
+      "title": "Estimator",
+      "hire": null,
+      "term": null,
+      "fed": 0.1,
+      "k401": 0.03,
+      "state_rate": 0.05,
+      "class": {
+        "insured": "8742",
+        "audited": "8742"
+      },
+      "ssn": "940-48-1542"
+    },
+    {
+      "id": "3001",
+      "name": "Ramon Velasco",
+      "entity": "E1",
+      "dept": "OFFICER",
+      "kind": "salary",
+      "rate": 185000,
+      "state": "CA",
+      "location": "L1",
+      "title": "President",
+      "hire": null,
+      "term": null,
+      "fed": 0.24,
+      "k401": 0.06,
+      "state_rate": 0.05,
+      "class": {
+        "insured": "8742",
+        "audited": "8742"
+      },
+      "officer": {
+        "title": "President",
+        "entity_type": "corporation",
+        "owner_type": "executive_officer",
+        "election": "included"
+      },
+      "ssn": "956-42-5062"
+    }
+  ],
+  "subcontractors": []
+}

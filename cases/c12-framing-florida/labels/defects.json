@@ -1,0 +1,48 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ3",
+      "rule": 17,
+      "kind": "corrected",
+      "documents": [
+        "D003"
+      ],
+      "fields": [
+        "sources.payroll[form_941 E1 2025-Q2]"
+      ],
+      "description": "Two digits of the Medicare wages on the second quarter 941 were transposed. A 941-X corrects them",
+      "true_value": "153538.98",
+      "shown_value": "513538.98",
+      "resolution": "used_correction",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 8,
+      "kind": "conflicting",
+      "documents": [
+        "D012"
+      ],
+      "fields": [
+        "officers"
+      ],
+      "description": "Ray Delgado's exemption certificate expired 07/14/2025. The job logs show him leading crews on site from August to November",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "officers"
+      ],
+      "description": "The payroll report lists both officers as exempt for the whole year",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "result_id": "PIR-AUD-2025-002644",
+ "case_id": "AUD-2025-002644",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2025-002644",
+  "mdm_response_id": "RSP-AUD-2025-002644",
+  "prior_flags": [],
+  "audit_result": {
+   "audit_id": "AUD-2025-002644",
+   "outcome": "complete_auditor_review",
+   "findings": [
+    "F1",
+    "F8",
+    "F11"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-0003",
+   "type": "holding_company",
+   "parties": [
+    "P1",
+    "P2",
+    "MDM-P0006"
+   ],
+   "severity": "info",
+   "recommended_action": "none",
+   "why": "Lakeshore bought Badger on 3 March 2025 and added it to the policy by endorsement",
+   "based_on": [
+    0
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": false,
+  "premium_changed": false
+ }
+}

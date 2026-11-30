@@ -1,0 +1,2356 @@
+{
+ "case": "W1",
+ "folder": "c01-summit-roofing",
+ "seed": 4101,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0007:legal_name}}",
+ "policy": {
+  "number": "WC-4410-2291",
+  "effective": "2025-03-01",
+  "expiration": "2026-03-01",
+  "primary_state": "GA",
+  "states_3a": [
+   "GA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.92",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "GA",
+    "class_code": "5551",
+    "amount": "400000"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "amount": "85000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "WC 00 03 08",
+    "title": "Partners, Officers and Others Exclusion Endorsement",
+    "effective_date": "2025-03-01",
+    "change_type": "other",
+    "detail": "Excluded: {{PER-0001:legal_name}}, Managing Member, Georgia"
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0001:legal_name}}",
+   "trade": "{{ORG-0001:names.1}}",
+   "address": "{{ORG-0001:street.street}}",
+   "city": "{{ORG-0001:street.csz}}",
+   "state": "GA",
+   "ui_account": "0847-213-09",
+   "area_code": 770,
+   "signer": "{{PER-0001:legal_name}}",
+   "signer_title": "Managing Member",
+   "preparer": "{{PER-0003:legal_name}}",
+   "ein": "{{ORG-0001:fein}}",
+   "phone": "{{ORG-0001:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "GA",
+   "city": "Marietta"
+  }
+ ],
+ "state_forms": {
+  "GA": {
+   "agency": "GEORGIA DEPARTMENT OF LABOR",
+   "title": "EMPLOYER'S QUARTERLY TAX AND WAGE REPORT",
+   "form_id": "DOL-4N (R-2023)",
+   "taxable_wage_base": 9500,
+   "rate": 2.64
+  }
+ },
+ "people": [
+  {
+   "id": "1001",
+   "name": "Marcus Bell",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 31.5,
+   "field": true,
+   "k401": 0.05,
+   "fed": 0.11,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "916-42-3378"
+  },
+  {
+   "id": "1002",
+   "name": "Tyrell Gaines",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 24.0,
+   "field": true,
+   "k401": 0,
+   "fed": 0.08,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "940-49-6491"
+  },
+  {
+   "id": "1003",
+   "name": "Hector Vazquez",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 26.5,
+   "field": true,
+   "k401": 0.03,
+   "fed": 0.09,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "925-46-1115"
+  },
+  {
+   "id": "1004",
+   "name": "Dwayne Pruitt",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 22.0,
+   "field": true,
+   "k401": 0,
+   "fed": 0.08,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "972-40-9172"
+  },
+  {
+   "id": "1005",
+   "name": "Colby Rains",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 21.0,
+   "field": true,
+   "k401": 0,
+   "fed": 0.07,
+   "hire": "2025-05-04",
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "980-49-3077"
+  },
+  {
+   "id": "1006",
+   "name": "Javier Mena",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 25.0,
+   "field": true,
+   "k401": 0.04,
+   "fed": 0.09,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "990-41-9608"
+  },
+  {
+   "id": "1007",
+   "name": "Shane Whitlock",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 23.5,
+   "field": true,
+   "k401": 0,
+   "fed": 0.08,
+   "term": "2025-09-18",
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "936-46-7337"
+  },
+  {
+   "id": "1008",
+   "name": "Andre Lyles",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 22.5,
+   "field": true,
+   "k401": 0,
+   "fed": 0.08,
+   "hire": "2025-09-28",
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Roofer",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "ssn": "934-43-2887"
+  },
+  {
+   "id": "2001",
+   "name": "Renee Hollister",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 54600,
+   "k401": 0.04,
+   "fed": 0.1,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Office Manager",
+   "class": {
+    "insured": "8810",
+    "audited": "5551",
+    "finding": "F4",
+    "rule": "1-B-2-a Standard exception, clerical",
+    "checks": [
+     {
+      "check": "time records by task searched",
+      "result": "failed",
+      "note": "No records divide her hours between office and field"
+     },
+     {
+      "check": "prior audit classification considered",
+      "result": "passed",
+      "note": "Prior audit placed her in 8810 without field duties on file"
+     }
+    ],
+    "missing_signals": [
+     {
+      "field": "workers[2001].division_support.records_by_class",
+      "who_supplies": "insured"
+     }
+    ]
+   },
+   "exception_support": {
+    "doc": "jd-om",
+    "duties_field": "field_duties",
+    "location_field": "work_location",
+    "separated": true,
+    "field_duties": true
+   },
+   "division_support": {
+    "records_by_class": false
+   },
+   "ssn": "936-47-7179"
+  },
+  {
+   "id": "2002",
+   "name": "{{PER-0003:legal_name}}",
+   "dept": "OFFICE",
+   "kind": "hourly",
+   "rate": 23.0,
+   "k401": 0,
+   "fed": 0.08,
+   "part_time": true,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Bookkeeper",
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "exception_support": {
+    "doc": "jd-bk",
+    "duties_field": "work_location",
+    "location_field": "work_location",
+    "separated": true,
+    "field_duties": false
+   },
+   "ssn": "910-47-7093"
+  },
+  {
+   "id": "3001",
+   "name": "{{PER-0001:legal_name}}",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 104000,
+   "k401": 0.1,
+   "fed": 0.18,
+   "entity": "E1",
+   "state": "GA",
+   "location": "L1",
+   "title": "Managing Member",
+   "class": {
+    "insured": "5551",
+    "audited": "5551"
+   },
+   "officer": {
+    "title": "Managing Member",
+    "entity_type": "llc",
+    "owner_type": "llc_member",
+    "election": "excluded"
+   },
+   "ssn": "960-41-6756"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-10",
+  "last": "2026-03-27"
+ },
+ "overtime_hours": {
+  "4": 8,
+  "5": 10,
+  "6": 14,
+  "7": 14,
+  "8": 12,
+  "9": 10,
+  "10": 8
+ },
+ "extras": [
+  {
+   "date": "2025-06-27",
+   "person": "1002",
+   "kind": "void",
+   "memo": "VOID chk 30412 - lost check"
+  },
+  {
+   "date": "2025-08-08",
+   "person": "1004",
+   "kind": "retro",
+   "amount": 186.4,
+   "memo": "Retro pay rate change eff 6/1"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1001",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1002",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1003",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1004",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1005",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1006",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "1008",
+   "kind": "bonus",
+   "amount": 750,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "2001",
+   "kind": "bonus",
+   "amount": 1000,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "2002",
+   "kind": "bonus",
+   "amount": 1000,
+   "memo": "Holiday bonus"
+  }
+ ],
+ "subcontractors": [
+  {
+   "id": "S01",
+   "name": "{{ORG-0002:legal_name}}",
+   "legal_name": "{{ORG-0002:legal_name}}",
+   "state": "GA",
+   "class_code": "5551",
+   "subcontract_type": "labor_only",
+   "tin": "{{ORG-0002:fein}}",
+   "payments": [
+    {
+     "date": "2025-04-17",
+     "check": "4410",
+     "amount": 9400,
+     "work_start": "2025-04-01",
+     "work_end": "2025-04-15",
+     "memo": "Seamless gutters - Kemp residence",
+     "covered": true
+    },
+    {
+     "date": "2025-11-10",
+     "check": "4588",
+     "amount": 18000,
+     "work_start": "2025-10-01",
+     "work_end": "2025-10-31",
+     "memo": "Labor - seamless gutters, October jobs",
+     "covered": false
+    }
+   ],
+   "certificate": {
+    "issued": "01/06/2025",
+    "producer": [
+     "{{ORG-0007:legal_name}}",
+     "{{ORG-0007:street.street}}",
+     "{{ORG-0007:street.csz2}}",
+     "{{ORG-0007:phone}}"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0013:legal_name}}",
+      "11204"
+     ],
+     [
+      "B",
+      "{{ORG-0014:legal_name}}",
+      "24117"
+     ]
+    ],
+    "insured": "{{ORG-0002:legal_name}}",
+    "insured_addr": "{{ORG-0002:mailing.street}}",
+    "insured_city": "{{ORG-0002:mailing.csz2}}",
+    "lines": [
+     {
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "GL",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000"
+      ],
+      "ltr": "A",
+      "eff": "01/01/2025",
+      "exp": "01/01/2026"
+     },
+     {
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $500,000",
+       "E.L. DISEASE - EA EMPLOYEE  $500,000"
+      ],
+      "ltr": "B",
+      "eff": "01/01/2025",
+      "exp": "06/30/2025"
+     }
+    ],
+    "description": "Roofing labor subcontract work. Certificate holder is included as additional insured where required by written contract.",
+    "rep": "R. Hargrove"
+   },
+   "certificate_doc": "coi-s01",
+   "invoice_docs": {
+    "4588": "inv-s01"
+   },
+   "type_doc": "agr-s01",
+   "checks": [
+    {
+     "check": "legal name on certificate matches payee",
+     "result": "passed"
+    },
+    {
+     "check": "certificate dates against work dates",
+     "result": "failed",
+     "note": "Workers compensation expired 06/30/2025, work 10/01/2025 to 10/31/2025"
+    },
+    {
+     "check": "April payment covered",
+     "result": "passed"
+    }
+   ],
+   "w9_doc": "w9-s01"
+  },
+  {
+   "id": "S02",
+   "name": "{{PER-0002:names.2}}",
+   "ledger_name": "{{PER-0002:legal_name}}",
+   "legal_name": "{{PER-0002:legal_name}}",
+   "state": "GA",
+   "class_code": "5551",
+   "subcontract_type": "labor_only",
+   "tin": "{{PER-0002:tin}}",
+   "payments": [
+    {
+     "date": "2025-07-02",
+     "check": "4471",
+     "amount": 7500,
+     "work_start": "2025-06-22",
+     "work_end": "2025-07-01",
+     "memo": "Tear-off and dry-in crew",
+     "covered": false
+    },
+    {
+     "date": "2025-07-17",
+     "check": "4479",
+     "amount": 6000,
+     "work_start": "2025-07-06",
+     "work_end": "2025-07-16",
+     "memo": "Crew labor",
+     "covered": false
+    },
+    {
+     "date": "2025-07-31",
+     "check": "4486",
+     "amount": 8000,
+     "work_start": "2025-07-20",
+     "work_end": "2025-07-30",
+     "memo": "Crew labor - Woodstock job",
+     "covered": false
+    },
+    {
+     "date": "2025-08-14",
+     "check": "4495",
+     "amount": 5000,
+     "work_start": "2025-08-03",
+     "work_end": "2025-08-13",
+     "memo": "Crew labor",
+     "covered": false
+    }
+   ],
+   "certificate": {
+    "issued": "10/02/2025",
+    "producer": [
+     "{{ORG-0011:legal_name}}",
+     "{{ORG-0011:street.street}}",
+     "{{ORG-0011:street.csz2}}",
+     "{{ORG-0011:phone}}"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0013:legal_name}}",
+      "11204"
+     ],
+     [
+      "B",
+      "{{ORG-0014:legal_name}}",
+      "24117"
+     ]
+    ],
+    "insured": "{{ORG-0004:legal_name}}",
+    "insured_addr": "{{ORG-0004:street.street}}",
+    "insured_city": "{{ORG-0004:street.csz2}}",
+    "lines": [
+     {
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "GL",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000"
+      ],
+      "ltr": "A",
+      "eff": "09/01/2025",
+      "exp": "09/01/2026"
+     },
+     {
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $500,000",
+       "E.L. DISEASE - EA EMPLOYEE  $500,000"
+      ],
+      "ltr": "B",
+      "eff": "09/01/2025",
+      "exp": "09/01/2026"
+     }
+    ],
+    "description": "Roofing labor subcontract work. Certificate holder is included as additional insured where required by written contract.",
+    "rep": "K. Bassett"
+   },
+   "certificate_doc": "coi-s02",
+   "type_doc": "agr-s02",
+   "checks": [
+    {
+     "check": "legal name on certificate matches payee",
+     "result": "failed",
+     "note": "Certificate names {{ORG-0004:legal_name}}; payee is {{PER-0002:legal_name}}"
+    },
+    {
+     "check": "certificate dates against work dates",
+     "result": "failed",
+     "note": "Coverage begins 09/01/2025; payments run 07/02/2025 to 08/14/2025"
+    },
+    {
+     "check": "no state exemption on file",
+     "result": "passed"
+    }
+   ],
+   "w9_doc": "w9-s02"
+  },
+  {
+   "id": "S04",
+   "name": "{{ORG-0003:legal_name}}",
+   "legal_name": "{{ORG-0003:legal_name}}",
+   "state": "GA",
+   "class_code": "5551",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0003:fein}}",
+   "payments": [
+    {
+     "date": "2025-03-20",
+     "check": "4372",
+     "amount": 26000,
+     "work_start": "2025-03-02",
+     "work_end": "2025-03-18",
+     "memo": "Flashing and coping - Roswell retail",
+     "covered": true
+    },
+    {
+     "date": "2025-06-05",
+     "check": "4431",
+     "amount": 31000,
+     "work_start": "2025-05-11",
+     "work_end": "2025-06-03",
+     "memo": "Metal roof panels - Kennesaw",
+     "covered": true
+    },
+    {
+     "date": "2025-12-04",
+     "check": "4602",
+     "amount": 27000,
+     "work_start": "2025-11-09",
+     "work_end": "2025-12-02",
+     "memo": "Standing seam - Acworth",
+     "covered": true
+    }
+   ],
+   "certificate": {
+    "issued": "02/03/2025",
+    "producer": [
+     "{{ORG-0007:legal_name}}",
+     "{{ORG-0007:street.street}}",
+     "{{ORG-0007:street.csz2}}",
+     "{{ORG-0007:phone}}"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0013:legal_name}}",
+      "11204"
+     ],
+     [
+      "B",
+      "{{ORG-0014:legal_name}}",
+      "24117"
+     ]
+    ],
+    "insured": "{{ORG-0003:legal_name}}",
+    "insured_addr": "{{ORG-0003:street.street}}",
+    "insured_city": "{{ORG-0003:street.csz2}}",
+    "lines": [
+     {
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "GL",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000"
+      ],
+      "ltr": "A",
+      "eff": "02/01/2025",
+      "exp": "02/01/2026"
+     },
+     {
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $500,000",
+       "E.L. DISEASE - EA EMPLOYEE  $500,000"
+      ],
+      "ltr": "B",
+      "eff": "02/01/2025",
+      "exp": "02/01/2026"
+     }
+    ],
+    "description": "Sheet metal fabrication and installation, including flashing, coping and metal roof panels.",
+    "rep": "R. Hargrove"
+   },
+   "certificate_doc": "coi-s04",
+   "invoice_docs": {
+    "4602": "inv-s04"
+   },
+   "type_doc": "agr-s04",
+   "w9_doc": "w9-s04"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "WC-25-01177",
+   "date_of_loss": "2025-08-15",
+   "claimant_name": "Colby Rains",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "roofer",
+   "accident_state": "GA",
+   "status": "closed"
+  },
+  {
+   "claim_id": "WC-25-00942",
+   "date_of_loss": "2025-07-24",
+   "claimant_name": "Miguel Santos",
+   "claimant_last4": "6620",
+   "employer_entity_id": "E1",
+   "occupation": "roofing laborer",
+   "accident_state": "GA",
+   "status": "open"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-0193",
+  "operations_description": "Residential and light commercial re-roofing, shingle and metal. Two office employees in a separate office suite.",
+  "answers": {
+   "uses_subcontractors": "Yes, about 10 percent of work",
+   "certificates_obtained": "Yes",
+   "office_physically_separated": "Yes",
+   "prior_carrier": "Lakeland Casualty"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0001:legal_name}}",
+    "title": "Managing Member",
+    "company": "{{ORG-0001:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-01",
+  "period_end": "2025-03-01",
+  "exposure": [
+   {
+    "state": "GA",
+    "class_code": "5551",
+    "basis": "payroll",
+    "amount": "410600.00"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "76400.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Two office staff in 8810. Subcontractor certificates on file."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000123",
+  "engagement_id": "ENG-2026-000045",
+  "audit_type": "field",
+  "completed_at": "2026-04-20T00:00:00Z",
+  "records_received_date": "2026-04-06",
+  "requested_date": "2026-03-05",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "irs_w3",
+   "payroll_register",
+   "general_ledger",
+   "tax_return_business",
+   "irs_1099_nec",
+   "certificate_of_insurance",
+   "subcontract_agreement",
+   "job_description",
+   "voluntary_audit_form",
+   "irs_w9"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-03-05",
+    "method": "email"
+   },
+   {
+    "attempt_date": "2026-03-29",
+    "method": "phone"
+   }
+  ]
+ },
+ "operations_description": "Residential and light commercial roofing",
+ "operations_source": "jd-om",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "ledger_doc": "ledger",
+ "source_documents": {
+  "w3": "w3",
+  "general_ledger": "tb",
+  "tax_return": "tax"
+ },
+ "payees_1099": [
+  {
+   "payee_id": "P-ORTEGA",
+   "doc": "f1099",
+   "name": "{{PER-0002:legal_name|upper}}",
+   "own_coverage": false,
+   "coverage_doc": "coi-s02",
+   "written_contract": true,
+   "contract_doc": "agr-s02"
+  }
+ ],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "RE_ Summit Roofing - audit records.pdf",
+   "lines": [
+    "From: {{PER-0003:legal_name}} <tgreer@summitroofga.com>",
+    "Sent: Monday, April 6, 2026 4:12 PM",
+    "To: Field Audit Scheduling",
+    "Subject: RE: {{ORG-0001:names.1}} - audit records",
+    "",
+    "Hi, attached are the items on your list for the audit. A few notes so the reports make sense:",
+    "1. We changed payroll companies in July. Keystone did January through June (spreadsheet) and Brightline has everything after that (PDF reports). The Brightline quarterly reports are by employee; for January to March of this year I printed the check date journal since our accountant has not filed the first quarter 941 yet. It is due April 30.",
+    "2. Daniel is excluded on the policy so his salary should not count.",
+    "3. Renee does our office work. Tasha (me) is part time bookkeeping.",
+    "4. Certificates for Blue Ridge and Peak Gutter are attached. {{PER-0002:legal_name}} helped us for a few weeks in the summer when we were short on crew, I am still waiting on his certificate, he said his company has insurance.",
+    "Let me know if you need anything else.",
+    "{{PER-0003:legal_name}}",
+    "Bookkeeper, {{ORG-0001:legal_name}}",
+    "770-555-0142"
+   ]
+  },
+  {
+   "key": "reg-h1",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Keystone Payroll Services",
+   "client_id": "KPS-77812",
+   "from": "2025-01-01",
+   "to": "2025-06-30",
+   "file": "Summit Roofing Payroll Register Jan-Jun 2025.xlsx"
+  },
+  {
+   "key": "sum-q3",
+   "type": "payroll_summary_pdf",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "provider": "{{ORG-0008:legal_name}}",
+   "file": "Brightline Payroll Summary 2025 Q3.pdf"
+  },
+  {
+   "key": "sum-q4",
+   "type": "payroll_summary_pdf",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "provider": "{{ORG-0008:legal_name}}",
+   "file": "Brightline Payroll Summary 2025 Q4.pdf"
+  },
+  {
+   "key": "jrn-q1",
+   "type": "payroll_journal_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "provider": "{{ORG-0008:legal_name}}",
+   "file": "Payroll Journal Q1 2026.pdf"
+  },
+  {
+   "key": "bundle",
+   "type": "bundle",
+   "file": "scan0042.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q2",
+    "941-Q1",
+    "ui-Q1",
+    "941-Q3",
+    "blank",
+    "ui-Q2",
+    "941-Q4",
+    "ui-Q3",
+    "ui-Q4",
+    "w3"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "blank",
+   "type": "blank_page",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "w3",
+   "type": "irs_w3",
+   "entity": "E1",
+   "year": "2025",
+   "bundle": "scan0042.pdf"
+  },
+  {
+   "key": "tax",
+   "type": "tax_return_business",
+   "entity": "E1",
+   "year": "2025",
+   "file": "2025 1120S Summit Roofing.pdf",
+   "officer_depts": [
+    "OFFICER"
+   ],
+   "wage_depts": [
+    "FIELD",
+    "OFFICE"
+   ],
+   "accrual": "6120.00",
+   "values": {
+    "inc_date": "04/11/2014",
+    "naics": "238160",
+    "l1a": "2486350.00",
+    "l1b": "12400.00",
+    "l2": "1311820.00",
+    "l9": "18240.00",
+    "l11": "36000.00",
+    "l12": "64110.00",
+    "l17": "11850.00",
+    "l19": "241770.00"
+   }
+  },
+  {
+   "key": "tb",
+   "type": "trial_balance_xlsx",
+   "entity": "E1",
+   "year": "2025",
+   "file": "Trial Balance 12-31-2025.xlsx",
+   "note": "Note: JE 12-31 accrues wages earned 12/20-12/31 paid 01/09/2026 ($6,120.00) to 6010.",
+   "accounts": [
+    {
+     "number": "1010",
+     "name": "Operating Checking - Peachtree Community",
+     "debit": 184220.17
+    },
+    {
+     "number": "1200",
+     "name": "Accounts Receivable",
+     "debit": 211486.0
+    },
+    {
+     "number": "2010",
+     "name": "Accounts Payable",
+     "credit": 96214.55
+    },
+    {
+     "number": "2100",
+     "name": "Accrued Payroll",
+     "credit": 6120.0
+    },
+    {
+     "number": "4000",
+     "name": "Roofing Revenue",
+     "credit": 2486350.0
+    },
+    {
+     "number": "4900",
+     "name": "Returns and Allowances",
+     "debit": 12400.0
+    },
+    {
+     "number": "5000",
+     "name": "Materials",
+     "debit": 1173920.0
+    },
+    {
+     "number": "5100",
+     "name": "Subcontract Labor",
+     "subcontract_payments": true,
+     "field": "subcontract_labor_2025"
+    },
+    {
+     "number": "5200",
+     "name": "Dumpster and Equipment Rental",
+     "debit": 41890.0
+    },
+    {
+     "number": "6010",
+     "name": "Wages - Field",
+     "wage_depts": [
+      "FIELD"
+     ],
+     "plus": 6120.0,
+     "field": "wages_field_2025"
+    },
+    {
+     "number": "6020",
+     "name": "Wages - Office",
+     "wage_depts": [
+      "OFFICE"
+     ],
+     "field": "wages_office_2025"
+    },
+    {
+     "number": "6030",
+     "name": "Officer Salary",
+     "wage_depts": [
+      "OFFICER"
+     ],
+     "field": "officer_salary_2025"
+    },
+    {
+     "number": "6100",
+     "name": "Payroll Taxes",
+     "debit": 58730.12
+    },
+    {
+     "number": "6150",
+     "name": "401(k) Match",
+     "debit": 11850.0
+    },
+    {
+     "number": "6200",
+     "name": "Rent - {{ORG-0005:names.1}}",
+     "debit": 36000.0
+    },
+    {
+     "number": "6300",
+     "name": "Legal and Professional",
+     "debit": 14250.0
+    },
+    {
+     "number": "6400",
+     "name": "Vehicle and Fuel",
+     "debit": 38611.4
+    },
+    {
+     "number": "6500",
+     "name": "Insurance",
+     "debit": 71204.0
+    }
+   ]
+  },
+  {
+   "key": "ledger",
+   "type": "vendor_detail_csv",
+   "entity": "E1",
+   "year": "2025",
+   "file": "Vendor Transaction Detail 2025.csv",
+   "recurring": [
+    {
+     "payee": "{{ORG-0005:legal_name}}",
+     "type": "Check",
+     "memo": "Rent {month}",
+     "first": "2025-01-01",
+     "count": 12,
+     "amount": 3000,
+     "first_check": 4307,
+     "check_step": 7
+    },
+    {
+     "payee": "{{ORG-0010:legal_name}}",
+     "type": "Bill Pmt -Check",
+     "memo": "Materials",
+     "first": "2025-01-13",
+     "every_days": 14,
+     "count": 26,
+     "low": 28000,
+     "high": 61000,
+     "first_check": 4305,
+     "check_step": 11
+    },
+    {
+     "payee": "Northside Dumpster Rental",
+     "type": "Credit Card",
+     "memo": "30 yd roll-off",
+     "first": "2025-02-03",
+     "every_days": 19,
+     "count": 18,
+     "low": 1600,
+     "high": 2900
+    }
+   ],
+   "other": [
+    {
+     "date": "2025-05-22",
+     "type": "Check",
+     "check": "4424",
+     "payee": "{{ORG-0006:legal_name}}",
+     "memo": "Lien filing - Delmar job",
+     "amount": 3250
+    },
+    {
+     "date": "2025-09-30",
+     "type": "Check",
+     "check": "4541",
+     "payee": "{{ORG-0006:legal_name}}",
+     "memo": "Contract review",
+     "amount": 5500
+    }
+   ]
+  },
+  {
+   "key": "f1099",
+   "type": "irs_1099_set",
+   "entity": "E1",
+   "year": "2025",
+   "file": "2025 1099s issued.pdf",
+   "forms": [
+    {
+     "name": "{{PER-0002:legal_name|upper}}",
+     "tin": "{{PER-0002:tin}}",
+     "address": "{{PER-0002:street.street}}",
+     "city": "{{PER-0002:street.csz2}}",
+     "amount": 26500,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{ORG-0002:legal_name|upper}}",
+     "tin": "{{ORG-0002:fein}}",
+     "address": "{{ORG-0002:street.street}}",
+     "city": "{{ORG-0002:street.csz2}}",
+     "amount": 27400,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{ORG-0006:legal_name|upper}}",
+     "tin": "{{ORG-0006:fein}}",
+     "address": "{{ORG-0006:street.street}}",
+     "city": "{{ORG-0006:street.csz2}}",
+     "amount": 8750,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{ORG-0005:legal_name|upper}}",
+     "tin": "{{ORG-0005:fein}}",
+     "address": "{{ORG-0005:street.street}}",
+     "city": "{{ORG-0005:street.csz2}}",
+     "amount": 36000,
+     "kind": "MISC"
+    }
+   ]
+  },
+  {
+   "key": "coi-s01",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S01",
+   "file": "COI Peak Gutter.pdf"
+  },
+  {
+   "key": "coi-s04",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S04",
+   "file": "Blue Ridge Sheet Metal - Certificate.pdf"
+  },
+  {
+   "key": "coi-s02",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S02",
+   "file": "IMG_20251002_ortega cert.pdf",
+   "treatment": "scanned"
+  },
+  {
+   "key": "agr-s02",
+   "type": "text_document",
+   "file": "Ortega subcontract.pdf",
+   "content": {
+    "doc_type": "subcontract_agreement",
+    "letterhead": [
+     "{{ORG-0001:legal_name}}",
+     "{{ORG-0001:street.street}}, {{ORG-0001:street.csz}}"
+    ],
+    "title": "SUBCONTRACT AGREEMENT",
+    "paragraphs": [
+     "This Subcontract Agreement is entered into on 06/10/2025 between {{ORG-0001:legal_name}} (\"Contractor\") and {{PER-0002:names.2}} (\"Subcontractor\").",
+     [
+      "h",
+      "1. Scope of Work"
+     ],
+     [
+      "field",
+      "subcontract_type",
+      "Subcontractor shall furnish all labor, supervision and hand tools necessary for tear-off, dry-in and installation of roofing systems on projects assigned by Contractor. Contractor shall furnish all materials, dumpsters and equipment.",
+      "labor_only"
+     ],
+     [
+      "h",
+      "2. Payment"
+     ],
+     "Contractor shall pay Subcontractor by the square installed at the rates agreed for each project, payable every two weeks on submitted crew sheets.",
+     [
+      "h",
+      "3. Insurance"
+     ],
+     "Before beginning work Subcontractor shall provide Contractor certificates of insurance evidencing commercial general liability insurance with limits of not less than $1,000,000 per occurrence and workers compensation insurance as required by Georgia law, and shall keep such insurance in force for the duration of the work. Contractor may withhold payment until certificates are received.",
+     [
+      "h",
+      "4. Independent Contractor"
+     ],
+     "Subcontractor is an independent contractor and is solely responsible for the supervision, wages, taxes and benefits of its workers."
+    ],
+    "sign": [
+     [
+      "{{PER-0001:legal_name}}",
+      "Managing Member",
+      "06/10/2025"
+     ],
+     [
+      "{{PER-0002:legal_name}}",
+      "Owner",
+      "06/10/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "agr-s04",
+   "type": "text_document",
+   "file": "Blue Ridge Sheet Metal subcontract 2025.pdf",
+   "content": {
+    "doc_type": "subcontract_agreement",
+    "letterhead": [
+     "{{ORG-0001:legal_name}}",
+     "{{ORG-0001:street.street}}, {{ORG-0001:street.csz}}"
+    ],
+    "title": "SUBCONTRACT AGREEMENT",
+    "paragraphs": [
+     "This Subcontract Agreement is entered into on 02/18/2025 between {{ORG-0001:legal_name}} (\"Contractor\") and {{ORG-0003:legal_name}} (\"Subcontractor\").",
+     [
+      "h",
+      "1. Scope of Work"
+     ],
+     [
+      "field",
+      "subcontract_type",
+      "Subcontractor shall furnish all labor, materials, equipment and fabrication necessary for sheet metal flashing, coping, gutters and metal roof panels as described in each work order. Pricing in each work order states labor and materials separately.",
+      "labor_and_materials"
+     ],
+     [
+      "h",
+      "2. Payment"
+     ],
+     "Payment shall be made on approved invoices at the rates stated in each work order, less any retainage stated therein.",
+     [
+      "h",
+      "3. Insurance"
+     ],
+     "Before beginning work Subcontractor shall provide Contractor certificates of insurance evidencing commercial general liability insurance with limits of not less than $1,000,000 per occurrence and workers compensation insurance as required by Georgia law, and shall keep such insurance in force for the duration of the work. Contractor may withhold payment until certificates are received.",
+     [
+      "h",
+      "4. Independent Contractor"
+     ],
+     "Subcontractor is an independent contractor and is solely responsible for the supervision, wages, taxes and benefits of its workers."
+    ],
+    "sign": [
+     [
+      "{{PER-0001:legal_name}}",
+      "Managing Member",
+      "02/18/2025"
+     ],
+     [
+      "J. Whitfield",
+      "President",
+      "02/18/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "inv-s01",
+   "type": "table_document",
+   "file": "Peak Gutter inv Oct 2025.pdf",
+   "content": {
+    "doc_type": "subcontractor_invoice",
+    "header": [
+     "{{ORG-0002:legal_name}}",
+     "{{ORG-0002:street.street}}, {{ORG-0002:mailing.csz2}}",
+     "INVOICE  1642     Date 11/02/2025",
+     "Bill to: {{ORG-0001:legal_name}}",
+     "Work performed 10/01/2025 through 10/31/2025"
+    ],
+    "cols": [
+     "Description",
+     "Job",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "Labor - seamless gutter installation (customer supplied coil)",
+      "Kemp / Lowery / Shaw",
+      "18,000.00"
+     ],
+     [
+      "**Total due",
+      "",
+      "18,000.00"
+     ]
+    ],
+    "widths": [
+     300,
+     150,
+     90
+    ],
+    "total_field": "invoice_total",
+    "font": 9,
+    "row_h": 16,
+    "extra_fields": [
+     {
+      "field": "work_period",
+      "raw": "10/01/2025 through 10/31/2025",
+      "value": [
+       "2025-10-01",
+       "2025-10-31"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "inv-s04",
+   "type": "table_document",
+   "file": "Blue Ridge invoice 2203.pdf",
+   "content": {
+    "doc_type": "subcontractor_invoice",
+    "header": [
+     "{{ORG-0003:legal_name}}",
+     "{{ORG-0003:street.street}}, {{ORG-0003:street.csz2}}",
+     "INVOICE  2203     Date 12/04/2025",
+     "Bill to: {{ORG-0001:legal_name}}",
+     "Work performed 11/09/2025 through 12/02/2025"
+    ],
+    "cols": [
+     "Description",
+     "Job",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "Standing seam panels and trim - materials",
+      "Acworth",
+      "14,300.00"
+     ],
+     [
+      "Fabrication and installation labor",
+      "Acworth",
+      "12,700.00"
+     ],
+     [
+      "**Total due",
+      "",
+      "27,000.00"
+     ]
+    ],
+    "widths": [
+     300,
+     150,
+     90
+    ],
+    "total_field": "invoice_total",
+    "font": 9,
+    "row_h": 16,
+    "extra_fields": [
+     {
+      "field": "work_period",
+      "raw": "11/09/2025 through 12/02/2025",
+      "value": [
+       "2025-11-09",
+       "2025-12-02"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "jd-om",
+   "type": "text_document",
+   "file": "IMG_3381.jpg",
+   "treatment": "phone_photo",
+   "content": {
+    "doc_type": "job_description",
+    "letterhead": [
+     "{{ORG-0001:legal_name}}",
+     "Position Description"
+    ],
+    "title": "OFFICE MANAGER",
+    "paragraphs": [
+     [
+      "h",
+      "Reports to"
+     ],
+     "Managing Member",
+     [
+      "h",
+      "Summary"
+     ],
+     "Runs the front office, scheduling and customer service for residential and light commercial roofing projects.",
+     [
+      "h",
+      "Duties"
+     ],
+     "- Answers phones, schedules estimates and crews, maintains job files and permits.",
+     [
+      "field",
+      "field_duties",
+      "- Visits job sites weekly to measure roofs for estimates, photograph completed work and meet homeowners at final walk-through.",
+      true
+     ],
+     "- Orders materials and dumpsters, reconciles supplier statements.",
+     "- Prepares invoices and lien waivers; follows up on collections.",
+     [
+      "h",
+      "Work location"
+     ],
+     [
+      "field",
+      "work_location",
+      "Office at {{ORG-0005:street.street}} (separate suite from shop and warehouse) and customer job sites.",
+      "office and job sites"
+     ],
+     [
+      "h",
+      "Schedule"
+     ],
+     "Full time, salaried, exempt."
+    ]
+   }
+  },
+  {
+   "key": "jd-bk",
+   "type": "text_document",
+   "file": "Bookkeeper job description.pdf",
+   "content": {
+    "doc_type": "job_description",
+    "letterhead": [
+     "{{ORG-0001:legal_name}}",
+     "Position Description"
+    ],
+    "title": "BOOKKEEPER (PART TIME)",
+    "paragraphs": [
+     [
+      "h",
+      "Duties"
+     ],
+     "Accounts payable and receivable, payroll input to the payroll service, bank reconciliation, sales tax and vendor 1099 preparation.",
+     [
+      "h",
+      "Work location"
+     ],
+     [
+      "field",
+      "work_location",
+      "Office only. No field duties.",
+      "office only"
+     ],
+     [
+      "h",
+      "Schedule"
+     ],
+     "Part time, about 20 to 24 hours per week, hourly."
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll Report form signed.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0001:legal_name}}",
+    "policy": "WC-4410-2291",
+    "period": "03/01/2025 - 03/01/2026",
+    "class_rows": [
+     [
+      "GA",
+      "8810",
+      "Clerical Office Employees",
+      "Renee H - office mgr",
+      "54,600"
+     ],
+     [
+      "GA",
+      "8810",
+      "Clerical Office Employees",
+      "Tasha G - bookkeeping",
+      "25,944"
+     ],
+     [
+      "GA",
+      "5551",
+      "Roofing - All Kinds",
+      "Field crew (see payroll reports)",
+      "387,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0001:legal_name}} - Managing Member - EXCLUDED"
+    ],
+    "subs": [
+     [
+      "Blue Ridge Sheet Metal",
+      "metal flashing / panels",
+      "Yes",
+      "84,000"
+     ],
+     [
+      "{{ORG-0002:legal_name}}",
+      "gutters",
+      "Yes",
+      "27,400"
+     ]
+    ],
+    "title": "Bookkeeper",
+    "date": "4/6/26"
+   }
+  },
+  {
+   "key": "bank",
+   "type": "bank_statement",
+   "entity": "E1",
+   "file": "Peachtree Community Bank stmt July 2025.pdf",
+   "ledger_doc": "ledger",
+   "month": "2025-07",
+   "bank": "{{ORG-0009:legal_name}}",
+   "account": "****4187",
+   "opening": "162410.55",
+   "payroll_payee": "BRIGHTLINE",
+   "deposits": [
+    [
+     "2025-07-08",
+     148220.0
+    ],
+    [
+     "2025-07-22",
+     131904.5
+    ]
+   ],
+   "record_type": "bank_statement"
+  },
+  {
+   "key": "crs",
+   "type": "table_document",
+   "file": "CRS invoice 88214.pdf",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0010:legal_name}}",
+     "{{ORG-0010:street.street}}, {{ORG-0010:street.csz2}}",
+     "INVOICE 88214     08/04/2025     Terms Net 30",
+     "Sold to: {{ORG-0001:legal_name}}   Job: Woodstock - Lindale Ct"
+    ],
+    "cols": [
+     "Item",
+     "Description",
+     ">Qty",
+     ">Price",
+     ">Ext"
+    ],
+    "rows": [
+     [
+      "GAF-HDZ-CH",
+      "Architectural shingles, Charcoal",
+      "96",
+      "38.40",
+      "3,686.40"
+     ],
+     [
+      "UL-10",
+      "Felt-free underlayment, 10 sq roll",
+      "11",
+      "92.00",
+      "1,012.00"
+     ],
+     [
+      "DE-WS",
+      "Ice and water shield 2 sq",
+      "8",
+      "71.50",
+      "572.00"
+     ],
+     [
+      "RDG-VNT",
+      "Ridge vent 4 ft",
+      "14",
+      "18.25",
+      "255.50"
+     ],
+     [
+      "CN-1.25",
+      "Coil nails 1-1/4 in",
+      "6",
+      "41.00",
+      "246.00"
+     ],
+     [
+      "**Total",
+      "",
+      "",
+      "",
+      "5,771.90"
+     ]
+    ],
+    "widths": [
+     80,
+     240,
+     50,
+     70,
+     80
+    ],
+    "font": 8.5,
+    "row_h": 14
+   },
+   "record_type": "supplier_invoice"
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Policy information page WC-4410-2291.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0007:legal_name}}",
+    "policy_number": "WC-4410-2291",
+    "period_from": "03/01/2025",
+    "period_to": "03/01/2026",
+    "name": "{{ORG-0001:legal_name}}",
+    "fein": "{{ORG-0001:fein}}",
+    "address": "{{ORG-0001:street.street}}",
+    "city": "{{ORG-0001:street.csz}}",
+    "entity_type": "Limited liability company",
+    "states_3a": [
+     "GA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [
+     [
+      "GA",
+      "5551",
+      "Roofing, all kinds, and drivers",
+      "400,000",
+      "16.33"
+     ],
+     [
+      "GA",
+      "8810",
+      "Clerical office employees NOC",
+      "85,000",
+      "0.14"
+     ]
+    ],
+    "deposit": "55,868.08"
+   }
+  },
+  {
+   "key": "eml-w9",
+   "type": "email_eml",
+   "file": "W-9s for our subcontractors.eml",
+   "content": {
+    "from": "Renee Hollister <rhollister@summitroofga.com>",
+    "to": "Field Audit Scheduling <fieldaudit@peachstatemutual.com>",
+    "date": "Tue, 07 Apr 2026 09:18:44 -0400",
+    "subject": "W-9s for our subcontractors",
+    "message_id": "<20260407091844.4410@summitroofga.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Good morning,",
+     "",
+     "Attached are the W-9s you asked for, one for each subcontractor we paid",
+     "during the policy year: Peak Gutter Co, Blue Ridge Sheet Metal LLC and",
+     "Luis Ortega. The Blue Ridge one is the form they gave us when we started",
+     "using them, so the address on it may be their old one.",
+     "",
+     "Renee Hollister",
+     "Office Manager, {{ORG-0001:legal_name}}",
+     "{{ORG-0001:phone}}"
+    ]
+   }
+  },
+  {
+   "key": "w9-s01",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W-9 Peak Gutter Co.pdf",
+   "content": {
+    "name": "{{ORG-0002:legal_name}}",
+    "business_name": "",
+    "tax_class": "C corporation",
+    "address": "{{ORG-0002:street.street}}",
+    "city": "{{ORG-0002:street.csz2}}",
+    "tin": "{{ORG-0002:fein}}",
+    "tin_kind": "ein",
+    "signer": "{{PER-0060:legal_name}}",
+    "date": "03/14/2025"
+   }
+  },
+  {
+   "key": "w9-s04",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 Blue Ridge Sheet Metal.pdf",
+   "content": {
+    "name": "{{ORG-0003:legal_name}}",
+    "business_name": "",
+    "tax_class": "Limited liability company, taxed as an S corporation",
+    "address": "{{ORG-0003:prior.street}}",
+    "city": "{{ORG-0003:prior.csz2}}",
+    "tin": "{{ORG-0003:fein}}",
+    "tin_kind": "ein",
+    "signer": "{{PER-0061:legal_name}}",
+    "date": "08/19/2024"
+   }
+  },
+  {
+   "key": "w9-s02",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "Ortega W9.pdf",
+   "content": {
+    "name": "{{PER-0002:legal_name}}",
+    "business_name": "Ortega Brothers Roofing",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0002:street.street}}",
+    "city": "{{PER-0002:street.csz2}}",
+    "tin": "{{PER-0002:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0002:legal_name}}",
+    "date": "06/10/2025"
+   }
+  },
+  {
+   "key": "lease",
+   "type": "text_document",
+   "file": "Lease Kessler Properties - Summit Roofing.pdf",
+   "content": {
+    "doc_type": "lease_agreement",
+    "letterhead": null,
+    "title": "COMMERCIAL LEASE AGREEMENT",
+    "paragraphs": [
+     "This lease is made on 12/15/2023 between {{ORG-0005:legal_name}}, {{ORG-0005:street.street}}, {{ORG-0005:street.csz}} (\"Landlord\"), and {{ORG-0001:legal_name}} (\"Tenant\").",
+     [
+      "h",
+      "1. Premises"
+     ],
+     [
+      "field",
+      "premises",
+      "Suite 4, {{ORG-0005:street.street}}, {{ORG-0005:street.csz}}, about 2,400 square feet of office space and a fenced yard for materials and trucks.",
+      null
+     ],
+     [
+      "h",
+      "2. Term"
+     ],
+     [
+      "field",
+      "lease_term",
+      "January 1, 2024 through December 31, 2026.",
+      null
+     ],
+     [
+      "h",
+      "3. Rent"
+     ],
+     [
+      "field",
+      "monthly_rent",
+      "Tenant shall pay rent of $3,000.00 each month, due on the first day of the month.",
+      null
+     ],
+     [
+      "h",
+      "4. Use"
+     ],
+     "Tenant shall use the premises for the office and storage of a roofing contractor and for no other purpose without the Landlord's written consent."
+    ],
+    "sign": [
+     [
+      "{{PER-0001:legal_name}}",
+      "Managing Member, {{ORG-0005:legal_name}}",
+      "12/15/2023"
+     ],
+     [
+      "{{PER-0001:legal_name}}",
+      "Managing Member, {{ORG-0001:legal_name}}",
+      "12/15/2023"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "GA SOS annual registration 2025.pdf",
+   "content": {
+    "state_title": "Georgia Secretary of State, Corporations Division",
+    "control_number": "18045512",
+    "name": "{{ORG-0001:legal_name}}",
+    "year": "2025",
+    "principal_address": "{{ORG-0001:street.street}}",
+    "principal_city": "{{ORG-0001:street.csz}}",
+    "agent_name": "{{PER-0001:legal_name}}",
+    "agent_address": "{{ORG-0001:street.street}}",
+    "agent_city": "{{ORG-0001:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0001:legal_name}}",
+      "Managing Member",
+      "{{ORG-0001:street.street}}, {{ORG-0001:street.csz}}"
+     ]
+    ],
+    "filed": "03/28/2025"
+   }
+  },
+  {
+   "key": "jobs",
+   "type": "table_document",
+   "file": "Summit job list 2025-26.pdf",
+   "content": {
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0001:legal_name}}",
+     "Job list, policy year 03/01/2025 to 03/01/2026",
+     "Prepared by Renee Hollister, Office Manager"
+    ],
+    "cols": [
+     "Job",
+     "Customer",
+     "Site address",
+     "City, state, ZIP",
+     "Start",
+     "Finish",
+     "Crew"
+    ],
+    "row_fields": [
+     "job",
+     "customer",
+     "street",
+     "city",
+     "start",
+     "finish",
+     "crew"
+    ],
+    "rows": [
+     [
+      "J-25-004",
+      "Pettit residence",
+      "118 Laurel Bend Dr",
+      "Marietta GA 30064",
+      "03/10/2025",
+      "03/14/2025",
+      "Summit crew"
+     ],
+     [
+      "J-25-009",
+      "Dillard residence",
+      "77 Pinecrest Trl",
+      "Marietta GA 30064",
+      "04/07/2025",
+      "04/15/2025",
+      "Peak Gutter Co"
+     ],
+     [
+      "J-25-012",
+      "Harmon Dental Office",
+      "2650 Dallas Hwy, Suite 120",
+      "Marietta GA 30064",
+      "05/12/2025",
+      "05/23/2025",
+      "Summit crew"
+     ],
+     [
+      "J-25-018",
+      "Haven Crest townhomes",
+      "1190 Haven Crest Ln",
+      "Woodstock GA 30189",
+      "06/23/2025",
+      "08/14/2025",
+      "Ortega crew"
+     ],
+     [
+      "J-25-024",
+      "Fulmer residence",
+      "3315 Old Canton Rd",
+      "Marietta GA 30068",
+      "09/08/2025",
+      "09/19/2025",
+      "Summit crew"
+     ],
+     [
+      "J-25-031",
+      "Kemp residence",
+      "412 Arbor Ridge Ct",
+      "Woodstock GA 30188",
+      "10/01/2025",
+      "10/09/2025",
+      "Peak Gutter Co"
+     ],
+     [
+      "J-25-032",
+      "Lowery residence",
+      "88 Brookstone Way",
+      "Woodstock GA 30189",
+      "10/10/2025",
+      "10/20/2025",
+      "Peak Gutter Co"
+     ],
+     [
+      "J-25-033",
+      "Shaw residence",
+      "2216 Sable Ridge Dr",
+      "Kennesaw GA 30144",
+      "10/21/2025",
+      "10/31/2025",
+      "Peak Gutter Co"
+     ],
+     [
+      "J-25-036",
+      "Acworth Station retail",
+      "4890 Cherokee St",
+      "Acworth GA 30101",
+      "11/10/2025",
+      "12/03/2025",
+      "Blue Ridge Sheet Metal LLC"
+     ],
+     [
+      "J-26-002",
+      "Wren residence",
+      "61 Cobblestone Ct",
+      "Kennesaw GA 30152",
+      "01/12/2026",
+      "01/23/2026",
+      "Summit crew"
+     ]
+    ],
+    "widths": [
+     46,
+     100,
+     130,
+     100,
+     50,
+     50,
+     100
+    ],
+    "font": 8,
+    "row_h": 14
+   }
+  },
+  {
+   "key": "agr-s01",
+   "type": "agreement_docx",
+   "file": "Peak Gutter labor agreement.docx",
+   "content": {
+    "doc_type": "subcontract_agreement",
+    "author": "Renee Hollister",
+    "created": [
+     2025,
+     3,
+     14,
+     10,
+     5,
+     0
+    ],
+    "paragraphs": [
+     [
+      "h",
+      "Labor Subcontract Agreement"
+     ],
+     "This agreement is made on March 14, 2025 between {{ORG-0001:legal_name}}, {{ORG-0001:street.street}}, {{ORG-0001:street.csz}} (\"Contractor\"), and {{ORG-0002:legal_name}}, {{ORG-0002:street.street}}, {{ORG-0002:street.csz2}} (\"Subcontractor\").",
+     [
+      "h",
+      "1. Scope"
+     ],
+     [
+      "field",
+      "subcontract_type",
+      "Subcontractor shall furnish labor only for the installation of seamless gutters and downspouts. Contractor or its customer supplies all coil, hangers and materials."
+     ],
+     [
+      "h",
+      "2. Price"
+     ],
+     "Contractor shall pay the prices agreed for each job in writing, within 30 days of an invoice that states the work dates and job.",
+     [
+      "h",
+      "3. Insurance"
+     ],
+     "Subcontractor shall carry workers compensation and general liability insurance for the whole period of the work and give Contractor a current certificate before starting.",
+     [
+      "field",
+      "signature_contractor",
+      "{{PER-0001:legal_name}}, Managing Member, {{ORG-0001:legal_name}}"
+     ],
+     [
+      "field",
+      "signature_subcontractor",
+      "{{PER-0060:legal_name}}, President, {{ORG-0002:legal_name}}"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "reg-h1",
+   "rule": 6,
+   "kind": "duplicated",
+   "description": "The register repeats check date totals and quarter totals among the detail rows",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll",
+    "workers[*].pay_components"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "numbers_as_text",
+   "document": "reg-h1",
+   "cells": [
+    [
+     "2025-02-07",
+     "1003"
+    ],
+    [
+     "2025-04-18",
+     "1006"
+    ],
+    [
+     "2025-06-13",
+     "1001"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Three gross pay cells in the register are stored as text with thousands separators"
+  },
+  {
+   "id": "DQ3",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The insured payroll report counts overtime at full pay, places the office manager in 8810 and omits the Ortega crew",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "sources.payroll",
+    "subcontractors"
+   ]
+  },
+  {
+   "id": "DQ4",
+   "op": "declare",
+   "document": "jrn-q1",
+   "rule": 2,
+   "kind": "missing",
+   "description": "Form 941 for 2026-Q1 is not yet due. January and February 2026 rest on the check date journal alone",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "sources.payroll[2026-Q1]"
+   ]
+  },
+  {
+   "id": "DQ5",
+   "op": "declare",
+   "document": "w9-s04",
+   "rule": 5,
+   "kind": "conflicting",
+   "description": "Blue Ridge Sheet Metal's W-9 shows an earlier address, 1840 Marietta Hwy, Canton. Its certificate, invoice and subcontract show 655 Riverstone Pkwy. The employer number is the same on all of them",
+   "resolution": "no_effect",
+   "payload_fields": [
+    "subcontractors"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "exposure_reclass_and_uninsured_subcontractors"
+ },
+ "narrative": "# Case W1: {{ORG-0001:legal_name}}, Marietta, Georgia\n\nWorkers' compensation final audit, field audit. Policy WC-4410-2291, 1 March 2025 to 1 March 2026. Rating plan: guaranteed cost. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0001:names.1}} re-roofs homes and small commercial buildings around Marietta, Kennesaw and Woodstock. A crew of seven to eight roofers works year round, with overtime from April to October. Two people work in the office: Renee Hollister, the office manager, and {{PER-0003:legal_name}}, a part-time bookkeeper. The owner, {{PER-0001:legal_name}}, draws a salary and is excluded from coverage by endorsement.\n\nDuring the year:\n\n- A roofer was hired in May, another left in September and was replaced.\n- A lost check was voided and reissued in June. A retroactive raise was paid in August. Everyone received a holiday bonus in December.\n- The company changed payroll services in July. January to June arrives as a spreadsheet register. July to December arrives as quarterly PDF summaries by employee. January to March 2026 arrives as a check-date journal, because the first-quarter 941 is not due until 30 April.\n- The office manager's job description says she visits job sites weekly to measure roofs, photograph work and meet homeowners. No time records divide her hours.\n- Three subcontractors were paid. Blue Ridge Sheet Metal was covered all year. {{ORG-0002:legal_name}}'s workers' compensation ended on 30 June, and the company did labor-only work in October. {{PER-0002:legal_name}} supplied a roofing crew from late June to mid-August with no coverage of his own. The only certificate offered names a different company, {{ORG-0004:legal_name}}, and starts after the work ended.\n- A laborer from the Ortega crew, Miguel Santos, filed a claim under the policy in July.\n- The insured's own payroll report leaves out Ortega, and places the office manager in the clerical class.\n\n## Expected results\n\n| Finding | Effect |\n| --- | --- |\n| F1, class 5551 | Audited payroll 467,537.40 against an estimate of 400,000.00 |\n| F1, class 8810 | Audited payroll 25,944.00 against an estimate of 85,000.00 |\n| F4 | Office manager moved from 8810 to 5551: 54,600.00 |\n| F5 | {{ORG-0002:legal_name}}, October work: 90% of 18,000.00 = 16,200.00 |\n| F5 | {{PER-0002:legal_name}} crew: 90% of 26,500.00 = 23,850.00 |\n| F8 | Overtime premium excluded: 13,724.50. The insured's payroll report counts overtime at full pay |\n\nThe owner's salary is excluded under the endorsement. The overtime premium portion is excluded under F8, because the records show overtime separately by employee. Form 941 line 2 differs from payroll by the 401(k) deferrals, and the general ledger differs by a year-end wage accrual. Both differences are explained.\n\nOutcome: complete, additional premium of 9,155.34 (final premium 65,023.42 against a deposit of 55,868.08).\n",
+ "jobsites": [
+  {
+   "jobsite_id": "J-25-004",
+   "name": "Pettit residence",
+   "street": "118 Laurel Bend Dr",
+   "city": "Marietta GA 30064",
+   "start": "03/10/2025",
+   "finish": "03/14/2025"
+  },
+  {
+   "jobsite_id": "J-25-009",
+   "name": "Dillard residence",
+   "street": "77 Pinecrest Trl",
+   "city": "Marietta GA 30064",
+   "start": "04/07/2025",
+   "finish": "04/15/2025"
+  },
+  {
+   "jobsite_id": "J-25-012",
+   "name": "Harmon Dental Office",
+   "street": "2650 Dallas Hwy, Suite 120",
+   "city": "Marietta GA 30064",
+   "start": "05/12/2025",
+   "finish": "05/23/2025"
+  },
+  {
+   "jobsite_id": "J-25-018",
+   "name": "Haven Crest townhomes",
+   "street": "1190 Haven Crest Ln",
+   "city": "Woodstock GA 30189",
+   "start": "06/23/2025",
+   "finish": "08/14/2025"
+  },
+  {
+   "jobsite_id": "J-25-024",
+   "name": "Fulmer residence",
+   "street": "3315 Old Canton Rd",
+   "city": "Marietta GA 30068",
+   "start": "09/08/2025",
+   "finish": "09/19/2025"
+  },
+  {
+   "jobsite_id": "J-25-031",
+   "name": "Kemp residence",
+   "street": "412 Arbor Ridge Ct",
+   "city": "Woodstock GA 30188",
+   "start": "10/01/2025",
+   "finish": "10/09/2025"
+  },
+  {
+   "jobsite_id": "J-25-032",
+   "name": "Lowery residence",
+   "street": "88 Brookstone Way",
+   "city": "Woodstock GA 30189",
+   "start": "10/10/2025",
+   "finish": "10/20/2025"
+  },
+  {
+   "jobsite_id": "J-25-033",
+   "name": "Shaw residence",
+   "street": "2216 Sable Ridge Dr",
+   "city": "Kennesaw GA 30144",
+   "start": "10/21/2025",
+   "finish": "10/31/2025"
+  },
+  {
+   "jobsite_id": "J-25-036",
+   "name": "Acworth Station retail",
+   "street": "4890 Cherokee St",
+   "city": "Acworth GA 30101",
+   "start": "11/10/2025",
+   "finish": "12/03/2025"
+  },
+  {
+   "jobsite_id": "J-26-002",
+   "name": "Wren residence",
+   "street": "61 Cobblestone Ct",
+   "city": "Kennesaw GA 30152",
+   "start": "01/12/2026",
+   "finish": "01/23/2026"
+  }
+ ],
+ "registration_doc": "sos",
+ "jobsite_doc": "jobs",
+ "guide": {
+  "summary": "A roofing contractor in Marietta, Georgia, audited in the field after a year in which it changed payroll companies, paid three subcontractors and moved its office manager onto job sites. The audit charges two of the subcontractors as uninsured and moves the office manager out of the clerical class.",
+  "scenario": "Summit Roofing LLC re-roofs houses and small commercial buildings around Marietta. Its workers compensation policy with Peachstate Mutual ran from 1 March 2025 to 1 March 2026 and charged two Georgia classes: 5551 roofing and 8810 clerical. Daniel Kessler, the managing member, is excluded from coverage by endorsement, so his salary carries no premium.\n\nThe payroll records come in three forms, because Summit changed payroll companies in July. Keystone kept January to June in a spreadsheet register. Brightline sent quarterly summaries by employee for July to December. For January to March 2026 the bookkeeper printed a check-date journal, since the first-quarter 941 was not yet due. The audit has to cut each source to the policy dates and add the overtime premium back out of the summaries, which show overtime in its own column.\n\nThree subcontractors were paid during the year, and each tests a different part of Rule 2-H:\n\n| Subcontractor | What the records show | Treatment |\n| --- | --- | --- |\n| Peak Gutter Co | Labor only. Its certificate covered workers compensation to 30 June 2025. It was paid 18,000.00 for gutter work in October | The October payment is charged at 90 percent, 16,200.00, in class 5551. The April payment fell inside the certificate dates and is not charged |\n| Luis Ortega, trading as Ortega Brothers Roofing | A roofing crew paid 26,500.00 from late June to mid-August. The only certificate names a different company, Ortega Construction Services, Inc., and was issued in October, after the work | Charged at 90 percent, 23,850.00, in class 5551 |\n| Blue Ridge Sheet Metal LLC | Materials and labor on the Acworth job, with a certificate in force for the whole job | Not charged. Its W-9 shows an address it has since left, which is planted as a data quality issue |\n\nRenee Hollister, the office manager, was reported in clerical class 8810. Her job description, photographed on a phone, says she visits job sites every week to measure roofs. A clerical employee may not go to job sites, so her payroll moves to 5551.\n\nTwo further records concern the party matching service and leave the premium unchanged. Summit's landlord is Kessler Properties LLC, at Summit's own address, and Daniel Kessler signed the lease for both companies. The Georgia annual registration names him as managing member and registered agent. Together they make a family business cluster, which the matching service should report as a note only.",
+  "files": {
+   "cover": "The bookkeeper's reply to the records request, explaining the change of payroll company and the missing first-quarter 941",
+   "reg-h1": "Keystone register for January to June 2025, one row per check, with overtime in its own column. Planted: check-date and quarter totals among the detail rows, and three gross pay cells stored as text",
+   "sum-q3": "Brightline quarterly summary by employee for July to September 2025",
+   "sum-q4": "Brightline quarterly summary by employee for October to December 2025",
+   "jrn-q1": "Check-date journal for January to March 2026, printed by the bookkeeper. It stands alone for those months",
+   "941-Q1": "Form 941 for the first quarter of 2025",
+   "941-Q2": "Form 941 for the second quarter of 2025",
+   "941-Q3": "Form 941 for the third quarter of 2025",
+   "941-Q4": "Form 941 for the fourth quarter of 2025",
+   "ui-Q1": "Georgia wage report, first quarter 2025, with each employee's Social Security number and wages",
+   "ui-Q2": "Georgia wage report, second quarter 2025",
+   "ui-Q3": "Georgia wage report, third quarter 2025",
+   "ui-Q4": "Georgia wage report, fourth quarter 2025",
+   "blank": "A blank page scanned with the bundle",
+   "w3": "Form W-3 for 2025",
+   "tax": "Form 1120-S for 2025, with officer compensation and salaries and wages",
+   "tb": "Trial balance at 31 December 2025, with the wage accounts",
+   "ledger": "Vendor transaction detail for 2025. The source of every subcontractor payment, with date, check number, memo and amount",
+   "f1099": "The 1099s Summit issued for 2025: Luis Ortega, Peak Gutter, the law firm and Kessler Properties",
+   "coi-s01": "Peak Gutter's certificate. Workers compensation expired on 30 June 2025",
+   "coi-s04": "Blue Ridge Sheet Metal's certificate, in force for its job",
+   "coi-s02": "A certificate naming Ortega Construction Services, Inc., not Luis Ortega, issued after the work. Scanned",
+   "agr-s02": "The subcontract with Luis Ortega, trading as Ortega Brothers Roofing, for labor only",
+   "agr-s04": "The subcontract with Blue Ridge Sheet Metal for materials and labor",
+   "inv-s01": "Peak Gutter's October invoice, with its work period",
+   "inv-s04": "Blue Ridge's invoice for the Acworth job, splitting materials and labor",
+   "jd-om": "The office manager's job description, photographed on a phone. It says she visits job sites weekly",
+   "jd-bk": "The bookkeeper's job description, office work only",
+   "selfaudit": "Summit's own payroll report on the carrier's form. Planted: overtime at full pay, the office manager in 8810 and the Ortega crew left out",
+   "bank": "July 2025 bank statement, showing the payments to the Ortega crew",
+   "crs": "A materials invoice from Chattahoochee Roofing Supply. Not a subcontractor",
+   "pip": "The policy information page: named insured, address, employer number, Item 3A, classes and estimated payroll",
+   "eml-w9": "Email from the office manager sending three W-9s. The pipeline must read the email and each attachment",
+   "w9-s01": "Peak Gutter's W-9, inside the email",
+   "w9-s04": "Blue Ridge's W-9, inside the email. Planted: it shows the company's earlier address",
+   "w9-s02": "Luis Ortega's W-9 as a sole proprietor, inside the email",
+   "lease": "The office lease between Kessler Properties LLC and Summit, signed by Daniel Kessler for both",
+   "sos": "Summit's Georgia annual registration, naming Daniel Kessler as managing member and registered agent",
+   "jobs": "The job list for the policy year: ten jobs with site addresses, dates and crews",
+   "agr-s01": "Peak Gutter's labor-only agreement, as a Word document"
+  },
+  "provenance_examples": [
+   "Three values from the expected payload show the forms a source takes.",
+   "",
+   "Medicare wages on the second-quarter 941, read from one box on a scanned page. The box follows the scan's rotation:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"157,788.50\",\n  \"value\": 157788.5,\n  \"confidence\": 0.97,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D007\",\n    \"page\": 1,\n    \"box\": [\n      273.2,\n      302.4,\n      327.5,\n      314.3\n    ]\n  }\n}\n```",
+   "",
+   "Marcus Bell's regular pay before the policy began. It adds four register rows, so the raw text is null and the source lists each cell:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": 9576.0,\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D002\",\n    \"parts\": [\n      {\n        \"document_id\": \"D002\",\n        \"raw\": \"2,520.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"G6\"\n      },\n      {\n        \"document_id\": \"D002\",\n        \"raw\": \"2,016.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"G16\"\n      },\n      {\n        \"document_id\": \"D002\",\n        \"raw\": \"2,520.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"G26\"\n      },\n      {\n        \"document_id\": \"D002\",\n        \"raw\": \"2,520.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"G36\"\n      }\n    ]\n  }\n}\n```",
+   "",
+   "Blue Ridge Sheet Metal's employer number, read from its W-9, which arrived attached to an email:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"07-3574580\",\n  \"value\": \"07-3574580\",\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D035\",\n    \"page\": 1,\n    \"box\": [\n      200,\n      249,\n      266.2,\n      262\n    ],\n    \"attachment\": \"W9 Blue Ridge Sheet Metal.pdf\"\n  }\n}\n```"
+  ]
+ },
+ "other_parties": [
+  {
+   "ref": "OP-T1",
+   "role": "subcontractor_officer",
+   "related_to": "S01",
+   "name": "{{PER-0060:legal_name}}",
+   "name_at": [
+    "agr-s01",
+    "signature_subcontractor"
+   ],
+   "title": "President",
+   "title_at": [
+    "agr-s01",
+    "signature_subcontractor"
+   ]
+  },
+  {
+   "ref": "OP-A1",
+   "role": "subcontractor_officer",
+   "related_to": "S04",
+   "name": "{{PER-0061:legal_name}}",
+   "name_at": [
+    "w9-s04",
+    "w9_signer"
+   ]
+  }
+ ]
+}

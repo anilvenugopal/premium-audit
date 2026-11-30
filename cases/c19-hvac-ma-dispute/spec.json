@@ -1,0 +1,903 @@
+{
+ "case": "W19",
+ "folder": "c19-hvac-ma-dispute",
+ "seed": 5919,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0044:legal_name}}",
+ "policy": {
+  "number": "WC-MA-3307741",
+  "effective": "2025-07-01",
+  "expiration": "2026-07-01",
+  "primary_state": "MA",
+  "states_3a": [
+   "MA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.96",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "MA",
+    "class_code": "5537",
+    "amount": "529000"
+   },
+   {
+    "state": "MA",
+    "class_code": "8810",
+    "amount": "266000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0036:legal_name}}",
+   "trade": "{{ORG-0036:names.1}}",
+   "address": "{{ORG-0036:street.street}}",
+   "city": "{{ORG-0036:street.csz}}",
+   "state": "MA",
+   "ui_account": "1077342",
+   "area_code": 617,
+   "signer": "{{PER-0018:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0019:legal_name}}",
+   "ein": "{{ORG-0036:fein}}",
+   "phone": "{{ORG-0036:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "MA",
+   "city": "Boston"
+  }
+ ],
+ "state_forms": {
+  "MA": {
+   "agency": "MASSACHUSETTS DEPARTMENT OF UNEMPLOYMENT ASSISTANCE",
+   "title": "EMPLOYER'S QUARTERLY REPORT OF WAGES PAID",
+   "taxable_wage_base": 15000,
+   "rate": 2.4
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Kevin Doyle",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 41.0,
+   "state": "MA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "978-40-6823"
+  },
+  {
+   "id": "101",
+   "name": "Marco Pellegrini",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 39.5,
+   "state": "MA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "980-43-1570"
+  },
+  {
+   "id": "102",
+   "name": "Sean Fitzgerald",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 38.0,
+   "state": "MA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "997-45-5707"
+  },
+  {
+   "id": "103",
+   "name": "Raj Mehta",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 36.5,
+   "state": "MA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "960-43-9773"
+  },
+  {
+   "id": "104",
+   "name": "Owen Murphy",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 34.0,
+   "state": "MA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "980-40-8338"
+  },
+  {
+   "id": "105",
+   "name": "Tyrone Banks",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 31.5,
+   "state": "MA",
+   "location": "L1",
+   "title": "Apprentice",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "969-45-5243"
+  },
+  {
+   "id": "106",
+   "name": "Nick Sullivan",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 28.0,
+   "state": "MA",
+   "location": "L1",
+   "title": "Apprentice",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "997-43-5452"
+  },
+  {
+   "id": "200",
+   "name": "{{PER-0019:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 64000,
+   "state": "MA",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "955-40-7130"
+  },
+  {
+   "id": "201",
+   "name": "Dana Costa",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 47000,
+   "state": "MA",
+   "location": "L1",
+   "title": "Dispatcher",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "926-40-8719"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0018:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 155000,
+   "state": "MA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.22,
+   "k401": 0.04,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "924-47-1485"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-07-24"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "1": 6,
+  "2": 6,
+  "7": 6,
+  "8": 6
+ },
+ "extras": [],
+ "subcontractors": [
+  {
+   "id": "S01",
+   "name": "{{ORG-0037:legal_name}}",
+   "legal_name": "{{ORG-0037:legal_name}}",
+   "state": "MA",
+   "class_code": "5537",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0037:fein}}",
+   "payments": [
+    {
+     "date": "2025-09-12",
+     "check": "6118",
+     "amount": 41800,
+     "memo": "Ductwork - Seaport offices",
+     "work_start": "2025-08-18",
+     "work_end": "2025-09-05",
+     "covered": true
+    },
+    {
+     "date": "2025-11-21",
+     "check": "6190",
+     "amount": 44600,
+     "memo": "Ductwork - Quincy school",
+     "work_start": "2025-10-20",
+     "work_end": "2025-11-14",
+     "covered": true
+    },
+    {
+     "date": "2026-02-06",
+     "check": "6247",
+     "amount": 39900,
+     "memo": "Ductwork - Back Bay condos",
+     "work_start": "2026-01-12",
+     "work_end": "2026-01-30",
+     "covered": true
+    },
+    {
+     "date": "2026-05-01",
+     "check": "6318",
+     "amount": 43200,
+     "memo": "Ductwork - Brighton lab",
+     "work_start": "2026-04-06",
+     "work_end": "2026-04-24",
+     "covered": true
+    }
+   ],
+   "certificate": {
+    "issued": "06/24/2025",
+    "producer": [
+     "{{ORG-0044:legal_name}}",
+     "{{ORG-0044:street.street}}",
+     "{{ORG-0044:street.csz2}}",
+     "(617) 555-0172"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0045:legal_name}}",
+      "29044"
+     ],
+     [
+      "B",
+      "{{ORG-0046:legal_name}}",
+      "31502"
+     ]
+    ],
+    "insured": "{{ORG-0037:legal_name}}",
+    "insured_addr": "{{ORG-0037:street.street}}",
+    "insured_city": "{{ORG-0037:street.csz2}}",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "CGL",
+      "eff": "07/01/2025",
+      "exp": "07/01/2026",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000"
+      ]
+     },
+     {
+      "ltr": "B",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "07/01/2025",
+      "exp": "07/01/2026",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $500,000"
+      ]
+     }
+    ],
+    "description": "Sheet metal ductwork fabrication and installation.",
+    "rep": "P. Riordan"
+   },
+   "certificate_doc": "coi-late",
+   "type_doc": "agr",
+   "checks": [
+    {
+     "check": "certificate on file for the work dates",
+     "result": "failed",
+     "note": "None among records received"
+    },
+    {
+     "check": "subcontract requires workers compensation",
+     "result": "passed"
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-1450",
+  "operations_description": "Commercial and residential heating, ventilation and air conditioning installation and service.",
+  "answers": {
+   "uses_subcontractors": "Ductwork on large jobs",
+   "certificates_obtained": "Yes"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0018:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0036:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-07-01",
+  "period_end": "2025-07-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000781",
+  "engagement_id": "ENG-2026-000436",
+  "audit_type": "field",
+  "completed_at": "2026-10-06T00:00:00Z",
+  "records_received_date": "2026-08-04",
+  "requested_date": "2026-07-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "general_ledger",
+   "certificate_of_insurance",
+   "subcontract_agreement",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-07-06",
+    "method": "email"
+   }
+  ]
+ },
+ "revision": {
+  "late_documents": [
+   "dispute",
+   "coi-late"
+  ],
+  "uncovered_in_first_audit": [
+   "S01"
+  ],
+  "first_run_id": "RUN-2026-08-20-0412",
+  "first_completed_at": "2026-08-20T00:00:00Z",
+  "first_billed_date": "2026-08-25",
+  "revised_run_id": "RUN-2026-10-06-0977",
+  "revised_billed_date": "2026-10-08",
+  "close_reason": "Certificate supplied with the dispute shows workers compensation in force for the subcontractor for the whole policy period",
+  "first_reason_code": "uninsured_subcontractor_charged"
+ },
+ "operations_description": "Heating, ventilation and air conditioning contractor",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "ledger_doc": "ledger",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Fenway Comfort - audit records.pdf",
+   "lines": [
+    "From: {{PER-0019:legal_name}} <mwalsh@fenwaycomfort.com>",
+    "Sent: Tuesday, August 4, 2026 1:30 PM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are our records for the July 2025 to July 2026 audit. Bay State Sheet Metal does our ductwork on bigger jobs.",
+    "{{PER-0019:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Fenway 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1",
+    "941-2026-Q2"
+   ]
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Fenway 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Fenway 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Fenway 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Fenway 941s.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "DUA quarterly reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1",
+    "ui-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "DUA quarterly reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "DUA quarterly reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "DUA quarterly reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "DUA quarterly reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Bay Path Payroll",
+   "client_id": "BPP-4410",
+   "from": "2025-07-01",
+   "to": "2026-06-30",
+   "file": "Fenway payroll register Jul25-Jun26.xlsx"
+  },
+  {
+   "key": "ledger",
+   "type": "vendor_detail_csv",
+   "entity": "E1",
+   "year": "2025-2026",
+   "file": "Vendor detail Jul25-Jun26.csv",
+   "recurring": [
+    {
+     "payee": "{{ORG-0047:legal_name}}",
+     "type": "Bill Pmt -Check",
+     "memo": "Equipment and parts",
+     "first": "2025-07-10",
+     "every_days": 14,
+     "count": 26,
+     "low": 6000,
+     "high": 19000,
+     "first_check": 6100,
+     "check_step": 3
+    }
+   ],
+   "other": []
+  },
+  {
+   "key": "agr",
+   "type": "text_document",
+   "file": "Bay State Sheet Metal subcontract.pdf",
+   "content": {
+    "doc_type": "subcontract_agreement",
+    "letterhead": [
+     "{{ORG-0036:legal_name}}",
+     "{{ORG-0036:street.street}}, {{ORG-0036:street.csz}}"
+    ],
+    "title": "SUBCONTRACT AGREEMENT",
+    "paragraphs": [
+     "Agreement dated June 20, 2025 between {{ORG-0036:legal_name}} (\"Contractor\") and {{ORG-0037:legal_name}} (\"Subcontractor\").",
+     [
+      "h",
+      "1. Work"
+     ],
+     [
+      "field",
+      "subcontract_type",
+      "Subcontractor shall fabricate and install sheet metal ductwork, furnishing labor and materials.",
+      "labor_and_materials"
+     ],
+     [
+      "h",
+      "2. Insurance"
+     ],
+     "Subcontractor shall maintain workers compensation and general liability insurance and provide certificates before starting work."
+    ],
+    "sign": [
+     [
+      "{{PER-0018:legal_name}}",
+      "President",
+      "06/20/2025"
+     ],
+     [
+      "{{PER-0077:legal_name}}",
+      "Treasurer",
+      "06/20/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Fenway.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0036:legal_name}}",
+    "policy": "WC-MA-3307741",
+    "period": "07/01/2025 - 07/01/2026",
+    "class_rows": [
+     [
+      "MA",
+      "5537",
+      "HVAC",
+      "Technicians",
+      "see register"
+     ],
+     [
+      "MA",
+      "8810",
+      "Clerical",
+      "Office and Brendan",
+      "see register"
+     ]
+    ],
+    "officers": [
+     "{{PER-0018:legal_name}} - President - included"
+    ],
+    "subs": [
+     [
+      "Bay State Sheet Metal",
+      "ductwork",
+      "Yes",
+      "169,500"
+     ]
+    ],
+    "title": "Office Manager",
+    "date": "8/3/26"
+   }
+  },
+  {
+   "key": "dispute",
+   "type": "correspondence",
+   "file": "Letter disputing audit - Fenway Comfort.pdf",
+   "received": "2026-09-14",
+   "lines": [
+    "{{ORG-0036:legal_name}}",
+    "{{ORG-0036:street.street}}, {{ORG-0036:street.csz}}",
+    "September 10, 2026",
+    "",
+    "{{ORG-0023:legal_name}}",
+    "Premium Audit",
+    "",
+    "Re: Audit of policy WC-MA-3307741, invoice dated August 25, 2026",
+    "We dispute the charge for Bay State Sheet Metal. Bay State carried workers compensation for the whole policy period. Their certificate, issued in June 2025, is enclosed.",
+    "Please revise the audit.",
+    "{{PER-0018:legal_name}}, President"
+   ]
+  },
+  {
+   "key": "coi-late",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S01",
+   "file": "Bay State Sheet Metal COI 2025-26.pdf",
+   "treatment": "scanned",
+   "received": "2026-09-14"
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-MA-3307741.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0044:legal_name}}",
+    "policy_number": "WC-MA-3307741",
+    "period_from": "07/01/2025",
+    "period_to": "07/01/2026",
+    "name": "{{ORG-0036:legal_name}}",
+    "fein": "{{ORG-0036:fein}}",
+    "address": "{{ORG-0036:street.street}}",
+    "city": "{{ORG-0036:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "MA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "15,220.82",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 20 03 01",
+      "Massachusetts Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-ma",
+   "type": "business_registration",
+   "file": "MA annual report Fenway Comfort 2025.pdf",
+   "content": {
+    "state_title": "Secretary of the Commonwealth of Massachusetts, Corporations Division",
+    "form_title": "Annual Report, Domestic Profit Corporation",
+    "control_number": "001288417",
+    "name": "{{ORG-0036:legal_name}}",
+    "jurisdiction": "Massachusetts",
+    "year": "2025",
+    "character": "Installation and service of heating, ventilating and air conditioning systems",
+    "principal_address": "{{ORG-0036:street.street}}",
+    "principal_city": "{{ORG-0036:street.csz}}",
+    "agent_name": "{{PER-0018:legal_name}}",
+    "agent_address": "{{ORG-0036:street.street}}",
+    "agent_city": "{{ORG-0036:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0018:legal_name}}",
+      "President",
+      "{{ORG-0036:street.street}}, {{ORG-0036:street.csz}}"
+     ],
+     [
+      "{{PER-0018:legal_name}}",
+      "Treasurer",
+      "{{ORG-0036:street.street}}, {{ORG-0036:street.csz}}"
+     ]
+    ],
+    "filed": "03/09/2026"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "agr",
+   "rule": 1,
+   "kind": "missing",
+   "description": "No certificate for Bay State Sheet Metal among the records received. The subcontract requires one",
+   "resolution": "requested_record",
+   "record_type": "certificate_of_insurance",
+   "affects_premium": true,
+   "payload_fields": [
+    "subcontractors[S01].coverage"
+   ],
+   "first_only": true
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "coi-late",
+   "rule": 17,
+   "kind": "corrected",
+   "description": "The certificate supplied with the dispute shows coverage for the whole policy period. It settles the missing certificate of the first audit",
+   "resolution": "used_correction",
+   "affects_premium": true,
+   "payload_fields": [
+    "subcontractors[S01].coverage"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "numbers_as_text",
+   "document": "reg",
+   "cells": [
+    [
+     "2025-10-10",
+     "103"
+    ],
+    [
+     "2026-03-13",
+     "105"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Two gross pay cells in the register are stored as text"
+  }
+ ],
+ "expected": {
+  "reason_code": "revised_after_certificate"
+ },
+ "narrative": "# Case W19: {{ORG-0036:names.1}}, Boston, Massachusetts\n\nWorkers' compensation final audit and revised audit. Policy WC-MA-3307741, 1 July 2025 to 1 July 2026, written by {{ORG-0023:legal_name}}. Massachusetts only (WCRIBMA, administered rates).\n\n## The insured's year\n\n{{ORG-0036:names.1}} installs and services heating and cooling systems (5537), with an office (8810). Bay State Sheet Metal fabricates and installs ductwork on its larger jobs, furnishing labor and materials. Bay State was insured throughout, but no certificate reached the auditor.\n\n## The two audits\n\nThe first audit, completed on 20 August 2026, finds no certificate for Bay State and charges half its price as payroll under Rule 2-H (F5). The bill goes out on 25 August. On 10 September the insured disputes the charge and encloses Bay State's certificate, issued in June 2025 and covering the whole policy period. The revised audit, completed on 6 October 2026, accepts the certificate and removes the charge.\n\nexpected/first holds the first audit. expected holds the revision, whose lifecycle points to the first audit's run.\n\n## Defects in the records\n\n| Issue | Audit | What the records show |\n| --- | --- | --- |\n| DQ1 | First | No certificate for the subcontractor |\n| DQ2 | Revised | The certificate supplied with the dispute settles DQ1 |\n| DQ3 | Both | Two register cells hold numbers as text |\n\n## Expected results\n\nFirst audit: F5 for Bay State, complete with additional premium. Revised audit: F5 cleared, complete with no material change.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-ma",
+ "operations_evidence": [
+  [
+   "sos-ma",
+   "business_character"
+  ],
+  [
+   "cover",
+   "para[5]"
+  ]
+ ],
+ "other_parties": [
+  {
+   "ref": "OP-R1",
+   "role": "subcontractor_officer",
+   "related_to": "S01",
+   "name": "{{PER-0077:legal_name}}",
+   "name_at": [
+    "agr",
+    "signature[1]"
+   ],
+   "title": "Treasurer",
+   "title_at": [
+    "agr",
+    "signature[1]"
+   ]
+  }
+ ],
+ "guide": {
+  "summary": "A heating and cooling contractor in Boston audited twice. The first audit found no certificate for a subcontractor and charged half its price as payroll. The insured disputed the bill and sent the certificate, which showed the subcontractor insured all year, and the revised audit removed the charge.",
+  "scenario": "Fenway Comfort Systems, Inc. installs and services heating and cooling systems in Boston, rated in Massachusetts class 5537 with its office in 8810. Its policy with Allegheny Atlantic ran from 1 July 2025 to 1 July 2026. Bay State Sheet Metal Inc. fabricates and installs ductwork on its larger jobs, furnishing labor and materials.\n\n| Date | Event | Result |\n| --- | --- | --- |\n| 4 August 2026 | The insured sends its records. No certificate for Bay State is among them | |\n| 20 August 2026 | First audit completed | Half of Bay State's price charged as payroll under Rule 2-H (F5). Additional premium; final premium 17,439.92 |\n| 25 August 2026 | The bill goes out | |\n| 10 September 2026 | The insured disputes the charge and encloses Bay State's certificate, issued in June 2025 and covering the whole policy period | |\n| 6 October 2026 | Revised audit completed | F5 removed. No material change; final premium 15,228.62 |\n\nexpected/first holds the first audit, made only with the records as they stood on 20 August. expected holds the revision, whose lifecycle points back to the first audit's run. The two audits carry their own reason codes: the first charges an uninsured subcontractor, the second is revised after the certificate.",
+  "files": {
+   "cover": "The office manager's email with the records",
+   "reg": "The payroll register, July 2025 to June 2026. Planted: two cells stored as text",
+   "ledger": "The vendor detail, with Bay State's payments and supplier purchases",
+   "agr": "The subcontract with Bay State Sheet Metal, signed by Brendan Keane and Bay State's treasurer",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "dispute": "The insured's letter disputing the first audit's charge. Received after the first audit",
+   "coi-late": "Bay State's certificate, enclosed with the dispute, covering the whole policy period. Received after the first audit. Scanned",
+   "pip": "The policy information page",
+   "sos-ma": "The Massachusetts annual report: Brendan Keane as president and treasurer, and the character of the business"
+  },
+  "provenance_examples": [
+   "The two audits side by side.",
+   "",
+   "The first audit's findings and reconciliation:",
+   "",
+   "```json\n{\n  \"outcome\": {\n    \"code\": \"complete_additional_premium\",\n    \"reason_code\": \"uninsured_subcontractor_charged\",\n    \"review_items\": []\n  },\n  \"findings\": [\n    {\n      \"instance_id\": \"F1-MA-5537\",\n      \"status\": \"confirmed\",\n      \"premium_change\": 2441.25\n    },\n    {\n      \"instance_id\": \"F8-OT\",\n      \"status\": \"confirmed\",\n      \"premium_change\": -325.08\n    },\n    {\n      \"instance_id\": \"F5-S01\",\n      \"status\": \"confirmed\",\n      \"premium_change\": 2211.3\n    }\n  ],\n  \"reconciliation\": {\n    \"estimated_premium\": 15220.82,\n    \"steps\": [\n      {\n        \"order\": 1,\n        \"kind\": \"finding\",\n        \"ref\": \"F8-OT\",\n        \"description\": \"Payroll rule, overtime premium\",\n        \"amount\": -325.09,\n        \"running_total\": 14895.73\n      },\n      {\n        \"order\": 2,\n        \"kind\": \"finding\",\n        \"ref\": \"F5-S01\",\n        \"description\": \"2-H Uninsured subcontractors\",\n        \"amount\": 2211.29,\n        \"running_total\": 17107.02\n      },\n      {\n        \"order\": 3,\n        \"kind\": \"finding\",\n        \"ref\": \"F1\",\n        \"description\": \"Payroll differences from the estimate not explained by other findings\",\n        \"amount\": 332.9,\n        \"running_total\": 17439.92\n      }\n    ],\n    \"final_premium\": 17439.92,\n    \"residual\": 0.0\n  }\n}\n```",
+   "",
+   "The revised audit's findings and lifecycle:",
+   "",
+   "```json\n{\n  \"outcome\": {\n    \"code\": \"complete_no_material_change\",\n    \"reason_code\": \"revised_after_certificate\",\n    \"review_items\": []\n  },\n  \"findings\": [\n    {\n      \"instance_id\": \"F1-MA-5537\",\n      \"status\": \"confirmed\",\n      \"premium_change\": 8.58\n    },\n    {\n      \"instance_id\": \"F8-OT\",\n      \"status\": \"confirmed\",\n      \"premium_change\": -325.1\n    }\n  ],\n  \"lifecycle\": {\n    \"billed_date\": \"2026-10-08\",\n    \"dispute_status\": \"resolved\",\n    \"revised_from_run_id\": \"RUN-2026-08-20-0412\",\n    \"close_reason\": \"Certificate supplied with the dispute shows workers compensation in force for the subcontractor for the whole policy period\"\n  }\n}\n```"
+  ]
+ }
+}

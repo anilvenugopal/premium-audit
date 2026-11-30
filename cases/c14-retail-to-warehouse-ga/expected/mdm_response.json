@@ -1,0 +1,97 @@
+{
+ "response_id": "RSP-AUD-2026-000402",
+ "request_id": "REQ-AUD-2026-000402",
+ "case_id": "AUD-2026-000402",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0067",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Daniel Kessler",
+     "mdm_party_id": "MDM-P0001",
+     "resolution_status": "resolved",
+     "reused": false,
+     "changes_since_known": [
+      "street"
+     ]
+    }
+   ],
+   "signals": []
+  }
+ ],
+ "found_parties": [
+  {
+   "mdm_party_id": "MDM-O0001",
+   "kind": "organization",
+   "name": "Summit Roofing LLC",
+   "source": "carrier_book"
+  },
+  {
+   "mdm_party_id": "MDM-O0005",
+   "kind": "organization",
+   "name": "Kessler Properties LLC",
+   "source": "carrier_book"
+  }
+ ],
+ "relationships": [
+  {
+   "party_a": "MDM-O0001",
+   "party_b": "MDM-O0005",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Summit Roofing LLC"
+    },
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Kessler Properties LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "MDM-O0001",
+   "party_b": "P1",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Summit Roofing LLC"
+    },
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Peach Belt Supply Co."
+    }
+   ]
+  }
+ ],
+ "distinctions": [
+  {
+   "party_a": "P1",
+   "party_b": "MDM-R0001",
+   "reason": "ambiguous: two registry companies with names close to Peach Belt Supply Co."
+  }
+ ]
+}

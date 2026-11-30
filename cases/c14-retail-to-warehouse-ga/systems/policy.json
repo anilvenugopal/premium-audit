@@ -1,0 +1,83 @@
+{
+  "account": {
+    "name": "Peach Belt Supply Co.",
+    "producer": "Augusta Business Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-GA-7740158",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-01",
+        "expiration_date": "2026-03-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Peach Belt Supply Co.",
+            "fein": "17-4676951",
+            "address": "3110 Washington Road",
+            "city": "Augusta, GA 30907"
+          }
+        ],
+        "states_3a": [
+          "GA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "GA",
+            "city": "Augusta"
+          }
+        ],
+        "classes": [
+          {
+            "state": "GA",
+            "class_code": "8017",
+            "basis": "payroll",
+            "estimated_exposure": "190000",
+            "rate": "1.28"
+          },
+          {
+            "state": "GA",
+            "class_code": "8292",
+            "basis": "payroll",
+            "estimated_exposure": "165000",
+            "rate": "3.12"
+          },
+          {
+            "state": "GA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "44000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "GA",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "PS WC 04 10",
+            "title": "Policy Change Endorsement",
+            "effective_date": "2025-08-04",
+            "change_type": "other",
+            "detail": "Code 8017 replaced by 8292 for store employees"
+          }
+        ]
+      }
+    ]
+  }
+}

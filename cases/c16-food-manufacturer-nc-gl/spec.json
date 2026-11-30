@@ -1,0 +1,968 @@
+{
+ "case": "W16",
+ "folder": "c16-food-manufacturer-nc-gl",
+ "seed": 5616,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0026:legal_name}}",
+ "policy": {
+  "line": "GL",
+  "number": "GL-NC-3391842",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "NC",
+  "states_3a": [
+   "NC"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "named_insureds": [
+   "E1",
+   "E2"
+  ],
+  "estimates": [
+   {
+    "state": "NC",
+    "class_code": "53374",
+    "basis": "gross_sales",
+    "amount": "5542000.0"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0019:legal_name}}",
+   "trade": "{{ORG-0019:names.1}}",
+   "address": "{{ORG-0019:street.street}}",
+   "city": "{{ORG-0019:street.csz}}",
+   "state": "NC",
+   "ui_account": "4471029",
+   "area_code": 828,
+   "signer": "{{PER-0007:legal_name}}",
+   "signer_title": "Chief Financial Officer",
+   "preparer": "{{PER-0007:legal_name}}",
+   "ein": "{{ORG-0019:fein}}",
+   "phone": "{{ORG-0019:phone}}"
+  },
+  {
+   "id": "E2",
+   "name": "{{ORG-0020:legal_name}}",
+   "trade": "{{ORG-0020:names.1}}",
+   "address": "{{ORG-0020:street.street}}",
+   "city": "{{ORG-0020:street.csz}}",
+   "state": "NC",
+   "ui_account": "4471030",
+   "area_code": 828,
+   "signer": "{{PER-0007:legal_name}}",
+   "signer_title": "Manager",
+   "preparer": "{{PER-0007:legal_name}}",
+   "ein": "{{ORG-0020:fein}}",
+   "phone": "{{ORG-0020:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NC",
+   "city": "Hickory"
+  }
+ ],
+ "state_forms": {
+  "NC": {
+   "agency": "NORTH CAROLINA DIVISION OF EMPLOYMENT SECURITY",
+   "title": "EMPLOYER QUARTERLY TAX AND WAGE REPORT",
+   "taxable_wage_base": 32600,
+   "rate": 1.0
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Wanda Huffman",
+   "entity": "E1",
+   "dept": "PLANT",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Production",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0.02,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "968-40-7567"
+  },
+  {
+   "id": "101",
+   "name": "Dale Pruitt",
+   "entity": "E1",
+   "dept": "PLANT",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Production",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0.02,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "984-43-3232"
+  },
+  {
+   "id": "102",
+   "name": "Rosa Medina",
+   "entity": "E1",
+   "dept": "PLANT",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Production",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0.02,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "956-42-5023"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-04-24"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "claims": [],
+ "gl_sales": [
+  {
+   "state": "NC",
+   "class_code": "53374",
+   "months": {
+    "2025-01": {
+     "gross": 469976.03,
+     "sales_tax": 2208.09,
+     "affiliate": 62292.29,
+     "returns": 2250.12
+    },
+    "2025-02": {
+     "gross": 437045.77,
+     "sales_tax": 2441.73,
+     "affiliate": 57905.69,
+     "returns": 2058.12
+    },
+    "2025-03": {
+     "gross": 479023.83,
+     "sales_tax": 2960.43,
+     "affiliate": 68713.96,
+     "returns": 2199.1
+    },
+    "2025-04": {
+     "gross": 442910.89,
+     "sales_tax": 2629.26,
+     "affiliate": 58970.98,
+     "returns": 2070.27
+    },
+    "2025-05": {
+     "gross": 470874.11,
+     "sales_tax": 2787.35,
+     "affiliate": 61995.12,
+     "returns": 2205.87
+    },
+    "2025-06": {
+     "gross": 496307.9,
+     "sales_tax": 3303.41,
+     "affiliate": 62628.34,
+     "returns": 2308.87
+    },
+    "2025-07": {
+     "gross": 449475.6,
+     "sales_tax": 2956.28,
+     "affiliate": 57607.05,
+     "returns": 2088.82
+    },
+    "2025-08": {
+     "gross": 469134.38,
+     "sales_tax": 3025.34,
+     "affiliate": 61081.93,
+     "returns": 2179.79
+    },
+    "2025-09": {
+     "gross": 432486.23,
+     "sales_tax": 2332.63,
+     "affiliate": 57553.73,
+     "returns": 2042.55
+    },
+    "2025-10": {
+     "gross": 446076.41,
+     "sales_tax": 2073.34,
+     "affiliate": 52736.93,
+     "returns": 2176.01
+    },
+    "2025-11": {
+     "gross": 424502.52,
+     "sales_tax": 2523.53,
+     "affiliate": 52111.05,
+     "returns": 2010.36
+    },
+    "2025-12": {
+     "gross": 460982.84,
+     "sales_tax": 2461.96,
+     "affiliate": 53512.98,
+     "returns": 2226.3
+    },
+    "2026-01": {
+     "gross": 457652.11,
+     "sales_tax": 2258.74,
+     "affiliate": 59846.96,
+     "returns": 2186.35
+    },
+    "2026-02": {
+     "gross": 493169.13,
+     "sales_tax": 2391.89,
+     "affiliate": 64781.4,
+     "returns": 2358.03
+    },
+    "2026-03": {
+     "gross": 443874.49,
+     "sales_tax": 2569.07,
+     "affiliate": 58230.74,
+     "returns": 2085.84
+    }
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-0911",
+  "operations_description": "Manufacturer of dry baking mixes and pantry goods, sold wholesale to grocers. Factory store on site.",
+  "answers": {
+   "annual_sales": "about 6.1 million including the retail store"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0007:legal_name}}",
+    "title": "Chief Financial Officer",
+    "company": "{{ORG-0019:legal_name}}"
+   },
+   {
+    "name": "{{PER-0007:legal_name}}",
+    "title": "Manager",
+    "company": "{{ORG-0020:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000421",
+  "engagement_id": "ENG-2026-000203",
+  "audit_type": "field",
+  "completed_at": "2026-05-06T00:00:00Z",
+  "records_received_date": "2026-04-20",
+  "requested_date": "2026-04-02",
+  "records_requested": [
+   "voluntary_audit_form",
+   "general_ledger",
+   "sales_tax_return",
+   "financial_statement"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-02",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Manufacturer of dry baking mixes and pantry goods",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "worksheet",
+ "ledger_doc": "journal",
+ "gl_payload": {
+  "basis_amounts": [
+   {
+    "doc": "worksheet",
+    "field": "basis[53374]",
+    "state": "NC",
+    "class_code": "53374",
+    "basis": "gross_sales"
+   }
+  ]
+ },
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Blue Ridge Pantry GL audit.pdf",
+   "lines": [
+    "From: {{PER-0007:legal_name}} <flowe@blueridgepantry.com>",
+    "Sent: Monday, April 20, 2026 9:05 AM",
+    "To: Premium Audit",
+    "Subject: GL audit",
+    "",
+    "Attached are the audit worksheet, our monthly sales journal, the E-500 returns for the factory store, and our 2025 income statement.",
+    "Sales to {{ORG-0020:names.1}} are on intercompany invoices. Both companies are on the policy.",
+    "{{PER-0007:legal_name}}",
+    "Chief Financial Officer"
+   ]
+  },
+  {
+   "key": "worksheet",
+   "type": "table_document",
+   "file": "GL audit worksheet BRP.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "voluntary_audit_form",
+    "header": [
+     "{{ORG-0023:legal_name}}",
+     "General Liability Audit Worksheet",
+     "Insured: {{ORG-0019:legal_name}} and {{ORG-0020:legal_name}}     Policy GL-NC-3391842     Period 04/01/2025 - 04/01/2026",
+     "Report gross sales for each class"
+    ],
+    "cols": [
+     "Class",
+     "Description",
+     "Basis",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "53374",
+      "Food Products Mfg. - Dry",
+      "Gross sales",
+      "5,487,447"
+     ],
+     [
+      "",
+      "Total receipts per sales journal",
+      "",
+      ""
+     ]
+    ],
+    "widths": [
+     60,
+     250,
+     90,
+     100
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "basis[53374]",
+      "raw": "5,487,447",
+      "value": "5487447.0"
+     }
+    ],
+    "row_fields": [
+     "class",
+     "description",
+     "basis",
+     "amount"
+    ]
+   }
+  },
+  {
+   "key": "journal",
+   "type": "table_document",
+   "file": "Sales journal summary Apr25-Mar26.pdf",
+   "content": {
+    "doc_type": "general_ledger",
+    "header": [
+     "{{ORG-0019:legal_name}}",
+     "Sales Journal Summary by Month",
+     "April 2025 through March 2026"
+    ],
+    "cols": [
+     "Month",
+     ">Wholesale",
+     ">Factory store",
+     ">Sales tax",
+     ">Intercompany",
+     ">Returns",
+     ">Total receipts"
+    ],
+    "rows": [
+     [
+      "04/2025",
+      "345,045.05",
+      "36,265.60",
+      "2,629.26",
+      "58,970.98",
+      "2,070.27",
+      "442,910.89"
+     ],
+     [
+      "05/2025",
+      "367,645.43",
+      "38,446.21",
+      "2,787.35",
+      "61,995.12",
+      "2,205.87",
+      "470,874.11"
+     ],
+     [
+      "06/2025",
+      "384,811.84",
+      "45,564.31",
+      "3,303.41",
+      "62,628.34",
+      "2,308.87",
+      "496,307.90"
+     ],
+     [
+      "07/2025",
+      "348,135.93",
+      "40,776.34",
+      "2,956.28",
+      "57,607.05",
+      "2,088.82",
+      "449,475.60"
+     ],
+     [
+      "08/2025",
+      "363,298.22",
+      "41,728.89",
+      "3,025.34",
+      "61,081.93",
+      "2,179.79",
+      "469,134.38"
+     ],
+     [
+      "09/2025",
+      "340,425.70",
+      "32,174.17",
+      "2,332.63",
+      "57,553.73",
+      "2,042.55",
+      "432,486.23"
+     ],
+     [
+      "10/2025",
+      "362,668.38",
+      "28,597.76",
+      "2,073.34",
+      "52,736.93",
+      "2,176.01",
+      "446,076.41"
+     ],
+     [
+      "11/2025",
+      "335,060.65",
+      "34,807.29",
+      "2,523.53",
+      "52,111.05",
+      "2,010.36",
+      "424,502.52"
+     ],
+     [
+      "12/2025",
+      "371,049.78",
+      "33,958.12",
+      "2,461.96",
+      "53,512.98",
+      "2,226.30",
+      "460,982.84"
+     ],
+     [
+      "01/2026",
+      "364,391.41",
+      "31,155.00",
+      "2,258.74",
+      "59,846.96",
+      "2,186.35",
+      "457,652.11"
+     ],
+     [
+      "02/2026",
+      "393,004.22",
+      "32,991.62",
+      "2,391.89",
+      "64,781.40",
+      "2,358.03",
+      "493,169.13"
+     ],
+     [
+      "03/2026",
+      "347,639.19",
+      "35,435.49",
+      "2,569.07",
+      "58,230.74",
+      "2,085.84",
+      "443,874.49"
+     ],
+     [
+      "**Total",
+      "4,323,175.80",
+      "431,900.80",
+      "31,312.80",
+      "701,057.21",
+      "25,939.06",
+      "5,487,446.61"
+     ]
+    ],
+    "widths": [
+     54,
+     82,
+     78,
+     64,
+     78,
+     60,
+     90
+    ],
+    "font": 8,
+    "row_h": 13
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "e500-2025-Q2",
+   "type": "table_document",
+   "file": "E-500 2025 Q2.pdf",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "NORTH CAROLINA DEPARTMENT OF REVENUE",
+     "Form E-500  Sales and Use Tax Return",
+     "{{ORG-0019:legal_name}}     Account ID 600-412-2287",
+     "Period 04/01/2025 - 06/30/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts, factory store retail sales",
+      "120,276.12"
+     ],
+     [
+      "2",
+      "Exempt sales",
+      "0.00"
+     ],
+     [
+      "3",
+      "Taxable receipts",
+      "120,276.12"
+     ],
+     [
+      "4",
+      "State and county tax due",
+      "8,720.02"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "e500-2025-Q3",
+   "type": "table_document",
+   "file": "E-500 2025 Q3.pdf",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "NORTH CAROLINA DEPARTMENT OF REVENUE",
+     "Form E-500  Sales and Use Tax Return",
+     "{{ORG-0019:legal_name}}     Account ID 600-412-2287",
+     "Period 07/01/2025 - 09/30/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts, factory store retail sales",
+      "114,679.40"
+     ],
+     [
+      "2",
+      "Exempt sales",
+      "0.00"
+     ],
+     [
+      "3",
+      "Taxable receipts",
+      "114,679.40"
+     ],
+     [
+      "4",
+      "State and county tax due",
+      "8,314.25"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "e500-2025-Q4",
+   "type": "table_document",
+   "file": "E-500 2025 Q4.pdf",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "NORTH CAROLINA DEPARTMENT OF REVENUE",
+     "Form E-500  Sales and Use Tax Return",
+     "{{ORG-0019:legal_name}}     Account ID 600-412-2287",
+     "Period 10/01/2025 - 12/31/2025     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts, factory store retail sales",
+      "97,363.17"
+     ],
+     [
+      "2",
+      "Exempt sales",
+      "0.00"
+     ],
+     [
+      "3",
+      "Taxable receipts",
+      "97,363.17"
+     ],
+     [
+      "4",
+      "State and county tax due",
+      "7,058.83"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "e500-2026-Q1",
+   "type": "table_document",
+   "file": "E-500 2026 Q1.pdf",
+   "content": {
+    "doc_type": "tax_return_business",
+    "header": [
+     "NORTH CAROLINA DEPARTMENT OF REVENUE",
+     "Form E-500  Sales and Use Tax Return",
+     "{{ORG-0019:legal_name}}     Account ID 600-412-2287",
+     "Period 01/01/2026 - 03/31/2026     Filing frequency: Quarterly"
+    ],
+    "cols": [
+     "Line",
+     "Description",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "1",
+      "Gross receipts, factory store retail sales",
+      "99,582.11"
+     ],
+     [
+      "2",
+      "Exempt sales",
+      "0.00"
+     ],
+     [
+      "3",
+      "Taxable receipts",
+      "99,582.11"
+     ],
+     [
+      "4",
+      "State and county tax due",
+      "7,219.70"
+     ]
+    ],
+    "widths": [
+     40,
+     330,
+     120
+    ],
+    "font": 9,
+    "row_h": 18
+   },
+   "record_type": "sales_record"
+  },
+  {
+   "key": "is",
+   "type": "table_document",
+   "file": "2025 income statement.pdf",
+   "content": {
+    "doc_type": "financial_statement",
+    "header": [
+     "{{ORG-0019:legal_name}}",
+     "Statement of Income",
+     "Year ended December 31, 2025"
+    ],
+    "cols": [
+     "Item",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "Net sales",
+      "5,421,276.98"
+     ],
+     [
+      "Cost of goods sold",
+      "2,667,671.21"
+     ],
+     [
+      "Gross profit",
+      ""
+     ],
+     [
+      "Operating expenses",
+      ""
+     ],
+     [
+      "Net income",
+      ""
+     ]
+    ],
+    "widths": [
+     300,
+     120
+    ],
+    "font": 9,
+    "row_h": 16
+   }
+  },
+  {
+   "key": "dec",
+   "type": "gl_declarations",
+   "file": "CGL declarations GL-NC-3391842.pdf",
+   "record_type": "gl_declarations",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0026:legal_name}}",
+    "policy_number": "GL-NC-3391842",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0019:legal_name}}",
+    "address": "{{ORG-0019:street.street}}",
+    "city": "{{ORG-0019:street.csz}}",
+    "form_of_business": "Corporation and limited liability company",
+    "limits": [
+     [
+      "Each occurrence",
+      "1,000,000"
+     ],
+     [
+      "General aggregate",
+      "2,000,000"
+     ],
+     [
+      "Products-completed operations aggregate",
+      "2,000,000"
+     ],
+     [
+      "Personal and advertising injury",
+      "1,000,000"
+     ],
+     [
+      "Damage to premises rented to you",
+      "100,000"
+     ],
+     [
+      "Medical expense, any one person",
+      "5,000"
+     ]
+    ],
+    "also_insured": [
+     "{{ORG-0020:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "sos-fd",
+   "type": "business_registration",
+   "file": "NC SOS annual report Blue Ridge Pantry Foods 2025.pdf",
+   "content": {
+    "state_title": "North Carolina Department of the Secretary of State",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "0918244",
+    "name": "{{ORG-0019:legal_name}}",
+    "jurisdiction": "North Carolina",
+    "year": "2025",
+    "principal_address": "{{ORG-0019:street.street}}",
+    "principal_city": "{{ORG-0019:street.csz}}",
+    "agent_name": "{{PER-0007:legal_name}}",
+    "agent_address": "{{ORG-0019:street.street}}",
+    "agent_city": "{{ORG-0019:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0007:legal_name}}",
+      "Chief Financial Officer",
+      "{{ORG-0019:street.street}}, {{ORG-0019:street.csz}}"
+     ]
+    ],
+    "filed": "04/10/2025"
+   }
+  },
+  {
+   "key": "sos-rt",
+   "type": "business_registration",
+   "file": "NC SOS annual report Blue Ridge Pantry Retail 2025.pdf",
+   "content": {
+    "state_title": "North Carolina Department of the Secretary of State",
+    "form_title": "Annual Report, Limited Liability Company",
+    "control_number": "1667021",
+    "name": "{{ORG-0020:legal_name}}",
+    "jurisdiction": "North Carolina",
+    "year": "2025",
+    "principal_address": "{{ORG-0020:street.street}}",
+    "principal_city": "{{ORG-0020:street.csz}}",
+    "agent_name": "{{PER-0007:legal_name}}",
+    "agent_address": "{{ORG-0019:street.street}}",
+    "agent_city": "{{ORG-0019:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0007:legal_name}}",
+      "Manager",
+      "{{ORG-0019:street.street}}, {{ORG-0019:street.csz}}"
+     ]
+    ],
+    "filed": "04/10/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "worksheet",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The worksheet reports total receipts, which include factory store sales tax and intercompany sales to {{ORG-0020:legal_name}}",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "gl.basis_amounts"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "is",
+   "rule": 2,
+   "kind": "quality",
+   "description": "The income statement covers calendar 2025. The policy runs April 2025 to March 2026",
+   "resolution": "used_independent_source",
+   "affects_premium": false,
+   "payload_fields": [
+    "sources.sales"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "e500-2025-Q3",
+   "file": "E500 Q3 2025 (2).pdf",
+   "treatment": "scanned",
+   "description": "The third quarter E-500 arrived twice",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.sales"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "sales_exclusions_applied"
+ },
+ "narrative": "# Case W16: {{ORG-0019:names.1}} Foods, Hickory, North Carolina\n\nGeneral liability final audit, field audit. Policy GL-NC-3391842, 1 April 2025 to 1 April 2026, written by {{ORG-0023:legal_name}}. Class 53374, Food Products Mfg. - Dry, rated on gross sales. The policy names {{ORG-0019:legal_name}} and its affiliate {{ORG-0020:legal_name}}.\n\n## The insured's year\n\n{{ORG-0019:names.1}} makes dry baking mixes and sells them wholesale to grocers, at its factory store, and to its affiliate's retail market on intercompany invoices. The factory store collects sales tax.\n\nGross sales exclude sales tax collected and returns. Under the carrier's rule, sales between named insureds on the same policy are excluded.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The worksheet reports total receipts, including sales tax and intercompany sales |\n| DQ2 | The income statement covers the calendar year, not the policy period |\n| DQ3 | One E-500 arrives twice |\n\n## Expected results\n\nF12 is raised downward for the excluded amounts. The outcome is complete with return premium.\n",
+ "registration_doc": "sos-fd",
+ "operations_evidence": [
+  [
+   "worksheet",
+   "row[53374].description"
+  ],
+  [
+   "cover",
+   "para[6]"
+  ]
+ ],
+ "guide": {
+  "summary": "A maker of dry baking mixes in Hickory, North Carolina, audited for general liability on gross sales. Its worksheet reports total receipts, which include sales tax and sales to its own retail affiliate on the same policy. Both are excluded, so premium is returned.",
+  "scenario": "Blue Ridge Pantry Foods, Inc. makes dry baking mixes and pantry goods. It sells them wholesale to grocers, at its factory store, and to its affiliate, Blue Ridge Pantry Retail LLC, which runs the Blue Ridge Pantry Market. Both companies are named insureds on one general liability policy with Allegheny Atlantic, from 1 April 2025 to 1 April 2026, rated in class 53374 on gross sales.\n\nGross sales exclude the sales tax a business collects and its returns. Under the carrier's rule, sales between named insureds on the same policy are excluded too, since the same goods would otherwise be rated twice.\n\n| Amount | In the worksheet | In gross sales |\n| --- | --- | --- |\n| Sales to grocers and at the factory store | Yes | Yes |\n| Sales tax collected at the factory store | Yes | No |\n| Intercompany sales to the Market | Yes | No |\n\nThe audit raises F12 downward for the two excluded amounts, and the outcome is a return premium. The income statement covers calendar 2025, not the policy year, so the sales journal and the quarterly E-500 sales tax returns are the sources.\n\nFor the party matching service, Frances Lowe is the parent's chief financial officer and the retail company's manager, as the North Carolina annual reports show. The ownership of the retail company appears only in the public registry, for the service to find.",
+  "files": {
+   "cover": "The chief financial officer's email with the records, explaining the intercompany sales",
+   "worksheet": "The carrier's general liability worksheet. Planted: it reports total receipts. Scanned",
+   "journal": "The sales journal summary for the policy year",
+   "e500-2025-Q2": "North Carolina E-500 sales tax return, second quarter 2025",
+   "e500-2025-Q3": "E-500, third quarter 2025",
+   "e500-2025-Q4": "E-500, fourth quarter 2025",
+   "e500-2026-Q1": "E-500, first quarter 2026",
+   "is": "The 2025 income statement. Planted: it covers the calendar year",
+   "e500-2025-Q3-copy": "The third quarter E-500 again. Planted duplicate",
+   "dec": "The general liability declarations, naming both companies",
+   "sos-fd": "The North Carolina annual report for the parent, naming Frances Lowe",
+   "sos-rt": "The North Carolina annual report for the retail company, naming Frances Lowe as manager"
+  },
+  "provenance_examples": [
+   "The basis finding and its reconciliation.",
+   "",
+   "The finding that removes sales tax and intercompany sales from the basis:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F12-NC-53374\",\n  \"finding_id\": \"F12\",\n  \"status\": \"confirmed\",\n  \"direction\": \"down\",\n  \"class_code\": \"53374\",\n  \"exposure_change\": -812862.46,\n  \"premium_change\": -1602.96\n}\n```",
+   "",
+   "The reconciliation from the estimated premium to the final premium:",
+   "",
+   "```json\n{\n  \"estimated_premium\": 10928.82,\n  \"steps\": [\n    {\n      \"order\": 1,\n      \"kind\": \"finding\",\n      \"ref\": \"F1\",\n      \"description\": \"Payroll differences from the estimate not explained by other findings\",\n      \"amount\": -1602.96,\n      \"running_total\": 9325.86\n    }\n  ],\n  \"final_premium\": 9325.86,\n  \"residual\": 0.0\n}\n```"
+  ]
+ }
+}

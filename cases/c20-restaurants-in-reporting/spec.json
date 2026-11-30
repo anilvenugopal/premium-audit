@@ -1,0 +1,1171 @@
+{
+ "case": "W20",
+ "folder": "c20-restaurants-in-reporting",
+ "seed": 6020,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0060:legal_name}}",
+ "policy": {
+  "number": "WC-IN-2209184",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "IN",
+  "states_3a": [
+   "IN"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.03",
+  "named_insureds": [
+   "E1"
+  ],
+  "deposit_share": "0",
+  "estimates": [
+   {
+    "state": "IN",
+    "class_code": "9082",
+    "amount": "355000"
+   },
+   {
+    "state": "IN",
+    "class_code": "9083",
+    "amount": "135000"
+   },
+   {
+    "state": "IN",
+    "class_code": "8810",
+    "amount": "121000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "PSC WC 21 05",
+    "title": "Monthly Payroll Reporting Endorsement",
+    "effective_date": "2025-01-01",
+    "change_type": "other",
+    "detail": "Premium billed monthly on payroll reported through the payroll service. No deposit premium"
+   }
+  ]
+ },
+ "monthly_reporting": {
+  "understated": {
+   "2025-08": 0.3
+  },
+  "report_day": 20
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0052:legal_name}}",
+   "trade": "{{ORG-0052:names.1}}",
+   "address": "{{ORG-0052:street.street}}",
+   "city": "{{ORG-0052:street.csz}}",
+   "state": "IN",
+   "ui_account": "0918823",
+   "area_code": 317,
+   "signer": "{{PER-0036:legal_name}}",
+   "signer_title": "Bookkeeper",
+   "preparer": "{{PER-0036:legal_name}}",
+   "ein": "{{ORG-0052:fein}}",
+   "phone": "{{ORG-0052:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "IN",
+   "city": "Indianapolis"
+  },
+  {
+   "location_id": "L2",
+   "state": "IN",
+   "city": "Carmel"
+  },
+  {
+   "location_id": "L3",
+   "state": "IN",
+   "city": "Fishers"
+  }
+ ],
+ "state_forms": {
+  "IN": {
+   "agency": "INDIANA DEPARTMENT OF WORKFORCE DEVELOPMENT",
+   "title": "QUARTERLY CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 9500,
+   "rate": 2.5
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Clint Hoover",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 19.5,
+   "state": "IN",
+   "location": "L1",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "929-40-6120"
+  },
+  {
+   "id": "101",
+   "name": "Denise Marsh",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "IN",
+   "location": "L1",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "993-43-2239"
+  },
+  {
+   "id": "102",
+   "name": "Raul Pena",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "IN",
+   "location": "L1",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "981-44-2349"
+  },
+  {
+   "id": "103",
+   "name": "Trent Gaither",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "IN",
+   "location": "L1",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "929-40-8667"
+  },
+  {
+   "id": "200",
+   "name": "Alyssa Brock",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L1",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 19.0,
+   "ssn": "974-43-5461"
+  },
+  {
+   "id": "201",
+   "name": "Jordan Pike",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L1",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 20.0,
+   "ssn": "971-42-3895"
+  },
+  {
+   "id": "202",
+   "name": "Megan Yoder",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L1",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 21.0,
+   "ssn": "991-44-9558"
+  },
+  {
+   "id": "203",
+   "name": "Chris Ewing",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L1",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 22.0,
+   "ssn": "968-45-5987"
+  },
+  {
+   "id": "204",
+   "name": "Sasha Lind",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L1",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 23.0,
+   "ssn": "976-49-8250"
+  },
+  {
+   "id": "300",
+   "name": "Tyler Rusk",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "942-41-7689"
+  },
+  {
+   "id": "301",
+   "name": "Kayla Hess",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 14.5,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "963-45-4282"
+  },
+  {
+   "id": "302",
+   "name": "Andre Moss",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 14.5,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "992-41-7064"
+  },
+  {
+   "id": "303",
+   "name": "Bree Collins",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 14.0,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "934-49-9413"
+  },
+  {
+   "id": "304",
+   "name": "Ian Sutter",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "990-48-1786"
+  },
+  {
+   "id": "500",
+   "name": "Gavin Shultz",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 19.0,
+   "state": "IN",
+   "location": "L3",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "982-40-5026"
+  },
+  {
+   "id": "501",
+   "name": "Nora Beck",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 18.5,
+   "state": "IN",
+   "location": "L3",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "933-47-2572"
+  },
+  {
+   "id": "502",
+   "name": "Luis Arroyo",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "IN",
+   "location": "L3",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "971-47-3544"
+  },
+  {
+   "id": "503",
+   "name": "Wade Kimmel",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 17.0,
+   "state": "IN",
+   "location": "L3",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "976-45-2818"
+  },
+  {
+   "id": "504",
+   "name": "Tess Ritter",
+   "entity": "E1",
+   "dept": "KITCHEN",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "IN",
+   "location": "L3",
+   "title": "Cook",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "field": true,
+   "ssn": "974-43-1086"
+  },
+  {
+   "id": "600",
+   "name": "Paige Rinker",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L3",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 18.0,
+   "ssn": "972-48-8010"
+  },
+  {
+   "id": "601",
+   "name": "Damon Fox",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L3",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 19.0,
+   "ssn": "974-44-1855"
+  },
+  {
+   "id": "602",
+   "name": "Hailey Stroud",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L3",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 20.0,
+   "ssn": "980-48-8572"
+  },
+  {
+   "id": "603",
+   "name": "Eli Burch",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L3",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 21.0,
+   "ssn": "992-47-7297"
+  },
+  {
+   "id": "604",
+   "name": "Rena Quick",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L3",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 22.0,
+   "ssn": "961-44-4092"
+  },
+  {
+   "id": "605",
+   "name": "Zoe Hartman",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.13,
+   "state": "IN",
+   "location": "L3",
+   "title": "Server",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9082",
+    "audited": "9082"
+   },
+   "part_time": true,
+   "tips_per_hour": 23.0,
+   "ssn": "977-45-3445"
+  },
+  {
+   "id": "700",
+   "name": "Molly Gant",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "944-49-5938"
+  },
+  {
+   "id": "701",
+   "name": "Ty Brewer",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "975-42-8129"
+  },
+  {
+   "id": "702",
+   "name": "Kira Webb",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 14.5,
+   "state": "IN",
+   "location": "L2",
+   "title": "Counter Staff",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "9083",
+    "audited": "9083"
+   },
+   "part_time": true,
+   "ssn": "978-40-7749"
+  },
+  {
+   "id": "401",
+   "name": "{{PER-0036:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 49000,
+   "state": "IN",
+   "location": "L1",
+   "title": "Bookkeeper",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "945-43-6407"
+  },
+  {
+   "id": "402",
+   "name": "Grant Sheffield",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 72000,
+   "state": "IN",
+   "location": "L1",
+   "title": "Operations Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "969-40-2132"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-02"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "11": 6,
+  "12": 6
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-4980",
+  "operations_description": "Full-service grills in Indianapolis and Fishers and a counter-service location in Carmel.",
+  "answers": {
+   "payroll_reporting": "Monthly through payroll service"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0037:legal_name}}",
+    "title": "Managing Member",
+    "company": "{{ORG-0052:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000177",
+  "engagement_id": "ENG-2026-000088",
+  "audit_type": "field",
+  "completed_at": "2026-02-20T00:00:00Z",
+  "records_received_date": "2026-02-06",
+  "requested_date": "2026-01-07",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "payroll_report"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-07",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Full-service grills and a counter-service restaurant",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "monthly",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Hoosier Grill - audit.pdf",
+   "lines": [
+    "From: {{PER-0036:legal_name}} <lori@hoosiergrill.com>",
+    "Sent: Friday, February 6, 2026 10:22 AM",
+    "To: Premium Audit",
+    "Subject: Audit",
+    "",
+    "Attached are the 941s, our state wage reports, the payroll register and the monthly payroll reports our payroll service filed with you during the year.",
+    "{{PER-0036:legal_name}}",
+    "Bookkeeper"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "HGG 941s 2025.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q1",
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4"
+   ]
+  },
+  {
+   "key": "941-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "HGG 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "HGG 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "HGG 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "HGG 941s 2025.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "DWD wage reports 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q1",
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4"
+   ]
+  },
+  {
+   "key": "ui-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "DWD wage reports 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "DWD wage reports 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "DWD wage reports 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "DWD wage reports 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Circle City Payroll",
+   "client_id": "CCP-1022",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Hoosier Grill payroll register 2025.xlsx"
+  },
+  {
+   "key": "monthly",
+   "type": "monthly_reports_statement",
+   "file": "Monthly WC payroll reports filed 2025.pdf",
+   "header": [
+    "Circle City Payroll",
+    "Monthly Workers Compensation Payroll Reports filed for {{ORG-0052:legal_name}}",
+    "Policy WC-IN-2209184     Payroll by class code, overtime premium excluded, tips excluded"
+   ]
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-IN-2209184.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0060:legal_name}}",
+    "policy_number": "WC-IN-2209184",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0052:legal_name}}",
+    "fein": "{{ORG-0052:fein}}",
+    "address": "{{ORG-0052:street.street}}",
+    "city": "{{ORG-0052:street.csz}}",
+    "entity_type": "Limited liability company",
+    "states_3a": [
+     "IN"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "0.00",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 13 03 01",
+      "Indiana Amendatory Endorsement"
+     ],
+     [
+      "PSC WC 05 21",
+      "Monthly Payroll Reporting Endorsement, premium billed on reported payroll"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-in",
+   "type": "business_registration",
+   "file": "IN business entity report Hoosier Grill 2025.pdf",
+   "content": {
+    "state_title": "Indiana Secretary of State, Business Services Division",
+    "form_title": "Business Entity Report, Domestic Limited Liability Company",
+    "control_number": "201811270455",
+    "name": "{{ORG-0052:legal_name}}",
+    "jurisdiction": "Indiana",
+    "year": "2025",
+    "principal_address": "{{ORG-0052:street.street}}",
+    "principal_city": "{{ORG-0052:street.csz}}",
+    "agent_name": "{{PER-0037:legal_name}}",
+    "agent_address": "{{ORG-0052:street.street}}",
+    "agent_city": "{{ORG-0052:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0037:legal_name}}",
+      "Managing Member",
+      "{{ORG-0052:street.street}}, {{ORG-0052:street.csz}}"
+     ]
+    ],
+    "filed": "11/18/2025"
+   }
+  },
+  {
+   "key": "stores",
+   "type": "table_xlsx",
+   "file": "Hoosier Grill stores.xlsx",
+   "record_type": "jobsite_records",
+   "content": {
+    "sheet": "Stores",
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0052:legal_name}}",
+     "Restaurants",
+     "As of December 31, 2025"
+    ],
+    "cols": [
+     "Store",
+     "Street",
+     "City, state, ZIP",
+     "Service",
+     "Seats",
+     "Notes"
+    ],
+    "row_fields": [
+     "store",
+     "street",
+     "city",
+     "service",
+     "seats",
+     "notes"
+    ],
+    "total_cols": [
+     4
+    ],
+    "rows": [
+     [
+      "S1",
+      "{{ORG-0052:street.street}}",
+      "{{ORG-0052:street.csz}}",
+      "Full-service grill and bar",
+      140,
+      "Bookkeeping and operations office upstairs"
+     ],
+     [
+      "S2",
+      "11650 Olio Road",
+      "Fishers, IN 46037",
+      "Full-service grill",
+      110,
+      ""
+     ],
+     [
+      "S3",
+      "830 East Carmel Drive",
+      "Carmel, IN 46032",
+      "Counter-service restaurant",
+      48,
+      "Order at the counter, no table service"
+     ]
+    ],
+    "params": [
+     [
+      "Report",
+      "Restaurants"
+     ],
+     [
+      "Company",
+      "{{ORG-0052:legal_name}}"
+     ],
+     [
+      "As of",
+      "December 31, 2025"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "monthly",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The August monthly report shows about 30 percent of the payroll the register shows for August checks. The Carmel and Fishers stores are missing from it",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "billing.interim_adjustments"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "duplicate_document",
+   "document": "941-2025-Q3",
+   "file": "IMG_5520.jpg",
+   "treatment": "phone_photo",
+   "description": "The third quarter 941 arrived twice, once as a phone photo",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "numbers_as_text",
+   "document": "reg",
+   "cells": [
+    [
+     "2025-04-11",
+     "101"
+    ],
+    [
+     "2025-09-05",
+     "303"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Two gross pay cells in the register are stored as text"
+  }
+ ],
+ "expected": {
+  "reason_code": "monthly_report_understated"
+ },
+ "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-in",
+ "operations_evidence": [
+  [
+   "stores",
+   "row[S1].service"
+  ],
+  [
+   "stores",
+   "row[S2].service"
+  ],
+  [
+   "stores",
+   "row[S3].service"
+  ]
+ ],
+ "guide": {
+  "summary": "A restaurant group in and around Indianapolis on a monthly payroll reporting plan. Its payroll service filed August's report for one store only, about 30 percent of the payroll. The audit trues up the year against the premium billed each month, and the outcome is additional premium.",
+  "scenario": "Hoosier Grill Group LLC runs full-service grills in Indianapolis and Fishers, in class 9082, a counter-service restaurant in Carmel, in 9083, and a small office in 8810. Its policy with Prairie Shield ran from 1 January 2025 to 1 January 2026 with no deposit. Instead, the payroll service reports each month's payroll, excluding overtime premium and tips, and the carrier bills premium on it.\n\nServers earn the tipped wage and report tips, which Indiana does not count as payroll.\n\n| Month | What the report shows | The register |\n| --- | --- | --- |\n| Every month but August | All three stores | Agrees |\n| August 2025 | The Indianapolis store only, about 30 percent of payroll | All three stores |\n\nThe audit raises F2 for August, raises F1 by class against the estimates, and compares the final premium with the 4,164.25 billed on the monthly reports. The difference, 525.66, is additional premium.",
+  "files": {
+   "cover": "The bookkeeper's email with the records",
+   "reg": "The 2025 payroll register. Planted: two cells stored as text",
+   "monthly": "The monthly payroll reports the payroll service filed. Planted: August covers one store",
+   "pip": "The policy information page, with the monthly payroll reporting endorsement",
+   "sos-in": "Indiana's business entity report, naming Dale Whitacre as managing member",
+   "stores": "The three restaurants: address, kind of service and seats"
+  },
+  "provenance_examples": [
+   "The August finding and the year's reconciliation.",
+   "",
+   "The finding for the understated August report:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F2-2025-08\",\n  \"finding_id\": \"F2\",\n  \"status\": \"confirmed\",\n  \"exposure_change\": 50121.99,\n  \"checks_before_raising\": [\n    {\n      \"check\": \"monthly report against payroll register by check date\",\n      \"result\": \"failed\",\n      \"note\": \"Reported 21,480.00, register 71,601.99\"\n    },\n    {\n      \"check\": \"timing between months\",\n      \"result\": \"passed\",\n      \"note\": \"Adjacent months agree\"\n    }\n  ]\n}\n```",
+   "",
+   "Premium billed on the monthly reports against the final premium:",
+   "",
+   "```json\n{\n  \"final_premium\": 4689.91,\n  \"deposit\": 0.0,\n  \"interim_billed\": 4164.25,\n  \"adjustment\": 525.66\n}\n```"
+  ]
+ }
+}

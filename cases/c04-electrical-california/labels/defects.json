@@ -1,0 +1,76 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ1",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D005"
+      ],
+      "fields": [
+        "sources.payroll[form_941 E1 2026-Q2]"
+      ],
+      "description": "The 941 for the second quarter of 2026 was not sent. The register and the DE 9C cover the quarter",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 7,
+      "kind": "missing",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[1202].overtime",
+        "workers[1203].overtime"
+      ],
+      "description": "The register shows overtime for apprentices Jordan Pruitt and Marisol Ochoa inside regular pay. The payroll report excludes their overtime premium, which needs overtime shown by employee",
+      "resolution": "requested_record",
+      "affects_premium": true,
+      "record_type": "payroll_register"
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 4,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The payroll report puts all electricians in 5190. In California 5190 is the low wage class. Journeymen paid 36.00 an hour or more take 5140",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The payroll report places 30 percent of every electrician in 5195. Time records by task support a split for four of the eight",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ5",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D019"
+      ],
+      "fields": [
+        "workers[1203]"
+      ],
+      "description": "The pay rate list shows apprentice Marisol Ochoa at 27.50, her rate before her last step increase. The register pays her 31.00 throughout the policy year. Both rates are below 36.00, so her class is unchanged",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    }
+  ]
+}

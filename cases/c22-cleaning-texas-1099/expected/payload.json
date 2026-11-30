@@ -1,0 +1,4659 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000752",
+    "engagement_id": "ENG-2026-000421",
+    "policy_number": "WC-TX-5590318",
+    "line": "WC",
+    "audit_type": "field",
+    "stage": "final",
+    "format_version": "0.3",
+    "profile": "premium_audit"
+  },
+  "policy": {
+    "named_insureds": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Lone Star Clean Team LLC",
+          "value": "Lone Star Clean Team LLC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "other_names": [
+          {
+            "use": "trade",
+            "name": {
+              "status": "stated",
+              "raw": "Lone Star Clean Team",
+              "value": "Lone Star Clean Team",
+              "confidence": 0.97,
+              "source": {
+                "source_class": "document",
+                "document_id": "D002",
+                "page": 1,
+                "box": [
+                  165.5,
+                  95.8,
+                  270.9,
+                  109.3
+                ]
+              }
+            }
+          }
+        ],
+        "fein": {
+          "status": "stated",
+          "raw": "97-8095345",
+          "value": "97-8095345",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "9550 Westheimer Road, Suite 210, Houston, TX 77063",
+              "value": {
+                "street": "9550 Westheimer Road, Suite 210",
+                "city": "Houston",
+                "state": "TX",
+                "zip": "77063"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "period": {
+      "effective_date": {
+        "status": "stated",
+        "raw": "2025-07-01",
+        "value": "2025-07-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "expiration_date": {
+        "status": "stated",
+        "raw": "2026-07-01",
+        "value": "2026-07-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "cancellation": {
+      "is_cancelled": {
+        "status": "stated",
+        "raw": "False",
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "endorsements": [],
+    "states_3a": [
+      {
+        "status": "stated",
+        "raw": "TX",
+        "value": "TX",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    ],
+    "states_3c": {
+      "rule": {
+        "status": "stated",
+        "raw": "none",
+        "value": "none",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "states": []
+    },
+    "stop_gap_states": [],
+    "federal_endorsements": [],
+    "rating_plan": {
+      "status": "stated",
+      "raw": "guaranteed_cost",
+      "value": "guaranteed_cost",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      }
+    },
+    "estimated_exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "TX",
+          "value": "TX",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "9014",
+          "value": "9014",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "118000",
+          "value": 118000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "1.82",
+          "value": 1.82,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      },
+      {
+        "state": {
+          "status": "stated",
+          "raw": "TX",
+          "value": "TX",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "8810",
+          "value": "8810",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "93000",
+          "value": 93000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "0.09",
+          "value": 0.09,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "rating_factors": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "TX",
+          "value": "TX",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "experience_mod": {
+          "status": "stated",
+          "raw": "1.05",
+          "value": 1.05,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "premium_discount_ref": {
+          "status": "stated",
+          "raw": "reference pack premium_discount, type_a",
+          "value": "reference pack premium_discount, type_a",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "locations": [
+      {
+        "location_id": "L1",
+        "state": {
+          "status": "stated",
+          "raw": "TX",
+          "value": "TX",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "city": {
+          "status": "stated",
+          "raw": "Houston",
+          "value": "Houston",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ]
+  },
+  "billing": {
+    "deposit_premium": {
+      "status": "stated",
+      "raw": "2534.52",
+      "value": 2534.52,
+      "confidence": null,
+      "source": {
+        "source_class": "billing_system",
+        "system_file": "systems/billing.json",
+        "record_id": "INV-1"
+      }
+    },
+    "interim_adjustments": []
+  },
+  "audit_workflow": {
+    "records_requested": [
+      {
+        "record_type": "irs_941",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "state_ui_wage_report",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "payroll_register",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "irs_1099_nec",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "general_ledger",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "voluntary_audit_form",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2026-07-06",
+          "value": "2026-07-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "email",
+          "value": "email",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        }
+      }
+    ]
+  },
+  "records": {
+    "received": [
+      {
+        "document_id": "D001",
+        "record_type": "correspondence",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D002",
+        "record_type": "irs_941",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D003",
+        "record_type": "irs_941",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D004",
+        "record_type": "irs_941",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D005",
+        "record_type": "irs_941",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D006",
+        "record_type": "state_ui_wage_report",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D007",
+        "record_type": "state_ui_wage_report",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D008",
+        "record_type": "state_ui_wage_report",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D009",
+        "record_type": "state_ui_wage_report",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D010",
+        "record_type": "payroll_register",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D011",
+        "record_type": "general_ledger",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D012",
+        "record_type": "irs_1099_nec",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D013",
+        "record_type": "independent_contractor_agreement",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D014",
+        "record_type": "jobsite_records",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D015",
+        "record_type": "voluntary_audit_form",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D016",
+        "record_type": "wc_information_page",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D017",
+        "record_type": "business_registration",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D018",
+        "record_type": "correspondence",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D019",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D020",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D021",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D022",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D023",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D024",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D025",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D026",
+        "record_type": "irs_w9",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D027",
+        "record_type": "independent_contractor_agreement",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-05",
+          "value": "2026-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        },
+        "relations": [
+          {
+            "relation": "duplicates",
+            "document_id": "D013",
+            "source": {
+              "source_class": "document",
+              "document_id": "D027"
+            }
+          }
+        ]
+      }
+    ],
+    "entities_in_records": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Lone Star Clean Team LLC",
+          "value": "Lone Star Clean Team LLC",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              165.8,
+              77.8,
+              291.4,
+              91.7
+            ]
+          }
+        },
+        "other_names": [
+          {
+            "use": "trade",
+            "name": {
+              "status": "stated",
+              "raw": "Lone Star Clean Team",
+              "value": "Lone Star Clean Team",
+              "confidence": 0.97,
+              "source": {
+                "source_class": "document",
+                "document_id": "D002",
+                "page": 1,
+                "box": [
+                  165.5,
+                  95.8,
+                  270.9,
+                  109.3
+                ]
+              }
+            }
+          }
+        ],
+        "fein": {
+          "status": "stated",
+          "raw": "97-8095345",
+          "value": "97-8095345",
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              206.2,
+              59.0,
+              272.6,
+              73.3
+            ]
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "9550 Westheimer Road, Suite 210, Houston, TX 77063",
+              "value": {
+                "street": "9550 Westheimer Road, Suite 210",
+                "city": "Houston",
+                "state": "TX",
+                "zip": "77063"
+              },
+              "confidence": 0.95,
+              "source": {
+                "source_class": "document",
+                "document_id": "D002",
+                "parts": [
+                  {
+                    "document_id": "D002",
+                    "raw": "9550 Westheimer Road, Suite 210",
+                    "page": 1,
+                    "box": [
+                      165.1,
+                      113.8,
+                      328.7,
+                      128.4
+                    ]
+                  },
+                  {
+                    "document_id": "D002",
+                    "raw": "Houston, TX 77063",
+                    "page": 1,
+                    "box": [
+                      164.9,
+                      127.8,
+                      256.2,
+                      141.0
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "first_period": "2025-Q3"
+      }
+    ],
+    "other_parties": [],
+    "operations_description": {
+      "status": "stated",
+      "raw": null,
+      "value": "Commercial office cleaning",
+      "confidence": 0.99,
+      "source": {
+        "source_class": "derived",
+        "formula": "A summary of the operations the records show",
+        "parts": [
+          {
+            "document_id": "D001",
+            "raw": "Attached are our payroll records. Our supervisors and office staff are employees. Our cleaners are independent",
+            "page": 1,
+            "box": [
+              54,
+              115.5,
+              528.4,
+              128
+            ]
+          },
+          {
+            "document_id": "D014",
+            "raw": "Nightly Route Schedule",
+            "page": 1,
+            "box": [
+              36,
+              48.0,
+              115.4,
+              58.0
+            ]
+          },
+          {
+            "document_id": "D014",
+            "raw": "Galleria office towers",
+            "page": 1,
+            "box": [
+              96,
+              82.5,
+              169.8,
+              93.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "payroll": [
+      {
+        "source_type": "form_941",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount": {
+          "status": "stated",
+          "raw": "47,285.52",
+          "value": 47285.52,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              278.8,
+              302.5,
+              327.8,
+              314.4
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "form_941",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount": {
+          "status": "stated",
+          "raw": "55,398.44",
+          "value": 55398.44,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 4,
+            "box": [
+              277.2,
+              303.0,
+              326.0,
+              314.0
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "form_941",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "46,997.52",
+          "value": 46997.52,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D004",
+            "page": 7,
+            "box": [
+              278.4,
+              302.6,
+              327.3,
+              314.3
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "form_941",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount": {
+          "status": "stated",
+          "raw": "55,406.44",
+          "value": 55406.44,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D005",
+            "page": 10,
+            "box": [
+              274.8,
+              302.5,
+              323.9,
+              314.8
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "state_ui",
+        "entity_id": "E1",
+        "state": {
+          "status": "stated",
+          "raw": null,
+          "value": "TX",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "State of the agency that issued the wage report",
+            "parts": [
+              {
+                "document_id": "D006",
+                "raw": "Lone Star Clean Team LLC",
+                "page": 1,
+                "box": [
+                  320,
+                  83,
+                  438.8,
+                  94
+                ]
+              }
+            ]
+          }
+        },
+        "period": "2025-Q3",
+        "amount": {
+          "status": "stated",
+          "raw": "47,285.52",
+          "value": 47285.52,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              517.2,
+              222,
+              566.0,
+              233
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "state_ui",
+        "entity_id": "E1",
+        "state": {
+          "status": "stated",
+          "raw": null,
+          "value": "TX",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "State of the agency that issued the wage report",
+            "parts": [
+              {
+                "document_id": "D007",
+                "raw": "Lone Star Clean Team LLC",
+                "page": 2,
+                "box": [
+                  320,
+                  83,
+                  438.8,
+                  94
+                ]
+              }
+            ]
+          }
+        },
+        "period": "2025-Q4",
+        "amount": {
+          "status": "stated",
+          "raw": "55,398.44",
+          "value": 55398.44,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D007",
+            "page": 2,
+            "box": [
+              517.2,
+              222,
+              566.0,
+              233
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "state_ui",
+        "entity_id": "E1",
+        "state": {
+          "status": "stated",
+          "raw": null,
+          "value": "TX",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "State of the agency that issued the wage report",
+            "parts": [
+              {
+                "document_id": "D008",
+                "raw": "Lone Star Clean Team LLC",
+                "page": 3,
+                "box": [
+                  320,
+                  83,
+                  438.8,
+                  94
+                ]
+              }
+            ]
+          }
+        },
+        "period": "2026-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "46,997.52",
+          "value": 46997.52,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D008",
+            "page": 3,
+            "box": [
+              517.2,
+              222,
+              566.0,
+              233
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "state_ui",
+        "entity_id": "E1",
+        "state": {
+          "status": "stated",
+          "raw": null,
+          "value": "TX",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "State of the agency that issued the wage report",
+            "parts": [
+              {
+                "document_id": "D009",
+                "raw": "Lone Star Clean Team LLC",
+                "page": 4,
+                "box": [
+                  320,
+                  83,
+                  438.8,
+                  94
+                ]
+              }
+            ]
+          }
+        },
+        "period": "2026-Q2",
+        "amount": {
+          "status": "stated",
+          "raw": "55,406.44",
+          "value": 55406.44,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D009",
+            "page": 4,
+            "box": [
+              517.2,
+              222,
+              566.0,
+              233
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount": {
+          "status": "stated",
+          "raw": "47,285.52",
+          "value": 47285.52,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "K42"
+          }
+        }
+      },
+      {
+        "source_type": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount": {
+          "status": "stated",
+          "raw": "55,398.44",
+          "value": 55398.44,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "K85"
+          }
+        }
+      },
+      {
+        "source_type": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "46,997.52",
+          "value": 46997.52,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "K122"
+          }
+        }
+      },
+      {
+        "source_type": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount": {
+          "status": "stated",
+          "raw": "55,406.44",
+          "value": 55406.44,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "K165"
+          }
+        }
+      }
+    ],
+    "sales": []
+  },
+  "workers": [
+    {
+      "worker_id": "100",
+      "name": {
+        "status": "stated",
+        "raw": "Rosa Villarreal",
+        "value": "Rosa Villarreal",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D010",
+          "sheet": "Payroll Register",
+          "cell": "C6"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "5911",
+        "value": "5911",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D006",
+          "page": 1,
+          "box": [
+            40,
+            149.5,
+            96.3,
+            160
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D010",
+              "raw": "Rosa Villarreal",
+              "sheet": "Payroll Register",
+              "cell": "C6"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9120.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G6"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G12"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G18"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G24"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G30"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G36"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 10488.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G43"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G49"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G55"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,368.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G61"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G67"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G73"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G79"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q1",
+          "period_start": "2026-01-09",
+          "period_end": "2026-03-20",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9120.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G86"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G92"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G98"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G104"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G110"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G116"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q2",
+          "period_start": "2026-04-03",
+          "period_end": "2026-06-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 10640.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G123"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G129"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G135"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G147"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G153"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G159"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "TX",
+          "class_code": "9014",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "101",
+      "name": {
+        "status": "stated",
+        "raw": "Diego Fuentes",
+        "value": "Diego Fuentes",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D010",
+          "sheet": "Payroll Register",
+          "cell": "C7"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "2006",
+        "value": "2006",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D006",
+          "page": 1,
+          "box": [
+            40,
+            162.5,
+            96.3,
+            173
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D010",
+              "raw": "Diego Fuentes",
+              "sheet": "Payroll Register",
+              "cell": "C7"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8640.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G7"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G13"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G19"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G25"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G31"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G37"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9792.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G44"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G50"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G56"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G62"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G68"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G74"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G80"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q1",
+          "period_start": "2026-01-09",
+          "period_end": "2026-03-20",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8352.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G87"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G93"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G99"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G105"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G111"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G117"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q2",
+          "period_start": "2026-04-03",
+          "period_end": "2026-06-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9936.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G124"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G130"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,296.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G136"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G148"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G154"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G160"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "TX",
+          "class_code": "9014",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D7"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "102",
+      "name": {
+        "status": "stated",
+        "raw": "Latoya Grant",
+        "value": "Latoya Grant",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D010",
+          "sheet": "Payroll Register",
+          "cell": "C8"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3846",
+        "value": "3846",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D006",
+          "page": 1,
+          "box": [
+            40,
+            175.5,
+            96.3,
+            186
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D010",
+              "raw": "Latoya Grant",
+              "sheet": "Payroll Register",
+              "cell": "C8"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8064.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G8"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G14"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G20"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G26"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G32"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G38"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 10080.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G45"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G51"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G57"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G63"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G69"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G75"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G81"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q1",
+          "period_start": "2026-01-09",
+          "period_end": "2026-03-20",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8064.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G88"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,296.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G94"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G100"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,296.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G106"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G112"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G118"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q2",
+          "period_start": "2026-04-03",
+          "period_end": "2026-06-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "9014",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9792.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G125"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G131"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G137"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G149"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G155"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G161"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "TX",
+          "class_code": "9014",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department FIELD",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "FIELD",
+                "sheet": "Payroll Register",
+                "cell": "D8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "200",
+      "name": {
+        "status": "stated",
+        "raw": "Patricia Lowell",
+        "value": "Patricia Lowell",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D010",
+          "sheet": "Payroll Register",
+          "cell": "C9"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "7230",
+        "value": "7230",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D006",
+          "page": 1,
+          "box": [
+            40,
+            188.5,
+            96.3,
+            199
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D010",
+              "raw": "Patricia Lowell",
+              "sheet": "Payroll Register",
+              "cell": "C9"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 12000.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G9"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G15"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G21"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G27"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G33"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G39"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 14000.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G46"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G52"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G58"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G64"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G70"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G76"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G82"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q1",
+          "period_start": "2026-01-09",
+          "period_end": "2026-03-20",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 12000.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G89"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G95"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G101"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G107"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G113"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G119"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q2",
+          "period_start": "2026-04-03",
+          "period_end": "2026-06-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 14000.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G126"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G132"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G138"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G144"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G150"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G156"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2,000.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G162"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "TX",
+          "class_code": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department OFFICE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "OFFICE",
+                "sheet": "Payroll Register",
+                "cell": "D9"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "201",
+      "name": {
+        "status": "stated",
+        "raw": "Reggie Tolliver",
+        "value": "Reggie Tolliver",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D010",
+          "sheet": "Payroll Register",
+          "cell": "C10"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "4499",
+        "value": "4499",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D006",
+          "page": 1,
+          "box": [
+            40,
+            201.5,
+            96.3,
+            212
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D010",
+              "raw": "Reggie Tolliver",
+              "sheet": "Payroll Register",
+              "cell": "C10"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9461.52,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G10"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G16"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G22"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G28"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G34"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G40"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 11038.44,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G47"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G53"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G59"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G65"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G71"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G77"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G83"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q1",
+          "period_start": "2026-01-09",
+          "period_end": "2026-03-20",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9461.52,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G90"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G96"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G102"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G108"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G114"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G120"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2026-Q2",
+          "period_start": "2026-04-03",
+          "period_end": "2026-06-26",
+          "component": "regular",
+          "state": "TX",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 11038.44,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G127"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G133"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G139"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G145"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G151"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G157"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "1,576.92",
+                  "sheet": "Payroll Register",
+                  "cell": "G163"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "TX",
+          "class_code": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department OFFICE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "OFFICE",
+                "sheet": "Payroll Register",
+                "cell": "D10"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "officers": [
+    {
+      "name": {
+        "status": "stated",
+        "raw": "Yolanda Villegas",
+        "value": "Yolanda Villegas",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "9550 Westheimer Road, Suite 210, Houston, TX 77063",
+            "value": {
+              "street": "9550 Westheimer Road, Suite 210",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77063"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                340,
+                237,
+                562.0,
+                248
+              ]
+            }
+          }
+        }
+      ],
+      "entity_id": "E1",
+      "title": {
+        "status": "stated",
+        "raw": "Managing Member",
+        "value": "Managing Member",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "election": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      }
+    }
+  ],
+  "subcontractors": [],
+  "payees_1099": [
+    {
+      "payee_id": "P01",
+      "name": {
+        "status": "stated",
+        "raw": "ANA LUCIA PAREDES",
+        "value": "ANA LUCIA PAREDES",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            50.2,
+            149.6,
+            148.9,
+            163.7
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3310",
+        "value": "3310",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            215.9,
+            124.0,
+            279.1,
+            137.2
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1200 Gessner Rd, Houston TX 77030",
+            "value": {
+              "street": "1200 Gessner Rd",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77030"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1200 Gessner Rd",
+                  "page": 1,
+                  "box": [
+                    49.8,
+                    164.1,
+                    127.4,
+                    177.2
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77030",
+                  "page": 1,
+                  "box": [
+                    49.5,
+                    176.1,
+                    133.1,
+                    189.3
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$34,402.66",
+        "value": 34402.66,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            386.4,
+            142.1,
+            459.0,
+            158.0
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D019",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 1.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P02",
+      "name": {
+        "status": "stated",
+        "raw": "BLANCA ORTIZ",
+        "value": "BLANCA ORTIZ",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            43.5,
+            399.5,
+            114.6,
+            412.9
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3351",
+        "value": "3351",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            209.2,
+            373.9,
+            272.4,
+            387.1
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1237 Bellaire Blvd, Houston TX 77031",
+            "value": {
+              "street": "1237 Bellaire Blvd",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77031"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1237 Bellaire Blvd",
+                  "page": 1,
+                  "box": [
+                    43.1,
+                    414.0,
+                    125.7,
+                    427.2
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77031",
+                  "page": 1,
+                  "box": [
+                    42.8,
+                    426.0,
+                    126.5,
+                    439.2
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$34,801.25",
+        "value": 34801.25,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            379.8,
+            392.0,
+            452.3,
+            407.9
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D020",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 2.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P03",
+      "name": {
+        "status": "stated",
+        "raw": "CARMEN SOLIS",
+        "value": "CARMEN SOLIS",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            36.9,
+            649.4,
+            108.8,
+            662.8
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3392",
+        "value": "3392",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            202.6,
+            623.8,
+            265.8,
+            637.0
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1274 Fondren Rd, Houston TX 77032",
+            "value": {
+              "street": "1274 Fondren Rd",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77032"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1274 Fondren Rd",
+                  "page": 1,
+                  "box": [
+                    36.5,
+                    663.9,
+                    114.4,
+                    677.0
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77032",
+                  "page": 1,
+                  "box": [
+                    36.2,
+                    675.9,
+                    119.8,
+                    689.1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$34,708.50",
+        "value": 34708.5,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 1,
+          "box": [
+            373.1,
+            641.9,
+            445.7,
+            657.8
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D021",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 3.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P04",
+      "name": {
+        "status": "stated",
+        "raw": "DELIA CASTANEDA",
+        "value": "DELIA CASTANEDA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            50.2,
+            149.6,
+            139.7,
+            163.5
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3433",
+        "value": "3433",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            215.9,
+            124.0,
+            279.1,
+            137.2
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1311 Hillcroft Ave, Houston TX 77033",
+            "value": {
+              "street": "1311 Hillcroft Ave",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77033"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1311 Hillcroft Ave",
+                  "page": 2,
+                  "box": [
+                    49.8,
+                    164.1,
+                    130.9,
+                    177.2
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77033",
+                  "page": 2,
+                  "box": [
+                    49.5,
+                    176.1,
+                    133.1,
+                    189.3
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$34,625.67",
+        "value": 34625.67,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            386.4,
+            142.1,
+            459.0,
+            158.0
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D022",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 4.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P05",
+      "name": {
+        "status": "stated",
+        "raw": "ESPERANZA RIOS",
+        "value": "ESPERANZA RIOS",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            43.5,
+            399.5,
+            126.7,
+            413.2
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3474",
+        "value": "3474",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            209.2,
+            373.9,
+            272.4,
+            387.1
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1348 Beechnut St, Houston TX 77034",
+            "value": {
+              "street": "1348 Beechnut St",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77034"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1348 Beechnut St",
+                  "page": 2,
+                  "box": [
+                    43.1,
+                    414.0,
+                    124.1,
+                    427.2
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77034",
+                  "page": 2,
+                  "box": [
+                    42.8,
+                    426.0,
+                    126.5,
+                    439.2
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$35,336.11",
+        "value": 35336.11,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            379.8,
+            392.0,
+            452.3,
+            407.9
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D023",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 5.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P06",
+      "name": {
+        "status": "stated",
+        "raw": "FABIOLA MARIN",
+        "value": "FABIOLA MARIN",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            36.8,
+            649.4,
+            111.9,
+            662.9
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3515",
+        "value": "3515",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            202.6,
+            623.8,
+            265.8,
+            637.0
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1385 Wilcrest Dr, Houston TX 77035",
+            "value": {
+              "street": "1385 Wilcrest Dr",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77035"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1385 Wilcrest Dr",
+                  "page": 2,
+                  "box": [
+                    36.5,
+                    663.9,
+                    112.3,
+                    676.9
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77035",
+                  "page": 2,
+                  "box": [
+                    36.2,
+                    675.9,
+                    119.8,
+                    689.1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$34,715.36",
+        "value": 34715.36,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 2,
+          "box": [
+            373.1,
+            641.9,
+            445.6,
+            657.8
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D024",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 6.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P07",
+      "name": {
+        "status": "stated",
+        "raw": "GLORIA BENAVIDES",
+        "value": "GLORIA BENAVIDES",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 3,
+          "box": [
+            41.1,
+            158.6,
+            135.0,
+            171.3
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3556",
+        "value": "3556",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 3,
+          "box": [
+            205.7,
+            126.9,
+            268.7,
+            139.2
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1422 Kirkwood Rd, Houston TX 77036",
+            "value": {
+              "street": "1422 Kirkwood Rd",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77036"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1422 Kirkwood Rd",
+                  "page": 3,
+                  "box": [
+                    41.2,
+                    173.2,
+                    123.4,
+                    185.3
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77036",
+                  "page": 3,
+                  "box": [
+                    41.4,
+                    185.2,
+                    124.9,
+                    197.3
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$35,136.94",
+        "value": 35136.94,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 3,
+          "box": [
+            376.8,
+            138.2,
+            449.2,
+            153.1
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D025",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 7.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    },
+    {
+      "payee_id": "P08",
+      "name": {
+        "status": "stated",
+        "raw": "HILDA ZAMORA",
+        "value": "HILDA ZAMORA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 3,
+          "box": [
+            44.2,
+            408.8,
+            118.2,
+            421.2
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3597",
+        "value": "3597",
+        "confidence": 0.97,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 3,
+          "box": [
+            208.8,
+            376.9,
+            271.8,
+            389.2
+          ]
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "1459 Bissonnet St, Houston TX 77037",
+            "value": {
+              "street": "1459 Bissonnet St",
+              "city": "Houston",
+              "state": "TX",
+              "zip": "77037"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "parts": [
+                {
+                  "document_id": "D012",
+                  "raw": "1459 Bissonnet St",
+                  "page": 3,
+                  "box": [
+                    44.3,
+                    423.2,
+                    126.4,
+                    435.2
+                  ]
+                },
+                {
+                  "document_id": "D012",
+                  "raw": "Houston TX 77037",
+                  "page": 3,
+                  "box": [
+                    44.5,
+                    435.2,
+                    128.0,
+                    447.2
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "amount": {
+        "status": "stated",
+        "raw": "$35,813.92",
+        "value": 35813.92,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D012",
+          "page": 3,
+          "box": [
+            379.9,
+            388.2,
+            452.3,
+            403.1
+          ]
+        }
+      },
+      "own_business_registration": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The W-9 gives the federal tax classification of an individual, not a business",
+          "parts": [
+            {
+              "document_id": "D026",
+              "raw": "Individual or sole proprietor",
+              "page": 1,
+              "box": [
+                48,
+                149,
+                186.8,
+                161
+              ],
+              "attachment": "W9 cleaner 8.pdf"
+            }
+          ]
+        }
+      },
+      "own_coverage": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the evidence of coverage received",
+          "parts": []
+        }
+      },
+      "written_contract": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D013, the agreement received",
+          "parts": []
+        }
+      },
+      "works_like_employee": {
+        "status": "stated",
+        "raw": null,
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "derived",
+          "formula": "Judged from D014, the record of how the work was done",
+          "parts": []
+        }
+      }
+    }
+  ],
+  "casual_labor": [],
+  "leased_labor": [],
+  "jobsites": [],
+  "underwriting": {
+    "operations_description": {
+      "status": "stated",
+      "raw": "Commercial office cleaning. Three supervisors and office staff. Cleaning crews are independent contractors.",
+      "value": "Commercial office cleaning. Three supervisors and office staff. Cleaning crews are independent contractors.",
+      "confidence": null,
+      "source": {
+        "source_class": "underwriting_system",
+        "system_file": "systems/underwriting.json",
+        "record_id": "SUB"
+      }
+    }
+  },
+  "prior_audit": {
+    "period_start": {
+      "status": "stated",
+      "raw": "2024-07-01",
+      "value": "2024-07-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      }
+    },
+    "period_end": {
+      "status": "stated",
+      "raw": "2025-07-01",
+      "value": "2025-07-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      }
+    },
+    "exposure": [],
+    "findings": []
+  },
+  "claims": []
+}

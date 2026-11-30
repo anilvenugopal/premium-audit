@@ -1,0 +1,75 @@
+{
+ "result_id": "PIR-AUD-2026-000402",
+ "case_id": "AUD-2026-000402",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2026-000402",
+  "mdm_response_id": "RSP-AUD-2026-000402",
+  "prior_flags": [
+   {
+    "flag_id": "FL-0001",
+    "type": "family_enterprise",
+    "raised_in": "AUD-2026-000123",
+    "raised_on": "2026-04-20",
+    "decision": "noted"
+   },
+   {
+    "flag_id": "FL-0008",
+    "type": "officer_network",
+    "raised_in": "AUD-2026-000123",
+    "raised_on": "2026-04-20",
+    "decision": "noted"
+   }
+  ],
+  "audit_result": {
+   "audit_id": "AUD-2026-000402",
+   "outcome": "complete_additional_premium",
+   "findings": [
+    "F1",
+    "F3",
+    "F8"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-0001",
+   "type": "family_enterprise",
+   "parties": [
+    "MDM-O0001",
+    "MDM-O0005",
+    "MDM-P0001"
+   ],
+   "severity": "info",
+   "recommended_action": "aggregate_exposure_for_underwriting",
+   "why": "Shared managing member and shared building. The landlord is paid openly on 1099",
+   "previously_reported": true,
+   "prior_decision": "noted",
+   "based_on": [
+    0
+   ]
+  },
+  {
+   "flag_id": "FL-0008",
+   "type": "officer_network",
+   "parties": [
+    "MDM-O0001",
+    "P1",
+    "MDM-P0001"
+   ],
+   "severity": "info",
+   "recommended_action": "none",
+   "why": "Daniel Kessler leads two insureds of the same carrier in Georgia. Both are properly insured",
+   "previously_reported": true,
+   "prior_decision": "noted",
+   "based_on": [
+    1
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": true,
+  "premium_changed": false
+ }
+}

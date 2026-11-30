@@ -1,0 +1,897 @@
+{
+  "header": {
+    "audit_id": "AUD-2025-002217",
+    "engagement_id": "ENG-2025-001130",
+    "policy_number": "WC-AZ-5520734",
+    "line": "WC",
+    "audit_type": "mail",
+    "stage": "final",
+    "format_version": "0.3",
+    "profile": "premium_audit"
+  },
+  "policy": {
+    "named_insureds": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Cactus Corner Market, Inc.",
+          "value": "Cactus Corner Market, Inc.",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "other_names": [],
+        "fein": {
+          "status": "stated",
+          "raw": "96-1521321",
+          "value": "96-1521321",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "2731 East Main Street, Mesa, AZ 85213",
+              "value": {
+                "street": "2731 East Main Street",
+                "city": "Mesa",
+                "state": "AZ",
+                "zip": "85213"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "period": {
+      "effective_date": {
+        "status": "stated",
+        "raw": "2025-01-01",
+        "value": "2025-01-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "expiration_date": {
+        "status": "stated",
+        "raw": "2026-01-01",
+        "value": "2026-01-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "cancellation": {
+      "is_cancelled": {
+        "status": "stated",
+        "raw": "True",
+        "value": true,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "date": {
+        "status": "stated",
+        "raw": "2025-07-15",
+        "value": "2025-07-15",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "initiated_by": {
+        "status": "stated",
+        "raw": "carrier",
+        "value": "carrier",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "endorsements": [
+      {
+        "endorsement_id": "END-1",
+        "form_number": {
+          "status": "stated",
+          "raw": "WC 00 04 24",
+          "value": "WC 00 04 24",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "effective_date": {
+          "status": "stated",
+          "raw": "2025-01-01",
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "change_type": {
+          "status": "stated",
+          "raw": "other",
+          "value": "other",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "detail": {
+          "status": "stated",
+          "raw": "Audit noncompliance charge of two times the estimated annual premium",
+          "value": "Audit noncompliance charge of two times the estimated annual premium",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "states_3a": [
+      {
+        "status": "stated",
+        "raw": "AZ",
+        "value": "AZ",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    ],
+    "states_3c": {
+      "rule": {
+        "status": "stated",
+        "raw": "none",
+        "value": "none",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "states": []
+    },
+    "stop_gap_states": [],
+    "federal_endorsements": [],
+    "rating_plan": {
+      "status": "stated",
+      "raw": "guaranteed_cost",
+      "value": "guaranteed_cost",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      }
+    },
+    "estimated_exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "8017",
+          "value": "8017",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "210000",
+          "value": 210000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "1.22",
+          "value": 1.22,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      },
+      {
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "8810",
+          "value": "8810",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "46000",
+          "value": 46000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "0.14",
+          "value": 0.14,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "rating_factors": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "experience_mod": {
+          "status": "stated",
+          "raw": "1",
+          "value": 1.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "premium_discount_ref": {
+          "status": "stated",
+          "raw": "reference pack premium_discount, type_a",
+          "value": "reference pack premium_discount, type_a",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "locations": [
+      {
+        "location_id": "L1",
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "city": {
+          "status": "stated",
+          "raw": "Mesa",
+          "value": "Mesa",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ]
+  },
+  "billing": {
+    "deposit_premium": {
+      "status": "stated",
+      "raw": "2824.8",
+      "value": 2824.8,
+      "confidence": null,
+      "source": {
+        "source_class": "billing_system",
+        "system_file": "systems/billing.json",
+        "record_id": "INV-1"
+      }
+    },
+    "interim_adjustments": [
+      {
+        "period_start": {
+          "status": "stated",
+          "raw": "2025-07-15",
+          "value": "2025-07-15",
+          "confidence": null,
+          "source": {
+            "source_class": "billing_system",
+            "system_file": "systems/billing.json",
+            "record_id": "CX-1"
+          }
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": "2026-01-01",
+          "value": "2026-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "billing_system",
+            "system_file": "systems/billing.json",
+            "record_id": "CX-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "-1315.66",
+          "value": -1315.66,
+          "confidence": null,
+          "source": {
+            "source_class": "billing_system",
+            "system_file": "systems/billing.json",
+            "record_id": "CX-1"
+          }
+        }
+      }
+    ]
+  },
+  "audit_workflow": {
+    "records_requested": [
+      {
+        "record_type": "irs_941",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2025-08-05",
+          "value": "2025-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "state_ui_wage_report",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2025-08-05",
+          "value": "2025-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "payroll_register",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2025-08-05",
+          "value": "2025-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "voluntary_audit_form",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2025-08-05",
+          "value": "2025-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2025-08-05",
+          "value": "2025-08-05",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "mail",
+          "value": "mail",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        }
+      },
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2025-08-22",
+          "value": "2025-08-22",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT1"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "phone",
+          "value": "phone",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT1"
+          }
+        }
+      },
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2025-09-08",
+          "value": "2025-09-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT2"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "mail",
+          "value": "mail",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT2"
+          }
+        }
+      }
+    ]
+  },
+  "records": {
+    "received": [
+      {
+        "document_id": "D001",
+        "record_type": "endorsement",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D002",
+        "record_type": "cancellation_notice",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D003",
+        "record_type": "audit_request",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D004",
+        "record_type": "audit_request",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D005",
+        "record_type": "audit_activity_log",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D006",
+        "record_type": "wc_information_page",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D007",
+        "record_type": "return_receipt",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D008",
+        "record_type": "business_registration",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2025-10-08",
+          "value": "2025-10-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      }
+    ],
+    "entities_in_records": [],
+    "other_parties": [],
+    "operations_description": {
+      "status": "stated",
+      "raw": null,
+      "value": "Convenience and grocery store",
+      "confidence": 0.99,
+      "source": {
+        "source_class": "derived",
+        "formula": "A summary of the operations the records show",
+        "parts": [
+          {
+            "document_id": "D008",
+            "raw": "Retail grocery and convenience store",
+            "page": 1,
+            "box": [
+              330,
+              141,
+              498.6,
+              152
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "payroll": [],
+    "sales": []
+  },
+  "workers": [],
+  "officers": [
+    {
+      "name": {
+        "status": "stated",
+        "raw": "Rafael Ochoa",
+        "value": "Rafael Ochoa",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "2731 East Main Street, Mesa, AZ 85213",
+            "value": {
+              "street": "2731 East Main Street",
+              "city": "Mesa",
+              "state": "AZ",
+              "zip": "85213"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D008",
+              "page": 1,
+              "box": [
+                340,
+                237,
+                500.7,
+                248
+              ]
+            }
+          }
+        }
+      ],
+      "entity_id": "E1",
+      "title": {
+        "status": "stated",
+        "raw": "President",
+        "value": "President",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "election": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      }
+    }
+  ],
+  "subcontractors": [],
+  "payees_1099": [],
+  "casual_labor": [],
+  "leased_labor": [],
+  "jobsites": [],
+  "underwriting": {
+    "operations_description": {
+      "status": "stated",
+      "raw": "Convenience and grocery store, one location.",
+      "value": "Convenience and grocery store, one location.",
+      "confidence": null,
+      "source": {
+        "source_class": "underwriting_system",
+        "system_file": "systems/underwriting.json",
+        "record_id": "SUB"
+      }
+    }
+  },
+  "claims": []
+}

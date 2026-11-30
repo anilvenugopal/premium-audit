@@ -1,0 +1,60 @@
+{
+  "account": {
+    "name": "Hearthside Bakery LLC",
+    "producer": "Gateway Business Insurance"
+  },
+  "policy": {
+    "policy_number": "GL-MO-4402917",
+    "line": "GL",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-02-01",
+        "expiration_date": "2026-02-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Hearthside Bakery LLC",
+            "fein": "08-5037110",
+            "address": "118 North Kirkwood Road",
+            "city": "Kirkwood, MO 63122"
+          }
+        ],
+        "states_3a": [
+          "MO"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "MO",
+            "city": "Kirkwood"
+          }
+        ],
+        "classes": [
+          {
+            "state": "MO",
+            "class_code": "10100",
+            "basis": "gross_sales",
+            "estimated_exposure": "860000",
+            "rate": "2.958"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "MO",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

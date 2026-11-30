@@ -1,0 +1,1476 @@
+{
+ "case": "W3",
+ "folder": "c03-restaurant-pennsylvania",
+ "seed": 4302,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0022:legal_name}}",
+ "policy": {
+  "number": "WC-PA-552091",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "PA",
+  "states_3a": [
+   "PA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.97",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "PA",
+    "class_code": "0899",
+    "amount": "620000"
+   },
+   {
+    "state": "PA",
+    "class_code": "0897",
+    "amount": "210000"
+   },
+   {
+    "state": "PA",
+    "class_code": "0953",
+    "amount": "52000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0086:legal_name}}",
+   "trade": "{{ORG-0086:names.1}}",
+   "address": "{{ORG-0086:street.street}}",
+   "city": "{{ORG-0086:street.csz}}",
+   "state": "PA",
+   "ui_account": "61-04429",
+   "area_code": 610,
+   "signer": "{{PER-0004:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0005:legal_name}}",
+   "ein": "{{ORG-0086:fein}}",
+   "phone": "(610) 555-0142"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "PA",
+   "city": "West Chester"
+  },
+  {
+   "location_id": "L2",
+   "state": "PA",
+   "city": "West Chester"
+  }
+ ],
+ "state_forms": {
+  "PA": {
+   "agency": "PENNSYLVANIA DEPARTMENT OF LABOR & INDUSTRY",
+   "title": "EMPLOYER'S QUARTERLY REPORT OF WAGES PAID TO EACH EMPLOYEE",
+   "form_id": "UC-2A",
+   "taxable_wage_base": 10000,
+   "rate": 3.82
+  }
+ },
+ "people": [
+  {
+   "id": "101",
+   "name": "{{PER-0004:legal_name}}",
+   "entity": "E1",
+   "dept": "ADMIN",
+   "kind": "salary",
+   "rate": 310000,
+   "state": "PA",
+   "location": "L1",
+   "title": "President",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.24,
+   "k401": 0.06,
+   "state_rate": 0.0307,
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "hire": null,
+   "term": null,
+   "ssn": "949-45-6410"
+  },
+  {
+   "id": "102",
+   "name": "{{PER-0005:legal_name}}",
+   "entity": "E1",
+   "dept": "ADMIN",
+   "kind": "salary",
+   "rate": 52000,
+   "state": "PA",
+   "location": "L1",
+   "title": "Bookkeeper",
+   "class": {
+    "insured": "0953",
+    "audited": "0953"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "hire": null,
+   "term": null,
+   "ssn": "978-44-5604"
+  },
+  {
+   "id": "103",
+   "name": "Corinne Haverty",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "salary",
+   "rate": 58000,
+   "state": "PA",
+   "location": "L1",
+   "title": "Kitchen Manager",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "hire": null,
+   "term": null,
+   "ssn": "952-47-2998"
+  },
+  {
+   "id": "110",
+   "name": "Mateo Valdivia",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "PA",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "998-43-9255"
+  },
+  {
+   "id": "111",
+   "name": "Tessa Varga",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 19.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "918-41-4198"
+  },
+  {
+   "id": "112",
+   "name": "Nikolai Dorsey",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "961-42-4265"
+  },
+  {
+   "id": "113",
+   "name": "Imani Pryor",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Line Cook",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "field": true,
+   "hire": null,
+   "term": "2025-09-19",
+   "ssn": "947-44-7298"
+  },
+  {
+   "id": "120",
+   "name": "Calvin Sumner",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Dishwasher",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "hire": null,
+   "term": null,
+   "ssn": "911-42-7444"
+  },
+  {
+   "id": "121",
+   "name": "Rhea Kapoor",
+   "entity": "E1",
+   "dept": "BOH",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Dishwasher",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "hire": null,
+   "term": null,
+   "ssn": "932-44-1290"
+  },
+  {
+   "id": "130",
+   "name": "Luca Ferrante",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.83,
+   "state": "PA",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 21.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "973-47-4861"
+  },
+  {
+   "id": "131",
+   "name": "Bianca Duval",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.83,
+   "state": "PA",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 22.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "943-44-7169"
+  },
+  {
+   "id": "132",
+   "name": "Owen Gallardo",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.83,
+   "state": "PA",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 23.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "988-49-2246"
+  },
+  {
+   "id": "133",
+   "name": "Tamsin Hurley",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.83,
+   "state": "PA",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 24.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "934-42-1432"
+  },
+  {
+   "id": "134",
+   "name": "Marco Vitale",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.83,
+   "state": "PA",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 25.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "943-42-6093"
+  },
+  {
+   "id": "135",
+   "name": "Priscilla Agyeman",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 2.83,
+   "state": "PA",
+   "location": "L1",
+   "title": "Server",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 26.0,
+   "service_charge_per_hour": 1.4,
+   "hire": null,
+   "term": null,
+   "ssn": "919-49-4130"
+  },
+  {
+   "id": "140",
+   "name": "Jonah Weatherly",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 5.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Bartender",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 17.5,
+   "hire": null,
+   "term": null,
+   "ssn": "958-40-5413"
+  },
+  {
+   "id": "141",
+   "name": "Kendra Ashworth",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 5.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Bartender",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 17.5,
+   "hire": null,
+   "term": null,
+   "ssn": "923-46-6914"
+  },
+  {
+   "id": "150",
+   "name": "Gavin Thorne",
+   "entity": "E1",
+   "dept": "FOH",
+   "kind": "hourly",
+   "rate": 4.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Host",
+   "class": {
+    "insured": "0899",
+    "audited": "0899"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 3.0,
+   "hire": "2025-06-09",
+   "term": null,
+   "ssn": "944-47-6420"
+  },
+  {
+   "id": "160",
+   "name": "Annika Rosales",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "PA",
+   "location": "L2",
+   "title": "Shift Lead",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": false,
+   "tips_per_hour": 0,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "991-46-3981"
+  },
+  {
+   "id": "161",
+   "name": "Bertram Quaid",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "PA",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "918-42-7379"
+  },
+  {
+   "id": "162",
+   "name": "Ruben Esterhaus",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "PA",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "963-42-3901"
+  },
+  {
+   "id": "163",
+   "name": "Odette Fairbanks",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "PA",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "913-44-8401"
+  },
+  {
+   "id": "164",
+   "name": "Lionel Achebe",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 13.0,
+   "state": "PA",
+   "location": "L2",
+   "title": "Counter Staff",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "part_time": true,
+   "tips_per_hour": 1.6,
+   "field": false,
+   "hire": null,
+   "term": null,
+   "ssn": "927-45-2085"
+  },
+  {
+   "id": "170",
+   "name": "Wren Castellano",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "PA",
+   "location": "L2",
+   "title": "Cook",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "927-48-9506"
+  },
+  {
+   "id": "171",
+   "name": "Petra Nyberg",
+   "entity": "E1",
+   "dept": "COUNTER",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "PA",
+   "location": "L2",
+   "title": "Cook",
+   "class": {
+    "insured": "0897",
+    "audited": "0897"
+   },
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.0307,
+   "field": true,
+   "hire": null,
+   "term": null,
+   "ssn": "940-49-5914"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-04-24"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "11": 6,
+  "12": 8
+ },
+ "extras": [
+  {
+   "date": "2025-12-19",
+   "person": "103",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "110",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "111",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "112",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "170",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "171",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "160",
+   "kind": "bonus",
+   "amount": 400,
+   "memo": "Holiday bonus"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "PA-25-71834",
+   "date_of_loss": "2025-08-22",
+   "claimant_name": "Nikolai Dorsey",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "line cook",
+   "accident_state": "PA",
+   "status": "closed"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-1187",
+  "operations_description": "Full-service restaurant and bar with a counter-service location in West Chester.",
+  "answers": {
+   "tipped_employees": "Yes"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0004:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0086:legal_name}}"
+   },
+   {
+    "name": "{{PER-0065:legal_name}}",
+    "title": "Secretary",
+    "company": "{{ORG-0086:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [
+   {
+    "state": "PA",
+    "class_code": "0899",
+    "basis": "payroll",
+    "amount": "802300.00"
+   },
+   {
+    "state": "PA",
+    "class_code": "0953",
+    "basis": "payroll",
+    "amount": "50000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Counter staff included in 0899."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000452",
+  "engagement_id": "ENG-2026-000231",
+  "audit_type": "field",
+  "completed_at": "2026-05-29T00:00:00Z",
+  "records_received_date": "2026-05-13",
+  "requested_date": "2026-04-09",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "tip_report",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-09",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Full-service restaurant and bar, and a counter-service restaurant",
+ "operations_source": "cover",
+ "officer_source": "officers",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Audit records - Copper Kettle West Chester.pdf",
+   "lines": [
+    "From: {{PER-0005:legal_name}} <lena@copperkettlenash.com>",
+    "Sent: Wednesday, May 13, 2026 10:05 AM",
+    "To: Premium Audit",
+    "Subject: Audit records - Copper Kettle West Chester",
+    "",
+    "Attached are the payroll records for the workers comp audit.",
+    "1. The 941s and the state wage reports are scanned together. The fourth quarter wage report also went to you by fax from our payroll service last week.",
+    "2. Our agent sent us a premium estimate when the policy renewed. A copy is attached in case it helps.",
+    "3. Tips are what the servers and bartenders report. They are not paid through payroll.",
+    "Thank you,",
+    "{{PER-0005:legal_name}}",
+    "Bookkeeper"
+   ]
+  },
+  {
+   "key": "bundle941",
+   "type": "bundle",
+   "file": "scan0388.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q1",
+    "941-Q2",
+    "941-Q3",
+    "941-Q4",
+    "941-2026Q1",
+    "ui-Q1",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4",
+    "ui-2026Q1"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "941-2026Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "ui-2026Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "scan0388.pdf"
+  },
+  {
+   "key": "reg2025",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Chesterbrook Payroll Services",
+   "client_id": "CPS-1180",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Copper Kettle WC Payroll Register 2025.xlsx"
+  },
+  {
+   "key": "sum-2026Q1",
+   "type": "payroll_summary_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "provider": "Chesterbrook Payroll Services",
+   "file": "Payroll Summary Q1 2026.pdf"
+  },
+  {
+   "key": "f8027",
+   "type": "irs_8027",
+   "entity": "E1",
+   "year": "2025",
+   "location": "L1",
+   "establishment": "{{ORG-0086:names.1}}",
+   "address": "{{ORG-0086:street.street}}",
+   "city": "{{ORG-0086:street.csz}}",
+   "gross_receipts": "3184000",
+   "file": "2025 8027.pdf",
+   "treatment": "scanned"
+  },
+  {
+   "key": "officers",
+   "type": "officer_record",
+   "file": "Board minutes January 2025.pdf",
+   "record": {
+    "letterhead": [
+     "{{ORG-0086:legal_name}}",
+     "{{ORG-0015:street.street}}, {{ORG-0015:street.csz}}"
+    ],
+    "title": "MINUTES OF THE ANNUAL MEETING OF THE BOARD OF DIRECTORS",
+    "paragraphs": [
+     "The board met on January 14, 2025 at the offices of the corporation. All directors were present.",
+     [
+      "h",
+      "Officers"
+     ],
+     "The board re-elected {{PER-0004:legal_name}} as President and Treasurer for 2025.",
+     [
+      "h",
+      "Compensation"
+     ],
+     [
+      "field",
+      "officer_salary",
+      "The board set the salary of the President at $310,000 per year, paid through the regular payroll.",
+      310000
+     ],
+     [
+      "h",
+      "Workers compensation"
+     ],
+     "The President remains included under the workers compensation policy. No election to exclude has been filed."
+    ],
+    "sign": [
+     [
+      "{{PER-0004:legal_name}}",
+      "President",
+      "01/14/2025"
+     ],
+     [
+      "{{PER-0065:legal_name}}",
+      "Secretary",
+      "01/14/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "agent",
+   "type": "table_document",
+   "file": "Renewal premium estimate.pdf",
+   "content": {
+    "doc_type": "correspondence",
+    "header": [
+     "{{ORG-0022:legal_name}}",
+     "{{ORG-0022:street.street}}, {{ORG-0022:street.csz}}",
+     "Workers compensation renewal estimate     Prepared 03/18/2025",
+     "Insured: {{ORG-0086:legal_name}}     Policy WC-PA-552091",
+     "Rates shown are Pennsylvania loss costs effective 04/01/2024 times the carrier multiplier"
+    ],
+    "cols": [
+     "Code",
+     "Description",
+     ">Estimated payroll",
+     ">Rate per 100",
+     ">Premium"
+    ],
+    "rows": [
+     [
+      "0899",
+      "Restaurant",
+      "620,000",
+      "2.14",
+      "13,268.00"
+     ],
+     [
+      "0897",
+      "Fast Food Restaurant",
+      "210,000",
+      "1.81",
+      "3,801.00"
+     ],
+     [
+      "0953",
+      "Clerical Office Employees",
+      "52,000",
+      "0.25",
+      "130.00"
+     ],
+     [
+      "**Total",
+      "",
+      "882,000",
+      "",
+      "17,199.00"
+     ]
+    ],
+    "widths": [
+     50,
+     190,
+     100,
+     80,
+     90
+    ],
+    "font": 8.5,
+    "row_h": 14
+   },
+   "record_type": "premium_estimate"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0086:legal_name}}",
+    "policy": "WC-PA-552091",
+    "period": "04/01/2025 - 04/01/2026",
+    "class_rows": [
+     [
+      "PA",
+      "9082",
+      "Restaurant NOC",
+      "Dining room and kitchen",
+      "548,000"
+     ],
+     [
+      "PA",
+      "9083",
+      "Restaurant: Fast Food",
+      "Counter",
+      "163,000"
+     ],
+     [
+      "PA",
+      "8810",
+      "Clerical Office",
+      "Lena O - bookkeeper",
+      "52,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0004:legal_name}} - President - included - 310,000"
+    ],
+    "subs": [],
+    "title": "Bookkeeper",
+    "date": "5/12/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-PA-552091.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0022:legal_name}}",
+    "policy_number": "WC-PA-552091",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0086:legal_name}}",
+    "fein": "{{ORG-0086:fein}}",
+    "address": "{{ORG-0086:street.street}}",
+    "city": "{{ORG-0086:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "PA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "14,241.46"
+   }
+  },
+  {
+   "key": "sos-pa",
+   "type": "business_registration",
+   "file": "PA annual report Copper Kettle West Chester 2025.pdf",
+   "content": {
+    "state_title": "Pennsylvania Department of State, Bureau of Corporations and Charitable Organizations",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "7364118",
+    "name": "{{ORG-0086:legal_name}}",
+    "jurisdiction": "Pennsylvania",
+    "year": "2025",
+    "principal_address": "{{ORG-0086:street.street}}",
+    "principal_city": "{{ORG-0086:street.csz}}",
+    "agent_name": "{{PER-0004:legal_name}}",
+    "agent_address": "{{ORG-0086:street.street}}",
+    "agent_city": "{{ORG-0086:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0004:legal_name}}",
+      "President",
+      "{{ORG-0015:street.street}}, {{ORG-0015:street.csz}}"
+     ]
+    ],
+    "filed": "05/21/2025"
+   }
+  },
+  {
+   "key": "lease",
+   "type": "agreement_docx",
+   "file": "Lease 18 West Gay Street.docx",
+   "content": {
+    "doc_type": "lease_agreement",
+    "author": "{{PER-0062:legal_name}}",
+    "created": [
+     2024,
+     10,
+     2,
+     11,
+     0,
+     0
+    ],
+    "paragraphs": [
+     [
+      "h",
+      "Commercial Lease"
+     ],
+     "This lease is made on October 2, 2024 between {{ORG-0084:legal_name}}, {{ORG-0084:street.street}}, {{ORG-0084:street.csz}} (\"Landlord\"), and {{ORG-0086:legal_name}}, a Pennsylvania corporation (\"Tenant\").",
+     [
+      "h",
+      "1. Premises"
+     ],
+     [
+      "field",
+      "premises",
+      "The ground floor restaurant space at {{ORG-0086:street.street}}, {{ORG-0086:street.csz}}, with the kitchen, bar and dining room."
+     ],
+     [
+      "h",
+      "2. Term"
+     ],
+     [
+      "field",
+      "lease_term",
+      "November 1, 2024 through October 31, 2029."
+     ],
+     [
+      "h",
+      "3. Rent"
+     ],
+     [
+      "field",
+      "monthly_rent",
+      "Tenant shall pay rent of $8,750.00 each month, due on the first day of the month."
+     ],
+     [
+      "h",
+      "4. Guaranty"
+     ],
+     [
+      "field",
+      "guaranty",
+      "{{ORG-0015:legal_name}}, {{ORG-0015:street.street}}, {{ORG-0015:street.csz}}, which owns the Tenant, guarantees the Tenant's payment of rent and performance of this lease."
+     ],
+     [
+      "field",
+      "signature_landlord",
+      "{{PER-0062:legal_name}}, General Partner, {{ORG-0084:legal_name}}"
+     ],
+     [
+      "field",
+      "signature_tenant",
+      "{{PER-0004:legal_name}}, President, {{ORG-0086:legal_name}}"
+     ],
+     [
+      "field",
+      "signature_guarantor",
+      "{{PER-0004:legal_name}}, President, {{ORG-0015:legal_name}}, Guarantor"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "eml-tip",
+   "type": "email_eml",
+   "file": "Tip credit report for your audit.eml",
+   "content": {
+    "from": "{{PER-0063:legal_name}} <dprescott@chesterbrookpayroll.com>",
+    "to": "Premium Audit <premiumaudit@alleghenyatlantic.com>",
+    "date": "Fri, 15 May 2026 11:27:09 -0400",
+    "subject": "Tip credit report for your audit",
+    "message_id": "<20260515112709.2290@chesterbrookpayroll.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Lena Ortiz at Copper Kettle asked us to send the tip credit report for the",
+     "West Chester restaurant. It covers April 2025 through March 2026 and shows",
+     "the hours, the cash wage of 2.83, the credit of 4.42 an hour and the tips",
+     "reported for each server and bartender.",
+     "",
+     "{{PER-0063:legal_name}}",
+     "Client Services, {{ORG-0085:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "tipcredit",
+   "type": "tip_credit_xlsx",
+   "in_email": "eml-tip",
+   "attachment_name": "Copper Kettle tip credit Apr25-Mar26.xlsx",
+   "content": {
+    "company": "{{ORG-0086:legal_name}}, West Chester",
+    "title": "Tip credit by employee",
+    "period": "April 1, 2025 to March 31, 2026",
+    "quarters": [
+     "2025-Q2",
+     "2025-Q3",
+     "2025-Q4",
+     "2026-Q1"
+    ],
+    "cash_wage": "2.83",
+    "credit_rate": "4.42",
+    "copy_quarter": [
+     "2025-Q3",
+     "2025-Q4"
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-Q4",
+   "file": "Fax from Chesterbrook Payroll 05062026.pdf",
+   "treatment": "faxed",
+   "description": "The fourth quarter 2025 wage report arrived twice: in the scanned set and by fax from the payroll service",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "override_value",
+   "document": "941-Q3",
+   "field": "name",
+   "value": "{{ORG-0086:names.2}}",
+   "rule": 5,
+   "kind": "quality",
+   "payload_field": "records.entities_in_records",
+   "description": "The third quarter 941 shows a shortened company name. The employer identification number matches the named insured",
+   "resolution": "corrected_value"
+  },
+  {
+   "id": "DQ3",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 4,
+   "kind": "conflicting",
+   "description": "The insured payroll report uses NCCI codes 9082, 9083 and 8810. Pennsylvania codes are 0899, 0897 and 0953",
+   "resolution": "corrected_value",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[*].class_assignments"
+   ]
+  },
+  {
+   "id": "DQ4",
+   "op": "declare",
+   "document": "agent",
+   "rule": 3,
+   "kind": "quality",
+   "description": "The agent estimate uses loss costs effective 04/01/2024. The policy takes the edition effective 04/01/2025",
+   "resolution": "corrected_value",
+   "affects_premium": true,
+   "payload_fields": [
+    "policy.estimated_exposure"
+   ]
+  },
+  {
+   "id": "DQ5",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 12,
+   "kind": "conflicting",
+   "description": "The prior audit placed counter staff in 0899. Current records place them at the counter location, which takes 0897",
+   "resolution": "used_independent_source",
+   "affects_premium": false,
+   "payload_fields": [
+    "prior_audit"
+   ]
+  },
+  {
+   "id": "DQ6",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report leaves out the tip credit and reports the President at full salary",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "sources.payroll",
+    "officers"
+   ]
+  },
+  {
+   "id": "DQ7",
+   "op": "declare",
+   "document": "tipcredit",
+   "rule": 18,
+   "kind": "quality",
+   "description": "The fourth-quarter rows of the tip credit report repeat the third quarter's hours, credit and tips. The register gives each server's fourth-quarter hours and tips",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "workers[*].pay_components"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "pennsylvania_tips_and_officer_limit"
+ },
+ "narrative": "# Case W3: Copper Kettle Hospitality, West Chester, Pennsylvania\n\nWorkers' compensation final audit, field audit. Policy WC-PA-552091, 1 April 2025 to 1 April 2026, written by {{ORG-0023:legal_name}}. Pennsylvania only (PCRB). Rating plan: guaranteed cost.\n\n## The insured's year\n\nThis case repeats the first restaurant company of case W2 in Pennsylvania. The same workers earn the same hours. Servers receive the Pennsylvania tipped cash wage of 2.83 an hour and report their tips. Cooks work overtime in November and December. The President draws a salary of 310,000.\n\nPennsylvania rules change the result in three places. Overtime pay counts in full. Tips count up to the federal minimum wage, which is the tip credit the employer takes. Classes use Pennsylvania codes, and the President is held to the Pennsylvania weekly maximum.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The fourth quarter wage report arrives twice, once by fax |\n| DQ2 | The third quarter 941 shows a shortened company name with the correct employer number |\n| DQ3 | The insured's payroll report uses NCCI codes |\n| DQ4 | The agent's renewal estimate uses the prior year's loss costs |\n| DQ5 | The prior audit placed counter staff in the restaurant class |\n| DQ6 | The insured's payroll report leaves out the tip credit and reports the President at full salary |\n\n## Expected results\n\nFindings are F1 by class, F8 for the tip credit counted as payroll, and F7 for the President held to the Pennsylvania weekly maximum. No overtime is excluded. The figures are in expected/result.json.\n",
+ "self_audit_doc": "selfaudit",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[8]"
+  ],
+  [
+   "reg2025",
+   "row[2025-01-03][130].dept"
+  ],
+  [
+   "reg2025",
+   "row[2025-01-03][160].dept"
+  ]
+ ],
+ "registration_doc": "sos-pa",
+ "guide": {
+  "summary": "The West Chester restaurant company owned by the W2 group, audited under Pennsylvania's rules. Its workers and hours mirror W2's, and the premium differs because Pennsylvania counts overtime in full, counts tips up to the federal minimum wage and uses its own class codes.",
+  "scenario": "W3 tests routing: its workers and hours mirror W2's, and it asks what changes when Pennsylvania's rules apply. Copper Kettle West Chester, Inc., a Pennsylvania corporation owned by the Nashville company of W2, runs a full-service restaurant and bar and a counter-service restaurant at 18 West Gay Street in West Chester. Its policy with Allegheny Atlantic ran from 1 April 2025 to 1 April 2026 and charged three Pennsylvania classes.\n\n| Rule | Tennessee, W2 | Pennsylvania, W3 |\n| --- | --- | --- |\n| Overtime | The extra pay for overtime is excluded | Overtime counts in full |\n| Tips | Excluded | Counted up to the federal minimum wage, which is the tip credit the employer takes: 4.42 an hour above the 2.83 cash wage |\n| Classes | NCCI codes 9082, 9083 and 8810 | Pennsylvania codes 0899, 0897 and 0953 |\n| Executive officer payroll | The Tennessee maximum | The Pennsylvania weekly maximum |\n\nThe insured's own payroll report uses the NCCI codes, leaves out the tip credit and reports the president at full salary, so the audit corrects all three. The payroll service's tip credit report, attached to its email, supports the tip credit, but its fourth-quarter rows repeat the third quarter's figures, so the audit takes those hours and tips from the register.\n\nThree records serve the party matching service. The Pennsylvania annual report names Marcus Delaney as president and gives his address at the parent's office on Division Street in Nashville. The lease of the West Chester space carries a guaranty from Copper Kettle Hospitality, Inc., which owns the tenant, signed by Delaney. Together they make a holding company cluster with W2's insured, which the service should report as a note, since each company has its own policy. The lease also names an unrelated landlord, Borough Court Properties LP, which the service should not link to either company.",
+  "files": {
+   "cover": "The bookkeeper's note with the records, mentioning the faxed wage report and the agent's estimate",
+   "941-Q1": "Form 941, first quarter 2025, in the scanned bundle",
+   "941-Q2": "Form 941, second quarter 2025",
+   "941-Q3": "Form 941, third quarter 2025. Planted: a shortened company name, Copper Kettle W Chester Inc, with the correct employer number",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "941-2026Q1": "Form 941, first quarter 2026",
+   "ui-Q1": "Pennsylvania wage report, first quarter 2025",
+   "ui-Q2": "Pennsylvania wage report, second quarter 2025",
+   "ui-Q3": "Pennsylvania wage report, third quarter 2025",
+   "ui-Q4": "Pennsylvania wage report, fourth quarter 2025",
+   "ui-2026Q1": "Pennsylvania wage report, first quarter 2026",
+   "reg2025": "The 2025 register, one row per check, with tips and overtime in their own columns",
+   "sum-2026Q1": "Payroll summary by employee, first quarter 2026",
+   "f8027": "Form 8027 for 2025, the tip report. Scanned",
+   "officers": "Board minutes of January 2025, setting Marcus Delaney's salary",
+   "agent": "The agent's renewal premium estimate. Planted: it uses the loss costs of the year before",
+   "selfaudit": "The insured's payroll report. Planted: NCCI class codes, no tip credit, and the president at full salary",
+   "pip": "The policy information page, with the three Pennsylvania classes",
+   "sos-pa": "The 2025 Pennsylvania annual report of Copper Kettle West Chester, Inc. It names Marcus Delaney as president, at the parent's Nashville address",
+   "lease": "The lease of the West Chester restaurant space, as a Word file. The parent company guarantees it. The landlord has no link to either company",
+   "eml-tip": "The payroll service's email sending the tip credit report",
+   "tipcredit": "The tip credit report by server and quarter, a spreadsheet attached to the email. Planted: the fourth quarter repeats the third",
+   "ui-Q4-copy": "The fourth-quarter wage report again, as a fax from the payroll service. Planted duplicate"
+  },
+  "provenance_examples": [
+   "Three values from the expected payload show the forms a source takes.",
+   "",
+   "Marcus Delaney's title, read from the Pennsylvania foreign registration:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"President\",\n  \"value\": \"President\",\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D019\",\n    \"page\": 1,\n    \"box\": [\n      220,\n      237,\n      258.1,\n      248\n    ]\n  }\n}\n```",
+   "",
+   "Wages on the first-quarter 941, read from one box on a scanned page:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"275,518.65\",\n  \"value\": 275518.65,\n  \"confidence\": 0.97,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D002\",\n    \"page\": 1,\n    \"box\": [\n      273.5,\n      302.3,\n      327.9,\n      314.4\n    ]\n  }\n}\n```",
+   "",
+   "A server's tips for a quarter, added from the register cells. Pennsylvania counts them up to the tip credit:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": 6468.0,\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D012\",\n    \"parts\": [\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"840.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L15\"\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L40\"\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L65\"\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"840.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L90\"\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L115\"\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L140\"\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L165\"\n      }\n    ]\n  }\n}\n```"
+  ]
+ },
+ "other_parties": [
+  {
+   "ref": "OP-P1",
+   "role": "guarantor",
+   "related_to": "E1",
+   "name": "{{ORG-0015:legal_name}}",
+   "name_at": [
+    "lease",
+    "guaranty"
+   ],
+   "address": {
+    "street": "{{ORG-0015:street.street}}",
+    "city": "{{ORG-0015:street.city}}",
+    "state": "{{ORG-0015:street.state}}",
+    "zip": "{{ORG-0015:street.zip}}"
+   },
+   "address_at": [
+    "lease",
+    "guaranty"
+   ]
+  },
+  {
+   "ref": "OP-L1",
+   "role": "landlord",
+   "related_to": "E1",
+   "name": "{{ORG-0084:legal_name}}",
+   "name_at": [
+    "lease",
+    "para[1]"
+   ],
+   "address": {
+    "street": "{{ORG-0084:street.street}}",
+    "city": "{{ORG-0084:street.city}}",
+    "state": "{{ORG-0084:street.state}}",
+    "zip": "{{ORG-0084:street.zip}}"
+   },
+   "address_at": [
+    "lease",
+    "para[1]"
+   ]
+  },
+  {
+   "ref": "OP-L2",
+   "role": "other",
+   "related_to": "OP-L1",
+   "name": "{{PER-0062:legal_name}}",
+   "name_at": [
+    "lease",
+    "signature_landlord"
+   ],
+   "title": "General Partner",
+   "title_at": [
+    "lease",
+    "signature_landlord"
+   ]
+  }
+ ]
+}

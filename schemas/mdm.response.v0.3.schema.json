@@ -1,0 +1,211 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "mdm.response.v0.3",
+ "title": "MDM response, version 0.3",
+ "description": "Who is who: each party resolved to a master record, parties found beyond the request, relationships with their evidence, and pairs judged to be different parties. MDM makes no judgement about the audit.",
+ "type": "object",
+ "properties": {
+  "response_id": {
+   "type": "string"
+  },
+  "request_id": {
+   "type": "string"
+  },
+  "case_id": {
+   "type": "string"
+  },
+  "format_version": {
+   "const": "0.3"
+  },
+  "sources_searched": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "per_party": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "party_id": {
+      "type": "string"
+     },
+     "mdm_party_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "resolution_status": {
+      "enum": [
+       "resolved",
+       "partial",
+       "not_resolved",
+       "ambiguous"
+      ]
+     },
+     "matched_by": {
+      "type": "string"
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "reused": {
+      "type": "boolean"
+     },
+     "changes_since_known": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "registry": {
+      "type": "object"
+     },
+     "signals": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "candidates": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "officers": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "party_id",
+     "mdm_party_id",
+     "resolution_status",
+     "reused"
+    ]
+   }
+  },
+  "found_parties": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "mdm_party_id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "organization",
+       "person"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "formed": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "mdm_party_id",
+     "kind",
+     "name",
+     "source"
+    ]
+   }
+  },
+  "relationships": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "party_a": {
+      "type": "string"
+     },
+     "party_b": {
+      "type": "string"
+     },
+     "signal": {
+      "enum": [
+       "officer_overlap",
+       "nickname_match",
+       "address_continuity",
+       "name_similarity"
+      ]
+     },
+     "declared": {
+      "type": "boolean"
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "party_a",
+     "party_b",
+     "signal",
+     "declared",
+     "evidence"
+    ]
+   }
+  },
+  "distinctions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "party_a": {
+      "type": "string"
+     },
+     "party_b": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "party_a",
+     "party_b",
+     "reason"
+    ]
+   }
+  }
+ },
+ "additionalProperties": false,
+ "required": [
+  "response_id",
+  "request_id",
+  "case_id",
+  "format_version",
+  "per_party",
+  "found_parties",
+  "relationships",
+  "distinctions"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "table": "deductible_ler",
+  "description": "Advisory loss elimination ratios for per-claim deductibles",
+  "file": "data/deductible_ler.csv",
+  "grain": "one row per state, deductible, hazard group and effective period",
+  "key": [
+    "state",
+    "deductible_amount",
+    "hazard_group",
+    "effective_date"
+  ],
+  "effective_dated": true,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "Two-letter state code",
+      "code_list": "state"
+    },
+    {
+      "name": "deductible_amount",
+      "type": "decimal",
+      "required": true,
+      "description": "Per-claim deductible",
+      "unit": "USD"
+    },
+    {
+      "name": "hazard_group",
+      "type": "enum",
+      "required": true,
+      "description": "Hazard group",
+      "code_list": "hazard_group"
+    },
+    {
+      "name": "loss_elimination_ratio",
+      "type": "decimal",
+      "required": true,
+      "description": "Share of losses eliminated",
+      "unit": "fraction"
+    },
+    {
+      "name": "effective_date",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "expiration_date",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "Bureau miscellaneous values pages"
+}

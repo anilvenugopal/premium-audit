@@ -1,0 +1,47 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ3",
+      "rule": 18,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "sources.payroll[payroll_register E1 2025-Q4]"
+      ],
+      "description": "The fourth quarter total in the register is 900.00 higher than its check date totals",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "workers[300].class_assignments",
+        "workers[301].class_assignments"
+      ],
+      "description": "The payroll report places the two field hardware technicians in 8810. Their job description puts most of their time at client sites",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 12,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "prior_audit"
+      ],
+      "description": "The prior audit placed all staff except sales in 8810",
+      "resolution": "no_effect",
+      "affects_premium": false
+    }
+  ]
+}

@@ -1,0 +1,5012 @@
+{
+ "format_version": "0.1",
+ "description": "Party master for the case suite. Every organization and person the case documents, carrier extracts and the public registry mention is recorded here once. Documents refer to parties by ID.",
+ "organizations": [
+  {
+   "party_id": "ORG-0001",
+   "legal_name": "Summit Roofing LLC",
+   "entity_type": "llc",
+   "fein": "18-4551255",
+   "phone": "(770) 555-0153",
+   "names": [
+    {
+     "name": "Summit Roofing LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Summit Roofing",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2215 Canton Road NE, Suite 4",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30066"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0002",
+   "legal_name": "Peak Gutter Co",
+   "entity_type": "corporation",
+   "fein": "28-7015824",
+   "names": [
+    {
+     "name": "Peak Gutter Co",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "mailing",
+     "street": "PO Box 1462",
+     "city": "Woodstock",
+     "state": "GA",
+     "zip": "30188"
+    },
+    {
+     "use": "street",
+     "street": "418 Industrial Park Dr",
+     "city": "Woodstock",
+     "state": "GA",
+     "zip": "30188"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S01",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0003",
+   "legal_name": "Blue Ridge Sheet Metal LLC",
+   "entity_type": "llc",
+   "fein": "07-3574580",
+   "names": [
+    {
+     "name": "Blue Ridge Sheet Metal LLC",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "655 Riverstone Pkwy, Suite 210",
+     "city": "Canton",
+     "state": "GA",
+     "zip": "30114"
+    },
+    {
+     "use": "prior",
+     "street": "1840 Marietta Hwy",
+     "city": "Canton",
+     "state": "GA",
+     "zip": "30114",
+     "until": "2025-05-31",
+     "note": "Address before the move to Riverstone Pkwy. Printed on the W-9 signed in 2024"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S04",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Address replaces PO Box 1462, Woodstock, which belongs to Peak Gutter Co"
+  },
+  {
+   "party_id": "ORG-0004",
+   "legal_name": "Ortega Construction Services, Inc.",
+   "entity_type": "corporation",
+   "fein": null,
+   "names": [
+    {
+     "name": "Ortega Construction Services, Inc.",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "88 Gilmer St",
+     "city": "Cartersville",
+     "state": "GA",
+     "zip": "30120"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S02.certificate",
+     "role": "named_on_certificate"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0005",
+   "legal_name": "Kessler Properties LLC",
+   "entity_type": "llc",
+   "fein": "97-2201836",
+   "names": [
+    {
+     "name": "Kessler Properties LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Kessler Properties",
+     "use": "as_printed"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2215 Canton Road NE",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30066"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "1099:KESSLER PROPERTIES LLC",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0006",
+   "legal_name": "Carter & Wynn LLP",
+   "entity_type": "partnership",
+   "fein": "29-4410287",
+   "names": [
+    {
+     "name": "Carter & Wynn LLP",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "200 Church St Ste 300",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30060"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "1099:CARTER & WYNN LLP",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0007",
+   "legal_name": "Hargrove Insurance Agency",
+   "entity_type": null,
+   "fein": null,
+   "phone": "(770) 555-0188",
+   "names": [
+    {
+     "name": "Hargrove Insurance Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1120 Roswell St",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30060"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "producer",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0008",
+   "legal_name": "Brightline HR & Payroll",
+   "names": [
+    {
+     "name": "Brightline HR & Payroll",
+     "use": "legal"
+    },
+    {
+     "name": "BRIGHTLINE PAYROLL",
+     "use": "as_printed"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "payroll_service",
+     "role": "service_provider"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0009",
+   "legal_name": "Peachtree Community Bank",
+   "names": [
+    {
+     "name": "Peachtree Community Bank",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "bank",
+     "role": "bank"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0010",
+   "legal_name": "Chattahoochee Roofing Supply",
+   "names": [
+    {
+     "name": "Chattahoochee Roofing Supply",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "3300 Cobb Pkwy",
+     "city": "Kennesaw",
+     "state": "GA",
+     "zip": "30144"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "supplier",
+     "role": "supplier"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0011",
+   "legal_name": "Lakeside Commercial Insurance",
+   "phone": "(770) 555-0161",
+   "names": [
+    {
+     "name": "Lakeside Commercial Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "55 N Main St",
+     "city": "Cartersville",
+     "state": "GA",
+     "zip": "30120"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S02.certificate.producer",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0012",
+   "legal_name": "Peachstate Mutual Insurance Company",
+   "names": [
+    {
+     "name": "Peachstate Mutual Insurance Company",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "mailing",
+     "street": "PO Box 7720",
+     "city": "Macon",
+     "state": "GA",
+     "zip": "31209"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W2",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W6",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W9",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W12",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W14",
+     "ref": "carrier",
+     "role": "carrier"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0013",
+   "legal_name": "Piedmont Casualty Company",
+   "naic": "11204",
+   "names": [
+    {
+     "name": "Piedmont Casualty Company",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "certificate.insurer",
+     "role": "insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0014",
+   "legal_name": "Southern Workers Mutual",
+   "naic": "24117",
+   "names": [
+    {
+     "name": "Southern Workers Mutual",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "certificate.insurer",
+     "role": "insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0015",
+   "legal_name": "Copper Kettle Hospitality, Inc.",
+   "entity_type": "corporation",
+   "fein": "18-7586408",
+   "names": [
+    {
+     "name": "Copper Kettle Hospitality, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "The Copper Kettle",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1408 Division Street",
+     "city": "Nashville",
+     "state": "TN",
+     "zip": "37203"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W2",
+     "ref": "E1",
+     "role": "named_insured"
+    },
+    {
+     "case": "W3",
+     "ref": "parent",
+     "role": "parent_company"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(615) 555-0190"
+  },
+  {
+   "party_id": "ORG-0016",
+   "legal_name": "Copper Kettle Catering LLC",
+   "entity_type": "llc",
+   "fein": "78-9738118",
+   "names": [
+    {
+     "name": "Copper Kettle Catering LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Copper Kettle Events",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "230 Mallory Station Road",
+     "city": "Franklin",
+     "state": "TN",
+     "zip": "37067"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W2",
+     "ref": "E2",
+     "role": "employer_in_records"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(615) 555-0178"
+  },
+  {
+   "party_id": "ORG-0017",
+   "legal_name": "Lakeshore Industrial Products, Inc.",
+   "entity_type": "corporation",
+   "fein": "79-9779315",
+   "names": [
+    {
+     "name": "Lakeshore Industrial Products, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Lakeshore Industrial",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "4400 West Burnham Street",
+     "city": "Milwaukee",
+     "state": "WI",
+     "zip": "53219"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(414) 555-0193"
+  },
+  {
+   "party_id": "ORG-0018",
+   "legal_name": "Badger Precision Machining LLC",
+   "entity_type": "llc",
+   "fein": "96-7486271",
+   "names": [
+    {
+     "name": "Badger Precision Machining LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Badger Precision",
+     "use": "trade"
+    },
+    {
+     "name": "Badger Precision Machining",
+     "use": "planted_variant",
+     "case": "W13",
+     "defect": "DQ1"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1250 Pilgrim Parkway",
+     "city": "Elm Grove",
+     "state": "WI",
+     "zip": "53122"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "E2",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(262) 555-0125"
+  },
+  {
+   "party_id": "ORG-0019",
+   "legal_name": "Blue Ridge Pantry Foods, Inc.",
+   "entity_type": "corporation",
+   "fein": "28-2046764",
+   "names": [
+    {
+     "name": "Blue Ridge Pantry Foods, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Blue Ridge Pantry",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2150 Highland Avenue NE",
+     "city": "Hickory",
+     "state": "NC",
+     "zip": "28601"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W16",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(828) 555-0170"
+  },
+  {
+   "party_id": "ORG-0020",
+   "legal_name": "Blue Ridge Pantry Retail LLC",
+   "entity_type": "llc",
+   "fein": "70-4984408",
+   "names": [
+    {
+     "name": "Blue Ridge Pantry Retail LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Blue Ridge Pantry Market",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "615 Main Avenue SE",
+     "city": "Hickory",
+     "state": "NC",
+     "zip": "28602"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W16",
+     "ref": "E2",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(828) 555-0133"
+  },
+  {
+   "party_id": "ORG-0021",
+   "legal_name": "Volunteer State Insurance Agency",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Volunteer State Insurance Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W2",
+     "ref": "producer",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0022",
+   "legal_name": "Brandywine Valley Insurance Agency",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Brandywine Valley Insurance Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "220 North High Street",
+     "city": "West Chester",
+     "state": "PA",
+     "zip": "19380"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "producer",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0023",
+   "legal_name": "Allegheny Atlantic Insurance Company",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Allegheny Atlantic Insurance Company",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "mailing",
+     "street": "PO Box 2810",
+     "city": "Harrisburg",
+     "state": "PA",
+     "zip": "17105"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W16",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W5",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W19",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W11",
+     "ref": "carrier",
+     "role": "carrier"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0024",
+   "legal_name": "Brew City Insurance Partners",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Brew City Insurance Partners",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "producer",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0025",
+   "legal_name": "Prairie Shield Casualty Company",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Prairie Shield Casualty Company",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "mailing",
+     "street": "PO Box 1150",
+     "city": "Peoria",
+     "state": "IL",
+     "zip": "61601"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W22",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W7",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W17",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W20",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W10",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W15",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W18",
+     "ref": "carrier",
+     "role": "carrier"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0026",
+   "legal_name": "Catawba Valley Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Catawba Valley Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W16",
+     "ref": "producer",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0027",
+   "legal_name": "Hudson Ridge Builders, Inc.",
+   "entity_type": "corporation",
+   "fein": "19-5648665",
+   "names": [
+    {
+     "name": "Hudson Ridge Builders, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Hudson Ridge Builders",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "44 Mamaroneck Avenue, Suite 300",
+     "city": "White Plains",
+     "state": "NY",
+     "zip": "10601"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(914) 555-0171"
+  },
+  {
+   "party_id": "ORG-0028",
+   "legal_name": "Lakeview Electric Corp",
+   "entity_type": "corporation",
+   "fein": "13-6620418",
+   "names": [
+    {
+     "name": "Lakeview Electric Corp",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "220 Saw Mill River Road",
+     "city": "Yonkers",
+     "state": "NY",
+     "zip": "10701"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S01",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0029",
+   "legal_name": "Pinnacle Mechanical LLC",
+   "entity_type": "llc",
+   "fein": "82-4417093",
+   "names": [
+    {
+     "name": "Pinnacle Mechanical LLC",
+     "use": "legal"
+    },
+    {
+     "name": "PINNACLE MECHANICAL LLC",
+     "use": "as_printed"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "61 Lafayette Avenue",
+     "city": "White Plains",
+     "state": "NY",
+     "zip": "10603"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S02",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0030",
+   "legal_name": "Concord Masonry Inc",
+   "entity_type": "corporation",
+   "fein": "13-5508831",
+   "names": [
+    {
+     "name": "Concord Masonry Inc",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "9 Rockledge Road",
+     "city": "Hartsdale",
+     "state": "NY",
+     "zip": "10530"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S03",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0031",
+   "legal_name": "Westchester Drywall Systems LLC",
+   "entity_type": "llc",
+   "fein": "86-3092215",
+   "names": [
+    {
+     "name": "Westchester Drywall Systems LLC",
+     "use": "legal"
+    },
+    {
+     "name": "WESTCHESTER DRYWALL SYSTEMS LLC",
+     "use": "as_printed"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "17 Tarrytown Road",
+     "city": "Elmsford",
+     "state": "NY",
+     "zip": "10523"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S04",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0032",
+   "legal_name": "Northside Painting & Decorating LLC",
+   "entity_type": "llc",
+   "fein": "85-1170642",
+   "names": [
+    {
+     "name": "Northside Painting & Decorating LLC",
+     "use": "legal"
+    },
+    {
+     "name": "NORTHSIDE PAINTING & DECORATING LLC",
+     "use": "as_printed"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1180 Central Park Avenue",
+     "city": "Scarsdale",
+     "state": "NY",
+     "zip": "10583"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S05",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0033",
+   "legal_name": "Northside Painting Corp.",
+   "entity_type": "corporation",
+   "fein": null,
+   "names": [
+    {
+     "name": "Northside Painting Corp.",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "300 Central Park Avenue",
+     "city": "Scarsdale",
+     "state": "NY",
+     "zip": "10583"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S05.certificate",
+     "role": "named_on_certificate"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0034",
+   "legal_name": "Rye Glass & Door Co",
+   "entity_type": "corporation",
+   "fein": "13-2287760",
+   "names": [
+    {
+     "name": "Rye Glass & Door Co",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "41 Purchase Street",
+     "city": "Rye",
+     "state": "NY",
+     "zip": "10580"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S06",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0035",
+   "legal_name": "Delta Line Freight, Inc.",
+   "entity_type": "corporation",
+   "fein": "28-1218490",
+   "names": [
+    {
+     "name": "Delta Line Freight, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Delta Line Freight",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2100 Highway 45 North",
+     "city": "Columbus",
+     "state": "MS",
+     "zip": "39705"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(662) 555-0188"
+  },
+  {
+   "party_id": "ORG-0036",
+   "legal_name": "Fenway Comfort Systems, Inc.",
+   "entity_type": "corporation",
+   "fein": "70-2484505",
+   "names": [
+    {
+     "name": "Fenway Comfort Systems, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Fenway Comfort Systems",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "88 Dorchester Avenue",
+     "city": "Boston",
+     "state": "MA",
+     "zip": "02127"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(617) 555-0129"
+  },
+  {
+   "party_id": "ORG-0037",
+   "legal_name": "Bay State Sheet Metal Inc.",
+   "entity_type": "corporation",
+   "fein": "04-3318842",
+   "names": [
+    {
+     "name": "Bay State Sheet Metal Inc.",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "410 Waverly Oaks Road",
+     "city": "Waltham",
+     "state": "MA",
+     "zip": "02452"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "S01",
+     "role": "subcontractor"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0038",
+   "legal_name": "Lone Star Clean Team LLC",
+   "entity_type": "llc",
+   "fein": "97-8095345",
+   "names": [
+    {
+     "name": "Lone Star Clean Team LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Lone Star Clean Team",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "9550 Westheimer Road, Suite 210",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77063"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(713) 555-0152"
+  },
+  {
+   "party_id": "ORG-0039",
+   "legal_name": "Tarrytown Brokerage Group",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Tarrytown Brokerage Group",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "15 Main Street",
+     "city": "Tarrytown",
+     "state": "NY",
+     "zip": "10591"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0040",
+   "legal_name": "Central Westchester Agency",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Central Westchester Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "88 Garth Road",
+     "city": "Scarsdale",
+     "state": "NY",
+     "zip": "10583"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0041",
+   "legal_name": "Empire Casualty Insurance Company",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Empire Casualty Insurance Company",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "insurer",
+     "role": "insurer"
+    },
+    {
+     "case": "W5",
+     "ref": "S04.insurer",
+     "role": "subcontractor_insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0042",
+   "legal_name": "Hudson Valley Mutual",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Hudson Valley Mutual",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "insurer",
+     "role": "insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0043",
+   "legal_name": "Golden Triangle Insurance Agency",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Golden Triangle Insurance Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0044",
+   "legal_name": "Harborside Insurance Brokers",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Harborside Insurance Brokers",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1 Federal Street",
+     "city": "Boston",
+     "state": "MA",
+     "zip": "02110"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0045",
+   "legal_name": "Commonwealth Mutual Casualty",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Commonwealth Mutual Casualty",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "insurer",
+     "role": "insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0046",
+   "legal_name": "Patriot Workers Indemnity",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Patriot Workers Indemnity",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "insurer",
+     "role": "insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0047",
+   "legal_name": "Charles River Mechanical Supply Co.",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Charles River Mechanical Supply Co.",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "supplier",
+     "role": "supplier"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0048",
+   "legal_name": "Bayou Business Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Bayou Business Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0049",
+   "legal_name": "Hearthside Bakery LLC",
+   "entity_type": "llc",
+   "fein": "08-5037110",
+   "names": [
+    {
+     "name": "Hearthside Bakery LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Hearthside Bakery",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "118 North Kirkwood Road",
+     "city": "Kirkwood",
+     "state": "MO",
+     "zip": "63122"
+    },
+    {
+     "use": "abbreviated",
+     "street": "118 N. Kirkwood Rd",
+     "city": "Kirkwood",
+     "state": "MO",
+     "zip": "63122",
+     "note": "The same address as printed on the insured's self-audit form"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W7",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(314) 555-0141"
+  },
+  {
+   "party_id": "ORG-0050",
+   "legal_name": "Cactus Corner Market, Inc.",
+   "entity_type": "corporation",
+   "fein": "96-1521321",
+   "names": [
+    {
+     "name": "Cactus Corner Market, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Cactus Corner Market",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2731 East Main Street",
+     "city": "Mesa",
+     "state": "AZ",
+     "zip": "85213"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W8",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "registry": {
+    "status": "administratively dissolved",
+    "formed": "2016-04-11",
+    "dissolved": "2025-11-30"
+   },
+   "phone": "(480) 555-0153"
+  },
+  {
+   "party_id": "ORG-0051",
+   "legal_name": "Great Lakes Lawn & Landscape LLC",
+   "entity_type": "llc",
+   "fein": "28-6291752",
+   "names": [
+    {
+     "name": "Great Lakes Lawn & Landscape LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Great Lakes Lawn & Landscape",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "4180 Plainfield Avenue NE",
+     "city": "Grand Rapids",
+     "state": "MI",
+     "zip": "49525"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W17",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(616) 555-0136"
+  },
+  {
+   "party_id": "ORG-0052",
+   "legal_name": "Hoosier Grill Group LLC",
+   "entity_type": "llc",
+   "fein": "19-3827630",
+   "names": [
+    {
+     "name": "Hoosier Grill Group LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Hoosier Grill",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1102 East Washington Street",
+     "city": "Indianapolis",
+     "state": "IN",
+     "zip": "46202"
+    },
+    {
+     "use": "location",
+     "street": "11650 Olio Road",
+     "city": "Fishers",
+     "state": "IN",
+     "zip": "46037"
+    },
+    {
+     "use": "location",
+     "street": "830 East Carmel Drive",
+     "city": "Carmel",
+     "state": "IN",
+     "zip": "46032"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W20",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(317) 555-0177"
+  },
+  {
+   "party_id": "ORG-0053",
+   "legal_name": "Desert Sun Logistics LLC",
+   "entity_type": "llc",
+   "fein": "69-4109709",
+   "names": [
+    {
+     "name": "Desert Sun Logistics LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Desert Sun Logistics",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "4420 West Buckeye Road",
+     "city": "Phoenix",
+     "state": "AZ",
+     "zip": "85043"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(602) 555-0136"
+  },
+  {
+   "party_id": "ORG-0054",
+   "legal_name": "Saguaro HR Partners, Inc.",
+   "entity_type": "corporation",
+   "fein": null,
+   "names": [
+    {
+     "name": "Saguaro HR Partners, Inc.",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2800 North Central Avenue, Suite 1400",
+     "city": "Phoenix",
+     "state": "AZ",
+     "zip": "85004"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "L01",
+     "role": "staffing_firm"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0055",
+   "legal_name": "Gateway Business Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Gateway Business Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W7",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0056",
+   "legal_name": "Sonoran Desert Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Sonoran Desert Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W8",
+     "ref": "agent",
+     "role": "agent"
+    },
+    {
+     "case": "W23",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0057",
+   "legal_name": "Pacific Crest Indemnity Company",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Pacific Crest Indemnity Company",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "mailing",
+     "street": "PO Box 60418",
+     "city": "Sacramento",
+     "state": "CA",
+     "zip": "95860"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W8",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W23",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W4",
+     "ref": "carrier",
+     "role": "carrier"
+    },
+    {
+     "case": "W21",
+     "ref": "carrier",
+     "role": "carrier"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0058",
+   "legal_name": "Grand Valley Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Grand Valley Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W17",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0059",
+   "legal_name": "Lakeshore Payroll Co",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Lakeshore Payroll Co",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W17",
+     "ref": "service_provider",
+     "role": "service_provider"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0060",
+   "legal_name": "Crossroads Insurance Group",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Crossroads Insurance Group",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W20",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0061",
+   "legal_name": "Cactus Corner Grocery LLC",
+   "entity_type": "llc",
+   "fein": "89-6604183",
+   "names": [
+    {
+     "name": "Cactus Corner Grocery LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Cactus Corner Grocery",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2731 East Main Street",
+     "city": "Mesa",
+     "state": "AZ",
+     "zip": "85213"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W24",
+     "ref": "E1",
+     "role": "applicant"
+    }
+   ],
+   "send_to_matching": true,
+   "registry": {
+    "status": "active",
+    "formed": "2025-08-20"
+   },
+   "note": "New business application, no audit. Applies for a policy effective 2026-01-01"
+  },
+  {
+   "party_id": "ORG-0062",
+   "legal_name": "Bright Circuit Electric, Inc.",
+   "entity_type": "corporation",
+   "fein": "97-8316731",
+   "names": [
+    {
+     "name": "Bright Circuit Electric, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Bright Circuit Electric",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1880 Lundy Avenue, Suite 120",
+     "city": "San Jose",
+     "state": "CA",
+     "zip": "95131"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(408) 555-0116"
+  },
+  {
+   "party_id": "ORG-0063",
+   "legal_name": "Commonwealth Office Solutions, Inc.",
+   "entity_type": "corporation",
+   "fein": "78-8167589",
+   "names": [
+    {
+     "name": "Commonwealth Office Solutions, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Commonwealth Office Solutions",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "901 East Byrd Street, Suite 1100",
+     "city": "Richmond",
+     "state": "VA",
+     "zip": "23219"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W9",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(804) 555-0178"
+  },
+  {
+   "party_id": "ORG-0064",
+   "legal_name": "Prairie Ridge Precision LLC",
+   "entity_type": "llc",
+   "fein": "69-1143552",
+   "names": [
+    {
+     "name": "Prairie Ridge Precision LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Prairie Ridge Precision",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "4120 Kishwaukee Street",
+     "city": "Rockford",
+     "state": "IL",
+     "zip": "61109"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(815) 555-0167"
+  },
+  {
+   "party_id": "ORG-0065",
+   "legal_name": "Raritan Marine Construction, Inc.",
+   "entity_type": "corporation",
+   "fein": "18-1388593",
+   "names": [
+    {
+     "name": "Raritan Marine Construction, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Raritan Marine Construction",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "550 Front Street",
+     "city": "Perth Amboy",
+     "state": "NJ",
+     "zip": "08861"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W11",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(732) 555-0118"
+  },
+  {
+   "party_id": "ORG-0066",
+   "legal_name": "Sawgrass Framing Corp.",
+   "entity_type": "corporation",
+   "fein": "69-7532751",
+   "names": [
+    {
+     "name": "Sawgrass Framing Corp.",
+     "use": "legal"
+    },
+    {
+     "name": "Sawgrass Framing",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "16290 Pine Ridge Road, Unit 4",
+     "city": "Fort Myers",
+     "state": "FL",
+     "zip": "33908"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W12",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(239) 555-0183"
+  },
+  {
+   "party_id": "ORG-0067",
+   "legal_name": "Peach Belt Supply Co.",
+   "entity_type": "corporation",
+   "fein": "17-4676951",
+   "names": [
+    {
+     "name": "Peach Belt Supply Co.",
+     "use": "legal"
+    },
+    {
+     "name": "Peach Belt Supply",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "3110 Washington Road",
+     "city": "Augusta",
+     "state": "GA",
+     "zip": "30907"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W14",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(706) 555-0113"
+  },
+  {
+   "party_id": "ORG-0068",
+   "legal_name": "Gulf Plains Distribution, Inc.",
+   "entity_type": "corporation",
+   "fein": "29-4488113",
+   "names": [
+    {
+     "name": "Gulf Plains Distribution, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Gulf Plains Distribution",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "7800 Mansfield Road",
+     "city": "Shreveport",
+     "state": "LA",
+     "zip": "71108"
+    },
+    {
+     "use": "location",
+     "street": "4100 Summerhill Road",
+     "city": "Texarkana",
+     "state": "TX",
+     "zip": "75503"
+    },
+    {
+     "use": "location",
+     "street": "1800 Veterans Boulevard",
+     "city": "Ardmore",
+     "state": "OK",
+     "zip": "73401"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W15",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(318) 555-0176"
+  },
+  {
+   "party_id": "ORG-0069",
+   "legal_name": "Northstar Ledger Software, Inc.",
+   "entity_type": "corporation",
+   "fein": "49-4583274",
+   "names": [
+    {
+     "name": "Northstar Ledger Software, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Northstar Ledger",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "250 Marquette Avenue South, Suite 900",
+     "city": "Minneapolis",
+     "state": "MN",
+     "zip": "55401"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W18",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(612) 555-0144"
+  },
+  {
+   "party_id": "ORG-0070",
+   "legal_name": "Cascade Ridge Builders, Inc.",
+   "entity_type": "corporation",
+   "fein": "78-7885099",
+   "names": [
+    {
+     "name": "Cascade Ridge Builders, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Cascade Ridge Builders",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "7420 SE Foster Road",
+     "city": "Portland",
+     "state": "OR",
+     "zip": "97206"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W21",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(503) 555-0195"
+  },
+  {
+   "party_id": "ORG-0071",
+   "legal_name": "Lakefront Staffing Solutions, Inc.",
+   "entity_type": "corporation",
+   "fein": null,
+   "names": [
+    {
+     "name": "Lakefront Staffing Solutions, Inc.",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1 North Wacker Drive, Suite 900",
+     "city": "Chicago",
+     "state": "IL",
+     "zip": "60606"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "L01",
+     "role": "staffing_firm"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0072",
+   "legal_name": "Santa Clara Valley Insurance Services",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Santa Clara Valley Insurance Services",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0073",
+   "legal_name": "Valley Payroll Co",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Valley Payroll Co",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "service_provider",
+     "role": "service_provider"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0074",
+   "legal_name": "Capital City Insurance Group",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Capital City Insurance Group",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W9",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0075",
+   "legal_name": "Northern Illinois Insurance Agency",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Northern Illinois Insurance Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0076",
+   "legal_name": "Lakeshore Risk Partners",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Lakeshore Risk Partners",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "200 West Madison Street",
+     "city": "Chicago",
+     "state": "IL",
+     "zip": "60606"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0077",
+   "legal_name": "Midwest Workers Indemnity Company",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Midwest Workers Indemnity Company",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "insurer",
+     "role": "insurer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0078",
+   "legal_name": "Raritan Bay Insurance Agency",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Raritan Bay Insurance Agency",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W11",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0079",
+   "legal_name": "Caloosahatchee Insurance Group",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Caloosahatchee Insurance Group",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W12",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0080",
+   "legal_name": "Augusta Business Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Augusta Business Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W14",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0081",
+   "legal_name": "Ark-La-Tex Commercial Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Ark-La-Tex Commercial Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W15",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0082",
+   "legal_name": "North Star Business Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "North Star Business Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W18",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0083",
+   "legal_name": "Columbia Gorge Insurance",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Columbia Gorge Insurance",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W21",
+     "ref": "agent",
+     "role": "agent"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0084",
+   "legal_name": "Borough Court Properties LP",
+   "entity_type": "partnership",
+   "fein": null,
+   "names": [
+    {
+     "name": "Borough Court Properties LP",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "120 North Church Street",
+     "city": "West Chester",
+     "state": "PA",
+     "zip": "19380"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "landlord",
+     "role": "landlord"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0085",
+   "legal_name": "Chesterbrook Payroll Services",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "Chesterbrook Payroll Services",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "payroll_service",
+     "role": "service_provider"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0086",
+   "legal_name": "Copper Kettle West Chester, Inc.",
+   "entity_type": "corporation",
+   "fein": "17-5530286",
+   "phone": "(610) 555-0142",
+   "names": [
+    {
+     "name": "Copper Kettle West Chester, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "The Copper Kettle",
+     "use": "trade"
+    },
+    {
+     "name": "Copper Kettle W Chester Inc",
+     "use": "planted_variant",
+     "case": "W3",
+     "defect": "DQ2"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "18 West Gay Street",
+     "city": "West Chester",
+     "state": "PA",
+     "zip": "19380"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0087",
+   "legal_name": "South Bay Electrical Apprenticeship Committee",
+   "entity_type": null,
+   "fein": null,
+   "names": [
+    {
+     "name": "South Bay Electrical Apprenticeship Committee",
+     "use": "legal"
+    }
+   ],
+   "addresses": [],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "apprenticeship_sponsor",
+     "role": "program_sponsor"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0088",
+   "legal_name": "Riverfront Tower Associates LP",
+   "entity_type": "partnership",
+   "fein": null,
+   "names": [
+    {
+     "name": "Riverfront Tower Associates LP",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1021 East Cary Street, Suite 400",
+     "city": "Richmond",
+     "state": "VA",
+     "zip": "23219"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W9",
+     "ref": "landlord",
+     "role": "landlord"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "ORG-0089",
+   "legal_name": "Arthur Kill Towing Co.",
+   "entity_type": "corporation",
+   "fein": null,
+   "names": [
+    {
+     "name": "Arthur Kill Towing Co.",
+     "use": "legal"
+    },
+    {
+     "name": "Arthur Kill Towing",
+     "use": "as_printed"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "location",
+     "street": null,
+     "city": "Linden",
+     "state": "NJ",
+     "zip": null
+    }
+   ],
+   "cases": [
+    {
+     "case": "W11",
+     "ref": "customer",
+     "role": "customer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0090",
+   "legal_name": "Carolina Home Centers, Inc.",
+   "entity_type": "corporation",
+   "fein": null,
+   "names": [
+    {
+     "name": "Carolina Home Centers, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Carolina Home Centers",
+     "use": "as_printed"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2200 Westinghouse Boulevard",
+     "city": "Charlotte",
+     "state": "NC",
+     "zip": "28273"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W14",
+     "ref": "customer",
+     "role": "customer"
+    }
+   ],
+   "send_to_matching": false
+  }
+ ],
+ "people": [
+  {
+   "party_id": "PER-0001",
+   "name": "Daniel Kessler",
+   "names": [
+    {
+     "name": "Daniel Kessler",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "3001",
+     "role": "officer"
+    },
+    {
+     "case": "W14",
+     "ref": "owner",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Added as an officer record in W14: President of Peach Belt Supply Co."
+  },
+  {
+   "party_id": "PER-0002",
+   "name": "Luis Ortega",
+   "tin_last4": "1386",
+   "names": [
+    {
+     "name": "Luis Ortega",
+     "use": "legal"
+    },
+    {
+     "name": "LUIS ORTEGA",
+     "use": "as_printed"
+    },
+    {
+     "name": "Luis Ortega dba Ortega Brothers Roofing",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1180 Old Hwy 41 Lot 22",
+     "city": "Acworth",
+     "state": "GA",
+     "zip": "30101"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S02",
+     "role": "subcontractor_individual"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_printed": "938-41-1386"
+  },
+  {
+   "party_id": "PER-0003",
+   "name": "Tasha Greer",
+   "names": [
+    {
+     "name": "Tasha Greer",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "2002",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0004",
+   "name": "Marcus Delaney",
+   "names": [
+    {
+     "name": "Marcus Delaney",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W2",
+     "ref": "101",
+     "role": "officer"
+    },
+    {
+     "case": "W3",
+     "ref": "101",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0005",
+   "name": "Lena Ortiz",
+   "names": [
+    {
+     "name": "Lena Ortiz",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W2",
+     "ref": "102",
+     "role": "employee"
+    },
+    {
+     "case": "W3",
+     "ref": "102",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0006",
+   "name": "Robert Lindqvist",
+   "names": [
+    {
+     "name": "Robert Lindqvist",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "401",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0007",
+   "name": "Frances Lowe",
+   "names": [
+    {
+     "name": "Frances Lowe",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W16",
+     "ref": "signer",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Added as an officer record in W16: Chief Financial Officer of Blue Ridge Pantry Foods, Inc."
+  },
+  {
+   "party_id": "PER-0008",
+   "name": "Karen Vogel",
+   "names": [
+    {
+     "name": "Karen Vogel",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0009",
+   "name": "Laura Becker",
+   "names": [
+    {
+     "name": "Laura Becker",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0010",
+   "name": "Gregory Haines",
+   "names": [
+    {
+     "name": "Gregory Haines",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "signer",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Added as an officer record in W5: President of Hudson Ridge Builders, Inc."
+  },
+  {
+   "party_id": "PER-0011",
+   "name": "Paula Nicastro",
+   "names": [
+    {
+     "name": "Paula Nicastro",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0012",
+   "name": "Wade Pruitt",
+   "names": [
+    {
+     "name": "Wade Pruitt",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0013",
+   "name": "Brenda Coker",
+   "names": [
+    {
+     "name": "Brenda Coker",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0014",
+   "name": "Curtis Langley",
+   "names": [
+    {
+     "name": "Curtis Langley",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "P-LANGLEY",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "2210",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "412 Pine Bluff Rd",
+     "city": "Vernon",
+     "state": "AL",
+     "zip": "35592"
+    }
+   ],
+   "tin_printed": "970-40-2210"
+  },
+  {
+   "party_id": "PER-0015",
+   "name": "Jamal Whitfield",
+   "names": [
+    {
+     "name": "Jamal Whitfield",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "P-WHITFIELD",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "2247",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "88 County Road 21",
+     "city": "Aliceville",
+     "state": "AL",
+     "zip": "35442"
+    }
+   ],
+   "tin_printed": "971-41-2247"
+  },
+  {
+   "party_id": "PER-0016",
+   "name": "Ronnie Estes",
+   "names": [
+    {
+     "name": "Ronnie Estes",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "P-ESTES",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "2284",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1704 Lehmberg Rd",
+     "city": "Columbus",
+     "state": "MS",
+     "zip": "39702"
+    }
+   ],
+   "tin_printed": "972-42-2284"
+  },
+  {
+   "party_id": "PER-0017",
+   "name": "Marcus Odom",
+   "names": [
+    {
+     "name": "Marcus Odom",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W6",
+     "ref": "121",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0018",
+   "name": "Brendan Keane",
+   "names": [
+    {
+     "name": "Brendan Keane",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0019",
+   "name": "Maureen Walsh",
+   "names": [
+    {
+     "name": "Maureen Walsh",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0020",
+   "name": "Patricia Lowell",
+   "names": [
+    {
+     "name": "Patricia Lowell",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "signer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0021",
+   "name": "Reggie Tolliver",
+   "names": [
+    {
+     "name": "Reggie Tolliver",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "201",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false,
+   "change": "Renamed from Marcus Odom, who is a W6 driver"
+  },
+  {
+   "party_id": "PER-0022",
+   "name": "Yolanda Villegas",
+   "names": [
+    {
+     "name": "Yolanda Villegas",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "owner",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "status": "agreed",
+   "change": "New officer record in W22: Managing Member of Lone Star Clean Team LLC"
+  },
+  {
+   "party_id": "PER-0023",
+   "name": "Ana Lucia Paredes",
+   "names": [
+    {
+     "name": "Ana Lucia Paredes",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P01",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3310",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1200 Gessner Rd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77030"
+    }
+   ],
+   "tin_printed": "971-40-3310"
+  },
+  {
+   "party_id": "PER-0024",
+   "name": "Blanca Ortiz",
+   "names": [
+    {
+     "name": "Blanca Ortiz",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P02",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3351",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1237 Bellaire Blvd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77031"
+    }
+   ],
+   "tin_printed": "972-41-3351"
+  },
+  {
+   "party_id": "PER-0025",
+   "name": "Carmen Solis",
+   "names": [
+    {
+     "name": "Carmen Solis",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P03",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3392",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1274 Fondren Rd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77032"
+    }
+   ],
+   "tin_printed": "973-42-3392"
+  },
+  {
+   "party_id": "PER-0026",
+   "name": "Delia Castaneda",
+   "names": [
+    {
+     "name": "Delia Castaneda",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P04",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3433",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1311 Hillcroft Ave",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77033"
+    }
+   ],
+   "tin_printed": "974-43-3433"
+  },
+  {
+   "party_id": "PER-0027",
+   "name": "Esperanza Rios",
+   "names": [
+    {
+     "name": "Esperanza Rios",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P05",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3474",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1348 Beechnut St",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77034"
+    }
+   ],
+   "tin_printed": "975-44-3474"
+  },
+  {
+   "party_id": "PER-0028",
+   "name": "Fabiola Marin",
+   "names": [
+    {
+     "name": "Fabiola Marin",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P06",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3515",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1385 Wilcrest Dr",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77035"
+    }
+   ],
+   "tin_printed": "976-45-3515"
+  },
+  {
+   "party_id": "PER-0029",
+   "name": "Gloria Benavides",
+   "names": [
+    {
+     "name": "Gloria Benavides",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P07",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3556",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1422 Kirkwood Rd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77036"
+    }
+   ],
+   "tin_printed": "977-46-3556"
+  },
+  {
+   "party_id": "PER-0030",
+   "name": "Hilda Zamora",
+   "names": [
+    {
+     "name": "Hilda Zamora",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W22",
+     "ref": "P08",
+     "role": "payee_1099"
+    }
+   ],
+   "send_to_matching": true,
+   "tin_last4": "3597",
+   "addresses": [
+    {
+     "use": "street",
+     "street": "1459 Bissonnet St",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77037"
+    }
+   ],
+   "tin_printed": "978-47-3597"
+  },
+  {
+   "party_id": "PER-0031",
+   "name": "Claire Mondale",
+   "names": [
+    {
+     "name": "Claire Mondale",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W7",
+     "ref": "signer",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Added as an officer record in W7: Owner and sole member of Hearthside Bakery LLC"
+  },
+  {
+   "party_id": "PER-0032",
+   "name": "Rafael Ochoa",
+   "names": [
+    {
+     "name": "Rafael Ochoa",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W8",
+     "ref": "signer",
+     "role": "officer"
+    },
+    {
+     "case": "W24",
+     "ref": "applicant_officer",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Added as an officer record in W8: President of Cactus Corner Market, Inc."
+  },
+  {
+   "party_id": "PER-0033",
+   "name": "Hector Aguilar",
+   "names": [
+    {
+     "name": "Hector Aguilar",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W8",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0034",
+   "name": "Doug Brinks",
+   "names": [
+    {
+     "name": "Doug Brinks",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W17",
+     "ref": "signer",
+     "role": "owner_not_in_officer_records",
+     "note": "Signs the 941s as Member, but has no officer record, so the payload and the matching request leave him out. The matching service finds his ownership in the registry",
+     "in_officer_records": false
+    }
+   ],
+   "send_to_matching": true,
+   "test": "Owner left out of the officer records. The registry shows him as member. The request does not send him, and the response finds him"
+  },
+  {
+   "party_id": "PER-0035",
+   "name": "Tammy Vos",
+   "names": [
+    {
+     "name": "Tammy Vos",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W17",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0036",
+   "name": "Lori Kemper",
+   "names": [
+    {
+     "name": "Lori Kemper",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W20",
+     "ref": "401",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0037",
+   "name": "Dale Whitacre",
+   "names": [
+    {
+     "name": "Dale Whitacre",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W20",
+     "ref": "owner",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "status": "agreed",
+   "change": "New officer record in W20: Managing Member of Hoosier Grill Group LLC"
+  },
+  {
+   "party_id": "PER-0038",
+   "name": "Janet Cordova",
+   "names": [
+    {
+     "name": "Janet Cordova",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "signer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0039",
+   "name": "Victor Arellano",
+   "names": [
+    {
+     "name": "Victor Arellano",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "owner",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "status": "agreed",
+   "change": "New officer record in W23: Managing Member of Desert Sun Logistics LLC"
+  },
+  {
+   "party_id": "PER-0040",
+   "name": "Nadia Quintero",
+   "names": [
+    {
+     "name": "Nadia Quintero",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "101",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false,
+   "change": "Renamed from Tasha Greer, who is a W1 employee"
+  },
+  {
+   "party_id": "PER-0041",
+   "name": "Ramon Velasco",
+   "names": [
+    {
+     "name": "Ramon Velasco",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "3001",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0042",
+   "name": "Gloria Esparza",
+   "names": [
+    {
+     "name": "Gloria Esparza",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0043",
+   "name": "Stephanie Moreau",
+   "names": [
+    {
+     "name": "Stephanie Moreau",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W9",
+     "ref": "401",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0044",
+   "name": "Allison Whitaker",
+   "names": [
+    {
+     "name": "Allison Whitaker",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W9",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0045",
+   "name": "Victor Sandoval",
+   "names": [
+    {
+     "name": "Victor Sandoval",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "401",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0046",
+   "name": "Donna Pruitt",
+   "names": [
+    {
+     "name": "Donna Pruitt",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0047",
+   "name": "Frank Raritano",
+   "names": [
+    {
+     "name": "Frank Raritano",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W11",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0048",
+   "name": "Gina Caruso",
+   "names": [
+    {
+     "name": "Gina Caruso",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W11",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0049",
+   "name": "Carl Jensen",
+   "names": [
+    {
+     "name": "Carl Jensen",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W12",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0050",
+   "name": "Lisa Montoya",
+   "names": [
+    {
+     "name": "Lisa Montoya",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W12",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0051",
+   "name": "Ray Delgado",
+   "names": [
+    {
+     "name": "Ray Delgado",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W12",
+     "ref": "302",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0052",
+   "name": "Paul Doucet",
+   "names": [
+    {
+     "name": "Paul Doucet",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W15",
+     "ref": "LA11",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0053",
+   "name": "Rachel Cormier",
+   "names": [
+    {
+     "name": "Rachel Cormier",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W15",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0054",
+   "name": "Ingrid Solberg",
+   "names": [
+    {
+     "name": "Ingrid Solberg",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W18",
+     "ref": "401",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0055",
+   "name": "Holly Peterson",
+   "names": [
+    {
+     "name": "Holly Peterson",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W18",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0056",
+   "name": "Dean Kowalski",
+   "names": [
+    {
+     "name": "Dean Kowalski",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W21",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0057",
+   "name": "Kim Halverson",
+   "names": [
+    {
+     "name": "Kim Halverson",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W21",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0058",
+   "name": "Dwight Coleman",
+   "names": [
+    {
+     "name": "Dwight Coleman",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W14",
+     "ref": "signer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0059",
+   "name": "Sherry Pope",
+   "names": [
+    {
+     "name": "Sherry Pope",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W14",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0060",
+   "name": "Gary Teague",
+   "names": [
+    {
+     "name": "Gary Teague",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S01.officer",
+     "role": "subcontractor_officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0061",
+   "name": "Wes Albright",
+   "names": [
+    {
+     "name": "Wes Albright",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W1",
+     "ref": "S04.officer",
+     "role": "subcontractor_officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0062",
+   "name": "Helen Ashbury",
+   "names": [
+    {
+     "name": "Helen Ashbury",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "landlord_partner",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0063",
+   "name": "Dana Prescott",
+   "names": [
+    {
+     "name": "Dana Prescott",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W3",
+     "ref": "payroll_contact",
+     "role": "service_provider_staff"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0064",
+   "name": "Megan Calloway",
+   "names": [
+    {
+     "name": "Megan Calloway",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S04.office",
+     "role": "subcontractor_staff"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0065",
+   "name": "Ruth Delaney",
+   "names": [
+    {
+     "name": "Ruth Delaney",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W2",
+     "ref": "secretary",
+     "role": "officer"
+    },
+    {
+     "case": "W3",
+     "ref": "secretary",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0066",
+   "name": "Lucia Velasco",
+   "names": [
+    {
+     "name": "Lucia Velasco",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W4",
+     "ref": "secretary",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0067",
+   "name": "Kevin Dwyer",
+   "names": [
+    {
+     "name": "Kevin Dwyer",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W5",
+     "ref": "S04.officer",
+     "role": "subcontractor_officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0068",
+   "name": "Andre Fontaine",
+   "names": [
+    {
+     "name": "Andre Fontaine",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "staffing_firm_staff",
+     "role": "staffing_firm_staff"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0069",
+   "name": "Dwight Mercado",
+   "names": [
+    {
+     "name": "Dwight Mercado",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "leased_worker",
+     "role": "leased_worker"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0070",
+   "name": "Scott Bramwell",
+   "names": [
+    {
+     "name": "Scott Bramwell",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "leased_worker",
+     "role": "leased_worker"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0071",
+   "name": "Luis Cardenas",
+   "names": [
+    {
+     "name": "Luis Cardenas",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "leased_worker",
+     "role": "leased_worker"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0072",
+   "name": "Malik Duncan",
+   "names": [
+    {
+     "name": "Malik Duncan",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "leased_worker",
+     "role": "leased_worker"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0073",
+   "name": "Pavel Hruby",
+   "names": [
+    {
+     "name": "Pavel Hruby",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "leased_worker",
+     "role": "leased_worker"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0074",
+   "name": "Terrence Quill",
+   "names": [
+    {
+     "name": "Terrence Quill",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "leased_worker",
+     "role": "leased_worker"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0075",
+   "name": "Meredith Kane",
+   "names": [
+    {
+     "name": "Meredith Kane",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W10",
+     "ref": "L01.officer",
+     "role": "staffing_firm_officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0076",
+   "name": "Celia Whitmore",
+   "names": [
+    {
+     "name": "Celia Whitmore",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W14",
+     "ref": "customer.officer",
+     "role": "customer_officer"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0077",
+   "name": "Paul Riordan",
+   "names": [
+    {
+     "name": "Paul Riordan",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W19",
+     "ref": "S01.officer",
+     "role": "subcontractor_officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0078",
+   "name": "Joanna Pemberton",
+   "names": [
+    {
+     "name": "Joanna Pemberton",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "L01.staff",
+     "role": "staffing_firm_staff"
+    }
+   ],
+   "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0079",
+   "name": "Victor Salas",
+   "names": [
+    {
+     "name": "Victor Salas",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W23",
+     "ref": "L01.officer",
+     "role": "staffing_firm_officer"
+    }
+   ],
+   "send_to_matching": true
+  }
+ ],
+ "links": [
+  {
+   "from": "PER-0001",
+   "to": "ORG-0001",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0001",
+   "to": "ORG-0005",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records_and_public_registry",
+   "evidence": "W1 office lease, signed by Daniel Kessler for both parties"
+  },
+  {
+   "from": "ORG-0005",
+   "to": "ORG-0001",
+   "type": "same_address",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0002",
+   "to": "ORG-0004",
+   "type": "unknown",
+   "visible_in": "neither",
+   "test": "ambiguous candidate on name similarity"
+  },
+  {
+   "from": "PER-0004",
+   "to": "ORG-0015",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0004",
+   "to": "ORG-0016",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0006",
+   "to": "ORG-0017",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0006",
+   "to": "ORG-0018",
+   "type": "officer_of",
+   "title": "Manager",
+   "from_date": "2025-03-03",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0017",
+   "to": "ORG-0018",
+   "type": "owner_of",
+   "from_date": "2025-03-03",
+   "visible_in": "audit_records_and_public_registry"
+  },
+  {
+   "from": "ORG-0018",
+   "to": "ORG-0017",
+   "type": "added_by_endorsement",
+   "from_date": "2025-05-01",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0007",
+   "to": "ORG-0019",
+   "type": "officer_of",
+   "title": "Chief Financial Officer",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0007",
+   "to": "ORG-0020",
+   "type": "officer_of",
+   "title": "Manager",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0019",
+   "to": "ORG-0020",
+   "type": "owner_of",
+   "visible_in": "public_registry"
+  },
+  {
+   "from": "ORG-0019",
+   "to": "ORG-0003",
+   "type": "none",
+   "visible_in": "neither",
+   "test": "negative: Blue Ridge Pantry (NC) and Blue Ridge Sheet Metal (GA) share words only"
+  },
+  {
+   "from": "PER-0010",
+   "to": "ORG-0027",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0010",
+   "to": "ORG-0029",
+   "type": "owner_of",
+   "title": "Managing Member",
+   "visible_in": "public_registry",
+   "status": "agreed",
+   "test": "hidden subsidiary: the contractor's president owns a subcontractor"
+  },
+  {
+   "from": "ORG-0033",
+   "to": "ORG-0032",
+   "type": "none",
+   "visible_in": "public_registry",
+   "status": "agreed",
+   "test": "negative: similar name on the same street, different owners in the registry"
+  },
+  {
+   "from": "PER-0012",
+   "to": "ORG-0035",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0018",
+   "to": "ORG-0036",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0022",
+   "to": "ORG-0038",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records",
+   "status": "agreed"
+  },
+  {
+   "from": "ORG-0028",
+   "to": "ORG-0027",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0029",
+   "to": "ORG-0027",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0030",
+   "to": "ORG-0027",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0031",
+   "to": "ORG-0027",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0032",
+   "to": "ORG-0027",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0034",
+   "to": "ORG-0027",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0037",
+   "to": "ORG-0036",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0014",
+   "to": "ORG-0035",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0015",
+   "to": "ORG-0035",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0016",
+   "to": "ORG-0035",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0023",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0024",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0025",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0026",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0027",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0028",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0029",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0030",
+   "to": "ORG-0038",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0031",
+   "to": "ORG-0049",
+   "type": "owner_of",
+   "title": "Owner",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0032",
+   "to": "ORG-0050",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0034",
+   "to": "ORG-0051",
+   "type": "officer_of",
+   "title": "Member",
+   "visible_in": "public_registry",
+   "test": "Not sent in the request. Found by the service"
+  },
+  {
+   "from": "PER-0037",
+   "to": "ORG-0052",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records",
+   "status": "agreed"
+  },
+  {
+   "from": "PER-0039",
+   "to": "ORG-0053",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records",
+   "status": "agreed"
+  },
+  {
+   "from": "ORG-0054",
+   "to": "ORG-0053",
+   "type": "staffing_firm_for",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0059",
+   "to": "ORG-0017",
+   "type": "none",
+   "visible_in": "neither",
+   "test": "negative: Lakeshore Payroll Co and Lakeshore Industrial Products share one word"
+  },
+  {
+   "from": "PER-0032",
+   "to": "ORG-0061",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "application_and_public_registry"
+  },
+  {
+   "from": "ORG-0061",
+   "to": "ORG-0050",
+   "type": "same_address",
+   "visible_in": "application_and_policy_records"
+  },
+  {
+   "from": "PER-0041",
+   "to": "ORG-0062",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0043",
+   "to": "ORG-0063",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0045",
+   "to": "ORG-0064",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0047",
+   "to": "ORG-0065",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0049",
+   "to": "ORG-0066",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0051",
+   "to": "ORG-0066",
+   "type": "officer_of",
+   "title": "Vice President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0052",
+   "to": "ORG-0068",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0054",
+   "to": "ORG-0069",
+   "type": "officer_of",
+   "title": "Chief Executive Officer",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0056",
+   "to": "ORG-0070",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0071",
+   "to": "ORG-0064",
+   "type": "staffing_firm_for",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0001",
+   "to": "ORG-0067",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records",
+   "status": "agreed",
+   "test": "shared executive across two insureds of the same carrier: Daniel Kessler of W1 becomes the owner W14 lacks"
+  },
+  {
+   "from": "ORG-0067",
+   "to": "REG-0001",
+   "type": "none",
+   "visible_in": "public_registry",
+   "status": "agreed",
+   "test": "ambiguous: two registry companies with names close to Peach Belt Supply Co."
+  },
+  {
+   "from": "PER-0060",
+   "to": "ORG-0002",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0061",
+   "to": "ORG-0003",
+   "type": "officer_of",
+   "title": "Managing Member",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0002",
+   "to": "ORG-0001",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0003",
+   "to": "ORG-0001",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0002",
+   "to": "ORG-0001",
+   "type": "subcontractor_of",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0002",
+   "to": "ORG-0001",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0002",
+   "to": "ORG-0001",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0005",
+   "to": "ORG-0001",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0006",
+   "to": "ORG-0001",
+   "type": "paid_on_1099_by",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0062",
+   "to": "ORG-0084",
+   "type": "officer_of",
+   "title": "General Partner",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0084",
+   "to": "ORG-0086",
+   "type": "none",
+   "visible_in": "neither",
+   "test": "negative: the landlord of the West Chester restaurant has no link to the insured"
+  },
+  {
+   "from": "PER-0004",
+   "to": "ORG-0086",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0015",
+   "to": "ORG-0086",
+   "type": "owner_of",
+   "visible_in": "audit_records_and_public_registry",
+   "evidence": "The lease guaranty signed for the parent, and the president's address at the parent's office"
+  },
+  {
+   "from": "PER-0065",
+   "to": "ORG-0015",
+   "type": "officer_of",
+   "title": "Secretary",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0065",
+   "to": "ORG-0086",
+   "type": "officer_of",
+   "title": "Secretary",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0066",
+   "to": "ORG-0062",
+   "type": "officer_of",
+   "title": "Secretary",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0067",
+   "to": "ORG-0031",
+   "type": "officer_of",
+   "title": "Member",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0088",
+   "to": "ORG-0063",
+   "type": "none",
+   "visible_in": "neither",
+   "test": "negative: the office landlord has no link to the insured"
+  },
+  {
+   "from": "PER-0075",
+   "to": "ORG-0071",
+   "type": "officer_of",
+   "title": "Branch Manager",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0076",
+   "to": "ORG-0090",
+   "type": "officer_of",
+   "title": "Vice President, Logistics",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0077",
+   "to": "ORG-0037",
+   "type": "officer_of",
+   "title": "Treasurer",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0079",
+   "to": "ORG-0054",
+   "type": "officer_of",
+   "title": "Vice President, Sales",
+   "visible_in": "audit_records"
+  }
+ ],
+ "clusters": [
+  {
+   "cluster_id": "CL-0001",
+   "type": "family_business",
+   "members": [
+    "ORG-0001",
+    "ORG-0005",
+    "PER-0001"
+   ],
+   "effect": "note",
+   "why": "Shared managing member and shared building. The landlord is paid openly on 1099"
+  },
+  {
+   "cluster_id": "CL-0002",
+   "type": "family_business",
+   "members": [
+    "ORG-0015",
+    "ORG-0016",
+    "PER-0004"
+   ],
+   "effect": "note",
+   "why": "Common owner and shared name. The catering company is not on the policy, and the audit already holds its payroll under F11"
+  },
+  {
+   "cluster_id": "CL-0003",
+   "type": "holding_company",
+   "members": [
+    "ORG-0017",
+    "ORG-0018",
+    "PER-0006"
+   ],
+   "effect": "note",
+   "why": "Lakeshore bought Badger on 3 March 2025 and added it to the policy by endorsement"
+  },
+  {
+   "cluster_id": "CL-0004",
+   "type": "holding_company",
+   "members": [
+    "ORG-0019",
+    "ORG-0020",
+    "PER-0007"
+   ],
+   "effect": "note",
+   "why": "The retail company is owned by the food manufacturer. Both are named insureds"
+  },
+  {
+   "cluster_id": "CL-0005",
+   "type": "hidden_subsidiary",
+   "members": [
+    "ORG-0027",
+    "ORG-0029",
+    "PER-0010"
+   ],
+   "effect": "hold",
+   "status": "agreed",
+   "why": "The contractor's president is managing member of a subcontractor it pays"
+  },
+  {
+   "cluster_id": "CL-0006",
+   "type": "successor_company",
+   "members": [
+    "ORG-0050",
+    "ORG-0061",
+    "PER-0032"
+   ],
+   "effect": "refer_underwriting",
+   "why": "The predecessor was cancelled on 15 July 2025, sent no audit records and was dissolved on 30 November 2025. The successor, formed 20 August 2025 at the same address under the same officer, applies for a policy from 1 January 2026",
+   "chain": [
+    {
+     "party": "ORG-0050",
+     "event": "policy_cancelled",
+     "date": "2025-07-15"
+    },
+    {
+     "party": "ORG-0061",
+     "event": "formed",
+     "date": "2025-08-20"
+    },
+    {
+     "party": "ORG-0050",
+     "event": "dissolved",
+     "date": "2025-11-30"
+    }
+   ]
+  },
+  {
+   "cluster_id": "CL-0007",
+   "type": "successor_company",
+   "members": [
+    "ORG-0063",
+    "REG-0003",
+    "PER-0043"
+   ],
+   "effect": "hold",
+   "status": "agreed",
+   "why": "Stephanie Moreau formed Commonwealth Office Partners LLC on 15 October 2025, mid-term, at the insured's own suite. Nothing in the audit records mentions it",
+   "chain": [
+    {
+     "party": "ORG-0063",
+     "event": "insured_active",
+     "date": "2025-04-01"
+    },
+    {
+     "party": "REG-0003",
+     "event": "formed",
+     "date": "2025-10-15"
+    }
+   ]
+  },
+  {
+   "cluster_id": "CL-0008",
+   "type": "shared_executive",
+   "members": [
+    "ORG-0001",
+    "ORG-0067",
+    "PER-0001"
+   ],
+   "effect": "note",
+   "why": "Daniel Kessler leads two insureds of the same carrier in Georgia. Both are properly insured"
+  },
+  {
+   "cluster_id": "CL-0009",
+   "type": "holding_company",
+   "members": [
+    "ORG-0015",
+    "ORG-0086",
+    "PER-0004"
+   ],
+   "effect": "note",
+   "why": "The Nashville company owns the West Chester restaurant company. Marcus Delaney is president of both. Each company is insured under its own policy"
+  }
+ ],
+ "rebuild_changes": [
+  {
+   "case": "all",
+   "change": "The policy extract records cancellation, its date and who initiated it. It records every policy as not cancelled today, while W8's payload cites it for a cancellation"
+  }
+ ],
+ "registry_only": [
+  {
+   "party_id": "REG-0001",
+   "legal_name": "Peachbelt Supply, Inc.",
+   "state": "GA",
+   "city": "Macon",
+   "status": "active"
+  },
+  {
+   "party_id": "REG-0002",
+   "legal_name": "Peach Belt Supply Company of Augusta, LLC",
+   "state": "GA",
+   "city": "Augusta",
+   "status": "dissolved 2019"
+  },
+  {
+   "party_id": "REG-0003",
+   "legal_name": "Commonwealth Office Partners LLC",
+   "state": "VA",
+   "city": "Richmond",
+   "street": "901 East Byrd Street, Suite 1100",
+   "formed": "2025-10-15",
+   "officer": "Stephanie Moreau"
+  }
+ ]
+}

@@ -1,0 +1,549 @@
+{
+ "case": "W8",
+ "folder": "c08-cancelled-no-response",
+ "seed": 4808,
+ "carrier": "{{ORG-0057:legal_name}}",
+ "producer": "{{ORG-0056:legal_name}}",
+ "policy": {
+  "number": "WC-AZ-5520734",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "AZ",
+  "states_3a": [
+   "AZ"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.00",
+  "named_insureds": [
+   "E1"
+  ],
+  "cancellation": {
+   "date": "2025-07-15",
+   "initiated_by": "carrier"
+  },
+  "estimates": [
+   {
+    "state": "AZ",
+    "class_code": "8017",
+    "amount": "210000"
+   },
+   {
+    "state": "AZ",
+    "class_code": "8810",
+    "amount": "46000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "WC 00 04 24",
+    "title": "Audit Noncompliance Charge Endorsement",
+    "effective_date": "2025-01-01",
+    "change_type": "other",
+    "detail": "Audit noncompliance charge of two times the estimated annual premium"
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0050:legal_name}}",
+   "trade": "{{ORG-0050:names.1}}",
+   "address": "{{ORG-0050:street.street}}",
+   "city": "{{ORG-0050:street.csz}}",
+   "state": "AZ",
+   "ui_account": "1186524-0",
+   "area_code": 480,
+   "signer": "{{PER-0032:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0033:legal_name}}",
+   "ein": "{{ORG-0050:fein}}",
+   "phone": "{{ORG-0050:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "AZ",
+   "city": "Mesa"
+  }
+ ],
+ "state_forms": {
+  "AZ": {
+   "agency": "ARIZONA DEPARTMENT OF ECONOMIC SECURITY",
+   "title": "UNEMPLOYMENT TAX AND WAGE REPORT",
+   "taxable_wage_base": 8000,
+   "rate": 2.0
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Marisela Duarte",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": "2025-07-11",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "part_time": false,
+   "ssn": "934-49-2069"
+  },
+  {
+   "id": "101",
+   "name": "Trent Holloway",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": "2025-07-11",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "part_time": true,
+   "ssn": "982-49-2121"
+  },
+  {
+   "id": "102",
+   "name": "Ana Bustos",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": "2025-07-11",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "part_time": false,
+   "ssn": "976-48-8076"
+  },
+  {
+   "id": "103",
+   "name": "Kyle Sorensen",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": "2025-07-11",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "part_time": true,
+   "ssn": "979-47-1260"
+  },
+  {
+   "id": "104",
+   "name": "Deja Franklin",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 14.75,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Store Associate",
+   "hire": null,
+   "term": "2025-07-11",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "part_time": false,
+   "ssn": "914-41-1799"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0033:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 46000,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Bookkeeper",
+   "hire": null,
+   "term": "2025-07-11",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "992-47-6783"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2025-07-11"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-4410",
+  "operations_description": "Convenience and grocery store, one location.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0032:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0050:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {},
+ "audit": {
+  "audit_id": "AUD-2025-002217",
+  "engagement_id": "ENG-2025-001130",
+  "audit_type": "mail",
+  "completed_at": "2025-10-08T00:00:00Z",
+  "records_received_date": "2025-10-08",
+  "requested_date": "2025-08-05",
+  "response": "none",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2025-08-05",
+    "method": "mail"
+   },
+   {
+    "attempt_date": "2025-08-22",
+    "method": "phone"
+   },
+   {
+    "attempt_date": "2025-09-08",
+    "method": "mail"
+   }
+  ]
+ },
+ "operations_description": "Convenience and grocery store",
+ "operations_source": "canc",
+ "officer_source": "canc",
+ "self_audit_doc": "notes",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "anc",
+   "type": "text_document",
+   "file": "WC 00 04 24 Audit Noncompliance Charge Endorsement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY",
+     "WC 00 04 24   (Ed. 1-17)"
+    ],
+    "title": "AUDIT NONCOMPLIANCE CHARGE ENDORSEMENT",
+    "paragraphs": [
+     "Policy WC-AZ-5520734     Insured: {{ORG-0050:legal_name}}     Endorsement effective 01/01/2025",
+     "If you do not allow us to examine and audit all your records that relate to this policy, or do not provide audit information as requested, and we have made at least two documented attempts to obtain the records or information, we may apply an Audit Noncompliance Charge.",
+     [
+      "field",
+      "anc_multiple",
+      "Audit Noncompliance Charge: two times your estimated annual premium for this policy.",
+      "2"
+     ],
+     "If you later allow us to audit your records, we will compute the final premium on the audited exposure and remove the charge."
+    ]
+   },
+   "record_type": "endorsement"
+  },
+  {
+   "key": "canc",
+   "type": "text_document",
+   "file": "Notice of cancellation WC-AZ-5520734.pdf",
+   "content": {
+    "doc_type": "correspondence",
+    "letterhead": [
+     "{{ORG-0057:legal_name}}",
+     "Premium Audit  |  {{ORG-0057:mailing.street}}, {{ORG-0057:mailing.csz2}}"
+    ],
+    "title": "NOTICE OF CANCELLATION",
+    "paragraphs": [
+     "Date of notice: June 25, 2025",
+     "Named insured: {{ORG-0050:legal_name}}, {{ORG-0050:street.street}}, Mesa, AZ 85213",
+     "Policy: WC-AZ-5520734, workers compensation and employers liability",
+     [
+      "field",
+      "cancellation_date",
+      "Your policy is cancelled effective 12:01 a.m. on July 15, 2025.",
+      "2025-07-15"
+     ],
+     "Reason: nonpayment of premium.",
+     "A final audit of your payroll records is required. You will receive a request from our premium audit department."
+    ]
+   },
+   "record_type": "cancellation_notice"
+  },
+  {
+   "key": "req1",
+   "type": "correspondence",
+   "file": "Audit request 08-05-2025.pdf",
+   "lines": [
+    "{{ORG-0057:legal_name}}",
+    "Premium Audit  |  {{ORG-0057:mailing.street}}, {{ORG-0057:mailing.csz2}}",
+    "",
+    "August 5, 2025",
+    "",
+    "{{ORG-0050:legal_name}}",
+    "{{ORG-0050:street.street}}",
+    "{{ORG-0050:street.csz}}",
+    "",
+    "Re: Final audit, policy WC-AZ-5520734, 01/01/2025 to 07/15/2025 (cancelled)",
+    "Your policy requires a final audit. Please send the following within 30 days: Forms 941 for the first three quarters of 2025, Arizona unemployment tax and wage reports, your payroll register, and the enclosed payroll report form signed by an officer.",
+    "Your policy carries the Audit Noncompliance Charge Endorsement (WC 00 04 24). If we do not receive your records, we may charge two times your estimated annual premium.",
+    "Premium Audit Department"
+   ],
+   "record_type": "audit_request"
+  },
+  {
+   "key": "req2",
+   "type": "correspondence",
+   "file": "Second request certified 09-08-2025.pdf",
+   "lines": [
+    "{{ORG-0057:legal_name}}",
+    "Premium Audit  |  {{ORG-0057:mailing.street}}, {{ORG-0057:mailing.csz2}}",
+    "",
+    "September 8, 2025",
+    "SENT BY CERTIFIED MAIL, RETURN RECEIPT REQUESTED     Article 9407 1118 9876 5432 1098 77",
+    "",
+    "{{ORG-0050:legal_name}}",
+    "{{ORG-0050:street.street}}",
+    "{{ORG-0050:street.csz}}",
+    "",
+    "Re: SECOND REQUEST - final audit, policy WC-AZ-5520734",
+    "We wrote to you on August 5, 2025 and have not received your records. Please send them within 20 days of this letter or call us to arrange an audit.",
+    "If we do not hear from you, we will apply the Audit Noncompliance Charge under endorsement WC 00 04 24.",
+    "Premium Audit Department"
+   ],
+   "record_type": "audit_request"
+  },
+  {
+   "key": "notes",
+   "type": "table_document",
+   "file": "Audit activity log.pdf",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0057:legal_name}} - Premium Audit",
+     "Audit activity log",
+     "Policy WC-AZ-5520734   {{ORG-0050:legal_name}}"
+    ],
+    "cols": [
+     "Date",
+     "Activity",
+     "By"
+    ],
+    "rows": [
+     [
+      "08/05/2025",
+      "First request mailed with payroll report form",
+      "J. Whitley"
+     ],
+     [
+      "08/22/2025",
+      "Phone call to insured. Number disconnected",
+      "J. Whitley"
+     ],
+     [
+      "09/08/2025",
+      "Second request sent certified mail",
+      "J. Whitley"
+     ],
+     [
+      "09/19/2025",
+      "Certified mail return receipt signed: R. Ochoa",
+      "J. Whitley"
+     ],
+     [
+      "10/08/2025",
+      "No response. Referred for noncompliance charge",
+      "J. Whitley"
+     ]
+    ],
+    "widths": [
+     70,
+     330,
+     90
+    ],
+    "font": 9,
+    "row_h": 16
+   },
+   "record_type": "audit_activity_log"
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-AZ-5520734.pdf",
+   "content": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "producer": "{{ORG-0056:legal_name}}",
+    "policy_number": "WC-AZ-5520734",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0050:legal_name}}",
+    "fein": "{{ORG-0050:fein}}",
+    "address": "{{ORG-0050:street.street}}",
+    "city": "{{ORG-0050:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "AZ"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "2,824.80",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 00 04 24",
+      "Audit Noncompliance Charge Endorsement"
+     ],
+     [
+      "WC 02 03 01",
+      "Arizona Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "rr",
+   "type": "return_receipt",
+   "file": "Return receipt 9590 9402 8814 5112.pdf",
+   "treatment": "scanned",
+   "content": {
+    "addressee": "{{ORG-0050:legal_name}}",
+    "address": "{{ORG-0050:street.street}}",
+    "city": "{{ORG-0050:street.csz}}",
+    "article": "9590 9402 8814 5112 0947 63",
+    "signer": "{{PER-0032:legal_name}}",
+    "printed": "{{PER-0032:legal_name}}",
+    "delivered": "09/11/2025"
+   }
+  },
+  {
+   "key": "acc",
+   "type": "business_registration",
+   "file": "ACC entity information Cactus Corner Market.pdf",
+   "content": {
+    "state_title": "Arizona Corporation Commission, Corporations Division",
+    "form_title": "Entity Information, Domestic For-Profit (Business) Corporation",
+    "control_number": "23118479",
+    "name": "{{ORG-0050:legal_name}}",
+    "jurisdiction": "Arizona",
+    "year": "2016",
+    "year_label": "Year formed",
+    "status": "Active",
+    "character": "Retail grocery and convenience store",
+    "printed": "09/30/2025",
+    "principal_address": "{{ORG-0050:street.street}}",
+    "principal_city": "{{ORG-0050:street.csz}}",
+    "agent_name": "{{PER-0032:legal_name}}",
+    "agent_address": "{{ORG-0050:street.street}}",
+    "agent_city": "{{ORG-0050:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0032:legal_name}}",
+      "President",
+      "{{ORG-0050:street.street}}, {{ORG-0050:street.csz}}"
+     ],
+     [
+      "{{PER-0032:legal_name}}",
+      "Director",
+      "{{ORG-0050:street.street}}, {{ORG-0050:street.csz}}"
+     ]
+    ],
+    "filed": "04/14/2025"
+   }
+  }
+ ],
+ "defects": [],
+ "expected": {
+  "reason_code": "no_response_after_two_requests"
+ },
+ "narrative": "# Case W8: {{ORG-0050:names.1}}, Mesa, Arizona\n\nWorkers' compensation final audit of a cancelled policy. Policy WC-AZ-5520734, 1 January 2025 to 1 January 2026, cancelled by the carrier for nonpayment effective 15 July 2025. Written by {{ORG-0057:legal_name}}. Arizona only (NCCI).\n\n## The audit file\n\nThe Audit Noncompliance Charge Endorsement (WC 00 04 24) was attached at inception. The audit department sent a first request on 5 August 2025, tried to call, and sent a second request by certified mail on 8 September 2025. The return receipt was signed. No records arrived. The file holds only the carrier's own documents.\n\n## Expected results\n\nNo audit can be made. The outcome is non-compliant. The charge is the Arizona multiple in the reference pack times the estimated annual premium. The return premium credited at cancellation is shown as interim billing. If the insured later supplies records, an audit replaces the charge.\n",
+ "registration_doc": "acc",
+ "operations_evidence": [
+  [
+   "acc",
+   "business_character"
+  ]
+ ],
+ "guide": {
+  "summary": "A convenience store in Mesa, Arizona, whose policy was cancelled for non-payment in July 2025. The insured never answered two requests for its records, the second sent by certified mail and signed for. No audit can be made, and the noncompliance charge applies.",
+  "scenario": "Cactus Corner Market, Inc. runs a grocery and convenience store on East Main Street in Mesa. Its policy with Pacific Crest ran from 1 January 2025 and was cancelled by the carrier for non-payment on 15 July 2025. The policy carries the Audit Noncompliance Charge Endorsement, WC 00 04 24, from inception.\n\nThe file holds only the carrier's own papers, because the insured sent nothing:\n\n| Date | Record |\n| --- | --- |\n| 25 June 2025 | Notice of cancellation, effective 15 July, for non-payment |\n| 5 August 2025 | First request for the payroll records |\n| 22 August 2025 | Telephone attempt, in the activity log |\n| 8 September 2025 | Second request, by certified mail |\n| 11 September 2025 | The return receipt, signed by Rafael Ochoa |\n| 30 September 2025 | The Arizona Corporation Commission's record, printed by the auditor: the company is active, a retail grocery and convenience store |\n| 8 October 2025 | The audit closes as non-compliant |\n\nWith no records, no audit can be made. The charge is the Arizona multiple in the reference pack times the estimated annual premium, and the return premium credited at cancellation shows as interim billing. If the insured later sends its records, an audit replaces the charge.\n\nFor the party matching service, W8 is the first half of the successor test. A new company, Cactus Corner Grocery LLC, is formed at the same address under the same officer in August 2025, after the cancellation, and applies for its own policy in W24.",
+  "files": {
+   "anc": "The Audit Noncompliance Charge Endorsement, WC 00 04 24, attached at inception",
+   "canc": "The notice cancelling the policy on 15 July 2025 for non-payment",
+   "req1": "The first request for payroll records, 5 August 2025",
+   "req2": "The second request, sent by certified mail on 8 September 2025",
+   "notes": "The audit activity log: the requests, the call and the closing",
+   "pip": "The policy information page, with the noncompliance charge endorsement in the schedule of forms",
+   "rr": "The certified mail return receipt, signed by Rafael Ochoa on 11 September 2025. Scanned",
+   "acc": "The Arizona Corporation Commission's record: active, retail grocery and convenience store, Rafael Ochoa as president"
+  },
+  "provenance_examples": [
+   "W8's evidence is the proof that the insured was asked and received the request.",
+   "",
+   "The delivery date on the return receipt, as labelled on the scanned card:",
+   "",
+   "```json\n{\n  \"field\": \"delivery_date\",\n  \"raw\": \"09/11/2025\",\n  \"page\": 1,\n  \"box\": [\n    327.5,\n    155.2,\n    385.2,\n    167.8\n  ]\n}\n```",
+   "",
+   "The operations description, taken from the commission's character of business:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": \"Convenience and grocery store\",\n  \"confidence\": null,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"A summary of the operations the records show\",\n    \"parts\": [\n      {\n        \"document_id\": \"D008\",\n        \"raw\": \"Retail grocery and convenience store\",\n        \"page\": 1,\n        \"box\": [\n          330,\n          141,\n          498.6,\n          152\n        ]\n      }\n    ]\n  }\n}\n```"
+  ]
+ }
+}

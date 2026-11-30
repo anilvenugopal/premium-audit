@@ -1,0 +1,1428 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000611",
+    "engagement_id": "ENG-2026-000344",
+    "policy_number": "GL-NY-7718203",
+    "line": "GL",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-07-10T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_additional_premium",
+    "reason_code": "subcontract_cost_and_uninsured_subcontractors",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "indeterminate",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "gl.subcontract_cost",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "gl.basis_amounts",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "gl.subcontract_cost",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.locations",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "subcontractors[*].coverage",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-NY-91342",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "91342",
+      "exposure_change": 15440.0,
+      "premium_change": 527.46,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis: payroll",
+        "state": "NY",
+        "edition_effective_date": "2024-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "360000",
+          "value": 360000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "basis read from the class",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-NY-91580",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "91580",
+      "exposure_change": 6999.86,
+      "premium_change": 79.57,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis: payroll",
+        "state": "NY",
+        "edition_effective_date": "2024-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "380000",
+          "value": 380000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "basis read from the class",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F12-NY-91585",
+      "finding_id": "F12",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "91585",
+      "exposure_change": 161850.0,
+      "premium_change": 473.09,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis: total cost",
+        "state": "NY",
+        "edition_effective_date": "2024-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "gl.basis_amounts[2].amount",
+          "raw": "1,090,000",
+          "value": 1090000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              489.8,
+              126.2,
+              529.9,
+              137.5
+            ]
+          }
+        },
+        {
+          "field": "gl.subcontract_cost[S01].amount",
+          "raw": null,
+          "value": 569550.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "-96,400.00",
+                "sheet": "csv",
+                "cell": "F7"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-91,750.00",
+                "sheet": "csv",
+                "cell": "F10"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-102,300.00",
+                "sheet": "csv",
+                "cell": "F15"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-98,600.00",
+                "sheet": "csv",
+                "cell": "F19"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-87,400.00",
+                "sheet": "csv",
+                "cell": "F24"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-93,100.00",
+                "sheet": "csv",
+                "cell": "F30"
+              }
+            ]
+          }
+        },
+        {
+          "field": "gl.subcontract_cost[S02].amount",
+          "raw": null,
+          "value": 551900.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "-104,800.00",
+                "sheet": "csv",
+                "cell": "F8"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-112,600.00",
+                "sheet": "csv",
+                "cell": "F12"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-118,200.00",
+                "sheet": "csv",
+                "cell": "F17"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-109,400.00",
+                "sheet": "csv",
+                "cell": "F22"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-106,900.00",
+                "sheet": "csv",
+                "cell": "F28"
+              }
+            ]
+          }
+        },
+        {
+          "field": "gl.subcontract_cost[S03].amount",
+          "raw": null,
+          "value": 262800.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "-84,300.00",
+                "sheet": "csv",
+                "cell": "F9"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-91,600.00",
+                "sheet": "csv",
+                "cell": "F14"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-86,900.00",
+                "sheet": "csv",
+                "cell": "F26"
+              }
+            ]
+          }
+        },
+        {
+          "field": "gl.subcontract_cost[S04].amount",
+          "raw": null,
+          "value": 312400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "-61,200.00",
+                "sheet": "csv",
+                "cell": "F13"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-68,400.00",
+                "sheet": "csv",
+                "cell": "F16"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-59,800.00",
+                "sheet": "csv",
+                "cell": "F20"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-64,100.00",
+                "sheet": "csv",
+                "cell": "F25"
+              },
+              {
+                "document_id": "D003",
+                "raw": "-58,900.00",
+                "sheet": "csv",
+                "cell": "F31"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "basis read from the class",
+          "result": "passed"
+        },
+        {
+          "check": "subcontract cost from the ledger, all subcontractors",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F5-S04",
+      "finding_id": "F5",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "92338",
+      "exposure_change": 312400.0,
+      "premium_change": 12357.29,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Carrier rule: cost of uninsured work rated under the class of the work performed",
+        "state": "NY",
+        "edition_effective_date": "2024-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "subcontractors[S04].payments[0].amount",
+          "raw": "-61,200.00",
+          "value": 61200.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F13"
+          }
+        },
+        {
+          "field": "subcontractors[S04].payments[1].amount",
+          "raw": "-68,400.00",
+          "value": 68400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F16"
+          }
+        },
+        {
+          "field": "subcontractors[S04].payments[2].amount",
+          "raw": "-59,800.00",
+          "value": 59800.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F20"
+          }
+        },
+        {
+          "field": "subcontractors[S04].payments[3].amount",
+          "raw": "-64,100.00",
+          "value": 64100.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F25"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "certificate requested",
+          "result": "failed",
+          "note": "No certificate among records received"
+        },
+        {
+          "check": "subcontract requires general liability",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "subcontractors[S04].coverage",
+          "who_supplies": "insured"
+        }
+      ]
+    },
+    {
+      "instance_id": "F5-S05",
+      "finding_id": "F5",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "98305",
+      "exposure_change": 148600.0,
+      "premium_change": 3313.03,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Carrier rule: cost of uninsured work rated under the class of the work performed",
+        "state": "NY",
+        "edition_effective_date": "2024-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "subcontractors[S05].coverage[0].coverage_type",
+          "raw": "COMMERCIAL GENERAL LIABILITY",
+          "value": "general_liability",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              79.1,
+              279.5,
+              231.2,
+              291.2
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[0].insured_name_on_certificate",
+          "raw": "Northside Painting Corp.",
+          "value": "Northside Painting Corp.",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              46.1,
+              191.7,
+              178.8,
+              204.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[0].effective_date",
+          "raw": "06/15/2025",
+          "value": "2025-06-15",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              339.1,
+              281.9,
+              390.4,
+              292.9
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[0].expiration_date",
+          "raw": "06/15/2026",
+          "value": "2026-06-15",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              399.1,
+              282.5,
+              450.4,
+              293.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[1].coverage_type",
+          "raw": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+          "value": "workers_comp",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              78.7,
+              312.5,
+              230.9,
+              333.2
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[1].insured_name_on_certificate",
+          "raw": "Northside Painting Corp.",
+          "value": "Northside Painting Corp.",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              46.1,
+              191.7,
+              178.8,
+              204.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[1].effective_date",
+          "raw": "06/15/2025",
+          "value": "2025-06-15",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              338.8,
+              314.9,
+              390.1,
+              325.9
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].coverage[1].expiration_date",
+          "raw": "06/15/2026",
+          "value": "2026-06-15",
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              398.8,
+              315.5,
+              450.1,
+              326.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S05].payments[0].amount",
+          "raw": "-36,800.00",
+          "value": 36800.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F18"
+          }
+        },
+        {
+          "field": "subcontractors[S05].payments[1].amount",
+          "raw": "-41,200.00",
+          "value": 41200.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F21"
+          }
+        },
+        {
+          "field": "subcontractors[S05].payments[2].amount",
+          "raw": "-33,500.00",
+          "value": 33500.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F27"
+          }
+        },
+        {
+          "field": "subcontractors[S05].payments[3].amount",
+          "raw": "-37,100.00",
+          "value": 37100.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "sheet": "csv",
+            "cell": "F32"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "legal name on certificate matches payee",
+          "result": "failed",
+          "note": "Certificate names Northside Painting Corp.; payee is Northside Painting & Decorating LLC, a different employer number"
+        },
+        {
+          "check": "certificate dates against work dates",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "subcontractors[S05].coverage",
+          "who_supplies": "insured"
+        }
+      ]
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "NY",
+      "class_code": "91342",
+      "basis": "payroll",
+      "estimated": 360000.0,
+      "audited": 375440.0,
+      "difference": 15440.0,
+      "computed_from": [
+        "payroll in class 91342, 2025-06-01 to 2026-05-31"
+      ]
+    },
+    {
+      "state": "NY",
+      "class_code": "91580",
+      "basis": "payroll",
+      "estimated": 380000.0,
+      "audited": 386999.86,
+      "difference": 6999.86,
+      "computed_from": [
+        "payroll in class 91580, 2025-06-01 to 2026-05-31"
+      ]
+    },
+    {
+      "state": "NY",
+      "class_code": "91585",
+      "basis": "total_cost",
+      "estimated": 1400000.0,
+      "audited": 1561850.0,
+      "difference": 161850.0,
+      "computed_from": [
+        "total cost in class 91585, 2025-06-01 to 2026-05-31"
+      ]
+    },
+    {
+      "state": "NY",
+      "class_code": "92338",
+      "basis": "payroll",
+      "estimated": 0.0,
+      "audited": 312400.0,
+      "difference": 312400.0,
+      "computed_from": [
+        "payroll in class 92338, 2025-06-01 to 2026-05-31"
+      ]
+    },
+    {
+      "state": "NY",
+      "class_code": "98305",
+      "basis": "payroll",
+      "estimated": 0.0,
+      "audited": 148600.0,
+      "difference": 148600.0,
+      "computed_from": [
+        "payroll in class 98305, 2025-06-01 to 2026-05-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "gl_class_premium",
+        "state": "NY",
+        "class_code": "91342",
+        "input": 375440.0,
+        "factor": 34.162,
+        "output": 12825.78,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "General liability class premium",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "gl_class_premium",
+        "state": "NY",
+        "class_code": "91580",
+        "input": 386999.86,
+        "factor": 11.368,
+        "output": 4399.41,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "General liability class premium",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "gl_class_premium",
+        "state": "NY",
+        "class_code": "91585",
+        "input": 1561850.0,
+        "factor": 2.923,
+        "output": 4565.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "General liability class premium",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      },
+      {
+        "order": 4,
+        "step": "gl_class_premium",
+        "state": "NY",
+        "class_code": "92338",
+        "input": 312400.0,
+        "factor": 39.556,
+        "output": 12357.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "General liability class premium",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "gl_class_premium",
+        "state": "NY",
+        "class_code": "98305",
+        "input": 148600.0,
+        "factor": 22.295,
+        "output": 3313.04,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "General liability class premium",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "minimum_premium",
+        "state": "NY",
+        "input": 37460.81,
+        "output": 37460.81,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Carrier general liability minimum premium",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      }
+    ],
+    "standard_premium": 37460.81,
+    "final_premium": 37460.81,
+    "deposit": 20710.36,
+    "interim_billed": 0.0,
+    "adjustment": 16750.45,
+    "reconciliation": {
+      "estimated_premium": 20710.36,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F5-S04",
+          "description": "Carrier rule: cost of uninsured work rated under the class of the work performed",
+          "amount": 12357.29,
+          "running_total": 33067.65
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F5-S05",
+          "description": "Carrier rule: cost of uninsured work rated under the class of the work performed",
+          "amount": 3313.04,
+          "running_total": 36380.69
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": 1080.12,
+          "running_total": 37460.81
+        }
+      ],
+      "final_premium": 37460.81,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "NY",
+        "bureau": "ISO",
+        "edition_effective_date": "2024-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 240896.88,
+        "amount_b": 240896.88,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 231260.96,
+        "amount_b": 240896.88,
+        "difference": -9635.92,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 206483.04,
+        "amount_b": 206483.04,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 198223.68,
+        "amount_b": 206483.04,
+        "difference": -8259.36,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 240896.88,
+        "amount_b": 240896.88,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 231260.96,
+        "amount_b": 240896.88,
+        "difference": -9635.92,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 206483.04,
+        "amount_b": 206483.04,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 198223.68,
+        "amount_b": 206483.04,
+        "difference": -8259.36,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 240896.88,
+        "amount_b": 240896.88,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 231260.96,
+        "amount_b": 240896.88,
+        "difference": -9635.92,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "NY",
+        "amount": 1223439.86,
+        "computed_from": [
+          "exposure_by_state_class, payroll classes"
+        ]
+      }
+    ],
+    "governing_class": []
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 8,
+      "kind": "conflicting",
+      "documents": [
+        "D018"
+      ],
+      "fields": [
+        "subcontractors[S05].coverage"
+      ],
+      "description": "The painting certificate names Northside Painting Corp. The payee is Northside Painting & Decorating LLC, a different employer",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D020"
+      ],
+      "fields": [
+        "subcontractors[S04].coverage"
+      ],
+      "description": "No certificate for Westchester Drywall Systems LLC. The insured says it was requested twice",
+      "resolution": "requested_record",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "gl.basis_amounts",
+        "gl.subcontract_cost"
+      ],
+      "description": "The audit worksheet leaves Pinnacle Mechanical out of subcontracted cost and lists no uninsured subcontractors",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D015",
+        "D027"
+      ],
+      "fields": [
+        "subcontractors[S01].coverage"
+      ],
+      "description": "The Lakeview Electric certificate arrived twice, once as a phone photo",
+      "resolution": "counted_once",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ5",
+      "rule": 2,
+      "kind": "quality",
+      "documents": [
+        "D003"
+      ],
+      "fields": [
+        "gl.subcontract_cost"
+      ],
+      "description": "The job cost export includes a May 2025 payment to Lakeview Electric, before the policy period",
+      "resolution": "corrected_value",
+      "affects_premium": true
+    }
+  ],
+  "records_requests": [
+    {
+      "record_type": "certificate_of_insurance",
+      "reason": "No certificate for Westchester Drywall Systems LLC. The insured says it was requested twice",
+      "settles": [
+        "DQ2"
+      ]
+    }
+  ],
+  "what_would_change": [
+    {
+      "target": "F5-S04",
+      "field": "subcontractors[S04].coverage",
+      "current_status": "stated",
+      "change": "A certificate naming Westchester Drywall Systems LLC with general liability in force for the work dates",
+      "effect": "Cost moves to class 91585 at the total cost rate"
+    },
+    {
+      "target": "F5-S05",
+      "field": "subcontractors[S05].coverage",
+      "current_status": "stated",
+      "change": "A certificate naming Northside Painting & Decorating LLC with general liability in force for the work dates",
+      "effect": "Cost moves to class 91585 at the total cost rate"
+    }
+  ],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "gl.basis_amounts",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "policy.locations",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "subcontractors[*].coverage",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-NY-91342",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-NY-91580",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F12-NY-91585",
+        "fields": [
+          {
+            "field": "gl.basis_amounts[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost[S01].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost[S02].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost[S03].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost[S04].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F5-S04",
+        "fields": [
+          {
+            "field": "subcontractors[S04].payments[0].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S04].payments[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S04].payments[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S04].payments[3].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F5-S05",
+        "fields": [
+          {
+            "field": "subcontractors[S05].coverage[0].coverage_type",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[0].insured_name_on_certificate",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[0].effective_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[0].expiration_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[1].coverage_type",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[1].insured_name_on_certificate",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[1].effective_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].coverage[1].expiration_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].payments[0].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].payments[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].payments[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S05].payments[3].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "NY",
+      "class_code": "91342",
+      "basis": "payroll",
+      "amount": 375440.0
+    },
+    {
+      "state": "NY",
+      "class_code": "91580",
+      "basis": "payroll",
+      "amount": 386999.86
+    },
+    {
+      "state": "NY",
+      "class_code": "91585",
+      "basis": "total_cost",
+      "amount": 1561850.0
+    },
+    {
+      "state": "NY",
+      "class_code": "92338",
+      "basis": "payroll",
+      "amount": 312400.0
+    },
+    {
+      "state": "NY",
+      "class_code": "98305",
+      "basis": "payroll",
+      "amount": 148600.0
+    }
+  ]
+}

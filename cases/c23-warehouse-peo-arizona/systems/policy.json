@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Desert Sun Logistics LLC",
+    "producer": "Sonoran Desert Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-AZ-6640215",
+    "line": "WC",
+    "carrier": "Pacific Crest Indemnity Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Desert Sun Logistics LLC",
+            "fein": "69-4109709",
+            "address": "4420 West Buckeye Road",
+            "city": "Phoenix, AZ 85043"
+          }
+        ],
+        "states_3a": [
+          "AZ"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "AZ",
+            "city": "Phoenix"
+          }
+        ],
+        "classes": [
+          {
+            "state": "AZ",
+            "class_code": "8292",
+            "basis": "payroll",
+            "estimated_exposure": "360000",
+            "rate": "2.95"
+          },
+          {
+            "state": "AZ",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "100000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "AZ",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

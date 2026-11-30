@@ -1,0 +1,54 @@
+"""The insured's true year, built from the case specification.
+
+Every document and extract is printed from this object, so figures agree wherever they would
+agree in practice. Defects are applied later, to copies of document values, and never to the truth.
+"""
+import datetime as dt
+from decimal import Decimal as D
+import payroll as P
+from common import ein, ssn, phone, m
+
+def _date(s): return dt.date.fromisoformat(s) if isinstance(s, str) else s
+
+class Truth:
+    """Holds entities, people, payroll rows, subcontractors and claims for one case."""
+
+    def __init__(self, spec, rng):
+        self.spec, self.rng = spec, rng
+        pol = spec['policy']
+        self.period_start, self.period_end = _date(pol['effective']), _date(pol['expiration']) - dt.timedelta(days=1)
+        self.entities = {}
+        for e in spec['entities']:
+            e = dict(e); e.setdefault('ein', ein(rng)); e.setdefault('phone', phone(rng, e.get('area_code', 615)))
+            self.entities[e['id']] = e
+        self.people = []
+        for p in spec['people']:
+            p = dict(p); p.setdefault('ssn', ssn(rng))
+            for k in ('hire', 'term'): p[k] = _date(p[k]) if p.get(k) else None
+            self.people.append(p)
+        sched = spec['pay_schedule']
+        self.pay_dates = list(P.biweekly(_date(sched['first']), _date(sched['last'])))
+        season = spec.get('overtime_hours', {})
+        def ot(pd): return season.get(str(pd.month), season.get('default', 0))
+        extras = [(_date(x['date']), x['person'], x['kind'], x.get('amount', 0), x.get('memo', '')) for x in spec.get('extras', [])]
+        self.rows = P.build(self.people, self.pay_dates, rng, ot, extras)
+        self.subcontractors = spec.get('subcontractors', [])
+        self.claims = spec.get('claims', [])
+
+    def person(self, pid): return next(p for p in self.people if p['id'] == pid)
+
+    def in_policy(self, r): return self.period_start <= r['pay_date'] <= self.period_end
+
+    def rows_for(self, entity=None, quarter=None, person=None, policy_only=False):
+        out = self.rows
+        if entity: out = [r for r in out if self.person(r['emp_id'])['entity'] == entity]
+        if quarter: out = [r for r in out if r['quarter'] == quarter]
+        if person: out = [r for r in out if r['emp_id'] == person]
+        if policy_only: out = [r for r in out if self.in_policy(r)]
+        return out
+
+    def quarter_totals(self, entity, quarter):
+        return P.by_quarter(self.rows_for(entity=entity)).get(quarter)
+
+    def quarters(self, entity=None):
+        return sorted({r['quarter'] for r in self.rows_for(entity=entity)})

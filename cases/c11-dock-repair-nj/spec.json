@@ -1,0 +1,864 @@
+{
+ "case": "W11",
+ "folder": "c11-dock-repair-nj",
+ "seed": 5111,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0078:legal_name}}",
+ "policy": {
+  "number": "WC-NJ-6610288",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "NJ",
+  "states_3a": [
+   "NJ"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.06",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NJ",
+    "class_code": "5403",
+    "amount": "640000"
+   },
+   {
+    "state": "NJ",
+    "class_code": "8810",
+    "amount": "270000"
+   }
+  ],
+  "endorsements": [],
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0065:legal_name}}",
+   "trade": "{{ORG-0065:names.1}}",
+   "address": "{{ORG-0065:street.street}}",
+   "city": "{{ORG-0065:street.csz}}",
+   "state": "NJ",
+   "ui_account": "221-447-901/000",
+   "area_code": 732,
+   "signer": "{{PER-0047:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0048:legal_name}}",
+   "ein": "{{ORG-0065:fein}}",
+   "phone": "{{ORG-0065:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NJ",
+   "city": "Perth Amboy"
+  }
+ ],
+ "state_forms": {
+  "NJ": {
+   "agency": "NEW JERSEY DEPARTMENT OF LABOR AND WORKFORCE DEVELOPMENT",
+   "title": "EMPLOYER REPORT OF WAGES PAID",
+   "form_id": "WR-30",
+   "taxable_wage_base": 43300,
+   "rate": 2.8
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Anthony Rizzo",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 44.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Crew Foreman",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "federal_share": 0.45,
+   "location_shares": {
+    "Land jobs": 0.55,
+    "Piers and vessels": 0.45
+   },
+   "ssn": "948-42-9446"
+  },
+  {
+   "id": "101",
+   "name": "Kwame Asante",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 41.5,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "federal_share": 0.5,
+   "location_shares": {
+    "Land jobs": 0.5,
+    "Piers and vessels": 0.5
+   },
+   "ssn": "988-47-6157"
+  },
+  {
+   "id": "102",
+   "name": "Liam Gallagher",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 43.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "federal_share": 0.35,
+   "location_shares": {
+    "Land jobs": 0.65,
+    "Piers and vessels": 0.35
+   },
+   "ssn": "937-44-9292"
+  },
+  {
+   "id": "103",
+   "name": "Pedro Almeida",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 40.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "federal_share": 0.4,
+   "location_shares": {
+    "Land jobs": 0.6,
+    "Piers and vessels": 0.4
+   },
+   "ssn": "968-41-7214"
+  },
+  {
+   "id": "104",
+   "name": "Dmitri Volkov",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 42.5,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "federal_share": 0.3,
+   "location_shares": {
+    "Land jobs": 0.7,
+    "Piers and vessels": 0.3
+   },
+   "ssn": "944-47-1836"
+  },
+  {
+   "id": "105",
+   "name": "Shane Doherty",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 39.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Land jobs": 1.0,
+    "Piers and vessels": 0.0
+   },
+   "ssn": "920-45-2202"
+  },
+  {
+   "id": "106",
+   "name": "Ray Kowalski",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 38.5,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Land jobs": 1.0,
+    "Piers and vessels": 0.0
+   },
+   "ssn": "980-46-1063"
+  },
+  {
+   "id": "107",
+   "name": "Tyrell James",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 37.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Dock Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Land jobs": 1.0,
+    "Piers and vessels": 0.0
+   },
+   "ssn": "923-45-3595"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0048:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 61000,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "915-45-3058"
+  },
+  {
+   "id": "202",
+   "name": "Hal Brennan",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 72000,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Estimator",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "962-49-7987"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0047:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 140000,
+   "state": "NJ",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.22,
+   "k401": 0.03,
+   "state_rate": 0.045,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "911-43-9176"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-02"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "6": 6,
+  "7": 6,
+  "8": 6
+ },
+ "extras": [],
+ "claims": [
+  {
+   "claim_id": "NJ-25-55102",
+   "date_of_loss": "2025-09-03",
+   "claimant_name": "Kwame Asante",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "dock carpenter",
+   "accident_state": "NJ",
+   "status": "open"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2024-4877",
+  "operations_description": "Residential docks, boardwalks and bulkheads, built from land. No work on vessels or over navigable water.",
+  "answers": {
+   "work_over_water": "No",
+   "vessel_work": "No"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0047:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0065:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [
+   {
+    "state": "NJ",
+    "class_code": "5403",
+    "basis": "payroll",
+    "amount": "611800.00"
+   },
+   {
+    "state": "NJ",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "262000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000219",
+  "engagement_id": "ENG-2026-000102",
+  "audit_type": "field",
+  "completed_at": "2026-02-24T00:00:00Z",
+  "records_received_date": "2026-02-10",
+  "requested_date": "2026-01-08",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "jobsite_records",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-08",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Docks, bulkheads and pier repair, including work over water and on vessels",
+ "operations_source": "projects",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Raritan Marine - audit.pdf",
+   "lines": [
+    "From: {{PER-0048:legal_name}} <gcaruso@raritanmarine.com>",
+    "Sent: Tuesday, February 10, 2026 9:15 AM",
+    "To: Premium Audit",
+    "Subject: Audit",
+    "",
+    "Attached are our 2025 payroll records and the crew time sheets summary you asked for.",
+    "Most of our work is bulkheads, boardwalks and residential docks from land. This year we also did pier repairs at the Perth Amboy ferry slip and deck work on two barges for Arthur Kill Towing.",
+    "{{PER-0048:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Raritan 941s 2025.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q1",
+    "941-Q2",
+    "941-Q3",
+    "941-Q4"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Raritan 941s 2025.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Raritan 941s 2025.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Raritan 941s 2025.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Raritan 941s 2025.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "WR-30 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-Q1",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4"
+   ]
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "WR-30 2025.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "WR-30 2025.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "WR-30 2025.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "WR-30 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Shore Payroll Services",
+   "client_id": "SPS-2290",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Raritan payroll register 2025.xlsx"
+  },
+  {
+   "key": "jobs",
+   "type": "hours_by_location",
+   "file": "Crew hours by job location 2025.pdf",
+   "treatment": "scanned",
+   "people": [
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107"
+   ],
+   "locations": [
+    "Land jobs",
+    "Piers and vessels"
+   ],
+   "header": [
+    "{{ORG-0065:legal_name}}",
+    "Crew Hours by Job Location",
+    "From daily time sheets, by quarter, 2025",
+    "Piers and vessels: Perth Amboy ferry slip pier repair; deck repair on barges for Arthur Kill Towing"
+   ]
+  },
+  {
+   "key": "projects",
+   "type": "table_document",
+   "file": "2025 job list.pdf",
+   "content": {
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0065:legal_name}}",
+     "Jobs completed in 2025"
+    ],
+    "cols": [
+     "Job",
+     "Location",
+     "Work",
+     "Dates"
+    ],
+    "rows": [
+     [
+      "25-014",
+      "Keyport, NJ",
+      "Residential dock and boardwalk",
+      "03/10 - 05/02"
+     ],
+     [
+      "25-021",
+      "Perth Amboy ferry slip",
+      "Pier deck and pile cap repair, over water",
+      "04/14 - 09/26"
+     ],
+     [
+      "25-027",
+      "Sewaren, NJ",
+      "Bulkhead replacement from land",
+      "06/02 - 08/15"
+     ],
+     [
+      "25-033",
+      "Arthur Kill Towing, Linden",
+      "Deck and bulwark repair on two barges, afloat at the client dock",
+      "08/18 - 11/21"
+     ],
+     [
+      "25-040",
+      "Highlands, NJ",
+      "Marina dock, from land and floats",
+      "10/06 - 12/12"
+     ]
+    ],
+    "widths": [
+     46,
+     150,
+     230,
+     90
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Raritan.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0065:legal_name}}",
+    "policy": "WC-NJ-6610288",
+    "period": "01/01/2025 - 01/01/2026",
+    "class_rows": [
+     [
+      "NJ",
+      "5403",
+      "Carpentry",
+      "Dock crew - all land based",
+      "see register"
+     ],
+     [
+      "NJ",
+      "8810",
+      "Clerical",
+      "Office, estimator, Frank",
+      "273,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0047:legal_name}} - President - included"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "2/9/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-NJ-6610288.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0078:legal_name}}",
+    "policy_number": "WC-NJ-6610288",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0065:legal_name}}",
+    "fein": "{{ORG-0065:fein}}",
+    "address": "{{ORG-0065:street.street}}",
+    "city": "{{ORG-0065:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "NJ"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "55,908.92",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 29 03 01",
+      "New Jersey Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-nj",
+   "type": "business_registration",
+   "file": "NJ annual report Raritan Marine 2025.pdf",
+   "content": {
+    "state_title": "New Jersey Division of Revenue and Enterprise Services",
+    "form_title": "Annual Report, Domestic For-Profit Corporation",
+    "control_number": "0400918227",
+    "name": "{{ORG-0065:legal_name}}",
+    "jurisdiction": "New Jersey",
+    "year": "2025",
+    "principal_address": "{{ORG-0065:street.street}}",
+    "principal_city": "{{ORG-0065:street.csz}}",
+    "agent_name": "{{PER-0047:legal_name}}",
+    "agent_address": "{{ORG-0065:street.street}}",
+    "agent_city": "{{ORG-0065:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0047:legal_name}}",
+      "President",
+      "{{ORG-0065:street.street}}, {{ORG-0065:street.csz}}"
+     ],
+     [
+      "{{PER-0047:legal_name}}",
+      "Director",
+      "{{ORG-0065:street.street}}, {{ORG-0065:street.csz}}"
+     ]
+    ],
+    "filed": "02/28/2025"
+   }
+  },
+  {
+   "key": "eml-water",
+   "type": "email_eml",
+   "file": "RE Pier and barge work.eml",
+   "content": {
+    "from": "{{PER-0048:legal_name}} <gcaruso@raritanmarine.com>",
+    "to": "Premium Audit <premiumaudit@alleghenyatlantic.com>",
+    "date": "Mon, 16 Feb 2026 11:08:31 -0500",
+    "subject": "RE: Pier and barge work",
+    "message_id": "<20260216110831.3307@raritanmarine.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "You asked about the ferry slip and the barges. At the ferry slip the crew worked",
+     "from a barge we rented, replacing deck planks and pile caps over the water, from",
+     "April to September. At Arthur Kill Towing they repaired the decks and bulwarks",
+     "of two barges tied up at the client's dock, from August to November.",
+     "",
+     "The other jobs were docks and bulkheads built from land, as usual. The crew",
+     "hours by job location show who worked where.",
+     "",
+     "{{PER-0048:legal_name}}",
+     "Office Manager, {{ORG-0065:legal_name}}"
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report describes the dock crew as land based. The job list and crew hours show pier and barge work",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "jobsites",
+    "workers[*].pay_components"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "missing_part",
+   "bundle": "WR-30 2025.pdf",
+   "part": "ui-Q2",
+   "description": "The second quarter WR-30 is missing. The 941 and the register cover the quarter",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "sources.payroll[state_ui E1 2025-Q2]"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "numbers_as_text",
+   "document": "reg",
+   "cells": [
+    [
+     "2025-05-09",
+     "101"
+    ],
+    [
+     "2025-09-12",
+     "103"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Two gross pay cells in the register are stored as text"
+  }
+ ],
+ "expected": {
+  "reason_code": "federal_maritime_exposure"
+ },
+ "narrative": "# Case W11: {{ORG-0065:names.1}}, Perth Amboy, New Jersey\n\nWorkers' compensation final audit, field audit. Policy WC-NJ-6610288, 1 January 2025 to 1 January 2026, written by {{ORG-0023:legal_name}}. New Jersey only (CRIB). The policy carries no federal endorsement.\n\n## The insured's year\n\nRaritan Marine builds residential docks, boardwalks and bulkheads from land. In 2025 it also repaired the pier at the Perth Amboy ferry slip, over water, and the decks of two barges afloat at a client's dock. Five of its eight carpenters spent between 30 and 50 percent of their hours on that work, as the crew time records show. The underwriting submission says the company does no work over water or on vessels.\n\nWork on piers and vessels may fall under the federal Longshore and Harbor Workers Compensation Act. With the longshore endorsement (WC 00 01 06) attached, the rates for that payroll would increase by the longshore coverage percentage. Without it, the exposure is uncovered.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report calls the crew land based |\n| DQ2 | The second quarter WR-30 is missing |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nAll crew payroll is rated in 5403 under the state act. The payroll for pier and vessel work is held under F10 as federal exposure, with a coverage flag and a referral to underwriting. The outcome is complete, auditor review needed.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-nj",
+ "operations_evidence": [
+  [
+   "projects",
+   "cell[0][2]"
+  ],
+  [
+   "projects",
+   "cell[1][2]"
+  ],
+  [
+   "projects",
+   "cell[3][2]"
+  ],
+  [
+   "eml-water",
+   "body[3]"
+  ],
+  [
+   "eml-water",
+   "body[5]"
+  ]
+ ],
+ "guide": {
+  "summary": "A dock and bulkhead builder in Perth Amboy, New Jersey, whose crew spent part of 2025 repairing a pier over water and barges afloat. That work may fall under the federal Longshore Act, and the policy has no federal endorsement, so the federal share of five carpenters' payroll is held for an auditor.",
+  "scenario": "Raritan Marine Construction, Inc. builds residential docks, boardwalks and bulkheads, normally from land. Its policy with Allegheny Atlantic ran from 1 January 2025 to 1 January 2026, for New Jersey only, with the crew in class 5403 and the office in 8810. The underwriting submission says the company does no work over water or on vessels.\n\nIn 2025 the records tell a different story:\n\n| Job | Where | Work |\n| --- | --- | --- |\n| 25-021 | Perth Amboy ferry slip | Pier deck and pile caps replaced from a rented barge, over water, April to September |\n| 25-033 | Arthur Kill Towing, Linden | Decks and bulwarks of two barges afloat at the client's dock, August to November |\n| Four others | Keyport, Sewaren, Highlands | Docks and bulkheads built from land |\n\nFive of the eight carpenters spent between 30 and 50 percent of their hours on the pier and barge jobs, as the crew hours by job location show. Work on piers and vessels may fall under the federal Longshore and Harbor Workers' Compensation Act. The policy information page lists no longshore endorsement, WC 00 01 06, among its forms.\n\nThe audit rates all crew payroll in 5403 under the state act and holds the federal share of each of the five carpenters' payroll under F10. It flags a coverage gap and refers the account to underwriting. The insured's own payroll report calls the whole crew land based, which the office manager's email and the job list contradict.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-Q1": "Form 941, first quarter 2025",
+   "941-Q2": "Form 941, second quarter 2025",
+   "941-Q3": "Form 941, third quarter 2025",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "ui-Q1": "New Jersey WR-30 wage report, first quarter 2025",
+   "ui-Q3": "WR-30, third quarter 2025",
+   "ui-Q4": "WR-30, fourth quarter 2025. The second quarter report is missing, as planted",
+   "reg": "The 2025 payroll register. Planted: two gross pay cells stored as text",
+   "jobs": "Crew hours by job location: each carpenter's hours on land jobs and on pier and barge jobs. Scanned",
+   "projects": "The 2025 job list, with the kind of work on each job",
+   "selfaudit": "The insured's payroll report. Planted: it calls the crew land based. Scanned",
+   "pip": "The policy information page. Its forms schedule shows no longshore endorsement",
+   "sos-nj": "The New Jersey annual report, naming Frank Raritano as president and director",
+   "eml-water": "The office manager's email describing the work over water at the ferry slip and on the barges"
+  },
+  "provenance_examples": [
+   "Two values show how W11's evidence is traced.",
+   "",
+   "The operations description, read from the job list's work column and the office manager's email:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": \"Docks, bulkheads and pier repair, including work over water and on vessels\",\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"A summary of the operations the records show\",\n    \"parts\": [\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"Residential dock and boardwalk\",\n        \"page\": 1,\n        \"box\": [\n          232,\n          72.5,\n          354.0,\n          83.0\n        ]\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"Pier deck and pile cap repair, over water\",\n        \"page\": 1,\n        \"box\": [\n          232,\n          87.5,\n          387.6,\n          98.0\n        ]\n      },\n      {\n        \"document_id\": \"D012\",\n        \"raw\": \"Deck and bulwark repair on two barges, afloat at the client dock\",\n        \"page\": 1,\n        \"box\": [\n          232,\n          117.5,\n          478.7,\n          128.0\n        ]\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"from a barge we rented, replacing deck planks and pile caps over the water, from\",\n        \"line\": 13\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"of two barges tied up at the client's dock, from August to November.\",\n        \"line\": 15\n      }\n    ]\n  }\n}\n```",
+   "",
+   "A held federal exposure finding, for one carpenter:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F10-FED-101\",\n  \"finding_id\": \"F10\",\n  \"status\": \"indeterminate\",\n  \"state\": \"NJ\",\n  \"class_code\": \"5403\",\n  \"exposure_change\": 43741.0,\n  \"missing_signals\": [\n    {\n      \"field\": \"policy.federal_endorsements\",\n      \"who_supplies\": \"carrier\"\n    }\n  ]\n}\n```"
+  ]
+ }
+}

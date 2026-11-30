@@ -1,0 +1,817 @@
+{
+ "case": "W21",
+ "folder": "c21-oregon-washington-stopgap",
+ "seed": 6121,
+ "carrier": "{{ORG-0057:legal_name}}",
+ "producer": "{{ORG-0083:legal_name}}",
+ "policy": {
+  "number": "WC-OR-1180462",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "OR",
+  "states_3a": [
+   "OR"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "stop_gap_states": [
+   "WA"
+  ],
+  "stop_gap_estimates": {
+   "WA": "90000"
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.97",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "OR",
+    "class_code": "5403",
+    "amount": "380000"
+   },
+   {
+    "state": "OR",
+    "class_code": "8810",
+    "amount": "188000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "WC 00 03 03 C",
+    "title": "Employers Liability Coverage Endorsement",
+    "effective_date": "2025-01-01",
+    "change_type": "other",
+    "detail": "Stop gap employers liability for Washington. Estimated Washington payroll 90,000"
+   }
+  ]
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0070:legal_name}}",
+   "trade": "{{ORG-0070:names.1}}",
+   "address": "{{ORG-0070:street.street}}",
+   "city": "{{ORG-0070:street.csz}}",
+   "state": "OR",
+   "ui_account": "0471882-4",
+   "area_code": 503,
+   "signer": "{{PER-0056:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0057:legal_name}}",
+   "ein": "{{ORG-0070:fein}}",
+   "phone": "{{ORG-0070:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "OR",
+   "city": "Portland"
+  }
+ ],
+ "state_forms": {
+  "OR": {
+   "agency": "OREGON EMPLOYMENT DEPARTMENT",
+   "title": "OREGON COMBINED QUARTERLY REPORT",
+   "form_id": "Form OQ",
+   "taxable_wage_base": 54300,
+   "rate": 2.2
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Garrett Lund",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 38.0,
+   "state": "OR",
+   "location": "L1",
+   "title": "Lead Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 0.65,
+    "Washington jobs": 0.35
+   },
+   "state_shares": {
+    "OR": 0.65,
+    "WA": 0.35
+   },
+   "ssn": "993-45-5877"
+  },
+  {
+   "id": "101",
+   "name": "Mike Tran",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 36.0,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 0.6,
+    "Washington jobs": 0.4
+   },
+   "state_shares": {
+    "OR": 0.6,
+    "WA": 0.4
+   },
+   "ssn": "984-44-6800"
+  },
+  {
+   "id": "102",
+   "name": "Josh Abernathy",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 34.5,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 0.7,
+    "Washington jobs": 0.3
+   },
+   "state_shares": {
+    "OR": 0.7,
+    "WA": 0.3
+   },
+   "ssn": "941-40-7282"
+  },
+  {
+   "id": "103",
+   "name": "Dylan Price",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 33.0,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 0.65,
+    "Washington jobs": 0.35
+   },
+   "state_shares": {
+    "OR": 0.65,
+    "WA": 0.35
+   },
+   "ssn": "998-45-9977"
+  },
+  {
+   "id": "104",
+   "name": "Arturo Vega",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 31.0,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 0.7,
+    "Washington jobs": 0.3
+   },
+   "state_shares": {
+    "OR": 0.7,
+    "WA": 0.3
+   },
+   "ssn": "969-44-6366"
+  },
+  {
+   "id": "105",
+   "name": "Ben Whitley",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 29.5,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 0.75,
+    "Washington jobs": 0.25
+   },
+   "state_shares": {
+    "OR": 0.75,
+    "WA": 0.25
+   },
+   "ssn": "930-45-2816"
+  },
+  {
+   "id": "106",
+   "name": "Sid Kaplan",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 27.0,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 1.0,
+    "Washington jobs": 0.0
+   },
+   "ssn": "962-49-8951"
+  },
+  {
+   "id": "107",
+   "name": "Noah Fields",
+   "entity": "E1",
+   "dept": "CREW",
+   "kind": "hourly",
+   "rate": 25.0,
+   "state": "OR",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "location_shares": {
+    "Oregon jobs": 1.0,
+    "Washington jobs": 0.0
+   },
+   "ssn": "942-44-5403"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0057:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 58000,
+   "state": "OR",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "941-42-1580"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0056:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 130000,
+   "state": "OR",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.22,
+   "k401": 0.03,
+   "state_rate": 0.08,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "996-45-2086"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-02"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "6": 6,
+  "7": 6,
+  "8": 6
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-4620",
+  "operations_description": "Residential and light commercial carpentry in the Portland area. Occasional projects in southwest Washington.",
+  "answers": {
+   "work_in_washington": "Occasionally. Washington state fund account held"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0056:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0070:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000149",
+  "engagement_id": "ENG-2026-000071",
+  "audit_type": "field",
+  "completed_at": "2026-02-17T00:00:00Z",
+  "records_received_date": "2026-02-02",
+  "requested_date": "2026-01-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "jobsite_records",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-06",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Residential and light commercial carpentry in Oregon and Washington",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Cascade Ridge audit records.pdf",
+   "lines": [
+    "From: {{PER-0057:legal_name}} <kim@cascaderidgebuilders.com>",
+    "Sent: Monday, February 2, 2026 8:40 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the 2025 audit. Most of the crew worked part of the year on the Fourth Plain apartments in Vancouver, Washington.",
+    "We report the Washington hours to Labor and Industries every quarter. The crew time sheets summary shows the hours by state.",
+    "{{PER-0057:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Cascade Ridge 941s 2025.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q1",
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4"
+   ]
+  },
+  {
+   "key": "941-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Cascade Ridge 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Cascade Ridge 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Cascade Ridge 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Cascade Ridge 941s 2025.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "Oregon OQ reports 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q1",
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4"
+   ]
+  },
+  {
+   "key": "ui-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Oregon OQ reports 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Oregon OQ reports 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Oregon OQ reports 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Oregon OQ reports 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Rose City Payroll",
+   "client_id": "RCP-3307",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Cascade Ridge payroll register 2025.xlsx"
+  },
+  {
+   "key": "hours",
+   "type": "hours_by_location",
+   "file": "Crew hours by state 2025.pdf",
+   "people": [
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107"
+   ],
+   "locations": [
+    "Oregon jobs",
+    "Washington jobs"
+   ],
+   "header": [
+    "{{ORG-0070:legal_name}}",
+    "Crew Hours by State",
+    "From daily time sheets, by quarter, 2025",
+    "Washington jobs: Fourth Plain apartments, Vancouver"
+   ]
+  },
+  {
+   "key": "stopgap",
+   "type": "text_document",
+   "file": "WC 00 03 03 C Employers Liability Coverage Endorsement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY",
+     "WC 00 03 03 C"
+    ],
+    "title": "EMPLOYERS LIABILITY COVERAGE ENDORSEMENT",
+    "paragraphs": [
+     "Policy WC-OR-1180462     Insured: {{ORG-0070:legal_name}}",
+     "This endorsement applies only to work in a state shown in the Schedule. Employers liability insurance applies to bodily injury by accident or disease arising out of employment in that state. This policy does not provide workers compensation insurance in that state.",
+     [
+      "h",
+      "Schedule"
+     ],
+     [
+      "field",
+      "stop_gap_state",
+      "State: Washington",
+      "WA"
+     ],
+     "Premium basis: payroll for work in Washington. Rate per $100 of payroll as shown on the Information Page."
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Cascade Ridge.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0057:mailing.street}}, Sacramento CA 95860",
+    "insured": "{{ORG-0070:legal_name}}",
+    "policy": "WC-OR-1180462",
+    "period": "01/01/2025 - 01/01/2026",
+    "class_rows": [
+     [
+      "OR",
+      "5403",
+      "Carpentry",
+      "All crew hours",
+      "see register"
+     ],
+     [
+      "OR",
+      "8810",
+      "Clerical",
+      "Kim, Dean",
+      "see register"
+     ]
+    ],
+    "officers": [
+     "{{PER-0056:legal_name}} - President - included"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "1/30/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-OR-1180462.pdf",
+   "content": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "producer": "{{ORG-0083:legal_name}}",
+    "policy_number": "WC-OR-1180462",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0070:legal_name}}",
+    "fein": "{{ORG-0070:fein}}",
+    "address": "{{ORG-0070:street.street}}",
+    "city": "{{ORG-0070:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "OR"
+    ],
+    "states_3c": "None",
+    "el_limits": "$1,000,000 each accident / $1,000,000 policy limit / $1,000,000 each employee",
+    "rows": [],
+    "deposit": "20,794.57",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 36 03 01",
+      "Oregon Amendatory Endorsement"
+     ],
+     [
+      "WC 00 03 03 C",
+      "Employers Liability Coverage Endorsement, Washington"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-or",
+   "type": "business_registration",
+   "file": "OR SOS annual report Cascade Ridge 2025.pdf",
+   "content": {
+    "state_title": "Oregon Secretary of State, Corporation Division",
+    "form_title": "Annual Report, Domestic Business Corporation",
+    "control_number": "1388204-90",
+    "name": "{{ORG-0070:legal_name}}",
+    "jurisdiction": "Oregon",
+    "year": "2025",
+    "principal_address": "{{ORG-0070:street.street}}",
+    "principal_city": "{{ORG-0070:street.csz}}",
+    "agent_name": "{{PER-0056:legal_name}}",
+    "agent_address": "{{ORG-0070:street.street}}",
+    "agent_city": "{{ORG-0070:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0056:legal_name}}",
+      "President",
+      "{{ORG-0070:street.street}}, {{ORG-0070:street.csz}}"
+     ],
+     [
+      "{{PER-0056:legal_name}}",
+      "Secretary",
+      "{{ORG-0070:street.street}}, {{ORG-0070:street.csz}}"
+     ]
+    ],
+    "filed": "02/04/2025"
+   }
+  },
+  {
+   "key": "lni",
+   "type": "lni_quarterly",
+   "file": "WA L&I quarterly reports 2025.pdf",
+   "record_type": "state_fund_report",
+   "content": {
+    "doc_type": "state_fund_report",
+    "hours_doc": "hours",
+    "location": "Washington jobs",
+    "quarters": [
+     "2025 Q1",
+     "2025 Q2",
+     "2025 Q3",
+     "2025 Q4"
+    ],
+    "risk_class": "0510",
+    "risk_description": "Wood frame building construction",
+    "header": [
+     "Washington State Department of Labor and Industries",
+     "Employer's Quarterly Report, workers' compensation, filed 2025",
+     "Employer: {{ORG-0070:legal_name}}     UBI 604 118 227"
+    ],
+    "cols": [
+     "Quarter",
+     "Risk class",
+     "Description",
+     ">Worker hours",
+     ">Workers"
+    ],
+    "widths": [
+     70,
+     70,
+     220,
+     90,
+     60
+    ],
+    "row_fields": [
+     "quarter",
+     "risk_class",
+     "description",
+     "worker_hours",
+     "workers"
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report places all crew hours in Oregon. The crew hours by state show about 30 percent in Washington",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[*].pay_components.state"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "missing_part",
+   "bundle": "Oregon OQ reports 2025.pdf",
+   "part": "ui-2025-Q3",
+   "description": "The third quarter Oregon report is missing. The 941 and the register cover the quarter",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "sources.payroll[state_ui E1 2025-Q3]"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "941-2025-Q1",
+   "file": "scan_0202_2.pdf",
+   "treatment": "scanned",
+   "description": "The first quarter 941 arrived twice",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "washington_payroll_at_stop_gap_rate"
+ },
+ "narrative": "# Case W21: {{ORG-0070:names.1}}, Portland, Oregon\n\nWorkers' compensation final audit, field audit. Policy WC-OR-1180462, 1 January 2025 to 1 January 2026, written by {{ORG-0057:legal_name}}. Item 3A lists Oregon. The policy carries the Employers Liability Coverage Endorsement (WC 00 03 03 C) for Washington, which provides stop gap employers liability where only the state fund writes workers' compensation.\n\n## The insured's year\n\n{{ORG-0070:names.1}} frames and finishes residential and light commercial buildings (5403), with an office (8810). Six of its eight carpenters spent between 25 and 40 percent of their hours on an apartment project in Vancouver, Washington. The insured reports those hours to the Washington state fund.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places all crew hours in Oregon |\n| DQ2 | The third quarter Oregon report is missing |\n| DQ3 | One 941 arrives twice |\n\n## Expected results\n\nWashington payroll is left out of workers' compensation premium and charged at the carrier's stop gap rate for Washington. Oregon payroll is rated as usual, with F1 by class. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-or",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "guide": {
+  "summary": "An Oregon builder whose carpenters spent a quarter to two fifths of their hours on an apartment project in Vancouver, Washington. Washington's workers' compensation runs through its state fund, so that payroll is left out of the policy's premium and charged only for stop gap employers liability.",
+  "scenario": "Cascade Ridge Builders, Inc. frames and finishes residential and light commercial buildings in Oregon, rated in class 5403 with its office in 8810. Its policy with Pacific Crest ran from 1 January 2025 to 1 January 2026, with Oregon in Item 3A.\n\nIn Washington, workers' compensation is written only by the state fund, to which the insured reports its Washington hours every quarter. A private policy can still give employers liability there, by the stop gap endorsement, WC 00 03 03 C, which this policy carries.\n\n| Work | Where | In the audit |\n| --- | --- | --- |\n| Oregon jobs | Oregon | Rated in 5403 under the policy, F1 by class |\n| Fourth Plain apartments, Vancouver | Washington | Left out of workers' compensation premium. Charged at the carrier's stop gap rate for Washington |\n\nSix of the eight carpenters split their time, as the crew hours by state show. The Washington quarterly reports to the state fund give the same Washington hours, quarter by quarter. The insured's own payroll report places all crew hours in Oregon. In the reconciliation, the stop gap charge is a separate step outside the class premium.",
+  "files": {
+   "cover": "The office manager's email with the records",
+   "reg": "The 2025 payroll register",
+   "hours": "Crew hours by state and quarter, from the daily time sheets",
+   "stopgap": "The stop gap endorsement, WC 00 03 03 C, for Washington",
+   "selfaudit": "The insured's payroll report. Planted: all crew hours in Oregon. Scanned",
+   "pip": "The policy information page: Oregon in Item 3A and the stop gap endorsement",
+   "sos-or": "The Oregon annual report, naming Dean Kowalski as president",
+   "lni": "The quarterly reports to Washington's state fund: worker hours in risk class 0510"
+  },
+  "provenance_examples": [
+   "Two values show W21's evidence and pricing.",
+   "",
+   "Worker hours on the Washington state fund reports, read from each quarter's row:",
+   "",
+   "```json\n[\n  {\n    \"field\": \"row[2025 Q1].worker_hours\",\n    \"raw\": \"1,115.50\",\n    \"page\": 1,\n    \"box\": [\n      449.2,\n      82.5,\n      482.0,\n      93.0\n    ]\n  },\n  {\n    \"field\": \"row[2025 Q2].worker_hours\",\n    \"raw\": \"943.30\",\n    \"page\": 1,\n    \"box\": [\n      456.2,\n      96.5,\n      482.0,\n      107.0\n    ]\n  },\n  {\n    \"field\": \"row[2025 Q3].worker_hours\",\n    \"raw\": \"1,134.60\",\n    \"page\": 1,\n    \"box\": [\n      449.2,\n      110.5,\n      482.0,\n      121.0\n    ]\n  },\n  {\n    \"field\": \"row[2025 Q4].worker_hours\",\n    \"raw\": \"922.80\",\n    \"page\": 1,\n    \"box\": [\n      456.2,\n      124.5,\n      482.0,\n      135.0\n    ]\n  }\n]\n```",
+   "",
+   "The reconciliation, with the stop gap charge as its own step:",
+   "",
+   "```json\n{\n  \"estimated_premium\": 20686.57,\n  \"steps\": [\n    {\n      \"order\": 1,\n      \"kind\": \"finding\",\n      \"ref\": \"F8-OT\",\n      \"description\": \"Payroll rule, overtime premium\",\n      \"amount\": -406.32,\n      \"running_total\": 20280.25\n    },\n    {\n      \"order\": 2,\n      \"kind\": \"finding\",\n      \"ref\": \"F1\",\n      \"description\": \"Payroll differences from the estimate not explained by other findings\",\n      \"amount\": 1212.21,\n      \"running_total\": 21492.46\n    },\n    {\n      \"order\": 3,\n      \"kind\": \"charge\",\n      \"ref\": \"outside_class_premium\",\n      \"description\": \"Charges outside the class premium, such as stop gap\",\n      \"amount\": 167.9,\n      \"running_total\": 21660.36\n    }\n  ],\n  \"final_premium\": 21660.36,\n  \"residual\": 0.0\n}\n```"
+  ]
+ }
+}

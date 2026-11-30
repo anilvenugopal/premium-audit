@@ -1,0 +1,280 @@
+"""Builds the reference pack. Tables, columns, code values and effective date ranges follow the published structure.
+Figures are approximations. Items not yet confirmed carry confirm=true and are listed by the coverage report."""
+import json, csv, os, sys, datetime as dt, zlib
+H = lambda t: zlib.crc32(t.encode())
+from decimal import Decimal as D, ROUND_HALF_UP
+P = sys.argv[1]
+for sub in ('metadata/tables', 'metadata/code_lists', 'data'): os.makedirs(os.path.join(P, sub), exist_ok=True)
+for sub in ('metadata/tables', 'metadata/code_lists', 'data'):
+    for f in os.listdir(os.path.join(P, sub)): os.remove(os.path.join(P, sub, f))
+J = lambda p, o: json.dump(o, open(os.path.join(P, p), 'w'), indent=2)
+def col(n, t, desc, req=True, cl=None, unit=None):
+    c = {'name': n, 'type': t, 'required': req, 'description': desc}
+    if cl: c['code_list'] = cl
+    if unit: c['unit'] = unit
+    return c
+EFF = [col('effective_date', 'date', 'First policy effective date the row applies to'), col('expiration_date', 'date', 'Last policy effective date the row applies to. Blank means in force', False),
+       col('effective_date_basis', 'enum', 'How the effective date was set', cl='effective_date_basis')]
+PROV = [col('provenance', 'enum', 'Public fact or approximation', cl='provenance'), col('confirm', 'boolean', 'True where a code, wording or rule still needs confirmation against the licensed source'), col('source_ref', 'string', 'Source, or basis of an approximation', False)]
+S = col('state', 'string', 'Two-letter state code', cl='state')
+CARRIER = col('carrier', 'string', 'Carrier name', cl='carrier')
+T = {
+ 'jurisdictions': ('Every state and DC: rating organization, market type, pricing type, cycle date', 'one row per state', ['state'], False,
+   [S, col('name', 'string', 'State name'), col('bureau', 'enum', 'Rating organization', cl='bureau'), col('market', 'enum', 'Market type', cl='market'),
+    col('pricing_type', 'enum', 'What the bureau publishes', cl='pricing_type'), col('loss_cost_cycle', 'string', 'Usual effective date of the annual filing, MM-DD', False), col('build_phase', 'string', 'Build phase', False)], 'None'),
+ 'class_codes': ('Workers compensation classifications in use in a state', 'one row per state, class code and effective period', ['state', 'class_code', 'effective_date'], True,
+   [S, col('class_code', 'string', 'Four-character class code as displayed, leading zeros kept'), col('phraseology', 'string', 'Classification phraseology'), col('premium_basis', 'enum', 'Premium basis', cl='premium_basis'),
+    col('industry_group', 'enum', 'Industry group', cl='industry_group'), col('hazard_group', 'enum', 'Hazard group', False, cl='hazard_group'), col('standard_exception', 'boolean', 'Standard exception classification'),
+    col('federal_flag', 'string', 'F or M where the class carries that designation', False, cl='federal_flag'),
+    col('dual_wage_side', 'enum', 'For a dual wage class: high or low', False, cl='dual_wage_side'), col('dual_wage_companion', 'string', 'The other class of the dual wage pair', False),
+    col('dual_wage_threshold', 'decimal', 'Regular hourly wage that divides the pair. High side: equals or exceeds it', False, unit='USD per hour')], 'Bureau classification manuals; NCCI Basic Manual Appendix E'),
+ 'loss_costs': ('Bureau loss costs, pure premiums or rates per 100 of payroll, or per capita where flagged P', 'one row per state, class code and effective period', ['state', 'class_code', 'effective_date'], True,
+   [S, col('class_code', 'string', 'Class code'), col('value_type', 'enum', 'loss_cost, pure_premium or rate', cl='pricing_type'), col('published', 'boolean', 'False where the page shows a dash'),
+    col('value', 'decimal', 'Published value at the precision the bureau files', False, unit='per 100 of payroll, or per capita'), col('decimal_places', 'integer', 'Precision of the published value'),
+    col('footnote_flags', 'string', 'Flags printed after the code', False, cl='footnote_flag_set'), col('expected_loss_rate', 'decimal', 'Expected loss rate (NCCI states)', False), col('d_ratio', 'decimal', 'Discount ratio (NCCI states)', False),
+    col('elf_a1', 'decimal', 'Expected loss factor A-1 (Pennsylvania and Delaware)', False), col('elf_a2', 'decimal', 'Expected loss factor A-2', False), col('elf_a3', 'decimal', 'Expected loss factor A-3', False)], 'Bureau loss cost, pure premium or rate pages'),
+ 'state_misc_values': ('State advisory miscellaneous values', 'one row per state, item and effective period', ['state', 'item', 'effective_date'], True,
+   [S, col('item', 'enum', 'Value', cl='state_misc_item'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'Bureau miscellaneous values pages; state notices'),
+ 'deductible_ler': ('Advisory loss elimination ratios for per-claim deductibles', 'one row per state, deductible, hazard group and effective period', ['state', 'deductible_amount', 'hazard_group', 'effective_date'], True,
+   [S, col('deductible_amount', 'decimal', 'Per-claim deductible', unit='USD'), col('hazard_group', 'enum', 'Hazard group', cl='hazard_group'), col('loss_elimination_ratio', 'decimal', 'Share of losses eliminated', unit='fraction')], 'Bureau miscellaneous values pages'),
+ 'officer_limits': ('Payroll limits for officers, partners and sole proprietors, in the unit the state publishes', 'one row per state, owner type and effective period', ['state', 'owner_type', 'effective_date'], True,
+   [S, col('owner_type', 'enum', 'Owner type', cl='owner_type'), col('weekly_minimum', 'decimal', 'Weekly minimum', False, unit='USD'), col('weekly_maximum', 'decimal', 'Weekly maximum', False, unit='USD'),
+    col('annual_minimum', 'decimal', 'Annual minimum where the state publishes annual limits', False, unit='USD'), col('annual_maximum', 'decimal', 'Annual maximum', False, unit='USD'), col('annual_payroll', 'decimal', 'Fixed annual payroll assigned', False, unit='USD')], 'Bureau miscellaneous values pages'),
+ 'payroll_rules': ('State rules on what counts as payroll', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
+   [S, col('rule_id', 'enum', 'Rule', cl='payroll_rule'), col('value', 'string', 'Rule value'), col('condition', 'string', 'Condition', False), col('rule_ref', 'string', 'Manual rule or filing item', False)], 'Bureau manual payroll rules'),
+ 'subcontractor_minimums': ('Minimum share of a subcontract price charged when uninsured subcontractor payroll is not available', 'one row per state, type and effective period', ['state', 'subcontract_type', 'effective_date'], True,
+   [col('state', 'string', 'State, or ALL', cl='state_or_all'), col('subcontract_type', 'enum', 'Type of work', cl='subcontract_type'), col('minimum_share', 'decimal', 'Minimum share', unit='fraction'), col('rule_ref', 'string', 'Manual rule', False)], 'NCCI Basic Manual Rule 2-H'),
+ 'carrier_rating_values': ('Values a carrier files for a state', 'one row per carrier, state, item and effective period', ['carrier', 'state', 'item', 'effective_date'], True,
+   [CARRIER, S, col('item', 'enum', 'Value', cl='carrier_item'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'Carrier rate filings'),
+ 'premium_discount': ('Premium discount by band of standard premium', 'one row per carrier, state, table type, band and effective period', ['carrier', 'state', 'table_type', 'band_from', 'effective_date'], True,
+   [CARRIER, S, col('table_type', 'enum', 'type_a (stock, code 0063) or type_b (non-stock, code 0064)', cl='discount_table'), col('band_from', 'decimal', 'From', unit='USD'), col('band_to', 'decimal', 'To. Blank for the top band', False, unit='USD'), col('discount', 'decimal', 'Discount', unit='fraction')], 'Carrier rate filings'),
+ 'premium_algorithm': ('Rating steps in order with their statistical codes', 'one row per state, step and effective period', ['state', 'step_order', 'effective_date'], True,
+   [S, col('step_order', 'integer', 'Order'), col('step_id', 'enum', 'Step', cl='algorithm_step'), col('statistical_code', 'string', 'Statistical code', False), col('basis', 'string', 'What the step applies to')], 'Bureau premium algorithms; statistical plans'),
+ 'statistical_codes': ('Statistical codes for premium items', 'one row per code and scope', ['code', 'scope'], False,
+   [col('code', 'string', 'Four-digit code'), col('description', 'string', 'What the code reports'), col('scope', 'string', 'ALL, or the state or bureau')], 'NCCI and bureau statistical plans'),
+ 'noncompliance': ('Audit noncompliance charge', 'one row per state and effective period', ['state', 'effective_date'], True,
+   [S, col('multiple_of_estimated_premium', 'decimal', 'Maximum multiple of estimated premium'), col('attempts_required', 'integer', 'Attempts before the charge'), col('statistical_code', 'string', 'Code', False)], 'NCCI filing and state adoptions'),
+ 'audit_requirements': ('State requirements on audit timing and method', 'one row per state, requirement and effective period', ['state', 'requirement', 'effective_date'], True,
+   [S, col('requirement', 'enum', 'Requirement', cl='audit_requirement'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'State statutes, regulations and bureau rules'),
+ 'retro_tax_multipliers': ('Tax multipliers for retrospective rating', 'one row per state and effective period', ['state', 'effective_date'], True,
+   [S, col('tax_multiplier', 'decimal', 'Tax multiplier', unit='factor')], 'Retrospective rating plan manual state pages'),
+ 'code_crosswalk': ('Class code correspondence between bureaus', 'one row per pair', ['from_state', 'from_code', 'to_state', 'to_code'], False,
+   [col('from_state', 'string', 'From state, or NCCI for the national code', cl='state_or_ncci'), col('from_code', 'string', 'From code'), col('to_state', 'string', 'To state', cl='state_or_ncci'), col('to_code', 'string', 'To code'),
+    col('match_type', 'enum', 'exact or partial', cl='match_type')], 'Bureau cross-reference tables'),
+ 'gl_classes': ('General liability classifications', 'one row per class code', ['class_code'], False,
+   [col('class_code', 'string', 'Five-digit class code'), col('description', 'string', 'Classification description'), col('premium_basis', 'enum', 'Premium basis', cl='gl_basis'),
+    col('basis_unit', 'string', 'Unit the rate applies to'), col('products_rating', 'enum', 'How products and completed operations are rated', cl='products_rating')], 'ISO Commercial Lines Manual classification table'),
+ 'gl_basis_definitions': ('What each general liability premium basis includes and excludes', 'one row per basis and item', ['premium_basis', 'item'], False,
+   [col('premium_basis', 'enum', 'Premium basis', cl='gl_basis'), col('item', 'string', 'Item'), col('treatment', 'enum', 'include or exclude', cl='treatment')], 'ISO Commercial Lines Manual premium base definitions'),
+ 'gl_loss_costs': ('General liability loss costs per unit of exposure', 'one row per state, class and effective period', ['state', 'class_code', 'effective_date'], True,
+   [S, col('class_code', 'string', 'Class code'), col('premises_operations', 'decimal', 'Premises and operations loss cost', False), col('products_completed_operations', 'decimal', 'Products and completed operations loss cost', False)], 'ISO loss costs'),
+ 'gl_carrier_rules': ('Carrier rules for general liability audits', 'one row per carrier and rule', ['carrier', 'rule_id'], False,
+   [CARRIER, col('rule_id', 'enum', 'Rule', cl='gl_rule'), col('value', 'string', 'Rule value')], 'Carrier general liability manual'),
+}
+ds = {'name': 'premium-audit-reference-pack', 'version': '2026.11.2', 'as_of': '2026-11-15', 'coverage_start': '2024-01-01',
+      'description': 'Reference data for premium audit evaluation. Tables, columns, codes and effective date ranges follow the published structure. Figures are approximations.',
+      'provenance': {'public_fact': 'A fact from a public filing, order, notice, plan or manual page named in source_ref', 'approximation': 'A figure set near published levels'},
+      'effective_date_basis': {'actual': 'The date stated in the source', 'filing_cycle': "The state's filing cycle date", 'coverage_start': 'The rule predates the pack. Dated from the start of coverage'},
+      'lookup_rule': 'A row applies when effective_date <= policy effective date and expiration_date is blank or >= policy effective date.',
+      'tables': [f'metadata/tables/{t}.json' for t in T], 'code_lists': 'metadata/code_lists'}
+J('metadata/dataset.json', ds)
+for t, (desc, grain, key, dated, cols, lic) in T.items():
+    J(f'metadata/tables/{t}.json', {'table': t, 'description': desc, 'file': f'data/{t}.csv', 'grain': grain, 'key': key, 'effective_dated': dated, 'columns': cols + (EFF if dated else []) + PROV, 'licensed_equivalent': lic})
+
+STATES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'DC': 'District of Columbia', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming'}
+BUREAU = {'CA': 'WCIRB-CA', 'DE': 'DCRB-DE', 'IN': 'ICRB-IN', 'MA': 'WCRIBMA-MA', 'MI': 'CAOM-MI', 'MN': 'MWCIA-MN', 'NJ': 'CRIB-NJ', 'NY': 'NYCIRB-NY', 'NC': 'NCRB-NC', 'PA': 'PCRB-PA', 'WI': 'WCRB-WI'}
+MONO = ('ND', 'OH', 'WA', 'WY')
+NCCI_CYCLE = {'AL': '03-01', 'AK': '01-01', 'AZ': '01-01', 'AR': '07-01', 'CO': '01-01', 'CT': '01-01', 'DC': '01-01', 'FL': '01-01', 'GA': '03-01', 'HI': '01-01', 'ID': '01-01', 'IL': '01-01', 'IN': '01-01', 'IA': '01-01', 'KS': '01-01', 'KY': '01-01',
+              'LA': '05-01', 'ME': '04-01', 'MD': '01-01', 'MS': '03-01', 'MO': '01-01', 'MT': '07-01', 'NE': '02-01', 'NV': '03-01', 'NH': '01-01', 'NM': '01-01', 'NC': '04-01', 'OK': '01-01', 'OR': '01-01', 'RI': '08-01', 'SC': '04-01', 'SD': '07-01', 'TN': '03-01', 'TX': '07-01', 'UT': '02-01', 'VA': '04-01', 'VT': '04-01', 'WV': '01-01'}
+OTHER_CYCLE = {'CA': ('09-01', True), 'PA': ('04-01', False), 'NJ': ('01-01', False), 'WI': ('10-01', False), 'NY': ('10-01', False), 'MA': ('07-01', False), 'MI': ('01-01', True), 'MN': ('01-01', True), 'DE': ('12-01', True)}
+PRICING = {'NJ': ('rate', False), 'WI': ('rate', False), 'MA': ('rate', False), 'FL': ('rate', True), 'CA': ('pure_premium', False), 'MI': ('pure_premium', True), 'MN': ('pure_premium', True), 'DE': ('rate', True), 'IN': ('loss_cost', True), 'NC': ('loss_cost', True)}
+PHASE = {'CA': '1', 'NY': '2', 'PA': '2', 'DE': '2', 'NJ': '2', 'WI': '2', 'MI': '2', 'NC': '3', 'MN': '3', 'MA': '3', 'IN': '3'}
+CARRIERS = {'Peachstate Mutual Insurance Company': ('GA', 'TN', 'AL', 'MS', 'FL', 'VA'), 'Prairie Shield Casualty Company': ('IL', 'MO', 'WI', 'MI', 'MN', 'IN', 'OK', 'TX', 'LA'),
+            'Allegheny Atlantic Insurance Company': ('PA', 'NJ', 'NY', 'MA', 'NC'), 'Pacific Crest Indemnity Company': ('CA', 'OR', 'AZ', 'WA')}
+CL = {'state': sorted(STATES), 'state_or_all': ['ALL'] + sorted(STATES), 'state_or_ncci': ['NCCI'] + sorted(STATES), 'bureau': ['NCCI', 'STATE_FUND'] + sorted(BUREAU.values()), 'market': ['ncci', 'independent', 'monopolistic'],
+ 'pricing_type': ['loss_cost', 'pure_premium', 'rate', 'none'], 'industry_group': ['Manufacturing', 'Contracting', 'Office and Clerical', 'Goods and Services', 'Miscellaneous'], 'hazard_group': list('ABCDEFG'), 'premium_basis': ['payroll', 'per_capita'],
+ 'federal_flag': ['F', 'M'], 'dual_wage_side': ['high', 'low'], 'footnote_flag_set': ['F', 'M', 'N', 'P', '*', 'F*', 'M*', 'N*', 'P*'],
+ 'state_misc_item': ['terrorism_advisory_loss_cost', 'catastrophe_advisory_loss_cost', 'uslh_coverage_percentage', 'non_f_uslh_factor', 'payroll_cap_per_employee', 'employer_assessment_factor'],
+ 'owner_type': ['executive_officer', 'llc_member', 'partner', 'sole_proprietor'], 'payroll_rule': ['overtime_premium_excluded', 'tips_included', 'service_charges_included', 'salary_deferrals_included', 'payroll_cap_per_employee'],
+ 'subcontract_type': ['labor_only', 'labor_and_materials', 'equipment_with_operator', 'piecework'], 'carrier': sorted(CARRIERS),
+ 'carrier_item': ['loss_cost_multiplier', 'rate_deviation', 'rate_rounding_places', 'expense_constant', 'minimum_premium_multiplier', 'minimum_premium_maximum', 'stop_gap_rate', 'gl_loss_cost_multiplier', 'gl_minimum_premium'],
+ 'discount_table': ['type_a', 'type_b'], 'algorithm_step': ['manual_premium', 'flat_charges', 'employers_liability', 'experience_mod', 'schedule_rating', 'standard_premium', 'premium_discount', 'expense_constant', 'terrorism', 'catastrophe', 'minimum_premium', 'assessment'],
+ 'audit_requirement': ['complete_within_days', 'physical_audit_premium_threshold'], 'match_type': ['exact', 'partial'],
+ 'gl_basis': ['admissions', 'area', 'each', 'gross_sales', 'payroll', 'total_cost', 'total_operating_expenditures', 'units'], 'products_rating': ['included', 'separate'], 'treatment': ['include', 'exclude'],
+ 'gl_rule': ['uninsured_subcontractor_treatment', 'intercompany_sales_between_named_insureds', 'minimum_premium_applies', 'clerical_payroll_rated'],
+ 'provenance': ['public_fact', 'approximation'], 'effective_date_basis': ['actual', 'filing_cycle', 'coverage_start']}
+for k, v in CL.items(): J(f'metadata/code_lists/{k}.json', {'code_list': k, 'values': v})
+ROWS = {t: [] for t in T}
+def add(t, **r):
+    r.setdefault('confirm', 'false'); ROWS[t].append({k: ('true' if v is True else 'false' if v is False else v) for k, v in r.items()})
+def cycle(s): return NCCI_CYCLE.get(s) or OTHER_CYCLE.get(s, ('01-01', True))[0]
+def editions(s, years):
+    md = cycle(s); out = []
+    for y in years:
+        e = dt.date.fromisoformat(f'{y}-{md}'); x = dt.date.fromisoformat(f'{y + 1}-{md}') - dt.timedelta(days=1)
+        out.append((str(e), str(x)))
+    return out
+# ---- jurisdictions
+for s, n in sorted(STATES.items()):
+    pt, pc = PRICING.get(s, ('none', False) if s in MONO else ('loss_cost', False))
+    oc = OTHER_CYCLE.get(s)
+    add('jurisdictions', state=s, name=n, bureau='STATE_FUND' if s in MONO else BUREAU.get(s, 'NCCI'), market='monopolistic' if s in MONO else 'independent' if s in BUREAU else 'ncci', pricing_type=pt,
+        loss_cost_cycle='' if s in MONO else cycle(s), build_phase='excluded' if s in MONO else PHASE.get(s, '1'), provenance='public_fact', confirm=bool(pc or (oc and oc[1])),
+        source_ref='NCCI Anticipated Effective Dates by State; bureau circulars' if s not in MONO else 'Primer Section 2.1')
+# ---- classes used by the cases, with national phraseology, by state
+NAT = {  # code: (phraseology, industry group, hazard group, standard exception, base loss cost, confirm phraseology)
+ '5551': ('Roofing—All Kinds & Drivers', 'Contracting', 'F', False, 11.5, False), '8810': ('Clerical Office Employees NOC', 'Office and Clerical', 'C', True, 0.10, False),
+ '8871': ('Clerical Telecommuter Employees', 'Office and Clerical', 'C', True, 0.08, False), '8742': ('Salespersons, Collectors or Messengers—Outside', 'Office and Clerical', 'C', True, 0.25, False),
+ '7380': ('Drivers, Chauffeurs and Their Helpers NOC—Commercial', 'Goods and Services', 'E', True, 2.8, False), '9082': ('Restaurant NOC', 'Goods and Services', 'B', False, 1.0, False),
+ '9083': ('Restaurant: Fast Food', 'Goods and Services', 'B', False, 0.8, False), '7219': ('Trucking: NOC—All Employees & Drivers', 'Goods and Services', 'E', False, 3.5, True),
+ '7228': ('Trucking: Local Hauling Only—All Employees & Drivers', 'Goods and Services', 'E', False, 3.0, True), '7229': ('Trucking: Long Distance Hauling—All Employees & Drivers', 'Goods and Services', 'E', False, 3.8, True),
+ '8017': ('Store: Retail NOC', 'Goods and Services', 'B', False, 0.9, True), '8803': ('Auditors, Accountants or Factory Cost or Office Systems Consultants—Traveling', 'Office and Clerical', 'C', False, 0.05, True),
+ '3632': ('Machine Shop NOC', 'Manufacturing', 'D', False, 1.6, False), '5403': ('Carpentry NOC', 'Contracting', 'F', False, 4.0, False),
+ '5645': ('Carpentry—Detached One- or Two-Family Dwellings', 'Contracting', 'F', False, 6.0, True), '8292': ('Warehouse NOC', 'Goods and Services', 'D', False, 2.2, False),
+ '8018': ('Store: Wholesale NOC', 'Goods and Services', 'D', False, 1.6, True), '9014': ('Janitorial Services by Contractors—No Window Cleaning Above Ground Level & Drivers', 'Goods and Services', 'C', False, 2.3, True),
+ '0042': ('Landscape Gardening & Drivers', 'Miscellaneous', 'D', False, 3.0, True), '5191': ('Office Machine or Appliance Installation, Inspection, Adjustment or Repair', 'Contracting', 'D', False, 0.9, True),
+ '5537': ('Heating, Ventilation, Air-Conditioning and Refrigeration Systems—Installation, Service and Repair & Drivers', 'Contracting', 'E', False, 2.0, True),
+ '5190': ('Electrical Wiring—Within Buildings & Drivers', 'Contracting', 'E', False, 2.0, False), '6005': ('Jetty or Breakwater Construction—All Operations to Completion & Drivers', 'Contracting', 'G', False, 4.5, True),
+}
+PA = {'0899': ('Restaurant', 'Goods and Services', 'B', False, 1.3, True), '0897': ('Fast Food Restaurant', 'Goods and Services', 'B', False, 1.1, False), '0953': ('Clerical Office Employees', 'Office and Clerical', 'C', True, 0.15, False),
+      '0951': ('Salespersons—Outside', 'Office and Clerical', 'C', True, 0.40, True), '0822': ('Telecommuting Clerical Employees', 'Office and Clerical', 'C', True, 0.12, False)}
+CA = {'5140': ('Electrical Wiring — within buildings — including installation or repair of electrical fixtures — including shop, yard or storage operations — employees whose regular hourly wage equals or exceeds $36.00 per hour', 'Contracting', None, False, 3.4, False),
+      '5190': ('Electrical Wiring — within buildings — including installation or repair of electrical fixtures — including shop, yard or storage operations — employees whose regular hourly wage does not equal or exceed $36.00 per hour', 'Contracting', None, False, 6.9, False),
+      '5195': ('Communications Cabling', 'Contracting', None, False, 2.9, True), '8810': ('Clerical Office Employees', 'Office and Clerical', None, True, 0.30, False), '8742': ('Salespersons — Outside', 'Office and Clerical', None, True, 0.60, True)}
+CA_DUAL = {'5140': ('high', '5190'), '5190': ('low', '5140')}
+NEED = {'GA': ['5551', '8810', '8742', '8017', '8292', '7380'], 'TN': ['9082', '9083', '8810', '7219', '7228', '7229'], 'AL': ['7219', '7228', '7229', '8810'], 'MS': ['7219', '7228', '7229', '8810'], 'AZ': ['8017', '8292', '8810'],
+        'VA': ['8810', '8742', '8803'], 'IL': ['3632', '8810', '8742'], 'FL': ['5645', '5403', '8810'], 'TX': ['8018', '7380', '8810', '9014'], 'OK': ['8018', '7380', '8810'], 'LA': ['8018', '7380', '8810'], 'OR': ['5403', '8810'],
+        'MO': ['8810'], 'NJ': ['6005', '5403', '8810'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810'], 'NC': ['8810']}
+SF = {'GA': 1.0, 'TN': 0.7, 'AL': 1.1, 'MS': 1.0, 'MO': 1.0, 'AZ': 0.85, 'VA': 0.8, 'FL': 1.45, 'IL': 1.35, 'TX': 0.55, 'OK': 1.0, 'LA': 1.1, 'OR': 0.9, 'NJ': 2.2, 'WI': 1.4, 'MI': 0.9, 'MN': 1.1, 'MA': 1.3, 'IN': 0.6, 'NY': 1.6, 'NC': 0.9, 'PA': 1.0, 'CA': 1.0}
+CHG26 = {'GA': -0.088, 'TN': -0.02, 'TX': -0.038, 'PA': -0.0122, 'NJ': -0.043, 'WI': -0.0197, 'NY': -0.219, 'AL': -0.045, 'LA': -0.053, 'CA': -0.03}
+def three_decimals(s, eff):  # precision the bureau files for an edition
+    if s in NCCI_CYCLE: return eff >= '2026-01-01'
+    return s in ('PA', 'NJ', 'WI') and eff >= '2026-01-01'
+def q(v, places): return str(D(str(v)).quantize(D(1).scaleb(-places), rounding=ROUND_HALF_UP))
+APPROX = 'Near published levels for the class and state'
+for s, codes in list(NEED.items()) + [('PA', list(PA)), ('CA', list(CA))]:
+    years = [2024, 2025, 2026] if s in ('WI', 'MA', 'NY') else [2025, 2026]
+    eds = editions(s, years)
+    if s == 'MA': eds = [('2024-07-01', '')]
+    if s == 'TN': eds = [('2025-03-01', '2026-02-28'), ('2026-03-01', '2026-09-30'), ('2026-10-01', '2027-02-28')]
+    table = PA if s == 'PA' else CA if s == 'CA' else NAT
+    pt = PRICING.get(s, ('loss_cost', False))[0]
+    for c in codes:
+        ph, ig, hg, se, base, cf = table[c]
+        dual = CA_DUAL.get(c) if s == 'CA' else None
+        if dual:
+            add('class_codes', state=s, class_code=c, phraseology=ph, premium_basis='payroll', industry_group=ig, standard_exception=se, dual_wage_side=dual[0], dual_wage_companion=dual[1], dual_wage_threshold='36.00',
+                effective_date='2024-09-01', expiration_date='', effective_date_basis='actual', provenance='public_fact', confirm=False,
+                source_ref='WCIRB classification search, 5140 and 5190. Threshold of 36.00 from 1 September 2024, approved by the Insurance Commissioner on 31 May 2024')
+        else: add('class_codes', state=s, class_code=c, phraseology=ph, premium_basis='payroll', industry_group=ig, hazard_group=hg or '', standard_exception=se,
+            federal_flag='', effective_date=eds[0][0], expiration_date='', effective_date_basis='filing_cycle', provenance='public_fact', confirm=bool(cf or not hg or s not in NCCI_CYCLE and s not in ('PA',)),
+            source_ref='Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table')
+        for k, (e, x) in enumerate(eds):
+            v = base * SF.get(s, 1.0) * (1 + (CHG26.get(s, -0.03) if e >= '2026-01-01' else 0)) * (1.15 if e.startswith('2024') else 1)
+            if s == 'TN' and e == '2026-10-01': v *= 1.048
+            pl = 3 if three_decimals(s, e) else 2
+            r = dict(state=s, class_code=c, value_type=pt, published=True, value=q(v, pl), decimal_places=str(pl), effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref=APPROX)
+            if s in NCCI_CYCLE: r.update(expected_loss_rate=q(v * 0.38, pl), d_ratio=q(0.40 + (H(c) % 9) / 100, 2))
+            if s in ('PA', 'DE'): r.update(elf_a1=q(v * 0.70, pl), elf_a2=q(v * 0.84, pl), elf_a3=q(v * 0.90, pl))
+            add('loss_costs', **r)
+# ---- state values, officer limits, deductibles
+for s in NEED:
+    if s in BUREAU: continue
+    for e, x in editions(s, [2025, 2026]):
+        for item, v, u in [('terrorism_advisory_loss_cost', '0.005' if e < '2026' else '0.006', 'per 100 of payroll'), ('catastrophe_advisory_loss_cost', '0.01', 'per 100 of payroll'), ('uslh_coverage_percentage', '0.50', 'fraction'), ('non_f_uslh_factor', '1.50', 'factor')]:
+            add('state_misc_values', state=s, item=item, value=v, unit=u, effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref='Near the Georgia miscellaneous values page')
+        g = 1.0 if e < '2026' else 1.03
+        add('officer_limits', state=s, owner_type='executive_officer', weekly_minimum=q(1300 * g, 2), weekly_maximum=q(5300 * g, 2), effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref='Near published NCCI-state levels')
+        for ot in ('partner', 'sole_proprietor'): add('officer_limits', state=s, owner_type=ot, annual_payroll=q(68600 * g, 0), effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref='Near published NCCI-state levels')
+        import math
+        for amt in (100, 200, 300, 400, 500, 1000, 1500, 2000, 2500):
+            for k, h in enumerate('ABCDEFG'):
+                add('deductible_ler', state=s, deductible_amount=str(amt), hazard_group=h, loss_elimination_ratio=q(0.118 * math.log(1 + amt / 260) * (1 - 0.13 * k) ** 1.6 * (1 if e < '2026' else 0.98), 3), effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref='Shape of the Georgia table')
+for s, mx in [('PA', '5400.00')]:
+    add('officer_limits', state=s, owner_type='executive_officer', weekly_maximum=mx, effective_date='2026-04-01', expiration_date='2027-03-31', effective_date_basis='actual', provenance='public_fact', source_ref='PCRB Filing C-387, designated auditable payrolls memorandum')
+    add('officer_limits', state=s, owner_type='executive_officer', weekly_maximum='5200.00', effective_date='2025-04-01', expiration_date='2026-03-31', effective_date_basis='filing_cycle', provenance='approximation', source_ref='Near the prior Pennsylvania value')
+add('officer_limits', state='CA', owner_type='executive_officer', annual_minimum='66300', annual_maximum='171600', effective_date='2026-09-01', expiration_date='2027-08-31', effective_date_basis='actual', provenance='public_fact', confirm=True, source_ref='Reported 2026 California limits. Confirm against the WCIRB USRP')
+add('officer_limits', state='CA', owner_type='executive_officer', annual_minimum='64000', annual_maximum='165800', effective_date='2025-09-01', expiration_date='2026-08-31', effective_date_basis='filing_cycle', provenance='approximation', source_ref='Near the 2026 California limits')
+for s in ('NJ', 'WI', 'NY', 'MI', 'MN', 'MA', 'IN', 'NC'):
+    add('officer_limits', state=s, owner_type='executive_officer', weekly_minimum='1250.00', weekly_maximum='5200.00', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', confirm=True, source_ref='Unit and value to confirm against the bureau table')
+for s, it, v, e, x, b, p_, src in [('NV', 'payroll_cap_per_employee', '36000.00', '2024-01-01', '2026-09-30', 'coverage_start', 'public_fact', 'GRIT Insurance, Nevada payroll cap'),
+                                   ('NV', 'payroll_cap_per_employee', '98433.60', '2026-10-01', '', 'actual', 'public_fact', 'Nevada Division of Industrial Relations FYI-DR-NV-2026-01'),
+                                   ('PA', 'terrorism_advisory_loss_cost', '0.086', '2026-04-01', '2027-03-31', 'actual', 'approximation', 'Near the PA State Workers Insurance Fund value'),
+                                   ('PA', 'catastrophe_advisory_loss_cost', '0.043', '2026-04-01', '2027-03-31', 'actual', 'approximation', 'Near the PA State Workers Insurance Fund value'),
+                                   ('PA', 'employer_assessment_factor', '0.0218', '2026-04-01', '2027-03-31', 'actual', 'approximation', 'Near the PA State Workers Insurance Fund value')]:
+    add('state_misc_values', state=s, item=it, value=v, unit='USD per year' if 'cap' in it else 'per 100 of payroll' if 'loss_cost' in it else 'factor', effective_date=e, expiration_date=x, effective_date_basis=b, provenance=p_, source_ref=src)
+# ---- payroll rules
+CS = dict(effective_date='2024-01-01', effective_date_basis='coverage_start')
+for s in sorted(STATES):
+    if s in MONO: continue
+    if s in ('PA', 'DE', 'NV'): add('payroll_rules', **CS, state=s, rule_id='overtime_premium_excluded', value='false', rule_ref='State exception', provenance='public_fact', source_ref='ICW Group payroll reporting instructions')
+    else: add('payroll_rules', **CS, state=s, rule_id='overtime_premium_excluded', value='true', condition='overtime premium shown separately by employee', rule_ref='Basic Manual payroll rule', provenance='public_fact', confirm=s in BUREAU, source_ref='NCCI payroll rule; bureau equivalents to confirm')
+    add('payroll_rules', **CS, state=s, rule_id='tips_included', value='up to federal minimum wage' if s in ('PA', 'DE') else 'false', rule_ref='Basic Manual payroll rule or state exception', provenance='public_fact', confirm=s in BUREAU and s not in ('PA', 'DE'), source_ref='ICW Group payroll reporting instructions; NCCI payroll rule')
+    add('payroll_rules', **CS, state=s, rule_id='salary_deferrals_included', value='true', rule_ref='Basic Manual payroll rule', provenance='public_fact', confirm=s in BUREAU, source_ref='NCCI payroll rule')
+    if s in NCCI_CYCLE: add('payroll_rules', state=s, rule_id='service_charges_included', value='true', rule_ref='NCCI Item B-1448', effective_date='2024-01-01', effective_date_basis='actual', provenance='public_fact', source_ref='Texas Department of Insurance order on NCCI Item B-1448')
+for t, v, src in [('labor_only', '0.90', 'Tennessee Department of Commerce and Insurance order applying Rule 2-H'), ('labor_and_materials', '0.50', 'Builders Mutual, How to prepare for an audit'), ('equipment_with_operator', '0.3333', 'Builders Mutual, How to prepare for an audit')]:
+    add('subcontractor_minimums', **CS, state='ALL', subcontract_type=t, minimum_share=v, rule_ref='Basic Manual Rule 2-H', provenance='public_fact', source_ref=src)
+# ---- carriers
+for carrier, sts in CARRIERS.items():
+    for s in sts:
+        eds = [('2024-07-01', '')] if s == 'MA' else editions(s, [2024, 2025, 2026] if s in ('WI', 'NY') else [2025, 2026]) if s != 'WA' else [('2024-01-01', '')]
+        for e, x in eds:
+            b = dict(carrier=carrier, state=s, effective_date=e, expiration_date=x, effective_date_basis='filing_cycle' if s != 'WA' else 'coverage_start', provenance='approximation', source_ref='Case carrier filing')
+            pt = PRICING.get(s, ('loss_cost', False))[0]
+            items = [('stop_gap_rate', '0.120', 'per 100 of payroll')] if s == 'WA' else ([('rate_deviation', '0.000', 'fraction')] if pt == 'rate' else [('loss_cost_multiplier', q(1.40 + (H(carrier + s) % 21) / 100, 3), 'factor')]) + \
+                    [('rate_rounding_places', '3' if three_decimals(s, e) else '2', 'decimal places'), ('expense_constant', '160' if s != 'CA' else '0', 'USD per policy'), ('minimum_premium_multiplier', '200', 'times the highest rate'), ('minimum_premium_maximum', '1500', 'USD')]
+            if s in ('NY', 'NC', 'MO'): items += [('gl_loss_cost_multiplier', '1.450', 'factor'), ('gl_minimum_premium', '500', 'USD')]
+            for it, v, u in items: add('carrier_rating_values', **b, item=it, value=v, unit=u)
+            if s == 'WA': continue
+            for tt, bands in [('type_a', [('0', '10000', '0'), ('10000', '200000', '0.091'), ('200000', '1750000', '0.113'), ('1750000', '', '0.123')]), ('type_b', [('0', '5000', '0'), ('5000', '100000', '0.020'), ('100000', '500000', '0.040'), ('500000', '', '0.060')])]:
+                for a, bt, dsc in bands: add('premium_discount', **b, table_type=tt, band_from=a, band_to=bt, discount=dsc)
+    add('gl_carrier_rules', carrier=carrier, rule_id='uninsured_subcontractor_treatment', value='cost of uninsured work rated under the class of the work performed', provenance='approximation', source_ref='Common carrier practice. Carrier-specific')
+    add('gl_carrier_rules', carrier=carrier, rule_id='intercompany_sales_between_named_insureds', value='exclude', provenance='approximation', source_ref='Carrier rule. ISO gross sales definition does not address intercompany sales')
+    add('gl_carrier_rules', carrier=carrier, rule_id='minimum_premium_applies', value='true', provenance='approximation', source_ref='Carrier rule')
+    add('gl_carrier_rules', carrier=carrier, rule_id='clerical_payroll_rated', value='false', provenance='approximation', source_ref='Carrier rule. Clerical office payroll is not rated under contractor classes')
+# ---- premium algorithm, codes, noncompliance, audit requirements, retro, crosswalk
+ALG = [('manual_premium', '', 'class exposure divided by 100 times the carrier rate'), ('experience_mod', '9898', 'manual premium'), ('schedule_rating', '9887', 'modified premium'), ('standard_premium', '', 'premium after experience and schedule rating'),
+       ('premium_discount', '0063', 'standard premium, by band'), ('expense_constant', '0900', 'per policy'), ('terrorism', '9740', 'payroll divided by 100'), ('catastrophe', '9741', 'payroll divided by 100'), ('minimum_premium', '0990', 'balance up to the policy minimum premium')]
+for s in sorted(set(NEED) | {'PA', 'CA'}):
+    for i, (st, c, b) in enumerate(ALG):
+        add('premium_algorithm', state=s, step_order=str(i + 1), step_id=st, statistical_code=c, basis=b, **CS, provenance='public_fact', confirm=s in BUREAU, source_ref='Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm')
+for c, d_, s, r in [('0063', 'Premium discount, Type A (stock)', 'ALL', 'Texas and PCRB statistical plans'), ('0064', 'Premium discount, Type B (non-stock)', 'ALL', 'NYCIRB statistical plan'), ('0900', 'Expense constant', 'ALL', 'Texas statistical plan'),
+                   ('0930', 'Waiver of subrogation', 'ALL', 'PCRB statistical plan codes'), ('9115', 'Waiver of subrogation, flat charge', 'PCRB-PA', 'PCRB statistical plan codes'), ('0931', 'Short rate premium', 'ALL', 'PCRB premium algorithm'),
+                   ('0990', 'Minimum premium balance', 'ALL', 'New York Workers Compensation Board assessment code guide'), ('9740', 'Terrorism', 'ALL', 'PCRB circular 1552'), ('9741', 'Catastrophe (other than certified acts of terrorism)', 'ALL', 'PCRB circular 1552'),
+                   ('9757', 'Audit noncompliance charge', 'ALL', 'PCRB statistical plan codes'), ('9898', 'Experience modification', 'ALL', 'Issued policy schedules'), ('9887', 'Schedule rating', 'ALL', 'Issued policy schedules'),
+                   ('9664', 'Deductible applied to manual premium before experience modification', 'PCRB-PA', 'PCRB statistical plan codes'), ('0932', 'State assessment', 'NY', 'New York Workers Compensation Board assessment code guide')]:
+    add('statistical_codes', code=c, description=d_, scope=s, provenance='public_fact', source_ref=r)
+for s in sorted(set(NEED) | {'PA', 'CA'}):
+    m_ = '1.0' if s in ('MT', 'NV') else '2.0'
+    add('noncompliance', **CS, state=s, multiple_of_estimated_premium=m_, attempts_required='2', statistical_code='9757', provenance='approximation', confirm=True, source_ref='NCCI Item B-1429 countrywide value. State adoption to confirm')
+add('audit_requirements', state='MO', requirement='complete_within_days', value='120', unit='days after expiration or cancellation', **CS, provenance='public_fact', source_ref='Missouri Department of Insurance market conduct stipulation citing section 287.955 and 20 CSR 500-6.500')
+add('audit_requirements', state='CA', requirement='physical_audit_premium_threshold', value='10500', unit='USD final premium', **CS, provenance='public_fact', source_ref='WCIRB, physical audit requirements')
+for s, v in [('TX', '1.035'), ('OK', '1.045'), ('LA', '1.050')]:
+    for e, x in editions(s, [2025, 2026]): add('retro_tax_multipliers', state=s, tax_multiplier=v, effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref='Near published retrospective tax multipliers')
+for f_, fc, t_, tc, mt, cf in [('NCCI', '8810', 'PA', '0953', 'exact', False), ('NCCI', '8742', 'PA', '0951', 'exact', True), ('NCCI', '9083', 'PA', '0897', 'exact', False), ('NCCI', '9082', 'PA', '0899', 'partial', True), ('NCCI', '8871', 'PA', '0822', 'exact', False),
+                               ('NCCI', '8810', 'CA', '8810', 'exact', False), ('NCCI', '5190', 'CA', '5140', 'partial', False), ('NCCI', '5190', 'CA', '5190', 'partial', False), ('NCCI', '8742', 'CA', '8742', 'exact', True)]:
+    add('code_crosswalk', from_state=f_, from_code=fc, to_state=t_, to_code=tc, match_type=mt, provenance='public_fact', confirm=cf, source_ref='Published cross-references')
+# ---- general liability
+for c, d_, b, u, pr, cf in [('91580', 'Contractors—Executive Supervisors or Executive Superintendents', 'payroll', 'per 1,000 of payroll', 'included', True),
+                            ('91583', 'Contractors—Subcontracted Work—In Connection With Building Construction, Reconstruction, Repair or Erection—One or Two Family Dwellings', 'total_cost', 'per 1,000 of total cost', 'included', True),
+                            ('91585', 'Contractors—Subcontracted Work—In Connection With Construction, Reconstruction, Erection or Repair of Buildings—NOC', 'total_cost', 'per 1,000 of total cost', 'included', True),
+                            ('91342', 'Carpentry—NOC', 'payroll', 'per 1,000 of payroll', 'included', False), ('92338', 'Dry Wall or Wallboard Installation', 'payroll', 'per 1,000 of payroll', 'included', False),
+                            ('92478', 'Electrical Work—Within Buildings', 'payroll', 'per 1,000 of payroll', 'included', False), ('98305', 'Painting—Interior—Buildings or Structures', 'payroll', 'per 1,000 of payroll', 'included', False),
+                            ('10100', 'Bakeries', 'gross_sales', 'per 1,000 of gross sales', 'separate', False), ('53374', 'Food Products Mfg.—Dry', 'gross_sales', 'per 1,000 of gross sales', 'separate', False),
+                            ('15224', 'Meat, Fish, Poultry or Seafood Stores', 'gross_sales', 'per 1,000 of gross sales', 'separate', False)]:
+    add('gl_classes', class_code=c, description=d_, premium_basis=b, basis_unit=u, products_rating=pr, provenance='public_fact', confirm=cf, source_ref='Published class lists and cross-references. Exact ISO wording to confirm where flagged')
+for b, it, tr in [('gross_sales', 'sales or excise taxes collected and submitted to a governmental division', 'exclude'), ('gross_sales', 'credits for repossessed, damaged or returned merchandise', 'exclude'),
+                  ('gross_sales', 'finance charges for items sold on installments', 'exclude'), ('gross_sales', 'freight charges', 'exclude'), ('gross_sales', 'royalty income from patents or copyrights that is not product sales', 'exclude'),
+                  ('total_cost', 'labor, materials and equipment for all work let or sublet', 'include'), ('payroll', 'remuneration as defined for the class', 'include')]:
+    add('gl_basis_definitions', premium_basis=b, item=it, treatment=tr, provenance='public_fact', source_ref='RSUI premium base definitions; Penn National premium audit guidance; PropertyCasualty360')
+for s, codes in [('NY', ['91580', '91583', '91585', '91342', '92338', '92478', '98305']), ('MO', ['10100', '15224']), ('NC', ['53374'])]:
+    for e, x in [('2024-01-01', '')]:
+        for c in codes:
+            base = {'91580': 3.5, '91583': 1.1, '91585': 0.9, '91342': 9.5, '92338': 11.0, '92478': 3.8, '98305': 6.2, '10100': 1.2, '15224': 1.4, '53374': 0.8}[c] * (1.6 if s == 'NY' else 1.0)
+            add('gl_loss_costs', state=s, class_code=c, premises_operations=q(base, 3), products_completed_operations=q(base * (0.4 if c.startswith('9158') else 0.55 if c.startswith('9') else 0.7), 3), effective_date=e, expiration_date=x, effective_date_basis='coverage_start', provenance='approximation', source_ref='Near published levels')
+# ---- write
+for t, rows in ROWS.items():
+    cols = [c['name'] for c in json.load(open(os.path.join(P, 'metadata', 'tables', f'{t}.json')))['columns']]
+    with open(os.path.join(P, 'data', f'{t}.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); [w.writerow({k: r.get(k, '') for k in cols}) for r in rows]
+print({t: len(r) for t, r in ROWS.items()})

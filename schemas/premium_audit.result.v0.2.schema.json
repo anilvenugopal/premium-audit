@@ -1,0 +1,1397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "premium_audit.result.v0.2",
+  "title": "Premium audit result, version 0.2",
+  "description": "Output of the premium audit evaluation, with the provenance and trust indicators needed to trace every figure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "header",
+    "outcome",
+    "flags",
+    "checks",
+    "findings",
+    "exposure_by_state_class",
+    "premium",
+    "derived",
+    "data_quality",
+    "records_requests",
+    "what_would_change",
+    "ledger",
+    "model_contributions",
+    "review"
+  ],
+  "properties": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engagement_id": {
+          "type": "string"
+        },
+        "policy_number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "enum": [
+            "WC",
+            "GL"
+          ]
+        },
+        "format_version": {
+          "const": "0.2"
+        },
+        "run": {
+          "type": "object",
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "completed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "payload_fingerprint": {
+              "type": "string"
+            },
+            "ruleset_fingerprint": {
+              "type": "string"
+            },
+            "engine_version": {
+              "type": "string"
+            },
+            "extractor_version": {
+              "type": "string"
+            },
+            "classifier_version": {
+              "type": "string"
+            },
+            "model_calls": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of model calls in this run. Zero means fully deterministic."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "completed_at",
+            "payload_fingerprint",
+            "ruleset_fingerprint",
+            "engine_version",
+            "model_calls"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "audit_id",
+        "policy_number",
+        "line",
+        "format_version",
+        "run"
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "complete_no_material_change",
+            "complete_additional_premium",
+            "complete_return_premium",
+            "complete_auditor_review",
+            "incomplete_records_requested",
+            "non_compliant"
+          ]
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "review_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              },
+              "finding_instance": {
+                "type": "string"
+              },
+              "who_confirms": {
+                "enum": [
+                  "auditor",
+                  "insured",
+                  "agent",
+                  "underwriting",
+                  "special_investigations"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "text",
+              "who_confirms"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "review_items"
+      ]
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "flag": {
+            "enum": [
+              "refer_underwriting",
+              "coverage_gap",
+              "refer_fraud"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "finding_instances": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "flag",
+          "reason"
+        ]
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": {
+            "enum": [
+              "setup",
+              "scope",
+              "completeness",
+              "reconciliation",
+              "workers",
+              "exposure_measures",
+              "location",
+              "classification",
+              "premium",
+              "outcome"
+            ]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "result": {
+            "enum": [
+              "passed",
+              "raised_findings",
+              "indeterminate",
+              "stopped",
+              "not_applicable"
+            ]
+          },
+          "fields_read": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/field_read"
+            }
+          },
+          "basis": {
+            "$ref": "#/$defs/rule_ref"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "order",
+          "result",
+          "fields_read"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "finding_id": {
+            "type": "string",
+            "pattern": "^F([1-9]|1[0-2])$"
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "indeterminate",
+              "excluded"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "up",
+              "down",
+              "none"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "class_code": {
+            "type": "string"
+          },
+          "exposure_change": {
+            "type": "number"
+          },
+          "premium_change": {
+            "type": "number"
+          },
+          "rule": {
+            "$ref": "#/$defs/rule_ref"
+          },
+          "cited_facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/citation"
+            }
+          },
+          "checks_before_raising": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "check": {
+                  "type": "string"
+                },
+                "result": {
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "indeterminate"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "check",
+                "result"
+              ]
+            }
+          },
+          "missing_signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "who_supplies": {
+                  "enum": [
+                    "insured",
+                    "agent",
+                    "carrier",
+                    "auditor"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "field"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "instance_id",
+          "finding_id",
+          "status",
+          "direction",
+          "rule",
+          "cited_facts",
+          "checks_before_raising",
+          "missing_signals"
+        ]
+      }
+    },
+    "exposure_by_state_class": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "class_code": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "estimated": {
+            "type": "number"
+          },
+          "audited": {
+            "type": "number"
+          },
+          "difference": {
+            "type": "number"
+          },
+          "computed_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Payload paths of the rows summed."
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/citation"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "class_code",
+          "basis",
+          "audited",
+          "computed_from"
+        ]
+      }
+    },
+    "premium": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "const": "USD"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "step": {
+                "enum": [
+                  "manual_premium",
+                  "flat_charges",
+                  "employers_liability",
+                  "experience_mod",
+                  "schedule_rating",
+                  "standard_premium",
+                  "premium_discount",
+                  "expense_constant",
+                  "terrorism",
+                  "catastrophe",
+                  "fixed_charges",
+                  "minimum_premium",
+                  "assessment",
+                  "stop_gap",
+                  "gl_class_premium",
+                  "gl_factors"
+                ]
+              },
+              "class_code": {
+                "type": "string",
+                "description": "Class the step prices, where the step is by class"
+              },
+              "state": {
+                "type": "string"
+              },
+              "input": {
+                "type": "number"
+              },
+              "factor": {
+                "type": "number"
+              },
+              "output": {
+                "type": "number"
+              },
+              "rule": {
+                "$ref": "#/$defs/rule_ref"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "order",
+              "step",
+              "output"
+            ]
+          }
+        },
+        "standard_premium": {
+          "type": "number"
+        },
+        "final_premium": {
+          "type": "number"
+        },
+        "deposit": {
+          "type": "number"
+        },
+        "interim_billed": {
+          "type": "number"
+        },
+        "adjustment": {
+          "type": "number"
+        },
+        "reconciliation": {
+          "type": "object",
+          "properties": {
+            "estimated_premium": {
+              "type": "number"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "order": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "finding",
+                      "rating",
+                      "charge",
+                      "rounding",
+                      "other"
+                    ]
+                  },
+                  "ref": {
+                    "type": "string",
+                    "description": "The finding instance, premium step or charge the movement comes from"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "number"
+                  },
+                  "running_total": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "order",
+                  "kind",
+                  "amount",
+                  "running_total"
+                ]
+              }
+            },
+            "final_premium": {
+              "type": "number"
+            },
+            "residual": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "estimated_premium",
+            "steps",
+            "final_premium",
+            "residual"
+          ],
+          "description": "From the premium at estimated exposure to the final premium: each finding's premium change taken in sequence, then rating effects and charges. The residual is zero when the movements explain the whole difference"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "steps",
+        "final_premium",
+        "deposit",
+        "interim_billed",
+        "adjustment",
+        "reconciliation"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "rule_editions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "bureau": {
+                "type": "string"
+              },
+              "edition_effective_date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "bureau",
+              "edition_effective_date"
+            ]
+          }
+        },
+        "period_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_type": {
+                "enum": [
+                  "wc_information_page",
+                  "gl_declarations",
+                  "endorsement",
+                  "cancellation_notice",
+                  "audit_request",
+                  "premium_estimate",
+                  "prior_audit_report",
+                  "audit_activity_log",
+                  "voluntary_audit_form",
+                  "payroll_register",
+                  "time_and_overtime_record",
+                  "tip_report",
+                  "irs_941",
+                  "irs_941x",
+                  "irs_940",
+                  "irs_w2",
+                  "irs_w3",
+                  "irs_1096",
+                  "irs_1099_nec",
+                  "irs_1099_misc",
+                  "irs_w9",
+                  "state_ui_wage_report",
+                  "state_fund_report",
+                  "tax_return_business",
+                  "sales_record",
+                  "financial_statement",
+                  "general_ledger",
+                  "job_cost_report",
+                  "bank_statement",
+                  "subcontract_agreement",
+                  "staffing_invoice",
+                  "service_agreement",
+                  "independent_contractor_agreement",
+                  "apprentice_agreement",
+                  "lease_agreement",
+                  "subcontractor_invoice",
+                  "supplier_invoice",
+                  "settlement_statement",
+                  "certificate_of_insurance",
+                  "coverage_exemption",
+                  "officer_record",
+                  "business_registration",
+                  "license_record",
+                  "business_license",
+                  "carrier_registration",
+                  "job_description",
+                  "jobsite_records",
+                  "travel_records",
+                  "fuel_tax_return",
+                  "certified_payroll",
+                  "first_report_of_injury",
+                  "correspondence",
+                  "return_receipt",
+                  "portal_entry",
+                  "blank_page",
+                  "other"
+                ],
+                "description": "A record type from the closed list, the workbook's Document Types sheet"
+              },
+              "quarter": {
+                "$ref": "#/$defs/quarter"
+              },
+              "covered": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "record_type",
+              "quarter",
+              "covered"
+            ]
+          }
+        },
+        "reconciliation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_a": {
+                "type": "string"
+              },
+              "source_b": {
+                "type": "string"
+              },
+              "entity_id": {
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "amount_a": {
+                "type": "number"
+              },
+              "amount_b": {
+                "type": "number"
+              },
+              "difference": {
+                "type": "number"
+              },
+              "explained": {
+                "type": "boolean"
+              },
+              "explanation": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "source_a",
+              "source_b",
+              "period",
+              "amount_a",
+              "amount_b",
+              "difference",
+              "explained"
+            ]
+          }
+        },
+        "payroll_by_state": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "computed_from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "amount",
+              "computed_from"
+            ]
+          }
+        },
+        "governing_class": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "class_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "class_code"
+            ]
+          }
+        },
+        "claims_match": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string"
+              },
+              "matched_worker_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "matched": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "matched"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rule_editions",
+        "period_coverage",
+        "reconciliation"
+      ]
+    },
+    "data_quality": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 18,
+            "description": "Data quality rule number in Section 11 of the premium audit primer"
+          },
+          "kind": {
+            "enum": [
+              "missing",
+              "conflicting",
+              "duplicated",
+              "quality",
+              "corrected"
+            ]
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "resolution": {
+            "enum": [
+              "requested_record",
+              "used_independent_source",
+              "counted_once",
+              "used_correction",
+              "corrected_value",
+              "sent_for_review",
+              "no_effect"
+            ]
+          },
+          "resolved_value": {},
+          "affects_premium": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "issue_id",
+          "rule",
+          "kind",
+          "documents",
+          "description",
+          "resolution",
+          "affects_premium"
+        ]
+      },
+      "description": "Data quality issues found in the records, and how each was resolved"
+    },
+    "records_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_type": {
+            "enum": [
+              "wc_information_page",
+              "gl_declarations",
+              "endorsement",
+              "cancellation_notice",
+              "audit_request",
+              "premium_estimate",
+              "prior_audit_report",
+              "audit_activity_log",
+              "voluntary_audit_form",
+              "payroll_register",
+              "time_and_overtime_record",
+              "tip_report",
+              "irs_941",
+              "irs_941x",
+              "irs_940",
+              "irs_w2",
+              "irs_w3",
+              "irs_1096",
+              "irs_1099_nec",
+              "irs_1099_misc",
+              "irs_w9",
+              "state_ui_wage_report",
+              "state_fund_report",
+              "tax_return_business",
+              "sales_record",
+              "financial_statement",
+              "general_ledger",
+              "job_cost_report",
+              "bank_statement",
+              "subcontract_agreement",
+              "staffing_invoice",
+              "service_agreement",
+              "independent_contractor_agreement",
+              "apprentice_agreement",
+              "lease_agreement",
+              "subcontractor_invoice",
+              "supplier_invoice",
+              "settlement_statement",
+              "certificate_of_insurance",
+              "coverage_exemption",
+              "officer_record",
+              "business_registration",
+              "license_record",
+              "business_license",
+              "carrier_registration",
+              "job_description",
+              "jobsite_records",
+              "travel_records",
+              "fuel_tax_return",
+              "certified_payroll",
+              "first_report_of_injury",
+              "correspondence",
+              "return_receipt",
+              "portal_entry",
+              "blank_page",
+              "other"
+            ],
+            "description": "A record type from the closed list, the workbook's Document Types sheet"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "settles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "record_type",
+          "reason"
+        ]
+      }
+    },
+    "what_would_change": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "A finding instance id, or outcome."
+          },
+          "field": {
+            "type": "string"
+          },
+          "current_status": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "field",
+          "change",
+          "effect"
+        ]
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "properties": {
+        "by_check": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_id": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/field_read"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "check_id",
+              "fields"
+            ]
+          }
+        },
+        "by_finding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "instance_id": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/field_read"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "instance_id",
+              "fields"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "by_check",
+        "by_finding"
+      ]
+    },
+    "model_contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "contribution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "class_proposal",
+              "passage_flag",
+              "document_type",
+              "summary",
+              "materiality_proposal"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "proposal": {
+            "type": "string"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "accepted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "decided_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "contribution_id",
+          "kind",
+          "target",
+          "proposal",
+          "model_id",
+          "accepted"
+        ]
+      }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "pending",
+            "accepted",
+            "amended",
+            "rejected",
+            "not_required"
+          ]
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "decision"
+      ]
+    },
+    "next_term_estimate": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "class_code": {
+            "type": "string"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "class_code",
+          "basis",
+          "amount"
+        ]
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "billed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "dispute_status": {
+          "enum": [
+            "none",
+            "open",
+            "resolved"
+          ]
+        },
+        "revised_from_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "close_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "source_class": {
+          "enum": [
+            "document",
+            "policy_system",
+            "billing_system",
+            "underwriting_system",
+            "claims_system",
+            "audit_workflow",
+            "reference_data",
+            "external",
+            "derived"
+          ]
+        },
+        "document_id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "box": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Bounding box: left, top, right, bottom. In points from the top left of a PDF page, or in pixels of an image file."
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "cell": {
+          "type": "string",
+          "description": "Cell or range, for example B14 or B2:B40."
+        },
+        "system_file": {
+          "type": "string",
+          "description": "Extract file, for example systems/policy.json."
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Line number in an email file, counting from 1."
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Paragraph number in a Word document, counting from 1."
+        },
+        "attachment": {
+          "type": "string",
+          "description": "File name of the attachment, when the document is attached to an email."
+        },
+        "parts": {
+          "type": "array",
+          "description": "Every printed value a sum or a derived value uses, each with its location and its text as printed.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_id": {
+                "type": "string"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "box": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "sheet": {
+                "type": "string"
+              },
+              "cell": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "paragraph": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "attachment": {
+                "type": "string"
+              },
+              "raw": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document_id",
+              "raw"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "formula": {
+          "type": "string",
+          "description": "How a derived value is computed from its parts."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source_class"
+      ],
+      "description": "Where a value came from. A value read once cites its location. A sum lists its parts. A derived value gives its formula and parts."
+    },
+    "citation": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "Payload path of the value."
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {},
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "source"
+      ]
+    },
+    "rule_ref": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Manual or rule set, for example NCCI Basic Manual."
+        },
+        "rule": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "edition_effective_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "rule"
+      ]
+    },
+    "field_read": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned",
+            "derived"
+          ]
+        },
+        "decisive": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "status"
+      ]
+    },
+    "quarter": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-Q[1-4]$"
+    }
+  }
+}

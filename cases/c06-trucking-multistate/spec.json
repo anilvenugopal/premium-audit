@@ -1,0 +1,2011 @@
+{
+ "case": "W6",
+ "folder": "c06-trucking-multistate",
+ "seed": 4606,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0043:legal_name}}",
+ "policy": {
+  "number": "WC-MS-3317702",
+  "effective": "2025-03-01",
+  "expiration": "2026-03-01",
+  "primary_state": "MS",
+  "states_3a": [
+   "MS",
+   "AL"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.08",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "MS",
+    "class_code": "7229",
+    "amount": "170000"
+   },
+   {
+    "state": "AL",
+    "class_code": "7229",
+    "amount": "165000"
+   },
+   {
+    "state": "MS",
+    "class_code": "7228",
+    "amount": "85000"
+   },
+   {
+    "state": "MS",
+    "class_code": "8810",
+    "amount": "215000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0035:legal_name}}",
+   "trade": "{{ORG-0035:names.1}}",
+   "address": "{{ORG-0035:street.street}}",
+   "city": "{{ORG-0035:street.csz}}",
+   "state": "MS",
+   "ui_account": "0041-7782",
+   "ui_accounts": {
+    "MS": "0041-7782",
+    "AL": "8834221"
+   },
+   "area_code": 662,
+   "signer": "{{PER-0012:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0013:legal_name}}",
+   "ein": "{{ORG-0035:fein}}",
+   "phone": "{{ORG-0035:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "MS",
+   "city": "Columbus"
+  }
+ ],
+ "state_forms": {
+  "MS": {
+   "agency": "MISSISSIPPI DEPARTMENT OF EMPLOYMENT SECURITY",
+   "title": "EMPLOYER'S QUARTERLY CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 14000,
+   "rate": 1.2
+  },
+  "AL": {
+   "agency": "ALABAMA DEPARTMENT OF WORKFORCE",
+   "title": "EMPLOYER'S QUARTERLY CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 8000,
+   "rate": 2.7
+  }
+ },
+ "people": [
+  {
+   "id": "110",
+   "name": "Dwayne Pickens",
+   "entity": "E1",
+   "dept": "OTR",
+   "kind": "hourly",
+   "rate": 25.5,
+   "state": "MS",
+   "location": "L1",
+   "title": "Driver - OTR",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7229",
+    "audited": "7229"
+   },
+   "driver": true,
+   "state_shares": {
+    "MS": 0.55,
+    "AL": 0.25,
+    "TN": 0.2
+   },
+   "ssn": "939-41-2346"
+  },
+  {
+   "id": "111",
+   "name": "Roy Talbert",
+   "entity": "E1",
+   "dept": "OTR",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "MS",
+   "location": "L1",
+   "title": "Driver - OTR",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7229",
+    "audited": "7229"
+   },
+   "driver": true,
+   "state_shares": {
+    "MS": 0.55,
+    "AL": 0.25,
+    "TN": 0.2
+   },
+   "ssn": "927-45-8350"
+  },
+  {
+   "id": "112",
+   "name": "Kendall Moss",
+   "entity": "E1",
+   "dept": "OTR",
+   "kind": "hourly",
+   "rate": 26.0,
+   "state": "MS",
+   "location": "L1",
+   "title": "Driver - OTR",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7229",
+    "audited": "7229"
+   },
+   "driver": true,
+   "state_shares": {
+    "MS": 0.55,
+    "AL": 0.25,
+    "TN": 0.2
+   },
+   "ssn": "947-48-5058"
+  },
+  {
+   "id": "120",
+   "name": "Leon Crabtree",
+   "entity": "E1",
+   "dept": "OTR",
+   "kind": "hourly",
+   "rate": 25.0,
+   "state": "AL",
+   "location": "L1",
+   "title": "Driver - OTR",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7229",
+    "audited": "7229"
+   },
+   "ui_state": "AL",
+   "driver": true,
+   "state_shares": {
+    "AL": 0.6,
+    "MS": 0.2,
+    "TN": 0.2
+   },
+   "ssn": "981-48-5958"
+  },
+  {
+   "id": "121",
+   "name": "{{PER-0017:legal_name}}",
+   "entity": "E1",
+   "dept": "OTR",
+   "kind": "hourly",
+   "rate": 24.5,
+   "state": "AL",
+   "location": "L1",
+   "title": "Driver - OTR",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7229",
+    "audited": "7229"
+   },
+   "ui_state": "AL",
+   "driver": true,
+   "state_shares": {
+    "AL": 0.6,
+    "MS": 0.2,
+    "TN": 0.2
+   },
+   "ssn": "957-45-1405"
+  },
+  {
+   "id": "122",
+   "name": "Felix Ward",
+   "entity": "E1",
+   "dept": "OTR",
+   "kind": "hourly",
+   "rate": 25.5,
+   "state": "AL",
+   "location": "L1",
+   "title": "Driver - OTR",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7229",
+    "audited": "7229"
+   },
+   "ui_state": "AL",
+   "driver": true,
+   "state_shares": {
+    "AL": 0.6,
+    "MS": 0.2,
+    "TN": 0.2
+   },
+   "ssn": "975-47-4061"
+  },
+  {
+   "id": "130",
+   "name": "Tammy Rhodes",
+   "entity": "E1",
+   "dept": "LOCAL",
+   "kind": "hourly",
+   "rate": 21.0,
+   "state": "MS",
+   "location": "L1",
+   "title": "Driver - Local",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7228",
+    "audited": "7228"
+   },
+   "driver": true,
+   "ssn": "913-42-2871"
+  },
+  {
+   "id": "131",
+   "name": "Gus Ellery",
+   "entity": "E1",
+   "dept": "LOCAL",
+   "kind": "hourly",
+   "rate": 20.5,
+   "state": "MS",
+   "location": "L1",
+   "title": "Driver - Local",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "7228",
+    "audited": "7228"
+   },
+   "driver": true,
+   "ssn": "977-44-8076"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0013:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 54000,
+   "state": "MS",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "973-41-6641"
+  },
+  {
+   "id": "202",
+   "name": "Jerome Hatch",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "MS",
+   "location": "L1",
+   "title": "Dispatcher",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "995-47-2993"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0012:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 120000,
+   "state": "MS",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.2,
+   "k401": 0.05,
+   "state_rate": 0.05,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "932-45-3372"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-10",
+  "last": "2026-03-27"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "payees_1099": [
+  {
+   "payee_id": "P-LANGLEY",
+   "name": "{{PER-0014:legal_name|upper}}",
+   "display_name": "{{PER-0014:legal_name}}",
+   "doc": "f1099",
+   "state": "AL",
+   "class_code": "7229",
+   "state_shares": {
+    "AL": 0.6,
+    "MS": 0.2,
+    "TN": 0.2
+   },
+   "driver": true,
+   "pay_per_mile": "0.58",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "dispatch",
+   "payments": [
+    {
+     "date": "2025-01-10",
+     "check": "9100",
+     "amount": 2199.73,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "9105",
+     "amount": 2215.09,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "9110",
+     "amount": 2519.9,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "9115",
+     "amount": 2600.76,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "9120",
+     "amount": 2468.79,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "9125",
+     "amount": 2294.29,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "9130",
+     "amount": 2103.22,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "9135",
+     "amount": 2604.87,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "9140",
+     "amount": 2153.03,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "9145",
+     "amount": 2194.95,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "9150",
+     "amount": 2244.7,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "9155",
+     "amount": 2300.74,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "9160",
+     "amount": 2597.53,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "9165",
+     "amount": 2273.01,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "9170",
+     "amount": 2472.99,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "9175",
+     "amount": 2467.94,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "9180",
+     "amount": 2294.78,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "9185",
+     "amount": 2298.79,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "9190",
+     "amount": 2338.21,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "9195",
+     "amount": 2153.66,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "9200",
+     "amount": 2415.74,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "9205",
+     "amount": 2136.42,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "9210",
+     "amount": 2431.54,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "9215",
+     "amount": 2601.65,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "9220",
+     "amount": 2628.79,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "9225",
+     "amount": 2439.95,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "9230",
+     "amount": 2358.91,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "9235",
+     "amount": 2382.34,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "9240",
+     "amount": 2459.51,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "9245",
+     "amount": 2594.63,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "9250",
+     "amount": 2199.92,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "9255",
+     "amount": 2623.58,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "9260",
+     "amount": 2625.27,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "9265",
+     "amount": 2327.7,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "9270",
+     "amount": 2507.29,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "9275",
+     "amount": 2352.7,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "9280",
+     "amount": 2520.14,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "9285",
+     "amount": 2605.01,
+     "memo": "Contract driver settlement"
+    }
+   ],
+   "checks": [
+    {
+     "check": "own business registration or operating authority",
+     "result": "failed",
+     "note": "Drives under the company operating authority"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "drives company equipment and is dispatched like an employee",
+     "result": "passed"
+    }
+   ],
+   "w9_doc": "w9-langley"
+  },
+  {
+   "payee_id": "P-WHITFIELD",
+   "name": "{{PER-0015:legal_name|upper}}",
+   "display_name": "{{PER-0015:legal_name}}",
+   "doc": "f1099",
+   "state": "AL",
+   "class_code": "7229",
+   "state_shares": {
+    "AL": 0.6,
+    "MS": 0.2,
+    "TN": 0.2
+   },
+   "driver": true,
+   "pay_per_mile": "0.58",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "dispatch",
+   "payments": [
+    {
+     "date": "2025-01-10",
+     "check": "9101",
+     "amount": 2548.28,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "9106",
+     "amount": 2399.62,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "9111",
+     "amount": 2166.61,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "9116",
+     "amount": 2429.83,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "9121",
+     "amount": 2245.08,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "9126",
+     "amount": 2420.0,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "9131",
+     "amount": 2698.08,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "9136",
+     "amount": 2423.24,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "9141",
+     "amount": 2125.21,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "9146",
+     "amount": 2206.45,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "9151",
+     "amount": 2639.47,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "9156",
+     "amount": 2192.72,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "9161",
+     "amount": 2326.96,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "9166",
+     "amount": 2126.48,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "9171",
+     "amount": 2293.65,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "9176",
+     "amount": 2316.9,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "9181",
+     "amount": 2687.94,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "9186",
+     "amount": 2661.36,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "9191",
+     "amount": 2169.09,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "9196",
+     "amount": 2563.85,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "9201",
+     "amount": 2250.67,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "9206",
+     "amount": 2423.95,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "9211",
+     "amount": 2409.57,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "9216",
+     "amount": 2436.14,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "9221",
+     "amount": 2435.19,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "9226",
+     "amount": 2358.81,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "9231",
+     "amount": 2368.25,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "9236",
+     "amount": 2335.68,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "9241",
+     "amount": 2216.42,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "9246",
+     "amount": 2212.57,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "9251",
+     "amount": 2110.38,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "9256",
+     "amount": 2505.82,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "9261",
+     "amount": 2649.97,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "9266",
+     "amount": 2689.02,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "9271",
+     "amount": 2535.76,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "9276",
+     "amount": 2517.81,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "9281",
+     "amount": 2542.82,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "9286",
+     "amount": 2580.36,
+     "memo": "Contract driver settlement"
+    }
+   ],
+   "checks": [
+    {
+     "check": "own business registration or operating authority",
+     "result": "failed",
+     "note": "Drives under the company operating authority"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "drives company equipment and is dispatched like an employee",
+     "result": "passed"
+    }
+   ],
+   "w9_doc": "w9-whitfield"
+  },
+  {
+   "payee_id": "P-ESTES",
+   "name": "{{PER-0016:legal_name|upper}}",
+   "display_name": "{{PER-0016:legal_name}}",
+   "doc": "f1099",
+   "state": "AL",
+   "class_code": "7229",
+   "state_shares": {
+    "AL": 0.6,
+    "MS": 0.2,
+    "TN": 0.2
+   },
+   "driver": true,
+   "pay_per_mile": "0.58",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "dispatch",
+   "payments": [
+    {
+     "date": "2025-01-10",
+     "check": "9102",
+     "amount": 2559.22,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "9107",
+     "amount": 2575.78,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "9112",
+     "amount": 2181.71,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "9117",
+     "amount": 2635.73,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "9122",
+     "amount": 2599.53,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "9127",
+     "amount": 2596.97,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "9132",
+     "amount": 2524.77,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "9137",
+     "amount": 2680.87,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "9142",
+     "amount": 2590.26,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "9147",
+     "amount": 2640.99,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "9152",
+     "amount": 2350.91,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "9157",
+     "amount": 2146.74,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "9162",
+     "amount": 2695.12,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "9167",
+     "amount": 2545.14,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "9172",
+     "amount": 2682.51,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "9177",
+     "amount": 2593.77,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "9182",
+     "amount": 2688.19,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "9187",
+     "amount": 2539.65,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "9192",
+     "amount": 2147.45,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "9197",
+     "amount": 2546.13,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "9202",
+     "amount": 2353.2,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "9207",
+     "amount": 2596.75,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "9212",
+     "amount": 2148.18,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "9217",
+     "amount": 2446.18,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "9222",
+     "amount": 2242.22,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "9227",
+     "amount": 2148.84,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "9232",
+     "amount": 2474.2,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "9237",
+     "amount": 2627.03,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "9242",
+     "amount": 2169.04,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "9247",
+     "amount": 2369.31,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "9252",
+     "amount": 2424.71,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "9257",
+     "amount": 2468.82,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "9262",
+     "amount": 2660.0,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "9267",
+     "amount": 2159.38,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "9272",
+     "amount": 2379.44,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "9277",
+     "amount": 2172.7,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "9282",
+     "amount": 2561.76,
+     "memo": "Contract driver settlement"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "9287",
+     "amount": 2545.3,
+     "memo": "Contract driver settlement"
+    }
+   ],
+   "checks": [
+    {
+     "check": "own business registration or operating authority",
+     "result": "failed",
+     "note": "Drives under the company operating authority"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "drives company equipment and is dispatched like an employee",
+     "result": "passed"
+    }
+   ],
+   "w9_doc": "w9-estes"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "MS-25-20117",
+   "date_of_loss": "2025-10-03",
+   "claimant_name": "{{PER-0015:legal_name}}",
+   "claimant_last4": "0000",
+   "employer_entity_id": "E1",
+   "occupation": "truck driver",
+   "accident_state": "TN",
+   "status": "open"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-0560",
+  "operations_description": "Truckload carrier, dry van, Mississippi and Alabama. All drivers are employees.",
+  "answers": {
+   "states_of_operation": "MS, AL",
+   "uses_owner_operators": "No",
+   "uses_1099_drivers": "No"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0012:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0035:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-01",
+  "period_end": "2025-03-01",
+  "exposure": [
+   {
+    "state": "MS",
+    "class_code": "7229",
+    "basis": "payroll",
+    "amount": "161400.00"
+   },
+   {
+    "state": "AL",
+    "class_code": "7229",
+    "basis": "payroll",
+    "amount": "158700.00"
+   },
+   {
+    "state": "MS",
+    "class_code": "7228",
+    "basis": "payroll",
+    "amount": "82300.00"
+   },
+   {
+    "state": "MS",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "208000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000391",
+  "engagement_id": "ENG-2026-000188",
+  "audit_type": "field",
+  "completed_at": "2026-04-30T00:00:00Z",
+  "records_received_date": "2026-04-15",
+  "requested_date": "2026-03-04",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "irs_1099_nec",
+   "general_ledger",
+   "jobsite_records",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-03-04",
+    "method": "email"
+   },
+   {
+    "attempt_date": "2026-03-25",
+    "method": "phone"
+   }
+  ]
+ },
+ "operations_description": "Truckload carrier, dry van, in Mississippi, Alabama and Tennessee",
+ "operations_source": "dispatch",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "ledger_doc": "ledger",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Delta Line audit paperwork.pdf",
+   "lines": [
+    "From: {{PER-0013:legal_name}} <bcoker@deltalinefreight.com>",
+    "Sent: Wednesday, April 15, 2026 8:52 AM",
+    "To: Premium Audit",
+    "Subject: Delta Line audit paperwork",
+    "",
+    "Here is what you asked for. Our drivers live in Mississippi and Alabama, so we file unemployment in both states.",
+    "We also use three contract drivers who are paid by the mile on a 1099. They drive our trucks when we have more loads than drivers.",
+    "The dispatch summary shows miles by state for every driver. The first quarter 941 is not filed yet, so I printed the January to March journal.",
+    "{{PER-0013:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b941",
+   "type": "bundle",
+   "file": "scan_0415.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q1",
+    "941-Q2",
+    "941-Q3",
+    "941-Q4"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan_0415.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan_0415.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan_0415.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan_0415.pdf"
+  },
+  {
+   "key": "bMS",
+   "type": "bundle",
+   "file": "MS wage reports 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "msui-Q1",
+    "msui-Q2",
+    "msui-Q3",
+    "msui-Q4"
+   ]
+  },
+  {
+   "key": "msui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "MS",
+   "quarter": "2025-Q1",
+   "bundle": "MS wage reports 2025.pdf"
+  },
+  {
+   "key": "msui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "MS",
+   "quarter": "2025-Q2",
+   "bundle": "MS wage reports 2025.pdf"
+  },
+  {
+   "key": "msui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "MS",
+   "quarter": "2025-Q3",
+   "bundle": "MS wage reports 2025.pdf"
+  },
+  {
+   "key": "msui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "MS",
+   "quarter": "2025-Q4",
+   "bundle": "MS wage reports 2025.pdf"
+  },
+  {
+   "key": "bAL",
+   "type": "bundle",
+   "file": "AL wage reports 2025.pdf",
+   "treatment": "scanned",
+   "order": [
+    "alui-Q1",
+    "alui-Q2",
+    "alui-Q3",
+    "alui-Q4"
+   ]
+  },
+  {
+   "key": "alui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "AL",
+   "quarter": "2025-Q1",
+   "bundle": "AL wage reports 2025.pdf"
+  },
+  {
+   "key": "alui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "AL",
+   "quarter": "2025-Q2",
+   "bundle": "AL wage reports 2025.pdf"
+  },
+  {
+   "key": "alui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "AL",
+   "quarter": "2025-Q3",
+   "bundle": "AL wage reports 2025.pdf"
+  },
+  {
+   "key": "alui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "AL",
+   "quarter": "2025-Q4",
+   "bundle": "AL wage reports 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Golden Triangle Payroll",
+   "client_id": "GTP-0412",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Delta Line payroll register 2025.xlsx"
+  },
+  {
+   "key": "jrn",
+   "type": "payroll_journal_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "provider": "Golden Triangle Payroll",
+   "file": "Payroll journal Q1 2026.pdf"
+  },
+  {
+   "key": "dispatch",
+   "type": "dispatch_summary",
+   "file": "Dispatch miles by state 2025-2026.pdf",
+   "treatment": "scanned",
+   "states": [
+    "AL",
+    "MS",
+    "TN"
+   ],
+   "pay_per_mile": "0.60",
+   "header": [
+    "{{ORG-0035:legal_name}}",
+    "Driver Miles by State",
+    "From trip logs and fuel tax records, by quarter, January 2025 to March 2026",
+    "Includes contract drivers"
+   ],
+   "from": "2025-01-01",
+   "to": "2026-03-31"
+  },
+  {
+   "key": "ledger",
+   "type": "vendor_detail_csv",
+   "entity": "E1",
+   "year": "2025",
+   "file": "Vendor detail - contract drivers Jan25-Apr26.csv",
+   "recurring": [],
+   "other": []
+  },
+  {
+   "key": "f1099",
+   "type": "irs_1099_set",
+   "entity": "E1",
+   "year": "2025",
+   "file": "2025 1099-NEC contract drivers.pdf",
+   "forms": [
+    {
+     "name": "{{PER-0014:legal_name|upper}}",
+     "tin": "{{PER-0014:tin}}",
+     "address": "{{PER-0014:street.street}}",
+     "city": "{{PER-0014:street.csz2}}",
+     "amount": 61451.07,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0015:legal_name|upper}}",
+     "tin": "{{PER-0015:tin}}",
+     "address": "{{PER-0015:street.street}}",
+     "city": "{{PER-0015:street.csz2}}",
+     "amount": 61955.15,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0016:legal_name|upper}}",
+     "tin": "{{PER-0016:tin}}",
+     "address": "{{PER-0016:street.street}}",
+     "city": "{{PER-0016:street.csz2}}",
+     "amount": 64456.81,
+     "kind": "NEC"
+    }
+   ]
+  },
+  {
+   "key": "agreement",
+   "type": "text_document",
+   "file": "Contract driver agreement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "{{ORG-0035:legal_name}}",
+     "{{ORG-0035:street.street}}, {{ORG-0035:street.csz}}"
+    ],
+    "title": "CONTRACT DRIVER AGREEMENT",
+    "paragraphs": [
+     "This agreement is between {{ORG-0035:legal_name}} (\"Company\") and the driver named below (\"Driver\").",
+     [
+      "h",
+      "1. Services"
+     ],
+     "Driver will transport loads dispatched by Company, using tractors and trailers owned by Company, under Company operating authority.",
+     [
+      "h",
+      "2. Pay"
+     ],
+     "Company will pay Driver 58 cents per loaded and empty mile, settled every two weeks. No taxes will be withheld. Company will issue Form 1099-NEC.",
+     [
+      "h",
+      "3. Insurance"
+     ],
+     "Company does not require Driver to carry workers compensation or occupational accident insurance.",
+     [
+      "h",
+      "4. Term"
+     ],
+     "Either party may end this agreement at any time."
+    ],
+    "sign": [
+     [
+      "{{PER-0012:legal_name}}",
+      "President",
+      "01/02/2025"
+     ],
+     [
+      "{{PER-0014:legal_name}}",
+      "Driver",
+      "01/02/2025"
+     ]
+    ]
+   },
+   "record_type": "independent_contractor_agreement"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Delta Line.pdf",
+   "treatment": "faxed",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0035:legal_name}}",
+    "policy": "WC-MS-3317702",
+    "period": "03/01/2025 - 03/01/2026",
+    "class_rows": [
+     [
+      "MS",
+      "7229",
+      "Trucking - Long Distance",
+      "MS drivers",
+      "168,000"
+     ],
+     [
+      "AL",
+      "7229",
+      "Trucking - Long Distance",
+      "AL drivers",
+      "164,000"
+     ],
+     [
+      "MS",
+      "7228",
+      "Trucking - Local",
+      "Local drivers",
+      "86,000"
+     ],
+     [
+      "MS",
+      "8810",
+      "Clerical",
+      "Office + Wade",
+      "219,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0012:legal_name}} - President - included - 120,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "4/14/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-MS-3317702.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0043:legal_name}}",
+    "policy_number": "WC-MS-3317702",
+    "period_from": "03/01/2025",
+    "period_to": "03/01/2026",
+    "name": "{{ORG-0035:legal_name}}",
+    "fein": "{{ORG-0035:fein}}",
+    "address": "{{ORG-0035:street.street}}",
+    "city": "{{ORG-0035:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "MS",
+     "AL"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "25,499.14"
+   }
+  },
+  {
+   "key": "fmcsa",
+   "type": "carrier_snapshot",
+   "file": "FMCSA company snapshot USDOT 3401276.pdf",
+   "content": {
+    "usdot": "3401276",
+    "mc": "MC-1129087",
+    "legal_name": "{{ORG-0035:legal_name}}",
+    "dba": "{{ORG-0035:names.1}}",
+    "address": "{{ORG-0035:street.street}}",
+    "city": "{{ORG-0035:street.csz}}",
+    "phone": "{{ORG-0035:phone}}",
+    "entity_type": "CARRIER",
+    "status": "AUTHORIZED FOR Property",
+    "operation": "Authorized For Hire, Interstate",
+    "cargo": "General Freight",
+    "power_units": "11",
+    "drivers": "11",
+    "mcs150_date": "01/20/2025",
+    "mileage": "1,018,400",
+    "mileage_year": "2024",
+    "printed": "04/16/2026"
+   }
+  },
+  {
+   "key": "sos-ms",
+   "type": "business_registration",
+   "file": "MS annual report Delta Line Freight 2025.pdf",
+   "content": {
+    "state_title": "Mississippi Secretary of State, Business Services",
+    "form_title": "Annual Report, Profit Corporation",
+    "control_number": "0915522",
+    "name": "{{ORG-0035:legal_name}}",
+    "jurisdiction": "Mississippi",
+    "year": "2025",
+    "principal_address": "{{ORG-0035:street.street}}",
+    "principal_city": "{{ORG-0035:street.csz}}",
+    "agent_name": "{{PER-0012:legal_name}}",
+    "agent_address": "{{ORG-0035:street.street}}",
+    "agent_city": "{{ORG-0035:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0012:legal_name}}",
+      "President",
+      "{{ORG-0035:street.street}}, {{ORG-0035:street.csz}}"
+     ]
+    ],
+    "filed": "03/27/2025"
+   }
+  },
+  {
+   "key": "ifta",
+   "type": "ifta_return",
+   "file": "IFTA returns 2025.pdf",
+   "treatment": "scanned",
+   "content": {
+    "agency": "Mississippi Department of Revenue",
+    "licensee": "{{ORG-0035:legal_name}}",
+    "account": "MS-0418827",
+    "address": "{{ORG-0035:street.street}}",
+    "city": "{{ORG-0035:street.csz}}",
+    "quarters": [
+     "2025 Q1",
+     "2025 Q2",
+     "2025 Q3",
+     "2025 Q4"
+    ],
+    "dispatch": "dispatch",
+    "mpg": "6.4",
+    "signer": "{{PER-0012:legal_name}}",
+    "change": {
+     "quarter": "2025 Q3",
+     "state": "TN",
+     "add": 1850
+    }
+   }
+  },
+  {
+   "key": "eml-w9",
+   "type": "email_eml",
+   "file": "W-9s for contract drivers.eml",
+   "content": {
+    "from": "{{PER-0013:legal_name}} <bcoker@deltalinefreight.com>",
+    "to": "Premium Audit <premiumaudit@peachstatemutual.com>",
+    "date": "Mon, 20 Apr 2026 14:05:12 -0500",
+    "subject": "W-9s for contract drivers",
+    "message_id": "<20260420140512.1179@deltalinefreight.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Attached are the W-9s for the three contract drivers we paid in 2025. They are",
+     "paid by the mile and drive our trucks under our authority. None of them has",
+     "a company of their own.",
+     "",
+     "{{PER-0013:legal_name}}",
+     "Bookkeeper, {{ORG-0035:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "w9-langley",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 Langley.pdf",
+   "content": {
+    "name": "{{PER-0014:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0014:street.street}}",
+    "city": "{{PER-0014:street.csz2}}",
+    "tin": "{{PER-0014:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0014:legal_name}}",
+    "date": "01/06/2025"
+   }
+  },
+  {
+   "key": "w9-whitfield",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 Whitfield.pdf",
+   "content": {
+    "name": "{{PER-0015:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0015:street.street}}",
+    "city": "{{PER-0015:street.csz2}}",
+    "tin": "{{PER-0015:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0015:legal_name}}",
+    "date": "02/17/2025"
+   }
+  },
+  {
+   "key": "w9-estes",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 Estes.pdf",
+   "content": {
+    "name": "{{PER-0016:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0016:street.street}}",
+    "city": "{{PER-0016:street.csz2}}",
+    "tin": "{{PER-0016:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0016:legal_name}}",
+    "date": "01/13/2025"
+   }
+  },
+  {
+   "key": "settle",
+   "type": "settlement_statement",
+   "file": "Settlement C Langley 08-22-2025.pdf",
+   "content": {
+    "payee": "P-LANGLEY",
+    "pay_date": "2025-08-22",
+    "header": [
+     "{{ORG-0035:legal_name}}",
+     "Contract Driver Settlement Statement",
+     "Driver: {{PER-0014:legal_name}}     Trips 08/04/2025 through 08/17/2025     Paid 08/22/2025",
+     "Rate $0.58 per loaded mile"
+    ],
+    "legs": [
+     [
+      "L25-7701",
+      "Columbus MS to Memphis TN",
+      0.06,
+      "53' dry van"
+     ],
+     [
+      "L25-7716",
+      "Memphis TN to Nashville TN",
+      0.06,
+      "53' dry van"
+     ],
+     [
+      "L25-7724",
+      "Nashville TN to Atlanta GA",
+      0.07,
+      "53' dry van"
+     ],
+     [
+      "L25-7731",
+      "Atlanta GA to Birmingham AL",
+      0.05,
+      "53' dry van"
+     ],
+     [
+      "L25-7745",
+      "Birmingham AL to Dallas TX",
+      0.2,
+      "53' dry van"
+     ],
+     [
+      "L25-7752",
+      "Dallas TX to Jackson MS",
+      0.12,
+      "53' dry van"
+     ],
+     [
+      "L25-7768",
+      "Jackson MS to Chattanooga TN",
+      0.14,
+      "53' dry van"
+     ],
+     [
+      "L25-7779",
+      "Chattanooga TN to Columbus MS",
+      0.3,
+      "53' dry van"
+     ]
+    ],
+    "footer": "Settlements are paid every other Friday. Questions to the bookkeeper at (662) 555-0188."
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "msui-Q2",
+   "file": "MDES report Q2 fax.pdf",
+   "treatment": "faxed",
+   "description": "The second quarter Mississippi wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "missing_part",
+   "bundle": "AL wage reports 2025.pdf",
+   "part": "alui-Q3",
+   "description": "The third quarter Alabama wage report is missing. The 941 and the register cover the quarter",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "sources.payroll[state_ui E1 2025-Q3]"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "total_not_footing",
+   "document": "reg",
+   "quarter": "2025-Q3",
+   "delta": 2500,
+   "payload_field": "sources.payroll[payroll_register E1 2025-Q3]",
+   "description": "The third quarter total in the register is 2,500.00 higher than its check date totals",
+   "affects_premium": true
+  },
+  {
+   "id": "DQ4",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report leaves out the contract drivers and places all long distance payroll in Mississippi and Alabama",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "payees_1099",
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ5",
+   "op": "declare",
+   "document": "dispatch",
+   "rule": 2,
+   "kind": "quality",
+   "description": "The dispatch summary covers January 2025 to March 2026. Miles outside the policy period are left out of the state split",
+   "resolution": "corrected_value",
+   "affects_premium": true,
+   "payload_fields": [
+    "jobsites"
+   ]
+  },
+  {
+   "id": "DQ6",
+   "op": "declare",
+   "document": "ifta",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The third quarter fuel tax return reports 1,850 more Tennessee miles than the dispatch summary. The state split keeps to the dispatch summary, and Tennessee is already held for an auditor",
+   "resolution": "no_effect",
+   "payload_fields": [
+    "result.derived.payroll_by_state"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "unlisted_state_and_contract_drivers"
+ },
+ "narrative": "# Case W6: {{ORG-0035:names.1}}, Columbus, Mississippi\n\nWorkers' compensation final audit, field audit. Policy WC-MS-3317702, 1 March 2025 to 1 March 2026, written by {{ORG-0012:legal_name}}. Item 3A lists Mississippi and Alabama. Item 3C lists no states.\n\n## The insured's year\n\n{{ORG-0035:names.1}} runs dry van loads. Six long distance drivers live in Mississippi and Alabama, and the company files unemployment reports in both states. Two local drivers stay in Mississippi. Drivers are exempt from federal overtime, so the payroll shows none. The President and two office staff work in Columbus.\n\nThree contract drivers are paid by the mile on Form 1099-NEC. They drive company trucks under the company's operating authority and carry no coverage of their own.\n\nThe dispatch summary shows about a fifth of long distance miles in Tennessee. Tennessee is on neither Item 3A nor Item 3C.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | One Mississippi wage report arrives twice, once by fax |\n| DQ2 | One Alabama wage report is missing |\n| DQ3 | One quarter total in the register is 2,500.00 too high |\n| DQ4 | The insured's payroll report leaves out the contract drivers and Tennessee |\n| DQ5 | The dispatch summary runs beyond the policy period |\n\n## Expected results\n\nThe contract drivers count as employees under F6. Payroll for work in Tennessee is held under F10 with a coverage flag. The outcome is complete, auditor review needed. The figures are in expected/result.json.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates.\n",
+ "operations_evidence": [
+  [
+   "dispatch",
+   "header[1]"
+  ],
+  [
+   "dispatch",
+   "column[MS miles]"
+  ],
+  [
+   "dispatch",
+   "column[AL miles]"
+  ],
+  [
+   "dispatch",
+   "column[TN miles]"
+  ],
+  [
+   "fmcsa",
+   "cargo_carried"
+  ],
+  [
+   "settle",
+   "load[L25-7701].trailer"
+  ]
+ ],
+ "registration_doc": "sos-ms",
+ "guide": {
+  "summary": "A truckload carrier in Columbus, Mississippi, with drivers based in Mississippi and Alabama. Three contract drivers paid on 1099 work like employees, and about a fifth of the miles run through Tennessee, a state the policy does not list.",
+  "scenario": "Delta Line Freight, Inc. hauls dry van freight between the Gulf South and the Midwest. Its policy with Peachstate Mutual ran from 1 March 2025 to 1 March 2026 and lists Mississippi and Alabama in Item 3A and no states in Item 3C. Long-distance drivers are rated in 7229, local drivers in 7228 and the office in 8810. Drivers are exempt from federal overtime, so the payroll shows none.\n\nThree questions decide this audit:\n\n| Question | What the records show | Treatment |\n| --- | --- | --- |\n| Are the three contract drivers employees? | They drive company trucks under the company's operating authority, are paid by the mile, carry no insurance of their own, and their W-9s give the tax classification of individuals, not businesses | Each is charged as an employee (F6) |\n| Where was the work done? | The dispatch summary and the fuel tax returns both show about a fifth of long-distance miles in Tennessee | Tennessee is on neither Item 3A nor 3C. The Tennessee share is held for an auditor (F10), and the case goes to auditor review |\n| How is payroll divided between Mississippi and Alabama? | Each driver's miles by state, from the dispatch summary | Payroll follows the miles |\n\nThe new records add independent evidence. The federal carrier registration shows eleven power units and eleven drivers, which counts the three contract drivers, and general freight as cargo. The fuel tax returns give the fleet's miles by state each quarter. A settlement statement shows how one contract driver is paid: by the loaded mile, over loads through Tennessee, Georgia and Texas, less escrow and a fuel advance, netting to a payment in the ledger.\n\nThe third-quarter fuel tax return reports 1,850 more Tennessee miles than the dispatch summary. The audit notes the conflict and keeps to the dispatch summary for the state split.",
+  "files": {
+   "cover": "The bookkeeper's note with the records",
+   "941-Q1": "Form 941, first quarter 2025, scanned",
+   "941-Q2": "Form 941, second quarter 2025",
+   "941-Q3": "Form 941, third quarter 2025",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "msui-Q1": "Mississippi wage report, first quarter 2025",
+   "msui-Q2": "Mississippi wage report, second quarter 2025",
+   "msui-Q3": "Mississippi wage report, third quarter 2025",
+   "msui-Q4": "Mississippi wage report, fourth quarter 2025",
+   "alui-Q1": "Alabama wage report, first quarter 2025, scanned",
+   "alui-Q2": "Alabama wage report, second quarter 2025",
+   "alui-Q4": "Alabama wage report, fourth quarter 2025. The third quarter report is missing, as planted",
+   "reg": "The 2025 payroll register. Planted: a third-quarter total 2,500.00 too high",
+   "jrn": "The check-date journal for January to March 2026",
+   "dispatch": "Driver miles by state and quarter, contract drivers included. Planted: it runs past the policy period. Scanned",
+   "ledger": "The vendor ledger of contract driver settlements, January 2025 to April 2026",
+   "f1099": "The 1099-NEC forms issued to the three contract drivers, three to a page",
+   "agreement": "The contract driver agreement",
+   "selfaudit": "The insured's payroll report. Planted: contract drivers and Tennessee left out. Faxed",
+   "msui-Q2-copy": "The second-quarter Mississippi wage report again, by fax. Planted duplicate",
+   "pip": "The policy information page: Mississippi and Alabama in Item 3A, nothing in Item 3C",
+   "fmcsa": "The federal motor carrier registration: authority, cargo, power units and drivers",
+   "sos-ms": "The Mississippi annual report, naming Wade Pruitt as president",
+   "ifta": "Fuel tax returns for the four quarters of 2025, miles by state. Planted: third-quarter Tennessee miles differ. Scanned",
+   "eml-w9": "The bookkeeper's email sending the drivers' W-9s",
+   "w9-langley": "Curtis Langley's W-9, attached to the email",
+   "w9-whitfield": "Jamal Whitfield's W-9, attached to the email",
+   "w9-estes": "Ronnie Estes's W-9, attached to the email",
+   "settle": "Curtis Langley's settlement for 4 to 17 August 2025: loads, miles, pay by the mile and deductions"
+  },
+  "provenance_examples": [
+   "Three values show how W6's evidence is traced.",
+   "",
+   "Whether a contract driver has a business of his own. The judgement cites the tax classification box on his W-9:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": false,\n  \"confidence\": null,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"The W-9 gives the federal tax classification of an individual, not a business\",\n    \"parts\": [\n      {\n        \"document_id\": \"D026\",\n        \"raw\": \"Individual or sole proprietor\",\n        \"page\": 1,\n        \"box\": [\n          48,\n          149,\n          186.8,\n          161\n        ],\n        \"attachment\": \"W9 Langley.pdf\"\n      }\n    ]\n  }\n}\n```",
+   "",
+   "Tennessee miles on the third-quarter fuel tax return, as labelled on the scanned page. The page was scanned upside down, and its boxes turned with it:",
+   "",
+   "```json\n{\n  \"field\": \"row[TN].miles\",\n  \"raw\": \"40,962\",\n  \"page\": 3,\n  \"box\": [\n    357.1,\n    605.0,\n    389.8,\n    616.8\n  ]\n}\n```",
+   "",
+   "The net pay on the settlement statement, which equals the ledger payment of 22 August 2025:",
+   "",
+   "```json\n{\n  \"field\": \"net_settlement\",\n  \"raw\": \"2,294.78\",\n  \"page\": 1,\n  \"box\": [\n    529.4,\n    257.5,\n    562.0,\n    268.0\n  ]\n}\n```"
+  ]
+ }
+}

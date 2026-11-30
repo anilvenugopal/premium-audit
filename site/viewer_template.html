@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Premium audit examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2a3a; --ink-2:#4b5b6e; --ink-3:#7a8797;
+  --paper:#f5f7f6; --sheet:#ffffff; --rule:#cfd7df; --rule-2:#e3e8ee;
+  --box:#eaf0f6; --box-ink:#16263a;
+  --ai:#5b3fd9; --ai-wash:#efeaff; --sys:#5f7488;
+  --up:#a8323e; --up-wash:#fbe9eb; --down:#1f7356; --down-wash:#e3f4ec;
+  --hold:#8a5a00; --hold-wash:#fff3d6; --focus:#2f6fdb;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e6ecf2; --ink-2:#b2bfcc; --ink-3:#8696a8;
+    --paper:#0f1720; --sheet:#16212c; --rule:#2c3b4a; --rule-2:#223140;
+    --box:#1d2b39; --box-ink:#e9f0f7;
+    --ai:#a993ff; --ai-wash:#272045; --sys:#93a7ba;
+    --up:#f08c97; --up-wash:#3a1d23; --down:#6fd1aa; --down-wash:#15332a;
+    --hold:#f0c060; --hold-wash:#3a2f12; --focus:#7fa8ff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e6ecf2; --ink-2:#b2bfcc; --ink-3:#8696a8;
+  --paper:#0f1720; --sheet:#16212c; --rule:#2c3b4a; --rule-2:#223140;
+  --box:#1d2b39; --box-ink:#e9f0f7;
+  --ai:#a993ff; --ai-wash:#272045; --sys:#93a7ba;
+  --up:#f08c97; --up-wash:#3a1d23; --down:#6fd1aa; --down-wash:#15332a;
+  --hold:#f0c060; --hold-wash:#3a2f12; --focus:#7fa8ff;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1240px;margin:0 auto;padding:14px 20px 0}
+.title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+.sub{color:var(--ink-2);font-size:13.5px}
+.cases{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;scrollbar-width:thin}
+.case-btn{flex:none;border:1px solid var(--rule);background:var(--sheet);border-radius:6px;padding:6px 11px;cursor:pointer;text-align:left;font-size:13px;line-height:1.25}
+.case-btn b{display:block;font-size:13.5px}
+.case-btn span{color:var(--ink-3);font-size:12px}
+.case-btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.views{display:flex;gap:2px;margin-top:2px}
+.view-btn{border:0;background:none;padding:9px 14px 11px;cursor:pointer;font-weight:600;color:var(--ink-3);border-bottom:3px solid transparent}
+.view-btn[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:22px 20px 80px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--ink-2);font-size:13px;margin:0 0 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* form view */
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:22px 24px 26px}
+.form-head{display:grid;grid-template-columns:1fr auto;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.form-head h2{margin:0;font-size:22px;letter-spacing:-.015em}
+.form-head .meta{color:var(--ink-2);font-size:13px}
+.form-id{font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--ink-2);line-height:1.6}
+.part{margin-top:22px}
+.part-h{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--sheet);padding:4px 10px;font-weight:700;font-size:13.5px;border-radius:2px}
+.part-h .n{font-family:var(--mono);font-weight:500;opacity:.85}
+.part-note{color:var(--ink-3);font-size:12.5px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 12px;margin-top:10px}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld label,.lbl{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.box{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:34px;background:var(--box);border:1px solid var(--rule);border-radius:3px;padding:6px 30px 6px 9px;font-family:var(--mono);font-size:13.5px;color:var(--box-ink);text-align:left;cursor:pointer;overflow:hidden}
+.box .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box:hover{border-color:var(--ink-3)}
+.box.ai{background:var(--ai-wash);border-color:color-mix(in srgb,var(--ai) 35%,var(--rule))}
+.box.empty{background:transparent;border-style:dashed;color:var(--ink-3);font-family:var(--sans);font-size:12.5px;cursor:pointer}
+.box .mark{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex}
+.box.sel{outline:2px solid var(--ai);outline-offset:1px}
+.sysi{width:14px;height:14px;color:var(--sys);flex:none}
+.spark{width:15px;height:15px;color:var(--ai);flex:none}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--rule);border-radius:3px}
+th{font-size:11.5px;color:var(--ink-2);font-weight:600;text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);background:var(--sheet);white-space:nowrap}
+td{padding:4px 6px;border-bottom:1px solid var(--rule-2);vertical-align:middle}
+td.num,th.num{text-align:right}
+td .box{min-height:30px;font-size:13px}
+tr:last-child td{border-bottom:0}
+.row-btn{border:0;background:none;cursor:pointer;padding:4px;color:var(--ink-2);display:flex}
+.row-btn svg{transition:transform .15s}
+.row-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
+.detail td{background:var(--paper);padding:10px 12px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--rule-2);color:var(--ink-2);white-space:nowrap}
+.tag.rel{background:var(--ai-wash);color:var(--ai)}
+.sub-card{border:1px solid var(--rule);border-radius:3px;padding:12px 14px;margin-top:10px}
+.sub-card h4{margin:0 0 4px;font-size:14.5px}
+.muted{color:var(--ink-3)}
+
+/* drawer */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--sheet);border-left:1px solid var(--rule);box-shadow:-12px 0 30px rgba(10,20,30,.12);transform:translateX(105%);transition:transform .2s ease;z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.dr-head{display:flex;align-items:flex-start;gap:10px;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.dr-head h3{margin:0;font-size:15.5px;line-height:1.35;flex:1;word-break:break-word}
+.dr-close{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:4px 10px;cursor:pointer}
+.dr-body{padding:14px 18px 24px;overflow-y:auto}
+.dr-kind{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;margin-bottom:12px}
+.dr-kind.ai{color:var(--ai)}
+.dr-row{margin:0 0 14px}
+.dr-row .lbl{display:block;margin-bottom:4px}
+.raw{font-family:var(--mono);font-size:14px;background:var(--box);border:1px solid var(--rule);border-radius:3px;padding:8px 10px;white-space:pre-wrap;word-break:break-word}
+.raw.ai{background:var(--ai-wash)}
+.meter{height:8px;background:var(--rule-2);border-radius:4px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--ai)}
+.src dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px}
+.src dt{color:var(--ink-2)}
+.src dd{margin:0;font-family:var(--mono);font-size:13px;word-break:break-word}
+.path{font-family:var(--mono);font-size:12px;color:var(--ink-3);word-break:break-all}
+.scrim{position:fixed;inset:0;background:rgba(10,20,30,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
+.scrim.open{opacity:1;pointer-events:auto}
+
+/* result view */
+.verdict{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:18px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:20px 22px;align-items:center}
+.verdict .oc{font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.verdict .rc{color:var(--ink-2);font-size:13px;margin-top:4px;font-family:var(--mono)}
+.adj{font-size:40px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.adj.up{color:var(--up)} .adj.down{color:var(--down)}
+.adj-l{font-size:13px;color:var(--ink-2)}
+.money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.money div{border-top:1px solid var(--rule);padding-top:6px}
+.money b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums}
+.money span{font-size:12px;color:var(--ink-2)}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flag{display:inline-flex;align-items:center;gap:6px;background:var(--hold-wash);color:var(--hold);font-weight:600;font-size:12.5px;padding:3px 10px;border-radius:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px 18px}
+.panel h3{margin:0 0 10px;font-size:15.5px}
+.panel + .panel{margin-top:18px}
+.finding{border:1px solid var(--rule);border-radius:4px;margin-top:10px}
+.fh{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;width:100%;border:0;background:none;text-align:left}
+.fid{font-family:var(--mono);font-weight:500;font-size:13px;background:var(--ink);color:var(--sheet);border-radius:3px;padding:2px 7px}
+.fname{font-weight:600;font-size:14px}
+.fsub{font-size:12.5px;color:var(--ink-2)}
+.fnum{text-align:right;font-variant-numeric:tabular-nums}
+.fnum b{display:block;font-size:14.5px}
+.fnum.up b{color:var(--up)} .fnum.down b{color:var(--down)}
+.fnum b.held{color:var(--hold);font-size:13px} .fnum b.within{color:var(--ink-3);font-weight:500;font-size:13px}
+.st{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px}
+.st.confirmed{background:var(--rule-2);color:var(--ink-2)} .st.indeterminate{background:var(--hold-wash);color:var(--hold)} .st.excluded{background:var(--down-wash);color:var(--down)}
+.fbody{border-top:1px solid var(--rule-2);padding:10px 12px 12px;display:none}
+.finding.open .fbody{display:block}
+.cite{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--rule);background:var(--box);border-radius:3px;padding:6px 9px;margin-top:6px;cursor:pointer;font-size:13px}
+.cite.ai{background:var(--ai-wash)}
+.cite .p{font-family:var(--mono);font-size:12px;color:var(--ink-2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cite .rv{font-family:var(--mono);font-size:12.5px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.chk{display:flex;gap:8px;font-size:13px;margin-top:5px}
+.chk i{font-style:normal;font-weight:600;min-width:52px}
+.chk i.passed{color:var(--down)} .chk i.failed{color:var(--up)}
+.bars .b{display:grid;grid-template-columns:78px minmax(0,1fr) 88px;gap:10px;align-items:center;margin-top:12px}
+.bars .k{font-family:var(--mono);font-size:12.5px;line-height:1.3}
+.bars .k small{display:block;font-family:var(--sans);color:var(--ink-3);font-size:11.5px}
+.track{position:relative;height:30px}
+.track .e,.track .a{position:absolute;left:0;height:12px;border-radius:2px}
+.track .e{top:0;background:transparent;border:1.5px solid var(--ink-3)}
+.track .a{top:16px;background:var(--ink)}
+.vals{font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right;line-height:1.4}
+.vals b{color:var(--ink);font-weight:600}
+.bar-key{display:flex;gap:14px;font-size:12px;color:var(--ink-2);margin-top:4px}
+.bar-key i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule-2);font-size:13.5px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.steps li:last-child{border-bottom:0}
+.steps b{font-variant-numeric:tabular-nums}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.ck{border:1px solid var(--rule);border-radius:3px;padding:6px 7px;font-size:12px;line-height:1.3}
+.ck b{display:block;font-size:12.5px;overflow-wrap:anywhere}
+.ck.raised_findings{background:var(--hold-wash);border-color:transparent}
+.ck.raised_findings span{color:var(--hold);font-weight:600}
+.ck span{color:var(--ink-3)}
+.dq td{font-size:13px;vertical-align:top;padding:7px 8px}
+.kind{font-weight:600;font-size:12px}
+.life{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ai-wash);border-radius:4px;padding:10px 14px;margin-top:14px;font-size:13.5px}
+.link-btn{border:1px solid var(--ai);background:var(--sheet);color:var(--ai);font-weight:600;border-radius:4px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){
+  .verdict,.cols{grid-template-columns:1fr}
+  .money{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet{padding:16px}
+  .form-head{grid-template-columns:1fr}
+  .form-id{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="title-row">
+      <h1>Premium audit examples</h1>
+      <span class="sub">Expected payload and result for eight cases of the suite</span>
+    </div>
+    <nav class="cases" id="cases" aria-label="Cases"></nav>
+    <div class="views" role="tablist" aria-label="View">
+      <button class="view-btn" role="tab" id="tab-payload" data-view="payload">Payload as a form</button>
+      <button class="view-btn" role="tab" id="tab-result" data-view="result">Audit result</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dr-title">
+  <div class="dr-head"><h3 id="dr-title"></h3><button class="dr-close" id="dr-close">Close</button></div>
+  <div class="dr-body" id="dr-body"></div>
+</aside>
+<script>
+const DATA = __DATA__;
+
+const SPARK = '<svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="currentColor" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
+const SYS = '<svg class="sysi" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.2" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 3.2v7.6c0 1.1 2.2 2 5 2s5-.9 5-2V3.2M2 7c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const FINDINGS = {F1:'Exposure differs from estimate',F2:'Unreconciled payroll or sales',F3:'Wrong classification',F4:'Unsupported split or exception class',F5:'Uninsured subcontractor',F6:'Independent contractor',F7:'Officer or owner error',F8:'Pay component error',F9:'Leased or temporary labor',F10:'Unlisted state or federal exposure',F11:'Unlisted entity',F12:'General liability basis error'};
+const OUTCOMES = {complete_additional_premium:'Additional premium',complete_return_premium:'Return premium',complete_no_material_change:'No material change',complete_auditor_review:'Auditor review needed',incomplete_records_requested:'Records requested',non_compliant:'Non-compliant'};
+const FLAGS = {coverage_gap:'Coverage gap',refer_underwriting:'Refer to underwriting',refer_fraud:'Refer for fraud review'};
+const SOURCE_CLASS = {document:'Document',policy_system:'Policy system',billing_system:'Billing system',underwriting_system:'Underwriting system',claims_system:'Claims system',audit_workflow:'Audit workflow log',reference_data:'Reference data',external:'External',derived:'Derived by the system'};
+const DOC_TYPES = {"wc_information_page":"Information page","gl_declarations":"GL declarations","endorsement":"Endorsement","cancellation_notice":"Cancellation notice","audit_request":"Audit request","premium_estimate":"Premium estimate","prior_audit_report":"Prior audit report","audit_activity_log":"Audit activity log","voluntary_audit_form":"Insured payroll report","payroll_register":"Payroll record","time_and_overtime_record":"Time record","tip_report":"Tip report","irs_941":"Form 941","irs_941x":"Form 941-X","irs_940":"Form 940","irs_w2":"Form W-2","irs_w3":"Form W-3","irs_1096":"Form 1096","irs_1099_nec":"Form 1099-NEC","irs_1099_misc":"Form 1099-MISC","irs_w9":"Form W-9","state_ui_wage_report":"State wage report","state_fund_report":"State fund report","tax_return_business":"Business tax return","sales_record":"Sales record","financial_statement":"Financial statement","general_ledger":"General ledger","job_cost_report":"Job cost report","bank_statement":"Bank statement","subcontract_agreement":"Subcontract","staffing_invoice":"Staffing invoice or agreement","service_agreement":"Service agreement","independent_contractor_agreement":"Contractor agreement","apprentice_agreement":"Apprentice agreement","lease_agreement":"Lease","subcontractor_invoice":"Subcontractor invoice","supplier_invoice":"Supplier invoice","settlement_statement":"Settlement statement","certificate_of_insurance":"Certificate of insurance","coverage_exemption":"Exemption","officer_record":"Officer record","business_registration":"State registration","license_record":"Contractor licence","business_license":"Business licence","carrier_registration":"Carrier registration","job_description":"Job description","jobsite_records":"Job or location list","travel_records":"Mileage log","fuel_tax_return":"Fuel tax return","certified_payroll":"Certified payroll","first_report_of_injury":"Report of injury","correspondence":"Correspondence","return_receipt":"Return receipt","portal_entry":"Portal entry","blank_page":"Blank page","other":"Other"};
+
+const fmtMoney = v => (v<0?'-':'') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const human = k => { const s = String(k).replace(/_/g,' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+const isEnv = o => o && typeof o === 'object' && !Array.isArray(o) && 'status' in o && 'value' in o;
+let current = null, registry = [], selectedBox = null;
+
+function showValue(env){
+  const v = env.value;
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number') return Number.isInteger(v) && Math.abs(v) < 10000 && !String(env.raw||'').includes('.') ? String(v) : fmtMoney(v);
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+  return String(v);
+}
+// a value may be a plain label or an envelope with status, raw, value, confidence and source
+const val = x => (x && typeof x === 'object' && 'value' in x) ? x.value : x;
+const cellv = (x, label, path) => (x && typeof x === 'object' && 'status' in x) ? box(x, label, path) : esc(x == null ? '\u2014' : String(x));
+
+function box(env, label, path){
+  const id = registry.push({env, label, path}) - 1;
+  if (!env || env.status !== 'stated'){
+    const st = env ? env.status.replace(/_/g,' ') : 'not supplied';
+    return `<button class="box empty" data-r="${id}" aria-label="${esc(label)}: ${esc(st)}">${esc(st)}</button>`;
+  }
+  const ai = env.source && env.source.source_class === 'document';
+  const mark = ai ? SPARK : (env.source && env.source.source_class !== 'derived' ? SYS : '');
+  return `<button class="box${ai?' ai':''}" data-r="${id}" aria-label="${esc(label)}${ai?', extracted from a document':''}"><span class="v">${esc(showValue(env))}</span><span class="mark">${mark}</span></button>`;
+}
+function fld(label, env, path){ return `<div class="fld"><label>${esc(label)}</label>${box(env,label,path)}</div>`; }
+function part(n, title, inner, note){ return `<section class="part"><div class="part-h"><span class="n">Part ${n}</span><span>${esc(title)}</span></div>${note?`<p class="part-note">${esc(note)}</p>`:''}${inner}</section>`; }
+function table(cols, rows){ return `<div class="tbl-wrap"><table><thead><tr>${cols.map(c=>`<th class="${c.num?'num':''}">${esc(c.t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`; }
+function fieldName(path){ const parts = path.replace(/\[[^\]]*\]/g,'').split('.'); const last = parts[parts.length-1]; const parent = parts.length>1 ? parts[parts.length-2] : ''; return human(last) + (parent && !['policy','records','billing'].includes(parent) ? ', ' + human(parent).toLowerCase() : ''); }
+function docName(id){ const d = current.docs[id]; return d ? d.file : id; }
+
+function renderPayload(){
+  const c = current, p = c.payload, pol = p.policy;
+  registry = [];
+  const h = p.header;
+  let n = 0, html = '';
+  html += `<div class="legend"><span>${SPARK} Extracted from a document. Select to see the source</span><span>${SYS} From a carrier system</span><span><span class="box empty" style="width:auto;min-height:0;padding:1px 8px;cursor:default">not stated</span> Looked for and not found</span></div>`;
+  html += `<div class="sheet"><div class="form-head"><div><h2>${esc(c.insured)}</h2><div class="meta">${esc(c.city)}. ${h.line==='GL'?'General liability':"Workers' compensation"}, ${esc(h.audit_type)} audit, ${esc(h.stage)} stage</div></div><div class="form-id">${esc(h.audit_id)}<br>Policy ${esc(h.policy_number)}<br>Format ${esc(h.format_version)}</div></div>`;
+  // Part 1 policy
+  let g = '<div class="grid">';
+  pol.named_insureds.forEach((ni,i)=>{ g += fld(`Named insured ${i+1}`, ni.name, `policy.named_insureds[${i}].name`) + fld('Employer number', ni.fein, `policy.named_insureds[${i}].fein`); });
+  g += fld('Effective date', pol.period.effective_date, 'policy.period.effective_date') + fld('Expiration date', pol.period.expiration_date, 'policy.period.expiration_date');
+  g += fld('Cancelled', pol.cancellation.is_cancelled, 'policy.cancellation.is_cancelled');
+  if (pol.cancellation.date) g += fld('Cancellation date', pol.cancellation.date, 'policy.cancellation.date');
+  g += fld('Rating plan', pol.rating_plan, 'policy.rating_plan');
+  pol.states_3a.forEach((s,i)=> g += fld(`Item 3A state ${i+1}`, s, `policy.states_3a[${i}]`));
+  g += fld('Item 3C', pol.states_3c.rule, 'policy.states_3c.rule');
+  (pol.stop_gap_states||[]).forEach((s,i)=> g += fld('Stop gap state', s, `policy.stop_gap_states[${i}]`));
+  (pol.rating_factors||[]).forEach((r,i)=>{ if (r.experience_mod) g += fld(`Experience modification, ${r.state.value}`, r.experience_mod, `policy.rating_factors[${i}].experience_mod`); });
+  g += fld('Deposit premium', p.billing.deposit_premium, 'billing.deposit_premium') + '</div>';
+  const est = pol.estimated_exposure.map((e,i)=>`<tr><td>${box(e.state,'State',`policy.estimated_exposure[${i}].state`)}</td><td>${box(e.class_code,'Class',`policy.estimated_exposure[${i}].class_code`)}</td><td>${box(e.basis,'Basis',`policy.estimated_exposure[${i}].basis`)}</td><td>${box(e.amount,'Estimated exposure',`policy.estimated_exposure[${i}].amount`)}</td><td>${box(e.rate,'Rate',`policy.estimated_exposure[${i}].rate`)}</td></tr>`);
+  g += `<div class="lbl" style="margin-top:14px">Estimated exposure</div>` + table([{t:'State'},{t:'Class'},{t:'Basis'},{t:'Estimate'},{t:'Rate'}], est);
+  if (pol.endorsements && pol.endorsements.length){
+    g += `<div class="lbl" style="margin-top:14px">Endorsements</div>` + table([{t:'Form'},{t:'Effective'},{t:'Detail'}], pol.endorsements.map((e,i)=>`<tr><td>${box(e.form_number,'Form',`policy.endorsements[${i}].form_number`)}</td><td>${box(e.effective_date,'Effective',`policy.endorsements[${i}].effective_date`)}</td><td>${box(e.detail,'Detail',`policy.endorsements[${i}].detail`)}</td></tr>`));
+  }
+  if (p.billing.interim_adjustments && p.billing.interim_adjustments.length){
+    g += `<div class="lbl" style="margin-top:14px">Interim billing</div>` + table([{t:'From'},{t:'To'},{t:'Billed'}], p.billing.interim_adjustments.map((a,i)=>`<tr><td>${box(a.period_start,'From',`billing.interim_adjustments[${i}].period_start`)}</td><td>${box(a.period_end,'To',`billing.interim_adjustments[${i}].period_end`)}</td><td>${box(a.amount,'Billed',`billing.interim_adjustments[${i}].amount`)}</td></tr>`));
+  }
+  html += part(++n, 'Policy and billing', g, 'From the policy and billing systems');
+  // Part 2 records
+  const rec = p.records;
+  let r = '<div class="grid">' + fld('Operations described in the records', rec.operations_description, 'records.operations_description');
+  rec.entities_in_records.forEach((e,i)=>{ r += fld(`Employer found in records, ${e.entity_id}`, e.name, `records.entities_in_records[${i}].name`) + fld('Employer number', e.fein, `records.entities_in_records[${i}].fein`); });
+  r += '</div>';
+  r += `<div class="lbl" style="margin-top:14px">Records received</div>` + table([{t:'Document'},{t:'Record type'},{t:'Legibility'},{t:'Relation'}], rec.received.map((d,i)=>{
+      const rel = (d.relations||[]).map(x=>`<span class="tag rel">${esc(human(x.relation))} ${esc(x.document_id)}</span>`).join(' ');
+      return `<tr><td><span style="font-family:var(--mono);font-size:12.5px">${esc(d.document_id)}</span> ${esc(docName(d.document_id))}</td><td>${esc(DOC_TYPES[d.record_type]||human(d.record_type))}</td><td>${box(d.legibility,'Legibility',`records.received[${i}].legibility`)}</td><td>${rel||'<span class="muted">None</span>'}</td></tr>`; }));
+  html += part(++n, 'Records received', r);
+  // Part 3 sources
+  if (p.sources.payroll.length){
+    const sp = p.sources.payroll.map((s,i)=>`<tr><td>${esc(human(s.source_type))}</td><td>${esc(s.entity_id)}</td><td>${esc(s.period || (s.period_start?s.period_start.value+' to '+s.period_end.value:''))}${s.state?' '+esc(s.state.value):''}</td><td style="min-width:150px">${box(s.amount,'Amount',`sources.payroll[${i}].amount`)}</td></tr>`);
+    html += part(++n, 'Payroll by independent source', table([{t:'Source'},{t:'Entity'},{t:'Period'},{t:'Amount'}], sp), 'Each figure as printed on its source. The result reconciles them');
+  }
+  if (p.gl){
+    let gl = table([{t:'State'},{t:'Class'},{t:'Basis'},{t:'Reported amount'}], p.gl.basis_amounts.map((b,i)=>`<tr><td>${box(b.state,'State',`gl.basis_amounts[${i}].state`)}</td><td>${box(b.class_code,'Class',`gl.basis_amounts[${i}].class_code`)}</td><td>${box(b.basis,'Basis',`gl.basis_amounts[${i}].basis`)}</td><td>${box(b.amount,'Reported amount',`gl.basis_amounts[${i}].amount`)}</td></tr>`));
+    if (p.gl.subcontract_cost.length) gl += table([{t:'Subcontractor'},{t:'Cost in period'},{t:'General liability in force'}], p.gl.subcontract_cost.map((s,i)=>`<tr><td>${esc(s.sub_id)} ${esc((p.subcontractors.find(x=>x.sub_id===s.sub_id)||{}).legal_name?.value||'')}</td><td>${box(s.amount,'Cost',`gl.subcontract_cost[${i}].amount`)}</td><td>${box(s.insured_for_gl,'General liability in force',`gl.subcontract_cost[${i}].insured_for_gl`)}</td></tr>`));
+    html += part(++n, 'General liability bases', gl);
+  }
+  // Part workers
+  if (p.workers.length){
+    const rows = p.workers.map((w,i)=>{
+      const tot = {}; w.pay_components.forEach(c=>{ const k=val(c.component); tot[k]=(tot[k]||0)+(c.amount.value||0); });
+      const gross = Object.values(tot).reduce((a,b)=>a+b,0);
+      const cls = w.class_assignments.map(c=>val(c.class_code)).filter(Boolean).join(', ');
+      const comps = w.pay_components.map((c,j)=>`<tr><td>${esc(c.period)}</td><td>${cellv(c.component,'Component',`workers[${w.worker_id}].pay_components[${j}].component`)}</td><td>${cellv(c.class_code,'Class',`workers[${w.worker_id}].pay_components[${j}].class_code`)}</td><td>${cellv(c.period_start,'From',`workers[${w.worker_id}].pay_components[${j}].period_start`)}</td><td>${cellv(c.period_end,'To',`workers[${w.worker_id}].pay_components[${j}].period_end`)}</td><td>${box(c.amount,'Amount',`workers[${w.worker_id}].pay_components[${j}].amount`)}</td></tr>`).join('');
+      const extra = ['exception_support','division_support'].filter(k=>w[k]).map(k=>`<div class="lbl" style="margin-top:10px">${human(k)}</div><div class="grid">${Object.entries(w[k]).map(([kk,vv])=>fld(human(kk), vv, `workers[${w.worker_id}].${k}.${kk}`)).join('')}</div>`).join('');
+      return `<tr><td><button class="row-btn" aria-expanded="false" data-row="w${i}" aria-label="Show pay components">${CHEV}</button></td><td style="min-width:170px">${box(w.name,'Name',`workers[${w.worker_id}].name`)}</td><td>${box(w.worker_type,'Worker type',`workers[${w.worker_id}].worker_type`)}</td><td>${box(w.title,'Title',`workers[${w.worker_id}].title`)}</td><td><span style="font-family:var(--mono)">${esc(cls)}</span></td><td class="num" style="font-family:var(--mono)">${fmtMoney(gross)}</td></tr>
+      <tr class="detail" id="w${i}" hidden><td colspan="6">${extra}<div class="tbl-wrap"><table><thead><tr><th>Quarter</th><th>Component</th><th>Class</th><th>From</th><th>To</th><th>Amount</th></tr></thead><tbody>${comps}</tbody></table></div></td></tr>`;
+    });
+    html += part(++n, `Workers (${p.workers.length})`, table([{t:''},{t:'Name'},{t:'Type'},{t:'Title'},{t:'Class on record'},{t:'Pay in records',num:true}], rows), 'Open a worker to see each pay component and its source');
+  }
+  if (p.officers.length){
+    html += part(++n, 'Officers', table([{t:'Worker'},{t:'Title'},{t:'Entity type'},{t:'State'},{t:'Election'}], p.officers.map((o,i)=>`<tr><td>${esc(o.worker_id)}</td><td>${box(o.title,'Title',`officers[${i}].title`)}</td><td>${box(o.entity_type,'Entity type',`officers[${i}].entity_type`)}</td><td>${box(o.state,'State',`officers[${i}].state`)}</td><td>${box(o.election,'Election',`officers[${i}].election`)}</td></tr>`)));
+  }
+  if (p.subcontractors.length){
+    const s = p.subcontractors.map((sc,i)=>{
+      const cov = sc.coverage.length ? table([{t:'Coverage'},{t:'Insured named on certificate'},{t:'From'},{t:'To'}], sc.coverage.map((c,j)=>`<tr><td>${box(c.coverage_type,'Coverage',`subcontractors[${sc.sub_id}].coverage[${j}].coverage_type`)}</td><td>${box(c.insured_name_on_certificate,'Insured on certificate',`subcontractors[${sc.sub_id}].coverage[${j}].insured_name_on_certificate`)}</td><td>${box(c.effective_date,'From',`subcontractors[${sc.sub_id}].coverage[${j}].effective_date`)}</td><td>${box(c.expiration_date,'To',`subcontractors[${sc.sub_id}].coverage[${j}].expiration_date`)}</td></tr>`)) : '<p class="muted" style="margin:6px 0 0">No certificate among the records received</p>';
+      const pay = table([{t:'Paid'},{t:'Amount'},{t:'Work from'},{t:'Memo'}], sc.payments.map((pm,j)=>`<tr><td>${box(pm.payment_date,'Paid',`subcontractors[${sc.sub_id}].payments[${j}].payment_date`)}</td><td>${box(pm.amount,'Amount',`subcontractors[${sc.sub_id}].payments[${j}].amount`)}</td><td>${box(pm.work_start,'Work from',`subcontractors[${sc.sub_id}].payments[${j}].work_start`)}</td><td>${box(pm.invoice_ref,'Memo',`subcontractors[${sc.sub_id}].payments[${j}].invoice_ref`)}</td></tr>`));
+      return `<div class="sub-card"><h4>${esc(sc.sub_id)}. ${esc(sc.legal_name.value||'')}</h4><div class="grid">${fld('Legal name',sc.legal_name,`subcontractors[${sc.sub_id}].legal_name`)}${fld('Subcontract type',sc.subcontract_type,`subcontractors[${sc.sub_id}].subcontract_type`)}</div>${cov}${pay}</div>`;
+    }).join('');
+    html += part(++n, 'Subcontractors', s);
+  }
+  if (p.payees_1099.length){
+    html += part(++n, 'Payees on Form 1099', table([{t:'Name'},{t:'Paid'},{t:'Own coverage'},{t:'Written contract'},{t:'Own business'},{t:'Works like an employee'}], p.payees_1099.map((x,i)=>`<tr><td style="min-width:160px">${box(x.name,'Name',`payees_1099[${x.payee_id}].name`)}</td><td>${box(x.amount,'Paid',`payees_1099[${x.payee_id}].amount`)}</td><td>${box(x.own_coverage,'Own coverage',`payees_1099[${x.payee_id}].own_coverage`)}</td><td>${box(x.written_contract,'Written contract',`payees_1099[${x.payee_id}].written_contract`)}</td><td>${box(x.own_business_registration,'Own business',`payees_1099[${x.payee_id}].own_business_registration`)}</td><td>${box(x.works_like_employee,'Works like an employee',`payees_1099[${x.payee_id}].works_like_employee`)}</td></tr>`)));
+  }
+  if (p.claims.length){
+    html += part(++n, 'Claims', table([{t:'Claim'},{t:'Date of loss'},{t:'Claimant'},{t:'Occupation'},{t:'State'}], p.claims.map((cl,i)=>`<tr><td style="font-family:var(--mono)">${esc(cl.claim_id)}</td><td>${box(cl.date_of_loss,'Date of loss',`claims[${i}].date_of_loss`)}</td><td>${box(cl.claimant_name,'Claimant',`claims[${i}].claimant_name`)}</td><td>${box(cl.occupation,'Occupation',`claims[${i}].occupation`)}</td><td>${box(cl.accident_state,'State',`claims[${i}].accident_state`)}</td></tr>`)), 'From the claims system');
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderResult(){
+  const c = current, r = c.result, pr = r.premium;
+  registry = [];
+  const adj = pr.adjustment, code = r.outcome.code;
+  // The headline amount follows the outcome. A difference within tolerance is not billed, and records still due hold premium at the deposit.
+  const neutral = code === 'complete_no_material_change' || code === 'incomplete_records_requested';
+  const dir = neutral ? '' : (adj > 0.005 ? 'up' : (adj < -0.005 ? 'down' : ''));
+  const adjLabel = code === 'complete_no_material_change' ? 'Difference within tolerance, not billed' : code === 'incomplete_records_requested' ? 'Premium held at the deposit until records arrive' : code === 'non_compliant' ? 'Noncompliance charge due' : (adj > 0.005 ? 'Additional premium due' : adj < -0.005 ? 'Return premium' : 'Adjustment');
+  let html = `<section class="verdict"><div><div class="oc">${esc(OUTCOMES[r.outcome.code]||r.outcome.code)}</div><div class="rc">${esc(r.outcome.reason_code)}</div>
+    ${r.flags.length?`<div class="flags">${r.flags.map(f=>`<span class="flag" title="${esc(f.reason)}">${esc(FLAGS[f.flag]||f.flag)}</span>`).join('')}</div>`:''}</div>
+    <div><div class="adj-l">${adjLabel}</div><div class="adj ${dir}">${fmtMoney(Math.abs(adj))}</div>
+    <div class="money"><div><b>${fmtMoney(pr.final_premium)}</b><span>Final premium</span></div><div><b>${fmtMoney(pr.standard_premium)}</b><span>Standard premium</span></div><div><b>${fmtMoney(pr.deposit)}</b><span>Deposit</span></div><div><b>${fmtMoney(pr.interim_billed)}</b><span>Interim billing</span></div></div></div></section>`;
+  if (r.lifecycle && r.lifecycle.revised_from_run_id){
+    html += `<div class="life"><span>This revision replaces run <b style="font-family:var(--mono)">${esc(r.lifecycle.revised_from_run_id)}</b>. Dispute ${esc(r.lifecycle.dispute_status)}. ${esc(r.lifecycle.close_reason||'')}</span><button class="link-btn" data-goto="w19-first">Open the first audit</button></div>`;
+  } else if (c.key === 'w19-first'){
+    html += `<div class="life"><span>The insured disputed this audit. The revision replaces it.</span><button class="link-btn" data-goto="w19-revised">Open the revision</button></div>`;
+  }
+  if (r.outcome.review_items.length){
+    html += `<div class="panel" style="margin-top:18px"><h3>For review</h3>${r.outcome.review_items.map(i=>`<p style="margin:6px 0">${esc(i.text)} <span class="tag">${esc(human(i.who_confirms))}</span></p>`).join('')}</div>`;
+  }
+  // findings
+  let f = r.findings.length ? r.findings.map((x,i)=>{
+    const d = x.direction, ex = x.exposure_change, pc = x.premium_change;
+    const cites = x.cited_facts.map(cf=>{ const id = registry.push({env:{status:'stated',raw:cf.raw,value:cf.value,source:cf.source,confidence:null}, label: fieldName(cf.field), path: cf.field}) - 1; const ai = cf.source.source_class==='document';
+      return `<button class="cite${ai?' ai':''}" data-r="${id}">${ai?SPARK:SYS}<span class="p">${esc(cf.field)}</span><span class="rv">${esc(cf.raw ?? cf.value)}</span></button>`; }).join('');
+    const checks = (x.checks_before_raising||[]).map(k=>`<div class="chk"><i class="${esc(k.result)}">${esc(human(k.result))}</i><span>${esc(k.check)}${k.note?'. '+esc(k.note):''}</span></div>`).join('');
+    const wwc = r.what_would_change.filter(w=>w.target===x.instance_id).map(w=>`<p style="margin:8px 0 0;font-size:13px"><b>Would change it:</b> ${esc(w.change)}. ${esc(w.effect)}</p>`).join('');
+    return `<div class="finding" id="f${i}"><button class="fh" data-f="f${i}" aria-expanded="false"><span class="fid">${esc(x.finding_id)}</span><span><span class="fname">${esc(FINDINGS[x.finding_id]||'')}</span> <span class="st ${esc(x.status)}">${esc(x.status)}</span><br><span class="fsub">${esc(x.instance_id)}${x.class_code?', class '+esc(x.class_code):''}${x.state?', '+esc(x.state):''}</span></span>
+      <span class="fnum ${pc!=null?esc(d):''}"><b class="${pc==null?(x.status==='indeterminate'?'held':'within'):''}">${pc!=null?(pc>=0?'+':'-')+fmtMoney(Math.abs(pc)):(x.status==='indeterminate'?'Held for review':'In class totals')}</b><span class="fsub">${ex>=0?'+':'-'}${fmtMoney(Math.abs(ex))} exposure</span></span></button>
+      <div class="fbody">${cites?`<div class="lbl">Cited facts</div>${cites}`:''}${checks?`<div class="lbl" style="margin-top:10px">Checks before raising</div>${checks}`:''}${wwc}</div></div>`;
+  }).join('') : '<p class="muted">No findings. The audit ends before findings are raised.</p>';
+  // exposure bars
+  const ex = r.exposure_by_state_class, mx = Math.max(1, ...ex.map(e=>Math.max(e.estimated,e.audited)));
+  const bars = ex.map(e=>`<div class="b"><div class="k">${esc(e.state)} ${esc(e.class_code)}<small>${esc(human(e.basis))}</small></div><div class="track"><span class="e" style="width:${(e.estimated/mx*100).toFixed(1)}%"></span><span class="a" style="width:${(e.audited/mx*100).toFixed(1)}%"></span></div><div class="vals">${fmtMoney(e.estimated)}<br><b>${fmtMoney(e.audited)}</b></div></div>`).join('');
+  const nStates = new Set(pr.steps.map(s=>s.state)).size;
+  const steps = pr.steps.map(s=>`<li><span>${esc(human(s.step))}${s.class_code?' '+esc(s.class_code):''}${s.state&&nStates>1?' <span class="muted">'+esc(s.state)+'</span>':''}${s.factor!=null?' <span class="muted">x '+s.factor+'</span>':''}</span><b>${fmtMoney(s.output)}</b></li>`).join('');
+  const checks = r.checks.map(k=>`<div class="ck ${esc(k.result)}"><b>${k.order}. ${esc(human(k.check_id))}</b><span>${esc(human(k.result))}</span></div>`).join('');
+  const dq = r.data_quality.length ? `<div class="tbl-wrap"><table class="dq"><thead><tr><th>Rule</th><th>Kind</th><th>Issue</th><th>Resolution</th></tr></thead><tbody>${r.data_quality.map(d=>`<tr><td style="font-family:var(--mono)">${d.rule}</td><td class="kind">${esc(human(d.kind))}</td><td>${esc(d.description)}<br><span class="muted" style="font-size:12px">${d.documents.map(x=>esc(docName(x))).join(', ')}</span></td><td>${esc(human(d.resolution))}${d.affects_premium?'<br><span class="tag">affects premium</span>':''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No data quality issues in the records.</p>';
+  const reqs = r.records_requests.length ? r.records_requests.map(q=>`<p style="margin:6px 0;font-size:13.5px"><b>${esc(DOC_TYPES[q.record_type]||human(q.record_type))}.</b> ${esc(q.reason)}</p>`).join('') : '';
+  html += `<div class="cols"><div><div class="panel"><h3>Findings</h3>${f}</div><div class="panel"><h3>Data quality</h3>${dq}</div></div>
+    <div><div class="panel"><h3>Exposure by state and class</h3><div class="bar-key"><span><i style="border:1.5px solid var(--ink-3)"></i>Estimated</span><span><i style="background:var(--ink)"></i>Audited</span></div><div class="bars">${bars}</div></div>
+    <div class="panel"><h3>Premium steps</h3><ol class="steps">${steps}</ol></div>
+    <div class="panel"><h3>Checks in order</h3><div class="checks">${checks}</div></div>
+    ${reqs?`<div class="panel"><h3>Records requested</h3>${reqs}</div>`:''}</div></div>`;
+  return html;
+}
+
+function openDrawer(item, el){
+  const {env, label, path} = item, s = env && env.source;
+  const ai = s && s.source_class === 'document';
+  document.getElementById('dr-title').textContent = label;
+  let b = `<div class="dr-kind${ai?' ai':''}">${ai?SPARK+' Extracted from a document':(s?'From '+esc((SOURCE_CLASS[s.source_class]||s.source_class).toLowerCase()):'No value')}</div>`;
+  if (!env || env.status !== 'stated'){
+    b += `<div class="dr-row"><span class="lbl">Status</span><div class="raw">${esc(env?env.status:'not supplied')}</div></div><p class="muted" style="font-size:13.5px">The value was looked for and not stated in the records. The evaluation treats it as indeterminate.</p>`;
+  } else {
+    b += `<div class="dr-row"><span class="lbl">As printed in the source</span><div class="raw${ai?' ai':''}">${esc(env.raw ?? '(not recorded)')}</div></div>`;
+    b += `<div class="dr-row"><span class="lbl">Normalized value</span><div class="raw">${esc(typeof env.value==='object'?JSON.stringify(env.value):String(env.value))}</div></div>`;
+    if (env.confidence != null) b += `<div class="dr-row"><span class="lbl">Extraction confidence ${Math.round(env.confidence*100)} percent</span><div class="meter"><i style="width:${env.confidence*100}%"></i></div></div>`;
+    if (s){
+      const d = s.document_id ? current.docs[s.document_id] : null;
+      let rows = `<dt>Source</dt><dd>${esc(SOURCE_CLASS[s.source_class]||s.source_class)}</dd>`;
+      if (s.document_id) rows += `<dt>Document</dt><dd>${esc(s.document_id)}</dd>`;
+      if (d) rows += `<dt>File</dt><dd>${esc(d.file)}</dd><dt>Type</dt><dd>${esc(DOC_TYPES[d.type]||human(d.type))}${d.rendering!=='native'?', '+esc(d.rendering.replace('_',' ')):''}</dd>`;
+      if (s.page) rows += `<dt>Page</dt><dd>${s.page}</dd>`;
+      if (s.box) rows += `<dt>Box</dt><dd>${s.box.map(v=>Math.round(v*10)/10).join(', ')}</dd>`;
+      if (s.sheet) rows += `<dt>Sheet</dt><dd>${esc(s.sheet)}</dd>`;
+      if (s.cell) rows += `<dt>Cell</dt><dd>${esc(s.cell)}</dd>`;
+      if (s.system_file) rows += `<dt>Extract</dt><dd>${esc(s.system_file)}</dd>`;
+      if (s.record_id) rows += `<dt>Record</dt><dd>${esc(s.record_id)}</dd>`;
+      if (s.note) rows += `<dt>Note</dt><dd>${esc(s.note)}</dd>`;
+      b += `<div class="dr-row src"><span class="lbl">Where it came from</span><dl>${rows}</dl></div>`;
+      if (s.box) b += `<p class="muted" style="font-size:12.5px;margin:-4px 0 14px">Box gives left, top, right and bottom in points from the top left of the page.</p>`;
+    }
+  }
+  b += `<div class="dr-row"><span class="lbl">Payload path</span><div class="path">${esc(path)}</div></div>`;
+  document.getElementById('dr-body').innerHTML = b;
+  if (selectedBox) selectedBox.classList.remove('sel');
+  selectedBox = el; if (el) el.classList.add('sel');
+  document.getElementById('drawer').classList.add('open'); document.getElementById('drawer').setAttribute('aria-hidden','false');
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('dr-close').focus();
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open'); document.getElementById('drawer').setAttribute('aria-hidden','true');
+  document.getElementById('scrim').classList.remove('open');
+  if (selectedBox){ selectedBox.classList.remove('sel'); selectedBox.focus(); selectedBox = null; }
+}
+
+let view = 'result';
+function render(){
+  current = DATA.find(d=>d.key===state.key) || DATA[0];
+  document.querySelectorAll('.case-btn').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.key===current.key)));
+  document.querySelectorAll('.view-btn').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.view===state.view)));
+  document.getElementById('main').innerHTML = state.view === 'payload' ? renderPayload() : renderResult();
+}
+const state = {key: DATA[0].key, view: 'result'};
+function readHash(){
+  const h = (location.hash||'').slice(1);
+  const m = h.match(/^(.+)-(payload|result)$/);
+  if (m && DATA.some(d=>d.key===m[1])){ state.key = m[1]; state.view = m[2]; }
+}
+function go(key, v){ state.key = key; state.view = v || state.view; const h = '#'+state.key+'-'+state.view; if (location.hash !== h) history.replaceState(null,'',h); render(); window.scrollTo({top:0}); }
+
+document.getElementById('cases').innerHTML = DATA.map(d=>{ const r = d.result; return `<button class="case-btn" data-key="${d.key}"><b>${esc(d.label)}</b><span>${esc(d.insured)}</span></button>`; }).join('');
+document.getElementById('cases').addEventListener('click', e=>{ const b = e.target.closest('.case-btn'); if (b) go(b.dataset.key); });
+document.querySelectorAll('.view-btn').forEach(b=>b.addEventListener('click', ()=>go(state.key, b.dataset.view)));
+document.getElementById('main').addEventListener('click', e=>{
+  const bx = e.target.closest('[data-r]'); if (bx){ openDrawer(registry[+bx.dataset.r], bx); return; }
+  const rb = e.target.closest('.row-btn'); if (rb){ const t = document.getElementById(rb.dataset.row); const open = t.hidden; t.hidden = !open; rb.setAttribute('aria-expanded', String(open)); return; }
+  const fh = e.target.closest('.fh'); if (fh){ const f = document.getElementById(fh.dataset.f); f.classList.toggle('open'); fh.setAttribute('aria-expanded', String(f.classList.contains('open'))); return; }
+  const g = e.target.closest('[data-goto]'); if (g){ go(g.dataset.goto, 'result'); }
+});
+document.getElementById('dr-close').addEventListener('click', closeDrawer);
+document.getElementById('scrim').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeDrawer(); });
+window.addEventListener('hashchange', ()=>{ readHash(); render(); });
+readHash(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "account": {
+    "name": "Delta Line Freight, Inc.",
+    "producer": "Golden Triangle Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-MS-3317702",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-01",
+        "expiration_date": "2026-03-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Delta Line Freight, Inc.",
+            "fein": "28-1218490",
+            "address": "2100 Highway 45 North",
+            "city": "Columbus, MS 39705"
+          }
+        ],
+        "states_3a": [
+          "MS",
+          "AL"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "MS",
+            "city": "Columbus"
+          }
+        ],
+        "classes": [
+          {
+            "state": "MS",
+            "class_code": "7229",
+            "basis": "payroll",
+            "estimated_exposure": "170000",
+            "rate": "5.89"
+          },
+          {
+            "state": "AL",
+            "class_code": "7229",
+            "basis": "payroll",
+            "estimated_exposure": "165000",
+            "rate": "6.35"
+          },
+          {
+            "state": "MS",
+            "class_code": "7228",
+            "basis": "payroll",
+            "estimated_exposure": "85000",
+            "rate": "4.65"
+          },
+          {
+            "state": "MS",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "215000",
+            "rate": "0.16"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "MS",
+            "experience_mod": "1.08",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

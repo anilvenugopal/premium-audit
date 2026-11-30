@@ -1,0 +1,48 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ3",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Two gross pay cells in the register are stored as text",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D012"
+      ],
+      "fields": [
+        "subcontractors[S01].coverage"
+      ],
+      "description": "No certificate for Bay State Sheet Metal among the records received. The subcontract requires one",
+      "resolution": "requested_record",
+      "affects_premium": true,
+      "record_type": "certificate_of_insurance",
+      "first_only": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 17,
+      "kind": "corrected",
+      "documents": [
+        "D015"
+      ],
+      "fields": [
+        "subcontractors[S01].coverage"
+      ],
+      "description": "The certificate supplied with the dispute shows coverage for the whole policy period. It settles the missing certificate of the first audit",
+      "resolution": "used_correction",
+      "affects_premium": true
+    }
+  ]
+}

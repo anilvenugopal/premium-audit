@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Northstar Ledger Software, Inc.",
+    "producer": "North Star Business Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-MN-4410876",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Northstar Ledger Software, Inc.",
+            "fein": "49-4583274",
+            "address": "250 Marquette Avenue South, Suite 900",
+            "city": "Minneapolis, MN 55401"
+          }
+        ],
+        "states_3a": [
+          "MN"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "MN",
+            "city": "Minneapolis"
+          }
+        ],
+        "classes": [
+          {
+            "state": "MN",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "3800000",
+            "rate": "0.16"
+          },
+          {
+            "state": "MN",
+            "class_code": "8742",
+            "basis": "payroll",
+            "estimated_exposure": "380000",
+            "rate": "0.41"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "MN",
+            "experience_mod": "0.91",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

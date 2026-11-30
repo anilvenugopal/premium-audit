@@ -1,0 +1,47 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "gl.basis_amounts"
+      ],
+      "description": "The worksheet reports total receipts, which include factory store sales tax and intercompany sales to Blue Ridge Pantry Retail LLC",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 2,
+      "kind": "quality",
+      "documents": [
+        "D008"
+      ],
+      "fields": [
+        "sources.sales"
+      ],
+      "description": "The income statement covers calendar 2025. The policy runs April 2025 to March 2026",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D005",
+        "D012"
+      ],
+      "fields": [
+        "sources.sales"
+      ],
+      "description": "The third quarter E-500 arrived twice",
+      "resolution": "counted_once",
+      "affects_premium": false
+    }
+  ]
+}

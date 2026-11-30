@@ -1,0 +1,943 @@
+{
+ "case": "W12",
+ "folder": "c12-framing-florida",
+ "seed": 5212,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0079:legal_name}}",
+ "policy": {
+  "number": "WC-FL-4471209",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "FL",
+  "states_3a": [
+   "FL"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.98",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "FL",
+    "class_code": "5645",
+    "amount": "420000"
+   },
+   {
+    "state": "FL",
+    "class_code": "8810",
+    "amount": "52000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0066:legal_name}}",
+   "trade": "{{ORG-0066:names.1}}",
+   "address": "{{ORG-0066:street.street}}",
+   "city": "{{ORG-0066:street.csz}}",
+   "state": "FL",
+   "ui_account": "3318876",
+   "area_code": 239,
+   "signer": "{{PER-0049:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0050:legal_name}}",
+   "ein": "{{ORG-0066:fein}}",
+   "phone": "{{ORG-0066:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "FL",
+   "city": "Fort Myers"
+  }
+ ],
+ "state_forms": {
+  "FL": {
+   "agency": "FLORIDA DEPARTMENT OF REVENUE",
+   "title": "EMPLOYER'S QUARTERLY REPORT",
+   "form_id": "RT-6",
+   "taxable_wage_base": 7000,
+   "rate": 2.7
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Osvaldo Ramirez",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 26.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Lead Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "943-44-6350"
+  },
+  {
+   "id": "101",
+   "name": "Tyler Whitcomb",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "950-40-4697"
+  },
+  {
+   "id": "102",
+   "name": "Jean-Baptiste Pierre",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 23.5,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "931-40-5127"
+  },
+  {
+   "id": "103",
+   "name": "Wilmer Castro",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "946-43-3766"
+  },
+  {
+   "id": "104",
+   "name": "Dustin Leary",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "937-49-1838"
+  },
+  {
+   "id": "105",
+   "name": "Hugo Benitez",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 21.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "984-41-2380"
+  },
+  {
+   "id": "106",
+   "name": "Andre Jackson",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 20.5,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "937-44-8887"
+  },
+  {
+   "id": "107",
+   "name": "Cody Stamper",
+   "entity": "E1",
+   "dept": "FRAMING",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "945-41-9548"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0050:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 52000,
+   "state": "FL",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "978-45-9969"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0049:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 110000,
+   "state": "FL",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.2,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "excluded"
+   },
+   "ssn": "990-41-4076"
+  },
+  {
+   "id": "302",
+   "name": "{{PER-0051:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 96000,
+   "state": "FL",
+   "location": "L1",
+   "title": "Vice President",
+   "hire": null,
+   "term": null,
+   "fed": 0.18,
+   "k401": 0.0,
+   "state_rate": 0.0,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "officer": {
+    "title": "Vice President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "excluded",
+    "excluded_until": "2025-07-14",
+    "checks": [
+     {
+      "check": "construction exemption certificate in force",
+      "result": "failed",
+      "note": "Certificate expired 07/14/2025"
+     },
+     {
+      "check": "officer working on site after expiry",
+      "result": "passed",
+      "note": "Daily job logs August to November 2025"
+     },
+     {
+      "check": "renewal of exemption filed",
+      "result": "failed",
+      "note": "None among records received"
+     }
+    ]
+   },
+   "ssn": "952-49-2012"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-02"
+ },
+ "overtime_hours": {
+  "default": 4,
+  "3": 8,
+  "4": 8,
+  "5": 8
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-5530",
+  "operations_description": "Wood framing of single family homes in Lee County.",
+  "answers": {
+   "officers_exempt": "Two officers hold exemption certificates"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0049:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0066:legal_name}}"
+   },
+   {
+    "name": "{{PER-0051:legal_name}}",
+    "title": "Vice President",
+    "company": "{{ORG-0066:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [
+   {
+    "state": "FL",
+    "class_code": "5645",
+    "basis": "payroll",
+    "amount": "401500.00"
+   },
+   {
+    "state": "FL",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "50000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Both officers exempt with current certificates."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000231",
+  "engagement_id": "ENG-2026-000109",
+  "audit_type": "field",
+  "completed_at": "2026-02-27T00:00:00Z",
+  "records_received_date": "2026-02-13",
+  "requested_date": "2026-01-09",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "jobsite_records",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-09",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Wood framing of single family homes",
+ "operations_source": "logs",
+ "officer_source": "ex-rd",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Sawgrass audit docs.pdf",
+   "lines": [
+    "From: {{PER-0050:legal_name}} <lisa@sawgrassframing.com>",
+    "Sent: Friday, February 13, 2026 10:30 AM",
+    "To: Premium Audit",
+    "Subject: Audit docs",
+    "",
+    "Attached are the payroll records for our audit. Carl and Ray are both exempt officers so their pay should not count. Their exemption certificates are attached.",
+    "{{PER-0050:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "scan_0213_941.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q1",
+    "941-Q2",
+    "941-Q3",
+    "941-Q4"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan_0213_941.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan_0213_941.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan_0213_941.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan_0213_941.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "RT-6 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-Q1",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4"
+   ]
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "RT-6 2025.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "RT-6 2025.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "RT-6 2025.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "RT-6 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Gulf Coast Payroll",
+   "client_id": "GCP-4471",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Sawgrass payroll register 2025.xlsx"
+  },
+  {
+   "key": "ex-cj",
+   "type": "text_document",
+   "file": "Exemption Carl Jensen.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "STATE OF FLORIDA",
+     "DEPARTMENT OF FINANCIAL SERVICES",
+     "DIVISION OF WORKERS' COMPENSATION"
+    ],
+    "title": "CERTIFICATE OF ELECTION TO BE EXEMPT",
+    "paragraphs": [
+     "CONSTRUCTION INDUSTRY EXEMPTION",
+     "This certifies that the individual listed below has elected to be exempt from Florida workers' compensation law.",
+     [
+      "field",
+      "exemption_holder",
+      "Name: {{PER-0049:legal_name}}     Title: President",
+      "{{PER-0049:legal_name}}"
+     ],
+     "Business: {{ORG-0066:legal_name}}     FEIN on file",
+     [
+      "field",
+      "exemption_effective",
+      "Effective date: 02/02/2024",
+      "02/02/2024"
+     ],
+     [
+      "field",
+      "exemption_expiration",
+      "Expiration date: 02/01/2026",
+      "02/01/2026"
+     ],
+     "Certificate number: E-24-0188731     Issued: 02/02/2024",
+     "Scope of business or trade: Carpentry, framing",
+     "An exemption applies only to the officer named. It does not cover employees."
+    ]
+   },
+   "record_type": "coverage_exemption"
+  },
+  {
+   "key": "ex-rd",
+   "type": "text_document",
+   "file": "exemption ray.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "STATE OF FLORIDA",
+     "DEPARTMENT OF FINANCIAL SERVICES",
+     "DIVISION OF WORKERS' COMPENSATION"
+    ],
+    "title": "CERTIFICATE OF ELECTION TO BE EXEMPT",
+    "paragraphs": [
+     "CONSTRUCTION INDUSTRY EXEMPTION",
+     "This certifies that the individual listed below has elected to be exempt from Florida workers' compensation law.",
+     [
+      "field",
+      "exemption_holder",
+      "Name: {{PER-0051:legal_name}}     Title: Vice President",
+      "{{PER-0051:legal_name}}"
+     ],
+     "Business: {{ORG-0066:legal_name}}     FEIN on file",
+     [
+      "field",
+      "exemption_effective",
+      "Effective date: 07/15/2023",
+      "07/15/2023"
+     ],
+     [
+      "field",
+      "exemption_expiration",
+      "Expiration date: 07/14/2025",
+      "07/14/2025"
+     ],
+     "Certificate number: E-23-0412560     Issued: 07/15/2023",
+     "Scope of business or trade: Carpentry, framing",
+     "An exemption applies only to the officer named. It does not cover employees."
+    ]
+   },
+   "record_type": "coverage_exemption"
+  },
+  {
+   "key": "logs",
+   "type": "table_document",
+   "file": "Daily job logs Aug-Nov 2025 (excerpt).pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0066:legal_name}}",
+     "Daily Job Log - excerpt",
+     "Lead on site and crew"
+    ],
+    "cols": [
+     "Date",
+     "Job",
+     "Lead on site",
+     "Crew",
+     "Work"
+    ],
+    "rows": [
+     [
+      "08/04/2025",
+      "Lot 112 Coral Oaks",
+      "{{PER-0051:legal_name}}",
+      "6",
+      "Wall framing, 1st floor"
+     ],
+     [
+      "08/19/2025",
+      "Lot 114 Coral Oaks",
+      "{{PER-0051:legal_name}}",
+      "5",
+      "Trusses set"
+     ],
+     [
+      "09/08/2025",
+      "Lot 7 Heron Pointe",
+      "{{PER-0051:legal_name}}",
+      "6",
+      "Sheathing, roof"
+     ],
+     [
+      "09/23/2025",
+      "Lot 9 Heron Pointe",
+      "Osvaldo Ramirez",
+      "5",
+      "Wall framing"
+     ],
+     [
+      "10/14/2025",
+      "Lot 11 Heron Pointe",
+      "{{PER-0051:legal_name}}",
+      "7",
+      "Wall framing, 2nd floor"
+     ],
+     [
+      "11/05/2025",
+      "Lot 3 Bayshore",
+      "{{PER-0051:legal_name}}",
+      "6",
+      "Trusses and blocking"
+     ]
+    ],
+    "widths": [
+     60,
+     120,
+     100,
+     40,
+     190
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Sawgrass.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0066:legal_name}}",
+    "policy": "WC-FL-4471209",
+    "period": "01/01/2025 - 01/01/2026",
+    "class_rows": [
+     [
+      "FL",
+      "5645",
+      "Carpentry - Detached 1-2 Family",
+      "Framing crew",
+      "see register"
+     ],
+     [
+      "FL",
+      "8810",
+      "Clerical",
+      "Lisa",
+      "52,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0049:legal_name}} - President - EXEMPT",
+     "{{PER-0051:legal_name}} - Vice President - EXEMPT"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "2/12/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-FL-4471209.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0079:legal_name}}",
+    "policy_number": "WC-FL-4471209",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0066:legal_name}}",
+    "fein": "{{ORG-0066:fein}}",
+    "address": "{{ORG-0066:street.street}}",
+    "city": "{{ORG-0066:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "FL"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "33,760.85",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 09 03 01",
+      "Florida Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-fl",
+   "type": "business_registration",
+   "file": "FL annual report Sawgrass Framing 2025.pdf",
+   "content": {
+    "state_title": "Florida Department of State, Division of Corporations",
+    "form_title": "Annual Report, Florida Profit Corporation",
+    "control_number": "P18000044271",
+    "name": "{{ORG-0066:legal_name}}",
+    "jurisdiction": "Florida",
+    "year": "2025",
+    "principal_address": "{{ORG-0066:street.street}}",
+    "principal_city": "{{ORG-0066:street.csz}}",
+    "agent_name": "{{PER-0049:legal_name}}",
+    "agent_address": "{{ORG-0066:street.street}}",
+    "agent_city": "{{ORG-0066:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0049:legal_name}}",
+      "President",
+      "{{ORG-0066:street.street}}, {{ORG-0066:street.csz}}"
+     ],
+     [
+      "{{PER-0051:legal_name}}",
+      "Vice President",
+      "{{ORG-0066:street.street}}, {{ORG-0066:street.csz}}"
+     ]
+    ],
+    "filed": "03/11/2025"
+   }
+  },
+  {
+   "key": "ex-search",
+   "type": "table_document",
+   "file": "DWC exemption search Sawgrass Framing.pdf",
+   "record_type": "coverage_exemption",
+   "content": {
+    "doc_type": "coverage_exemption",
+    "header": [
+     "Florida Department of Financial Services, Division of Workers' Compensation",
+     "Proof of coverage and exemption search",
+     "Search by business name: {{ORG-0066:legal_name}}     Printed 02/16/2026"
+    ],
+    "cols": [
+     "Name",
+     "Business",
+     "Exemption",
+     "Effective",
+     "Expires",
+     "Status"
+    ],
+    "widths": [
+     100,
+     150,
+     90,
+     70,
+     70,
+     60
+    ],
+    "rows": [
+     [
+      "{{PER-0049:legal_name}}",
+      "{{ORG-0066:legal_name}}",
+      "E-24-0188731",
+      "02/02/2024",
+      "02/01/2026",
+      "Active"
+     ],
+     [
+      "{{PER-0051:legal_name}}",
+      "{{ORG-0066:legal_name}}",
+      "E-23-0412560",
+      "07/15/2023",
+      "07/14/2025",
+      "Expired"
+     ]
+    ],
+    "row_fields": [
+     "name",
+     "business",
+     "exemption",
+     "effective",
+     "expires",
+     "status"
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "ex-rd",
+   "rule": 8,
+   "kind": "conflicting",
+   "description": "{{PER-0051:legal_name}}'s exemption certificate expired 07/14/2025. The job logs show him leading crews on site from August to November",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "officers"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report lists both officers as exempt for the whole year",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "officers"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "transposed_digits",
+   "document": "941-Q2",
+   "field": "l5c",
+   "payload_field": "sources.payroll[form_941 E1 2025-Q2]",
+   "description": "Two digits of the Medicare wages on the second quarter 941 were transposed. A 941-X corrects them",
+   "correction": {
+    "line": "10",
+    "label": "Medicare wages and tips",
+    "rate": "0.029",
+    "file": "941-X Q2 2025.pdf",
+    "treatment": "scanned",
+    "date": "10/02/2025",
+    "discovered": "09/18/2025",
+    "explanation": "Line 5c was keyed with two digits transposed. Column 1 is the amount from the payroll register."
+   }
+  }
+ ],
+ "expected": {
+  "reason_code": "officer_exemption_expired"
+ },
+ "narrative": "# Case W12: {{ORG-0066:names.1}}, Fort Myers, Florida\n\nWorkers' compensation final audit, field audit. Policy WC-FL-4471209, 1 January 2025 to 1 January 2026, written by {{ORG-0012:legal_name}}. Florida only (NCCI, administered rates).\n\n## The insured's year\n\n{{ORG-0066:names.1}} frames single family homes (5645). Its two officers hold Florida construction industry exemptions. The President's runs to February 2026. The Vice President's, {{PER-0051:legal_name}}'s, expired on 14 July 2025 and was not renewed. The daily job logs show him leading framing crews on site from August to November.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | {{PER-0051:legal_name}}'s exemption expired in July. The job logs show him on site afterwards |\n| DQ2 | The insured's payroll report lists both officers as exempt for the year |\n| DQ3 | The second quarter 941 has transposed digits, corrected by a 941-X |\n\n## Expected results\n\n{{PER-0051:legal_name}}'s salary on checks after 14 July 2025 counts in 5645, within the Florida officer limits, under F7. The President stays excluded. The outcome is complete with additional premium.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-fl",
+ "operations_evidence": [
+  [
+   "logs",
+   "header[2]"
+  ],
+  [
+   "logs",
+   "cell[0][4]"
+  ],
+  [
+   "logs",
+   "cell[1][4]"
+  ]
+ ],
+ "guide": {
+  "summary": "A framing contractor in Fort Myers, Florida, whose two officers held construction exemptions. The vice president's expired in July and was not renewed, and the job logs show him leading crews on site afterwards, so his pay from then on is charged.",
+  "scenario": "Sawgrass Framing Corp. frames single family homes, rated in Florida class 5645, with its office in 8810. Its policy with Peachstate Mutual ran from 1 January 2025 to 1 January 2026.\n\nIn Florida, an officer of a construction company may elect to be exempt from workers' compensation, by a certificate from the Division of Workers' Compensation. Sawgrass's two officers held such certificates:\n\n| Officer | Exemption | Runs to | In the audit |\n| --- | --- | --- | --- |\n| Carl Jensen, President | E-24-0188731 | 1 February 2026 | Exempt for the whole policy |\n| Ray Delgado, Vice President | E-23-0412560 | 14 July 2025, not renewed | Exempt to 14 July. From then on his pay counts |\n\nThe daily job logs show Ray Delgado leading framing crews on site from August to November, so his work after the expiry was not office work. The audit charges his salary on checks after 14 July in 5645, within the Florida officer limits, under F7. The insured's payroll report lists both officers as exempt for the whole year.\n\nThe state's exemption search, printed by the auditor, shows Carl Jensen's exemption active and Ray Delgado's expired, which agrees with the certificates the insured sent. The second quarter 941 had two Medicare digits transposed, which a 941-X corrects.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-Q1": "Form 941, first quarter 2025",
+   "941-Q2": "Form 941, second quarter 2025. Planted: two Medicare digits transposed",
+   "941-Q3": "Form 941, third quarter 2025",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "ui-Q1": "Florida RT-6 wage report, first quarter 2025",
+   "ui-Q2": "RT-6, second quarter 2025",
+   "ui-Q3": "RT-6, third quarter 2025",
+   "ui-Q4": "RT-6, fourth quarter 2025",
+   "reg": "The 2025 payroll register",
+   "ex-cj": "Carl Jensen's exemption certificate, to 1 February 2026",
+   "ex-rd": "Ray Delgado's exemption certificate, expired 14 July 2025. Planted. Scanned",
+   "logs": "Daily job logs, August to November, showing Ray Delgado leading crews on site. Scanned",
+   "selfaudit": "The insured's payroll report. Planted: both officers exempt all year. Scanned",
+   "pip": "The policy information page with the two Florida classes",
+   "sos-fl": "The Florida annual report, naming both officers",
+   "ex-search": "The state's exemption search: Jensen active, Delgado expired"
+  },
+  "provenance_examples": [
+   "Two values show W12's evidence.",
+   "",
+   "The officer finding for Ray Delgado, with its premium change computed with and without his pay:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F7-302\",\n  \"finding_id\": \"F7\",\n  \"status\": \"confirmed\",\n  \"state\": \"FL\",\n  \"class_code\": \"5645\",\n  \"exposure_change\": 44307.72,\n  \"premium_change\": 3440.54\n}\n```",
+   "",
+   "The expiry date and status of the two exemptions, read from the state's exemption search:",
+   "",
+   "```json\n[\n  {\n    \"field\": \"row[Carl Jensen].expires\",\n    \"raw\": \"02/01/2026\",\n    \"page\": 1,\n    \"box\": [\n      446,\n      82.5,\n      488.5,\n      93.0\n    ]\n  },\n  {\n    \"field\": \"row[Carl Jensen].status\",\n    \"raw\": \"Active\",\n    \"page\": 1,\n    \"box\": [\n      516,\n      82.5,\n      539.0,\n      93.0\n    ]\n  },\n  {\n    \"field\": \"row[Ray Delgado].expires\",\n    \"raw\": \"07/14/2025\",\n    \"page\": 1,\n    \"box\": [\n      446,\n      96.5,\n      488.5,\n      107.0\n    ]\n  },\n  {\n    \"field\": \"row[Ray Delgado].status\",\n    \"raw\": \"Expired\",\n    \"page\": 1,\n    \"box\": [\n      516,\n      96.5,\n      544.2,\n      107.0\n    ]\n  }\n]\n```"
+  ]
+ }
+}

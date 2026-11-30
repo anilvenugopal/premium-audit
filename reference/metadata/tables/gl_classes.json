@@ -1,0 +1,64 @@
+{
+  "table": "gl_classes",
+  "description": "General liability classifications",
+  "file": "data/gl_classes.csv",
+  "grain": "one row per class code",
+  "key": [
+    "class_code"
+  ],
+  "effective_dated": false,
+  "columns": [
+    {
+      "name": "class_code",
+      "type": "string",
+      "required": true,
+      "description": "Five-digit class code"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "Classification description"
+    },
+    {
+      "name": "premium_basis",
+      "type": "enum",
+      "required": true,
+      "description": "Premium basis",
+      "code_list": "gl_basis"
+    },
+    {
+      "name": "basis_unit",
+      "type": "string",
+      "required": true,
+      "description": "Unit the rate applies to"
+    },
+    {
+      "name": "products_rating",
+      "type": "enum",
+      "required": true,
+      "description": "How products and completed operations are rated",
+      "code_list": "products_rating"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "ISO Commercial Lines Manual classification table"
+}

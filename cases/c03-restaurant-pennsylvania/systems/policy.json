@@ -1,0 +1,79 @@
+{
+  "account": {
+    "name": "Copper Kettle West Chester, Inc.",
+    "producer": "Brandywine Valley Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-PA-552091",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Copper Kettle West Chester, Inc.",
+            "fein": "17-5530286",
+            "address": "18 West Gay Street",
+            "city": "West Chester, PA 19380"
+          }
+        ],
+        "states_3a": [
+          "PA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "PA",
+            "city": "West Chester"
+          },
+          {
+            "location_id": "L2",
+            "state": "PA",
+            "city": "West Chester"
+          }
+        ],
+        "classes": [
+          {
+            "state": "PA",
+            "class_code": "0899",
+            "basis": "payroll",
+            "estimated_exposure": "620000",
+            "rate": "1.86"
+          },
+          {
+            "state": "PA",
+            "class_code": "0897",
+            "basis": "payroll",
+            "estimated_exposure": "210000",
+            "rate": "1.57"
+          },
+          {
+            "state": "PA",
+            "class_code": "0953",
+            "basis": "payroll",
+            "estimated_exposure": "52000",
+            "rate": "0.21"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "PA",
+            "experience_mod": "0.97",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

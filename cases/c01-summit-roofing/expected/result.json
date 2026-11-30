@@ -1,0 +1,1670 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000123",
+    "engagement_id": "ENG-2026-000045",
+    "policy_number": "WC-4410-2291",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-04-20T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_additional_premium",
+    "reason_code": "exposure_reclass_and_uninsured_subcontractors",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-GA-5551",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5551",
+      "exposure_change": 67537.4,
+      "premium_change": 10146.55,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "400000",
+          "value": 400000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-GA-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "GA",
+      "class_code": "8810",
+      "exposure_change": -59056.0,
+      "premium_change": -76.06,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "85000",
+          "value": 85000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -13724.5,
+      "premium_change": -1876.34,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1001].overtime[0].premium_portion",
+          "raw": null,
+          "value": 976.5,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "283.50",
+                "sheet": "Payroll Register",
+                "cell": "H67"
+              },
+              {
+                "document_id": "D002",
+                "raw": "283.50",
+                "sheet": "Payroll Register",
+                "cell": "H77"
+              },
+              {
+                "document_id": "D002",
+                "raw": "283.50",
+                "sheet": "Payroll Register",
+                "cell": "H87"
+              },
+              {
+                "document_id": "D002",
+                "raw": "472.50",
+                "sheet": "Payroll Register",
+                "cell": "H97"
+              },
+              {
+                "document_id": "D002",
+                "raw": "567.00",
+                "sheet": "Payroll Register",
+                "cell": "H108"
+              },
+              {
+                "document_id": "D002",
+                "raw": "472.50",
+                "sheet": "Payroll Register",
+                "cell": "H119"
+              },
+              {
+                "document_id": "D002",
+                "raw": "567.00",
+                "sheet": "Payroll Register",
+                "cell": "H130"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1001].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1002].overtime[0].premium_portion",
+          "raw": null,
+          "value": 888.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "288.00",
+                "sheet": "Payroll Register",
+                "cell": "H68"
+              },
+              {
+                "document_id": "D002",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H78"
+              },
+              {
+                "document_id": "D002",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H88"
+              },
+              {
+                "document_id": "D002",
+                "raw": "504.00",
+                "sheet": "Payroll Register",
+                "cell": "H98"
+              },
+              {
+                "document_id": "D002",
+                "raw": "432.00",
+                "sheet": "Payroll Register",
+                "cell": "H109"
+              },
+              {
+                "document_id": "D002",
+                "raw": "504.00",
+                "sheet": "Payroll Register",
+                "cell": "H120"
+              },
+              {
+                "document_id": "D002",
+                "raw": "504.00",
+                "sheet": "Payroll Register",
+                "cell": "H131"
+              },
+              {
+                "document_id": "D002",
+                "raw": "504.00",
+                "sheet": "Payroll Register",
+                "cell": "H131"
+              },
+              {
+                "document_id": "D002",
+                "raw": "504.00",
+                "sheet": "Payroll Register",
+                "cell": "H131"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1002].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F4-2001",
+      "finding_id": "F4",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5551",
+      "exposure_change": 54600.0,
+      "premium_change": 7392.5,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "1-B-2-a Standard exception, clerical",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[2001].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department OFFICE",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "OFFICE",
+                "sheet": "Payroll Register",
+                "cell": "D12"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[2001].exception_support.field_duties",
+          "raw": "- Visits job sites weekly to measure roofs for estimates, photograph completed work and meet homeowners at final",
+          "value": true,
+          "source": {
+            "source_class": "document",
+            "document_id": "D027",
+            "page": 1,
+            "box": [
+              238.1,
+              549.6,
+              1221.1,
+              582.8
+            ]
+          }
+        },
+        {
+          "field": "workers[2001].exception_support.separated_work_area",
+          "raw": "Office at 2215 Canton Road NE (separate suite from shop and warehouse) and customer job sites.",
+          "value": true,
+          "source": {
+            "source_class": "document",
+            "document_id": "D027",
+            "page": 1,
+            "box": [
+              240.9,
+              730.5,
+              1093.2,
+              764.9
+            ]
+          }
+        },
+        {
+          "field": "workers[2001].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "time records by task searched",
+          "result": "failed",
+          "note": "No records divide her hours between office and field"
+        },
+        {
+          "check": "prior audit classification considered",
+          "result": "passed",
+          "note": "Prior audit placed her in 8810 without field duties on file"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "workers[2001].division_support.records_by_class",
+          "who_supplies": "insured"
+        }
+      ]
+    },
+    {
+      "instance_id": "F5-S01",
+      "finding_id": "F5",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5551",
+      "exposure_change": 16200.0,
+      "premium_change": 2214.78,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "2-H Uninsured subcontractors",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "subcontractors[S01].coverage[0].coverage_type",
+          "raw": "COMMERCIAL GENERAL LIABILITY",
+          "value": "general_liability",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              78,
+              282,
+              230,
+              292
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[0].insured_name_on_certificate",
+          "raw": "Peak Gutter Co",
+          "value": "Peak Gutter Co",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              44,
+              194.5,
+              125.0,
+              206
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[0].effective_date",
+          "raw": "01/01/2025",
+          "value": "2025-01-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              338,
+              281.5,
+              389.2,
+              292
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[0].expiration_date",
+          "raw": "01/01/2026",
+          "value": "2026-01-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              398,
+              281.5,
+              449.2,
+              292
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[1].coverage_type",
+          "raw": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+          "value": "workers_comp",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              78,
+              312,
+              230,
+              331
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[1].insured_name_on_certificate",
+          "raw": "Peak Gutter Co",
+          "value": "Peak Gutter Co",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              44,
+              194.5,
+              125.0,
+              206
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[1].effective_date",
+          "raw": "01/01/2025",
+          "value": "2025-01-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              338,
+              311.5,
+              389.2,
+              322
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].coverage[1].expiration_date",
+          "raw": "06/30/2025",
+          "value": "2025-06-30",
+          "source": {
+            "source_class": "document",
+            "document_id": "D020",
+            "page": 1,
+            "box": [
+              398,
+              311.5,
+              449.2,
+              322
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S01].payments[0].amount",
+          "raw": "-9,400.00",
+          "value": 9400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "csv",
+            "cell": "F22"
+          }
+        },
+        {
+          "field": "subcontractors[S01].payments[1].amount",
+          "raw": "-18,000.00",
+          "value": 18000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "csv",
+            "cell": "F63"
+          }
+        },
+        {
+          "field": "subcontractors[S01].payments[1].work_start",
+          "raw": "10/01/2025 through 10/31/2025",
+          "value": "2025-10-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D025",
+            "page": 1,
+            "box": [
+              36,
+              78.0,
+              232.8,
+              88.0
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "legal name on certificate matches payee",
+          "result": "passed"
+        },
+        {
+          "check": "certificate dates against work dates",
+          "result": "failed",
+          "note": "Workers compensation expired 06/30/2025, work 10/01/2025 to 10/31/2025"
+        },
+        {
+          "check": "April payment covered",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "subcontractors[S01].coverage",
+          "who_supplies": "insured"
+        }
+      ]
+    },
+    {
+      "instance_id": "F5-S02",
+      "finding_id": "F5",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5551",
+      "exposure_change": 23850.0,
+      "premium_change": 3260.65,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "2-H Uninsured subcontractors",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "subcontractors[S02].coverage[0].coverage_type",
+          "raw": "COMMERCIAL GENERAL LIABILITY",
+          "value": "general_liability",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              76.7,
+              282.9,
+              228.8,
+              294.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[0].insured_name_on_certificate",
+          "raw": "Ortega Construction Services, Inc.",
+          "value": "Ortega Construction Services, Inc.",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              41.8,
+              195.4,
+              225.7,
+              209.0
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[0].effective_date",
+          "raw": "09/01/2025",
+          "value": "2025-09-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              336.7,
+              280.6,
+              388.0,
+              291.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[0].expiration_date",
+          "raw": "09/01/2026",
+          "value": "2026-09-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              396.7,
+              279.9,
+              448.0,
+              291.0
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[1].coverage_type",
+          "raw": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+          "value": "workers_comp",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              77.1,
+              312.9,
+              229.3,
+              333.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[1].insured_name_on_certificate",
+          "raw": "Ortega Construction Services, Inc.",
+          "value": "Ortega Construction Services, Inc.",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              41.8,
+              195.4,
+              225.7,
+              209.0
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[1].effective_date",
+          "raw": "09/01/2025",
+          "value": "2025-09-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              337.0,
+              310.6,
+              388.4,
+              321.6
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].coverage[1].expiration_date",
+          "raw": "09/01/2026",
+          "value": "2026-09-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D022",
+            "page": 1,
+            "box": [
+              397.0,
+              309.9,
+              448.4,
+              321.0
+            ]
+          }
+        },
+        {
+          "field": "subcontractors[S02].payments[0].amount",
+          "raw": "-7,500.00",
+          "value": 7500.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "csv",
+            "cell": "F38"
+          }
+        },
+        {
+          "field": "subcontractors[S02].payments[1].amount",
+          "raw": "-6,000.00",
+          "value": 6000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "csv",
+            "cell": "F41"
+          }
+        },
+        {
+          "field": "subcontractors[S02].payments[2].amount",
+          "raw": "-8,000.00",
+          "value": 8000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "csv",
+            "cell": "F44"
+          }
+        },
+        {
+          "field": "subcontractors[S02].payments[3].amount",
+          "raw": "-5,000.00",
+          "value": 5000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "csv",
+            "cell": "F48"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "legal name on certificate matches payee",
+          "result": "failed",
+          "note": "Certificate names Ortega Construction Services, Inc.; payee is Luis Ortega"
+        },
+        {
+          "check": "certificate dates against work dates",
+          "result": "failed",
+          "note": "Coverage begins 09/01/2025; payments run 07/02/2025 to 08/14/2025"
+        },
+        {
+          "check": "no state exemption on file",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "subcontractors[S02].coverage",
+          "who_supplies": "insured"
+        }
+      ]
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "GA",
+      "class_code": "5551",
+      "basis": "payroll",
+      "estimated": 400000.0,
+      "audited": 467537.4,
+      "difference": 67537.4,
+      "computed_from": [
+        "workers of named insureds in GA class 5551, check dates 2025-03-01 to 2026-02-28"
+      ]
+    },
+    {
+      "state": "GA",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 85000.0,
+      "audited": 25944.0,
+      "difference": -59056.0,
+      "computed_from": [
+        "workers of named insureds in GA class 8810, check dates 2025-03-01 to 2026-02-28"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "GA",
+        "input": 493481.4,
+        "output": 76385.18,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "GA",
+        "input": 76385.18,
+        "factor": 0.92,
+        "output": 70274.37,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "GA",
+        "output": 70274.37
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "GA",
+        "input": 70274.37,
+        "output": 64789.4,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "GA",
+        "input": 64789.4,
+        "output": 64949.4,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "GA",
+        "input": 64949.4,
+        "output": 65023.42,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "GA",
+        "input": 65023.42,
+        "output": 65023.42,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      }
+    ],
+    "standard_premium": 70274.37,
+    "final_premium": 65023.42,
+    "deposit": 55868.08,
+    "interim_billed": 0.0,
+    "adjustment": 9155.34,
+    "reconciliation": {
+      "estimated_premium": 55868.08,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -1876.34,
+          "running_total": 53991.74
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F4-2001",
+          "description": "1-B-2-a Standard exception, clerical",
+          "amount": 7392.5,
+          "running_total": 61384.24
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F5-S01",
+          "description": "2-H Uninsured subcontractors",
+          "amount": 2214.77,
+          "running_total": 63599.01
+        },
+        {
+          "order": 4,
+          "kind": "finding",
+          "ref": "F5-S02",
+          "description": "2-H Uninsured subcontractors",
+          "amount": 3260.64,
+          "running_total": 66859.65
+        },
+        {
+          "order": 5,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": -1836.23,
+          "running_total": 65023.42
+        }
+      ],
+      "final_premium": 65023.42,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [
+      {
+        "claim_id": "WC-25-01177",
+        "matched_worker_id": "1005",
+        "matched": true
+      },
+      {
+        "claim_id": "WC-25-00942",
+        "matched_worker_id": null,
+        "matched": false
+      }
+    ],
+    "rule_editions": [
+      {
+        "state": "GA",
+        "bureau": "NCCI",
+        "edition_effective_date": "2025-03-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 112504.0,
+        "amount_b": 112504.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 108072.48,
+        "amount_b": 112504.0,
+        "difference": -4431.52,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 157788.5,
+        "amount_b": 157788.5,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 152203.3,
+        "amount_b": 157788.5,
+        "difference": -5585.2,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 143787.4,
+        "amount_b": 143787.4,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 138904.72,
+        "amount_b": 143787.4,
+        "difference": -4882.68,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 149456.0,
+        "amount_b": 149456.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 144086.05,
+        "amount_b": 149456.0,
+        "difference": -5369.95,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 123864.0,
+        "amount_b": 123864.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 119375.6,
+        "amount_b": 123864.0,
+        "difference": -4488.4,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "GA",
+        "amount": 493481.4,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "GA",
+        "class_code": "5551"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ2",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Three gross pay cells in the register are stored as text with thousands separators",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 6,
+      "kind": "duplicated",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "sources.payroll",
+        "workers[*].pay_components"
+      ],
+      "description": "The register repeats check date totals and quarter totals among the detail rows",
+      "resolution": "counted_once",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D029"
+      ],
+      "fields": [
+        "sources.payroll",
+        "subcontractors"
+      ],
+      "description": "The insured payroll report counts overtime at full pay, places the office manager in 8810 and omits the Ortega crew",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 2,
+      "kind": "missing",
+      "documents": [
+        "D005"
+      ],
+      "fields": [
+        "sources.payroll[2026-Q1]"
+      ],
+      "description": "Form 941 for 2026-Q1 is not yet due. January and February 2026 rest on the check date journal alone",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ5",
+      "rule": 5,
+      "kind": "conflicting",
+      "documents": [
+        "D035"
+      ],
+      "fields": [
+        "subcontractors"
+      ],
+      "description": "Blue Ridge Sheet Metal's W-9 shows an earlier address, 1840 Marietta Hwy, Canton. Its certificate, invoice and subcontract show 655 Riverstone Pkwy. The employer number is the same on all of them",
+      "resolution": "no_effect",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [
+    {
+      "target": "F5-S01",
+      "field": "subcontractors[S01].coverage",
+      "current_status": "stated",
+      "change": "A certificate naming Peak Gutter Co with workers compensation in force for the work dates",
+      "effect": "F5-S01 excluded"
+    },
+    {
+      "target": "F5-S02",
+      "field": "subcontractors[S02].coverage",
+      "current_status": "stated",
+      "change": "A certificate naming Luis Ortega dba Ortega Brothers Roofing with workers compensation in force for the work dates",
+      "effect": "F5-S02 excluded"
+    }
+  ],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-GA-5551",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-GA-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[1001].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1001].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1002].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1002].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F4-2001",
+        "fields": [
+          {
+            "field": "workers[2001].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[2001].exception_support.field_duties",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[2001].exception_support.separated_work_area",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[2001].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F5-S01",
+        "fields": [
+          {
+            "field": "subcontractors[S01].coverage[0].coverage_type",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[0].insured_name_on_certificate",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[0].effective_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[0].expiration_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[1].coverage_type",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[1].insured_name_on_certificate",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[1].effective_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].coverage[1].expiration_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].payments[0].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].payments[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S01].payments[1].work_start",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F5-S02",
+        "fields": [
+          {
+            "field": "subcontractors[S02].coverage[0].coverage_type",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[0].insured_name_on_certificate",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[0].effective_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[0].expiration_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[1].coverage_type",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[1].insured_name_on_certificate",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[1].effective_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].coverage[1].expiration_date",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].payments[0].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].payments[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].payments[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "subcontractors[S02].payments[3].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "GA",
+      "class_code": "5551",
+      "basis": "payroll",
+      "amount": 467537.4
+    },
+    {
+      "state": "GA",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 25944.0
+    }
+  ]
+}

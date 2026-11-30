@@ -1,0 +1,1013 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000421",
+    "engagement_id": "ENG-2026-000203",
+    "policy_number": "GL-NC-3391842",
+    "line": "GL",
+    "audit_type": "field",
+    "stage": "final",
+    "format_version": "0.3",
+    "profile": "premium_audit"
+  },
+  "policy": {
+    "named_insureds": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Blue Ridge Pantry Foods, Inc.",
+          "value": "Blue Ridge Pantry Foods, Inc.",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "other_names": [],
+        "fein": {
+          "status": "stated",
+          "raw": "28-2046764",
+          "value": "28-2046764",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "2150 Highland Avenue NE, Hickory, NC 28601",
+              "value": {
+                "street": "2150 Highland Avenue NE",
+                "city": "Hickory",
+                "state": "NC",
+                "zip": "28601"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "entity_id": "E2",
+        "name": {
+          "status": "stated",
+          "raw": "Blue Ridge Pantry Retail LLC",
+          "value": "Blue Ridge Pantry Retail LLC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "other_names": [],
+        "fein": {
+          "status": "stated",
+          "raw": "70-4984408",
+          "value": "70-4984408",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "615 Main Avenue SE, Hickory, NC 28602",
+              "value": {
+                "street": "615 Main Avenue SE",
+                "city": "Hickory",
+                "state": "NC",
+                "zip": "28602"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "period": {
+      "effective_date": {
+        "status": "stated",
+        "raw": "2025-04-01",
+        "value": "2025-04-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "expiration_date": {
+        "status": "stated",
+        "raw": "2026-04-01",
+        "value": "2026-04-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "cancellation": {
+      "is_cancelled": {
+        "status": "stated",
+        "raw": "False",
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "endorsements": [],
+    "states_3a": [
+      {
+        "status": "stated",
+        "raw": "NC",
+        "value": "NC",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    ],
+    "states_3c": {
+      "rule": {
+        "status": "stated",
+        "raw": "none",
+        "value": "none",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "states": []
+    },
+    "stop_gap_states": [],
+    "federal_endorsements": [],
+    "rating_plan": {
+      "status": "stated",
+      "raw": "guaranteed_cost",
+      "value": "guaranteed_cost",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      }
+    },
+    "estimated_exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "NC",
+          "value": "NC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "53374",
+          "value": "53374",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "gross_sales",
+          "value": "gross_sales",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "5542000",
+          "value": 5542000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "1.972",
+          "value": 1.972,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "rating_factors": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "NC",
+          "value": "NC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "experience_mod": {
+          "status": "stated",
+          "raw": "1",
+          "value": 1.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "premium_discount_ref": {
+          "status": "stated",
+          "raw": "reference pack premium_discount, type_a",
+          "value": "reference pack premium_discount, type_a",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "locations": [
+      {
+        "location_id": "L1",
+        "state": {
+          "status": "stated",
+          "raw": "NC",
+          "value": "NC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "city": {
+          "status": "stated",
+          "raw": "Hickory",
+          "value": "Hickory",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ]
+  },
+  "billing": {
+    "deposit_premium": {
+      "status": "stated",
+      "raw": "10928.82",
+      "value": 10928.82,
+      "confidence": null,
+      "source": {
+        "source_class": "billing_system",
+        "system_file": "systems/billing.json",
+        "record_id": "INV-1"
+      }
+    },
+    "interim_adjustments": []
+  },
+  "audit_workflow": {
+    "records_requested": [
+      {
+        "record_type": "voluntary_audit_form",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-04-02",
+          "value": "2026-04-02",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "general_ledger",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-04-02",
+          "value": "2026-04-02",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "sales_record",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-04-02",
+          "value": "2026-04-02",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "financial_statement",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-04-02",
+          "value": "2026-04-02",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2026-04-02",
+          "value": "2026-04-02",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "email",
+          "value": "email",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        }
+      }
+    ]
+  },
+  "records": {
+    "received": [
+      {
+        "document_id": "D001",
+        "record_type": "correspondence",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D002",
+        "record_type": "voluntary_audit_form",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D003",
+        "record_type": "sales_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D004",
+        "record_type": "sales_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D005",
+        "record_type": "sales_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D006",
+        "record_type": "sales_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D007",
+        "record_type": "sales_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D008",
+        "record_type": "financial_statement",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D009",
+        "record_type": "gl_declarations",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D010",
+        "record_type": "business_registration",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D011",
+        "record_type": "business_registration",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D012",
+        "record_type": "sales_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-20",
+          "value": "2026-04-20",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        },
+        "relations": [
+          {
+            "relation": "duplicates",
+            "document_id": "D005",
+            "source": {
+              "source_class": "document",
+              "document_id": "D012"
+            }
+          }
+        ]
+      }
+    ],
+    "entities_in_records": [],
+    "other_parties": [],
+    "operations_description": {
+      "status": "stated",
+      "raw": null,
+      "value": "Manufacturer of dry baking mixes and pantry goods",
+      "confidence": 0.95,
+      "source": {
+        "source_class": "derived",
+        "formula": "A summary of the operations the records show",
+        "parts": [
+          {
+            "document_id": "D002",
+            "raw": "Food Products Mfg. - Dry",
+            "page": 1,
+            "box": [
+              97.9,
+              90.6,
+              196.0,
+              102.3
+            ]
+          },
+          {
+            "document_id": "D001",
+            "raw": "Sales to Blue Ridge Pantry Market are on intercompany invoices. Both companies are on the policy.",
+            "page": 1,
+            "box": [
+              54,
+              142.5,
+              476.9,
+              155.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "payroll": [],
+    "sales": []
+  },
+  "workers": [],
+  "officers": [
+    {
+      "name": {
+        "status": "stated",
+        "raw": "Frances Lowe",
+        "value": "Frances Lowe",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "2150 Highland Avenue NE, Hickory, NC 28601",
+            "value": {
+              "street": "2150 Highland Avenue NE",
+              "city": "Hickory",
+              "state": "NC",
+              "zip": "28601"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "page": 1,
+              "box": [
+                340,
+                237,
+                527.0,
+                248
+              ]
+            }
+          }
+        }
+      ],
+      "entity_id": "E1",
+      "title": {
+        "status": "stated",
+        "raw": "Chief Financial Officer",
+        "value": "Chief Financial Officer",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "election": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      }
+    },
+    {
+      "name": {
+        "status": "stated",
+        "raw": "Frances Lowe",
+        "value": "Frances Lowe",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "2150 Highland Avenue NE, Hickory, NC 28601",
+            "value": {
+              "street": "2150 Highland Avenue NE",
+              "city": "Hickory",
+              "state": "NC",
+              "zip": "28601"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "page": 1,
+              "box": [
+                340,
+                237,
+                527.0,
+                248
+              ]
+            }
+          }
+        }
+      ],
+      "entity_id": "E2",
+      "title": {
+        "status": "stated",
+        "raw": "Manager",
+        "value": "Manager",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "election": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      }
+    }
+  ],
+  "subcontractors": [],
+  "payees_1099": [],
+  "casual_labor": [],
+  "leased_labor": [],
+  "jobsites": [],
+  "underwriting": {
+    "operations_description": {
+      "status": "stated",
+      "raw": "Manufacturer of dry baking mixes and pantry goods, sold wholesale to grocers. Factory store on site.",
+      "value": "Manufacturer of dry baking mixes and pantry goods, sold wholesale to grocers. Factory store on site.",
+      "confidence": null,
+      "source": {
+        "source_class": "underwriting_system",
+        "system_file": "systems/underwriting.json",
+        "record_id": "SUB"
+      }
+    }
+  },
+  "prior_audit": {
+    "period_start": {
+      "status": "stated",
+      "raw": "2024-04-01",
+      "value": "2024-04-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      }
+    },
+    "period_end": {
+      "status": "stated",
+      "raw": "2025-04-01",
+      "value": "2025-04-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      }
+    },
+    "exposure": [],
+    "findings": []
+  },
+  "claims": [],
+  "gl": {
+    "basis_amounts": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "NC",
+          "value": "NC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "53374",
+          "value": "53374",
+          "confidence": 0.95,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              37.9,
+              90.3,
+              63.0,
+              101.4
+            ]
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "Gross sales",
+          "value": "gross_sales",
+          "confidence": 0.95,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              347.9,
+              92.3,
+              394.3,
+              103.6
+            ]
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "5,487,447",
+          "value": 5487447.0,
+          "confidence": 0.9,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              493.9,
+              93.2,
+              534.0,
+              104.5
+            ]
+          }
+        },
+        "exclusions_applied": []
+      }
+    ],
+    "subcontract_cost": []
+  }
+}

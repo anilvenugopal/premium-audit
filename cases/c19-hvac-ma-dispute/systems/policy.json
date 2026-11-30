@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Fenway Comfort Systems, Inc.",
+    "producer": "Harborside Insurance Brokers"
+  },
+  "policy": {
+    "policy_number": "WC-MA-3307741",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-07-01",
+        "expiration_date": "2026-07-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Fenway Comfort Systems, Inc.",
+            "fein": "70-2484505",
+            "address": "88 Dorchester Avenue",
+            "city": "Boston, MA 02127"
+          }
+        ],
+        "states_3a": [
+          "MA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "MA",
+            "city": "Boston"
+          }
+        ],
+        "classes": [
+          {
+            "state": "MA",
+            "class_code": "5537",
+            "basis": "payroll",
+            "estimated_exposure": "529000",
+            "rate": "2.99"
+          },
+          {
+            "state": "MA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "266000",
+            "rate": "0.15"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "MA",
+            "experience_mod": "0.96",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

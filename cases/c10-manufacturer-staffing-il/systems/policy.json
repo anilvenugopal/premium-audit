@@ -1,0 +1,74 @@
+{
+  "account": {
+    "name": "Prairie Ridge Precision LLC",
+    "producer": "Northern Illinois Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-IL-7731406",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Prairie Ridge Precision LLC",
+            "fein": "69-1143552",
+            "address": "4120 Kishwaukee Street",
+            "city": "Rockford, IL 61109"
+          }
+        ],
+        "states_3a": [
+          "IL"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "IL",
+            "city": "Rockford"
+          }
+        ],
+        "classes": [
+          {
+            "state": "IL",
+            "class_code": "3632",
+            "basis": "payroll",
+            "estimated_exposure": "880000",
+            "rate": "3.43"
+          },
+          {
+            "state": "IL",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "150000",
+            "rate": "0.22"
+          },
+          {
+            "state": "IL",
+            "class_code": "8742",
+            "basis": "payroll",
+            "estimated_exposure": "84000",
+            "rate": "0.54"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "IL",
+            "experience_mod": "1.02",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

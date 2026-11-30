@@ -1,0 +1,164 @@
+{
+ "response_id": "RSP-AUD-2026-000123",
+ "request_id": "REQ-AUD-2026-000123",
+ "case_id": "AUD-2026-000123",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0001",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Daniel Kessler",
+     "mdm_party_id": "MDM-P0001",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0002",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "officers": [
+    {
+     "name": "Gary Teague",
+     "mdm_party_id": "MDM-P0060",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P3",
+   "mdm_party_id": "MDM-P0002",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P4",
+   "mdm_party_id": "MDM-O0004",
+   "resolution_status": "partial",
+   "matched_by": "name",
+   "confidence": 0.75,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P5",
+   "mdm_party_id": "MDM-O0003",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "officers": [
+    {
+     "name": "Wes Albright",
+     "mdm_party_id": "MDM-P0061",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P6",
+   "mdm_party_id": "MDM-P0002",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P7",
+   "mdm_party_id": "MDM-O0006",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P8",
+   "mdm_party_id": "MDM-O0005",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "signals": []
+  }
+ ],
+ "found_parties": [
+  {
+   "mdm_party_id": "MDM-O0067",
+   "kind": "organization",
+   "name": "Peach Belt Supply Co.",
+   "source": "carrier_book"
+  }
+ ],
+ "relationships": [
+  {
+   "party_a": "P1",
+   "party_b": "P8",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Summit Roofing LLC"
+    },
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Kessler Properties LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0067",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Summit Roofing LLC"
+    },
+    {
+     "officer": "Daniel Kessler",
+     "source": "GA_SOS",
+     "entity": "Peach Belt Supply Co."
+    }
+   ]
+  }
+ ],
+ "distinctions": [
+  {
+   "party_a": "MDM-O0019",
+   "party_b": "P5",
+   "reason": "negative: Blue Ridge Pantry (NC) and Blue Ridge Sheet Metal (GA) share words only"
+  }
+ ]
+}

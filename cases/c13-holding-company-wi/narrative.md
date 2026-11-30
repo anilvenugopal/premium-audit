@@ -1,0 +1,23 @@
+# Case W13: Lakeshore Industrial Products, Milwaukee, Wisconsin
+
+Workers' compensation final audit, field audit. Policy WC-WI-5507219, 1 October 2024 to 1 October 2025, written by Prairie Shield Casualty Company. Wisconsin only (WCRB, administered rates).
+
+## The insured's year
+
+Lakeshore Industrial Products runs a machine shop in Milwaukee. On 3 March 2025 it bought Badger Precision Machining LLC, which kept its own employer number and payroll. A policy change endorsement named Badger as an insured from 1 May 2025. A Badger machinist was injured on 10 April 2025, in the gap.
+
+Policy estimates are the original Lakeshore figures plus the endorsement's Badger figures for the five months from 1 May.
+
+## Defects in the records
+
+| Issue | What the records show |
+| --- | --- |
+| DQ1 | The first Badger 941 shows the name without LLC |
+| DQ2 | The insured's payroll report starts Badger payroll at 1 May 2025 |
+| DQ3 | One Badger wage report arrives twice, once by fax |
+
+## Expected results
+
+Badger payroll from 1 May 2025 is rated. Badger payroll from 3 March to 30 April 2025 is held under F11 with a coverage flag, and the claim in the gap is named in the finding. The outcome is complete, auditor review needed.
+
+Routine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.

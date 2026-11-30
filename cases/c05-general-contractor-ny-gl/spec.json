@@ -1,0 +1,1596 @@
+{
+ "case": "W5",
+ "folder": "c05-general-contractor-ny-gl",
+ "seed": 4505,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0039:legal_name}}",
+ "policy": {
+  "line": "GL",
+  "number": "GL-NY-7718203",
+  "effective": "2025-06-01",
+  "expiration": "2026-06-01",
+  "primary_state": "NY",
+  "states_3a": [
+   "NY"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NY",
+    "class_code": "91580",
+    "basis": "payroll",
+    "amount": "380000"
+   },
+   {
+    "state": "NY",
+    "class_code": "91342",
+    "basis": "payroll",
+    "amount": "360000"
+   },
+   {
+    "state": "NY",
+    "class_code": "91585",
+    "basis": "total_cost",
+    "amount": "1400000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0027:legal_name}}",
+   "trade": "{{ORG-0027:names.1}}",
+   "address": "{{ORG-0027:street.street}}",
+   "city": "{{ORG-0027:street.csz}}",
+   "state": "NY",
+   "ui_account": "48-91207",
+   "area_code": 914,
+   "signer": "{{PER-0010:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0011:legal_name}}",
+   "ein": "{{ORG-0027:fein}}",
+   "phone": "{{ORG-0027:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NY",
+   "city": "White Plains"
+  }
+ ],
+ "state_forms": {
+  "NY": {
+   "agency": "NEW YORK STATE DEPARTMENT OF TAXATION AND FINANCE",
+   "title": "QUARTERLY COMBINED WITHHOLDING, WAGE REPORTING, AND UNEMPLOYMENT INSURANCE RETURN",
+   "form_id": "NYS-45",
+   "taxable_wage_base": 12800,
+   "rate": 4.1
+  }
+ },
+ "people": [
+  {
+   "id": "101",
+   "name": "{{PER-0010:legal_name}}",
+   "entity": "E1",
+   "dept": "MGMT",
+   "kind": "salary",
+   "rate": 165000,
+   "state": "NY",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.22,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91580",
+    "audited": "91580"
+   },
+   "ssn": "998-48-9989"
+  },
+  {
+   "id": "102",
+   "name": "Dominic Ferraro",
+   "entity": "E1",
+   "dept": "MGMT",
+   "kind": "salary",
+   "rate": 118000,
+   "state": "NY",
+   "location": "L1",
+   "title": "Project Superintendent",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91580",
+    "audited": "91580"
+   },
+   "ssn": "969-41-6333"
+  },
+  {
+   "id": "103",
+   "name": "Alana Brooks",
+   "entity": "E1",
+   "dept": "MGMT",
+   "kind": "salary",
+   "rate": 104000,
+   "state": "NY",
+   "location": "L1",
+   "title": "Project Superintendent",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91580",
+    "audited": "91580"
+   },
+   "ssn": "951-43-7465"
+  },
+  {
+   "id": "200",
+   "name": "Victor Szymanski",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 48.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91342",
+    "audited": "91342"
+   },
+   "ssn": "973-42-1785"
+  },
+  {
+   "id": "201",
+   "name": "Ruben Castillo",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 46.5,
+   "state": "NY",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91342",
+    "audited": "91342"
+   },
+   "ssn": "957-41-7581"
+  },
+  {
+   "id": "202",
+   "name": "Owen Gallagher",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 44.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91342",
+    "audited": "91342"
+   },
+   "ssn": "985-40-8533"
+  },
+  {
+   "id": "203",
+   "name": "Terrence Mbeki",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 42.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "91342",
+    "audited": "91342"
+   },
+   "ssn": "937-44-8537"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0011:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 72000,
+   "state": "NY",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "966-46-5876"
+  },
+  {
+   "id": "302",
+   "name": "Diane Okafor",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "hourly",
+   "rate": 29.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Project Coordinator",
+   "hire": null,
+   "term": null,
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.055,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "955-41-7704"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-06-26"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "subcontractors": [
+  {
+   "id": "S01",
+   "name": "{{ORG-0028:legal_name}}",
+   "legal_name": "{{ORG-0028:legal_name}}",
+   "state": "NY",
+   "total_cost_class": "91585",
+   "gl_trade_class": "92478",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0028:fein}}",
+   "payments": [
+    {
+     "date": "2025-05-15",
+     "check": "7012",
+     "amount": 88200,
+     "memo": "Req 4 - Mamaroneck Ave",
+     "gl_covered": true
+    },
+    {
+     "date": "2025-07-11",
+     "check": "7088",
+     "amount": 96400,
+     "memo": "Req 5 - Mamaroneck Ave",
+     "gl_covered": true
+    },
+    {
+     "date": "2025-09-05",
+     "check": "7161",
+     "amount": 91750,
+     "memo": "Req 1 - Bronxville Medical",
+     "gl_covered": true
+    },
+    {
+     "date": "2025-11-14",
+     "check": "7244",
+     "amount": 102300,
+     "memo": "Req 2 - Bronxville Medical",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-01-16",
+     "check": "7310",
+     "amount": 98600,
+     "memo": "Req 3 - Bronxville Medical",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-03-20",
+     "check": "7392",
+     "amount": 87400,
+     "memo": "Req 1 - Scarsdale School",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-05-15",
+     "check": "7466",
+     "amount": 93100,
+     "memo": "Req 2 - Scarsdale School",
+     "gl_covered": true
+    }
+   ],
+   "certificate": {
+    "issued": "05/28/2025",
+    "producer": [
+     "{{ORG-0039:legal_name}}",
+     "{{ORG-0039:street.street}}",
+     "{{ORG-0039:street.csz2}}",
+     "(914) 555-0127"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0041:legal_name}}",
+      "20411"
+     ],
+     [
+      "B",
+      "{{ORG-0042:legal_name}}",
+      "31877"
+     ]
+    ],
+    "insured": "{{ORG-0028:legal_name}}",
+    "insured_addr": "{{ORG-0028:street.street}}",
+    "insured_city": "{{ORG-0028:street.csz2}}",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "CGL",
+      "eff": "06/01/2025",
+      "exp": "06/01/2026",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000",
+       "PRODUCTS - COMP/OP AGG  $2,000,000"
+      ]
+     },
+     {
+      "ltr": "B",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "06/01/2025",
+      "exp": "06/01/2026",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $1,000,000"
+      ]
+     }
+    ],
+    "description": "Electrical work. Certificate holder is additional insured on a primary and noncontributory basis where required by written contract.",
+    "rep": "M. Delacroix"
+   },
+   "certificate_doc": "coi-s01"
+  },
+  {
+   "id": "S02",
+   "name": "{{ORG-0029:legal_name}}",
+   "legal_name": "{{ORG-0029:legal_name}}",
+   "state": "NY",
+   "total_cost_class": "91585",
+   "gl_trade_class": "98482",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0029:fein}}",
+   "payments": [
+    {
+     "date": "2025-07-25",
+     "check": "7097",
+     "amount": 104800,
+     "memo": "HVAC rough-in",
+     "gl_covered": true
+    },
+    {
+     "date": "2025-09-26",
+     "check": "7174",
+     "amount": 112600,
+     "memo": "HVAC trim",
+     "gl_covered": true
+    },
+    {
+     "date": "2025-12-05",
+     "check": "7268",
+     "amount": 118200,
+     "memo": "Plumbing rough",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-02-13",
+     "check": "7351",
+     "amount": 109400,
+     "memo": "Plumbing finish",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-04-24",
+     "check": "7430",
+     "amount": 106900,
+     "memo": "HVAC - Scarsdale",
+     "gl_covered": true
+    }
+   ],
+   "certificate": {
+    "issued": "07/02/2025",
+    "producer": [
+     "{{ORG-0039:legal_name}}",
+     "{{ORG-0039:street.street}}",
+     "{{ORG-0039:street.csz2}}",
+     "(914) 555-0127"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0041:legal_name}}",
+      "20411"
+     ],
+     [
+      "B",
+      "{{ORG-0042:legal_name}}",
+      "31877"
+     ]
+    ],
+    "insured": "{{ORG-0029:legal_name}}",
+    "insured_addr": "{{ORG-0029:street.street}}",
+    "insured_city": "{{ORG-0029:street.csz2}}",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "CGL",
+      "eff": "07/01/2025",
+      "exp": "07/01/2026",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000",
+       "PRODUCTS - COMP/OP AGG  $2,000,000"
+      ]
+     },
+     {
+      "ltr": "B",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "07/01/2025",
+      "exp": "07/01/2026",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $1,000,000"
+      ]
+     }
+    ],
+    "description": "HVAC and plumbing.",
+    "rep": "M. Delacroix"
+   },
+   "certificate_doc": "coi-s02"
+  },
+  {
+   "id": "S03",
+   "name": "{{ORG-0030:legal_name}}",
+   "legal_name": "{{ORG-0030:legal_name}}",
+   "state": "NY",
+   "total_cost_class": "91585",
+   "gl_trade_class": "97447",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0030:fein}}",
+   "payments": [
+    {
+     "date": "2025-08-08",
+     "check": "7120",
+     "amount": 84300,
+     "memo": "Block and brick - Bronxville",
+     "gl_covered": true
+    },
+    {
+     "date": "2025-10-17",
+     "check": "7212",
+     "amount": 91600,
+     "memo": "Block and brick - Bronxville",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-04-10",
+     "check": "7418",
+     "amount": 86900,
+     "memo": "Masonry - Scarsdale",
+     "gl_covered": true
+    }
+   ],
+   "certificate": {
+    "issued": "05/05/2025",
+    "producer": [
+     "{{ORG-0039:legal_name}}",
+     "{{ORG-0039:street.street}}",
+     "{{ORG-0039:street.csz2}}",
+     "(914) 555-0127"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0041:legal_name}}",
+      "20411"
+     ],
+     [
+      "B",
+      "{{ORG-0042:legal_name}}",
+      "31877"
+     ]
+    ],
+    "insured": "{{ORG-0030:legal_name}}",
+    "insured_addr": "{{ORG-0030:street.street}}",
+    "insured_city": "{{ORG-0030:street.csz2}}",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "CGL",
+      "eff": "05/01/2025",
+      "exp": "05/01/2026",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000",
+       "PRODUCTS - COMP/OP AGG  $2,000,000"
+      ]
+     },
+     {
+      "ltr": "B",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "05/01/2025",
+      "exp": "05/01/2026",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $1,000,000"
+      ]
+     }
+    ],
+    "description": "Masonry.",
+    "rep": "M. Delacroix"
+   },
+   "certificate_doc": "coi-s03"
+  },
+  {
+   "id": "S04",
+   "name": "{{ORG-0031:legal_name}}",
+   "legal_name": "{{ORG-0031:legal_name}}",
+   "state": "NY",
+   "total_cost_class": "91585",
+   "gl_trade_class": "92338",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0031:fein}}",
+   "payments": [
+    {
+     "date": "2025-10-03",
+     "check": "7190",
+     "amount": 61200,
+     "memo": "Board and tape - Bronxville",
+     "gl_covered": false
+    },
+    {
+     "date": "2025-11-21",
+     "check": "7251",
+     "amount": 68400,
+     "memo": "Board and tape - Bronxville",
+     "gl_covered": false
+    },
+    {
+     "date": "2026-01-30",
+     "check": "7329",
+     "amount": 59800,
+     "memo": "Board and tape",
+     "gl_covered": false
+    },
+    {
+     "date": "2026-03-27",
+     "check": "7401",
+     "amount": 64100,
+     "memo": "Scarsdale",
+     "gl_covered": false
+    },
+    {
+     "date": "2026-05-22",
+     "check": "7472",
+     "amount": 58900,
+     "memo": "Scarsdale",
+     "gl_covered": false
+    }
+   ],
+   "agreement_doc": "agr-s04",
+   "checks": [
+    {
+     "check": "certificate requested",
+     "result": "failed",
+     "note": "No certificate among records received"
+    },
+    {
+     "check": "subcontract requires general liability",
+     "result": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "name": "{{ORG-0032:legal_name}}",
+   "legal_name": "{{ORG-0032:legal_name}}",
+   "state": "NY",
+   "total_cost_class": "91585",
+   "gl_trade_class": "98305",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0032:fein}}",
+   "payments": [
+    {
+     "date": "2025-12-12",
+     "check": "7279",
+     "amount": 36800,
+     "memo": "Paint - Bronxville",
+     "gl_covered": false
+    },
+    {
+     "date": "2026-02-06",
+     "check": "7340",
+     "amount": 41200,
+     "memo": "Paint - Bronxville",
+     "gl_covered": false
+    },
+    {
+     "date": "2026-04-17",
+     "check": "7424",
+     "amount": 33500,
+     "memo": "Paint - Scarsdale",
+     "gl_covered": false
+    },
+    {
+     "date": "2026-05-29",
+     "check": "7479",
+     "amount": 37100,
+     "memo": "Paint - Scarsdale",
+     "gl_covered": false
+    }
+   ],
+   "certificate": {
+    "issued": "11/20/2025",
+    "producer": [
+     "{{ORG-0040:legal_name}}",
+     "{{ORG-0040:street.street}}",
+     "{{ORG-0040:street.csz2}}",
+     "(914) 555-0190"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0041:legal_name}}",
+      "20411"
+     ],
+     [
+      "B",
+      "{{ORG-0042:legal_name}}",
+      "31877"
+     ]
+    ],
+    "insured": "{{ORG-0033:legal_name}}",
+    "insured_addr": "{{ORG-0033:street.street}}",
+    "insured_city": "{{ORG-0033:street.csz2}}",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "CGL",
+      "eff": "06/15/2025",
+      "exp": "06/15/2026",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000",
+       "PRODUCTS - COMP/OP AGG  $2,000,000"
+      ]
+     },
+     {
+      "ltr": "B",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "06/15/2025",
+      "exp": "06/15/2026",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $1,000,000"
+      ]
+     }
+    ],
+    "description": "Painting.",
+    "rep": "M. Delacroix"
+   },
+   "certificate_doc": "coi-s05",
+   "checks": [
+    {
+     "check": "legal name on certificate matches payee",
+     "result": "failed",
+     "note": "Certificate names {{ORG-0033:legal_name}}; payee is {{ORG-0032:legal_name}}, a different employer number"
+    },
+    {
+     "check": "certificate dates against work dates",
+     "result": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "name": "{{ORG-0034:legal_name}}",
+   "legal_name": "{{ORG-0034:legal_name}}",
+   "state": "NY",
+   "total_cost_class": "91585",
+   "gl_trade_class": "91342",
+   "subcontract_type": "labor_and_materials",
+   "tin": "{{ORG-0034:fein}}",
+   "payments": [
+    {
+     "date": "2025-09-19",
+     "check": "7166",
+     "amount": 58400,
+     "memo": "Storefront - Bronxville",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-02-27",
+     "check": "7372",
+     "amount": 61900,
+     "memo": "Doors and hardware",
+     "gl_covered": true
+    },
+    {
+     "date": "2026-05-08",
+     "check": "7459",
+     "amount": 57300,
+     "memo": "Scarsdale entry",
+     "gl_covered": true
+    }
+   ],
+   "certificate": {
+    "issued": "09/03/2025",
+    "producer": [
+     "{{ORG-0039:legal_name}}",
+     "{{ORG-0039:street.street}}",
+     "{{ORG-0039:street.csz2}}",
+     "(914) 555-0127"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0041:legal_name}}",
+      "20411"
+     ],
+     [
+      "B",
+      "{{ORG-0042:legal_name}}",
+      "31877"
+     ]
+    ],
+    "insured": "{{ORG-0034:legal_name}}",
+    "insured_addr": "{{ORG-0034:street.street}}",
+    "insured_city": "{{ORG-0034:street.csz2}}",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "COMMERCIAL GENERAL LIABILITY",
+      "ctype": "general_liability",
+      "prefix": "CGL",
+      "eff": "09/01/2025",
+      "exp": "09/01/2026",
+      "limits": [
+       "EACH OCCURRENCE  $1,000,000",
+       "GENERAL AGGREGATE  $2,000,000",
+       "PRODUCTS - COMP/OP AGG  $2,000,000"
+      ]
+     },
+     {
+      "ltr": "B",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "09/01/2025",
+      "exp": "09/01/2026",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $1,000,000"
+      ]
+     }
+    ],
+    "description": "Glass and door installation.",
+    "rep": "M. Delacroix"
+   },
+   "certificate_doc": "coi-s06"
+  }
+ ],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-3310",
+  "operations_description": "General contractor for commercial interiors and small buildings. Most trades subcontracted.",
+  "answers": {
+   "certificates_obtained": "Yes, from all subcontractors",
+   "percent_subcontracted": "About 70 percent"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0010:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0027:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-06-01",
+  "period_end": "2025-06-01",
+  "exposure": [
+   {
+    "state": "NY",
+    "class_code": "91580",
+    "basis": "payroll",
+    "amount": "371200.00"
+   },
+   {
+    "state": "NY",
+    "class_code": "91342",
+    "basis": "payroll",
+    "amount": "349900.00"
+   },
+   {
+    "state": "NY",
+    "class_code": "91585",
+    "basis": "total_cost",
+    "amount": "1584000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000611",
+  "engagement_id": "ENG-2026-000344",
+  "audit_type": "field",
+  "completed_at": "2026-07-10T00:00:00Z",
+  "records_received_date": "2026-06-23",
+  "requested_date": "2026-06-02",
+  "records_requested": [
+   "general_ledger",
+   "certificate_of_insurance",
+   "subcontract_agreement",
+   "irs_1099_nec",
+   "payroll_register",
+   "irs_941",
+   "state_ui_wage_report",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-06-02",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "General contractor, commercial interiors and small buildings",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "worksheet",
+ "ledger_doc": "ledger",
+ "gl_payload": {
+  "basis_amounts": [
+   {
+    "doc": "worksheet",
+    "field": "basis[91580]",
+    "state": "NY",
+    "class_code": "91580",
+    "basis": "payroll"
+   },
+   {
+    "doc": "worksheet",
+    "field": "basis[91342]",
+    "state": "NY",
+    "class_code": "91342",
+    "basis": "payroll"
+   },
+   {
+    "doc": "worksheet",
+    "field": "basis[91585]",
+    "state": "NY",
+    "class_code": "91585",
+    "basis": "total_cost"
+   }
+  ]
+ },
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Hudson Ridge GL audit.pdf",
+   "lines": [
+    "From: {{PER-0011:legal_name}} <pnicastro@hudsonridgebuilders.com>",
+    "Sent: Tuesday, June 23, 2026 11:20 AM",
+    "To: Premium Audit",
+    "Subject: Hudson Ridge GL audit",
+    "",
+    "Attached are the records for the general liability audit, policy period 6/1/2025 to 6/1/2026.",
+    "1. The audit worksheet lists our subcontractors and costs. The job cost export from our accounting system has every payment.",
+    "2. We are still waiting on a certificate from Westchester Drywall. I have asked them twice.",
+    "3. Our office staff are not on the jobs.",
+    "{{PER-0011:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "worksheet",
+   "type": "table_document",
+   "file": "GL audit worksheet - completed.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "voluntary_audit_form",
+    "header": [
+     "{{ORG-0023:legal_name}}",
+     "General Liability Audit Worksheet",
+     "Insured: {{ORG-0027:legal_name}}     Policy GL-NY-7718203     Period 06/01/2025 - 06/01/2026",
+     "Report the premium basis for each class. Subcontracted work: list each subcontractor and the cost paid"
+    ],
+    "cols": [
+     "Class",
+     "Description",
+     "Basis",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "91580",
+      "Executive supervisors",
+      "Payroll",
+      "387,000"
+     ],
+     [
+      "91342",
+      "Carpentry - own crew",
+      "Payroll",
+      "376,000"
+     ],
+     [
+      "91585",
+      "Subcontracted work - insured subs",
+      "Total cost",
+      "1,090,000"
+     ],
+     [
+      "",
+      "  Lakeview Electric, Concord Masonry, Rye Glass",
+      "",
+      ""
+     ],
+     [
+      "",
+      "Uninsured subcontractors",
+      "Total cost",
+      "none"
+     ]
+    ],
+    "widths": [
+     60,
+     250,
+     90,
+     100
+    ],
+    "font": 9,
+    "row_h": 18,
+    "extra_fields": [
+     {
+      "field": "basis[91580]",
+      "raw": "387,000",
+      "value": "387000"
+     },
+     {
+      "field": "basis[91342]",
+      "raw": "376,000",
+      "value": "376000"
+     },
+     {
+      "field": "basis[91585]",
+      "raw": "1,090,000",
+      "value": "1090000"
+     }
+    ],
+    "row_fields": [
+     "class",
+     "description",
+     "basis",
+     "amount"
+    ]
+   }
+  },
+  {
+   "key": "ledger",
+   "type": "vendor_detail_csv",
+   "entity": "E1",
+   "year": "2025-2026",
+   "file": "Job cost - subcontractors Jun25-May26.csv",
+   "recurring": [],
+   "other": [],
+   "record_type": "job_cost_report"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Westchester Payroll Partners",
+   "client_id": "WPP-5521",
+   "from": "2025-04-01",
+   "to": "2026-06-30",
+   "file": "Payroll register Apr25-Jun26.xlsx"
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Hudson Ridge 941 and NYS-45.pdf",
+   "treatment": "native",
+   "order": [
+    "941-Q2",
+    "941-Q3",
+    "941-Q4",
+    "941-2026Q1",
+    "941-2026Q2",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4",
+    "ui-2026Q1",
+    "ui-2026Q2"
+   ]
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "941-2026Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "941-2026Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "ui-2026Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "ui-2026Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Hudson Ridge 941 and NYS-45.pdf"
+  },
+  {
+   "key": "coi-s01",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S01",
+   "file": "COI Lakeview Electric.pdf"
+  },
+  {
+   "key": "coi-s02",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S02",
+   "file": "Pinnacle Mechanical COI.pdf"
+  },
+  {
+   "key": "coi-s03",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S03",
+   "file": "COI - Concord Masonry.pdf"
+  },
+  {
+   "key": "coi-s05",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S05",
+   "file": "scan_northside_cert.pdf",
+   "treatment": "scanned"
+  },
+  {
+   "key": "coi-s06",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "subcontractor": "S06",
+   "file": "Rye Glass certificate.pdf"
+  },
+  {
+   "key": "agr-s04",
+   "type": "text_document",
+   "file": "Westchester Drywall subcontract.pdf",
+   "content": {
+    "doc_type": "subcontract_agreement",
+    "letterhead": [
+     "{{ORG-0027:legal_name}}",
+     "{{ORG-0027:street.street}}, {{ORG-0027:street.csz}}"
+    ],
+    "title": "SUBCONTRACT AGREEMENT",
+    "paragraphs": [
+     "This agreement is made on September 22, 2025 between {{ORG-0027:legal_name}} (\"Contractor\") and {{ORG-0031:legal_name}} (\"Subcontractor\").",
+     [
+      "h",
+      "1. Work"
+     ],
+     [
+      "field",
+      "subcontract_type",
+      "Subcontractor shall furnish all labor, materials and equipment for metal stud framing, gypsum board, taping and finishing as shown in each work order.",
+      "labor_and_materials"
+     ],
+     [
+      "h",
+      "2. Insurance"
+     ],
+     "Before starting work Subcontractor shall deliver certificates of commercial general liability insurance of not less than $1,000,000 per occurrence naming Contractor as additional insured, and of workers compensation insurance as required by New York law.",
+     [
+      "h",
+      "3. Payment"
+     ],
+     "Monthly on approved requisitions, less 10 percent retainage."
+    ],
+    "sign": [
+     [
+      "{{PER-0010:legal_name}}",
+      "President",
+      "09/22/2025"
+     ],
+     [
+      "{{PER-0067:legal_name}}",
+      "Member",
+      "09/22/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "f1099",
+   "type": "irs_1099_set",
+   "entity": "E1",
+   "year": "2025",
+   "file": "1099-NEC 2025 Hudson Ridge.pdf",
+   "forms": [
+    {
+     "name": "{{ORG-0029:legal_name|upper}}",
+     "tin": "{{ORG-0029:fein}}",
+     "address": "{{ORG-0029:street.street}}",
+     "city": "{{ORG-0029:street.csz2}}",
+     "amount": 335600,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{ORG-0031:legal_name|upper}}",
+     "tin": "{{ORG-0031:fein}}",
+     "address": "{{ORG-0031:street.street}}",
+     "city": "{{ORG-0031:street.csz2}}",
+     "amount": 129600,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{ORG-0032:legal_name|upper}}",
+     "tin": "{{ORG-0032:fein}}",
+     "address": "{{ORG-0032:street.street}}",
+     "city": "{{ORG-0032:street.csz2}}",
+     "amount": 36800,
+     "kind": "NEC"
+    }
+   ]
+  },
+  {
+   "key": "dec",
+   "type": "gl_declarations",
+   "file": "CGL declarations GL-NY-7718203.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0039:legal_name}}",
+    "policy_number": "GL-NY-7718203",
+    "period_from": "06/01/2025",
+    "period_to": "06/01/2026",
+    "name": "{{ORG-0027:legal_name}}",
+    "address": "{{ORG-0027:street.street}}",
+    "city": "{{ORG-0027:street.csz}}",
+    "form_of_business": "Corporation",
+    "limits": [
+     [
+      "Each occurrence",
+      "1,000,000"
+     ],
+     [
+      "General aggregate",
+      "2,000,000"
+     ],
+     [
+      "Products-completed operations aggregate",
+      "2,000,000"
+     ],
+     [
+      "Personal and advertising injury",
+      "1,000,000"
+     ],
+     [
+      "Damage to premises rented to you",
+      "100,000"
+     ],
+     [
+      "Medical expense, any one person",
+      "10,000"
+     ]
+    ]
+   },
+   "record_type": "gl_declarations"
+  },
+  {
+   "key": "dos",
+   "type": "business_registration",
+   "file": "NY DOS entity information Hudson Ridge.pdf",
+   "content": {
+    "state_title": "New York Department of State, Division of Corporations",
+    "form_title": "Entity Information, Domestic Business Corporation",
+    "control_number": "5112847",
+    "name": "{{ORG-0027:legal_name}}",
+    "jurisdiction": "New York",
+    "year": "2025",
+    "principal_address": "{{ORG-0027:street.street}}",
+    "principal_city": "{{ORG-0027:street.csz}}",
+    "agent_name": "{{ORG-0027:legal_name}}",
+    "agent_address": "{{ORG-0027:street.street}}",
+    "agent_city": "{{ORG-0027:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0010:legal_name}}",
+      "Chief Executive Officer",
+      "{{ORG-0027:street.street}}, {{ORG-0027:street.csz}}"
+     ]
+    ],
+    "filed": "04/02/2025"
+   }
+  },
+  {
+   "key": "eml-wd",
+   "type": "email_eml",
+   "file": "RE Certificate request - Westchester Drywall.eml",
+   "content": {
+    "from": "{{PER-0064:legal_name}} <mcalloway@westchesterdrywall.com>",
+    "to": "Premium Audit <premiumaudit@alleghenyatlantic.com>",
+    "date": "Thu, 25 Jun 2026 09:12:40 -0400",
+    "subject": "RE: Certificate request - Westchester Drywall",
+    "message_id": "<20260625091240.6604@westchesterdrywall.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Hudson Ridge passed along your request for our certificate. We do not have one",
+     "for the Hudson Ridge jobs. Our liability policy was cancelled in September 2025",
+     "for non-payment, and we did not replace it until this month. The cancellation",
+     "notice is attached.",
+     "",
+     "{{PER-0064:legal_name}}",
+     "Office, {{ORG-0031:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "cxl-wd",
+   "type": "cancellation_notice",
+   "in_email": "eml-wd",
+   "attachment_name": "Cancellation notice CGL 3318842-02.pdf",
+   "content": {
+    "insurer": "{{ORG-0041:legal_name}}",
+    "insured": "{{ORG-0031:legal_name}}",
+    "address": "{{ORG-0031:street.street}}",
+    "city": "{{ORG-0031:street.csz}}",
+    "policy_number": "CGL 3318842-02",
+    "coverage": "Commercial general liability",
+    "notice_date": "08/28/2025",
+    "effective": "09/12/2025",
+    "reason": "Non-payment of premium",
+    "signer": "{{ORG-0041:legal_name}}"
+   }
+  },
+  {
+   "key": "projects",
+   "type": "project_list_xlsx",
+   "file": "Hudson Ridge project list 2025-26.xlsx",
+   "content": {
+    "company": "{{ORG-0027:legal_name}}",
+    "title": "Projects, June 2025 to June 2026",
+    "rows": [
+     [
+      "P-2501",
+      "Mamaroneck Avenue office fit-out",
+      "Interior fit-out",
+      "180 Mamaroneck Avenue, 4th floor",
+      "White Plains NY 10601",
+      "03/03/2025",
+      "08/22/2025",
+      "{{ORG-0028:legal_name}}"
+     ],
+     [
+      "P-2503",
+      "Bronxville Medical Building",
+      "Small building",
+      "75 Kraft Avenue",
+      "Bronxville NY 10708",
+      "08/04/2025",
+      "02/27/2026",
+      "{{ORG-0028:legal_name}}, {{ORG-0029:legal_name}}, {{ORG-0030:legal_name}}, {{ORG-0031:legal_name}}, {{ORG-0032:legal_name}}, {{ORG-0034:legal_name}}"
+     ],
+     [
+      "P-2504",
+      "Scarsdale Day School classroom wing",
+      "Small building",
+      "2 Overhill Road",
+      "Scarsdale NY 10583",
+      "03/02/2026",
+      "In progress",
+      "{{ORG-0028:legal_name}}, {{ORG-0029:legal_name}}, {{ORG-0030:legal_name}}, {{ORG-0031:legal_name}}, {{ORG-0032:legal_name}}, {{ORG-0034:legal_name}}"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "coi-s05",
+   "rule": 8,
+   "kind": "conflicting",
+   "description": "The painting certificate names {{ORG-0033:legal_name}} The payee is {{ORG-0032:legal_name}}, a different employer",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "subcontractors[S05].coverage"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "agr-s04",
+   "rule": 1,
+   "kind": "missing",
+   "description": "No certificate for {{ORG-0031:legal_name}}. The insured says it was requested twice",
+   "resolution": "requested_record",
+   "record_type": "certificate_of_insurance",
+   "affects_premium": true,
+   "payload_fields": [
+    "subcontractors[S04].coverage"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "declare",
+   "document": "worksheet",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The audit worksheet leaves Pinnacle Mechanical out of subcontracted cost and lists no uninsured subcontractors",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "gl.basis_amounts",
+    "gl.subcontract_cost"
+   ]
+  },
+  {
+   "id": "DQ4",
+   "op": "duplicate_document",
+   "document": "coi-s01",
+   "file": "IMG_0915.jpg",
+   "treatment": "phone_photo",
+   "description": "The Lakeview Electric certificate arrived twice, once as a phone photo",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "subcontractors[S01].coverage"
+   ]
+  },
+  {
+   "id": "DQ5",
+   "op": "declare",
+   "document": "ledger",
+   "rule": 2,
+   "kind": "quality",
+   "description": "The job cost export includes a May 2025 payment to Lakeview Electric, before the policy period",
+   "resolution": "corrected_value",
+   "affects_premium": true,
+   "payload_fields": [
+    "gl.subcontract_cost"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "subcontract_cost_and_uninsured_subcontractors"
+ },
+ "narrative": "# Case W5: {{ORG-0027:names.1}}, White Plains, New York\n\nGeneral liability final audit, field audit. Policy GL-NY-7718203, 1 June 2025 to 1 June 2026, written by {{ORG-0023:legal_name}}. New York.\n\n## The insured's year\n\n{{ORG-0027:names.1}} is a general contractor for commercial interiors and small buildings. Its President and two superintendents supervise the jobs (class 91580, payroll). Four carpenters form its own crew (91342, payroll). Six subcontractors do the other trades. Work by subcontractors with general liability in force goes to 91585 on total cost.\n\nTwo subcontractors have no valid general liability certificate. Westchester Drywall sent none. The painting certificate names a different company. Under the carrier's rule their cost is rated under the class of the work they performed: 92338 for drywall and 98305 for painting.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The painting certificate names a different company from the payee |\n| DQ2 | No certificate for the drywall subcontractor |\n| DQ3 | The audit worksheet leaves out one mechanical subcontractor |\n| DQ4 | One certificate arrives twice, once as a phone photo |\n| DQ5 | The job cost export includes a payment from before the policy period |\n\n## Expected results\n\nFindings are F12 for subcontracted cost above the estimate, F1 for the payroll classes, and F5 for each uninsured subcontractor. The outcome is complete with additional premium. The figures are in expected/result.json.\n",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[6]"
+  ],
+  [
+   "projects",
+   "row[P-2501].kind"
+  ],
+  [
+   "projects",
+   "row[P-2503].kind"
+  ],
+  [
+   "projects",
+   "row[P-2504].kind"
+  ]
+ ],
+ "registration_doc": "dos",
+ "jobsite_doc": "projects",
+ "jobsites": [
+  {
+   "jobsite_id": "P-2501",
+   "name": "Mamaroneck Avenue office fit-out",
+   "street": "180 Mamaroneck Avenue, 4th floor",
+   "city": "White Plains NY 10601",
+   "start": "03/03/2025",
+   "finish": "08/22/2025"
+  },
+  {
+   "jobsite_id": "P-2503",
+   "name": "Bronxville Medical Building",
+   "street": "75 Kraft Avenue",
+   "city": "Bronxville NY 10708",
+   "start": "08/04/2025",
+   "finish": "02/27/2026"
+  },
+  {
+   "jobsite_id": "P-2504",
+   "name": "Scarsdale Day School classroom wing",
+   "street": "2 Overhill Road",
+   "city": "Scarsdale NY 10583",
+   "start": "03/02/2026",
+   "finish": "In progress"
+  }
+ ],
+ "guide": {
+  "summary": "A general contractor in White Plains, New York, audited for general liability. Six subcontractors did most of the work. Two were uninsured for liability, and one is quietly owned by the contractor's president, which only the public registry shows.",
+  "scenario": "Hudson Ridge Builders, Inc. builds commercial interiors and small buildings in Westchester County. Its general liability policy with Allegheny Atlantic ran from 1 June 2025 to 1 June 2026, rated on three bases: the payroll of executive supervisors (91580), the payroll of its own carpentry crew (91342), and the total cost of work let to insured subcontractors (91585). Work let to uninsured subcontractors is charged at the rate of the work they did.\n\n| Subcontractor | Work | Liability insurance | Treatment |\n| --- | --- | --- | --- |\n| Lakeview Electric Corp | Electrical | Certificate in force | Cost in 91585. One payment fell before the policy |\n| Pinnacle Mechanical LLC | HVAC and plumbing | Certificate in force | Cost in 91585. The insured's worksheet left it out |\n| Concord Masonry Inc | Masonry | Certificate in force | Cost in 91585 |\n| Westchester Drywall Systems LLC | Drywall | None. Its policy was cancelled for non-payment on 12 September 2025, before its first job | Charged as uninsured (F5) |\n| Northside Painting & Decorating LLC | Painting | The only certificate names a different company, Northside Painting Corp. | Charged as uninsured (F5) |\n| Rye Glass & Door Co | Storefront and doors | Certificate in force | Cost in 91585 |\n\nThe insured's own worksheet omits Pinnacle from subcontracted cost and lists no uninsured subcontractors. The audit rebuilds both from the job cost export, the certificates and Westchester Drywall's own email, which encloses its insurer's cancellation notice.\n\nThe party matching service has one serious finding to make here. Gregory Haines, Hudson Ridge's president, is the managing member of Pinnacle Mechanical in the public registry. Nothing in the audit records says so. Pinnacle is simply a subcontractor in the same town, insured through the same agency. The service should report a hidden subsidiary, which holds the audit for an auditor without changing the premium. It should also find no link between Northside Painting & Decorating LLC and Northside Painting Corp., which share a street but have different owners.",
+  "files": {
+   "cover": "The office manager's email with the records. Westchester Drywall's certificate has been asked for twice",
+   "worksheet": "The carrier's general liability worksheet, completed by the insured. Planted: Pinnacle left out of subcontracted cost. Scanned",
+   "ledger": "The job cost export of every subcontractor payment. Planted: a May 2025 payment before the policy period",
+   "reg": "The payroll register for April 2025 to June 2026",
+   "941-Q2": "Form 941, second quarter 2025",
+   "941-Q3": "Form 941, third quarter 2025",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "941-2026Q1": "Form 941, first quarter 2026",
+   "941-2026Q2": "Form 941, second quarter 2026",
+   "ui-Q2": "New York NYS-45 wage report, second quarter 2025",
+   "ui-Q3": "NYS-45, third quarter 2025",
+   "ui-Q4": "NYS-45, fourth quarter 2025",
+   "ui-2026Q1": "NYS-45, first quarter 2026",
+   "ui-2026Q2": "NYS-45, second quarter 2026",
+   "coi-s01": "Lakeview Electric's certificate",
+   "coi-s02": "Pinnacle Mechanical's certificate, through Hudson Ridge's own agency",
+   "coi-s03": "Concord Masonry's certificate",
+   "coi-s05": "The certificate offered for Northside, which names Northside Painting Corp. Planted. Scanned",
+   "coi-s06": "Rye Glass & Door's certificate",
+   "agr-s04": "The subcontract with Westchester Drywall",
+   "f1099": "The 1099-NEC forms Hudson Ridge issued for 2025",
+   "coi-s01-copy": "Lakeview Electric's certificate again, photographed on a phone. Planted duplicate",
+   "dec": "The general liability declarations, with limits and the premium schedule by class",
+   "dos": "The New York Department of State record for Hudson Ridge, naming Gregory Haines as chief executive officer",
+   "eml-wd": "Westchester Drywall's email explaining it had no liability insurance",
+   "cxl-wd": "Its insurer's notice cancelling the policy on 12 September 2025, attached to the email",
+   "projects": "The project list: an office fit-out, a medical building and a school wing, with the subcontractors on each"
+  },
+  "provenance_examples": [
+   "Three values from the expected payload show how general liability facts are traced.",
+   "",
+   "The payroll basis for executive supervisors, read from its cell on the scanned worksheet:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": \"387,000\",\n  \"value\": 387000.0,\n  \"confidence\": 0.9,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D002\",\n    \"page\": 1,\n    \"box\": [\n      496.0,\n      90.2,\n      529.6,\n      101.4\n    ]\n  }\n}\n```",
+   "",
+   "Whether Northside was insured for general liability. The judgement is derived, and gives its reason and the printed facts it rests on:",
+   "",
+   "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": false,\n  \"confidence\": null,\n  \"source\": {\n    \"source_class\": \"derived\",\n    \"formula\": \"The certificate names a different company, Northside Painting Corp.\",\n    \"parts\": [\n      {\n        \"document_id\": \"D018\",\n        \"raw\": \"Northside Painting Corp.\",\n        \"page\": 1,\n        \"box\": [\n          49.0,\n          187.9,\n          181.8,\n          202.7\n        ]\n      },\n      {\n        \"document_id\": \"D018\",\n        \"raw\": \"06/15/2025\",\n        \"page\": 1,\n        \"box\": [\n          340.7,\n          282.4,\n          392.1,\n          294.2\n        ]\n      },\n      {\n        \"document_id\": \"D018\",\n        \"raw\": \"06/15/2026\",\n        \"page\": 1,\n        \"box\": [\n          400.6,\n          283.9,\n          452.1,\n          295.7\n        ]\n      }\n    ]\n  }\n}\n```",
+   "",
+   "A project from the project list, each fact read from its cell:",
+   "",
+   "```json\n{\n  \"jobsite_id\": \"P-2503\",\n  \"name\": {\n    \"status\": \"stated\",\n    \"raw\": \"Bronxville Medical Building\",\n    \"value\": \"Bronxville Medical Building\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D026\",\n      \"sheet\": \"Projects\",\n      \"cell\": \"B6\"\n    }\n  },\n  \"start_date\": {\n    \"status\": \"stated\",\n    \"raw\": \"08/04/2025\",\n    \"value\": \"2025-08-04\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D026\",\n      \"sheet\": \"Projects\",\n      \"cell\": \"F6\"\n    }\n  },\n  \"end_date\": {\n    \"status\": \"stated\",\n    \"raw\": \"02/27/2026\",\n    \"value\": \"2026-02-27\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D026\",\n      \"sheet\": \"Projects\",\n      \"cell\": \"G6\"\n    }\n  }\n}\n```"
+  ]
+ },
+ "other_parties": [
+  {
+   "ref": "OP-D1",
+   "role": "subcontractor_officer",
+   "related_to": "S04",
+   "name": "{{PER-0067:legal_name}}",
+   "name_at": [
+    "agr-s04",
+    "signature[1]"
+   ],
+   "title": "Member",
+   "title_at": [
+    "agr-s04",
+    "signature[1]"
+   ]
+  }
+ ]
+}

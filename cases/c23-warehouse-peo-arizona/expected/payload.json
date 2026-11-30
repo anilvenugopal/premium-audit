@@ -1,0 +1,5722 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000190",
+    "engagement_id": "ENG-2026-000094",
+    "policy_number": "WC-AZ-6640215",
+    "line": "WC",
+    "audit_type": "field",
+    "stage": "final",
+    "format_version": "0.3",
+    "profile": "premium_audit"
+  },
+  "policy": {
+    "named_insureds": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Desert Sun Logistics LLC",
+          "value": "Desert Sun Logistics LLC",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "other_names": [
+          {
+            "use": "trade",
+            "name": {
+              "status": "stated",
+              "raw": "Desert Sun Logistics",
+              "value": "Desert Sun Logistics",
+              "confidence": 0.97,
+              "source": {
+                "source_class": "document",
+                "document_id": "D002",
+                "page": 1,
+                "box": [
+                  156.3,
+                  99.1,
+                  253.5,
+                  111.8
+                ]
+              }
+            }
+          }
+        ],
+        "fein": {
+          "status": "stated",
+          "raw": "69-4109709",
+          "value": "69-4109709",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "4420 West Buckeye Road, Phoenix, AZ 85043",
+              "value": {
+                "street": "4420 West Buckeye Road",
+                "city": "Phoenix",
+                "state": "AZ",
+                "zip": "85043"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "period": {
+      "effective_date": {
+        "status": "stated",
+        "raw": "2025-01-01",
+        "value": "2025-01-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "expiration_date": {
+        "status": "stated",
+        "raw": "2026-01-01",
+        "value": "2026-01-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "cancellation": {
+      "is_cancelled": {
+        "status": "stated",
+        "raw": "False",
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    },
+    "endorsements": [],
+    "states_3a": [
+      {
+        "status": "stated",
+        "raw": "AZ",
+        "value": "AZ",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      }
+    ],
+    "states_3c": {
+      "rule": {
+        "status": "stated",
+        "raw": "none",
+        "value": "none",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        }
+      },
+      "states": []
+    },
+    "stop_gap_states": [],
+    "federal_endorsements": [],
+    "rating_plan": {
+      "status": "stated",
+      "raw": "guaranteed_cost",
+      "value": "guaranteed_cost",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      }
+    },
+    "estimated_exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "8292",
+          "value": "8292",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "360000",
+          "value": 360000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "2.95",
+          "value": 2.95,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      },
+      {
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "8810",
+          "value": "8810",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "100000",
+          "value": 100000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "0.14",
+          "value": 0.14,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "rating_factors": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "experience_mod": {
+          "status": "stated",
+          "raw": "1",
+          "value": 1.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "premium_discount_ref": {
+          "status": "stated",
+          "raw": "reference pack premium_discount, type_a",
+          "value": "reference pack premium_discount, type_a",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ],
+    "locations": [
+      {
+        "location_id": "L1",
+        "state": {
+          "status": "stated",
+          "raw": "AZ",
+          "value": "AZ",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        "city": {
+          "status": "stated",
+          "raw": "Phoenix",
+          "value": "Phoenix",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      }
+    ]
+  },
+  "billing": {
+    "deposit_premium": {
+      "status": "stated",
+      "raw": "10919.84",
+      "value": 10919.84,
+      "confidence": null,
+      "source": {
+        "source_class": "billing_system",
+        "system_file": "systems/billing.json",
+        "record_id": "INV-1"
+      }
+    },
+    "interim_adjustments": []
+  },
+  "audit_workflow": {
+    "records_requested": [
+      {
+        "record_type": "irs_941",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-01-06",
+          "value": "2026-01-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "state_ui_wage_report",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-01-06",
+          "value": "2026-01-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "payroll_register",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-01-06",
+          "value": "2026-01-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "certificate_of_insurance",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-01-06",
+          "value": "2026-01-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      },
+      {
+        "record_type": "voluntary_audit_form",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-01-06",
+          "value": "2026-01-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          }
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2026-01-06",
+          "value": "2026-01-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "email",
+          "value": "email",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          }
+        }
+      }
+    ]
+  },
+  "records": {
+    "received": [
+      {
+        "document_id": "D001",
+        "record_type": "correspondence",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D002",
+        "record_type": "irs_941",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D003",
+        "record_type": "state_ui_wage_report",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D004",
+        "record_type": "payroll_register",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D005",
+        "record_type": "staffing_invoice",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D006",
+        "record_type": "staffing_invoice",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D007",
+        "record_type": "voluntary_audit_form",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D008",
+        "record_type": "wc_information_page",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D009",
+        "record_type": "business_registration",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D010",
+        "record_type": "correspondence",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        }
+      },
+      {
+        "document_id": "D011",
+        "record_type": "irs_941",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          }
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          }
+        },
+        "relations": [
+          {
+            "relation": "duplicates",
+            "document_id": "D002",
+            "source": {
+              "source_class": "document",
+              "document_id": "D011"
+            }
+          }
+        ]
+      }
+    ],
+    "entities_in_records": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Desert Sun Logistics LLC",
+          "value": "Desert Sun Logistics LLC",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              156.1,
+              80.9,
+              273.4,
+              93.8
+            ]
+          }
+        },
+        "other_names": [
+          {
+            "use": "trade",
+            "name": {
+              "status": "stated",
+              "raw": "Desert Sun Logistics",
+              "value": "Desert Sun Logistics",
+              "confidence": 0.97,
+              "source": {
+                "source_class": "document",
+                "document_id": "D002",
+                "page": 1,
+                "box": [
+                  156.3,
+                  99.1,
+                  253.5,
+                  111.8
+                ]
+              }
+            }
+          }
+        ],
+        "fein": {
+          "status": "stated",
+          "raw": "69-4109709",
+          "value": "69-4109709",
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              195.9,
+              61.5,
+              262.2,
+              75.3
+            ]
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "4420 West Buckeye Road, Phoenix, AZ 85043",
+              "value": {
+                "street": "4420 West Buckeye Road",
+                "city": "Phoenix",
+                "state": "AZ",
+                "zip": "85043"
+              },
+              "confidence": 0.95,
+              "source": {
+                "source_class": "document",
+                "document_id": "D002",
+                "parts": [
+                  {
+                    "document_id": "D002",
+                    "raw": "4420 West Buckeye Road",
+                    "page": 1,
+                    "box": [
+                      156.6,
+                      116.8,
+                      278.7,
+                      129.8
+                    ]
+                  },
+                  {
+                    "document_id": "D002",
+                    "raw": "Phoenix, AZ 85043",
+                    "page": 1,
+                    "box": [
+                      156.7,
+                      131.2,
+                      246.9,
+                      143.8
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "first_period": "2025-Q1"
+      }
+    ],
+    "other_parties": [
+      {
+        "party_ref": "OP-S1",
+        "role": "other",
+        "related_to": "L01",
+        "name": {
+          "status": "stated",
+          "raw": "Victor Salas, Vice President, Sales",
+          "value": "Victor Salas",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D005",
+            "page": 1,
+            "box": [
+              314,
+              300,
+              434.3,
+              310
+            ]
+          }
+        },
+        "title": {
+          "status": "stated",
+          "raw": "Victor Salas, Vice President, Sales",
+          "value": "Vice President, Sales",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D005",
+            "page": 1,
+            "box": [
+              314,
+              300,
+              434.3,
+              310
+            ]
+          }
+        },
+        "fein": {
+          "status": "not_stated",
+          "raw": null,
+          "value": null,
+          "confidence": null,
+          "source": null
+        },
+        "ssn_last4": {
+          "status": "not_stated",
+          "raw": null,
+          "value": null,
+          "confidence": null,
+          "source": null
+        },
+        "addresses": []
+      }
+    ],
+    "operations_description": {
+      "status": "stated",
+      "raw": null,
+      "value": "Third-party warehousing and order fulfillment",
+      "confidence": 0.99,
+      "source": {
+        "source_class": "derived",
+        "formula": "A summary of the operations the records show",
+        "parts": [
+          {
+            "document_id": "D009",
+            "raw": "Third-party warehousing and order fulfillment",
+            "page": 1,
+            "box": [
+              330,
+              141,
+              535.9,
+              152
+            ]
+          },
+          {
+            "document_id": "D001",
+            "raw": "Attached are our payroll records for January to March 2025. From April 1 all our staff moved to Saguaro HR Partners,",
+            "page": 1,
+            "box": [
+              54,
+              115.5,
+              551.7,
+              128
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "payroll": [
+      {
+        "source_type": "form_941",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "124,736.12",
+          "value": 124736.12,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "page": 1,
+            "box": [
+              270.7,
+              302.8,
+              325.0,
+              314.4
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "state_ui",
+        "entity_id": "E1",
+        "state": {
+          "status": "stated",
+          "raw": null,
+          "value": "AZ",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "State of the agency that issued the wage report",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "Desert Sun Logistics LLC",
+                "page": 1,
+                "box": [
+                  320,
+                  83,
+                  431.0,
+                  94
+                ]
+              }
+            ]
+          }
+        },
+        "period": "2025-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "124,736.12",
+          "value": 124736.12,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              511.8,
+              313,
+              566.0,
+              324
+            ]
+          }
+        }
+      },
+      {
+        "source_type": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "124,736.12",
+          "value": 124736.12,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D004",
+            "sheet": "Payroll Register",
+            "cell": "K97"
+          }
+        }
+      },
+      {
+        "source_type": "form_941",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount": {
+          "status": "stated",
+          "raw": "124,736.12",
+          "value": 124736.12,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D011",
+            "page": 1,
+            "box": [
+              669.4,
+              732.9,
+              776.1,
+              757.2
+            ]
+          }
+        }
+      }
+    ],
+    "sales": []
+  },
+  "workers": [
+    {
+      "worker_id": "100",
+      "name": {
+        "status": "stated",
+        "raw": "Ramon Ybarra",
+        "value": "Ramon Ybarra",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C6"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "7659",
+        "value": "7659",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            149.5,
+            96.3,
+            160
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Ramon Ybarra",
+              "sheet": "Payroll Register",
+              "cell": "C6"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 10764.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,560.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G6"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,560.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G19"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,560.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G32"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,404.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G45"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,560.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G58"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,560.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G71"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,560.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G84"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 351.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H6"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H19"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H32"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "175.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H45"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "117.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H58"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H71"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 175.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H6"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H19"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H32"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "175.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H45"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "117.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H58"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H71"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 526.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H6"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H19"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H32"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "175.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H45"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "117.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H58"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H71"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 175.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H6"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H19"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H32"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "175.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H45"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "117.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H58"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "58.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H71"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "101",
+      "name": {
+        "status": "stated",
+        "raw": "Nadia Quintero",
+        "value": "Nadia Quintero",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C7"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "2284",
+        "value": "2284",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            162.5,
+            96.3,
+            173
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Nadia Quintero",
+              "sheet": "Payroll Register",
+              "cell": "C7"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 10080.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G7"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G20"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G33"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G46"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G59"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G72"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G85"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 288.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H7"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H20"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H33"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "108.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H46"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H59"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H72"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H85"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 144.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H7"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H20"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H33"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "108.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H46"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H59"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H72"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H85"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 432.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H7"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H20"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H33"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "108.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H46"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H59"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H72"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H85"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 144.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H7"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H20"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H33"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "108.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H46"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H59"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H72"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H85"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D7"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "102",
+      "name": {
+        "status": "stated",
+        "raw": "Luis Navarro",
+        "value": "Luis Navarro",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C8"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "3135",
+        "value": "3135",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            175.5,
+            96.3,
+            186
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Luis Navarro",
+              "sheet": "Payroll Register",
+              "cell": "C8"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 10080.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G8"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G21"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G34"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G47"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G60"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G73"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G86"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 324.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H8"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H47"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H60"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H73"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H86"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 162.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H8"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H47"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H60"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H73"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H86"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 486.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H8"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H47"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H60"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H73"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H86"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 162.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H8"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H47"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H60"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "162.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H73"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "54.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H86"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D8"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "103",
+      "name": {
+        "status": "stated",
+        "raw": "Kyle Denton",
+        "value": "Kyle Denton",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C9"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "1988",
+        "value": "1988",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            188.5,
+            96.3,
+            199
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Kyle Denton",
+              "sheet": "Payroll Register",
+              "cell": "C9"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G9"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,260.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G22"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G35"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G48"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G61"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G74"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G87"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 350.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H9"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H22"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "105.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H35"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H48"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H61"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H74"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H87"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 175.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H9"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H22"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "105.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H35"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H48"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H61"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H74"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H87"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 525.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H9"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H22"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "105.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H35"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H48"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H61"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H74"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H87"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 175.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H9"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H22"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "105.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H35"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H48"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H61"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H74"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H87"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D9"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "104",
+      "name": {
+        "status": "stated",
+        "raw": "Maria Esquivel",
+        "value": "Maria Esquivel",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C10"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "2059",
+        "value": "2059",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            201.5,
+            96.3,
+            212
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Maria Esquivel",
+              "sheet": "Payroll Register",
+              "cell": "C10"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 9380.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G10"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G23"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G36"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,120.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G49"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G62"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,260.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G75"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G88"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 210.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H10"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H23"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H49"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H62"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 105.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H10"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H23"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H49"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H62"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 315.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H10"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H23"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H49"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H62"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 105.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H10"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H23"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "157.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H49"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "52.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H62"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D10"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "105",
+      "name": {
+        "status": "stated",
+        "raw": "Andre Collins",
+        "value": "Andre Collins",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C11"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "9940",
+        "value": "9940",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            214.5,
+            96.3,
+            225
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Andre Collins",
+              "sheet": "Payroll Register",
+              "cell": "C11"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8976.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G11"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G24"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,224.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G37"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,224.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G50"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G63"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,088.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G76"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G89"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 408.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H11"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H24"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H37"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H63"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H76"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H89"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 204.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H11"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H24"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H37"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H63"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H76"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H89"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 612.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H11"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H24"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H37"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H63"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H76"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H89"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 204.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H11"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H24"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H37"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "153.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H63"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H76"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "51.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H89"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D11"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "106",
+      "name": {
+        "status": "stated",
+        "raw": "Jesse Molina",
+        "value": "Jesse Molina",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C12"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "8426",
+        "value": "8426",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            227.5,
+            96.3,
+            238
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Jesse Molina",
+              "sheet": "Payroll Register",
+              "cell": "C12"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8976.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G12"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G25"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G38"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,056.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G51"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G64"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G77"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G90"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 165.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H12"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H25"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H64"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 82.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H12"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H25"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H64"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 247.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H12"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H25"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H64"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 82.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H12"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H25"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H64"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D12"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "107",
+      "name": {
+        "status": "stated",
+        "raw": "Brandon Wyatt",
+        "value": "Brandon Wyatt",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C13"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "2462",
+        "value": "2462",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            240.5,
+            96.3,
+            251
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Brandon Wyatt",
+              "sheet": "Payroll Register",
+              "cell": "C13"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8712.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G13"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G26"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G39"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G52"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G65"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,056.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G78"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,056.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G91"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 198.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H39"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H52"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H65"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H78"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 99.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H39"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H52"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H65"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H78"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 297.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H39"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H52"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H65"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H78"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 99.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H39"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H52"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "99.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H65"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "49.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H78"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D13"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "108",
+      "name": {
+        "status": "stated",
+        "raw": "Sofia Arce",
+        "value": "Sofia Arce",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C14"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "9824",
+        "value": "9824",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            253.5,
+            96.3,
+            264
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Sofia Arce",
+              "sheet": "Payroll Register",
+              "cell": "C14"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8448.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G14"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G27"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G40"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,024.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G53"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,024.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G66"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G79"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G92"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 256.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H27"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H40"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H53"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H66"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H79"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H92"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 128.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H27"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H40"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H53"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H66"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H79"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H92"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 384.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H27"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H40"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H53"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H66"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H79"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H92"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 128.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H27"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H40"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H53"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H66"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H79"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H92"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D14"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "109",
+      "name": {
+        "status": "stated",
+        "raw": "Ty Holcomb",
+        "value": "Ty Holcomb",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C15"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "4353",
+        "value": "4353",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            266.5,
+            96.3,
+            277
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Ty Holcomb",
+              "sheet": "Payroll Register",
+              "cell": "C15"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 8576.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G15"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,152.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G28"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G41"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G54"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G67"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,024.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G80"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,280.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G93"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_straight",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 224.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H15"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H28"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H67"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "144.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H80"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "overtime_premium",
+          "state": "AZ",
+          "class_code": "8292",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 112.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H15"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H28"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H67"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "144.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H80"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 336.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H15"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H28"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H67"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "144.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H80"
+                }
+              ]
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 112.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H15"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "96.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H28"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "48.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H67"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "144.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H80"
+                }
+              ]
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8292",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department WAREHOUSE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "WAREHOUSE",
+                "sheet": "Payroll Register",
+                "cell": "D15"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "200",
+      "name": {
+        "status": "stated",
+        "raw": "Janet Cordova",
+        "value": "Janet Cordova",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C16"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "2406",
+        "value": "2406",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            279.5,
+            96.3,
+            290
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Janet Cordova",
+              "sheet": "Payroll Register",
+              "cell": "C16"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 15076.95,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G16"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G29"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G42"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G55"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G68"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G81"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "2,153.85",
+                  "sheet": "Payroll Register",
+                  "cell": "G94"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department OFFICE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "OFFICE",
+                "sheet": "Payroll Register",
+                "cell": "D16"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "worker_id": "201",
+      "name": {
+        "status": "stated",
+        "raw": "Will Brennan",
+        "value": "Will Brennan",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D004",
+          "sheet": "Payroll Register",
+          "cell": "C17"
+        }
+      },
+      "ssn_last4": {
+        "status": "stated",
+        "raw": "6348",
+        "value": "6348",
+        "confidence": 0.95,
+        "source": {
+          "source_class": "document",
+          "document_id": "D003",
+          "page": 1,
+          "box": [
+            40,
+            292.5,
+            96.3,
+            303
+          ]
+        }
+      },
+      "entity_id": "E1",
+      "title": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "worker_type": {
+        "status": "stated",
+        "raw": null,
+        "value": "employee",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "Paid through payroll and not listed as an officer",
+          "parts": [
+            {
+              "document_id": "D004",
+              "raw": "Will Brennan",
+              "sheet": "Payroll Register",
+              "cell": "C17"
+            }
+          ]
+        }
+      },
+      "pay_components": [
+        {
+          "period": "2025-Q1",
+          "period_start": "2025-01-03",
+          "period_end": "2025-03-28",
+          "component": "regular",
+          "state": "AZ",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 11846.17,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G17"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G30"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G43"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G56"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G69"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G82"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "1,692.31",
+                  "sheet": "Payroll Register",
+                  "cell": "G95"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "overtime": [],
+      "class_assignments": [
+        {
+          "state": "AZ",
+          "class_code": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department OFFICE",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "OFFICE",
+                "sheet": "Payroll Register",
+                "cell": "D17"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "officers": [
+    {
+      "name": {
+        "status": "stated",
+        "raw": "Victor Arellano",
+        "value": "Victor Arellano",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "addresses": [
+        {
+          "use": "street",
+          "address": {
+            "status": "stated",
+            "raw": "4420 West Buckeye Road, Phoenix, AZ 85043",
+            "value": {
+              "street": "4420 West Buckeye Road",
+              "city": "Phoenix",
+              "state": "AZ",
+              "zip": "85043"
+            },
+            "confidence": 0.95,
+            "source": {
+              "source_class": "document",
+              "document_id": "D009",
+              "page": 1,
+              "box": [
+                340,
+                237,
+                525.8,
+                248
+              ]
+            }
+          }
+        }
+      ],
+      "entity_id": "E1",
+      "title": {
+        "status": "stated",
+        "raw": "Managing Member",
+        "value": "Managing Member",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        }
+      },
+      "election": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      }
+    }
+  ],
+  "subcontractors": [],
+  "payees_1099": [],
+  "casual_labor": [],
+  "leased_labor": [
+    {
+      "firm_id": "L01",
+      "firm_name": {
+        "status": "stated",
+        "raw": "Saguaro HR Partners, Inc.",
+        "value": "Saguaro HR Partners, Inc.",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D006",
+          "page": 1,
+          "box": [
+            68.7,
+            27.2,
+            205.7,
+            41.2
+          ]
+        }
+      },
+      "fein": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "firm_addresses": [],
+      "alternate_employer_endorsement": {
+        "status": "not_stated",
+        "raw": null,
+        "value": null,
+        "confidence": null,
+        "source": null
+      },
+      "invoices": [
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58052",
+            "value": "SHR-58052",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                38.2,
+                90.0,
+                85.2,
+                101.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "04/01/2025 - 04/30/2025",
+            "value": "2025-04-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                118.2,
+                90.6,
+                215.9,
+                102.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "04/01/2025 - 04/30/2025",
+            "value": "2025-04-30",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                118.2,
+                90.6,
+                215.9,
+                102.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "46,355.03",
+            "value": 46355.03,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                524.4,
+                93.6,
+                564.3,
+                104.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58065",
+            "value": "SHR-58065",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                38.1,
+                106.0,
+                85.1,
+                117.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "05/01/2025 - 05/31/2025",
+            "value": "2025-05-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                118.1,
+                106.6,
+                215.8,
+                118.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "05/01/2025 - 05/31/2025",
+            "value": "2025-05-31",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                118.1,
+                106.6,
+                215.8,
+                118.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "41,428.13",
+            "value": 41428.13,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                524.3,
+                109.6,
+                564.2,
+                120.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58078",
+            "value": "SHR-58078",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                38.0,
+                122.0,
+                85.0,
+                133.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "06/01/2025 - 06/30/2025",
+            "value": "2025-06-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                118.0,
+                122.6,
+                215.6,
+                134.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "06/01/2025 - 06/30/2025",
+            "value": "2025-06-30",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                118.0,
+                122.6,
+                215.6,
+                134.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "48,149.01",
+            "value": 48149.01,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                524.2,
+                125.6,
+                564.0,
+                136.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58091",
+            "value": "SHR-58091",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                37.8,
+                138.0,
+                84.8,
+                149.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "07/01/2025 - 07/31/2025",
+            "value": "2025-07-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.8,
+                138.6,
+                215.5,
+                150.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "07/01/2025 - 07/31/2025",
+            "value": "2025-07-31",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.8,
+                138.6,
+                215.5,
+                150.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "45,974.23",
+            "value": 45974.23,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                524.0,
+                141.6,
+                563.9,
+                152.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58104",
+            "value": "SHR-58104",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                37.7,
+                154.0,
+                84.7,
+                165.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "08/01/2025 - 08/31/2025",
+            "value": "2025-08-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.7,
+                154.6,
+                215.4,
+                166.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "08/01/2025 - 08/31/2025",
+            "value": "2025-08-31",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.7,
+                154.6,
+                215.4,
+                166.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "41,175.61",
+            "value": 41175.61,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                523.9,
+                157.6,
+                563.8,
+                168.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58117",
+            "value": "SHR-58117",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                37.6,
+                170.0,
+                84.6,
+                181.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "09/01/2025 - 09/30/2025",
+            "value": "2025-09-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.6,
+                170.6,
+                215.3,
+                182.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "09/01/2025 - 09/30/2025",
+            "value": "2025-09-30",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.6,
+                170.6,
+                215.3,
+                182.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "46,137.54",
+            "value": 46137.54,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                523.8,
+                173.6,
+                563.7,
+                184.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58130",
+            "value": "SHR-58130",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                37.5,
+                186.0,
+                84.5,
+                197.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "10/01/2025 - 10/31/2025",
+            "value": "2025-10-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.5,
+                186.6,
+                215.2,
+                198.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "10/01/2025 - 10/31/2025",
+            "value": "2025-10-31",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.5,
+                186.6,
+                215.2,
+                198.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "43,973.77",
+            "value": 43973.77,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                523.7,
+                189.6,
+                563.6,
+                200.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58143",
+            "value": "SHR-58143",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                37.4,
+                202.0,
+                84.3,
+                213.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "11/01/2025 - 11/30/2025",
+            "value": "2025-11-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.4,
+                202.6,
+                215.0,
+                214.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "11/01/2025 - 11/30/2025",
+            "value": "2025-11-30",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.4,
+                202.6,
+                215.0,
+                214.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "45,753.26",
+            "value": 45753.26,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                523.6,
+                205.6,
+                563.4,
+                216.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        },
+        {
+          "invoice_ref": {
+            "status": "stated",
+            "raw": "SHR-58156",
+            "value": "SHR-58156",
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                37.2,
+                218.0,
+                84.2,
+                229.3
+              ]
+            }
+          },
+          "period_start": {
+            "status": "stated",
+            "raw": "12/01/2025 - 12/31/2025",
+            "value": "2025-12-01",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.2,
+                218.6,
+                214.9,
+                230.3
+              ]
+            }
+          },
+          "period_end": {
+            "status": "stated",
+            "raw": "12/01/2025 - 12/31/2025",
+            "value": "2025-12-31",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                117.2,
+                218.6,
+                214.9,
+                230.3
+              ]
+            }
+          },
+          "amount": {
+            "status": "stated",
+            "raw": "43,088.81",
+            "value": 43088.81,
+            "confidence": 0.98,
+            "source": {
+              "source_class": "document",
+              "document_id": "D006",
+              "page": 1,
+              "box": [
+                523.4,
+                221.6,
+                563.3,
+                232.9
+              ]
+            }
+          },
+          "firm_covers_workers": {
+            "status": "not_stated",
+            "raw": null,
+            "value": null,
+            "confidence": null,
+            "source": null
+          }
+        }
+      ]
+    }
+  ],
+  "jobsites": [],
+  "underwriting": {
+    "operations_description": {
+      "status": "stated",
+      "raw": "Third-party warehousing and order fulfillment. Own employees.",
+      "value": "Third-party warehousing and order fulfillment. Own employees.",
+      "confidence": null,
+      "source": {
+        "source_class": "underwriting_system",
+        "system_file": "systems/underwriting.json",
+        "record_id": "SUB"
+      }
+    }
+  },
+  "prior_audit": {
+    "period_start": {
+      "status": "stated",
+      "raw": "2024-01-01",
+      "value": "2024-01-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      }
+    },
+    "period_end": {
+      "status": "stated",
+      "raw": "2025-01-01",
+      "value": "2025-01-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      }
+    },
+    "exposure": [],
+    "findings": []
+  },
+  "claims": []
+}

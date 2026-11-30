@@ -1,0 +1,1519 @@
+{
+ "case": "W10",
+ "folder": "c10-manufacturer-staffing-il",
+ "seed": 5010,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0075:legal_name}}",
+ "policy": {
+  "number": "WC-IL-7731406",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "IL",
+  "states_3a": [
+   "IL"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.02",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "IL",
+    "class_code": "3632",
+    "amount": "880000"
+   },
+   {
+    "state": "IL",
+    "class_code": "8810",
+    "amount": "150000"
+   },
+   {
+    "state": "IL",
+    "class_code": "8742",
+    "amount": "84000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0064:legal_name}}",
+   "trade": "{{ORG-0064:names.1}}",
+   "address": "{{ORG-0064:street.street}}",
+   "city": "{{ORG-0064:street.csz}}",
+   "state": "IL",
+   "ui_account": "4417702-6",
+   "area_code": 815,
+   "signer": "{{PER-0045:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0046:legal_name}}",
+   "ein": "{{ORG-0064:fein}}",
+   "phone": "{{ORG-0064:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "IL",
+   "city": "Rockford"
+  }
+ ],
+ "state_forms": {
+  "IL": {
+   "agency": "ILLINOIS DEPARTMENT OF EMPLOYMENT SECURITY",
+   "title": "EMPLOYER'S CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 13916,
+   "rate": 3.2
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Gary Novak",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "IL",
+   "location": "L1",
+   "title": "Shop Foreman",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "937-49-4682"
+  },
+  {
+   "id": "101",
+   "name": "Luis Ferreira",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 25.75,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "993-45-8225"
+  },
+  {
+   "id": "102",
+   "name": "Tomasz Wojcik",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 27.5,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "919-48-7072"
+  },
+  {
+   "id": "103",
+   "name": "Dale Hennessy",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 29.25,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "961-47-3136"
+  },
+  {
+   "id": "104",
+   "name": "Rick Albers",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 31.0,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "988-49-6231"
+  },
+  {
+   "id": "105",
+   "name": "Sergio Trevino",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "939-45-7946"
+  },
+  {
+   "id": "106",
+   "name": "Ben Kowalczyk",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 25.75,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "979-42-6138"
+  },
+  {
+   "id": "107",
+   "name": "Mike DeLuca",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 27.5,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "924-43-1064"
+  },
+  {
+   "id": "108",
+   "name": "Jorge Pina",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 29.25,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "925-46-5700"
+  },
+  {
+   "id": "109",
+   "name": "Chad Wendt",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 31.0,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "947-40-8833"
+  },
+  {
+   "id": "110",
+   "name": "Stan Bielski",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "954-42-5136"
+  },
+  {
+   "id": "111",
+   "name": "Ernesto Vela",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 25.75,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "930-49-6412"
+  },
+  {
+   "id": "112",
+   "name": "Kurt Lindahl",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 27.5,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "962-42-5365"
+  },
+  {
+   "id": "113",
+   "name": "Paul Grzesiak",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 29.25,
+   "state": "IL",
+   "location": "L1",
+   "title": "Machinist",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "field": true,
+   "ssn": "960-45-2617"
+  },
+  {
+   "id": "200",
+   "name": "{{PER-0046:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 58000,
+   "state": "IL",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "944-43-7846"
+  },
+  {
+   "id": "201",
+   "name": "Janelle Moss",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 49000,
+   "state": "IL",
+   "location": "L1",
+   "title": "Purchasing",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "930-49-3900"
+  },
+  {
+   "id": "202",
+   "name": "Ivy Chen",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 47000,
+   "state": "IL",
+   "location": "L1",
+   "title": "Accounts",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "962-40-9684"
+  },
+  {
+   "id": "301",
+   "name": "Grant Holloway",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 84000,
+   "state": "IL",
+   "location": "L1",
+   "title": "Sales Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "943-49-4141"
+  },
+  {
+   "id": "401",
+   "name": "{{PER-0045:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 165000,
+   "state": "IL",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.22,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "class": {
+    "insured": "3632",
+    "audited": "3632"
+   },
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "936-41-7758"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-02"
+ },
+ "overtime_hours": {
+  "default": 4,
+  "3": 8,
+  "4": 10,
+  "5": 10,
+  "6": 8
+ },
+ "extras": [],
+ "leased_labor": [
+  {
+   "id": "L01",
+   "firm": "{{ORG-0071:legal_name}}",
+   "state": "IL",
+   "class_code": "3632",
+   "pay_to_bill_ratio": "0.6897",
+   "covered_through": "2025-06-30",
+   "alternate_employer": false,
+   "invoices": [
+    {
+     "invoice": "LS-24114",
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "hours": 1004.68,
+     "amount": 27678.93
+    },
+    {
+     "invoice": "LS-24121",
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-31",
+     "hours": 1033.62,
+     "amount": 28476.23
+    },
+    {
+     "invoice": "LS-24128",
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-30",
+     "hours": 938.53,
+     "amount": 25856.5
+    },
+    {
+     "invoice": "LS-24135",
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-31",
+     "hours": 912.98,
+     "amount": 25152.6
+    },
+    {
+     "invoice": "LS-24142",
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-30",
+     "hours": 967.74,
+     "amount": 26661.24
+    },
+    {
+     "invoice": "LS-24149",
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-31",
+     "hours": 925.64,
+     "amount": 25501.38
+    },
+    {
+     "invoice": "LS-24156",
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-31",
+     "hours": 968.13,
+     "amount": 26671.98
+    },
+    {
+     "invoice": "LS-24163",
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-30",
+     "hours": 1013.7,
+     "amount": 27927.44
+    }
+   ],
+   "invoice_doc": "stmt",
+   "certificate_doc": "coi-staff",
+   "checks": [
+    {
+     "check": "staffing firm certificate in force for the supply dates",
+     "result": "failed",
+     "note": "Certificate expires 06/30/2025. Invoices run to 09/30/2025"
+    },
+    {
+     "check": "alternate employer endorsement naming the insured",
+     "result": "failed",
+     "note": "None shown"
+    },
+    {
+     "check": "labor portion from the agreement pay and bill rates",
+     "result": "passed",
+     "note": "19.00 / 27.55"
+    }
+   ],
+   "statement_doc": "stmt"
+  }
+ ],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-3931",
+  "operations_description": "CNC machining of precision parts. Single location.",
+  "answers": {
+   "uses_temporary_labor": "Occasionally, through an agency that provides certificates"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0045:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0064:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [
+   {
+    "state": "IL",
+    "class_code": "3632",
+    "basis": "payroll",
+    "amount": "842000.00"
+   },
+   {
+    "state": "IL",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "146500.00"
+   },
+   {
+    "state": "IL",
+    "class_code": "8742",
+    "basis": "payroll",
+    "amount": "80000.00"
+   }
+  ],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000288",
+  "engagement_id": "ENG-2026-000140",
+  "audit_type": "field",
+  "completed_at": "2026-03-27T00:00:00Z",
+  "records_received_date": "2026-03-16",
+  "requested_date": "2026-01-12",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "certificate_of_insurance",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-12",
+    "method": "email"
+   },
+   {
+    "attempt_date": "2026-02-20",
+    "method": "phone"
+   }
+  ]
+ },
+ "operations_description": "CNC machining of precision parts",
+ "operations_source": "agreement",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Prairie Ridge audit records.pdf",
+   "lines": [
+    "From: {{PER-0046:legal_name}} <dpruitt@prairieridgeprecision.com>",
+    "Sent: Monday, March 16, 2026 1:47 PM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Here are the records for the 2025 audit.",
+    "We used Lakefront Staffing for extra machinists from February to September when we had the large defense order. Their certificate is attached. The temps were on Lakefront payroll, not ours.",
+    "{{PER-0046:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "scan_2026_0316.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-Q1",
+    "941-Q2",
+    "941-Q3",
+    "941-Q4"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "scan_2026_0316.pdf"
+  },
+  {
+   "key": "941-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "scan_2026_0316.pdf"
+  },
+  {
+   "key": "941-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "scan_2026_0316.pdf"
+  },
+  {
+   "key": "941-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "scan_2026_0316.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "IDES wage reports 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-Q1",
+    "ui-Q2",
+    "ui-Q3",
+    "ui-Q4"
+   ]
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "IDES wage reports 2025.pdf"
+  },
+  {
+   "key": "ui-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "IDES wage reports 2025.pdf"
+  },
+  {
+   "key": "ui-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "IDES wage reports 2025.pdf"
+  },
+  {
+   "key": "ui-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "IDES wage reports 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Rock River Payroll",
+   "client_id": "RRP-1883",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Prairie Ridge payroll register 2025.xlsx"
+  },
+  {
+   "key": "agreement",
+   "type": "text_document",
+   "file": "Lakefront Staffing services agreement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "{{ORG-0071:legal_name}}",
+     "1 North Wacker Drive, Suite 900, Chicago, IL 60606"
+    ],
+    "title": "TEMPORARY STAFFING SERVICES AGREEMENT",
+    "paragraphs": [
+     "This agreement is between {{ORG-0071:legal_name}} (\"Lakefront\") and {{ORG-0064:legal_name}} (\"Client\"), dated January 27, 2025.",
+     [
+      "h",
+      "1. Services"
+     ],
+     "Lakefront will assign CNC machinists to work at the Client facility under the Client's direction.",
+     [
+      "h",
+      "2. Rates"
+     ],
+     [
+      "field",
+      "pay_rate",
+      "Lakefront pays assigned machinists $19.00 per hour.",
+      "19.00"
+     ],
+     [
+      "field",
+      "bill_rate",
+      "Client pays Lakefront $27.55 per hour worked, invoiced monthly.",
+      "27.55"
+     ],
+     [
+      "h",
+      "3. Workers compensation"
+     ],
+     "Lakefront will maintain workers compensation insurance for its assigned employees and will provide a certificate of insurance on request."
+    ],
+    "sign": [
+     [
+      "{{PER-0045:legal_name}}",
+      "President",
+      "01/27/2025"
+     ],
+     [
+      "{{PER-0075:legal_name}}",
+      "Branch Manager",
+      "01/27/2025"
+     ]
+    ]
+   },
+   "record_type": "staffing_invoice"
+  },
+  {
+   "key": "stmt",
+   "type": "table_document",
+   "file": "Lakefront statement of account 2025.pdf",
+   "content": {
+    "doc_type": "subcontractor_invoice",
+    "header": [
+     "{{ORG-0071:legal_name}}",
+     "Statement of Account",
+     "Client: {{ORG-0064:legal_name}}     Account 30318",
+     "Invoices February through September 2025"
+    ],
+    "cols": [
+     "Invoice",
+     "Period",
+     ">Hours",
+     ">Rate",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "LS-24114",
+      "02/01/2025 - 02/28/2025",
+      "1,004.68",
+      "27.55",
+      "27,678.93"
+     ],
+     [
+      "LS-24121",
+      "03/01/2025 - 03/31/2025",
+      "1,033.62",
+      "27.55",
+      "28,476.23"
+     ],
+     [
+      "LS-24128",
+      "04/01/2025 - 04/30/2025",
+      "938.53",
+      "27.55",
+      "25,856.50"
+     ],
+     [
+      "LS-24135",
+      "05/01/2025 - 05/31/2025",
+      "912.98",
+      "27.55",
+      "25,152.60"
+     ],
+     [
+      "LS-24142",
+      "06/01/2025 - 06/30/2025",
+      "967.74",
+      "27.55",
+      "26,661.24"
+     ],
+     [
+      "LS-24149",
+      "07/01/2025 - 07/31/2025",
+      "925.64",
+      "27.55",
+      "25,501.38"
+     ],
+     [
+      "LS-24156",
+      "08/01/2025 - 08/31/2025",
+      "968.13",
+      "27.55",
+      "26,671.98"
+     ],
+     [
+      "LS-24163",
+      "09/01/2025 - 09/30/2025",
+      "1,013.70",
+      "27.55",
+      "27,927.44"
+     ],
+     [
+      "**Total",
+      "",
+      "",
+      "",
+      "213,926.30"
+     ]
+    ],
+    "widths": [
+     80,
+     170,
+     80,
+     60,
+     100
+    ],
+    "font": 9,
+    "row_h": 16,
+    "total_field": "statement_total",
+    "row_fields": [
+     "invoice",
+     "period",
+     "hours",
+     "rate",
+     "amount"
+    ]
+   },
+   "record_type": "staffing_invoice"
+  },
+  {
+   "key": "coi-staff",
+   "type": "certificate_of_insurance",
+   "entity": "E1",
+   "certificate": {
+    "issued": "07/08/2024",
+    "producer": [
+     "{{ORG-0076:legal_name}}",
+     "{{ORG-0076:street.street}}",
+     "{{ORG-0076:street.csz2}}",
+     "(312) 555-0144"
+    ],
+    "insurers": [
+     [
+      "A",
+      "{{ORG-0077:legal_name}}",
+      "27119"
+     ]
+    ],
+    "insured": "{{ORG-0071:legal_name}}",
+    "insured_addr": "1 North Wacker Drive, Suite 900",
+    "insured_city": "Chicago IL 60606",
+    "lines": [
+     {
+      "ltr": "A",
+      "type": "WORKERS COMPENSATION AND EMPLOYERS LIABILITY",
+      "ctype": "workers_comp",
+      "prefix": "WC",
+      "eff": "07/01/2024",
+      "exp": "06/30/2025",
+      "limits": [
+       "X PER STATUTE",
+       "E.L. EACH ACCIDENT  $1,000,000"
+      ]
+     }
+    ],
+    "description": "Evidence of insurance for temporary staffing services.",
+    "rep": "L. Brennan"
+   },
+   "file": "Lakefront COI.pdf"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0064:legal_name}}",
+    "policy": "WC-IL-7731406",
+    "period": "01/01/2025 - 01/01/2026",
+    "class_rows": [
+     [
+      "IL",
+      "3632",
+      "Machine Shop NOC",
+      "Shop and Victor",
+      "see 941s"
+     ],
+     [
+      "IL",
+      "8810",
+      "Clerical Office",
+      "Office",
+      "154,000"
+     ],
+     [
+      "IL",
+      "8742",
+      "Salespersons - Outside",
+      "Grant",
+      "84,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0045:legal_name}} - President - included"
+    ],
+    "subs": [
+     [
+      "Lakefront Staffing (temps)",
+      "machinists",
+      "Yes",
+      "see statement"
+     ]
+    ],
+    "title": "Office Manager",
+    "date": "3/16/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-IL-7731406.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0075:legal_name}}",
+    "policy_number": "WC-IL-7731406",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0064:legal_name}}",
+    "fein": "{{ORG-0064:fein}}",
+    "address": "{{ORG-0064:street.street}}",
+    "city": "{{ORG-0064:street.csz}}",
+    "entity_type": "Limited liability company",
+    "states_3a": [
+     "IL"
+    ],
+    "states_3c": "None",
+    "el_limits": "$500,000 each accident / $500,000 policy limit / $500,000 each employee",
+    "rows": [],
+    "deposit": "29,949.64"
+   }
+  },
+  {
+   "key": "sos-il",
+   "type": "business_registration",
+   "file": "IL SOS annual report Prairie Ridge Precision 2025.pdf",
+   "content": {
+    "state_title": "Illinois Secretary of State, Department of Business Services",
+    "form_title": "Annual Report, Limited Liability Company",
+    "control_number": "14288036",
+    "name": "{{ORG-0064:legal_name}}",
+    "jurisdiction": "Illinois",
+    "year": "2025",
+    "principal_address": "{{ORG-0064:street.street}}",
+    "principal_city": "{{ORG-0064:street.csz}}",
+    "agent_name": "{{PER-0045:legal_name}}",
+    "agent_address": "{{ORG-0064:street.street}}",
+    "agent_city": "{{ORG-0064:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0045:legal_name}}",
+      "Manager",
+      "{{ORG-0064:street.street}}, {{ORG-0064:street.csz}}"
+     ]
+    ],
+    "filed": "02/12/2025"
+   }
+  },
+  {
+   "key": "eml-lf",
+   "type": "email_eml",
+   "file": "RE Lakefront certificate and July hours.eml",
+   "content": {
+    "from": "{{PER-0068:legal_name}} <afontaine@lakefrontstaffing.com>",
+    "to": "Premium Audit <premiumaudit@prairieshield.com>",
+    "date": "Wed, 18 Feb 2026 13:47:02 -0600",
+    "subject": "RE: Lakefront certificate and July hours",
+    "message_id": "<20260218134702.5521@lakefrontstaffing.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Our workers compensation renewed on July 1, 2025 with a new carrier. I have asked",
+     "our agent for the certificate naming Prairie Ridge and will send it when I have it.",
+     "",
+     "The July time summary for our six machinists at Prairie Ridge is attached. Their",
+     "hours were approved each week by the shop foreman.",
+     "",
+     "{{PER-0068:legal_name}}",
+     "Account Manager, {{ORG-0071:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "tsjul",
+   "type": "table_xlsx",
+   "in_email": "eml-lf",
+   "attachment_name": "Prairie Ridge time summary July 2025.xlsx",
+   "content": {
+    "sheet": "Time Summary",
+    "doc_type": "time_records",
+    "header": [
+     "{{ORG-0071:legal_name}}",
+     "Client time summary: {{ORG-0064:legal_name}}",
+     "July 1 through July 31, 2025"
+    ],
+    "cols": [
+     "Line",
+     "Week ending",
+     "Associate",
+     "Position",
+     "Hours",
+     "Approved by"
+    ],
+    "row_fields": [
+     "line",
+     "week_ending",
+     "associate",
+     "position",
+     "hours",
+     "approved_by"
+    ],
+    "money_cols": [
+     4
+    ],
+    "total_cols": [
+     4
+    ],
+    "rows": [
+     [
+      "TS-01",
+      "07/05/2025",
+      "{{PER-0069:legal_name}}",
+      "CNC machinist",
+      38.0,
+      "G. Novak"
+     ],
+     [
+      "TS-02",
+      "07/05/2025",
+      "{{PER-0070:legal_name}}",
+      "CNC machinist",
+      29.0,
+      "G. Novak"
+     ],
+     [
+      "TS-03",
+      "07/05/2025",
+      "{{PER-0071:legal_name}}",
+      "CNC machinist",
+      31.5,
+      "G. Novak"
+     ],
+     [
+      "TS-04",
+      "07/05/2025",
+      "{{PER-0072:legal_name}}",
+      "CNC machinist",
+      30.75,
+      "G. Novak"
+     ],
+     [
+      "TS-05",
+      "07/05/2025",
+      "{{PER-0073:legal_name}}",
+      "CNC machinist",
+      30.25,
+      "G. Novak"
+     ],
+     [
+      "TS-06",
+      "07/05/2025",
+      "{{PER-0074:legal_name}}",
+      "CNC machinist",
+      30.25,
+      "G. Novak"
+     ],
+     [
+      "TS-07",
+      "07/12/2025",
+      "{{PER-0069:legal_name}}",
+      "CNC machinist",
+      29.0,
+      "G. Novak"
+     ],
+     [
+      "TS-08",
+      "07/12/2025",
+      "{{PER-0070:legal_name}}",
+      "CNC machinist",
+      29.75,
+      "G. Novak"
+     ],
+     [
+      "TS-09",
+      "07/12/2025",
+      "{{PER-0071:legal_name}}",
+      "CNC machinist",
+      32.0,
+      "G. Novak"
+     ],
+     [
+      "TS-10",
+      "07/12/2025",
+      "{{PER-0072:legal_name}}",
+      "CNC machinist",
+      30.25,
+      "G. Novak"
+     ],
+     [
+      "TS-11",
+      "07/12/2025",
+      "{{PER-0073:legal_name}}",
+      "CNC machinist",
+      29.0,
+      "G. Novak"
+     ],
+     [
+      "TS-12",
+      "07/12/2025",
+      "{{PER-0074:legal_name}}",
+      "CNC machinist",
+      30.5,
+      "G. Novak"
+     ],
+     [
+      "TS-13",
+      "07/19/2025",
+      "{{PER-0069:legal_name}}",
+      "CNC machinist",
+      30.5,
+      "G. Novak"
+     ],
+     [
+      "TS-14",
+      "07/19/2025",
+      "{{PER-0070:legal_name}}",
+      "CNC machinist",
+      30.75,
+      "G. Novak"
+     ],
+     [
+      "TS-15",
+      "07/19/2025",
+      "{{PER-0071:legal_name}}",
+      "CNC machinist",
+      29.5,
+      "G. Novak"
+     ],
+     [
+      "TS-16",
+      "07/19/2025",
+      "{{PER-0072:legal_name}}",
+      "CNC machinist",
+      29.25,
+      "G. Novak"
+     ],
+     [
+      "TS-17",
+      "07/19/2025",
+      "{{PER-0073:legal_name}}",
+      "CNC machinist",
+      30.5,
+      "G. Novak"
+     ],
+     [
+      "TS-18",
+      "07/19/2025",
+      "{{PER-0074:legal_name}}",
+      "CNC machinist",
+      30.5,
+      "G. Novak"
+     ],
+     [
+      "TS-19",
+      "07/26/2025",
+      "{{PER-0069:legal_name}}",
+      "CNC machinist",
+      30.75,
+      "G. Novak"
+     ],
+     [
+      "TS-20",
+      "07/26/2025",
+      "{{PER-0070:legal_name}}",
+      "CNC machinist",
+      30.75,
+      "G. Novak"
+     ],
+     [
+      "TS-21",
+      "07/26/2025",
+      "{{PER-0071:legal_name}}",
+      "CNC machinist",
+      29.0,
+      "G. Novak"
+     ],
+     [
+      "TS-22",
+      "07/26/2025",
+      "{{PER-0072:legal_name}}",
+      "CNC machinist",
+      29.75,
+      "G. Novak"
+     ],
+     [
+      "TS-23",
+      "07/26/2025",
+      "{{PER-0073:legal_name}}",
+      "CNC machinist",
+      29.5,
+      "G. Novak"
+     ],
+     [
+      "TS-24",
+      "07/26/2025",
+      "{{PER-0074:legal_name}}",
+      "CNC machinist",
+      30.0,
+      "G. Novak"
+     ],
+     [
+      "TS-25",
+      "07/31/2025",
+      "{{PER-0069:legal_name}}",
+      "CNC machinist",
+      31.25,
+      "G. Novak"
+     ],
+     [
+      "TS-26",
+      "07/31/2025",
+      "{{PER-0070:legal_name}}",
+      "CNC machinist",
+      30.0,
+      "G. Novak"
+     ],
+     [
+      "TS-27",
+      "07/31/2025",
+      "{{PER-0071:legal_name}}",
+      "CNC machinist",
+      31.0,
+      "G. Novak"
+     ],
+     [
+      "TS-28",
+      "07/31/2025",
+      "{{PER-0072:legal_name}}",
+      "CNC machinist",
+      31.75,
+      "G. Novak"
+     ],
+     [
+      "TS-29",
+      "07/31/2025",
+      "{{PER-0073:legal_name}}",
+      "CNC machinist",
+      31.25,
+      "G. Novak"
+     ],
+     [
+      "TS-30",
+      "07/31/2025",
+      "{{PER-0074:legal_name}}",
+      "CNC machinist",
+      31.5,
+      "G. Novak"
+     ]
+    ],
+    "params": [
+     [
+      "Report",
+      "Client time summary"
+     ],
+     [
+      "Client",
+      "{{ORG-0064:legal_name}}"
+     ],
+     [
+      "Period",
+      "July 2025"
+     ],
+     [
+      "Associates",
+      "Assigned to client"
+     ],
+     [
+      "Approval",
+      "Client supervisor"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "coi-staff",
+   "rule": 8,
+   "kind": "conflicting",
+   "description": "The staffing firm certificate expires 06/30/2025. Invoices for temporary machinists run to 09/30/2025, and no alternate employer endorsement is shown",
+   "resolution": "sent_for_review",
+   "affects_premium": true,
+   "payload_fields": [
+    "leased_labor"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report lists the staffing firm as insured for all its work",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "leased_labor"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "941-Q2",
+   "file": "IMG_7710.jpg",
+   "treatment": "phone_photo",
+   "description": "The second quarter 941 arrived twice, once as a phone photo",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ4",
+   "op": "declare",
+   "document": "tsjul",
+   "rule": 18,
+   "kind": "quality",
+   "description": "The July time summary totals 917.75 hours, 7.89 fewer than the 925.64 hours on the July invoice. The invoice is the record the charge rests on",
+   "resolution": "used_independent_source",
+   "payload_fields": [
+    "leased_labor"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "leased_labor_coverage_unproven"
+ },
+ "narrative": "# Case W10: {{ORG-0064:names.1}}, Rockford, Illinois\n\nWorkers' compensation final audit, field audit. Policy WC-IL-7731406, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Illinois only (NCCI).\n\n## The insured's year\n\n{{ORG-0064:names.1}} machines parts on CNC equipment (3632). From February to September 2025 Lakefront Staffing supplied six temporary machinists for a large order. The staffing agreement sets pay at 19.00 and the bill rate at 27.55 an hour, so the labor portion of each invoice is 0.6897 of the amount.\n\nLakefront's certificate of insurance expires on 30 June 2025 and shows no alternate employer endorsement naming the insured.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The staffing certificate ends before the temporary workers do |\n| DQ2 | The insured's payroll report treats the staffing firm as insured throughout |\n| DQ3 | One 941 arrives twice, once as a phone photo |\n\n## Expected results\n\nThe labor portion of the July, August and September invoices is held under F9 for the auditor to decide. The outcome is complete, auditor review needed. The other findings are F1 by class.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-il",
+ "operations_evidence": [
+  [
+   "agreement",
+   "para[1]"
+  ],
+  [
+   "reg",
+   "row[2025-01-03][101].dept"
+  ]
+ ],
+ "other_parties": [
+  {
+   "ref": "OP-K1",
+   "role": "other",
+   "related_to": "L01",
+   "name": "{{PER-0075:legal_name}}",
+   "name_at": [
+    "agreement",
+    "signature[1]"
+   ],
+   "title": "Branch Manager",
+   "title_at": [
+    "agreement",
+    "signature[1]"
+   ]
+  }
+ ],
+ "guide": {
+  "summary": "A precision machining shop in Rockford, Illinois, that took six temporary machinists from a staffing firm for a large order. The firm's certificate of workers compensation ran out at the end of June, three months before the temporaries left, so the labor cost of the later invoices is held for an auditor.",
+  "scenario": "Prairie Ridge Precision LLC machines parts on CNC equipment, rated in Illinois class 3632, with its office in 8810 and its sales manager in 8742. Its policy with Prairie Shield ran from 1 January 2025 to 1 January 2026.\n\nFrom February to September 2025, Lakefront Staffing Solutions supplied six machinists for a large order. They worked on Prairie Ridge's floor under its shop foreman. The staffing agreement sets their pay at 19.00 and Lakefront's bill rate at 27.55 an hour, so the labor in each invoice is 0.6897 of its amount. A staffing firm's workers are charged to the client unless the firm covers them.\n\n| Months | Lakefront's coverage | Treatment |\n| --- | --- | --- |\n| February to June | Its certificate is in force to 30 June 2025 | Not charged |\n| July to September | No certificate. Lakefront's account manager writes that its policy renewed on 1 July with a new carrier and that the certificate will follow, but it never arrives | Held under F9 for an auditor to decide |\n\nThe certificate shows no alternate employer endorsement naming Prairie Ridge, so even a covered period gives Prairie Ridge no protection beyond Lakefront's own policy.\n\nThe July time summary, attached to the account manager's email, shows each temporary's weekly hours approved by the shop foreman. It totals 7.89 hours fewer than the July invoice, and the audit keeps to the invoice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-Q1": "Form 941, first quarter 2025, scanned",
+   "941-Q2": "Form 941, second quarter 2025",
+   "941-Q3": "Form 941, third quarter 2025",
+   "941-Q4": "Form 941, fourth quarter 2025",
+   "ui-Q1": "Illinois wage report, first quarter 2025",
+   "ui-Q2": "Illinois wage report, second quarter 2025",
+   "ui-Q3": "Illinois wage report, third quarter 2025",
+   "ui-Q4": "Illinois wage report, fourth quarter 2025",
+   "reg": "The 2025 payroll register",
+   "agreement": "The staffing agreement, setting the pay and bill rates, signed by Victor Sandoval and Lakefront's branch manager",
+   "stmt": "Lakefront's statement of account: the eight monthly invoices from February to September",
+   "coi-staff": "Lakefront's certificate. Planted: workers compensation expires on 30 June 2025",
+   "selfaudit": "The insured's payroll report. Planted: it treats Lakefront as insured throughout. Scanned",
+   "941-Q2-copy": "The second-quarter 941 again, photographed on a phone. Planted duplicate",
+   "pip": "The policy information page with the three Illinois classes",
+   "sos-il": "The Illinois annual report, naming Victor Sandoval as manager",
+   "eml-lf": "Lakefront's account manager on the missing renewal certificate, with the July time summary attached",
+   "tsjul": "The July time summary for the six machinists. Planted: 7.89 hours fewer than the invoice"
+  },
+  "provenance_examples": [
+   "The July invoice from the leased labor section shows how a staffing invoice is traced.",
+   "",
+   "Its period and amount are read from the statement row, the firm's address from its certificate, and the two judgements are derived from the certificate:",
+   "",
+   "```json\n{\n  \"firm_name\": {\n    \"status\": \"stated\",\n    \"raw\": \"Lakefront Staffing Solutions, Inc.\",\n    \"value\": \"Lakefront Staffing Solutions, Inc.\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        66,\n        29.0,\n        226.8,\n        42.0\n      ]\n    }\n  },\n  \"firm_addresses\": [\n    {\n      \"use\": \"street\",\n      \"address\": {\n        \"status\": \"stated\",\n        \"raw\": \"1 North Wacker Drive, Suite 900, Chicago IL 60606\",\n        \"value\": {\n          \"street\": \"1 North Wacker Drive, Suite 900\",\n          \"city\": \"Chicago\",\n          \"state\": \"IL\",\n          \"zip\": \"60606\"\n        },\n        \"confidence\": 0.95,\n        \"source\": {\n          \"source_class\": \"document\",\n          \"document_id\": \"D013\",\n          \"parts\": [\n            {\n              \"document_id\": \"D013\",\n              \"raw\": \"1 North Wacker Drive, Suite 900\",\n              \"page\": 1,\n              \"box\": [\n                44,\n                207,\n                190.0,\n                218\n              ]\n            },\n            {\n              \"document_id\": \"D013\",\n              \"raw\": \"Chicago IL 60606\",\n              \"page\": 1,\n              \"box\": [\n                44,\n                219,\n                122.2,\n                230\n              ]\n            }\n          ]\n        }\n      }\n    }\n  ],\n  \"period_start\": {\n    \"status\": \"stated\",\n    \"raw\": \"07/01/2025 - 07/31/2025\",\n    \"value\": \"2025-07-01\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        116,\n        172.0,\n        209.7,\n        183.0\n      ]\n    }\n  },\n  \"period_end\": {\n    \"status\": \"stated\",\n    \"raw\": \"07/01/2025 - 07/31/2025\",\n    \"value\": \"2025-07-31\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        116,\n        172.0,\n        209.7,\n        183.0\n      ]\n    }\n  },\n  \"amount\": {\n    \"status\": \"stated\",\n    \"raw\": \"25,501.38\",\n    \"value\": 25501.38,\n    \"confidence\": 0.98,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        485.6,\n        172.0,\n        522.0,\n        183.0\n      ]\n    }\n  },\n  \"firm_covers_workers\": {\n    \"status\": \"stated\",\n    \"raw\": null,\n    \"value\": false,\n    \"confidence\": null,\n    \"source\": {\n      \"source_class\": \"derived\",\n      \"formula\": \"The invoice period starts after the workers compensation on the firm's certificate expired\",\n      \"parts\": [\n        {\n          \"document_id\": \"D013\",\n          \"raw\": \"07/01/2024\",\n          \"page\": 1,\n          \"box\": [\n            338,\n            281.5,\n            389.2,\n            292\n          ]\n        },\n        {\n          \"document_id\": \"D013\",\n          \"raw\": \"06/30/2025\",\n          \"page\": 1,\n          \"box\": [\n            398,\n            281.5,\n            449.2,\n            292\n          ]\n        }\n      ]\n    }\n  },\n  \"alternate_employer_endorsement\": {\n    \"status\": \"stated\",\n    \"raw\": null,\n    \"value\": false,\n    \"confidence\": null,\n    \"source\": {\n      \"source_class\": \"derived\",\n      \"formula\": \"The firm's certificate shows no alternate employer endorsement naming the insured\",\n      \"parts\": [\n        {\n          \"document_id\": \"D013\",\n          \"raw\": \"06/30/2025\",\n          \"page\": 1,\n          \"box\": [\n            398,\n            281.5,\n            449.2,\n            292\n          ]\n        }\n      ]\n    }\n  }\n}\n```"
+  ]
+ }
+}

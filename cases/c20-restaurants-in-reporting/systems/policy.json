@@ -1,0 +1,93 @@
+{
+  "account": {
+    "name": "Hoosier Grill Group LLC",
+    "producer": "Crossroads Insurance Group"
+  },
+  "policy": {
+    "policy_number": "WC-IN-2209184",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Hoosier Grill Group LLC",
+            "fein": "19-3827630",
+            "address": "1102 East Washington Street",
+            "city": "Indianapolis, IN 46202"
+          }
+        ],
+        "states_3a": [
+          "IN"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "IN",
+            "city": "Indianapolis"
+          },
+          {
+            "location_id": "L2",
+            "state": "IN",
+            "city": "Carmel"
+          },
+          {
+            "location_id": "L3",
+            "state": "IN",
+            "city": "Fishers"
+          }
+        ],
+        "classes": [
+          {
+            "state": "IN",
+            "class_code": "9082",
+            "basis": "payroll",
+            "estimated_exposure": "355000",
+            "rate": "0.91"
+          },
+          {
+            "state": "IN",
+            "class_code": "9083",
+            "basis": "payroll",
+            "estimated_exposure": "135000",
+            "rate": "0.72"
+          },
+          {
+            "state": "IN",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "121000",
+            "rate": "0.09"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "IN",
+            "experience_mod": "1.03",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "PSC WC 21 05",
+            "title": "Monthly Payroll Reporting Endorsement",
+            "effective_date": "2025-01-01",
+            "change_type": "other",
+            "detail": "Premium billed monthly on payroll reported through the payroll service. No deposit premium"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "table": "carrier_rating_values",
+  "description": "Values a carrier files for a state",
+  "file": "data/carrier_rating_values.csv",
+  "grain": "one row per carrier, state, item and effective period",
+  "key": [
+    "carrier",
+    "state",
+    "item",
+    "effective_date"
+  ],
+  "effective_dated": true,
+  "columns": [
+    {
+      "name": "carrier",
+      "type": "string",
+      "required": true,
+      "description": "Carrier name",
+      "code_list": "carrier"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "Two-letter state code",
+      "code_list": "state"
+    },
+    {
+      "name": "item",
+      "type": "enum",
+      "required": true,
+      "description": "Value",
+      "code_list": "carrier_item"
+    },
+    {
+      "name": "value",
+      "type": "decimal",
+      "required": true,
+      "description": "Value"
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": true,
+      "description": "Unit"
+    },
+    {
+      "name": "effective_date",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "expiration_date",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "provenance",
+      "type": "enum",
+      "required": true,
+      "description": "Public fact or approximation",
+      "code_list": "provenance"
+    },
+    {
+      "name": "confirm",
+      "type": "boolean",
+      "required": true,
+      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
+    },
+    {
+      "name": "source_ref",
+      "type": "string",
+      "required": false,
+      "description": "Source, or basis of an approximation"
+    }
+  ],
+  "licensed_equivalent": "Carrier rate filings"
+}

@@ -1,0 +1,75 @@
+{
+ "result_id": "PIR-AUD-2026-000452",
+ "case_id": "AUD-2026-000452",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2026-000452",
+  "mdm_response_id": "RSP-AUD-2026-000452",
+  "prior_flags": [
+   {
+    "flag_id": "FL-0002",
+    "type": "family_enterprise",
+    "raised_in": "AUD-2026-000418",
+    "raised_on": "2026-05-29",
+    "decision": "noted"
+   },
+   {
+    "flag_id": "FL-0009",
+    "type": "holding_company",
+    "raised_in": "AUD-2026-000418",
+    "raised_on": "2026-05-29",
+    "decision": "noted"
+   }
+  ],
+  "audit_result": {
+   "audit_id": "AUD-2026-000452",
+   "outcome": "complete_return_premium",
+   "findings": [
+    "F1",
+    "F7",
+    "F8"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-0002",
+   "type": "family_enterprise",
+   "parties": [
+    "P2",
+    "MDM-O0016",
+    "MDM-P0004"
+   ],
+   "severity": "info",
+   "recommended_action": "aggregate_exposure_for_underwriting",
+   "why": "Common owner and shared name. The catering company is not on the policy, and the audit already holds its payroll under F11",
+   "previously_reported": true,
+   "prior_decision": "noted",
+   "based_on": [
+    0
+   ]
+  },
+  {
+   "flag_id": "FL-0009",
+   "type": "holding_company",
+   "parties": [
+    "P2",
+    "P1",
+    "MDM-P0004"
+   ],
+   "severity": "info",
+   "recommended_action": "none",
+   "why": "The Nashville company owns the West Chester restaurant company. Marcus Delaney is president of both. Each company is insured under its own policy",
+   "previously_reported": true,
+   "prior_decision": "noted",
+   "based_on": [
+    1
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": true,
+  "premium_changed": false
+ }
+}

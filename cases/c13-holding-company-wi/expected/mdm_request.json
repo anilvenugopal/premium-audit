@@ -1,0 +1,135 @@
+{
+ "request_id": "REQ-AUD-2025-002644",
+ "case_id": "AUD-2025-002644",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2024-10-01",
+  "to": "2025-10-01"
+ },
+ "states": [
+  "WI"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Lakeshore Industrial Products, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Lakeshore Industrial",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "79-9779315",
+   "addresses": [
+    {
+     "street": "4400 West Burnham Street",
+     "city": "Milwaukee",
+     "state": "WI",
+     "zip": "53219",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Robert Lindqvist",
+     "title": "President",
+     "evidence": "workers[13].name",
+     "addresses": [
+      {
+       "street": "4400 West Burnham Street",
+       "city": "Milwaukee",
+       "state": "WI",
+       "zip": "53219",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2024-10-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Lakeshore Industrial Products, Inc.",
+     "fein": "79-9779315",
+     "street": "4400 West Burnham Street"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "co_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Badger Precision Machining LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[1].name"
+    },
+    {
+     "name": "Badger Precision",
+     "type": "trade",
+     "evidence": "policy.named_insureds[1].other_names[0].name"
+    }
+   ],
+   "fein": "96-7486271",
+   "addresses": [
+    {
+     "street": "1250 Pilgrim Parkway",
+     "city": "Elm Grove",
+     "state": "WI",
+     "zip": "53122",
+     "use": "street",
+     "evidence": "policy.named_insureds[1].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Robert Lindqvist",
+     "title": "Manager",
+     "evidence": "officers[1].name",
+     "addresses": [
+      {
+       "street": "4400 West Burnham Street",
+       "city": "Milwaukee",
+       "state": "WI",
+       "zip": "53219",
+       "use": "street",
+       "evidence": "officers[1].addresses[0].address"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "co_insured",
+   "declared": true,
+   "evidence": "policy.endorsements[0]",
+   "from_date": "2025-05-01"
+  }
+ ]
+}

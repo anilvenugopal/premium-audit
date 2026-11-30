@@ -1,0 +1,74 @@
+{
+  "account": {
+    "name": "Commonwealth Office Solutions, Inc.",
+    "producer": "Capital City Insurance Group"
+  },
+  "policy": {
+    "policy_number": "WC-VA-2208815",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Commonwealth Office Solutions, Inc.",
+            "fein": "78-8167589",
+            "address": "901 East Byrd Street, Suite 1100",
+            "city": "Richmond, VA 23219"
+          }
+        ],
+        "states_3a": [
+          "VA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "VA",
+            "city": "Richmond"
+          }
+        ],
+        "classes": [
+          {
+            "state": "VA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "900000",
+            "rate": "0.12"
+          },
+          {
+            "state": "VA",
+            "class_code": "8742",
+            "basis": "payroll",
+            "estimated_exposure": "230000",
+            "rate": "0.29"
+          },
+          {
+            "state": "VA",
+            "class_code": "8803",
+            "basis": "payroll",
+            "estimated_exposure": "190000",
+            "rate": "0.06"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "VA",
+            "experience_mod": "0.95",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

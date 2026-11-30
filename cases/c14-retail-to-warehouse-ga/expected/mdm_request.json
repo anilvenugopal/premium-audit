@@ -1,0 +1,91 @@
+{
+ "request_id": "REQ-AUD-2026-000402",
+ "case_id": "AUD-2026-000402",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-03-01",
+  "to": "2026-03-01"
+ },
+ "states": [
+  "GA"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Peach Belt Supply Co.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Peach Belt Supply",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "17-4676951",
+   "addresses": [
+    {
+     "street": "3110 Washington Road",
+     "city": "Augusta",
+     "state": "GA",
+     "zip": "30907",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Daniel Kessler",
+     "title": "President",
+     "evidence": "officers[0].name",
+     "addresses": [
+      {
+       "street": "3110 Washington Road",
+       "city": "Augusta",
+       "state": "GA",
+       "zip": "30907",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ],
+     "known_match": {
+      "mdm_party_id": "MDM-P0001",
+      "matched_on": "2026-04-20",
+      "matched_by": "name_and_company",
+      "confidence": 0.9,
+      "attributes_at_match": {
+       "name": "Daniel Kessler",
+       "company": "Summit Roofing LLC",
+       "street": "2215 Canton Road NE, Suite 4"
+      },
+      "source": "AUD-2026-000123",
+      "auditor_decision": "confirmed"
+     }
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-03-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Peach Belt Supply Co.",
+     "fein": "17-4676951",
+     "street": "3110 Washington Road"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  }
+ ],
+ "links": []
+}

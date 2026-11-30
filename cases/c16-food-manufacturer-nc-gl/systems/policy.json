@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Blue Ridge Pantry Foods, Inc.",
+    "producer": "Catawba Valley Insurance"
+  },
+  "policy": {
+    "policy_number": "GL-NC-3391842",
+    "line": "GL",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Blue Ridge Pantry Foods, Inc.",
+            "fein": "28-2046764",
+            "address": "2150 Highland Avenue NE",
+            "city": "Hickory, NC 28601"
+          },
+          {
+            "entity_id": "E2",
+            "name": "Blue Ridge Pantry Retail LLC",
+            "fein": "70-4984408",
+            "address": "615 Main Avenue SE",
+            "city": "Hickory, NC 28602"
+          }
+        ],
+        "states_3a": [
+          "NC"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NC",
+            "city": "Hickory"
+          }
+        ],
+        "classes": [
+          {
+            "state": "NC",
+            "class_code": "53374",
+            "basis": "gross_sales",
+            "estimated_exposure": "5542000.0",
+            "rate": "1.972"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NC",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

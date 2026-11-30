@@ -1,0 +1,47 @@
+{
+  "defects": [
+    {
+      "issue_id": "DQ3",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Two gross pay cells in the register are stored as text",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D015"
+      ],
+      "fields": [
+        "payees_1099"
+      ],
+      "description": "The payroll report leaves the cleaners out of payroll and lists them as subcontractors without coverage",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D013",
+        "D027"
+      ],
+      "fields": [
+        "payees_1099"
+      ],
+      "description": "The cleaner agreement arrived twice, once as a signed scan",
+      "resolution": "counted_once",
+      "affects_premium": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "account": {
+    "name": "Bright Circuit Electric, Inc.",
+    "producer": "Santa Clara Valley Insurance Services"
+  },
+  "policy": {
+    "policy_number": "WC-CA-2290471",
+    "line": "WC",
+    "carrier": "Pacific Crest Indemnity Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-09-01",
+        "expiration_date": "2026-09-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Bright Circuit Electric, Inc.",
+            "fein": "97-8316731",
+            "address": "1880 Lundy Avenue, Suite 120",
+            "city": "San Jose, CA 95131"
+          }
+        ],
+        "states_3a": [
+          "CA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "CA",
+            "city": "San Jose"
+          }
+        ],
+        "classes": [
+          {
+            "state": "CA",
+            "class_code": "5140",
+            "basis": "payroll",
+            "estimated_exposure": "390000",
+            "rate": "5.03"
+          },
+          {
+            "state": "CA",
+            "class_code": "5190",
+            "basis": "payroll",
+            "estimated_exposure": "135000",
+            "rate": "10.21"
+          },
+          {
+            "state": "CA",
+            "class_code": "5195",
+            "basis": "payroll",
+            "estimated_exposure": "300000",
+            "rate": "4.29"
+          },
+          {
+            "state": "CA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "120000",
+            "rate": "0.44"
+          },
+          {
+            "state": "CA",
+            "class_code": "8742",
+            "basis": "payroll",
+            "estimated_exposure": "270000",
+            "rate": "0.89"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "CA",
+            "experience_mod": "1.04",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

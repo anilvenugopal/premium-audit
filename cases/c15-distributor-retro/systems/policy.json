@@ -1,0 +1,123 @@
+{
+  "account": {
+    "name": "Gulf Plains Distribution, Inc.",
+    "producer": "Ark-La-Tex Commercial Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-LA-8810452",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "retrospective",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-07-01",
+        "expiration_date": "2026-07-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Gulf Plains Distribution, Inc.",
+            "fein": "29-4488113",
+            "address": "7800 Mansfield Road",
+            "city": "Shreveport, LA 71108"
+          }
+        ],
+        "states_3a": [
+          "LA",
+          "TX",
+          "OK"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "LA",
+            "state": "LA",
+            "city": "Shreveport"
+          },
+          {
+            "location_id": "TX",
+            "state": "TX",
+            "city": "Texarkana"
+          },
+          {
+            "location_id": "OK",
+            "state": "OK",
+            "city": "Ardmore"
+          }
+        ],
+        "classes": [
+          {
+            "state": "TX",
+            "class_code": "8018",
+            "basis": "payroll",
+            "estimated_exposure": "360000",
+            "rate": "1.26"
+          },
+          {
+            "state": "TX",
+            "class_code": "7380",
+            "basis": "payroll",
+            "estimated_exposure": "150000",
+            "rate": "2.20"
+          },
+          {
+            "state": "OK",
+            "class_code": "8018",
+            "basis": "payroll",
+            "estimated_exposure": "240000",
+            "rate": "2.32"
+          },
+          {
+            "state": "OK",
+            "class_code": "7380",
+            "basis": "payroll",
+            "estimated_exposure": "100000",
+            "rate": "4.06"
+          },
+          {
+            "state": "LA",
+            "class_code": "8018",
+            "basis": "payroll",
+            "estimated_exposure": "250000",
+            "rate": "2.73"
+          },
+          {
+            "state": "LA",
+            "class_code": "7380",
+            "basis": "payroll",
+            "estimated_exposure": "100000",
+            "rate": "4.77"
+          },
+          {
+            "state": "LA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "320000",
+            "rate": "0.17"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "LA",
+            "experience_mod": "0.88",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "WC 00 05 03 D",
+            "title": "Retrospective Premium Endorsement One Year Plan",
+            "effective_date": "2025-07-01",
+            "change_type": "other",
+            "detail": "One year retrospective rating plan"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Raritan Marine Construction, Inc.",
+    "producer": "Raritan Bay Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-NJ-6610288",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-01-01",
+        "expiration_date": "2026-01-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Raritan Marine Construction, Inc.",
+            "fein": "18-1388593",
+            "address": "550 Front Street",
+            "city": "Perth Amboy, NJ 08861"
+          }
+        ],
+        "states_3a": [
+          "NJ"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NJ",
+            "city": "Perth Amboy"
+          }
+        ],
+        "classes": [
+          {
+            "state": "NJ",
+            "class_code": "5403",
+            "basis": "payroll",
+            "estimated_exposure": "640000",
+            "rate": "8.80"
+          },
+          {
+            "state": "NJ",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "270000",
+            "rate": "0.22"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NJ",
+            "experience_mod": "1.06",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

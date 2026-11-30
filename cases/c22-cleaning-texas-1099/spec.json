@@ -1,0 +1,5130 @@
+{
+ "case": "W22",
+ "folder": "c22-cleaning-texas-1099",
+ "seed": 6222,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0048:legal_name}}",
+ "policy": {
+  "number": "WC-TX-5590318",
+  "effective": "2025-07-01",
+  "expiration": "2026-07-01",
+  "primary_state": "TX",
+  "states_3a": [
+   "TX"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.05",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "TX",
+    "class_code": "9014",
+    "amount": "118000"
+   },
+   {
+    "state": "TX",
+    "class_code": "8810",
+    "amount": "93000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0038:legal_name}}",
+   "trade": "{{ORG-0038:names.1}}",
+   "address": "{{ORG-0038:street.street}}",
+   "city": "{{ORG-0038:street.csz}}",
+   "state": "TX",
+   "ui_account": "99-774102-6",
+   "area_code": 713,
+   "signer": "{{PER-0020:legal_name}}",
+   "signer_title": "Office Manager",
+   "preparer": "{{PER-0020:legal_name}}",
+   "ein": "{{ORG-0038:fein}}",
+   "phone": "{{ORG-0038:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "TX",
+   "city": "Houston"
+  }
+ ],
+ "state_forms": {
+  "TX": {
+   "agency": "TEXAS WORKFORCE COMMISSION",
+   "title": "EMPLOYER'S QUARTERLY REPORT",
+   "form_id": "C-3",
+   "taxable_wage_base": 9000,
+   "rate": 2.7
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Rosa Villarreal",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 19.0,
+   "state": "TX",
+   "location": "L1",
+   "title": "Crew Supervisor",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "class": {
+    "insured": "9014",
+    "audited": "9014"
+   },
+   "field": true,
+   "ssn": "951-40-5911"
+  },
+  {
+   "id": "101",
+   "name": "Diego Fuentes",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "TX",
+   "location": "L1",
+   "title": "Crew Supervisor",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "class": {
+    "insured": "9014",
+    "audited": "9014"
+   },
+   "field": true,
+   "ssn": "970-43-2006"
+  },
+  {
+   "id": "102",
+   "name": "Latoya Grant",
+   "entity": "E1",
+   "dept": "FIELD",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "TX",
+   "location": "L1",
+   "title": "Crew Supervisor",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "class": {
+    "insured": "9014",
+    "audited": "9014"
+   },
+   "field": true,
+   "ssn": "960-44-3846"
+  },
+  {
+   "id": "200",
+   "name": "{{PER-0020:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 52000,
+   "state": "TX",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "979-49-7230"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0021:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 41000,
+   "state": "TX",
+   "location": "L1",
+   "title": "Scheduler",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "926-47-4499"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-07-24"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "payees_1099": [
+  {
+   "payee_id": "P01",
+   "name": "{{PER-0023:legal_name|upper}}",
+   "display_name": "{{PER-0023:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "8000",
+     "amount": 606.97,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "8001",
+     "amount": 621.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "8002",
+     "amount": 575.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "8003",
+     "amount": 776.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "8004",
+     "amount": 616.74,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "8005",
+     "amount": 610.18,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "8006",
+     "amount": 779.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "8007",
+     "amount": 629.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "8008",
+     "amount": 620.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "8009",
+     "amount": 716.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "8010",
+     "amount": 776.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "8011",
+     "amount": 606.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "8012",
+     "amount": 778.35,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "8013",
+     "amount": 621.02,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "8014",
+     "amount": 635.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "8015",
+     "amount": 615.36,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "8016",
+     "amount": 560.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "8017",
+     "amount": 679.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "8018",
+     "amount": 683.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "8019",
+     "amount": 592.95,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "8020",
+     "amount": 615.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "8021",
+     "amount": 686.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "8022",
+     "amount": 747.32,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "8023",
+     "amount": 611.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "8024",
+     "amount": 619.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "8025",
+     "amount": 640.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "8026",
+     "amount": 675.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "8027",
+     "amount": 669.16,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "8028",
+     "amount": 616.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "8029",
+     "amount": 729.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "8030",
+     "amount": 601.62,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "8031",
+     "amount": 716.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "8032",
+     "amount": 568.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "8033",
+     "amount": 579.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "8034",
+     "amount": 673.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "8035",
+     "amount": 693.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "8036",
+     "amount": 716.68,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "8037",
+     "amount": 710.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "8038",
+     "amount": 712.87,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "8039",
+     "amount": 613.68,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "8040",
+     "amount": 686.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "8041",
+     "amount": 719.35,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "8042",
+     "amount": 564.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "8043",
+     "amount": 749.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "8044",
+     "amount": 584.3,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "8045",
+     "amount": 633.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "8046",
+     "amount": 771.61,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "8047",
+     "amount": 578.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "8048",
+     "amount": 629.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "8049",
+     "amount": 763.16,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "8050",
+     "amount": 666.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "8051",
+     "amount": 759.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "8052",
+     "amount": 579.1,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "8053",
+     "amount": 703.33,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "8054",
+     "amount": 736.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "8055",
+     "amount": 640.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "8056",
+     "amount": 700.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "8057",
+     "amount": 676.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "8058",
+     "amount": 600.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "8059",
+     "amount": 717.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "8060",
+     "amount": 671.03,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "8061",
+     "amount": 765.87,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "8062",
+     "amount": 771.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "8063",
+     "amount": 595.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "8064",
+     "amount": 614.42,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "8065",
+     "amount": 741.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "8066",
+     "amount": 732.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "8067",
+     "amount": 740.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "8068",
+     "amount": 605.03,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "8069",
+     "amount": 614.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "8070",
+     "amount": 690.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "8071",
+     "amount": 698.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "8072",
+     "amount": 708.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "8073",
+     "amount": 637.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "8074",
+     "amount": 672.68,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "8075",
+     "amount": 740.33,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "8076",
+     "amount": 728.87,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "8077",
+     "amount": 759.42,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "8078",
+     "amount": 765.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "8079",
+     "amount": 688.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "8080",
+     "amount": 569.95,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "8081",
+     "amount": 640.3,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-1"
+  },
+  {
+   "payee_id": "P02",
+   "name": "{{PER-0024:legal_name|upper}}",
+   "display_name": "{{PER-0024:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "8200",
+     "amount": 712.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "8201",
+     "amount": 651.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "8202",
+     "amount": 727.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "8203",
+     "amount": 666.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "8204",
+     "amount": 613.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "8205",
+     "amount": 680.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "8206",
+     "amount": 778.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "8207",
+     "amount": 742.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "8208",
+     "amount": 592.33,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "8209",
+     "amount": 760.71,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "8210",
+     "amount": 647.76,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "8211",
+     "amount": 575.59,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "8212",
+     "amount": 767.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "8213",
+     "amount": 729.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "8214",
+     "amount": 736.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "8215",
+     "amount": 773.85,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "8216",
+     "amount": 596.95,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "8217",
+     "amount": 610.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "8218",
+     "amount": 667.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "8219",
+     "amount": 589.38,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "8220",
+     "amount": 696.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "8221",
+     "amount": 642.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "8222",
+     "amount": 585.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "8223",
+     "amount": 638.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "8224",
+     "amount": 591.62,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "8225",
+     "amount": 708.66,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "8226",
+     "amount": 758.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "8227",
+     "amount": 653.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "8228",
+     "amount": 670.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "8229",
+     "amount": 741.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "8230",
+     "amount": 611.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "8231",
+     "amount": 574.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "8232",
+     "amount": 630.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "8233",
+     "amount": 748.44,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "8234",
+     "amount": 688.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "8235",
+     "amount": 685.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "8236",
+     "amount": 649.62,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "8237",
+     "amount": 697.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "8238",
+     "amount": 748.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "8239",
+     "amount": 630.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "8240",
+     "amount": 621.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "8241",
+     "amount": 597.36,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "8242",
+     "amount": 572.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "8243",
+     "amount": 629.66,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "8244",
+     "amount": 682.58,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "8245",
+     "amount": 596.76,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "8246",
+     "amount": 735.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "8247",
+     "amount": 693.67,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "8248",
+     "amount": 694.63,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "8249",
+     "amount": 721.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "8250",
+     "amount": 613.33,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "8251",
+     "amount": 670.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "8252",
+     "amount": 751.23,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "8253",
+     "amount": 727.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "8254",
+     "amount": 709.32,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "8255",
+     "amount": 610.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "8256",
+     "amount": 695.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "8257",
+     "amount": 617.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "8258",
+     "amount": 605.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "8259",
+     "amount": 566.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "8260",
+     "amount": 715.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "8261",
+     "amount": 636.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "8262",
+     "amount": 629.21,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "8263",
+     "amount": 681.95,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "8264",
+     "amount": 766.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "8265",
+     "amount": 669.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "8266",
+     "amount": 578.08,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "8267",
+     "amount": 727.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "8268",
+     "amount": 776.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "8269",
+     "amount": 619.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "8270",
+     "amount": 646.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "8271",
+     "amount": 642.34,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "8272",
+     "amount": 763.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "8273",
+     "amount": 708.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "8274",
+     "amount": 769.24,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "8275",
+     "amount": 749.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "8276",
+     "amount": 596.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "8277",
+     "amount": 708.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "8278",
+     "amount": 669.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "8279",
+     "amount": 755.21,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "8280",
+     "amount": 693.1,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "8281",
+     "amount": 702.01,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-2"
+  },
+  {
+   "payee_id": "P03",
+   "name": "{{PER-0025:legal_name|upper}}",
+   "display_name": "{{PER-0025:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "8400",
+     "amount": 633.92,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "8401",
+     "amount": 659.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "8402",
+     "amount": 570.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "8403",
+     "amount": 725.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "8404",
+     "amount": 605.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "8405",
+     "amount": 671.61,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "8406",
+     "amount": 641.35,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "8407",
+     "amount": 611.76,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "8408",
+     "amount": 609.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "8409",
+     "amount": 719.14,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "8410",
+     "amount": 609.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "8411",
+     "amount": 683.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "8412",
+     "amount": 686.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "8413",
+     "amount": 575.3,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "8414",
+     "amount": 748.95,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "8415",
+     "amount": 698.08,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "8416",
+     "amount": 580.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "8417",
+     "amount": 706.83,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "8418",
+     "amount": 703.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "8419",
+     "amount": 746.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "8420",
+     "amount": 633.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "8421",
+     "amount": 761.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "8422",
+     "amount": 666.94,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "8423",
+     "amount": 733.88,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "8424",
+     "amount": 635.94,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "8425",
+     "amount": 710.57,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "8426",
+     "amount": 747.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "8427",
+     "amount": 566.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "8428",
+     "amount": 661.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "8429",
+     "amount": 560.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "8430",
+     "amount": 615.68,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "8431",
+     "amount": 737.44,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "8432",
+     "amount": 601.25,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "8433",
+     "amount": 722.55,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "8434",
+     "amount": 620.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "8435",
+     "amount": 579.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "8436",
+     "amount": 778.06,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "8437",
+     "amount": 734.88,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "8438",
+     "amount": 615.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "8439",
+     "amount": 582.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "8440",
+     "amount": 692.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "8441",
+     "amount": 606.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "8442",
+     "amount": 656.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "8443",
+     "amount": 572.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "8444",
+     "amount": 742.4,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "8445",
+     "amount": 770.5,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "8446",
+     "amount": 762.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "8447",
+     "amount": 770.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "8448",
+     "amount": 690.57,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "8449",
+     "amount": 640.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "8450",
+     "amount": 737.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "8451",
+     "amount": 613.63,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "8452",
+     "amount": 696.94,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "8453",
+     "amount": 747.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "8454",
+     "amount": 643.35,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "8455",
+     "amount": 670.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "8456",
+     "amount": 746.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "8457",
+     "amount": 750.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "8458",
+     "amount": 757.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "8459",
+     "amount": 569.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "8460",
+     "amount": 714.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "8461",
+     "amount": 766.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "8462",
+     "amount": 700.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "8463",
+     "amount": 660.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "8464",
+     "amount": 718.83,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "8465",
+     "amount": 708.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "8466",
+     "amount": 604.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "8467",
+     "amount": 658.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "8468",
+     "amount": 560.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "8469",
+     "amount": 751.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "8470",
+     "amount": 708.35,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "8471",
+     "amount": 659.97,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "8472",
+     "amount": 564.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "8473",
+     "amount": 747.74,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "8474",
+     "amount": 756.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "8475",
+     "amount": 719.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "8476",
+     "amount": 762.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "8477",
+     "amount": 652.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "8478",
+     "amount": 748.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "8479",
+     "amount": 764.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "8480",
+     "amount": 759.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "8481",
+     "amount": 577.02,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-3"
+  },
+  {
+   "payee_id": "P04",
+   "name": "{{PER-0026:legal_name|upper}}",
+   "display_name": "{{PER-0026:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "8600",
+     "amount": 721.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "8601",
+     "amount": 682.08,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "8602",
+     "amount": 562.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "8603",
+     "amount": 667.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "8604",
+     "amount": 687.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "8605",
+     "amount": 597.06,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "8606",
+     "amount": 703.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "8607",
+     "amount": 668.44,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "8608",
+     "amount": 763.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "8609",
+     "amount": 742.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "8610",
+     "amount": 693.02,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "8611",
+     "amount": 660.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "8612",
+     "amount": 718.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "8613",
+     "amount": 733.44,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "8614",
+     "amount": 564.25,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "8615",
+     "amount": 604.34,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "8616",
+     "amount": 571.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "8617",
+     "amount": 614.08,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "8618",
+     "amount": 676.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "8619",
+     "amount": 735.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "8620",
+     "amount": 723.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "8621",
+     "amount": 570.53,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "8622",
+     "amount": 675.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "8623",
+     "amount": 690.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "8624",
+     "amount": 719.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "8625",
+     "amount": 743.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "8626",
+     "amount": 673.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "8627",
+     "amount": 594.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "8628",
+     "amount": 758.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "8629",
+     "amount": 741.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "8630",
+     "amount": 673.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "8631",
+     "amount": 658.58,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "8632",
+     "amount": 620.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "8633",
+     "amount": 742.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "8634",
+     "amount": 571.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "8635",
+     "amount": 616.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "8636",
+     "amount": 766.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "8637",
+     "amount": 569.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "8638",
+     "amount": 707.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "8639",
+     "amount": 633.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "8640",
+     "amount": 615.69,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "8641",
+     "amount": 585.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "8642",
+     "amount": 694.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "8643",
+     "amount": 737.92,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "8644",
+     "amount": 602.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "8645",
+     "amount": 692.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "8646",
+     "amount": 665.4,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "8647",
+     "amount": 596.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "8648",
+     "amount": 671.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "8649",
+     "amount": 604.22,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "8650",
+     "amount": 758.57,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "8651",
+     "amount": 583.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "8652",
+     "amount": 594.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "8653",
+     "amount": 656.22,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "8654",
+     "amount": 587.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "8655",
+     "amount": 643.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "8656",
+     "amount": 767.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "8657",
+     "amount": 778.03,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "8658",
+     "amount": 760.59,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "8659",
+     "amount": 686.76,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "8660",
+     "amount": 578.55,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "8661",
+     "amount": 726.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "8662",
+     "amount": 640.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "8663",
+     "amount": 717.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "8664",
+     "amount": 722.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "8665",
+     "amount": 684.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "8666",
+     "amount": 587.69,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "8667",
+     "amount": 675.69,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "8668",
+     "amount": 623.86,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "8669",
+     "amount": 580.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "8670",
+     "amount": 682.67,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "8671",
+     "amount": 572.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "8672",
+     "amount": 657.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "8673",
+     "amount": 708.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "8674",
+     "amount": 757.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "8675",
+     "amount": 669.25,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "8676",
+     "amount": 709.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "8677",
+     "amount": 734.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "8678",
+     "amount": 563.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "8679",
+     "amount": 668.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "8680",
+     "amount": 656.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "8681",
+     "amount": 668.27,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-4"
+  },
+  {
+   "payee_id": "P05",
+   "name": "{{PER-0027:legal_name|upper}}",
+   "display_name": "{{PER-0027:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "8800",
+     "amount": 645.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "8801",
+     "amount": 734.08,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "8802",
+     "amount": 635.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "8803",
+     "amount": 588.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "8804",
+     "amount": 590.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "8805",
+     "amount": 670.53,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "8806",
+     "amount": 691.42,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "8807",
+     "amount": 669.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "8808",
+     "amount": 768.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "8809",
+     "amount": 641.78,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "8810",
+     "amount": 684.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "8811",
+     "amount": 676.92,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "8812",
+     "amount": 642.85,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "8813",
+     "amount": 719.03,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "8814",
+     "amount": 641.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "8815",
+     "amount": 751.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "8816",
+     "amount": 660.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "8817",
+     "amount": 715.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "8818",
+     "amount": 713.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "8819",
+     "amount": 589.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "8820",
+     "amount": 688.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "8821",
+     "amount": 727.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "8822",
+     "amount": 569.18,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "8823",
+     "amount": 615.38,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "8824",
+     "amount": 742.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "8825",
+     "amount": 694.69,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "8826",
+     "amount": 648.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "8827",
+     "amount": 764.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "8828",
+     "amount": 582.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "8829",
+     "amount": 728.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "8830",
+     "amount": 771.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "8831",
+     "amount": 774.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "8832",
+     "amount": 631.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "8833",
+     "amount": 762.69,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "8834",
+     "amount": 611.06,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "8835",
+     "amount": 617.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "8836",
+     "amount": 736.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "8837",
+     "amount": 764.02,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "8838",
+     "amount": 608.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "8839",
+     "amount": 685.3,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "8840",
+     "amount": 606.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "8841",
+     "amount": 677.53,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "8842",
+     "amount": 660.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "8843",
+     "amount": 675.62,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "8844",
+     "amount": 573.74,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "8845",
+     "amount": 744.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "8846",
+     "amount": 729.62,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "8847",
+     "amount": 677.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "8848",
+     "amount": 607.92,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "8849",
+     "amount": 732.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "8850",
+     "amount": 775.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "8851",
+     "amount": 718.66,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "8852",
+     "amount": 758.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "8853",
+     "amount": 581.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "8854",
+     "amount": 763.51,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "8855",
+     "amount": 673.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "8856",
+     "amount": 606.87,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "8857",
+     "amount": 666.5,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "8858",
+     "amount": 710.83,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "8859",
+     "amount": 634.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "8860",
+     "amount": 714.71,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "8861",
+     "amount": 645.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "8862",
+     "amount": 606.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "8863",
+     "amount": 754.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "8864",
+     "amount": 717.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "8865",
+     "amount": 777.85,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "8866",
+     "amount": 779.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "8867",
+     "amount": 613.66,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "8868",
+     "amount": 619.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "8869",
+     "amount": 722.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "8870",
+     "amount": 628.36,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "8871",
+     "amount": 662.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "8872",
+     "amount": 708.67,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "8873",
+     "amount": 652.53,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "8874",
+     "amount": 689.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "8875",
+     "amount": 721.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "8876",
+     "amount": 713.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "8877",
+     "amount": 696.44,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "8878",
+     "amount": 699.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "8879",
+     "amount": 776.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "8880",
+     "amount": 718.08,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "8881",
+     "amount": 755.38,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-5"
+  },
+  {
+   "payee_id": "P06",
+   "name": "{{PER-0028:legal_name|upper}}",
+   "display_name": "{{PER-0028:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "9000",
+     "amount": 665.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "9001",
+     "amount": 612.59,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "9002",
+     "amount": 682.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "9003",
+     "amount": 682.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "9004",
+     "amount": 762.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "9005",
+     "amount": 716.36,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "9006",
+     "amount": 601.1,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "9007",
+     "amount": 594.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "9008",
+     "amount": 681.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "9009",
+     "amount": 751.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "9010",
+     "amount": 744.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "9011",
+     "amount": 765.61,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "9012",
+     "amount": 594.21,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "9013",
+     "amount": 687.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "9014",
+     "amount": 714.85,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "9015",
+     "amount": 683.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "9016",
+     "amount": 764.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "9017",
+     "amount": 592.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "9018",
+     "amount": 719.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "9019",
+     "amount": 564.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "9020",
+     "amount": 689.9,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "9021",
+     "amount": 586.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "9022",
+     "amount": 744.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "9023",
+     "amount": 643.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "9024",
+     "amount": 620.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "9025",
+     "amount": 623.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "9026",
+     "amount": 761.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "9027",
+     "amount": 726.41,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "9028",
+     "amount": 571.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "9029",
+     "amount": 589.22,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "9030",
+     "amount": 688.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "9031",
+     "amount": 757.85,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "9032",
+     "amount": 769.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "9033",
+     "amount": 671.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "9034",
+     "amount": 581.18,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "9035",
+     "amount": 675.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "9036",
+     "amount": 569.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "9037",
+     "amount": 656.34,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "9038",
+     "amount": 593.71,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "9039",
+     "amount": 610.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "9040",
+     "amount": 593.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "9041",
+     "amount": 560.32,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "9042",
+     "amount": 645.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "9043",
+     "amount": 764.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "9044",
+     "amount": 606.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "9045",
+     "amount": 737.68,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "9046",
+     "amount": 658.16,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "9047",
+     "amount": 580.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "9048",
+     "amount": 654.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "9049",
+     "amount": 776.27,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "9050",
+     "amount": 768.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "9051",
+     "amount": 657.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "9052",
+     "amount": 650.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "9053",
+     "amount": 773.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "9054",
+     "amount": 604.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "9055",
+     "amount": 625.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "9056",
+     "amount": 731.18,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "9057",
+     "amount": 568.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "9058",
+     "amount": 693.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "9059",
+     "amount": 721.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "9060",
+     "amount": 659.92,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "9061",
+     "amount": 660.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "9062",
+     "amount": 644.87,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "9063",
+     "amount": 689.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "9064",
+     "amount": 736.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "9065",
+     "amount": 585.21,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "9066",
+     "amount": 757.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "9067",
+     "amount": 564.71,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "9068",
+     "amount": 601.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "9069",
+     "amount": 652.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "9070",
+     "amount": 685.73,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "9071",
+     "amount": 765.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "9072",
+     "amount": 638.34,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "9073",
+     "amount": 681.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "9074",
+     "amount": 656.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "9075",
+     "amount": 570.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "9076",
+     "amount": 699.82,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "9077",
+     "amount": 727.34,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "9078",
+     "amount": 750.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "9079",
+     "amount": 598.82,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "9080",
+     "amount": 579.95,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "9081",
+     "amount": 630.12,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-6"
+  },
+  {
+   "payee_id": "P07",
+   "name": "{{PER-0029:legal_name|upper}}",
+   "display_name": "{{PER-0029:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "9200",
+     "amount": 769.25,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "9201",
+     "amount": 652.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "9202",
+     "amount": 773.9,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "9203",
+     "amount": 643.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "9204",
+     "amount": 640.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "9205",
+     "amount": 778.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "9206",
+     "amount": 677.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "9207",
+     "amount": 691.79,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "9208",
+     "amount": 741.76,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "9209",
+     "amount": 610.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "9210",
+     "amount": 692.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "9211",
+     "amount": 754.35,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "9212",
+     "amount": 665.74,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "9213",
+     "amount": 578.38,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "9214",
+     "amount": 768.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "9215",
+     "amount": 649.34,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "9216",
+     "amount": 597.21,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "9217",
+     "amount": 577.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "9218",
+     "amount": 728.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "9219",
+     "amount": 732.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "9220",
+     "amount": 668.32,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "9221",
+     "amount": 644.97,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "9222",
+     "amount": 671.31,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "9223",
+     "amount": 725.58,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "9224",
+     "amount": 629.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "9225",
+     "amount": 620.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "9226",
+     "amount": 562.86,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "9227",
+     "amount": 564.64,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "9228",
+     "amount": 684.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "9229",
+     "amount": 732.24,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "9230",
+     "amount": 757.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "9231",
+     "amount": 695.46,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "9232",
+     "amount": 629.38,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "9233",
+     "amount": 702.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "9234",
+     "amount": 738.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "9235",
+     "amount": 773.71,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "9236",
+     "amount": 671.61,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "9237",
+     "amount": 594.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "9238",
+     "amount": 715.97,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "9239",
+     "amount": 709.14,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "9240",
+     "amount": 724.23,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "9241",
+     "amount": 693.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "9242",
+     "amount": 583.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "9243",
+     "amount": 622.38,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "9244",
+     "amount": 703.57,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "9245",
+     "amount": 573.1,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "9246",
+     "amount": 741.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "9247",
+     "amount": 676.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "9248",
+     "amount": 570.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "9249",
+     "amount": 570.63,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "9250",
+     "amount": 724.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "9251",
+     "amount": 736.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "9252",
+     "amount": 762.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "9253",
+     "amount": 737.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "9254",
+     "amount": 628.65,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "9255",
+     "amount": 718.18,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "9256",
+     "amount": 613.12,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "9257",
+     "amount": 775.84,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "9258",
+     "amount": 688.1,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "9259",
+     "amount": 778.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "9260",
+     "amount": 776.72,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "9261",
+     "amount": 696.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "9262",
+     "amount": 630.78,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "9263",
+     "amount": 747.59,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "9264",
+     "amount": 691.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "9265",
+     "amount": 605.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "9266",
+     "amount": 560.4,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "9267",
+     "amount": 665.3,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "9268",
+     "amount": 704.02,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "9269",
+     "amount": 684.09,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "9270",
+     "amount": 752.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "9271",
+     "amount": 735.25,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "9272",
+     "amount": 761.94,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "9273",
+     "amount": 708.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "9274",
+     "amount": 626.6,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "9275",
+     "amount": 688.63,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "9276",
+     "amount": 646.86,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "9277",
+     "amount": 579.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "9278",
+     "amount": 761.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "9279",
+     "amount": 724.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "9280",
+     "amount": 601.47,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "9281",
+     "amount": 774.39,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-7"
+  },
+  {
+   "payee_id": "P08",
+   "name": "{{PER-0030:legal_name|upper}}",
+   "display_name": "{{PER-0030:legal_name}}",
+   "doc": "f1099",
+   "state": "TX",
+   "class_code": "9014",
+   "ledger_payments": true,
+   "treat_as_employee": true,
+   "payments": [
+    {
+     "date": "2025-01-03",
+     "check": "9400",
+     "amount": 682.01,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-10",
+     "check": "9401",
+     "amount": 695.22,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-17",
+     "check": "9402",
+     "amount": 682.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-24",
+     "check": "9403",
+     "amount": 767.17,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-01-31",
+     "check": "9404",
+     "amount": 693.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-07",
+     "check": "9405",
+     "amount": 763.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-14",
+     "check": "9406",
+     "amount": 707.99,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-21",
+     "check": "9407",
+     "amount": 666.9,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-02-28",
+     "check": "9408",
+     "amount": 569.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-07",
+     "check": "9409",
+     "amount": 773.14,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-14",
+     "check": "9410",
+     "amount": 687.19,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-21",
+     "check": "9411",
+     "amount": 666.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-03-28",
+     "check": "9412",
+     "amount": 697.81,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-04",
+     "check": "9413",
+     "amount": 732.3,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-11",
+     "check": "9414",
+     "amount": 639.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-18",
+     "check": "9415",
+     "amount": 586.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-04-25",
+     "check": "9416",
+     "amount": 571.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-02",
+     "check": "9417",
+     "amount": 743.49,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-09",
+     "check": "9418",
+     "amount": 764.36,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-16",
+     "check": "9419",
+     "amount": 710.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-23",
+     "check": "9420",
+     "amount": 628.7,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-05-30",
+     "check": "9421",
+     "amount": 748.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-06",
+     "check": "9422",
+     "amount": 689.05,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-13",
+     "check": "9423",
+     "amount": 737.13,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-20",
+     "check": "9424",
+     "amount": 623.0,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-06-27",
+     "check": "9425",
+     "amount": 741.96,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-04",
+     "check": "9426",
+     "amount": 720.98,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-11",
+     "check": "9427",
+     "amount": 678.59,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-18",
+     "check": "9428",
+     "amount": 678.88,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-07-25",
+     "check": "9429",
+     "amount": 690.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-01",
+     "check": "9430",
+     "amount": 563.1,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-08",
+     "check": "9431",
+     "amount": 615.18,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-15",
+     "check": "9432",
+     "amount": 688.57,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-22",
+     "check": "9433",
+     "amount": 600.29,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-08-29",
+     "check": "9434",
+     "amount": 649.8,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-05",
+     "check": "9435",
+     "amount": 631.91,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-12",
+     "check": "9436",
+     "amount": 764.62,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-19",
+     "check": "9437",
+     "amount": 731.58,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-09-26",
+     "check": "9438",
+     "amount": 777.2,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-03",
+     "check": "9439",
+     "amount": 738.54,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-10",
+     "check": "9440",
+     "amount": 769.68,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-17",
+     "check": "9441",
+     "amount": 663.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-24",
+     "check": "9442",
+     "amount": 619.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-10-31",
+     "check": "9443",
+     "amount": 770.93,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-07",
+     "check": "9444",
+     "amount": 665.66,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-14",
+     "check": "9445",
+     "amount": 737.5,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-21",
+     "check": "9446",
+     "amount": 708.06,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-11-28",
+     "check": "9447",
+     "amount": 719.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-05",
+     "check": "9448",
+     "amount": 674.37,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-12",
+     "check": "9449",
+     "amount": 739.89,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-19",
+     "check": "9450",
+     "amount": 618.26,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2025-12-26",
+     "check": "9451",
+     "amount": 627.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-02",
+     "check": "9452",
+     "amount": 671.24,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-09",
+     "check": "9453",
+     "amount": 592.25,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-16",
+     "check": "9454",
+     "amount": 593.02,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-23",
+     "check": "9455",
+     "amount": 663.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-01-30",
+     "check": "9456",
+     "amount": 617.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-06",
+     "check": "9457",
+     "amount": 566.57,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-13",
+     "check": "9458",
+     "amount": 742.86,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-20",
+     "check": "9459",
+     "amount": 744.36,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-02-27",
+     "check": "9460",
+     "amount": 583.21,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-06",
+     "check": "9461",
+     "amount": 609.48,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-13",
+     "check": "9462",
+     "amount": 630.45,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-20",
+     "check": "9463",
+     "amount": 692.94,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-03-27",
+     "check": "9464",
+     "amount": 647.15,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-03",
+     "check": "9465",
+     "amount": 620.94,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-10",
+     "check": "9466",
+     "amount": 642.56,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-17",
+     "check": "9467",
+     "amount": 745.11,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-04-24",
+     "check": "9468",
+     "amount": 728.77,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-01",
+     "check": "9469",
+     "amount": 644.04,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-08",
+     "check": "9470",
+     "amount": 697.4,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-15",
+     "check": "9471",
+     "amount": 578.75,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-22",
+     "check": "9472",
+     "amount": 590.55,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-05-29",
+     "check": "9473",
+     "amount": 738.61,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-05",
+     "check": "9474",
+     "amount": 778.32,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-12",
+     "check": "9475",
+     "amount": 561.76,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-19",
+     "check": "9476",
+     "amount": 655.43,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-06-26",
+     "check": "9477",
+     "amount": 593.52,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-03",
+     "check": "9478",
+     "amount": 706.39,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-10",
+     "check": "9479",
+     "amount": 624.28,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-17",
+     "check": "9480",
+     "amount": 721.07,
+     "memo": "Cleaning services - weekly"
+    },
+    {
+     "date": "2026-07-24",
+     "check": "9481",
+     "amount": 736.17,
+     "memo": "Cleaning services - weekly"
+    }
+   ],
+   "own_coverage": false,
+   "coverage_doc": "agreement",
+   "written_contract": true,
+   "contract_doc": "agreement",
+   "own_business_registration": false,
+   "registration_doc": "agreement",
+   "works_like_employee": true,
+   "conduct_doc": "routes",
+   "checks": [
+    {
+     "check": "own business, registration or other clients",
+     "result": "failed",
+     "note": "Works only for the insured"
+    },
+    {
+     "check": "own workers compensation coverage",
+     "result": "failed"
+    },
+    {
+     "check": "control of schedule, equipment and methods",
+     "result": "passed",
+     "note": "Company assigns routes and supplies equipment, chemicals and uniforms"
+    }
+   ],
+   "w9_doc": "w9-8"
+  }
+ ],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-1611",
+  "operations_description": "Commercial office cleaning. Three supervisors and office staff. Cleaning crews are independent contractors.",
+  "answers": {
+   "uses_1099_workers": "Yes"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0022:legal_name}}",
+    "title": "Managing Member",
+    "company": "{{ORG-0038:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-07-01",
+  "period_end": "2025-07-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000752",
+  "engagement_id": "ENG-2026-000421",
+  "audit_type": "field",
+  "completed_at": "2026-08-21T00:00:00Z",
+  "records_received_date": "2026-08-05",
+  "requested_date": "2026-07-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "irs_1099_nec",
+   "general_ledger",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-07-06",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Commercial office cleaning",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "ledger_doc": "ledger",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Lone Star Clean Team - audit.pdf",
+   "lines": [
+    "From: {{PER-0020:legal_name}} <plowell@lonestarclean.com>",
+    "Sent: Wednesday, August 5, 2026 9:30 AM",
+    "To: Premium Audit",
+    "Subject: Audit",
+    "",
+    "Attached are our payroll records. Our supervisors and office staff are employees. Our cleaners are independent contractors paid weekly and they get 1099s.",
+    "{{PER-0020:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "LSCT 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1",
+    "941-2026-Q2"
+   ]
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "LSCT 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "LSCT 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "LSCT 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "LSCT 941s.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "TWC C-3 reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1",
+    "ui-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "TWC C-3 reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "TWC C-3 reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "TWC C-3 reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "TWC C-3 reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Bayou City Payroll",
+   "client_id": "BCP-7810",
+   "from": "2025-07-01",
+   "to": "2026-06-30",
+   "file": "LSCT payroll register Jul25-Jun26.xlsx"
+  },
+  {
+   "key": "ledger",
+   "type": "vendor_detail_csv",
+   "entity": "E1",
+   "year": "2025-2026",
+   "file": "Vendor detail Jul25-Jun26.csv",
+   "recurring": [
+    {
+     "payee": "Gulf Coast Janitorial Supply",
+     "type": "Bill Pmt -Check",
+     "memo": "Chemicals and supplies",
+     "first": "2025-07-08",
+     "every_days": 14,
+     "count": 26,
+     "low": 900,
+     "high": 2400,
+     "first_check": 7100,
+     "check_step": 2
+    }
+   ],
+   "other": []
+  },
+  {
+   "key": "f1099",
+   "type": "irs_1099_set",
+   "entity": "E1",
+   "year": "2025",
+   "file": "2025 1099-NEC cleaners.pdf",
+   "treatment": "scanned",
+   "forms": [
+    {
+     "name": "{{PER-0023:legal_name|upper}}",
+     "tin": "{{PER-0023:tin}}",
+     "address": "{{PER-0023:street.street}}",
+     "city": "{{PER-0023:street.csz2}}",
+     "amount": 34402.66,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0024:legal_name|upper}}",
+     "tin": "{{PER-0024:tin}}",
+     "address": "{{PER-0024:street.street}}",
+     "city": "{{PER-0024:street.csz2}}",
+     "amount": 34801.25,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0025:legal_name|upper}}",
+     "tin": "{{PER-0025:tin}}",
+     "address": "{{PER-0025:street.street}}",
+     "city": "{{PER-0025:street.csz2}}",
+     "amount": 34708.5,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0026:legal_name|upper}}",
+     "tin": "{{PER-0026:tin}}",
+     "address": "{{PER-0026:street.street}}",
+     "city": "{{PER-0026:street.csz2}}",
+     "amount": 34625.67,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0027:legal_name|upper}}",
+     "tin": "{{PER-0027:tin}}",
+     "address": "{{PER-0027:street.street}}",
+     "city": "{{PER-0027:street.csz2}}",
+     "amount": 35336.11,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0028:legal_name|upper}}",
+     "tin": "{{PER-0028:tin}}",
+     "address": "{{PER-0028:street.street}}",
+     "city": "{{PER-0028:street.csz2}}",
+     "amount": 34715.36,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0029:legal_name|upper}}",
+     "tin": "{{PER-0029:tin}}",
+     "address": "{{PER-0029:street.street}}",
+     "city": "{{PER-0029:street.csz2}}",
+     "amount": 35136.94,
+     "kind": "NEC"
+    },
+    {
+     "name": "{{PER-0030:legal_name|upper}}",
+     "tin": "{{PER-0030:tin}}",
+     "address": "{{PER-0030:street.street}}",
+     "city": "{{PER-0030:street.csz2}}",
+     "amount": 35813.92,
+     "kind": "NEC"
+    }
+   ]
+  },
+  {
+   "key": "agreement",
+   "type": "text_document",
+   "file": "Independent cleaner agreement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "{{ORG-0038:legal_name}}",
+     "{{ORG-0038:street.street}}, {{ORG-0038:street.csz}}"
+    ],
+    "title": "INDEPENDENT CLEANER AGREEMENT",
+    "paragraphs": [
+     "This agreement is between {{ORG-0038:legal_name}} (\"Company\") and the cleaner named below (\"Cleaner\").",
+     [
+      "h",
+      "1. Services"
+     ],
+     "Cleaner will clean the client buildings on the route the Company assigns, on the schedule the Company sets.",
+     [
+      "h",
+      "2. Equipment"
+     ],
+     "Company provides vacuums, carts, chemicals and Company uniforms.",
+     [
+      "h",
+      "3. Pay"
+     ],
+     "Company pays Cleaner a weekly fee for the route. No taxes are withheld. Company issues Form 1099-NEC.",
+     [
+      "h",
+      "4. Insurance"
+     ],
+     "Cleaner is not required to carry insurance."
+    ],
+    "sign": [
+     [
+      "{{PER-0020:legal_name}}",
+      "Office Manager",
+      "01/02/2025"
+     ],
+     [
+      "{{PER-0023:legal_name}}",
+      "Cleaner",
+      "01/02/2025"
+     ]
+    ]
+   },
+   "record_type": "independent_contractor_agreement"
+  },
+  {
+   "key": "routes",
+   "type": "table_document",
+   "file": "Route schedule.pdf",
+   "content": {
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0038:legal_name}}",
+     "Nightly Route Schedule",
+     "Effective July 1, 2025. Routes assigned by the scheduler. Shift 6:00 pm to 11:00 pm, Monday to Friday"
+    ],
+    "cols": [
+     "Route",
+     "Buildings",
+     "Cleaners",
+     "Supervisor"
+    ],
+    "rows": [
+     [
+      "Route 1",
+      "Galleria office towers",
+      "{{PER-0023:legal_name}}, {{PER-0024:legal_name}}",
+      "Rosa Villarreal"
+     ],
+     [
+      "Route 2",
+      "Westchase medical offices",
+      "{{PER-0025:legal_name}}, {{PER-0026:legal_name}}",
+      "Diego Fuentes"
+     ],
+     [
+      "Route 3",
+      "Energy Corridor offices",
+      "{{PER-0027:legal_name}}, {{PER-0028:legal_name}}",
+      "Latoya Grant"
+     ],
+     [
+      "Route 4",
+      "Memorial City retail",
+      "{{PER-0029:legal_name}}, {{PER-0030:legal_name}}",
+      "Rosa Villarreal"
+     ]
+    ],
+    "widths": [
+     60,
+     170,
+     190,
+     110
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form LSCT.pdf",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0038:legal_name}}",
+    "policy": "WC-TX-5590318",
+    "period": "07/01/2025 - 07/01/2026",
+    "class_rows": [
+     [
+      "TX",
+      "9014",
+      "Janitorial Services",
+      "Supervisors",
+      "see register"
+     ],
+     [
+      "TX",
+      "8810",
+      "Clerical",
+      "Office",
+      "93,000"
+     ]
+    ],
+    "officers": [],
+    "subs": [
+     [
+      "Independent cleaners (1099)",
+      "cleaning",
+      "No",
+      "see 1099s"
+     ]
+    ],
+    "title": "Office Manager",
+    "date": "8/4/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-TX-5590318.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0048:legal_name}}",
+    "policy_number": "WC-TX-5590318",
+    "period_from": "07/01/2025",
+    "period_to": "07/01/2026",
+    "name": "{{ORG-0038:legal_name}}",
+    "fein": "{{ORG-0038:fein}}",
+    "address": "{{ORG-0038:street.street}}",
+    "city": "{{ORG-0038:street.csz}}",
+    "entity_type": "Limited liability company",
+    "states_3a": [
+     "TX"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "2,534.52",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 42 03 01",
+      "Texas Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "pir",
+   "type": "business_registration",
+   "file": "TX franchise tax PIR Lone Star Clean Team 2025.pdf",
+   "content": {
+    "state_title": "Texas Comptroller of Public Accounts",
+    "form_title": "Franchise Tax Public Information Report",
+    "control_number": "32081177439",
+    "name": "{{ORG-0038:legal_name}}",
+    "jurisdiction": "Texas",
+    "year": "2025",
+    "principal_address": "{{ORG-0038:street.street}}",
+    "principal_city": "{{ORG-0038:street.csz}}",
+    "agent_name": "{{PER-0022:legal_name}}",
+    "agent_address": "{{ORG-0038:street.street}}",
+    "agent_city": "{{ORG-0038:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0022:legal_name}}",
+      "Managing Member",
+      "{{ORG-0038:street.street}}, {{ORG-0038:street.csz}}"
+     ]
+    ],
+    "filed": "05/14/2025"
+   }
+  },
+  {
+   "key": "eml-w9",
+   "type": "email_eml",
+   "file": "W-9s for our cleaners.eml",
+   "content": {
+    "from": "{{PER-0020:legal_name}} <plowell@lonestarclean.com>",
+    "to": "Premium Audit <premiumaudit@prairieshield.com>",
+    "date": "Tue, 11 Aug 2026 15:12:44 -0500",
+    "subject": "W-9s for our cleaners",
+    "message_id": "<20260811151244.2288@lonestarclean.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Here are the W-9s for the eight cleaners we pay on 1099. Each signed one when",
+     "she started her route.",
+     "",
+     "{{PER-0020:legal_name}}",
+     "Office Manager, {{ORG-0038:legal_name}}"
+    ]
+   }
+  },
+  {
+   "key": "w9-1",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 1.pdf",
+   "content": {
+    "name": "{{PER-0023:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0023:street.street}}",
+    "city": "{{PER-0023:street.csz2}}",
+    "tin": "{{PER-0023:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0023:legal_name}}",
+    "date": "07/01/2025"
+   }
+  },
+  {
+   "key": "w9-2",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 2.pdf",
+   "content": {
+    "name": "{{PER-0024:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0024:street.street}}",
+    "city": "{{PER-0024:street.csz2}}",
+    "tin": "{{PER-0024:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0024:legal_name}}",
+    "date": "07/01/2025"
+   }
+  },
+  {
+   "key": "w9-3",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 3.pdf",
+   "content": {
+    "name": "{{PER-0025:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0025:street.street}}",
+    "city": "{{PER-0025:street.csz2}}",
+    "tin": "{{PER-0025:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0025:legal_name}}",
+    "date": "07/02/2025"
+   }
+  },
+  {
+   "key": "w9-4",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 4.pdf",
+   "content": {
+    "name": "{{PER-0026:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0026:street.street}}",
+    "city": "{{PER-0026:street.csz2}}",
+    "tin": "{{PER-0026:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0026:legal_name}}",
+    "date": "07/07/2025"
+   }
+  },
+  {
+   "key": "w9-5",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 5.pdf",
+   "content": {
+    "name": "{{PER-0027:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0027:street.street}}",
+    "city": "{{PER-0027:street.csz2}}",
+    "tin": "{{PER-0027:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0027:legal_name}}",
+    "date": "07/14/2025"
+   }
+  },
+  {
+   "key": "w9-6",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 6.pdf",
+   "content": {
+    "name": "{{PER-0028:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0028:street.street}}",
+    "city": "{{PER-0028:street.csz2}}",
+    "tin": "{{PER-0028:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0028:legal_name}}",
+    "date": "08/04/2025"
+   }
+  },
+  {
+   "key": "w9-7",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 7.pdf",
+   "content": {
+    "name": "{{PER-0029:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0029:street.street}}",
+    "city": "{{PER-0029:street.csz2}}",
+    "tin": "{{PER-0029:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0029:legal_name}}",
+    "date": "08/04/2025"
+   }
+  },
+  {
+   "key": "w9-8",
+   "type": "irs_w9",
+   "in_email": "eml-w9",
+   "attachment_name": "W9 cleaner 8.pdf",
+   "content": {
+    "name": "{{PER-0030:legal_name}}",
+    "business_name": "",
+    "tax_class": "Individual or sole proprietor",
+    "address": "{{PER-0030:street.street}}",
+    "city": "{{PER-0030:street.csz2}}",
+    "tin": "{{PER-0030:tin}}",
+    "tin_kind": "ssn",
+    "signer": "{{PER-0030:legal_name}}",
+    "date": "09/02/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report leaves the cleaners out of payroll and lists them as subcontractors without coverage",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "payees_1099"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "duplicate_document",
+   "document": "agreement",
+   "file": "cleaner agreement signed copy.pdf",
+   "treatment": "scanned",
+   "description": "The cleaner agreement arrived twice, once as a signed scan",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "payees_1099"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "numbers_as_text",
+   "document": "reg",
+   "cells": [
+    [
+     "2025-08-15",
+     "100"
+    ],
+    [
+     "2026-02-13",
+     "101"
+    ]
+   ],
+   "payload_field": "workers[*].pay_components.amount",
+   "description": "Two gross pay cells in the register are stored as text"
+  }
+ ],
+ "expected": {
+  "reason_code": "independent_contractors_treated_as_employees"
+ },
+ "narrative": "# Case W22: {{ORG-0038:names.1}}, Houston, Texas\n\nWorkers' compensation final audit, field audit. Policy WC-TX-5590318, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Texas only (NCCI).\n\n## The insured's year\n\n{{ORG-0038:names.1}} cleans offices and stores at night (9014). Three crew supervisors and two office staff are employees. Eight cleaners are paid a weekly route fee on Form 1099-NEC. The company assigns their routes and shifts, supplies vacuums, chemicals and uniforms, and does not require them to carry insurance. None has a business of their own or works for anyone else.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report leaves the cleaners out of payroll |\n| DQ2 | The cleaner agreement arrives twice |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nThe cleaners count as employees under F6, with their payments in 9014. The outcome is complete with additional premium.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates.\n",
+ "registration_doc": "pir",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "routes",
+   "header[1]"
+  ],
+  [
+   "routes",
+   "cell[0][1]"
+  ]
+ ],
+ "guide": {
+  "summary": "A night office cleaning company in Houston that pays eight cleaners a weekly route fee on Form 1099. The company assigns their routes and shifts, supplies their equipment and requires no insurance, so all eight are charged as employees.",
+  "scenario": "Lone Star Clean Team LLC cleans offices and stores at night, rated in Texas class 9014, with two office staff in 8810. Its policy with Prairie Shield ran from 1 July 2025 to 1 July 2026.\n\nThree crew supervisors and two office staff are on the payroll. Eight cleaners are paid a weekly route fee and receive Form 1099-NEC. Whether a cleaner is an employee for premium depends on how she works:\n\n| Test | What the records show |\n| --- | --- |\n| Who directs the work | The route schedule assigns each cleaner's buildings and shift, under a company supervisor |\n| Whose equipment | The company supplies vacuums, chemicals and uniforms, as the agreement says |\n| Own business | None. Each W-9 gives the tax classification of an individual |\n| Own insurance | None, and the agreement does not ask for any |\n\nThe audit charges each cleaner's payments in 9014 under F6, eight findings in all. The insured's own payroll report lists the cleaners as subcontractors without coverage and leaves them out of payroll. The outcome is additional premium.",
+  "files": {
+   "cover": "The office manager's email with the records",
+   "reg": "The payroll register, July 2025 to June 2026. Planted: two cells stored as text",
+   "ledger": "The vendor detail, with the weekly route fees",
+   "f1099": "The 1099-NEC forms issued to the eight cleaners, three to a page. Scanned",
+   "agreement": "The independent cleaner agreement",
+   "routes": "The nightly route schedule: buildings, cleaners and supervisors",
+   "selfaudit": "The insured's payroll report. Planted: the cleaners left out of payroll",
+   "agreement-copy": "The cleaner agreement again, as a signed scan. Planted duplicate",
+   "pip": "The policy information page",
+   "pir": "The Texas franchise tax public information report, naming Yolanda Villegas as managing member",
+   "eml-w9": "The office manager's email sending the cleaners' W-9s",
+   "w9-1": "Cleaner 1's W-9, attached to the email",
+   "w9-2": "Cleaner 2's W-9, attached to the email",
+   "w9-3": "Cleaner 3's W-9, attached to the email",
+   "w9-4": "Cleaner 4's W-9, attached to the email",
+   "w9-5": "Cleaner 5's W-9, attached to the email",
+   "w9-6": "Cleaner 6's W-9, attached to the email",
+   "w9-7": "Cleaner 7's W-9, attached to the email",
+   "w9-8": "Cleaner 8's W-9, attached to the email"
+  },
+  "provenance_examples": [
+   "One cleaner's evidence, as the payload holds it: her name, amount and number from the 1099, and her lack of a business from her W-9:",
+   "",
+   "```json\n{\n  \"payee_id\": \"P01\",\n  \"name\": {\n    \"status\": \"stated\",\n    \"raw\": \"ANA LUCIA PAREDES\",\n    \"value\": \"ANA LUCIA PAREDES\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        50.2,\n        149.6,\n        148.9,\n        163.7\n      ]\n    }\n  },\n  \"ssn_last4\": {\n    \"status\": \"stated\",\n    \"raw\": \"3310\",\n    \"value\": \"3310\",\n    \"confidence\": 0.97,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        215.9,\n        124.0,\n        279.1,\n        137.2\n      ]\n    }\n  },\n  \"amount\": {\n    \"status\": \"stated\",\n    \"raw\": \"$34,402.66\",\n    \"value\": 34402.66,\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        386.4,\n        142.1,\n        459.0,\n        158.0\n      ]\n    }\n  },\n  \"own_business_registration\": {\n    \"status\": \"stated\",\n    \"raw\": null,\n    \"value\": false,\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"derived\",\n      \"formula\": \"The W-9 gives the federal tax classification of an individual, not a business\",\n      \"parts\": [\n        {\n          \"document_id\": \"D019\",\n          \"raw\": \"Individual or sole proprietor\",\n          \"page\": 1,\n          \"box\": [\n            48,\n            149,\n            186.8,\n            161\n          ],\n          \"attachment\": \"W9 cleaner 1.pdf\"\n        }\n      ]\n    }\n  }\n}\n```"
+  ]
+ }
+}

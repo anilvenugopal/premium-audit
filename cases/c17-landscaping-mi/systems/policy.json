@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Great Lakes Lawn & Landscape LLC",
+    "producer": "Grand Valley Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-MI-6620183",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Great Lakes Lawn & Landscape LLC",
+            "fein": "28-6291752",
+            "address": "4180 Plainfield Avenue NE",
+            "city": "Grand Rapids, MI 49525"
+          }
+        ],
+        "states_3a": [
+          "MI"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "MI",
+            "city": "Grand Rapids"
+          }
+        ],
+        "classes": [
+          {
+            "state": "MI",
+            "class_code": "0042",
+            "basis": "payroll",
+            "estimated_exposure": "230000",
+            "rate": "3.83"
+          },
+          {
+            "state": "MI",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "46000",
+            "rate": "0.13"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "MI",
+            "experience_mod": "1.12",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

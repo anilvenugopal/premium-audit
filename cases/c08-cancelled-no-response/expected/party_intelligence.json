@@ -1,0 +1,56 @@
+{
+ "result_id": "PIR-AUD-2025-002217",
+ "case_id": "AUD-2025-002217",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2025-002217",
+  "mdm_response_id": "RSP-AUD-2025-002217",
+  "prior_flags": [],
+  "audit_result": {
+   "audit_id": "AUD-2025-002217",
+   "outcome": "non_compliant",
+   "findings": []
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-0006",
+   "type": "successor_evasion",
+   "parties": [
+    "P1",
+    "MDM-O0061",
+    "MDM-P0032"
+   ],
+   "severity": "high",
+   "recommended_action": "refer_underwriting",
+   "why": "The predecessor was cancelled on 15 July 2025, sent no audit records and was dissolved on 30 November 2025. The successor, formed 20 August 2025 at the same address under the same officer, applies for a policy from 1 January 2026",
+   "successor_chain": [
+    {
+     "party": "P1",
+     "event": "policy_cancelled",
+     "date": "2025-07-15"
+    },
+    {
+     "party": "MDM-O0061",
+     "event": "formed",
+     "date": "2025-08-20"
+    },
+    {
+     "party": "P1",
+     "event": "dissolved",
+     "date": "2025-11-30"
+    }
+   ],
+   "based_on": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": true,
+  "premium_changed": false
+ }
+}

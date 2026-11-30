@@ -1,0 +1,76 @@
+{
+  "account": {
+    "name": "Summit Roofing LLC",
+    "producer": "Hargrove Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-4410-2291",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-01",
+        "expiration_date": "2026-03-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Summit Roofing LLC",
+            "fein": "18-4551255",
+            "address": "2215 Canton Road NE, Suite 4",
+            "city": "Marietta, GA 30066"
+          }
+        ],
+        "states_3a": [
+          "GA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "GA",
+            "city": "Marietta"
+          }
+        ],
+        "classes": [
+          {
+            "state": "GA",
+            "class_code": "5551",
+            "basis": "payroll",
+            "estimated_exposure": "400000",
+            "rate": "16.33"
+          },
+          {
+            "state": "GA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "85000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "GA",
+            "experience_mod": "0.92",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "WC 00 03 08",
+            "title": "Partners, Officers and Others Exclusion Endorsement",
+            "effective_date": "2025-03-01",
+            "change_type": "other",
+            "detail": "Excluded: Daniel Kessler, Managing Member, Georgia"
+          }
+        ]
+      }
+    ]
+  }
+}

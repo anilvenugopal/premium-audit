@@ -1,0 +1,40 @@
+{
+  "name": "premium-audit-reference-pack",
+  "version": "2026.11.2",
+  "as_of": "2026-11-15",
+  "coverage_start": "2024-01-01",
+  "description": "Reference data for premium audit evaluation. Tables, columns, codes and effective date ranges follow the published structure. Figures are approximations.",
+  "provenance": {
+    "public_fact": "A fact from a public filing, order, notice, plan or manual page named in source_ref",
+    "approximation": "A figure set near published levels"
+  },
+  "effective_date_basis": {
+    "actual": "The date stated in the source",
+    "filing_cycle": "The state's filing cycle date",
+    "coverage_start": "The rule predates the pack. Dated from the start of coverage"
+  },
+  "lookup_rule": "A row applies when effective_date <= policy effective date and expiration_date is blank or >= policy effective date.",
+  "tables": [
+    "metadata/tables/jurisdictions.json",
+    "metadata/tables/class_codes.json",
+    "metadata/tables/loss_costs.json",
+    "metadata/tables/state_misc_values.json",
+    "metadata/tables/deductible_ler.json",
+    "metadata/tables/officer_limits.json",
+    "metadata/tables/payroll_rules.json",
+    "metadata/tables/subcontractor_minimums.json",
+    "metadata/tables/carrier_rating_values.json",
+    "metadata/tables/premium_discount.json",
+    "metadata/tables/premium_algorithm.json",
+    "metadata/tables/statistical_codes.json",
+    "metadata/tables/noncompliance.json",
+    "metadata/tables/audit_requirements.json",
+    "metadata/tables/retro_tax_multipliers.json",
+    "metadata/tables/code_crosswalk.json",
+    "metadata/tables/gl_classes.json",
+    "metadata/tables/gl_basis_definitions.json",
+    "metadata/tables/gl_loss_costs.json",
+    "metadata/tables/gl_carrier_rules.json"
+  ],
+  "code_lists": "metadata/code_lists"
+}

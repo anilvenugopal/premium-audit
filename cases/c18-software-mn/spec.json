@@ -1,0 +1,1664 @@
+{
+ "case": "W18",
+ "folder": "c18-software-mn",
+ "seed": 5818,
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0082:legal_name}}",
+ "policy": {
+  "number": "WC-MN-4410876",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "MN",
+  "states_3a": [
+   "MN"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.91",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "MN",
+    "class_code": "8810",
+    "amount": "3800000"
+   },
+   {
+    "state": "MN",
+    "class_code": "8742",
+    "amount": "380000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0069:legal_name}}",
+   "trade": "{{ORG-0069:names.1}}",
+   "address": "{{ORG-0069:street.street}}",
+   "city": "{{ORG-0069:street.csz}}",
+   "state": "MN",
+   "ui_account": "2817744",
+   "area_code": 612,
+   "signer": "{{PER-0054:legal_name}}",
+   "signer_title": "Chief Executive Officer",
+   "preparer": "{{PER-0055:legal_name}}",
+   "ein": "{{ORG-0069:fein}}",
+   "phone": "{{ORG-0069:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "MN",
+   "city": "Minneapolis"
+  }
+ ],
+ "state_forms": {
+  "MN": {
+   "agency": "MINNESOTA UNEMPLOYMENT INSURANCE",
+   "title": "WAGE DETAIL REPORT",
+   "taxable_wage_base": 43000,
+   "rate": 1.0
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Anika Johansson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 98000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "955-44-2414"
+  },
+  {
+   "id": "101",
+   "name": "Ben Okafor",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 104500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "958-41-1763"
+  },
+  {
+   "id": "102",
+   "name": "Chloe Larsen",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 111000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "997-41-1875"
+  },
+  {
+   "id": "103",
+   "name": "Dev Patel",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 117500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "921-48-2312"
+  },
+  {
+   "id": "104",
+   "name": "Erik Sorensen",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 124000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "948-46-9629"
+  },
+  {
+   "id": "105",
+   "name": "Fatima Yusuf",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 130500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "961-40-2787"
+  },
+  {
+   "id": "106",
+   "name": "Greg Halvorsen",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 137000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "912-44-6358"
+  },
+  {
+   "id": "107",
+   "name": "{{PER-0055:legal_name}}",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 98000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "991-46-7161"
+  },
+  {
+   "id": "108",
+   "name": "Ian Nakamura",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 104500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "954-48-6851"
+  },
+  {
+   "id": "109",
+   "name": "Jenna Lindgren",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 111000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "956-42-4672"
+  },
+  {
+   "id": "110",
+   "name": "Kyle Bergstrom",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 117500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "920-45-6802"
+  },
+  {
+   "id": "111",
+   "name": "Leah Anderson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 124000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "923-43-2485"
+  },
+  {
+   "id": "112",
+   "name": "Mohamed Abdi",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 130500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "993-41-9105"
+  },
+  {
+   "id": "113",
+   "name": "Nina Olson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 137000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "982-45-4898"
+  },
+  {
+   "id": "114",
+   "name": "Owen Carlson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 98000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "941-48-9553"
+  },
+  {
+   "id": "115",
+   "name": "Paige Hanson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 104500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "957-40-7271"
+  },
+  {
+   "id": "116",
+   "name": "Quinn Moberg",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 111000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "993-45-7748"
+  },
+  {
+   "id": "117",
+   "name": "Rita Swanson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 117500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "992-42-1912"
+  },
+  {
+   "id": "118",
+   "name": "Sean Thorson",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 124000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "961-45-2044"
+  },
+  {
+   "id": "119",
+   "name": "Tara Engstrom",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 130500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "947-49-8748"
+  },
+  {
+   "id": "120",
+   "name": "Umar Siddiqui",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 137000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "983-40-7549"
+  },
+  {
+   "id": "121",
+   "name": "Vera Lund",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 98000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "994-47-7419"
+  },
+  {
+   "id": "122",
+   "name": "Wes Dahl",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 104500,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "965-49-8249"
+  },
+  {
+   "id": "123",
+   "name": "Xin Liu",
+   "entity": "E1",
+   "dept": "PRODUCT",
+   "kind": "salary",
+   "rate": 111000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Software Engineer",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "964-46-2405"
+  },
+  {
+   "id": "200",
+   "name": "Carl Maki",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 86000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "955-48-4560"
+  },
+  {
+   "id": "201",
+   "name": "Dana Voss",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 90000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "978-45-9945"
+  },
+  {
+   "id": "202",
+   "name": "Emil Strand",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 94000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "958-45-7174"
+  },
+  {
+   "id": "203",
+   "name": "Joy Pederson",
+   "entity": "E1",
+   "dept": "SALES",
+   "kind": "salary",
+   "rate": 98000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Account Executive",
+   "hire": null,
+   "term": "2025-03-14",
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8742",
+    "audited": "8742"
+   },
+   "ssn": "922-42-2721"
+  },
+  {
+   "id": "300",
+   "name": "Lars Nygaard",
+   "entity": "E1",
+   "dept": "SUPPORT",
+   "kind": "hourly",
+   "rate": 31.0,
+   "state": "MN",
+   "location": "L1",
+   "title": "Field Hardware Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "5191",
+    "finding": "F3",
+    "rule": "Classification by duties",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Install and repair servers, terminals and network hardware at client offices"
+     },
+     {
+      "check": "clerical exception",
+      "result": "failed",
+      "note": "Work outside the office"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "948-48-9879"
+  },
+  {
+   "id": "301",
+   "name": "Tomas Rivera",
+   "entity": "E1",
+   "dept": "SUPPORT",
+   "kind": "hourly",
+   "rate": 32.0,
+   "state": "MN",
+   "location": "L1",
+   "title": "Field Hardware Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.14,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "5191",
+    "finding": "F3",
+    "rule": "Classification by duties",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Install and repair servers, terminals and network hardware at client offices"
+     },
+     {
+      "check": "clerical exception",
+      "result": "failed",
+      "note": "Work outside the office"
+     }
+    ]
+   },
+   "field": true,
+   "ssn": "913-46-1857"
+  },
+  {
+   "id": "401",
+   "name": "{{PER-0054:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 220000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Chief Executive Officer",
+   "hire": null,
+   "term": null,
+   "fed": 0.26,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "Chief Executive Officer",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "977-46-8541"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-01-02"
+ },
+ "overtime_hours": {
+  "default": 1
+ },
+ "extras": [],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-4102",
+  "operations_description": "Accounting software developer and hosting provider. All employees in the office except outside sales.",
+  "answers": {
+   "employees_off_premises": "Sales only"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0054:legal_name}}",
+    "title": "Chief Executive Officer",
+    "company": "{{ORG-0069:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [
+   {
+    "state": "MN",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "3742000.00"
+   },
+   {
+    "state": "MN",
+    "class_code": "8742",
+    "basis": "payroll",
+    "amount": "371000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "All staff 8810 except sales."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000108",
+  "engagement_id": "ENG-2026-000051",
+  "audit_type": "telephone",
+  "completed_at": "2026-02-12T00:00:00Z",
+  "records_received_date": "2026-01-29",
+  "requested_date": "2026-01-05",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-05",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Accounting software developer; hardware installation at client sites",
+ "operations_source": "jd",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Northstar WC audit 2025.pdf",
+   "lines": [
+    "From: {{PER-0055:legal_name}} <hpeterson@northstarledger.com>",
+    "Sent: Thursday, January 29, 2026 3:25 PM",
+    "To: Premium Audit",
+    "Subject: WC audit 2025",
+    "",
+    "Attached are our 2025 payroll records. We reduced staff by sixteen people in March when we ended the hosting business, so payroll is well below the estimate on the policy.",
+    "Everyone is office staff apart from sales.",
+    "{{PER-0055:legal_name}}",
+    "People Operations"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Northstar 941s 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q1",
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4"
+   ]
+  },
+  {
+   "key": "941-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Northstar 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Northstar 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Northstar 941s 2025.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Northstar 941s 2025.pdf"
+  },
+  {
+   "key": "bui",
+   "type": "bundle",
+   "file": "MN UI wage detail 2025.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q1",
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4"
+   ]
+  },
+  {
+   "key": "ui-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "MN UI wage detail 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "MN UI wage detail 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "MN UI wage detail 2025.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "MN UI wage detail 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "North Loop Payroll",
+   "client_id": "NLP-5530",
+   "from": "2025-01-01",
+   "to": "2025-12-31",
+   "file": "Northstar payroll register 2025.xlsx"
+  },
+  {
+   "key": "jd",
+   "type": "text_document",
+   "file": "Job description - Field Hardware Technician.pdf",
+   "content": {
+    "doc_type": "job_description",
+    "letterhead": [
+     "{{ORG-0069:legal_name}}",
+     "Position Description"
+    ],
+    "title": "FIELD HARDWARE TECHNICIAN",
+    "paragraphs": [
+     [
+      "h",
+      "Summary"
+     ],
+     "Installs and supports the point-of-sale terminals, receipt printers, servers and network equipment that run {{ORG-0069:names.1}} at client sites.",
+     [
+      "h",
+      "Duties"
+     ],
+     [
+      "field",
+      "field_duties",
+      "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running cable.",
+      true
+     ],
+     "- Keeps the spare parts inventory.",
+     [
+      "h",
+      "Work location"
+     ],
+     [
+      "field",
+      "work_location",
+      "Client sites, about 80 percent of time. Office for staging and repairs.",
+      "client sites"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "layoff",
+   "type": "text_document",
+   "file": "Staff reduction notice March 2025.pdf",
+   "content": {
+    "doc_type": "correspondence",
+    "letterhead": [
+     "{{ORG-0069:legal_name}}"
+    ],
+    "title": "NOTICE OF STAFF REDUCTION",
+    "paragraphs": [
+     "March 3, 2025",
+     "{{ORG-0069:names.1}} is ending its hosting business. Sixteen positions in product engineering and sales will end on March 14, 2025.",
+     "Affected employees will receive pay through March 14 and severance under the separation agreement."
+    ]
+   }
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Northstar.pdf",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0069:legal_name}}",
+    "policy": "WC-MN-4410876",
+    "period": "01/01/2025 - 01/01/2026",
+    "class_rows": [
+     [
+      "MN",
+      "8810",
+      "Clerical Office",
+      "All staff incl. hardware techs",
+      "see register"
+     ],
+     [
+      "MN",
+      "8742",
+      "Salespersons - Outside",
+      "Sales",
+      "see register"
+     ]
+    ],
+    "officers": [
+     "{{PER-0054:legal_name}} - CEO - included"
+    ],
+    "subs": [],
+    "title": "People Operations",
+    "date": "1/28/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-MN-4410876.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0082:legal_name}}",
+    "policy_number": "WC-MN-4410876",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0069:legal_name}}",
+    "fein": "{{ORG-0069:fein}}",
+    "address": "{{ORG-0069:street.street}}",
+    "city": "{{ORG-0069:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "MN"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "7,110.58",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 22 03 01",
+      "Minnesota Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-mn",
+   "type": "business_registration",
+   "file": "MN SOS annual renewal Northstar 2025.pdf",
+   "content": {
+    "state_title": "Minnesota Secretary of State, Business Services",
+    "form_title": "Annual Renewal, Business Corporation",
+    "control_number": "9W-418772",
+    "name": "{{ORG-0069:legal_name}}",
+    "jurisdiction": "Minnesota",
+    "year": "2025",
+    "principal_address": "{{ORG-0069:street.street}}",
+    "principal_city": "{{ORG-0069:street.csz}}",
+    "agent_name": "{{PER-0054:legal_name}}",
+    "agent_address": "{{ORG-0069:street.street}}",
+    "agent_city": "{{ORG-0069:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0054:legal_name}}",
+      "Chief Executive Officer",
+      "{{ORG-0069:street.street}}, {{ORG-0069:street.csz}}"
+     ]
+    ],
+    "filed": "01/22/2025"
+   }
+  },
+  {
+   "key": "tickets",
+   "type": "table_xlsx",
+   "file": "Field service tickets 2025.xlsx",
+   "record_type": "time_and_overtime_record",
+   "content": {
+    "sheet": "Tickets",
+    "doc_type": "time_and_overtime_record",
+    "header": [
+     "{{ORG-0069:legal_name}}",
+     "Field service tickets, closed",
+     "January 1, 2025 to December 31, 2025"
+    ],
+    "cols": [
+     "Ticket",
+     "Date",
+     "Client",
+     "City",
+     "Technician",
+     "Work",
+     "Hours on site"
+    ],
+    "row_fields": [
+     "ticket",
+     "date",
+     "client",
+     "city",
+     "technician",
+     "work",
+     "hours"
+    ],
+    "total_cols": [
+     6
+    ],
+    "rows": [
+     [
+      "SR-4133",
+      "01/12/2025",
+      "Client 1268",
+      "St. Paul",
+      "Tomas Rivera",
+      "Install six workstations and cabling",
+      6.0
+     ],
+     [
+      "SR-4127",
+      "01/16/2025",
+      "Client 1136",
+      "Maple Grove",
+      "Tomas Rivera",
+      "Install card readers at four lanes",
+      4.0
+     ],
+     [
+      "SR-4115",
+      "01/17/2025",
+      "Client 1253",
+      "St. Paul",
+      "Lars Nygaard",
+      "Repair receipt printer, replace print head",
+      1.5
+     ],
+     [
+      "SR-4106",
+      "01/23/2025",
+      "Client 1230",
+      "Plymouth",
+      "Lars Nygaard",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4159",
+      "02/08/2025",
+      "Client 1154",
+      "Eagan",
+      "Lars Nygaard",
+      "Repair receipt printer, replace print head",
+      1.5
+     ],
+     [
+      "SR-4141",
+      "02/09/2025",
+      "Client 1103",
+      "Plymouth",
+      "Lars Nygaard",
+      "Repair receipt printer, replace print head",
+      1.5
+     ],
+     [
+      "SR-4191",
+      "02/10/2025",
+      "Client 1139",
+      "Woodbury",
+      "Tomas Rivera",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4172",
+      "02/14/2025",
+      "Client 1113",
+      "Roseville",
+      "Tomas Rivera",
+      "Install point-of-sale terminals and receipt printers",
+      3.5
+     ],
+     [
+      "SR-4231",
+      "03/06/2025",
+      "Client 1209",
+      "Burnsville",
+      "Tomas Rivera",
+      "Repair receipt printer, replace print head",
+      1.5
+     ],
+     [
+      "SR-4197",
+      "03/11/2025",
+      "Client 1245",
+      "Woodbury",
+      "Lars Nygaard",
+      "Install six workstations and cabling",
+      6.0
+     ],
+     [
+      "SR-4215",
+      "03/23/2025",
+      "Client 1083",
+      "Maple Grove",
+      "Lars Nygaard",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4237",
+      "03/24/2025",
+      "Client 1104",
+      "Woodbury",
+      "Tomas Rivera",
+      "Install card readers at four lanes",
+      4.0
+     ],
+     [
+      "SR-4268",
+      "04/06/2025",
+      "Client 1245",
+      "St. Paul",
+      "Lars Nygaard",
+      "Replace failed server power supply",
+      2.0
+     ],
+     [
+      "SR-4273",
+      "04/09/2025",
+      "Client 1048",
+      "Burnsville",
+      "Tomas Rivera",
+      "Install card readers at four lanes",
+      4.0
+     ],
+     [
+      "SR-4250",
+      "04/27/2025",
+      "Client 1279",
+      "Minnetonka",
+      "Lars Nygaard",
+      "Install six workstations and cabling",
+      6.0
+     ],
+     [
+      "SR-4282",
+      "04/27/2025",
+      "Client 1202",
+      "Woodbury",
+      "Tomas Rivera",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4304",
+      "05/07/2025",
+      "Client 1198",
+      "Roseville",
+      "Lars Nygaard",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4328",
+      "05/12/2025",
+      "Client 1155",
+      "St. Paul",
+      "Tomas Rivera",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4315",
+      "05/24/2025",
+      "Client 1204",
+      "Plymouth",
+      "Tomas Rivera",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4289",
+      "05/26/2025",
+      "Client 1045",
+      "Minnetonka",
+      "Lars Nygaard",
+      "Install point-of-sale terminals and receipt printers",
+      3.5
+     ],
+     [
+      "SR-4347",
+      "06/02/2025",
+      "Client 1264",
+      "Burnsville",
+      "Lars Nygaard",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4353",
+      "06/02/2025",
+      "Client 1132",
+      "Roseville",
+      "Tomas Rivera",
+      "Install card readers at four lanes",
+      4.0
+     ],
+     [
+      "SR-4331",
+      "06/20/2025",
+      "Client 1217",
+      "St. Paul",
+      "Lars Nygaard",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4371",
+      "06/21/2025",
+      "Client 1286",
+      "Minnetonka",
+      "Tomas Rivera",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4403",
+      "07/07/2025",
+      "Client 1294",
+      "Maple Grove",
+      "Tomas Rivera",
+      "Install six workstations and cabling",
+      6.0
+     ],
+     [
+      "SR-4378",
+      "07/09/2025",
+      "Client 1089",
+      "St. Paul",
+      "Lars Nygaard",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4390",
+      "07/17/2025",
+      "Client 1030",
+      "Bloomington",
+      "Lars Nygaard",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4398",
+      "07/18/2025",
+      "Client 1078",
+      "Maple Grove",
+      "Tomas Rivera",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4428",
+      "08/04/2025",
+      "Client 1137",
+      "Plymouth",
+      "Lars Nygaard",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4415",
+      "08/05/2025",
+      "Client 1192",
+      "Bloomington",
+      "Lars Nygaard",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4443",
+      "08/24/2025",
+      "Client 1209",
+      "Burnsville",
+      "Tomas Rivera",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4462",
+      "08/24/2025",
+      "Client 1006",
+      "Eagan",
+      "Tomas Rivera",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4471",
+      "09/08/2025",
+      "Client 1146",
+      "St. Paul",
+      "Lars Nygaard",
+      "Install six workstations and cabling",
+      6.0
+     ],
+     [
+      "SR-4466",
+      "09/20/2025",
+      "Client 1132",
+      "Roseville",
+      "Lars Nygaard",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4491",
+      "09/23/2025",
+      "Client 1134",
+      "Burnsville",
+      "Tomas Rivera",
+      "Replace failed server power supply",
+      2.0
+     ],
+     [
+      "SR-4478",
+      "09/24/2025",
+      "Client 1225",
+      "Bloomington",
+      "Tomas Rivera",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4537",
+      "10/13/2025",
+      "Client 1276",
+      "Minnetonka",
+      "Tomas Rivera",
+      "Replace failed server power supply",
+      2.0
+     ],
+     [
+      "SR-4510",
+      "10/20/2025",
+      "Client 1046",
+      "Maple Grove",
+      "Lars Nygaard",
+      "Install card readers at four lanes",
+      4.0
+     ],
+     [
+      "SR-4552",
+      "10/23/2025",
+      "Client 1158",
+      "Minnetonka",
+      "Tomas Rivera",
+      "Upgrade server memory and storage",
+      3.0
+     ],
+     [
+      "SR-4527",
+      "10/26/2025",
+      "Client 1162",
+      "St. Paul",
+      "Lars Nygaard",
+      "Replace failed server power supply",
+      2.0
+     ],
+     [
+      "SR-4600",
+      "11/02/2025",
+      "Client 1067",
+      "Maple Grove",
+      "Tomas Rivera",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4587",
+      "11/08/2025",
+      "Client 1127",
+      "Burnsville",
+      "Tomas Rivera",
+      "Install point-of-sale terminals and receipt printers",
+      3.5
+     ],
+     [
+      "SR-4576",
+      "11/14/2025",
+      "Client 1187",
+      "Bloomington",
+      "Lars Nygaard",
+      "Install point-of-sale terminals and receipt printers",
+      3.5
+     ],
+     [
+      "SR-4571",
+      "11/22/2025",
+      "Client 1098",
+      "Maple Grove",
+      "Lars Nygaard",
+      "Install point-of-sale terminals and receipt printers",
+      3.5
+     ],
+     [
+      "SR-4611",
+      "12/02/2025",
+      "Client 1270",
+      "Roseville",
+      "Lars Nygaard",
+      "Install card readers at four lanes",
+      4.0
+     ],
+     [
+      "SR-4652",
+      "12/03/2025",
+      "Client 1233",
+      "Eagan",
+      "Tomas Rivera",
+      "Swap failed terminal under warranty",
+      1.0
+     ],
+     [
+      "SR-4622",
+      "12/15/2025",
+      "Client 1071",
+      "Minnetonka",
+      "Lars Nygaard",
+      "Install back-office server and network switch",
+      5.0
+     ],
+     [
+      "SR-4633",
+      "12/17/2025",
+      "Client 1032",
+      "Burnsville",
+      "Tomas Rivera",
+      "Repair receipt printer, replace print head",
+      1.5
+     ]
+    ],
+    "params": [
+     [
+      "Report",
+      "Field service tickets"
+     ],
+     [
+      "Company",
+      "{{ORG-0069:legal_name}}"
+     ],
+     [
+      "Period",
+      "Calendar 2025"
+     ],
+     [
+      "Status",
+      "Closed"
+     ],
+     [
+      "Team",
+      "Field hardware"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report places the two field hardware technicians in 8810. Their job description puts most of their time at client sites",
+   "resolution": "used_independent_source",
+   "affects_premium": true,
+   "payload_fields": [
+    "workers[300].class_assignments",
+    "workers[301].class_assignments"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 12,
+   "kind": "conflicting",
+   "description": "The prior audit placed all staff except sales in 8810",
+   "resolution": "no_effect",
+   "payload_fields": [
+    "prior_audit"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "total_not_footing",
+   "document": "reg",
+   "quarter": "2025-Q4",
+   "delta": 900,
+   "payload_field": "sources.payroll[payroll_register E1 2025-Q4]",
+   "description": "The fourth quarter total in the register is 900.00 higher than its check date totals",
+   "affects_premium": true
+  }
+ ],
+ "expected": {
+  "reason_code": "payroll_reduction_and_reclassification"
+ },
+ "narrative": "# Case W18: {{ORG-0069:names.1}} Software, Minneapolis, Minnesota\n\nWorkers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Minnesota only (MWCIA).\n\n## The insured's year\n\n{{ORG-0069:names.1}} develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places the technicians in 8810 |\n| DQ2 | The prior audit placed them in 8810 too |\n| DQ3 | One quarter total in the register is 900.00 too high |\n\n## Expected results\n\nF1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "sos-mn",
+ "operations_evidence": [
+  [
+   "jd",
+   "para[0]"
+  ],
+  [
+   "jd",
+   "para[0]+1"
+  ],
+  [
+   "tickets",
+   "row[SR-4133].work"
+  ]
+ ],
+ "guide": {
+  "summary": "An accounting software developer in Minneapolis that cut sixteen positions in March 2025, so its payroll fell well below the estimate. Its two field hardware technicians install equipment at client sites and belong in an installation class, not the clerical one. The outcome is a return premium.",
+  "scenario": "Northstar Ledger Software, Inc. develops accounting software. Its policy with Prairie Shield ran from 1 January 2025 to 1 January 2026, with staff in the clerical class 8810 and outside sales in 8742.\n\nIn March 2025 the company closed its hosting business and cut sixteen positions, fourteen in engineering and two in sales. The staff reduction notice records it. Clerical and sales payroll fell well below the estimates, and the audit raises F1 downward for both.\n\nTwo field hardware technicians, Lars Nygaard and Tomas Rivera, install and repair point-of-sale terminals, receipt printers and servers at client sites. Their job description says so, and the service tickets show 48 site visits through the year, each with the work done and the hours on site. Work installing equipment at client premises is not clerical. The audit moves both to 5191, raising F3 upward. The insured's payroll report and the prior audit kept them in 8810.\n\nThe net effect is a return premium.",
+  "files": {
+   "cover": "The office manager's email with the records",
+   "reg": "The 2025 payroll register. Planted: the fourth quarter total 900.00 high",
+   "jd": "The job description for the field hardware technicians",
+   "layoff": "The staff reduction notice of March 2025",
+   "selfaudit": "The insured's payroll report. Planted: the technicians in 8810",
+   "pip": "The policy information page",
+   "sos-mn": "The Minnesota annual renewal, naming Ingrid Solberg as chief executive officer",
+   "tickets": "Field service tickets for 2025: 48 visits to client sites by the two technicians"
+  },
+  "provenance_examples": [
+   "Two values show W18's evidence.",
+   "",
+   "One technician's reclassification, with its premium change computed with and without it:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F3-300\",\n  \"finding_id\": \"F3\",\n  \"status\": \"confirmed\",\n  \"state\": \"MN\",\n  \"class_code\": \"5191\",\n  \"exposure_change\": 63674.0,\n  \"premium_change\": 747.46\n}\n```",
+   "",
+   "The first service ticket, each cell labelled where it sits:",
+   "",
+   "```json\n[\n  {\n    \"field\": \"row[SR-4133].ticket\",\n    \"raw\": \"SR-4133\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"A6\"\n  },\n  {\n    \"field\": \"row[SR-4133].date\",\n    \"raw\": \"01/12/2025\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"B6\"\n  },\n  {\n    \"field\": \"row[SR-4133].client\",\n    \"raw\": \"Client 1268\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"C6\"\n  },\n  {\n    \"field\": \"row[SR-4133].city\",\n    \"raw\": \"St. Paul\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"D6\"\n  },\n  {\n    \"field\": \"row[SR-4133].technician\",\n    \"raw\": \"Tomas Rivera\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"E6\"\n  },\n  {\n    \"field\": \"row[SR-4133].work\",\n    \"raw\": \"Install six workstations and cabling\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"F6\"\n  },\n  {\n    \"field\": \"row[SR-4133].hours\",\n    \"raw\": \"6.0\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"G6\"\n  }\n]\n```"
+  ]
+ }
+}

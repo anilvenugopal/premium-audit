@@ -1,0 +1,914 @@
+{
+ "case": "W23",
+ "folder": "c23-warehouse-peo-arizona",
+ "seed": 6323,
+ "carrier": "{{ORG-0057:legal_name}}",
+ "producer": "{{ORG-0056:legal_name}}",
+ "policy": {
+  "number": "WC-AZ-6640215",
+  "effective": "2025-01-01",
+  "expiration": "2026-01-01",
+  "primary_state": "AZ",
+  "states_3a": [
+   "AZ"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.00",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "AZ",
+    "class_code": "8292",
+    "amount": "360000"
+   },
+   {
+    "state": "AZ",
+    "class_code": "8810",
+    "amount": "100000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0053:legal_name}}",
+   "trade": "{{ORG-0053:names.1}}",
+   "address": "{{ORG-0053:street.street}}",
+   "city": "{{ORG-0053:street.csz}}",
+   "state": "AZ",
+   "ui_account": "2288104-7",
+   "area_code": 602,
+   "signer": "{{PER-0038:legal_name}}",
+   "signer_title": "Office Manager",
+   "preparer": "{{PER-0038:legal_name}}",
+   "ein": "{{ORG-0053:fein}}",
+   "phone": "{{ORG-0053:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "AZ",
+   "city": "Phoenix"
+  }
+ ],
+ "state_forms": {
+  "AZ": {
+   "agency": "ARIZONA DEPARTMENT OF ECONOMIC SECURITY",
+   "title": "UNEMPLOYMENT TAX AND WAGE REPORT",
+   "taxable_wage_base": 8000,
+   "rate": 2.0
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Ramon Ybarra",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 19.5,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "982-49-7659"
+  },
+  {
+   "id": "101",
+   "name": "{{PER-0040:legal_name}}",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "981-45-2284"
+  },
+  {
+   "id": "102",
+   "name": "Luis Navarro",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "919-45-3135"
+  },
+  {
+   "id": "103",
+   "name": "Kyle Denton",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "930-45-1988"
+  },
+  {
+   "id": "104",
+   "name": "Maria Esquivel",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "920-49-2059"
+  },
+  {
+   "id": "105",
+   "name": "Andre Collins",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 17.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "910-46-9940"
+  },
+  {
+   "id": "106",
+   "name": "Jesse Molina",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "995-43-8426"
+  },
+  {
+   "id": "107",
+   "name": "Brandon Wyatt",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "924-45-2462"
+  },
+  {
+   "id": "108",
+   "name": "Sofia Arce",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "939-46-9824"
+  },
+  {
+   "id": "109",
+   "name": "Ty Holcomb",
+   "entity": "E1",
+   "dept": "WAREHOUSE",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Warehouse Associate",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8292",
+    "audited": "8292"
+   },
+   "field": true,
+   "ssn": "935-48-4353"
+  },
+  {
+   "id": "200",
+   "name": "{{PER-0038:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 56000,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "966-49-2406"
+  },
+  {
+   "id": "201",
+   "name": "Will Brennan",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 44000,
+   "state": "AZ",
+   "location": "L1",
+   "title": "Inventory Clerk",
+   "hire": null,
+   "term": "2025-03-28",
+   "fed": 0.08,
+   "k401": 0,
+   "state_rate": 0.025,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "931-47-6348"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2025-03-28"
+ },
+ "overtime_hours": {
+  "default": 2
+ },
+ "extras": [],
+ "leased_labor": [
+  {
+   "id": "L01",
+   "firm": "{{ORG-0054:legal_name}}",
+   "state": "AZ",
+   "class_code": "8292",
+   "pay_to_bill_ratio": "0.86",
+   "covered_through": null,
+   "alternate_employer": false,
+   "invoices": [
+    {
+     "invoice": "SHR-58052",
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-30",
+     "amount": 46355.03,
+     "wages": 39865.33
+    },
+    {
+     "invoice": "SHR-58065",
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-31",
+     "amount": 41428.13,
+     "wages": 35628.19
+    },
+    {
+     "invoice": "SHR-58078",
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-30",
+     "amount": 48149.01,
+     "wages": 41408.15
+    },
+    {
+     "invoice": "SHR-58091",
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-31",
+     "amount": 45974.23,
+     "wages": 39537.84
+    },
+    {
+     "invoice": "SHR-58104",
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-31",
+     "amount": 41175.61,
+     "wages": 35411.02
+    },
+    {
+     "invoice": "SHR-58117",
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-30",
+     "amount": 46137.54,
+     "wages": 39678.28
+    },
+    {
+     "invoice": "SHR-58130",
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-31",
+     "amount": 43973.77,
+     "wages": 37817.44
+    },
+    {
+     "invoice": "SHR-58143",
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-30",
+     "amount": 45753.26,
+     "wages": 39347.8
+    },
+    {
+     "invoice": "SHR-58156",
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-31",
+     "amount": 43088.81,
+     "wages": 37056.38
+    }
+   ],
+   "invoice_doc": "stmt",
+   "certificate_doc": null,
+   "checks": [
+    {
+     "check": "certificate from the professional employer organization naming the client",
+     "result": "failed",
+     "note": "None among records received"
+    },
+    {
+     "check": "client company or alternate employer endorsement",
+     "result": "failed",
+     "note": "None among records received"
+    },
+    {
+     "check": "wages portion of invoices",
+     "result": "passed",
+     "note": "Gross wages shown on each invoice, 86 percent of the total"
+    }
+   ],
+   "statement_doc": "stmt"
+  }
+ ],
+ "claims": [],
+ "underwriting": {
+  "submission_id": "SUB-2024-4719",
+  "operations_description": "Third-party warehousing and order fulfillment. Own employees.",
+  "answers": {
+   "uses_peo": "No"
+  },
+  "officers": [
+   {
+    "name": "{{PER-0039:legal_name}}",
+    "title": "Managing Member",
+    "company": "{{ORG-0053:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-01-01",
+  "period_end": "2025-01-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000190",
+  "engagement_id": "ENG-2026-000094",
+  "audit_type": "field",
+  "completed_at": "2026-02-25T00:00:00Z",
+  "records_received_date": "2026-02-10",
+  "requested_date": "2026-01-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "certificate_of_insurance",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-01-06",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Third-party warehousing and order fulfillment",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "selfaudit",
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Desert Sun audit records.pdf",
+   "lines": [
+    "From: {{PER-0038:legal_name}} <janet@desertsunlogistics.com>",
+    "Sent: Tuesday, February 10, 2026 4:10 PM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are our payroll records for January to March 2025. From April 1 all our staff moved to Saguaro HR Partners, our PEO, and their invoices are attached. Saguaro covers workers comp for the employees.",
+    "{{PER-0038:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "941-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "file": "941 Q1 2025 Desert Sun.pdf",
+   "treatment": "scanned"
+  },
+  {
+   "key": "ui-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "file": "AZ DES report Q1 2025.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Valley Sun Payroll",
+   "client_id": "VSP-0927",
+   "from": "2025-01-01",
+   "to": "2025-03-31",
+   "file": "Desert Sun payroll register Jan-Mar 2025.xlsx"
+  },
+  {
+   "key": "csa",
+   "type": "text_document",
+   "file": "Saguaro client service agreement.pdf",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "{{ORG-0054:legal_name}}",
+     "2 North Central Avenue, Suite 1500, Phoenix, AZ 85004"
+    ],
+    "title": "CLIENT SERVICE AGREEMENT",
+    "paragraphs": [
+     "This agreement between {{ORG-0054:legal_name}} (\"Saguaro\") and {{ORG-0053:legal_name}} (\"Client\") takes effect April 1, 2025.",
+     [
+      "h",
+      "1. Co-employment"
+     ],
+     "Saguaro will be the employer of record for payroll, tax and benefits purposes for worksite employees. Client directs their daily work.",
+     [
+      "h",
+      "2. Workers compensation"
+     ],
+     "Saguaro will provide workers compensation coverage for worksite employees under its master policy, subject to underwriting acceptance of Client.",
+     [
+      "h",
+      "3. Fees"
+     ],
+     "Client pays Saguaro the gross wages of worksite employees, employer taxes and an administrative fee each month."
+    ],
+    "sign": [
+     [
+      "{{PER-0038:legal_name}}",
+      "Office Manager",
+      "03/24/2025"
+     ],
+     [
+      "{{PER-0079:legal_name}}",
+      "Vice President, Sales",
+      "03/24/2025"
+     ]
+    ]
+   },
+   "record_type": "staffing_invoice"
+  },
+  {
+   "key": "stmt",
+   "type": "table_document",
+   "file": "Saguaro invoices Apr-Dec 2025.pdf",
+   "treatment": "scanned",
+   "content": {
+    "doc_type": "subcontractor_invoice",
+    "header": [
+     "{{ORG-0054:legal_name}}",
+     "Client Invoice Summary",
+     "Client: {{ORG-0053:legal_name}}     Client No. 40717",
+     "April through December 2025"
+    ],
+    "cols": [
+     "Invoice",
+     "Period",
+     ">Gross wages",
+     ">Taxes and fees",
+     ">Total"
+    ],
+    "rows": [
+     [
+      "SHR-58052",
+      "04/01/2025 - 04/30/2025",
+      "39,865.33",
+      "6,489.70",
+      "46,355.03"
+     ],
+     [
+      "SHR-58065",
+      "05/01/2025 - 05/31/2025",
+      "35,628.19",
+      "5,799.94",
+      "41,428.13"
+     ],
+     [
+      "SHR-58078",
+      "06/01/2025 - 06/30/2025",
+      "41,408.15",
+      "6,740.86",
+      "48,149.01"
+     ],
+     [
+      "SHR-58091",
+      "07/01/2025 - 07/31/2025",
+      "39,537.84",
+      "6,436.39",
+      "45,974.23"
+     ],
+     [
+      "SHR-58104",
+      "08/01/2025 - 08/31/2025",
+      "35,411.02",
+      "5,764.59",
+      "41,175.61"
+     ],
+     [
+      "SHR-58117",
+      "09/01/2025 - 09/30/2025",
+      "39,678.28",
+      "6,459.26",
+      "46,137.54"
+     ],
+     [
+      "SHR-58130",
+      "10/01/2025 - 10/31/2025",
+      "37,817.44",
+      "6,156.33",
+      "43,973.77"
+     ],
+     [
+      "SHR-58143",
+      "11/01/2025 - 11/30/2025",
+      "39,347.80",
+      "6,405.46",
+      "45,753.26"
+     ],
+     [
+      "SHR-58156",
+      "12/01/2025 - 12/31/2025",
+      "37,056.38",
+      "6,032.43",
+      "43,088.81"
+     ],
+     [
+      "**Total",
+      "",
+      "345,750.43",
+      "",
+      "402,035.39"
+     ]
+    ],
+    "widths": [
+     80,
+     150,
+     100,
+     100,
+     100
+    ],
+    "font": 9,
+    "row_h": 16,
+    "row_fields": [
+     "invoice",
+     "period",
+     "wages",
+     "taxes",
+     "amount"
+    ]
+   },
+   "record_type": "staffing_invoice"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Desert Sun.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0057:mailing.street}}, Sacramento CA 95860",
+    "insured": "{{ORG-0053:legal_name}}",
+    "policy": "WC-AZ-6640215",
+    "period": "01/01/2025 - 01/01/2026",
+    "class_rows": [
+     [
+      "AZ",
+      "8292",
+      "Warehouse",
+      "Jan-Mar only, then PEO",
+      "see register"
+     ],
+     [
+      "AZ",
+      "8810",
+      "Clerical",
+      "Jan-Mar only, then PEO",
+      "see register"
+     ]
+    ],
+    "officers": [],
+    "subs": [
+     [
+      "Saguaro HR Partners (PEO)",
+      "all staff from 4/1",
+      "Yes",
+      "see invoices"
+     ]
+    ],
+    "title": "Office Manager",
+    "date": "2/9/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-AZ-6640215.pdf",
+   "content": {
+    "carrier": "{{ORG-0057:legal_name}}",
+    "producer": "{{ORG-0056:legal_name}}",
+    "policy_number": "WC-AZ-6640215",
+    "period_from": "01/01/2025",
+    "period_to": "01/01/2026",
+    "name": "{{ORG-0053:legal_name}}",
+    "fein": "{{ORG-0053:fein}}",
+    "address": "{{ORG-0053:street.street}}",
+    "city": "{{ORG-0053:street.csz}}",
+    "entity_type": "Limited liability company",
+    "states_3a": [
+     "AZ"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "10,919.84",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 02 03 01",
+      "Arizona Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "acc",
+   "type": "business_registration",
+   "file": "ACC entity information Desert Sun Logistics.pdf",
+   "content": {
+    "state_title": "Arizona Corporation Commission, Corporations Division",
+    "form_title": "Entity Information, Domestic Limited Liability Company",
+    "control_number": "L21884530",
+    "name": "{{ORG-0053:legal_name}}",
+    "jurisdiction": "Arizona",
+    "year": "2019",
+    "year_label": "Year formed",
+    "status": "Active",
+    "character": "Third-party warehousing and order fulfillment",
+    "printed": "02/12/2026",
+    "principal_address": "{{ORG-0053:street.street}}",
+    "principal_city": "{{ORG-0053:street.csz}}",
+    "agent_name": "{{PER-0039:legal_name}}",
+    "agent_address": "{{ORG-0053:street.street}}",
+    "agent_city": "{{ORG-0053:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0039:legal_name}}",
+      "Managing Member",
+      "{{ORG-0053:street.street}}, {{ORG-0053:street.csz}}"
+     ]
+    ],
+    "filed": "06/03/2019"
+   }
+  },
+  {
+   "key": "eml-peo",
+   "type": "email_eml",
+   "file": "RE Workers comp coverage for Desert Sun.eml",
+   "content": {
+    "from": "{{PER-0078:legal_name}} <jpemberton@saguarohr.com>",
+    "to": "Premium Audit <premiumaudit@pacificcrest.com>",
+    "date": "Wed, 18 Feb 2026 10:51:20 -0700",
+    "subject": "RE: Workers comp coverage for Desert Sun",
+    "message_id": "<20260218105120.7741@saguarohr.com>",
+    "doc_type": "correspondence",
+    "body": [
+     "Hello,",
+     "",
+     "Desert Sun Logistics was submitted to the carrier under our master workers",
+     "compensation policy when they joined us on April 1, 2025. We have not yet received",
+     "the carrier's acceptance of the client, so I cannot send a certificate or a client",
+     "endorsement today. I will send them as soon as we have them.",
+     "",
+     "{{PER-0078:legal_name}}",
+     "Client Services, {{ORG-0054:legal_name}}",
+     "{{ORG-0054:street.street}}, {{ORG-0054:street.csz}}"
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "declare",
+   "document": "csa",
+   "rule": 1,
+   "kind": "missing",
+   "description": "No certificate or client endorsement shows that the professional employer organization covered the worksite employees from April 1, 2025",
+   "resolution": "requested_record",
+   "record_type": "certificate_of_insurance",
+   "affects_premium": true,
+   "payload_fields": [
+    "leased_labor"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "declare",
+   "document": "selfaudit",
+   "rule": 13,
+   "kind": "conflicting",
+   "description": "The payroll report states the professional employer organization covered all staff from April 1. The agreement makes coverage subject to underwriting acceptance",
+   "resolution": "sent_for_review",
+   "affects_premium": true,
+   "payload_fields": [
+    "leased_labor"
+   ]
+  },
+  {
+   "id": "DQ3",
+   "op": "duplicate_document",
+   "document": "941-Q1",
+   "file": "IMG_8841.jpg",
+   "treatment": "phone_photo",
+   "description": "The first quarter 941 arrived twice, once as a phone photo",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "peo_coverage_unproven"
+ },
+ "narrative": "# Case W23: {{ORG-0053:names.1}}, Phoenix, Arizona\n\nWorkers' compensation final audit, field audit. Policy WC-AZ-6640215, 1 January 2025 to 1 January 2026, written by {{ORG-0057:legal_name}}. Arizona only (NCCI).\n\n## The insured's year\n\n{{ORG-0053:names.1}} runs a fulfillment warehouse (8292) with an office (8810). Its own payroll runs to the end of March 2025. From 1 April all staff were co-employed through Saguaro HR Partners, a professional employer organization, which invoices the wages, taxes and a fee each month. The client service agreement says Saguaro provides workers compensation under its master policy, subject to underwriting acceptance of the client. No certificate or client endorsement among the records shows that it did.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | No proof that the professional employer organization covered the workers |\n| DQ2 | The insured's payroll report treats them as covered |\n| DQ3 | The first quarter 941 arrives twice, once as a phone photo |\n\n## Expected results\n\nPayroll for January to March is rated, with F1 by class against the full-year estimates. The wages on the April to December invoices are held under F9 for review, with a request for proof of coverage. The outcome is complete, auditor review needed.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": "acc",
+ "operations_evidence": [
+  [
+   "acc",
+   "business_character"
+  ],
+  [
+   "cover",
+   "para[5]"
+  ]
+ ],
+ "other_parties": [
+  {
+   "ref": "OP-S1",
+   "role": "other",
+   "related_to": "L01",
+   "name": "{{PER-0079:legal_name}}",
+   "name_at": [
+    "csa",
+    "signature[1]"
+   ],
+   "title": "Vice President, Sales",
+   "title_at": [
+    "csa",
+    "signature[1]"
+   ]
+  }
+ ],
+ "guide": {
+  "summary": "A Phoenix fulfillment warehouse that moved all its staff to a professional employer organization on 1 April 2025. The organization was to cover them under its master workers' compensation policy, but no certificate or client endorsement shows that it did, so the wages it invoiced are held for an auditor.",
+  "scenario": "Desert Sun Logistics LLC runs a fulfillment warehouse in Phoenix, rated in 8292 with an office in 8810. Its policy with Pacific Crest ran from 1 January 2025 to 1 January 2026.\n\n| Period | Employer of record | Workers' compensation | In the audit |\n| --- | --- | --- | --- |\n| January to March 2025 | Desert Sun, on its own payroll | Desert Sun's policy | Rated, with F1 by class against the full-year estimates |\n| April to December 2025 | Saguaro HR Partners, under a client service agreement | Saguaro's master policy, if the carrier accepted the client. No certificate or client endorsement shows it did | The invoiced wages are held under F9, with a request for proof of coverage |\n\nThe client service agreement makes Saguaro the employer of record and promises coverage under its master policy, subject to the carrier's acceptance of the client. Saguaro's account representative writes that Desert Sun was submitted and that the acceptance has not arrived. The insured's own payroll report treats all staff as covered from April.\n\nThe audit rates the first quarter and holds the rest. Because the estimates were for the full year, the outcome shows a large return of premium on the rated part, and the review decides the held wages.",
+  "files": {
+   "cover": "The office manager's email with the records",
+   "941-Q1": "Form 941, first quarter 2025. Scanned",
+   "ui-Q1": "Arizona DES wage report, first quarter 2025",
+   "reg": "The payroll register, January to March 2025",
+   "csa": "The client service agreement with Saguaro HR Partners",
+   "stmt": "Saguaro's invoice summary, April to December 2025. Scanned",
+   "selfaudit": "The insured's payroll report. Planted: staff treated as covered from April. Scanned",
+   "pip": "The policy information page",
+   "acc": "Arizona's record for Desert Sun: active, warehousing and fulfillment, Victor Arellano as managing member",
+   "eml-peo": "Saguaro's account representative on the coverage still pending"
+  },
+  "provenance_examples": [
+   "The held finding, and one invoice as the payload carries it.",
+   "",
+   "The held finding for the invoiced wages:",
+   "",
+   "```json\n{\n  \"instance_id\": \"F9-L01\",\n  \"finding_id\": \"F9\",\n  \"status\": \"indeterminate\",\n  \"exposure_change\": 345750.44,\n  \"missing_signals\": [\n    {\n      \"field\": \"leased_labor[L01].coverage\",\n      \"who_supplies\": \"insured\"\n    }\n  ]\n}\n```",
+   "",
+   "The first invoice, its period and amount read from the statement row:",
+   "",
+   "```json\n{\n  \"invoice_ref\": {\n    \"status\": \"stated\",\n    \"raw\": \"SHR-58052\",\n    \"value\": \"SHR-58052\",\n    \"confidence\": 0.98,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D006\",\n      \"page\": 1,\n      \"box\": [\n        38.2,\n        90.0,\n        85.2,\n        101.3\n      ]\n    }\n  },\n  \"period_start\": {\n    \"status\": \"stated\",\n    \"raw\": \"04/01/2025 - 04/30/2025\",\n    \"value\": \"2025-04-01\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D006\",\n      \"page\": 1,\n      \"box\": [\n        118.2,\n        90.6,\n        215.9,\n        102.3\n      ]\n    }\n  },\n  \"period_end\": {\n    \"status\": \"stated\",\n    \"raw\": \"04/01/2025 - 04/30/2025\",\n    \"value\": \"2025-04-30\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D006\",\n      \"page\": 1,\n      \"box\": [\n        118.2,\n        90.6,\n        215.9,\n        102.3\n      ]\n    }\n  },\n  \"amount\": {\n    \"status\": \"stated\",\n    \"raw\": \"46,355.03\",\n    \"value\": 46355.03,\n    \"confidence\": 0.98,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D006\",\n      \"page\": 1,\n      \"box\": [\n        524.4,\n        93.6,\n        564.3,\n        104.9\n      ]\n    }\n  },\n  \"firm_covers_workers\": {\n    \"status\": \"not_stated\",\n    \"raw\": null,\n    \"value\": null,\n    \"confidence\": null,\n    \"source\": null\n  }\n}\n```"
+  ]
+ }
+}

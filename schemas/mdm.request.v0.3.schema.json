@@ -1,0 +1,424 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "mdm.request.v0.3",
+ "title": "MDM request, version 0.3",
+ "description": "One request per audit or application: the parties the records name, their officers, the links the records declare, and the known match for each party matched before. Identity only: patterns and actions belong to party intelligence.",
+ "type": "object",
+ "properties": {
+  "request_id": {
+   "type": "string"
+  },
+  "case_id": {
+   "type": "string"
+  },
+  "trigger": {
+   "enum": [
+    "audit",
+    "new_business",
+    "renewal"
+   ]
+  },
+  "format_version": {
+   "const": "0.3"
+  },
+  "line": {
+   "enum": [
+    "WC",
+    "GL"
+   ]
+  },
+  "policy_period": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "from",
+    "to"
+   ]
+  },
+  "states": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "parties": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "party_id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "organization",
+       "person"
+      ]
+     },
+     "roles": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "named_insured",
+        "co_insured",
+        "employer_in_records",
+        "subcontractor",
+        "certificate_insured",
+        "payee_1099",
+        "leased_labor_provider",
+        "landlord",
+        "guarantor",
+        "parent_company",
+        "registered_agent",
+        "subcontractor_officer",
+        "gc_principal",
+        "other"
+       ]
+      }
+     },
+     "names": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "legal",
+          "trade",
+          "as_printed"
+         ]
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "type",
+        "evidence"
+       ]
+      }
+     },
+     "fein": {
+      "type": "string",
+      "pattern": "^\\d{2}-\\d{7}$"
+     },
+     "ssn_last4": {
+      "type": "string",
+      "pattern": "^\\d{4}$"
+     },
+     "addresses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "street": {
+         "type": "string"
+        },
+        "city": {
+         "type": "string"
+        },
+        "state": {
+         "type": "string"
+        },
+        "zip": {
+         "type": "string"
+        },
+        "use": {
+         "enum": [
+          "street",
+          "mailing",
+          "location"
+         ]
+        },
+        "evidence": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "street",
+        "city",
+        "state",
+        "use",
+        "evidence"
+       ]
+      }
+     },
+     "officers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "addresses": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "street": {
+            "type": "string"
+           },
+           "city": {
+            "type": "string"
+           },
+           "state": {
+            "type": "string"
+           },
+           "zip": {
+            "type": "string"
+           },
+           "use": {
+            "enum": [
+             "street",
+             "mailing",
+             "location"
+            ]
+           },
+           "evidence": {
+            "type": "string"
+           }
+          },
+          "additionalProperties": false,
+          "required": [
+           "street",
+           "city",
+           "state",
+           "use",
+           "evidence"
+          ]
+         }
+        },
+        "known_match": {
+         "type": "object",
+         "properties": {
+          "mdm_party_id": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "matched_on": {
+           "type": "string",
+           "format": "date"
+          },
+          "matched_by": {
+           "enum": [
+            "fein",
+            "name_and_address",
+            "name",
+            "name_and_company"
+           ]
+          },
+          "confidence": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "attributes_at_match": {
+           "type": "object",
+           "additionalProperties": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "registry_ref": {
+           "type": "object",
+           "properties": {
+            "jurisdiction": {
+             "type": "string"
+            },
+            "control_number": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false
+          },
+          "source": {
+           "type": "string"
+          },
+          "auditor_decision": {
+           "enum": [
+            "confirmed",
+            "rejected",
+            "pending"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "matched_on",
+          "matched_by",
+          "attributes_at_match",
+          "auditor_decision"
+         ],
+         "description": "What the carrier already knows about this party. The service re-resolves the party only when its attributes have changed since this match"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "evidence"
+       ]
+      }
+     },
+     "known_match": {
+      "type": "object",
+      "properties": {
+       "mdm_party_id": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "matched_on": {
+        "type": "string",
+        "format": "date"
+       },
+       "matched_by": {
+        "enum": [
+         "fein",
+         "name_and_address",
+         "name",
+         "name_and_company"
+        ]
+       },
+       "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "attributes_at_match": {
+        "type": "object",
+        "additionalProperties": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "registry_ref": {
+        "type": "object",
+        "properties": {
+         "jurisdiction": {
+          "type": "string"
+         },
+         "control_number": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": false
+       },
+       "source": {
+        "type": "string"
+       },
+       "auditor_decision": {
+        "enum": [
+         "confirmed",
+         "rejected",
+         "pending"
+        ]
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "matched_on",
+       "matched_by",
+       "attributes_at_match",
+       "auditor_decision"
+      ],
+      "description": "What the carrier already knows about this party. The service re-resolves the party only when its attributes have changed since this match"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "party_id",
+     "kind",
+     "roles",
+     "names"
+    ]
+   }
+  },
+  "links": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "subcontract",
+       "co_insured",
+       "leased_from",
+       "paid_on_1099",
+       "named_on_certificate_for",
+       "landlord_of",
+       "guarantor_for",
+       "parent_of",
+       "agent_for",
+       "gc_principal",
+       "related_to"
+      ]
+     },
+     "declared": {
+      "type": "boolean"
+     },
+     "from_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "evidence": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "from",
+     "to",
+     "type",
+     "declared",
+     "evidence"
+    ]
+   }
+  }
+ },
+ "additionalProperties": false,
+ "required": [
+  "request_id",
+  "case_id",
+  "trigger",
+  "format_version",
+  "line",
+  "parties",
+  "links"
+ ]
+}
