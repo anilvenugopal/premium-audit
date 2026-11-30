@@ -1,0 +1,906 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000231",
+    "engagement_id": "ENG-2026-000109",
+    "policy_number": "WC-FL-4471209",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-02-27T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_additional_premium",
+    "reason_code": "officer_exemption_expired",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-FL-5645",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "FL",
+      "class_code": "5645",
+      "exposure_change": 10267.72,
+      "premium_change": 875.43,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "FL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "420000",
+          "value": 420000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -11532.0,
+      "premium_change": -895.49,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "FL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].overtime[0].premium_portion",
+          "raw": null,
+          "value": 364.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "78.00",
+                "sheet": "Payroll Register",
+                "cell": "H6"
+              },
+              {
+                "document_id": "D010",
+                "raw": "156.00",
+                "sheet": "Payroll Register",
+                "cell": "H18"
+              },
+              {
+                "document_id": "D010",
+                "raw": "78.00",
+                "sheet": "Payroll Register",
+                "cell": "H30"
+              },
+              {
+                "document_id": "D010",
+                "raw": "234.00",
+                "sheet": "Payroll Register",
+                "cell": "H54"
+              },
+              {
+                "document_id": "D010",
+                "raw": "234.00",
+                "sheet": "Payroll Register",
+                "cell": "H66"
+              },
+              {
+                "document_id": "D010",
+                "raw": "312.00",
+                "sheet": "Payroll Register",
+                "cell": "H78"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[100].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].premium_portion",
+          "raw": null,
+          "value": 504.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "288.00",
+                "sheet": "Payroll Register",
+                "cell": "H7"
+              },
+              {
+                "document_id": "D010",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H31"
+              },
+              {
+                "document_id": "D010",
+                "raw": "144.00",
+                "sheet": "Payroll Register",
+                "cell": "H43"
+              },
+              {
+                "document_id": "D010",
+                "raw": "288.00",
+                "sheet": "Payroll Register",
+                "cell": "H55"
+              },
+              {
+                "document_id": "D010",
+                "raw": "288.00",
+                "sheet": "Payroll Register",
+                "cell": "H67"
+              },
+              {
+                "document_id": "D010",
+                "raw": "288.00",
+                "sheet": "Payroll Register",
+                "cell": "H79"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F7-302",
+      "finding_id": "F7",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "FL",
+      "class_code": "5645",
+      "exposure_change": 44307.72,
+      "premium_change": 3440.54,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Officer exemption and executive officer payroll",
+        "state": "FL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "officers[302].title",
+          "raw": "Vice President",
+          "value": "Vice President",
+          "source": {
+            "source_class": "document",
+            "document_id": "D016",
+            "page": 1,
+            "box": [
+              220,
+              251,
+              277.9,
+              262
+            ]
+          }
+        },
+        {
+          "field": "officers[302].election",
+          "raw": "excluded",
+          "value": "excluded",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "officers[302].entity_type",
+          "raw": "corporation",
+          "value": "corporation",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "construction exemption certificate in force",
+          "result": "failed",
+          "note": "Certificate expired 07/14/2025"
+        },
+        {
+          "check": "officer working on site after expiry",
+          "result": "passed",
+          "note": "Daily job logs August to November 2025"
+        },
+        {
+          "check": "renewal of exemption filed",
+          "result": "failed",
+          "note": "None among records received"
+        }
+      ],
+      "missing_signals": []
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "FL",
+      "class_code": "5645",
+      "basis": "payroll",
+      "estimated": 420000.0,
+      "audited": 430267.72,
+      "difference": 10267.72,
+      "computed_from": [
+        "workers of named insureds in FL class 5645, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "FL",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 52000.0,
+      "audited": 52000.0,
+      "difference": 0.0,
+      "computed_from": [
+        "workers of named insureds in FL class 8810, check dates 2025-01-01 to 2025-12-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "FL",
+        "input": 482267.72,
+        "output": 37511.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "FL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "FL",
+        "input": 37511.29,
+        "factor": 0.98,
+        "output": 36761.06,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "FL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "FL",
+        "output": 36761.06
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "FL",
+        "input": 36761.06,
+        "output": 34325.8,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "FL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "FL",
+        "input": 34325.8,
+        "output": 34485.8,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "FL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "FL",
+        "input": 34485.8,
+        "output": 34558.14,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "FL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "FL",
+        "input": 34558.14,
+        "output": 34558.14,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "FL",
+          "edition_effective_date": "2025-01-01"
+        }
+      }
+    ],
+    "standard_premium": 36761.06,
+    "final_premium": 34558.14,
+    "deposit": 33760.85,
+    "interim_billed": 0.0,
+    "adjustment": 797.29,
+    "reconciliation": {
+      "estimated_premium": 33760.85,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -895.47,
+          "running_total": 32865.38
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F7-302",
+          "description": "Officer exemption and executive officer payroll",
+          "amount": 3440.55,
+          "running_total": 36305.93
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": -1747.79,
+          "running_total": 34558.14
+        }
+      ],
+      "final_premium": 34558.14,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "FL",
+        "bureau": "NCCI",
+        "edition_effective_date": "2025-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 178758.56,
+        "amount_b": 178758.56,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 153538.98,
+        "amount_b": 153538.98,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 175253.56,
+        "amount_b": 175253.56,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 147940.98,
+        "amount_b": 147940.98,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 24796.08,
+        "amount_b": 24796.08,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "FL",
+        "amount": 482267.72,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "FL",
+        "class_code": "5645"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ3",
+      "rule": 17,
+      "kind": "corrected",
+      "documents": [
+        "D003"
+      ],
+      "fields": [
+        "sources.payroll[form_941 E1 2025-Q2]"
+      ],
+      "description": "Two digits of the Medicare wages on the second quarter 941 were transposed. A 941-X corrects them",
+      "resolution": "used_correction",
+      "affects_premium": false,
+      "resolved_value": "153538.98"
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 8,
+      "kind": "conflicting",
+      "documents": [
+        "D012"
+      ],
+      "fields": [
+        "officers"
+      ],
+      "description": "Ray Delgado's exemption certificate expired 07/14/2025. The job logs show him leading crews on site from August to November",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "officers"
+      ],
+      "description": "The payroll report lists both officers as exempt for the whole year",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-FL-5645",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[100].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[100].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F7-302",
+        "fields": [
+          {
+            "field": "officers[302].title",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "officers[302].election",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "officers[302].entity_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "FL",
+      "class_code": "5645",
+      "basis": "payroll",
+      "amount": 430267.72
+    },
+    {
+      "state": "FL",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 52000.0
+    }
+  ]
+}

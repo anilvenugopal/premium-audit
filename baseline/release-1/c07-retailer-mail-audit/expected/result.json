@@ -1,0 +1,498 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000164",
+    "engagement_id": "ENG-2026-000081",
+    "policy_number": "GL-MO-4402917",
+    "line": "GL",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-02-27T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "incomplete_records_requested",
+    "reason_code": "sales_tax_returns_missing",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "indeterminate",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "gl.subcontract_cost",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "gl.basis_amounts",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "gl.subcontract_cost",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.locations",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "subcontractors[*].coverage",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [],
+  "exposure_by_state_class": [
+    {
+      "state": "MO",
+      "class_code": "10100",
+      "basis": "gross_sales",
+      "estimated": 860000.0,
+      "audited": 928473.7,
+      "difference": 68473.7,
+      "computed_from": [
+        "gross sales in class 10100, 2025-02-01 to 2026-01-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "gl_class_premium",
+        "state": "MO",
+        "input": 860000.0,
+        "output": 2543.88,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Deposit premium held until records arrive",
+          "state": "MO",
+          "edition_effective_date": "2024-01-01"
+        }
+      }
+    ],
+    "standard_premium": 2746.43,
+    "final_premium": 2543.88,
+    "deposit": 2543.88,
+    "interim_billed": 0.0,
+    "adjustment": 0.0,
+    "reconciliation": {
+      "estimated_premium": 2543.88,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": 202.55,
+          "running_total": 2746.43
+        },
+        {
+          "order": 2,
+          "kind": "charge",
+          "ref": "outside_class_premium",
+          "description": "Charges outside the class premium, such as stop gap",
+          "amount": -202.55,
+          "running_total": 2543.88
+        }
+      ],
+      "final_premium": 2543.88,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "MO",
+        "bureau": "ISO",
+        "edition_effective_date": "2024-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 29559.39,
+        "amount_b": 29559.39,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 25648.62,
+        "amount_b": 25648.62,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 29727.39,
+        "amount_b": 29727.39,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 25368.62,
+        "amount_b": 25368.62,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 12796.31,
+        "amount_b": 12796.31,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "MO",
+        "amount": 0.0,
+        "computed_from": [
+          "exposure_by_state_class, payroll classes"
+        ]
+      }
+    ],
+    "governing_class": []
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D005"
+      ],
+      "fields": [
+        "sources.sales[2025-Q3]"
+      ],
+      "description": "The sales tax return for the third quarter of 2025 was not sent",
+      "resolution": "requested_record",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D006"
+      ],
+      "fields": [
+        "sources.sales[2025-Q4]"
+      ],
+      "description": "The sales tax return for the fourth quarter of 2025 was not sent",
+      "resolution": "requested_record",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "gl.basis_amounts"
+      ],
+      "description": "The sales on the audit report include sales tax collected. Gross sales for this class exclude sales tax",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    }
+  ],
+  "records_requests": [
+    {
+      "record_type": "sales_record",
+      "reason": "The sales tax return for the third quarter of 2025 was not sent",
+      "settles": [
+        "DQ1"
+      ]
+    },
+    {
+      "record_type": "sales_record",
+      "reason": "The sales tax return for the fourth quarter of 2025 was not sent",
+      "settles": [
+        "DQ2"
+      ]
+    }
+  ],
+  "what_would_change": [
+    {
+      "target": "outcome",
+      "field": "sources.sales[2025-Q3]",
+      "current_status": "not_returned",
+      "change": "The sales tax return for the third quarter of 2025 was not sent",
+      "effect": "The audit can complete"
+    },
+    {
+      "target": "outcome",
+      "field": "sources.sales[2025-Q4]",
+      "current_status": "not_returned",
+      "change": "The sales tax return for the fourth quarter of 2025 was not sent",
+      "effect": "The audit can complete"
+    }
+  ],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "gl.basis_amounts",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "gl.subcontract_cost",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "policy.locations",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "subcontractors[*].coverage",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": []
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "MO",
+      "class_code": "10100",
+      "basis": "gross_sales",
+      "amount": 928473.7
+    }
+  ]
+}

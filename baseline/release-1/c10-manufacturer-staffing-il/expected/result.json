@@ -1,0 +1,1130 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000288",
+    "engagement_id": "ENG-2026-000140",
+    "policy_number": "WC-IL-7731406",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-03-27T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_auditor_review",
+    "reason_code": "leased_labor_coverage_unproven",
+    "review_items": [
+      {
+        "item_id": "RV-F9-L01",
+        "text": "Confirm whether Lakefront Staffing Solutions, Inc. covered its workers at the insured's premises after 2025-06-30, or charge the labor portion of its invoices",
+        "field": "leased_labor[L01].coverage",
+        "finding_instance": "F9-L01",
+        "who_confirms": "auditor"
+      }
+    ]
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-IL-3632",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "IL",
+      "class_code": "3632",
+      "exposure_change": 108809.9,
+      "premium_change": 3806.82,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "880000",
+          "value": 880000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-IL-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "IL",
+      "class_code": "8810",
+      "exposure_change": 4000.08,
+      "premium_change": 8.98,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "150000",
+          "value": 150000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -26103.0,
+      "premium_change": -834.05,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].overtime[0].premium_portion",
+          "raw": null,
+          "value": 408.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "144.00",
+                "sheet": "Payroll Register",
+                "cell": "H6"
+              },
+              {
+                "document_id": "D010",
+                "raw": "288.00",
+                "sheet": "Payroll Register",
+                "cell": "H26"
+              },
+              {
+                "document_id": "D010",
+                "raw": "144.00",
+                "sheet": "Payroll Register",
+                "cell": "H46"
+              },
+              {
+                "document_id": "D010",
+                "raw": "72.00",
+                "sheet": "Payroll Register",
+                "cell": "H86"
+              },
+              {
+                "document_id": "D010",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H106"
+              },
+              {
+                "document_id": "D010",
+                "raw": "360.00",
+                "sheet": "Payroll Register",
+                "cell": "H126"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[100].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].premium_portion",
+          "raw": null,
+          "value": 489.25,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "231.75",
+                "sheet": "Payroll Register",
+                "cell": "H7"
+              },
+              {
+                "document_id": "D010",
+                "raw": "231.75",
+                "sheet": "Payroll Register",
+                "cell": "H27"
+              },
+              {
+                "document_id": "D010",
+                "raw": "154.50",
+                "sheet": "Payroll Register",
+                "cell": "H47"
+              },
+              {
+                "document_id": "D010",
+                "raw": "77.25",
+                "sheet": "Payroll Register",
+                "cell": "H67"
+              },
+              {
+                "document_id": "D010",
+                "raw": "309.00",
+                "sheet": "Payroll Register",
+                "cell": "H87"
+              },
+              {
+                "document_id": "D010",
+                "raw": "309.00",
+                "sheet": "Payroll Register",
+                "cell": "H107"
+              },
+              {
+                "document_id": "D010",
+                "raw": "154.50",
+                "sheet": "Payroll Register",
+                "cell": "H127"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F9-L01",
+      "finding_id": "F9",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "IL",
+      "class_code": "3632",
+      "exposure_change": 55245.52,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Leased and temporary workers",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "leased_labor[0].invoices[5].amount",
+          "raw": "25,501.38",
+          "value": 25501.38,
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "page": 1,
+            "box": [
+              485.6,
+              172.0,
+              522.0,
+              183.0
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[5].period_start",
+          "raw": "07/01/2025 - 07/31/2025",
+          "value": "2025-07-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "page": 1,
+            "box": [
+              116,
+              172.0,
+              209.7,
+              183.0
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[6].amount",
+          "raw": "26,671.98",
+          "value": 26671.98,
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "page": 1,
+            "box": [
+              485.6,
+              188.0,
+              522.0,
+              199.0
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[6].period_start",
+          "raw": "08/01/2025 - 08/31/2025",
+          "value": "2025-08-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "page": 1,
+            "box": [
+              116,
+              188.0,
+              209.7,
+              199.0
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[7].amount",
+          "raw": "27,927.44",
+          "value": 27927.44,
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "page": 1,
+            "box": [
+              485.6,
+              204.0,
+              522.0,
+              215.0
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[7].period_start",
+          "raw": "09/01/2025 - 09/30/2025",
+          "value": "2025-09-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D012",
+            "page": 1,
+            "box": [
+              116,
+              204.0,
+              209.7,
+              215.0
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "staffing firm certificate in force for the supply dates",
+          "result": "failed",
+          "note": "Certificate expires 06/30/2025. Invoices run to 09/30/2025"
+        },
+        {
+          "check": "alternate employer endorsement naming the insured",
+          "result": "failed",
+          "note": "None shown"
+        },
+        {
+          "check": "labor portion from the agreement pay and bill rates",
+          "result": "passed",
+          "note": "19.00 / 27.55"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "leased_labor[L01].coverage",
+          "who_supplies": "insured"
+        }
+      ]
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "IL",
+      "class_code": "3632",
+      "basis": "payroll",
+      "estimated": 880000.0,
+      "audited": 988809.9,
+      "difference": 108809.9,
+      "computed_from": [
+        "workers of named insureds in IL class 3632, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "IL",
+      "class_code": "8742",
+      "basis": "payroll",
+      "estimated": 84000.0,
+      "audited": 84000.02,
+      "difference": 0.02,
+      "computed_from": [
+        "workers of named insureds in IL class 8742, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "IL",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 150000.0,
+      "audited": 154000.08,
+      "difference": 4000.08,
+      "computed_from": [
+        "workers of named insureds in IL class 8810, check dates 2025-01-01 to 2025-12-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "IL",
+        "input": 1226810.0,
+        "output": 34708.58,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "IL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "IL",
+        "input": 34708.58,
+        "factor": 1.02,
+        "output": 35402.75,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "IL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "IL",
+        "output": 35402.75
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "IL",
+        "input": 35402.75,
+        "output": 33091.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "IL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "IL",
+        "input": 33091.1,
+        "output": 33251.1,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "IL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "IL",
+        "input": 33251.1,
+        "output": 33435.12,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "IL",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "IL",
+        "input": 33435.12,
+        "output": 33435.12,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "IL",
+          "edition_effective_date": "2025-01-01"
+        }
+      }
+    ],
+    "standard_premium": 35402.75,
+    "final_premium": 33435.12,
+    "deposit": 29949.64,
+    "interim_billed": 0.0,
+    "adjustment": 3485.48,
+    "reconciliation": {
+      "estimated_premium": 29949.64,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -834.05,
+          "running_total": 29115.59
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": 4319.53,
+          "running_total": 33435.12
+        }
+      ],
+      "final_premium": 33435.12,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "IL",
+        "bureau": "NCCI",
+        "edition_effective_date": "2025-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 337281.25,
+        "amount_b": 337281.25,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 323790.0,
+        "amount_b": 337281.25,
+        "difference": -13491.25,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 301769.25,
+        "amount_b": 301769.25,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 289698.48,
+        "amount_b": 301769.25,
+        "difference": -12070.77,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 328673.0,
+        "amount_b": 328673.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 315526.08,
+        "amount_b": 328673.0,
+        "difference": -13146.92,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 285189.5,
+        "amount_b": 285189.5,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 273781.92,
+        "amount_b": 285189.5,
+        "difference": -11407.58,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 46664.75,
+        "amount_b": 46664.75,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 44798.16,
+        "amount_b": 46664.75,
+        "difference": -1866.59,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "IL",
+        "amount": 1226810.0,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "IL",
+        "class_code": "3632"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 8,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "leased_labor"
+      ],
+      "description": "The staffing firm certificate expires 06/30/2025. Invoices for temporary machinists run to 09/30/2025, and no alternate employer endorsement is shown",
+      "resolution": "sent_for_review",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D014"
+      ],
+      "fields": [
+        "leased_labor"
+      ],
+      "description": "The payroll report lists the staffing firm as insured for all its work",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D003",
+        "D019"
+      ],
+      "fields": [
+        "sources.payroll"
+      ],
+      "description": "The second quarter 941 arrived twice, once as a phone photo",
+      "resolution": "counted_once",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 18,
+      "kind": "quality",
+      "documents": [
+        "D018"
+      ],
+      "fields": [
+        "leased_labor"
+      ],
+      "description": "The July time summary totals 917.75 hours, 7.89 fewer than the 925.64 hours on the July invoice. The invoice is the record the charge rests on",
+      "resolution": "used_independent_source",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [
+    {
+      "target": "F9-L01",
+      "field": "leased_labor[L01].coverage",
+      "current_status": "stated",
+      "change": "A certificate from Lakefront Staffing Solutions, Inc. for the full period with an Alternate Employer Endorsement (WC 00 03 01) naming the insured",
+      "effect": "F9-L01 cleared"
+    }
+  ],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-IL-3632",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-IL-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[100].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[100].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F9-L01",
+        "fields": [
+          {
+            "field": "leased_labor[0].invoices[5].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[5].period_start",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[6].period_start",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[7].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[7].period_start",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": true,
+    "reviewer": null,
+    "decision": "pending",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "IL",
+      "class_code": "3632",
+      "basis": "payroll",
+      "amount": 988809.9
+    },
+    {
+      "state": "IL",
+      "class_code": "8742",
+      "basis": "payroll",
+      "amount": 84000.02
+    },
+    {
+      "state": "IL",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 154000.08
+    }
+  ]
+}

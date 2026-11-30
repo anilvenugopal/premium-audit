@@ -1,0 +1,1008 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000190",
+    "engagement_id": "ENG-2026-000094",
+    "policy_number": "WC-AZ-6640215",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-02-25T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_auditor_review",
+    "reason_code": "peo_coverage_unproven",
+    "review_items": [
+      {
+        "item_id": "RV-F9-L01",
+        "text": "Confirm whether Saguaro HR Partners, Inc. covered its workers at the insured's premises, or charge the labor portion of its invoices",
+        "field": "leased_labor[L01].coverage",
+        "finding_instance": "F9-L01",
+        "who_confirms": "auditor"
+      }
+    ]
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "indeterminate",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-AZ-8292",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "AZ",
+      "class_code": "8292",
+      "exposure_change": -263574.0,
+      "premium_change": -7775.43,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "AZ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "360000",
+          "value": 360000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-AZ-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "AZ",
+      "class_code": "8810",
+      "exposure_change": -73076.88,
+      "premium_change": -102.31,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "AZ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "100000",
+          "value": 100000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -1387.0,
+      "premium_change": -41.13,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "AZ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].overtime[0].premium_portion",
+          "raw": null,
+          "value": 175.5,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "58.50",
+                "sheet": "Payroll Register",
+                "cell": "H6"
+              },
+              {
+                "document_id": "D004",
+                "raw": "58.50",
+                "sheet": "Payroll Register",
+                "cell": "H19"
+              },
+              {
+                "document_id": "D004",
+                "raw": "58.50",
+                "sheet": "Payroll Register",
+                "cell": "H32"
+              },
+              {
+                "document_id": "D004",
+                "raw": "175.50",
+                "sheet": "Payroll Register",
+                "cell": "H45"
+              },
+              {
+                "document_id": "D004",
+                "raw": "117.00",
+                "sheet": "Payroll Register",
+                "cell": "H58"
+              },
+              {
+                "document_id": "D004",
+                "raw": "58.50",
+                "sheet": "Payroll Register",
+                "cell": "H71"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[100].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].premium_portion",
+          "raw": null,
+          "value": 144.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "54.00",
+                "sheet": "Payroll Register",
+                "cell": "H7"
+              },
+              {
+                "document_id": "D004",
+                "raw": "54.00",
+                "sheet": "Payroll Register",
+                "cell": "H20"
+              },
+              {
+                "document_id": "D004",
+                "raw": "54.00",
+                "sheet": "Payroll Register",
+                "cell": "H33"
+              },
+              {
+                "document_id": "D004",
+                "raw": "108.00",
+                "sheet": "Payroll Register",
+                "cell": "H46"
+              },
+              {
+                "document_id": "D004",
+                "raw": "54.00",
+                "sheet": "Payroll Register",
+                "cell": "H59"
+              },
+              {
+                "document_id": "D004",
+                "raw": "54.00",
+                "sheet": "Payroll Register",
+                "cell": "H72"
+              },
+              {
+                "document_id": "D004",
+                "raw": "54.00",
+                "sheet": "Payroll Register",
+                "cell": "H85"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D004",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F9-L01",
+      "finding_id": "F9",
+      "status": "indeterminate",
+      "direction": "up",
+      "state": "AZ",
+      "class_code": "8292",
+      "exposure_change": 345750.44,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Leased and temporary workers",
+        "state": "AZ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "leased_labor[0].invoices[0].amount",
+          "raw": "46,355.03",
+          "value": 46355.03,
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              524.4,
+              93.6,
+              564.3,
+              104.9
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[0].period_start",
+          "raw": "04/01/2025 - 04/30/2025",
+          "value": "2025-04-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              118.2,
+              90.6,
+              215.9,
+              102.3
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[1].amount",
+          "raw": "41,428.13",
+          "value": 41428.13,
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              524.3,
+              109.6,
+              564.2,
+              120.9
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[1].period_start",
+          "raw": "05/01/2025 - 05/31/2025",
+          "value": "2025-05-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              118.1,
+              106.6,
+              215.8,
+              118.3
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[2].amount",
+          "raw": "48,149.01",
+          "value": 48149.01,
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              524.2,
+              125.6,
+              564.0,
+              136.9
+            ]
+          }
+        },
+        {
+          "field": "leased_labor[0].invoices[2].period_start",
+          "raw": "06/01/2025 - 06/30/2025",
+          "value": "2025-06-01",
+          "source": {
+            "source_class": "document",
+            "document_id": "D006",
+            "page": 1,
+            "box": [
+              118.0,
+              122.6,
+              215.6,
+              134.3
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "certificate from the professional employer organization naming the client",
+          "result": "failed",
+          "note": "None among records received"
+        },
+        {
+          "check": "client company or alternate employer endorsement",
+          "result": "failed",
+          "note": "None among records received"
+        },
+        {
+          "check": "wages portion of invoices",
+          "result": "passed",
+          "note": "Gross wages shown on each invoice, 86 percent of the total"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "leased_labor[L01].coverage",
+          "who_supplies": "insured"
+        }
+      ]
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "AZ",
+      "class_code": "8292",
+      "basis": "payroll",
+      "estimated": 360000.0,
+      "audited": 96426.0,
+      "difference": -263574.0,
+      "computed_from": [
+        "workers of named insureds in AZ class 8292, check dates 2025-01-01 to 2025-12-31"
+      ]
+    },
+    {
+      "state": "AZ",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 100000.0,
+      "audited": 26923.12,
+      "difference": -73076.88,
+      "computed_from": [
+        "workers of named insureds in AZ class 8810, check dates 2025-01-01 to 2025-12-31"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "AZ",
+        "input": 123349.12,
+        "output": 2882.26,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "AZ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "AZ",
+        "input": 2882.26,
+        "factor": 1.0,
+        "output": 2882.26,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "AZ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "AZ",
+        "output": 2882.26
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "AZ",
+        "input": 2882.26,
+        "output": 2882.26,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "AZ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "AZ",
+        "input": 2882.26,
+        "output": 3042.26,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "AZ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "AZ",
+        "input": 3042.26,
+        "output": 3060.76,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "AZ",
+          "edition_effective_date": "2025-01-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "AZ",
+        "input": 3060.76,
+        "output": 3060.76,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "AZ",
+          "edition_effective_date": "2025-01-01"
+        }
+      }
+    ],
+    "standard_premium": 2882.26,
+    "final_premium": 3060.76,
+    "deposit": 10919.84,
+    "interim_billed": 0.0,
+    "adjustment": -7859.08,
+    "reconciliation": {
+      "estimated_premium": 10919.84,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -37.41,
+          "running_total": 10882.43
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": -7821.67,
+          "running_total": 3060.76
+        }
+      ],
+      "final_premium": 3060.76,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "AZ",
+        "bureau": "NCCI",
+        "edition_effective_date": "2025-01-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 124736.12,
+        "amount_b": 124736.12,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "AZ",
+        "amount": 123349.12,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "AZ",
+        "class_code": "8292"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D005"
+      ],
+      "fields": [
+        "leased_labor"
+      ],
+      "description": "No certificate or client endorsement shows that the professional employer organization covered the worksite employees from April 1, 2025",
+      "resolution": "requested_record",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D007"
+      ],
+      "fields": [
+        "leased_labor"
+      ],
+      "description": "The payroll report states the professional employer organization covered all staff from April 1. The agreement makes coverage subject to underwriting acceptance",
+      "resolution": "sent_for_review",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ3",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D002",
+        "D011"
+      ],
+      "fields": [
+        "sources.payroll"
+      ],
+      "description": "The first quarter 941 arrived twice, once as a phone photo",
+      "resolution": "counted_once",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [
+    {
+      "record_type": "certificate_of_insurance",
+      "reason": "No certificate or client endorsement shows that the professional employer organization covered the worksite employees from April 1, 2025",
+      "settles": [
+        "DQ1"
+      ]
+    }
+  ],
+  "what_would_change": [
+    {
+      "target": "F9-L01",
+      "field": "leased_labor[L01].coverage",
+      "current_status": "stated",
+      "change": "A certificate from Saguaro HR Partners, Inc. for the full period with an Alternate Employer Endorsement (WC 00 03 01) naming the insured",
+      "effect": "F9-L01 cleared"
+    }
+  ],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-AZ-8292",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-AZ-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[100].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[100].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F9-L01",
+        "fields": [
+          {
+            "field": "leased_labor[0].invoices[0].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[0].period_start",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[1].period_start",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[2].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "leased_labor[0].invoices[2].period_start",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": true,
+    "reviewer": null,
+    "decision": "pending",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "AZ",
+      "class_code": "8292",
+      "basis": "payroll",
+      "amount": 96426.0
+    },
+    {
+      "state": "AZ",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 26923.12
+    }
+  ]
+}

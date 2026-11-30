@@ -1,0 +1,1535 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000402",
+    "engagement_id": "ENG-2026-000196",
+    "policy_number": "WC-GA-7740158",
+    "line": "WC",
+    "format_version": "0.2",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-04-24T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_additional_premium",
+    "reason_code": "mid_term_class_change",
+    "review_items": []
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-GA-8017",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "GA",
+      "class_code": "8017",
+      "exposure_change": -46809.53,
+      "premium_change": -599.16,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "190000",
+          "value": 190000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-GA-8292",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 37768.05,
+      "premium_change": 1178.36,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "165000",
+          "value": 165000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-OT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "exposure_change": -3443.25,
+      "premium_change": -107.94,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, overtime premium",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].overtime[0].premium_portion",
+          "raw": null,
+          "value": 93.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "186.00",
+                "sheet": "Payroll Register",
+                "cell": "H224"
+              },
+              {
+                "document_id": "D010",
+                "raw": "93.00",
+                "sheet": "Payroll Register",
+                "cell": "H236"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[100].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].premium_portion",
+          "raw": null,
+          "value": 75.0,
+          "source": {
+            "source_class": "derived",
+            "formula": "One third of the overtime pay printed for the worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "90.00",
+                "sheet": "Payroll Register",
+                "cell": "H225"
+              },
+              {
+                "document_id": "D010",
+                "raw": "135.00",
+                "sheet": "Payroll Register",
+                "cell": "H237"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[0].shown_separately",
+          "raw": null,
+          "value": true,
+          "source": {
+            "source_class": "derived",
+            "formula": "The record prints overtime pay in its own column for each worker",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "Overtime",
+                "sheet": "Payroll Register",
+                "cell": "H5"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-100-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 18972.0,
+      "premium_change": 349.08,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D6"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-101-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 18210.0,
+      "premium_change": 335.06,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[101].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D7"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-102-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 19520.0,
+      "premium_change": 359.17,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[102].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D8"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-103-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 18510.0,
+      "premium_change": 340.58,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[103].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D9"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-104-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 17951.0,
+      "premium_change": 330.3,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[104].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D10"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-105-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 18786.0,
+      "premium_change": 345.66,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[105].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D11"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-106-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 17847.5,
+      "premium_change": 328.39,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[106].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D12"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-107-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 20295.0,
+      "premium_change": 373.43,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[107].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D13"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-108-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 19215.0,
+      "premium_change": 353.55,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[108].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D14"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-201-20250815",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "8292",
+      "exposure_change": 33461.55,
+      "premium_change": 615.69,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Classification after the change of operations",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[201].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department MGMT",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "MGMT",
+                "sheet": "Payroll Register",
+                "cell": "D15"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "endorsement changing the governing class",
+          "result": "passed",
+          "note": "Effective 08/04/2025"
+        },
+        {
+          "check": "duties after the change",
+          "result": "passed",
+          "note": "Receiving, picking and loading in the warehouse"
+        }
+      ],
+      "missing_signals": []
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "GA",
+      "class_code": "8017",
+      "basis": "payroll",
+      "estimated": 190000.0,
+      "audited": 143190.47,
+      "difference": -46809.53,
+      "computed_from": [
+        "workers of named insureds in GA class 8017, check dates 2025-03-01 to 2026-02-28"
+      ]
+    },
+    {
+      "state": "GA",
+      "class_code": "8292",
+      "basis": "payroll",
+      "estimated": 165000.0,
+      "audited": 202768.05,
+      "difference": 37768.05,
+      "computed_from": [
+        "workers of named insureds in GA class 8292, check dates 2025-03-01 to 2026-02-28"
+      ]
+    },
+    {
+      "state": "GA",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 44000.0,
+      "audited": 44000.06,
+      "difference": 0.06,
+      "computed_from": [
+        "workers of named insureds in GA class 8810, check dates 2025-03-01 to 2026-02-28"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "GA",
+        "input": 389958.58,
+        "output": 8220.8,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "GA",
+        "input": 8220.8,
+        "factor": 1.0,
+        "output": 8220.8,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "standard_premium",
+        "state": "GA",
+        "output": 8220.8
+      },
+      {
+        "order": 4,
+        "step": "premium_discount",
+        "state": "GA",
+        "input": 8220.8,
+        "output": 8220.8,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 5,
+        "step": "expense_constant",
+        "state": "GA",
+        "input": 8220.8,
+        "output": 8380.8,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "terrorism",
+        "state": "GA",
+        "input": 8380.8,
+        "output": 8439.3,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "minimum_premium",
+        "state": "GA",
+        "input": 8439.3,
+        "output": 8439.3,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "GA",
+          "edition_effective_date": "2025-03-01"
+        }
+      }
+    ],
+    "standard_premium": 8220.8,
+    "final_premium": 8439.3,
+    "deposit": 7861.45,
+    "interim_billed": 0.0,
+    "adjustment": 577.85,
+    "reconciliation": {
+      "estimated_premium": 7861.45,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F8-OT",
+          "description": "Payroll rule, overtime premium",
+          "amount": -107.94,
+          "running_total": 7753.51
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F3-100-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 349.09,
+          "running_total": 8102.6
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F3-101-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 335.06,
+          "running_total": 8437.66
+        },
+        {
+          "order": 4,
+          "kind": "finding",
+          "ref": "F3-102-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 359.17,
+          "running_total": 8796.83
+        },
+        {
+          "order": 5,
+          "kind": "finding",
+          "ref": "F3-103-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 340.58,
+          "running_total": 9137.41
+        },
+        {
+          "order": 6,
+          "kind": "finding",
+          "ref": "F3-104-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 330.3,
+          "running_total": 9467.71
+        },
+        {
+          "order": 7,
+          "kind": "finding",
+          "ref": "F3-105-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 345.66,
+          "running_total": 9813.37
+        },
+        {
+          "order": 8,
+          "kind": "finding",
+          "ref": "F3-106-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 328.4,
+          "running_total": 10141.77
+        },
+        {
+          "order": 9,
+          "kind": "finding",
+          "ref": "F3-107-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 346.5,
+          "running_total": 10488.27
+        },
+        {
+          "order": 10,
+          "kind": "finding",
+          "ref": "F3-108-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 321.38,
+          "running_total": 10809.65
+        },
+        {
+          "order": 11,
+          "kind": "finding",
+          "ref": "F3-201-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 559.67,
+          "running_total": 11369.32
+        },
+        {
+          "order": 12,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": -2930.02,
+          "running_total": 8439.3
+        }
+      ],
+      "final_premium": 8439.3,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "GA",
+        "bureau": "NCCI",
+        "edition_effective_date": "2025-03-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 102057.56,
+        "amount_b": 102057.56,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q1",
+        "amount_a": 100016.35,
+        "amount_b": 102057.56,
+        "difference": -2041.21,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 88214.48,
+        "amount_b": 88214.48,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q2",
+        "amount_a": 86450.14,
+        "amount_b": 88214.48,
+        "difference": -1764.34,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 104730.81,
+        "amount_b": 104730.81,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q3",
+        "amount_a": 102636.13,
+        "amount_b": 104730.81,
+        "difference": -2094.68,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 97074.98,
+        "amount_b": 97074.98,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 95133.39,
+        "amount_b": 97074.98,
+        "difference": -1941.59,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 103493.56,
+        "amount_b": 103493.56,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 2",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 101423.63,
+        "amount_b": 103493.56,
+        "difference": -2069.93,
+        "explained": true,
+        "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "GA",
+        "amount": 389958.58,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "GA",
+        "class_code": "8292"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ3",
+      "rule": 9,
+      "kind": "quality",
+      "documents": [
+        "D010"
+      ],
+      "fields": [
+        "workers[*].pay_components.amount"
+      ],
+      "description": "Two gross pay cells in the register are stored as text",
+      "resolution": "corrected_value",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ1",
+      "rule": 13,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "workers[*].class_assignments"
+      ],
+      "description": "The payroll report places all store and warehouse staff in 8017 for the whole year. The endorsement moves them to 8292 from 08/04/2025",
+      "resolution": "used_independent_source",
+      "affects_premium": true
+    },
+    {
+      "issue_id": "DQ2",
+      "rule": 12,
+      "kind": "conflicting",
+      "documents": [
+        "D013"
+      ],
+      "fields": [
+        "prior_audit",
+        "underwriting.operations_description"
+      ],
+      "description": "The prior audit and the underwriting submission describe retail only. The current records show the change to warehouse operations",
+      "resolution": "no_effect",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-GA-8017",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-GA-8292",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-OT",
+        "fields": [
+          {
+            "field": "workers[100].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[100].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].premium_portion",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[0].shown_separately",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-100-20250815",
+        "fields": [
+          {
+            "field": "workers[100].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-101-20250815",
+        "fields": [
+          {
+            "field": "workers[101].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-102-20250815",
+        "fields": [
+          {
+            "field": "workers[102].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-103-20250815",
+        "fields": [
+          {
+            "field": "workers[103].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-104-20250815",
+        "fields": [
+          {
+            "field": "workers[104].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-105-20250815",
+        "fields": [
+          {
+            "field": "workers[105].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-106-20250815",
+        "fields": [
+          {
+            "field": "workers[106].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-107-20250815",
+        "fields": [
+          {
+            "field": "workers[107].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-108-20250815",
+        "fields": [
+          {
+            "field": "workers[108].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-201-20250815",
+        "fields": [
+          {
+            "field": "workers[201].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": false,
+    "reviewer": null,
+    "decision": "not_required",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "GA",
+      "class_code": "8017",
+      "basis": "payroll",
+      "amount": 143190.47
+    },
+    {
+      "state": "GA",
+      "class_code": "8292",
+      "basis": "payroll",
+      "amount": 202768.05
+    },
+    {
+      "state": "GA",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 44000.06
+    }
+  ]
+}
