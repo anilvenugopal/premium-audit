@@ -435,7 +435,14 @@
                   "assessment",
                   "stop_gap",
                   "gl_class_premium",
-                  "gl_factors"
+                  "gl_factors",
+                  "ny_payroll_limitation",
+                  "territory_differential",
+                  "construction_wage_credit",
+                  "premium_credit",
+                  "increased_limits",
+                  "waiver_of_subrogation",
+                  "ny_security_fund"
                 ]
               },
               "class_code": {
@@ -1617,6 +1624,226 @@
         "conflicts"
       ],
       "description": "The check made before any rule runs: which facts fall inside the audit period, which are set aside and which have no known period"
+    },
+    "collectability": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "audit_deadline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "completed_on_time": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "notice_deadline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "notice_given": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "lookback_limit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "collectable": {
+          "enum": [
+            "yes",
+            "refund_only",
+            "no"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "collectable",
+        "reason"
+      ],
+      "description": "Whether the state's audit clock lets the additional premium be collected"
+    },
+    "noncompliance": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "method": {
+          "enum": [
+            "multiple_of_premium",
+            "multiple_of_payroll",
+            "audit_cost"
+          ]
+        },
+        "factor": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "conditions_met": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "method",
+        "conditions_met"
+      ],
+      "description": "The state's audit noncompliance charge"
+    },
+    "audit_type_check": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "enum": [
+            "physical",
+            "mail_or_physical",
+            "waivable"
+          ]
+        },
+        "performed": {
+          "enum": [
+            "field",
+            "telephone",
+            "mail"
+          ]
+        },
+        "compliant": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "performed",
+        "compliant"
+      ],
+      "description": "The audit type performed against the type the state requires"
+    },
+    "statistical_report": {
+      "type": "object",
+      "properties": {
+        "report_level": {
+          "type": "string"
+        },
+        "valuation_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "exposure_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "class_code": {
+                "type": "string"
+              },
+              "exposure": {
+                "type": "number"
+              },
+              "rate": {
+                "type": "number"
+              },
+              "premium": {
+                "type": "number"
+              },
+              "statistical_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "class_code",
+              "exposure"
+            ]
+          }
+        },
+        "no_exposure": {
+          "type": "boolean"
+        },
+        "correction_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The first unit statistical report the audit produces"
+    },
+    "classification_corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^F([1-9]|1[0-2])$"
+          },
+          "direction": {
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "discovered_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "applies_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "window": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "direction",
+          "discovered_on",
+          "applies_from"
+        ]
+      },
+      "description": "When each reclassification takes effect"
     },
     "trace": {
       "type": "array",

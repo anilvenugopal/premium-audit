@@ -200,6 +200,12 @@
                   }
                 }
               ]
+            },
+            "reason": {
+              "$ref": "#/$defs/string_env"
+            },
+            "pro_rata_endorsement": {
+              "$ref": "#/$defs/bool_env"
             }
           },
           "additionalProperties": false,
@@ -237,6 +243,9 @@
                           "rate",
                           "rating_plan",
                           "other",
+                          "waiver_of_subrogation",
+                          "wrap_up_exclusion",
+                          "noncompliance_charge",
                           null
                         ]
                       }
@@ -496,6 +505,169 @@
               "state"
             ]
           }
+        },
+        "employers_liability_limits": {
+          "type": "object",
+          "properties": {
+            "each_accident": {
+              "$ref": "#/$defs/money_env"
+            },
+            "policy_limit": {
+              "$ref": "#/$defs/money_env"
+            },
+            "each_employee": {
+              "$ref": "#/$defs/money_env"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Employers liability limits printed on the information page"
+        },
+        "audit_period": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/date_env"
+            },
+            "to": {
+              "$ref": "#/$defs/date_env"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to"
+          ],
+          "description": "The audit period, when it differs from the policy period"
+        },
+        "premium_credits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "safety_committee",
+                          "drug_free_workplace",
+                          "safety_program",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "certified_from": {
+                "$ref": "#/$defs/date_env"
+              },
+              "certified_to": {
+                "$ref": "#/$defs/date_env"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source_ref"
+                },
+                "description": "The records that show the fact, each as a source"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ]
+          },
+          "description": "Credits that need proof at audit"
+        },
+        "long_term": {
+          "type": "object",
+          "properties": {
+            "months": {
+              "$ref": "#/$defs/number_env"
+            },
+            "fixed_rate": {
+              "$ref": "#/$defs/bool_env"
+            }
+          },
+          "additionalProperties": false,
+          "description": "A policy longer than one year and 16 days"
+        },
+        "voluntary_compensation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group": {
+                "$ref": "#/$defs/string_env"
+              },
+              "state_law": {
+                "$ref": "#/$defs/string_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "group"
+            ]
+          },
+          "description": "Voluntary compensation endorsement, by designated group"
+        },
+        "deductible": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "$ref": "#/$defs/money_env"
+            },
+            "percent": {
+              "$ref": "#/$defs/number_env"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source_ref"
+              },
+              "description": "The records that show the fact, each as a source"
+            }
+          },
+          "additionalProperties": false,
+          "description": "A deductible, as an amount or a percent"
+        },
+        "schedule_rating": {
+          "type": "object",
+          "properties": {
+            "percent": {
+              "$ref": "#/$defs/number_env"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source_ref"
+              },
+              "description": "The records that show the fact, each as a source"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Schedule rating set at inception, a credit or a debit"
+        },
+        "assigned_risk": {
+          "type": "object",
+          "properties": {
+            "is_assigned_risk": {
+              "$ref": "#/$defs/bool_env"
+            },
+            "plan_name": {
+              "$ref": "#/$defs/string_env"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Whether the policy is in the assigned risk plan, and the plan"
         }
       },
       "additionalProperties": false,
@@ -548,6 +720,35 @@
     "audit_workflow": {
       "type": "object",
       "properties": {
+        "notice": {
+          "type": "object",
+          "properties": {
+            "sent_at": {
+              "$ref": "#/$defs/date_env"
+            },
+            "method": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/string_env"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        "certified_mail",
+                        "courier",
+                        "electronic",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "The notice of additional premium"
+        },
         "records_requested": {
           "type": "array",
           "items": {
@@ -1064,6 +1265,8 @@
               "source_type": {
                 "enum": [
                   "form_941",
+                  "form_940",
+                  "form_943",
                   "state_ui",
                   "w3",
                   "payroll_register",
@@ -1199,6 +1402,29 @@
             "items": {
               "type": "object",
               "properties": {
+                "detail": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    {
+                      "properties": {
+                        "value": {
+                          "enum": [
+                            "company_auto",
+                            "incentive_vacation",
+                            "education",
+                            "relocation",
+                            "overnight_documented",
+                            "overnight_undocumented",
+                            null
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "description": "The sub-type that decides the treatment of a perquisite or a per diem"
+                },
                 "period": {
                   "$ref": "#/$defs/quarter"
                 },
@@ -1226,7 +1452,27 @@
                     "expense_reimbursement",
                     "severance",
                     "board_lodging",
-                    "other"
+                    "other",
+                    "equity_vesting",
+                    "prevailing_wage_trust",
+                    "military_pay",
+                    "third_party_sick_pay",
+                    "perquisite",
+                    "store_certificate",
+                    "group_insurance",
+                    "idle_time",
+                    "retroactive_wage",
+                    "deferred_compensation",
+                    "guaranteed_wage",
+                    "shift_differential",
+                    "per_diem",
+                    "piecework",
+                    "tool_allowance",
+                    "annuity",
+                    "employee_discount",
+                    "supper_money",
+                    "uniform_allowance",
+                    "employer_plan_contribution"
                   ]
                 },
                 "state": {
@@ -1286,6 +1532,33 @@
                 },
                 "shown_separately": {
                   "$ref": "#/$defs/bool_env"
+                },
+                "double_time_hours": {
+                  "$ref": "#/$defs/number_env"
+                },
+                "double_time_pay": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "record_basis": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    {
+                      "properties": {
+                        "value": {
+                          "enum": [
+                            "extra_pay_separate",
+                            "combined_total",
+                            null
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "rate_increase": {
+                  "$ref": "#/$defs/bool_env"
                 }
               },
               "additionalProperties": false,
@@ -1321,6 +1594,32 @@
               ]
             }
           },
+          "weekly_pay": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "week_ending": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "class_code": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "amount": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "hours": {
+                  "$ref": "#/$defs/number_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "week_ending",
+                "amount"
+              ]
+            },
+            "description": "Weekly pay, for the New York payroll cap"
+          },
           "class_assignments": {
             "type": "array",
             "items": {
@@ -1346,6 +1645,9 @@
                 },
                 "share": {
                   "type": "number"
+                },
+                "hours": {
+                  "$ref": "#/$defs/number_env"
                 },
                 "source": {
                   "$ref": "#/$defs/source_ref"
@@ -1512,6 +1814,19 @@
           },
           "valid": {
             "$ref": "#/$defs/validity"
+          },
+          "weeks_served": {
+            "$ref": "#/$defs/number_env"
+          },
+          "unpaid": {
+            "$ref": "#/$defs/bool_env"
+          },
+          "other_corporations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Other corporations that pay the same officer, as entity ids"
           }
         },
         "additionalProperties": false,
@@ -1805,6 +2120,25 @@
       "items": {
         "type": "object",
         "properties": {
+          "policy_model": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "master",
+                      "multiple_coordinated",
+                      "multiple_peo",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          },
           "firm_id": {
             "type": "string",
             "minLength": 1
@@ -1906,6 +2240,123 @@
     "gl": {
       "type": "object",
       "properties": {
+        "sales_ledger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "An item of gross sales, as the Rule 24 list of the reference pack names it"
+              },
+              "amount": {
+                "$ref": "#/$defs/money_env"
+              },
+              "include": {
+                "$ref": "#/$defs/bool_env"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source_ref"
+                },
+                "description": "The records that show the fact, each as a source"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "amount",
+              "include"
+            ]
+          },
+          "description": "Gross sales built item by item"
+        },
+        "area": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/number_env"
+            }
+          ],
+          "description": "Area, in square feet"
+        },
+        "admissions": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/number_env"
+            }
+          ],
+          "description": "Admissions, in persons"
+        },
+        "subline_exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subline": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "premises_operations",
+                          "products_completed_operations",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "basis": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "payroll",
+                          "gross_sales",
+                          "total_cost",
+                          "area",
+                          "units",
+                          "admissions",
+                          "each",
+                          "total_operating_expenditures",
+                          "per_capita",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "$ref": "#/$defs/number_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "subline",
+              "class_code",
+              "basis",
+              "amount"
+            ]
+          },
+          "description": "Exposure by subline, for minimum premiums"
+        },
         "basis_amounts": {
           "type": "array",
           "items": {
@@ -2013,6 +2464,63 @@
           },
           "end_date": {
             "$ref": "#/$defs/date_env"
+          },
+          "wrap_up": {
+            "type": "object",
+            "properties": {
+              "program": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "ocip",
+                          "ccip",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "enrolled_from": {
+                "$ref": "#/$defs/date_env"
+              },
+              "enrolled_to": {
+                "$ref": "#/$defs/date_env"
+              },
+              "certificate": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/source_ref"
+                },
+                "description": "The records that show the fact, each as a source"
+              }
+            },
+            "additionalProperties": false,
+            "description": "An owner or contractor controlled wrap-up program the project is enrolled in"
+          },
+          "project_type": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "commercial",
+                      "one_two_family_residential",
+                      "public_works",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -2031,6 +2539,135 @@
         }
       },
       "additionalProperties": false
+    },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "mercantile_receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "merchandise_type": {
+                "$ref": "#/$defs/string_env"
+              },
+              "wholesale": {
+                "$ref": "#/$defs/bool_env"
+              },
+              "amount": {
+                "$ref": "#/$defs/money_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "amount"
+            ]
+          },
+          "description": "Receipts by type of merchandise, for the mercantile classification"
+        },
+        "farm_acreage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "$ref": "#/$defs/string_env"
+              },
+              "acres": {
+                "$ref": "#/$defs/number_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "acres"
+            ]
+          },
+          "description": "Acres by farm operation"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Facts about operations that decide a classification"
+    },
+    "exposure_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/state_env"
+          },
+          "class_code": {
+            "$ref": "#/$defs/string_env"
+          },
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "vehicle",
+                      "passenger_seat",
+                      "per_capita",
+                      "volunteer",
+                      "athlete_week",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "count": {
+            "$ref": "#/$defs/number_env"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source_ref"
+            },
+            "description": "The records that show the fact, each as a source"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "unit",
+          "count"
+        ]
+      },
+      "description": "Exposure in units other than payroll"
+    },
+    "contract_vehicles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "$ref": "#/$defs/string_env"
+          },
+          "contract_price": {
+            "$ref": "#/$defs/money_env"
+          },
+          "fuel_maintenance": {
+            "$ref": "#/$defs/money_env"
+          },
+          "coverage_evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/source_ref"
+            },
+            "description": "The records that show the fact, each as a source"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "contract_price"
+        ]
+      },
+      "description": "Vehicles under contract"
     },
     "claims": {
       "type": "array",

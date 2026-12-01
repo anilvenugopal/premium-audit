@@ -109,3 +109,25 @@ Not done in this work package:
 - The money rounding step of 0.01 is declared in each record but applied by one helper in code.
 - The method page and the examples viewer were rebuilt but not opened in a browser, because no browser tooling is installed here. `site/site.js` was not changed.
 - `CLAUDE.md` and `README.md` do not yet list the new commands. That is work package 10.
+
+### 2026-12-01, work package 3: contract changes for payload 0.4 and result 0.3
+
+Cases rebuilt: none. No rule fills the new fields yet, so no result changes. The rule set is unchanged (RS-R2-0001).
+
+Result changes: none.
+
+- Every field in the specification's two tables is in `tools/schema_gen.py`, optional, and in `schemas/premium_audit.payload.v0.4.schema.json` and `schemas/premium_audit.result.v0.3.schema.json`. The date fields, `timelines`, `date_check`, `trace`, `ruleset` and `overrides` were added in work packages 1 and 2.
+- Payload additions: employers liability limits, audit period, premium credits, long-term policy, voluntary compensation, deductible, schedule rating and assigned risk on the policy. Cancellation reason and pro rata endorsement. The three new endorsement change types. Twenty new pay components and the sub-type of a perquisite or per diem. Double time and the overtime record basis. Hours by class, weekly pay, officer weeks served, unpaid officers and other corporations. Wrap-up and project type on job sites. Exposure units, contract vehicles, mercantile receipts and farm acreage. The notice of additional premium. The PEO policy model. Forms 940 and 943 as source types. The gross sales ledger, area, admissions and exposure by subline for general liability.
+- Result additions: `collectability`, `noncompliance`, `audit_type_check`, `statistical_report`, `classification_corrections`, and seven new premium step names.
+- Every one of the 48 current payloads and results validates under the new schemas. So do the 48 files as they stood at release 1, under payload 0.3 and result 0.2, which confirms that older files stay valid until they are rebuilt.
+- `tests/contract/` puts every new field into a real payload or result and checks that a good value passes and a bad one is refused (32 tests).
+
+Where the specification overlaps an existing field or leaves a type open, this is what was done:
+
+| Item | Handled as |
+| --- | --- |
+| `policy.cancellation` `cancelled_by` and `effective_date` | Not added again. The existing `initiated_by` and `date` hold the same facts. Only `reason` and `pro_rata_endorsement` are new |
+| `evidence` on credits, deductible, schedule rating, wrap-up, units, vehicles and the sales ledger | A list of sources, each in the shape of any other source |
+| `gl.sales_ledger[].item` | A text value. The closed list of ISO Rule 24 items comes with the `gl_sales_items` table in work package 4 |
+| `statistical_report.report_level` and `correction_type`, and the `window` of a classification correction | Text, because the specification names no values. Work package 5 fixes them when the rules use them |
+| `officers[].other_corporations` | A list of entity ids |
