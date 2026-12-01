@@ -80,7 +80,7 @@ class Evaluation:
                 self.add_segment(p, rows, code, rated, len(segs) == 1, aud, held, work)
         work['uninsured'] = []
         for s in self.truth.subcontractors:
-            share = self.pack.one('subcontractor_minimums', self.as_of, state='ALL', subcontract_type=s['subcontract_type'])['minimum_share']
+            share = self.pack.one('subcontractor_minimums', self.as_of, state='ALL', subcontract_type=s['subcontract_type'])['minimum_share'] / 100   # stored as a percentage
             charged = D(0)
             for pmt in s['payments']:
                 if pmt.get('covered', s.get('insured', True)): continue
@@ -254,7 +254,7 @@ class Evaluation:
         disc, lo = D(0), D(0)
         for r in sorted(self.pack.lookup('premium_discount', self.as_of, carrier=self.carrier, state=st, table_type='type_a'), key=lambda r: r['band_from']):
             top = std if r['band_to'] is None else min(std, r['band_to'])
-            if top > lo: disc += (top - lo) * r['discount']
+            if top > lo: disc += (top - lo) * r['discount'] / 100   # stored as a percentage
             if r['band_to'] is None or std <= r['band_to']: break
             lo = r['band_to']
         # Premium discount does not apply to a policy rated under a retrospective rating plan.
@@ -320,7 +320,7 @@ class Evaluation:
 
     def edition(self, st):
         r = [x for x in self.pack.lookup('loss_costs', self.as_of, state=st)]
-        return r[0]['effective_date'] if r else self.as_of
+        return r[0]['effective_from'] if r else self.as_of
 
     # ---------------- findings, outcome and result
     def result(self):
@@ -555,7 +555,7 @@ class GLEvaluation(Evaluation):
         return prem, fin
 
     def edition(self, st):
-        r = self.pack.lookup('gl_loss_costs', self.as_of, state=st); return r[0]['effective_date'] if r else self.as_of
+        r = self.pack.lookup('gl_loss_costs', self.as_of, state=st); return r[0]['effective_from'] if r else self.as_of
 
     def result(self):
         aud, held, work = self.exposure(); spec = self.spec; ex = spec['expected']

@@ -35,16 +35,18 @@ for c in req:
     for s in c.get('stop_gap', []): lines.append(check(f'{s} stop gap rate', lambda: pack.carrier_value(car, s, 'stop_gap_rate', d)))
     if c.get('retro'):
         for s in c['states']: lines.append(check(f'{s} retro tax multiplier', lambda: pack.one('retro_tax_multipliers', d, state=s)['tax_multiplier']))
-conf = collections.defaultdict(list)
+conf = collections.defaultdict(collections.Counter); counts = collections.defaultdict(collections.Counter)
 for t, rows in pack.rows.items():
     for r in rows:
-        if r.get('confirm'):
-            key = ' '.join(str(r[k]) for k in pack.tables[t]['key'] if k != 'effective_date' and r.get(k) is not None)
-            conf[t].append(f"{key}: {r.get('source_ref') or ''}")
-out = [f"# Reference pack coverage\n\nPack {pack.meta['name']} {pack.meta['version']}: {sum(len(r) for r in pack.rows.values())} rows in {len(pack.tables)} tables. Validation problems: {len(problems)}. Missing lookups: {fails}.\n",
-       "## Lookups by case"] + lines + ["\n## Rows still to confirm\n\nThese rows carry confirm=true. Their structure is in place. A code, wording, rule or unit needs checking against the licensed source.\n"]
-for t, items in conf.items():
-    uniq = sorted(set(items)); out.append(f"\n### {t} ({len(uniq)})\n"); out += [f'- {x}' for x in uniq]
+        counts[t][r['verified']] += 1
+        if r['verified'] == 'needs_licensed_confirmation': conf[t][r['source']] += 1
+vt = ['| Table | Rows | public_fact | needs_licensed_confirmation | design_decision |', '| --- | --- | --- | --- | --- |'] + [
+    f"| {t} | {sum(c.values())} | {c['public_fact']} | {c['needs_licensed_confirmation']} | {c['design_decision']} |" for t, c in sorted(counts.items())]
+out = [f"# Reference pack coverage\n\nPack {pack.meta['name']} {pack.meta['version']}: {sum(len(r) for r in pack.rows.values())} rows in {len(pack.tables)} tables. Validation problems: {len(problems)}. Lookups with no row: {fails}.\n",
+       "## Rows by how they are verified\n\nEvery row carries `verified`. public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source, which includes figures set near published levels. design_decision: a value the project sets itself.\n"] + vt + [
+       "\n## Lookups by case"] + lines + ["\n## Rows still to confirm, by table and source\n\nThe structure of these rows is in place. Each source line gives the number of rows that rest on it. A value, code, wording, rule or unit needs checking against the licensed source."]
+for t, items in sorted(conf.items()):
+    out.append(f"\n### {t} ({sum(items.values())} rows)\n"); out += [f'- {x}: {n}' for x, n in sorted(items.items())]
 manifest = json.load(open(f'{root}/cases/manifest.json'))['cases']; kinds, rules, per_case = collections.Counter(), collections.Counter(), []
 for c in manifest:
     if c['status'] != 'built': continue

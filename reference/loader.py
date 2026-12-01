@@ -45,15 +45,16 @@ class ReferencePack:
                         except ValueError: errors.append(f'{name} row {i}: {c["name"]} is not a date')
             keyed = {}
             for r in self.rows[name]:
-                k = tuple(r[c] for c in m['key'] if c != 'effective_date')
+                k = tuple(r[c] for c in m['key'] if c != 'effective_from')
                 keyed.setdefault(k, []).append(r)
             for k, rs in keyed.items():
                 if not m['effective_dated']:
                     if len(rs) > 1: errors.append(f'{name}: duplicate key {k}')
                     continue
-                rs = sorted(rs, key=lambda r: r['effective_date'])
+                rs = sorted(rs, key=lambda r: r['effective_from'])
                 for a, b in zip(rs, rs[1:]):
-                    if a['expiration_date'] is None or a['expiration_date'] >= b['effective_date']: errors.append(f'{name}: overlapping periods for {k}')
+                    if a['effective_to'] is None or a['effective_to'] >= b['effective_from']: errors.append(f'{name}: overlapping periods for {k}')
+                    elif a['effective_to'] + dt.timedelta(days=1) < b['effective_from'] and not m.get('allow_gaps'): errors.append(f'{name}: gap in dates for {k}, from {a["effective_to"]} to {b["effective_from"]}')
         return errors
 
     def lookup(self, table, as_of, **keys):
@@ -62,7 +63,7 @@ class ReferencePack:
         m = self.tables[table]; out = []
         for r in self.rows[table]:
             if any(r.get(k) != v for k, v in keys.items()): continue
-            if m['effective_dated'] and not (r['effective_date'] <= as_of and (r['expiration_date'] is None or as_of <= r['expiration_date'])): continue
+            if m['effective_dated'] and not (r['effective_from'] <= as_of and (r['effective_to'] is None or as_of <= r['effective_to'])): continue
             out.append(r)
         return out
 
@@ -72,11 +73,8 @@ class ReferencePack:
         return rs[0]
 
     def date_rule(self, rule_id, on):
-        """The value of a date rule on a date. Rows carry effective_from and effective_to, the release 2 convention."""
-        on = on if isinstance(on, dt.date) else dt.date.fromisoformat(on)
-        rows = [r for r in self.rows['date_rules'] if r['rule_id'] == rule_id and r['effective_from'] <= on and (r['effective_to'] is None or on <= r['effective_to'])]
-        if len(rows) != 1: raise LookupError(f'date_rules {rule_id} on {on}: {len(rows)} rows')
-        return rows[0]['value']
+        """The value of a date rule on a date."""
+        return self.one('date_rules', on, rule_id=rule_id)['value']
 
     def carrier_rate(self, carrier, state, class_code, as_of):
         """Carrier rate per 100 of payroll. Loss cost and pure premium states: the bureau value times the carrier multiplier.
@@ -85,7 +83,7 @@ class ReferencePack:
         row = self.one('loss_costs', as_of, state=state, class_code=class_code)
         if not row['published']: raise LookupError(f'{state} {class_code}: no value published')
         places = int(self.carrier_value(carrier, state, 'rate_rounding_places', as_of))
-        if row['value_type'] == 'rate': factor = 1 + self.carrier_value(carrier, state, 'rate_deviation', as_of)
+        if row['value_type'] == 'rate': factor = 1 + self.carrier_value(carrier, state, 'rate_deviation', as_of) / 100   # stored as a percentage
         else: factor = self.carrier_value(carrier, state, 'loss_cost_multiplier', as_of)
         return (row['value'] * factor).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 

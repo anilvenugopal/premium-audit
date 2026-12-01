@@ -1,14 +1,18 @@
 {
-  "table": "audit_requirements",
-  "description": "State requirements on audit timing and method",
-  "file": "data/audit_requirements.csv",
-  "grain": "one row per state, requirement and effective period",
+  "table": "state_misc_values",
+  "description": "State advisory miscellaneous values",
+  "file": "data/state_misc_values.csv",
+  "grain": "one row per state, item and effective period",
   "key": [
     "state",
-    "requirement",
-    "effective_date"
+    "item",
+    "effective_from"
   ],
   "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
   "columns": [
     {
       "name": "state",
@@ -18,11 +22,11 @@
       "code_list": "state"
     },
     {
-      "name": "requirement",
+      "name": "item",
       "type": "enum",
       "required": true,
-      "description": "Requirement",
-      "code_list": "audit_requirement"
+      "description": "Value",
+      "code_list": "state_misc_item"
     },
     {
       "name": "value",
@@ -37,13 +41,13 @@
       "description": "Unit"
     },
     {
-      "name": "effective_date",
+      "name": "effective_from",
       "type": "date",
       "required": true,
       "description": "First policy effective date the row applies to"
     },
     {
-      "name": "expiration_date",
+      "name": "effective_to",
       "type": "date",
       "required": false,
       "description": "Last policy effective date the row applies to. Blank means in force"
@@ -56,24 +60,18 @@
       "code_list": "effective_date_basis"
     },
     {
-      "name": "provenance",
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
       "type": "enum",
       "required": true,
-      "description": "Public fact or approximation",
-      "code_list": "provenance"
-    },
-    {
-      "name": "confirm",
-      "type": "boolean",
-      "required": true,
-      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
-    },
-    {
-      "name": "source_ref",
-      "type": "string",
-      "required": false,
-      "description": "Source, or basis of an approximation"
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
     }
   ],
-  "licensed_equivalent": "State statutes, regulations and bureau rules"
+  "licensed_equivalent": "Bureau miscellaneous values pages; state notices"
 }

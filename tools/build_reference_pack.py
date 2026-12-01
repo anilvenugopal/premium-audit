@@ -1,21 +1,29 @@
 """Builds the reference pack. Tables, columns, code values and effective date ranges follow the published structure.
 Figures are approximations. Items not yet confirmed carry confirm=true and are listed by the coverage report."""
-import json, csv, os, sys, datetime as dt, zlib
+import json, csv, os, sys, shutil, datetime as dt, zlib
 H = lambda t: zlib.crc32(t.encode())
 from decimal import Decimal as D, ROUND_HALF_UP
 P = sys.argv[1]
-for sub in ('metadata/tables', 'metadata/code_lists', 'data'): os.makedirs(os.path.join(P, sub), exist_ok=True)
-for sub in ('metadata/tables', 'metadata/code_lists', 'data'):
-    for f in os.listdir(os.path.join(P, sub)): os.remove(os.path.join(P, sub, f))
+shutil.rmtree(os.path.join(P, 'metadata'), ignore_errors=True); shutil.rmtree(os.path.join(P, 'data'), ignore_errors=True)
+for sub in ('metadata/code_lists', 'data/schemas'): os.makedirs(os.path.join(P, sub), exist_ok=True)
 J = lambda p, o: json.dump(o, open(os.path.join(P, p), 'w'), indent=2)
 def col(n, t, desc, req=True, cl=None, unit=None):
+    if unit == 'fraction': unit = 'percent'
     c = {'name': n, 'type': t, 'required': req, 'description': desc}
     if cl: c['code_list'] = cl
     if unit: c['unit'] = unit
+    if unit and unit.startswith('USD'): c['currency'] = 'USD'; c['decimals'] = 2
     return c
-EFF = [col('effective_date', 'date', 'First policy effective date the row applies to'), col('expiration_date', 'date', 'Last policy effective date the row applies to. Blank means in force', False),
+EFF = [col('effective_from', 'date', 'First policy effective date the row applies to'), col('effective_to', 'date', 'Last policy effective date the row applies to. Blank means in force', False),
        col('effective_date_basis', 'enum', 'How the effective date was set', cl='effective_date_basis')]
-PROV = [col('provenance', 'enum', 'Public fact or approximation', cl='provenance'), col('confirm', 'boolean', 'True where a code, wording or rule still needs confirmation against the licensed source'), col('source_ref', 'string', 'Source, or basis of an approximation', False)]
+PROV = [col('source', 'string', 'Where the value comes from, or the basis of an approximation'),
+        col('verified', 'enum', 'public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself', cl='verified')]
+COVERAGE_START = '2024-01-01'
+# Columns that hold a percentage are stored as percentages, never as fractions.
+PERCENT = {('premium_discount', 'discount'), ('subcontractor_minimums', 'minimum_share'), ('deductible_ler', 'loss_elimination_ratio')}
+PERCENT_ITEMS = {('carrier_rating_values', 'rate_deviation'), ('state_misc_values', 'uslh_coverage_percentage')}
+# How a table is searched: by exact key, or by band
+LOOKUP = {'premium_discount': {'kind': 'band', 'bounds': 'The band starts after band_from and ends at band_to, inclusive'}}
 S = col('state', 'string', 'Two-letter state code', cl='state')
 CARRIER = col('carrier', 'string', 'Carrier name', cl='carrier')
 T = {
@@ -68,18 +76,22 @@ T = {
    [col('premium_basis', 'enum', 'Premium basis', cl='gl_basis'), col('item', 'string', 'Item'), col('treatment', 'enum', 'include or exclude', cl='treatment')], 'ISO Commercial Lines Manual premium base definitions'),
  'gl_loss_costs': ('General liability loss costs per unit of exposure', 'one row per state, class and effective period', ['state', 'class_code', 'effective_date'], True,
    [S, col('class_code', 'string', 'Class code'), col('premises_operations', 'decimal', 'Premises and operations loss cost', False), col('products_completed_operations', 'decimal', 'Products and completed operations loss cost', False)], 'ISO loss costs'),
+ 'date_rules': ('Parameters of the date model: how long a dated statement holds and when two statements count as being for the same date', 'one row per rule and effective period', ['rule_id', 'effective_date'], True,
+   [col('state', 'string', 'State, or ALL', cl='state_or_all'), col('rule_id', 'string', 'The date rule'), col('value', 'integer', 'The value of the rule'), col('unit', 'string', 'Unit of the value')], 'Release 2 specification'),
  'gl_carrier_rules': ('Carrier rules for general liability audits', 'one row per carrier and rule', ['carrier', 'rule_id'], False,
    [CARRIER, col('rule_id', 'enum', 'Rule', cl='gl_rule'), col('value', 'string', 'Rule value')], 'Carrier general liability manual'),
 }
 ds = {'name': 'premium-audit-reference-pack', 'version': '2026.11.2', 'as_of': '2026-11-15', 'coverage_start': '2024-01-01',
       'description': 'Reference data for premium audit evaluation. Tables, columns, codes and effective date ranges follow the published structure. Figures are approximations.',
-      'provenance': {'public_fact': 'A fact from a public filing, order, notice, plan or manual page named in source_ref', 'approximation': 'A figure set near published levels'},
+      'verified': {'public_fact': 'A public bureau page, filing, order, notice or statute states the value, and the row names it in source', 'needs_licensed_confirmation': 'Not yet confirmed against a licensed source. Figures set near published levels are here', 'design_decision': 'A value the project sets itself'},
       'effective_date_basis': {'actual': 'The date stated in the source', 'filing_cycle': "The state's filing cycle date", 'coverage_start': 'The rule predates the pack. Dated from the start of coverage'},
-      'lookup_rule': 'A row applies when effective_date <= policy effective date and expiration_date is blank or >= policy effective date.',
-      'tables': [f'metadata/tables/{t}.json' for t in T], 'code_lists': 'metadata/code_lists'}
+      'lookup_rule': 'A row applies when effective_from <= policy effective date and effective_to is blank or >= policy effective date.',
+      'tables': [f'data/schemas/{t}.json' for t in T], 'code_lists': 'metadata/code_lists'}
 J('metadata/dataset.json', ds)
 for t, (desc, grain, key, dated, cols, lic) in T.items():
-    J(f'metadata/tables/{t}.json', {'table': t, 'description': desc, 'file': f'data/{t}.csv', 'grain': grain, 'key': key, 'effective_dated': dated, 'columns': cols + (EFF if dated else []) + PROV, 'licensed_equivalent': lic})
+    names = [c['name'] for c in cols]; std = ([] if 'state' in names else [col('state', 'string', 'State, or ALL where the row applies everywhere', cl='state_or_all')]) + EFF + PROV
+    J(f'data/schemas/{t}.json', {'table': t, 'description': desc, 'file': f'data/{t}.csv', 'grain': grain, 'key': [('effective_from' if k == 'effective_date' else k) for k in key], 'effective_dated': dated,
+        'lookup': LOOKUP.get(t, {'kind': 'exact'}), 'allow_gaps': False, 'columns': cols + std, 'licensed_equivalent': lic})
 
 STATES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'DC': 'District of Columbia', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming'}
 BUREAU = {'CA': 'WCIRB-CA', 'DE': 'DCRB-DE', 'IN': 'ICRB-IN', 'MA': 'WCRIBMA-MA', 'MI': 'CAOM-MI', 'MN': 'MWCIA-MN', 'NJ': 'CRIB-NJ', 'NY': 'NYCIRB-NY', 'NC': 'NCRB-NC', 'PA': 'PCRB-PA', 'WI': 'WCRB-WI'}
@@ -102,7 +114,7 @@ CL = {'state': sorted(STATES), 'state_or_all': ['ALL'] + sorted(STATES), 'state_
  'audit_requirement': ['complete_within_days', 'physical_audit_premium_threshold'], 'match_type': ['exact', 'partial'],
  'gl_basis': ['admissions', 'area', 'each', 'gross_sales', 'payroll', 'total_cost', 'total_operating_expenditures', 'units'], 'products_rating': ['included', 'separate'], 'treatment': ['include', 'exclude'],
  'gl_rule': ['uninsured_subcontractor_treatment', 'intercompany_sales_between_named_insureds', 'minimum_premium_applies', 'clerical_payroll_rated'],
- 'provenance': ['public_fact', 'approximation'], 'effective_date_basis': ['actual', 'filing_cycle', 'coverage_start']}
+ 'verified': ['public_fact', 'needs_licensed_confirmation', 'design_decision'], 'effective_date_basis': ['actual', 'filing_cycle', 'coverage_start']}
 for k, v in CL.items(): J(f'metadata/code_lists/{k}.json', {'code_list': k, 'values': v})
 ROWS = {t: [] for t in T}
 def add(t, **r):
@@ -272,9 +284,25 @@ for s, codes in [('NY', ['91580', '91583', '91585', '91342', '92338', '92478', '
         for c in codes:
             base = {'91580': 3.5, '91583': 1.1, '91585': 0.9, '91342': 9.5, '92338': 11.0, '92478': 3.8, '98305': 6.2, '10100': 1.2, '15224': 1.4, '53374': 0.8}[c] * (1.6 if s == 'NY' else 1.0)
             add('gl_loss_costs', state=s, class_code=c, premises_operations=q(base, 3), products_completed_operations=q(base * (0.4 if c.startswith('9158') else 0.55 if c.startswith('9') else 0.7), 3), effective_date=e, expiration_date=x, effective_date_basis='coverage_start', provenance='approximation', source_ref='Near published levels')
+add('date_rules', state='ALL', rule_id='as_of_statement_max_months', value='12', unit='months', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Decision D5 of the release 2 specification: an as-of statement holds until the next dated statement about the same subject and no longer than this many months unless a later document confirms it')
+add('date_rules', state='ALL', rule_id='statement_conflict_window_days', value='31', unit='days', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Release 2 specification work package 1: statements that give different values for the same date. Two statements dated within this many days of each other are treated as the same date')
 # ---- write
+def convert(t, r):
+    """A row in the release 2 parameter table standard: effective_from, effective_to, source and verified, percentages as percentages."""
+    o = dict(r); lic = T[t][5]
+    o['effective_from'] = o.pop('effective_date', '') or COVERAGE_START; o['effective_to'] = o.pop('expiration_date', '')
+    src = o.pop('source_ref', '') or (lic if lic != 'None' else 'Reference pack build'); prov = o.pop('provenance', 'public_fact'); conf = o.pop('confirm', 'false')
+    o['source'] = src
+    o['verified'] = 'design_decision' if src in ('Case carrier filing',) or t == 'date_rules' else 'public_fact' if (prov == 'public_fact' and conf == 'false') else 'needs_licensed_confirmation'
+    o.setdefault('state', 'ALL'); o.setdefault('effective_date_basis', 'coverage_start')
+    pct = lambda v: format((D(v) * 100).normalize(), 'f') if v not in ('', None) else v
+    for (tt, c) in PERCENT:
+        if tt == t and c in o: o[c] = pct(o[c])
+    for (tt, item) in PERCENT_ITEMS:
+        if tt == t and o.get('item') == item: o['value'] = pct(o['value']); o['unit'] = 'percent'
+    return o
 for t, rows in ROWS.items():
-    cols = [c['name'] for c in json.load(open(os.path.join(P, 'metadata', 'tables', f'{t}.json')))['columns']]
+    cols = [c['name'] for c in json.load(open(os.path.join(P, 'data', 'schemas', f'{t}.json')))['columns']]
     with open(os.path.join(P, 'data', f'{t}.csv'), 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); [w.writerow({k: r.get(k, '') for k in cols}) for r in rows]
+        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); [w.writerow({k: convert(t, r).get(k, '') for k in cols}) for r in rows]
 print({t: len(r) for t, r in ROWS.items()})

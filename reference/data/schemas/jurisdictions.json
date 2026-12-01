@@ -7,6 +7,10 @@
     "state"
   ],
   "effective_dated": false,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
   "columns": [
     {
       "name": "state",
@@ -55,23 +59,36 @@
       "description": "Build phase"
     },
     {
-      "name": "provenance",
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
       "type": "enum",
       "required": true,
-      "description": "Public fact or approximation",
-      "code_list": "provenance"
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
     },
     {
-      "name": "confirm",
-      "type": "boolean",
-      "required": true,
-      "description": "True where a code, wording or rule still needs confirmation against the licensed source"
-    },
-    {
-      "name": "source_ref",
+      "name": "source",
       "type": "string",
-      "required": false,
-      "description": "Source, or basis of an approximation"
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
     }
   ],
   "licensed_equivalent": "None"

@@ -1,6 +1,34 @@
 # Reference pack coverage
 
-Pack premium-audit-reference-pack 2026.11.2: 3227 rows in 20 tables. Validation problems: 0. Missing lookups: 0.
+Pack premium-audit-reference-pack 2026.11.2: 3229 rows in 21 tables. Validation problems: 0. Lookups with no row: 0.
+
+## Rows by how they are verified
+
+Every row carries `verified`. public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source, which includes figures set near published levels. design_decision: a value the project sets itself.
+
+| Table | Rows | public_fact | needs_licensed_confirmation | design_decision |
+| --- | --- | --- | --- | --- |
+| audit_requirements | 2 | 2 | 0 | 0 |
+| carrier_rating_values | 250 | 0 | 0 | 250 |
+| class_codes | 73 | 37 | 36 | 0 |
+| code_crosswalk | 9 | 6 | 3 | 0 |
+| date_rules | 2 | 0 | 0 | 2 |
+| deductible_ler | 1638 | 0 | 1638 | 0 |
+| gl_basis_definitions | 7 | 7 | 0 | 0 |
+| gl_carrier_rules | 16 | 0 | 16 | 0 |
+| gl_classes | 10 | 7 | 3 | 0 |
+| gl_loss_costs | 10 | 0 | 10 | 0 |
+| jurisdictions | 51 | 44 | 7 | 0 |
+| loss_costs | 154 | 0 | 154 | 0 |
+| noncompliance | 23 | 0 | 23 | 0 |
+| officer_limits | 90 | 1 | 89 | 0 |
+| payroll_rules | 179 | 150 | 29 | 0 |
+| premium_algorithm | 207 | 117 | 90 | 0 |
+| premium_discount | 376 | 0 | 0 | 376 |
+| retro_tax_multipliers | 6 | 0 | 6 | 0 |
+| state_misc_values | 109 | 2 | 107 | 0 |
+| statistical_codes | 14 | 14 | 0 | 0 |
+| subcontractor_minimums | 3 | 3 | 0 | 0 |
 
 ## Lookups by case
 
@@ -520,256 +548,97 @@ WC, policy effective 2025-01-01, Pacific Crest Indemnity Company
 | AZ terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
-## Rows still to confirm
+## Rows still to confirm, by table and source
 
-These rows carry confirm=true. Their structure is in place. A code, wording, rule or unit needs checking against the licensed source.
+The structure of these rows is in place. Each source line gives the number of rows that rest on it. A value, code, wording, rule or unit needs checking against the licensed source.
 
+### class_codes (36 rows)
 
-### jurisdictions (7)
+- Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table: 36
 
-- CA: NCCI Anticipated Effective Dates by State; bureau circulars
-- DE: NCCI Anticipated Effective Dates by State; bureau circulars
-- FL: NCCI Anticipated Effective Dates by State; bureau circulars
-- IN: NCCI Anticipated Effective Dates by State; bureau circulars
-- MI: NCCI Anticipated Effective Dates by State; bureau circulars
-- MN: NCCI Anticipated Effective Dates by State; bureau circulars
-- NC: NCCI Anticipated Effective Dates by State; bureau circulars
+### code_crosswalk (3 rows)
 
-### class_codes (36)
+- Published cross-references: 3
 
-- AL 7219: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- AL 7228: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- AL 7229: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- AZ 8017: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- CA 5195: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- CA 8742: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- CA 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- FL 5645: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- GA 8017: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- LA 8018: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MA 5537: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MA 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MI 0042: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MI 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MN 5191: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MN 8742: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MN 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MS 7219: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MS 7228: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- MS 7229: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- NJ 5403: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- NJ 6005: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- NJ 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- NY 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- OK 8018: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- PA 0899: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- PA 0951: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- TN 7219: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- TN 7228: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- TN 7229: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- TX 8018: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- TX 9014: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- VA 8803: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- WI 3632: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- WI 8742: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
-- WI 8810: Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table
+### deductible_ler (1638 rows)
 
-### officer_limits (9)
+- Shape of the Georgia table: 1638
 
-- CA executive_officer: Reported 2026 California limits. Confirm against the WCIRB USRP
-- IN executive_officer: Unit and value to confirm against the bureau table
-- MA executive_officer: Unit and value to confirm against the bureau table
-- MI executive_officer: Unit and value to confirm against the bureau table
-- MN executive_officer: Unit and value to confirm against the bureau table
-- NC executive_officer: Unit and value to confirm against the bureau table
-- NJ executive_officer: Unit and value to confirm against the bureau table
-- NY executive_officer: Unit and value to confirm against the bureau table
-- WI executive_officer: Unit and value to confirm against the bureau table
+### gl_carrier_rules (16 rows)
 
-### payroll_rules (29)
+- Carrier rule: 4
+- Carrier rule. Clerical office payroll is not rated under contractor classes: 4
+- Carrier rule. ISO gross sales definition does not address intercompany sales: 4
+- Common carrier practice. Carrier-specific: 4
 
-- CA overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- CA salary_deferrals_included: NCCI payroll rule
-- CA tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- DE salary_deferrals_included: NCCI payroll rule
-- IN overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- IN salary_deferrals_included: NCCI payroll rule
-- IN tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- MA overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- MA salary_deferrals_included: NCCI payroll rule
-- MA tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- MI overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- MI salary_deferrals_included: NCCI payroll rule
-- MI tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- MN overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- MN salary_deferrals_included: NCCI payroll rule
-- MN tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- NC overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- NC salary_deferrals_included: NCCI payroll rule
-- NC tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- NJ overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- NJ salary_deferrals_included: NCCI payroll rule
-- NJ tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- NY overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- NY salary_deferrals_included: NCCI payroll rule
-- NY tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
-- PA salary_deferrals_included: NCCI payroll rule
-- WI overtime_premium_excluded: NCCI payroll rule; bureau equivalents to confirm
-- WI salary_deferrals_included: NCCI payroll rule
-- WI tips_included: ICW Group payroll reporting instructions; NCCI payroll rule
+### gl_classes (3 rows)
 
-### premium_algorithm (90)
+- Published class lists and cross-references. Exact ISO wording to confirm where flagged: 3
 
-- CA 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- CA 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- IN 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MA 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MI 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- MN 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NC 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NJ 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- NY 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- PA 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 1: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 2: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 3: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 4: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 5: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 6: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 7: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 8: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
-- WI 9: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm
+### gl_loss_costs (10 rows)
 
-### noncompliance (23)
+- Near published levels: 10
 
-- AL: NCCI Item B-1429 countrywide value. State adoption to confirm
-- AZ: NCCI Item B-1429 countrywide value. State adoption to confirm
-- CA: NCCI Item B-1429 countrywide value. State adoption to confirm
-- FL: NCCI Item B-1429 countrywide value. State adoption to confirm
-- GA: NCCI Item B-1429 countrywide value. State adoption to confirm
-- IL: NCCI Item B-1429 countrywide value. State adoption to confirm
-- IN: NCCI Item B-1429 countrywide value. State adoption to confirm
-- LA: NCCI Item B-1429 countrywide value. State adoption to confirm
-- MA: NCCI Item B-1429 countrywide value. State adoption to confirm
-- MI: NCCI Item B-1429 countrywide value. State adoption to confirm
-- MN: NCCI Item B-1429 countrywide value. State adoption to confirm
-- MO: NCCI Item B-1429 countrywide value. State adoption to confirm
-- MS: NCCI Item B-1429 countrywide value. State adoption to confirm
-- NC: NCCI Item B-1429 countrywide value. State adoption to confirm
-- NJ: NCCI Item B-1429 countrywide value. State adoption to confirm
-- NY: NCCI Item B-1429 countrywide value. State adoption to confirm
-- OK: NCCI Item B-1429 countrywide value. State adoption to confirm
-- OR: NCCI Item B-1429 countrywide value. State adoption to confirm
-- PA: NCCI Item B-1429 countrywide value. State adoption to confirm
-- TN: NCCI Item B-1429 countrywide value. State adoption to confirm
-- TX: NCCI Item B-1429 countrywide value. State adoption to confirm
-- VA: NCCI Item B-1429 countrywide value. State adoption to confirm
-- WI: NCCI Item B-1429 countrywide value. State adoption to confirm
+### jurisdictions (7 rows)
 
-### code_crosswalk (3)
+- NCCI Anticipated Effective Dates by State; bureau circulars: 7
 
-- NCCI 8742 CA 8742: Published cross-references
-- NCCI 8742 PA 0951: Published cross-references
-- NCCI 9082 PA 0899: Published cross-references
+### loss_costs (154 rows)
 
-### gl_classes (3)
+- Near published levels for the class and state: 154
 
-- 91580: Published class lists and cross-references. Exact ISO wording to confirm where flagged
-- 91583: Published class lists and cross-references. Exact ISO wording to confirm where flagged
-- 91585: Published class lists and cross-references. Exact ISO wording to confirm where flagged
+### noncompliance (23 rows)
+
+- NCCI Item B-1429 countrywide value. State adoption to confirm: 23
+
+### officer_limits (89 rows)
+
+- Near published NCCI-state levels: 78
+- Near the 2026 California limits: 1
+- Near the prior Pennsylvania value: 1
+- Reported 2026 California limits. Confirm against the WCIRB USRP: 1
+- Unit and value to confirm against the bureau table: 8
+
+### payroll_rules (29 rows)
+
+- ICW Group payroll reporting instructions; NCCI payroll rule: 9
+- NCCI payroll rule: 11
+- NCCI payroll rule; bureau equivalents to confirm: 9
+
+### premium_algorithm (90 rows)
+
+- Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm: 90
+
+### retro_tax_multipliers (6 rows)
+
+- Near published retrospective tax multipliers: 6
+
+### state_misc_values (107 rows)
+
+- Near the Georgia miscellaneous values page: 104
+- Near the PA State Workers Insurance Fund value: 3
 
 ## Defect coverage across built cases
 
 | Case | Issues | Kinds |
 | --- | --- | --- |
-| W1 | 4 | conflicting, duplicated, missing, quality |
-| W2 | 7 | conflicting, corrected, duplicated, missing, quality |
-| W3 | 6 | conflicting, duplicated, quality |
-| W4 | 4 | conflicting, missing |
+| W1 | 5 | conflicting, duplicated, missing, quality |
+| W2 | 10 | conflicting, corrected, duplicated, missing, quality |
+| W3 | 9 | conflicting, duplicated, quality |
+| W4 | 5 | conflicting, missing |
 | W5 | 5 | conflicting, duplicated, missing, quality |
-| W6 | 5 | conflicting, duplicated, missing, quality |
+| W6 | 6 | conflicting, duplicated, missing, quality |
 | W7 | 3 | conflicting, missing |
 | W8 | 0 |  |
-| W9 | 0 |  |
-| W10 | 3 | conflicting, duplicated |
+| W9 | 1 | quality |
+| W10 | 4 | conflicting, duplicated, quality |
 | W11 | 3 | conflicting, missing, quality |
 | W12 | 3 | conflicting, corrected |
 | W13 | 3 | conflicting, duplicated, quality |
 | W14 | 3 | conflicting, quality |
 | W15 | 3 | conflicting, duplicated, quality |
 | W16 | 3 | conflicting, duplicated, quality |
-| W17 | 3 | conflicting, duplicated |
+| W17 | 4 | conflicting, duplicated, missing |
 | W18 | 3 | conflicting, quality |
 | W19 | 2 | corrected, quality |
 | W20 | 3 | conflicting, duplicated, quality |
@@ -779,19 +648,19 @@ These rows carry confirm=true. Their structure is in place. A code, wording, rul
 
 | Kind | Issues |
 | --- | --- |
-| missing | 11 |
-| conflicting | 29 |
+| missing | 12 |
+| conflicting | 33 |
 | duplicated | 14 |
-| quality | 18 |
+| quality | 25 |
 | corrected | 3 |
 
 | Rule | Issues |
 | --- | --- |
-| 1 | 9 |
-| 2 | 4 |
+| 1 | 10 |
+| 2 | 9 |
 | 3 | 1 |
 | 4 | 2 |
-| 5 | 2 |
+| 5 | 4 |
 | 6 | 1 |
 | 7 | 1 |
 | 8 | 3 |
@@ -799,12 +668,12 @@ These rows carry confirm=true. Their structure is in place. A code, wording, rul
 | 10 | 0 |
 | 11 | 0 |
 | 12 | 3 |
-| 13 | 21 |
+| 13 | 23 |
 | 14 | 0 |
 | 15 | 0 |
 | 16 | 13 |
 | 17 | 3 |
-| 18 | 5 |
+| 18 | 7 |
 
 Rules 10, 11, 14 and 15 govern the system's own handling (citations, masking of identifiers, model proposals, schema versions). Every case tests them, and no planted defect is needed.
 
