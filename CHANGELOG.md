@@ -59,3 +59,9 @@ Other changes:
 - Documents are rebuilt with the fonts installed on the build machine, so line wrapping and some label boxes differ slightly from the committed files. Text, values and results are unchanged.
 
 Not yet done, and left for later work packages: `date_check` runs on the finished payload. The answer key still computes premium from the case truth, so `date_check` reports and raises issues but does not yet stop a fact from entering a rule. Timelines are not populated for ownership or class. The date rules and the check are not yet written as catalogue records, which is work package 2.
+
+Decisions recorded after this work package:
+
+- The date check stays report-only until work package 2, where it gates the answer key. Facts with no known period, and anything inconclusive, are also flagged for review by a person.
+- The new data quality issues in W2 and W3 stay, because the records they cover are wholly outside the policy period.
+- Every reference table follows the specification's column convention, including the existing tables, which are converted in work package 2. The value `design_decision` is allowed in `verified` for a value the project sets itself.
