@@ -1618,6 +1618,176 @@
       ],
       "description": "The check made before any rule runs: which facts fall inside the audit period, which are set aside and which have no known period"
     },
+    "trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9-]+$"
+          },
+          "version": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "values": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "How many stated values the payload holds at the path"
+                },
+                "from": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "to": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The records the values come from"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "path"
+              ]
+            },
+            "description": "Each input path, with how many values it holds, the dates they cover and the records they come from. Filled from the payload by the engine"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "table": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "table",
+                "key"
+              ]
+            },
+            "description": "Each reference row the rule read"
+          },
+          "selected_by": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "basis": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "basis"
+            ],
+            "description": "The date used to select the version, and what it is"
+          },
+          "output": {
+            "type": "object",
+            "description": "What the rule wrote: counts of what it added to the result, and the figures it reports"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "The rule's explanation template filled from the output"
+          },
+          "held": {
+            "type": "boolean",
+            "description": "True when the rule did not run because a required input was missing"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "version",
+          "inputs",
+          "parameters",
+          "selected_by",
+          "output",
+          "explanation"
+        ],
+        "description": "One run of one rule, written by the engine from what it saw the rule read and write"
+      },
+      "description": "Every rule run, in the order it ran"
+    },
+    "ruleset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "content_hash": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "content_hash"
+      ],
+      "description": "The rule set that produced the result: its id and the content hash of every record and table"
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "item_id": {
+            "type": "string",
+            "description": "The review item the decision answers"
+          },
+          "original_output": {},
+          "new_output": {},
+          "auditor": {
+            "type": "string"
+          },
+          "decided_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "original_output",
+          "new_output",
+          "auditor",
+          "reason"
+        ],
+        "description": "An auditor's override of one rule's output for this audit. It never changes a record or a parameter table"
+      },
+      "description": "Auditor overrides of rule outputs, with the reason for each"
+    },
     "lifecycle": {
       "type": "object",
       "properties": {

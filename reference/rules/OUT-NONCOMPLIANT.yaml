@@ -1,0 +1,58 @@
+id: OUT-NONCOMPLIANT
+title: Non-compliant outcome
+kind: outcome
+line: WC
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: carrier_guideline
+depends_on: []
+sequence: 30
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: custom
+  inputs:
+  - path: audit_workflow.attempts[*].attempt_date
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters: []
+  outputs:
+  - kind: records_request
+    id: RQ
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 10.1, non-compliant
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:a25317dfe24879b3c041a47482bd3d45a4511b77386115efa69c2223bd7911dc
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 4.2, the insured does not respond
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:84dcff1c6adef1c7dd6949c1f758b9024722de2faa9cdfe1a06ab07ebf36e112
+    licence: public
+  tests:
+  - tests/rules/test_OUT-NONCOMPLIANT.py::normal
+  - tests/rules/test_OUT-NONCOMPLIANT.py::version_boundary
+  - tests/rules/test_OUT-NONCOMPLIANT.py::not_noncompliant
+  - tests/rules/test_OUT-NONCOMPLIANT.py::cancellation_credit
+explanation: When the insured gives no records after the required attempts, the outcome is non-compliant. No finding is raised, audited exposure stays at the estimate, and the records requested twice are listed. A cancelled policy credits the return premium pro rata on the days unearned.
+explanation_template: Outcome non-compliant
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

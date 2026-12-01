@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rule_record.v0.1",
+  "title": "Rule record, version 0.1",
+  "description": "The record of one rule of the premium audit answer key. The rule's details live here once. Code holds the body of the rule and nothing else.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "line",
+    "jurisdiction",
+    "layer",
+    "depends_on",
+    "versions",
+    "explanation",
+    "explanation_template",
+    "owner",
+    "status",
+    "history"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "date_check",
+        "check",
+        "classification",
+        "exposure_adjustment",
+        "finding",
+        "premium_step",
+        "outcome",
+        "collectability"
+      ]
+    },
+    "line": {
+      "enum": [
+        "WC",
+        "GL",
+        "both"
+      ]
+    },
+    "jurisdiction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "states",
+        "bureau"
+      ],
+      "properties": {
+        "states": {
+          "anyOf": [
+            {
+              "const": "all"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              }
+            }
+          ]
+        },
+        "bureau": {
+          "type": "string"
+        }
+      }
+    },
+    "layer": {
+      "enum": [
+        "statute",
+        "bureau_rule",
+        "carrier_filing",
+        "carrier_guideline"
+      ]
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sequence": {
+      "type": "integer",
+      "description": "The place of the rule among rules of its kind that no data dependency orders. It keeps result lists in one documented order"
+    },
+    "carrier_option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "option_id",
+        "default"
+      ],
+      "properties": {
+        "option_id": {
+          "type": "string"
+        },
+        "default": {}
+      }
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "effective_from",
+          "effective_to",
+          "effective_basis",
+          "operator",
+          "inputs",
+          "parameters",
+          "outputs",
+          "authority",
+          "tests"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+$"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inclusive at the start and exclusive at the end"
+          },
+          "effective_basis": {
+            "enum": [
+              "policy_effective_date",
+              "exposure_date",
+              "audit_completed_date",
+              "notice_date",
+              "transaction_date"
+            ]
+          },
+          "applies_when": {
+            "type": "string",
+            "description": "An expression in the language of reference/rules/EXPRESSIONS.md"
+          },
+          "operator": {
+            "enum": [
+              "include",
+              "exclude",
+              "exclude_fraction",
+              "clamp",
+              "prorate",
+              "cap_per_period",
+              "reclassify",
+              "split_by_records",
+              "rate",
+              "factor",
+              "flat_charge",
+              "minimum",
+              "band_credit",
+              "share_of_cost",
+              "threshold",
+              "date_window",
+              "decision_table",
+              "custom"
+            ]
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "type",
+                "required",
+                "when_missing"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The key the rule's function reads this input by"
+                },
+                "path": {
+                  "type": "string",
+                  "description": "A path in payload 0.4, with [*] for every item of a list"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "accepted_validity": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "period",
+                      "as_of",
+                      "unknown",
+                      "none"
+                    ]
+                  },
+                  "description": "The kinds of validity the rule accepts for this input"
+                },
+                "min_confidence": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "when_missing": {
+                  "enum": [
+                    "hold",
+                    "skip",
+                    "use_default",
+                    "request_records"
+                  ]
+                }
+              }
+            }
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "table",
+                "key",
+                "columns"
+              ],
+              "properties": {
+                "table": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "decision_table": {
+            "type": "string"
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "id"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "finding",
+                    "premium_step",
+                    "exposure_change",
+                    "data_quality_issue",
+                    "records_request",
+                    "flag"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rounding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step",
+              "mode",
+              "stage"
+            ],
+            "properties": {
+              "step": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "half_up",
+                  "half_even",
+                  "down",
+                  "up"
+                ]
+              },
+              "stage": {
+                "enum": [
+                  "per_worker",
+                  "per_class",
+                  "per_policy"
+                ]
+              }
+            }
+          },
+          "authority": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "citation",
+                "edition",
+                "retrieved_on",
+                "text_hash",
+                "licence"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string"
+                },
+                "edition": {
+                  "type": "string"
+                },
+                "retrieved_on": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "text_hash": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "A hash of the cited text. Null until the text has been retrieved. Licensed text is cited and hashed, never copied into the repository"
+                },
+                "licence": {
+                  "enum": [
+                    "public",
+                    "licensed_reference_only"
+                  ]
+                }
+              }
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "explanation_template": {
+      "type": "string"
+    },
+    "owner": {
+      "enum": [
+        "premium audit",
+        "actuarial",
+        "compliance"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "published",
+        "retired"
+      ]
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "change",
+          "author",
+          "approver",
+          "reason",
+          "ticket"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "change": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "approver": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "ticket": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

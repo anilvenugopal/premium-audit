@@ -1,0 +1,75 @@
+{
+  "table": "rule_parameters",
+  "description": "Values the answer key rules use that are not state or carrier values: floors, thresholds, divisors and rounding places",
+  "file": "data/rule_parameters.csv",
+  "grain": "one row per rule parameter and effective period",
+  "key": [
+    "rule_id",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "rule_id",
+      "type": "string",
+      "required": true,
+      "description": "The parameter"
+    },
+    {
+      "name": "value",
+      "type": "decimal",
+      "required": true,
+      "description": "The value"
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": true,
+      "description": "Unit of the value"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "None"
+}

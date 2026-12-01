@@ -1,0 +1,63 @@
+id: CHK-COMPLETENESS
+title: Completeness check
+kind: check
+line: both
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on: []
+sequence: 30
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: custom
+  inputs:
+  - path: records.received[*].record_type
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  - path: audit_workflow.records_requested[*].record_type
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters: []
+  outputs: []
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 10.2, order of checks, completeness check
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:2928ef5e0af1006e48d9dea87c87f5dd7cc8b807969aac6396bcc8b06c9d9e11
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 5, Question 4 of Section 5
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:802c270abd8633e2f90d07c632a1e07ce59b944be4179a0096521941f25fcfb9
+    licence: public
+  tests:
+  - tests/rules/test_CHK-COMPLETENESS.py::normal
+  - tests/rules/test_CHK-COMPLETENESS.py::version_boundary
+  - tests/rules/test_CHK-COMPLETENESS.py::declares_its_fields
+explanation: Every required record is present for every part of the period. Missing mandatory records produce the outcome incomplete, records requested. When the required attempts are exhausted the outcome is non-compliant.
+explanation_template: Completeness check read its fields and raised {check}
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

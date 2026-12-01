@@ -1,0 +1,57 @@
+id: PS-EXPERIENCE-MOD
+title: Experience modification
+kind: premium_step
+line: WC
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on: []
+sequence: 20
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: factor
+  inputs:
+  - name: exp
+    path: policy.rating_factors[*].experience_mod
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters: []
+  outputs:
+  - kind: premium_step
+    id: PS-EXPERIENCE-MOD
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 3.1, step 4
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:cbc017a5dd5e90eba114453fcf3be1e6ccad36acd925affc4ce169c7a86b4f1b
+    licence: public
+  tests:
+  - tests/rules/test_PS-EXPERIENCE-MOD.py::normal
+  - tests/rules/test_PS-EXPERIENCE-MOD.py::version_boundary
+  - tests/rules/test_PS-EXPERIENCE-MOD.py::rounding_half_up
+  - tests/rules/test_PS-EXPERIENCE-MOD.py::missing_input_holds
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_policy
+explanation: Multiplies manual premium by the experience modification on the policy.
+explanation_template: Experience modification {factor} applied
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

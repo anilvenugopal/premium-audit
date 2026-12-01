@@ -134,6 +134,10 @@ def annotate_labels(case):
         if k.endswith('-941x') and doc.get('quarter'):
             s, e = quarter_span(doc['quarter']); lab['dates'] = {'period_start': iso(s), 'period_end': iso(e), 'period_basis': 'document_period', 'date_basis': 'document_period', 'where': {}}
         else: lab['dates'] = label_dates(doc, lab, plan, by_key)
+        ov = next((o for o in (case.spec.get('hitl') or {}).get('date_overrides', []) if o['document'] == base), None)
+        if ov and not lab['dates'].get('period_start'):
+            # an auditor decided the period of a record that carries no date
+            lab['dates'].update(period_start=ov['from'], period_end=ov['to'], period_basis='auditor_decision', date_basis='auditor_decision')
 
 # ---------------------------------------------------------------- 2. validity of each value
 def _v(kind, basis, frm=None, to=None, as_of=None, source=None, note=None):
@@ -160,7 +164,7 @@ class Dates:
         d = lab.get('dates') or {}
         if d.get('period_start'):
             b = d['period_basis']; src = d.get('where', {}).get('period') if b == 'printed' else None
-            return _v('period', b, dt.date.fromisoformat(d['period_start']), dt.date.fromisoformat(d['period_end']), source=src, note=d.get('period_note'))
+            return _v('period', b, dt.date.fromisoformat(d['period_start']), dt.date.fromisoformat(d['period_end']), source=src, note=d.get('period_note') or ('Assigned by an auditor' if b == 'auditor_decision' else None))
         if d.get('document_date'):
             b = d['date_basis']
             return _v('as_of', b, as_of=dt.date.fromisoformat(d['document_date']), source=d.get('where', {}).get('date') if b == 'printed' else None)
@@ -307,13 +311,15 @@ def build_timelines(case, payload, dates, pack):
         for a, env in [('legal_name', e['name'])] + [('address', x['address']) for x in e.get('addresses', [])]:
             if env.get('status') == 'stated': add(e['entity_id'], a, '', env['value'], env.get('valid'), env['source'])
     maxm = int(pack.date_rule('as_of_statement_max_months', case.truth.period_start)); window = dt.timedelta(days=int(pack.date_rule('statement_conflict_window_days', case.truth.period_start)))
+    chosen = [(c['subject'], c['attribute']) for c in (case.spec.get('hitl') or {}).get('conflict_resolutions', []) if c['use'] == 'later']
+    chosen_later = lambda subject, attr, old, new: (subject, attr) in chosen   # an auditor decided the later statement is right
     out, held = [], {}
     for (subject, attr, disc), sts in sorted(groups.items(), key=lambda kv: kv[0]):
         sts = sorted(sts, key=lambda st: (_start(st), json.dumps(st['value'], sort_keys=True, default=str)))
         runs, conflicts = [], []
         for i, st in enumerate(sts):
             if runs and runs[-1]['key'] == _norm(st['value']): runs[-1]['idx'].append(i); runs[-1]['support_end'] = max(runs[-1]['support_end'], _end(st))
-            elif runs and _start(st) - runs[-1]['last'] <= window:
+            elif runs and _start(st) - runs[-1]['last'] <= window and not chosen_later(subject, attr, runs[-1]['value'], st['value']):
                 conflicts.append({'statements': [runs[-1]['idx'][-1], i], 'reason': f'The statements give different values within {window.days} days of each other. The earlier interval holds'}); continue
             else: runs.append({'key': _norm(st['value']), 'value': st['value'], 'from': _start(st), 'idx': [i], 'support_end': _end(st), 'last': _start(st)}); continue
             runs[-1]['last'] = _start(st)
@@ -399,29 +405,3 @@ def date_check(payload, timelines, held=None):
     return {'audit_period': {'from': iso(A), 'to': iso(B)}, 'counts': {'used': used, 'out_of_period': sum(g['out'] for d, g in rec.items() if d != '(system)'), 'split': sum(g['part'] for g in rec.values()),
             'unknown_period': sum(u['n'] for u in unknown.values()), 'conflicts': len(conflicts)}, 'out_of_period': out, 'split': split, 'unknown_period': unk, 'conflicts': conflicts}
 
-
-def apply_to_result(result, dc, payload):
-    """Puts date_check in the result and raises what it finds: a data quality issue for each record set aside, and for each record
-    with no known period a data quality issue and a request for dated records. An issue the case already registered for the record is cited, not repeated."""
-    dq = result.setdefault('data_quality', [])
-    nxt = lambda: f"DQ{1 + max([int(re.sub(r'\D', '', x['issue_id']) or 0) for x in dq] + [0])}"
-    for e in dc['split']:
-        old = next((x for x in dq if e['document_id'] in x['documents'] and x['rule'] == 2), None)
-        if old: e['issue_id'] = old['issue_id']
-    for e in dc['out_of_period']:
-        old = next((x for x in dq if e['document_id'] in x['documents'] and x['rule'] == 2), None)
-        if old: e['issue_id'] = old['issue_id']; continue
-        e['issue_id'] = nxt()
-        dq.append({'issue_id': e['issue_id'], 'rule': 2, 'kind': 'quality', 'documents': [e['document_id']], 'fields': e.get('paths', [])[:5], 'description': e['reason'], 'resolution': 'no_effect', 'affects_premium': False})
-    for e in dc['unknown_period']:
-        old = next((x for x in dq if e['document_id'] in x['documents']), None)
-        if old: e['issue_id'] = old['issue_id']; continue
-        iid = nxt(); e['issue_id'] = iid; name = e['record_type'].replace('_', ' ')
-        dq.append({'issue_id': iid, 'rule': 1, 'kind': 'missing', 'documents': [e['document_id']], 'fields': e.get('paths', [])[:5],
-                   'description': f"The {name} carries no date, so its {e['count']} figures cannot set premium", 'resolution': 'requested_record', 'affects_premium': False})
-        result.setdefault('records_requests', []).append({'record_type': e['record_type'], 'reason': f"The {name} carries no date. Send dated records for the audit period", 'settles': [iid]})
-    for c in dc['conflicts']:
-        for fid in c['held_findings']:
-            f = next((x for x in result['findings'] if x['instance_id'] == fid), None)
-            if f and f['status'] != 'indeterminate': f['status'] = 'indeterminate'
-    result['date_check'] = dc

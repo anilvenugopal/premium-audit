@@ -1,0 +1,68 @@
+id: F2-MONTH
+title: Monthly report differs from the register
+kind: finding
+line: WC
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on: []
+sequence: 160
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: threshold
+  inputs:
+  - path: billing.interim_adjustments[*].amount
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters:
+  - table: rule_parameters
+    key:
+    - rule_id
+    columns:
+    - value
+  outputs:
+  - kind: finding
+    id: F2
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 9, F2 unreconciled payroll or sales
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:075f62c9c894ab27b1d81476082f839b6cdbaa5bda431902132befdb15957d48
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 5, question 5, do independent sources agree
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:802c270abd8633e2f90d07c632a1e07ce59b944be4179a0096521941f25fcfb9
+    licence: public
+  tests:
+  - tests/rules/test_F2-MONTH.py::normal
+  - tests/rules/test_F2-MONTH.py::version_boundary
+  - tests/rules/test_F2-MONTH.py::floor_boundary
+  - tests/rules/test_F2-MONTH.py::percent_boundary
+  - tests/rules/test_F2-MONTH.py::nothing_to_do
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_class
+explanation: Compares each month's payroll reported to the carrier with the register by check date. A difference above the larger of the floor and the percentage of the register raises an F2 finding.
+explanation_template: 'F2: monthly reports checked against a floor of {floor} and {percent} percent'
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

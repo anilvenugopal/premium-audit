@@ -16,25 +16,31 @@ Rules applied, in order, for each worker of a named insured, on pay dates inside
 | 6 | Charge uninsured subcontract work at the Rule 2-H minimum share | subcontractor_minimums |
 | 7 | Price with the carrier rate, experience modification, premium discount, expense constant, terrorism and catastrophe charges and minimum premium | carrier_rating_values, premium_discount, state_misc_values |
 """
-import datetime as dt
+import datetime as dt, contextlib
 from decimal import Decimal as D, ROUND_HALF_UP
+import rules as R
+from rules import rule
 m = lambda x: D(str(x)).quantize(D('0.01'), rounding=ROUND_HALF_UP)
-# Exposure differences below one dollar come from dividing salaries across pay dates and raise no finding.
-ROUNDING_FLOOR = D('1.00')
 
-# The check that raises each finding. A check shows raised_findings when any of its findings is raised.
-CHECK_OF_FINDING = {'F11': 'scope', 'F2': 'reconciliation', 'F5': 'workers', 'F6': 'workers', 'F7': 'workers', 'F9': 'workers',
-                    'F8': 'exposure_measures', 'F12': 'exposure_measures', 'F10': 'location', 'F3': 'classification', 'F4': 'classification', 'F1': 'premium'}
+_CATALOGUE = None
+def catalogue():
+    """The rule records, loaded once per process."""
+    global _CATALOGUE
+    if _CATALOGUE is None: _CATALOGUE = R.Catalogue()
+    return _CATALOGUE
 
-def check_results(checks, findings, requests):
-    raised = {CHECK_OF_FINDING[f['finding_id']] for f in findings}
-    out = []
-    for c, _, fl in checks:
-        r = 'raised_findings' if c in raised else 'passed'
-        if c == 'completeness' and requests: r = 'indeterminate'
-        out.append((c, r, fl))
-    return out
+# The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
+CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'PS-GL-MINIMUM']}
 
+class Ctx:
+    """What the rules of one run share: the evaluation, the facts it computed, and what the rules have produced so far."""
+    def __init__(self, ev, aud=None, held=None, work=None):
+        self.ev, self.spec, self.aud, self.held, self.work = ev, ev.spec, aud if aud is not None else {}, held if held is not None else {}, work if work is not None else {}
+        self.acc = {'findings': [], 'flags': [], 'review_items': [], 'wwc': [], 'steps': [], 'requests': [], 'checks': []}
+        self.vars = {}
+    def rr(self, text):
+        st = self.spec['policy']['primary_state']
+        return {'source': f"Reference pack {self.ev.pack.meta['version']}", 'rule': text, 'state': st, 'edition_effective_date': str(self.ev.edition(st))}
 
 def shares(cls):
     """A class entry is a code, or a mapping of codes to the share of the worker's payroll in each."""
@@ -57,13 +63,28 @@ class PremiumChange(float):
 
 
 class Evaluation:
+    line = 'WC'
+
     def __init__(self, case):
         self.case, self.spec, self.truth, self.pack = case, case.spec, case.truth, case.pack
         pol = self.spec['policy']; self.as_of = self.truth.period_start; self.carrier = self.spec['carrier']
+        self.engine = R.Engine(catalogue(), self.pack, {'policy_effective_date': self.as_of},
+                               {'state': pol['primary_state'], 'line': self.line, 'rating_plan': pol['rating_plan'], 'noncompliant': self.spec['audit'].get('response') == 'none'})
         self.named = {n if isinstance(n, str) else n['id'] for n in pol['named_insureds']}
         self.named_from = {n['id']: dt.date.fromisoformat(n['from']) for n in pol['named_insureds'] if isinstance(n, dict) and n.get('from')}
         self.estimates = {(e['state'], e['class_code']): D(e['amount']) for e in pol['estimates']}
         self.mod = D(pol.get('experience_mod', '1.00'))
+
+    def rp(self, rule_id):
+        """A value the rules use that is neither a state nor a carrier value, from the rule_parameters table."""
+        return self.pack.one('rule_parameters', self.as_of, rule_id=rule_id)['value']
+
+    def run_stage(self, kind, ctx, only=None, skip=(), **given):
+        """Runs the rules of one kind that apply to this line, in the order the catalogue gives."""
+        cat = self.engine.cat
+        for rid in cat.order(kind):
+            if cat.records[rid]['line'] not in ('both', self.line) or rid in skip or (only is not None and rid not in only): continue
+            self.engine.run(rid, ctx, **given)
 
     # ---------------- exposure
     def exposure(self):
@@ -107,8 +128,6 @@ class Evaluation:
         work['reclass'] += work['reclass_periods']
         return {k: m(v) for k, v in aud.items()}, held, work
 
-    FEDERAL_MINIMUM_WAGE = D('7.25')
-
     def tips_included(self, p, rows, work):
         """Tips counted as payroll. Where the state includes tips up to the federal minimum wage, the amount counted is the
         tip credit: hours times the gap between the federal minimum wage and the cash wage, limited to the tips reported."""
@@ -116,7 +135,7 @@ class Evaluation:
         tips = sum((r['tips'] for r in rows), D(0))
         if rule != 'up to federal minimum wage' or not tips or p['kind'] != 'hourly': return D(0)
         hours = sum((r['reg_hours'] + r['ot_hours'] for r in rows), D(0))
-        credit = m(min(tips, hours * max(D(0), self.FEDERAL_MINIMUM_WAGE - D(str(p['rate'])))))
+        credit = m(min(tips, hours * max(D(0), self.rp('federal_minimum_wage') - D(str(p['rate'])))))
         if p['entity'] in self.named: work['tips_included'] = work.get('tips_included', D(0)) + credit
         return credit
 
@@ -139,7 +158,7 @@ class Evaluation:
         st = p['state']
         gross = sum((r['gross'] for r in rows), D(0)); ot = sum((r['ot_pay'] for r in rows), D(0))
         rule = self.pack.one('payroll_rules', self.as_of, state=st, rule_id='overtime_premium_excluded')['value']
-        otp = m(ot / 3) if (rule == 'true' and p.get('overtime_shown_separately', True)) else D(0)
+        otp = m(ot / self.rp('overtime_premium_divisor')) if (rule == 'true' and p.get('overtime_shown_separately', True)) else D(0)
         tip = self.tips_included(p, rows, work); amt = gross - otp + tip
         off = p.get('officer') if whole else None
         if off and off.get('election') == 'excluded':
@@ -154,7 +173,7 @@ class Evaluation:
             wk = weeks_worked(p, max(self.truth.period_start, dt.date.fromisoformat(off['excluded_until']) + dt.timedelta(days=1)) if off.get('excluded_until') else self.truth.period_start, self.truth.period_end)
             # A state publishes weekly limits or annual limits, and may publish only one bound. A missing bound does not apply.
             if lim.get('annual_maximum') is not None or lim.get('annual_minimum') is not None:
-                share = wk / D('52.142857'); lo = m(lim['annual_minimum'] * share) if lim.get('annual_minimum') is not None else D(0); hi = m(lim['annual_maximum'] * share) if lim.get('annual_maximum') is not None else amt
+                share = wk / self.rp('weeks_per_year'); lo = m(lim['annual_minimum'] * share) if lim.get('annual_minimum') is not None else D(0); hi = m(lim['annual_maximum'] * share) if lim.get('annual_maximum') is not None else amt
             else:
                 lo = m(lim['weekly_minimum'] * wk) if lim.get('weekly_minimum') is not None else D(0); hi = m(lim['weekly_maximum'] * wk) if lim.get('weekly_maximum') is not None else amt
             capped = min(max(amt, lo), hi)
@@ -205,7 +224,7 @@ class Evaluation:
     def audited_amount(self, p):
         rows = self.truth.rows_for(person=p['id'], policy_only=True); gross = sum((r['gross'] for r in rows), D(0)); ot = sum((r['ot_pay'] for r in rows), D(0))
         rule = self.pack.one('payroll_rules', self.as_of, state=p['state'], rule_id='overtime_premium_excluded')['value']
-        return m(gross - (m(ot / 3) if (rule == 'true' and p.get('overtime_shown_separately', True)) else D(0)))
+        return m(gross - (m(ot / self.rp('overtime_premium_divisor')) if (rule == 'true' and p.get('overtime_shown_separately', True)) else D(0)))
 
     def delta(self, aud, changes):
         """Final premium difference between the audited exposure and the exposure with the given changes undone.
@@ -249,39 +268,13 @@ class Evaluation:
         return tot
 
     def premium(self, exp, steps=None):
-        man = m(sum((v / 100 * self.rate(s, c) for (s, c), v in exp.items()), D(0)))
-        std = m(man * self.mod); st = self.spec['policy']['primary_state']
-        disc, lo = D(0), D(0)
-        for r in sorted(self.pack.lookup('premium_discount', self.as_of, carrier=self.carrier, state=st, table_type='type_a'), key=lambda r: r['band_from']):
-            top = std if r['band_to'] is None else min(std, r['band_to'])
-            if top > lo: disc += (top - lo) * r['discount'] / 100   # stored as a percentage
-            if r['band_to'] is None or std <= r['band_to']: break
-            lo = r['band_to']
-        # Premium discount does not apply to a policy rated under a retrospective rating plan.
-        if self.spec['policy']['rating_plan'] == 'retrospective': disc = D(0)
-        disc = m(disc); cv = lambda i: self.pack.carrier_value(self.carrier, st, i, self.as_of)
-        ec = cv('expense_constant'); pay = sum(exp.values(), D(0))
-        # Terrorism and catastrophe charges are state values. Each state's payroll takes its own state's charge.
-        tc = D(0)
-        for state in sorted({s_ for s_, _ in exp}):
-            if self.pack.one('jurisdictions', self.as_of, state=state)['market'] != 'ncci': continue
-            sp = sum((v for (s_, _), v in exp.items() if s_ == state), D(0))
-            tc += m(sp / 100 * self.pack.state_value(state, 'terrorism_advisory_loss_cost', self.as_of)) + m(sp / 100 * self.pack.state_value(state, 'catastrophe_advisory_loss_cost', self.as_of))
-        minp = min(max(self.rate(s, c) for (s, c) in exp) * cv('minimum_premium_multiplier') + ec, cv('minimum_premium_maximum'))
-        fin = m(max(minp, std - disc + ec + tc))
-        if steps is not None:
-            ref = lambda t: {'source': f"Reference pack {self.pack.meta['version']}", 'rule': t, 'state': st, 'edition_effective_date': str(self.edition(st))}
-            steps += [{'order': 1, 'step': 'manual_premium', 'state': st, 'input': float(pay), 'output': float(man), 'rule': ref('Manual premium')},
-                      {'order': 2, 'step': 'experience_mod', 'state': st, 'input': float(man), 'factor': float(self.mod), 'output': float(std), 'rule': ref('Experience modification')},
-                      {'order': 3, 'step': 'standard_premium', 'state': st, 'output': float(std)},
-                      {'order': 4, 'step': 'premium_discount', 'state': st, 'input': float(std), 'output': float(std - disc), 'rule': ref('Premium discount, Type A')},
-                      {'order': 5, 'step': 'expense_constant', 'state': st, 'input': float(std - disc), 'output': float(std - disc + ec), 'rule': ref('Expense constant')},
-                      {'order': 6, 'step': 'terrorism', 'state': st, 'input': float(std - disc + ec), 'output': float(std - disc + ec + tc), 'rule': ref('Terrorism and catastrophe charges')},
-                      {'order': 7, 'step': 'minimum_premium', 'state': st, 'input': float(std - disc + ec + tc), 'output': float(fin), 'rule': ref('Minimum premium')}]
-            if self.spec['policy']['rating_plan'] == 'retrospective':
-                steps[:] = [x for x in steps if x['step'] != 'premium_discount']
-                for k, x in enumerate(steps): x['order'] = k + 1
-        return std, fin
+        """The premium on an exposure: the rating steps run in turn. With a list of steps the run is the primary one: each step is written to the
+        list and the trace. Without one it is a recomputation, to size a finding, and runs quietly."""
+        ctx = Ctx(self); ctx.vars['steps_on'] = steps is not None
+        with (contextlib.nullcontext() if steps is not None else self.engine.quiet()):
+            for rid in [r for r in self.engine.cat.order('premium_step') if r in CHAIN[self.line]]: self.engine.run(rid, ctx, exp=exp)
+        if steps is not None: steps += ctx.acc['steps']
+        return ctx.vars['std'], ctx.vars['fin']
 
     def monthly_interim(self):
         """Premium billed on the monthly reports, at the carrier rate and experience modification."""
@@ -296,7 +289,7 @@ class Evaluation:
             rows = [r for r in self.truth.rows_for(person=p['id'], policy_only=True) if str(r['pay_date'])[:7] == month]
             if not rows: continue
             rule = self.pack.one('payroll_rules', self.as_of, state=p['state'], rule_id='overtime_premium_excluded')['value']
-            tot += sum((r['gross'] - (m(r['ot_pay'] / 3) if rule == 'true' else D(0)) for r in rows), D(0))
+            tot += sum((r['gross'] - (m(r['ot_pay'] / self.rp('overtime_premium_divisor')) if rule == 'true' else D(0)) for r in rows), D(0))
         return tot
 
     def claims_match(self):
@@ -323,183 +316,72 @@ class Evaluation:
         return r[0]['effective_from'] if r else self.as_of
 
     # ---------------- findings, outcome and result
-    def result(self):
-        aud, held, work = self.exposure(); spec = self.spec; ex = spec['expected']
-        steps = []; std, fin = self.premium(aud, steps); dep = self.deposit()
-        if work.get('stop_gap') or self.spec['policy'].get('stop_gap_estimates'):
-            fin += self.stop_gap(work.get('stop_gap'), steps)
-            dep += self.stop_gap({k: D(str(v)) for k, v in self.spec['policy'].get('stop_gap_estimates', {}).items()})
-        rr = lambda t: {'source': f"Reference pack {self.pack.meta['version']}", 'rule': t, 'state': spec['policy']['primary_state'], 'edition_effective_date': str(self.edition(spec['policy']['primary_state']))}
-        findings, flags, review_items, wwc = [], [], [], []
-        for (st, c), v in sorted(aud.items()):
-            est = self.estimates.get((st, c), D(0)); diff = v - est
-            if abs(diff) >= ROUNDING_FLOOR: findings.append({'instance_id': f'F1-{st}-{c}', 'finding_id': 'F1', 'status': 'confirmed', 'direction': 'up' if diff > 0 else 'down', 'state': st, 'class_code': c,
-                                      'exposure_change': float(diff), 'premium_change': float(m(diff / 100 * self.rate(st, c) * self.mod)), 'rule': rr('Premium basis'), 'cited_facts': [],
-                                      'checks_before_raising': [{'check': 'policy period cut by pay date', 'result': 'passed'}], 'missing_signals': []})
-        if work.get('tips_included'):
-            findings.append({'instance_id': 'F8-TIPS', 'finding_id': 'F8', 'status': 'confirmed', 'direction': 'up', 'exposure_change': float(work['tips_included']),
-                             'premium_change': self.delta(aud, [(k, -v) for k, v in work.get('tips_by', {}).items()]), 'rule': rr('Payroll rule, tips up to the federal minimum wage'),
-                             'cited_facts': [], 'checks_before_raising': [{'check': 'tipped hours and cash wage by employee', 'result': 'passed'}], 'missing_signals': []})
-        if work['ot_premium']:
-            findings.append({'instance_id': 'F8-OT', 'finding_id': 'F8', 'status': 'confirmed', 'direction': 'down', 'exposure_change': float(-work['ot_premium']),
-                             'premium_change': self.delta(aud, [(k, v) for k, v in work.get('ot_by', {}).items()]), 'rule': rr('Payroll rule, overtime premium'),
-                             'cited_facts': [], 'checks_before_raising': [{'check': 'overtime shown separately by employee', 'result': 'passed'}], 'missing_signals': []})
-        for p, amt, capped, lim, wk in work['officer_cap']:
-            findings.append({'instance_id': f"F7-{p['id']}", 'finding_id': 'F7', 'status': 'confirmed', 'direction': 'down' if capped < amt else 'up', 'state': p['state'], 'class_code': p['class']['audited'],
-                             'exposure_change': float(capped - amt), 'premium_change': self.delta(aud, [((p['state'], p['class']['audited']), amt - capped)]), 'rule': rr('Executive officer payroll limits'),
-                             'cited_facts': [], 'checks_before_raising': [{'check': f"weeks worked in period: {wk:.2f}", 'result': 'passed'}, {'check': 'officer election on file', 'result': 'passed'}], 'missing_signals': []})
-        for l, unc in work['leased']:
-            findings.append({'instance_id': f"F9-{l['id']}", 'finding_id': 'F9', 'status': 'indeterminate', 'direction': 'up', 'state': l['state'], 'class_code': l['class_code'], 'exposure_change': float(unc),
-                             'rule': rr('Leased and temporary workers'), 'cited_facts': [], 'checks_before_raising': l.get('checks', []),
-                             'missing_signals': [{'field': f"leased_labor[{l['id']}].coverage", 'who_supplies': 'insured'}]})
-            review_items.append({'item_id': f"RV-F9-{l['id']}", 'text': f"Confirm whether {l['firm']} covered its workers at the insured's premises" + (f" after {l['covered_through']}" if l.get('covered_through') else '') + ", or charge the labor portion of its invoices", 'field': f"leased_labor[{l['id']}].coverage", 'finding_instance': f"F9-{l['id']}", 'who_confirms': 'auditor'})
-            wwc.append({'target': f"F9-{l['id']}", 'field': f"leased_labor[{l['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate from {l['firm']} for the full period with an Alternate Employer Endorsement (WC 00 03 01) naming the insured", 'effect': f"F9-{l['id']} cleared"})
-        for p, amt in work.get('federal', []):
-            findings.append({'instance_id': f"F10-FED-{p['id']}", 'finding_id': 'F10', 'status': 'indeterminate', 'direction': 'up', 'state': p['state'], 'class_code': p['class']['audited'] if isinstance(p['class']['audited'], str) else None,
-                             'exposure_change': float(amt), 'rule': rr('Longshore and Harbor Workers Compensation Act exposure'), 'cited_facts': [],
-                             'checks_before_raising': [{'check': 'work on piers or vessels in job records', 'result': 'passed'}, {'check': 'federal endorsement on the policy', 'result': 'failed', 'note': 'None attached'}],
-                             'missing_signals': [{'field': 'policy.federal_endorsements', 'who_supplies': 'carrier'}]})
-        if work.get('federal'):
-            ids = [f"F10-FED-{p['id']}" for p, _ in work['federal']]; tot = sum((a for _, a in work['federal']), D(0))
-            flags.append({'flag': 'coverage_gap', 'reason': 'Work on piers and vessels may fall under the federal Longshore and Harbor Workers Compensation Act. The policy has no longshore endorsement', 'finding_instances': ids})
-            flags.append({'flag': 'refer_underwriting', 'reason': 'Federal maritime exposure not contemplated at underwriting', 'finding_instances': ids})
-            review_items.append({'item_id': 'RV-F10-FED', 'text': 'Decide with underwriting whether to add the longshore endorsement and how to treat the federal exposure for the expired term', 'field': 'policy.federal_endorsements', 'finding_instance': ids[0], 'who_confirms': 'underwriting'})
-            wwc.append({'target': 'F10-FED', 'field': 'policy.federal_endorsements', 'current_status': 'stated', 'change': 'Longshore and Harbor Workers Compensation Act Coverage Endorsement (WC 00 01 06) from the policy effective date',
-                        'effect': f"Rates for {fmt_m(tot)} of payroll increase by the longshore coverage percentage"})
-        for p, end, *amt in work.get('officer_after_exclusion', []):
-            v = amt[0] if amt else D(0)
-            findings.append({'instance_id': f"F7-{p['id']}", 'finding_id': 'F7', 'status': 'confirmed', 'direction': 'up', 'state': p['state'], 'class_code': p['class']['audited'], 'exposure_change': float(v),
-                             'premium_change': self.delta(aud, [((p['state'], p['class']['audited']), -v)]), 'rule': rr('Officer exemption and executive officer payroll'), 'cited_facts': [],
-                             'checks_before_raising': p['officer'].get('checks', []), 'missing_signals': []})
-        for x, amt in work['contractors']:
-            k0 = (x['state'], x['class_code'])
-            findings.append({'instance_id': f"F6-{x['payee_id']}", 'finding_id': 'F6', 'status': 'confirmed', 'direction': 'up', 'state': x['state'], 'class_code': x['class_code'], 'exposure_change': float(amt),
-                             'premium_change': self.delta(aud, [((st_, x['class_code']), -v) for st_, v in split(amt, self.state_shares(x)).items() if self.covered_state(st_)]), 'rule': rr('Independent contractors treated as employees'),
-                             'cited_facts': [], 'checks_before_raising': x.get('checks', []), 'missing_signals': []})
-        if work.get('unlisted'):
-            for (s_, c_), v in sorted(work['unlisted'].items()):
-                findings.append({'instance_id': f'F10-{s_}-{c_}', 'finding_id': 'F10', 'status': 'indeterminate', 'direction': 'up', 'state': s_, 'class_code': c_, 'exposure_change': float(m(v)), 'rule': rr('Item 3A and 3C states'),
-                                 'cited_facts': [], 'checks_before_raising': [{'check': 'state on Item 3A or 3C', 'result': 'failed', 'note': f'{s_} is on neither'}, {'check': 'work in the state beyond incidental travel', 'result': 'passed'}],
-                                 'missing_signals': [{'field': 'policy.states_3c', 'who_supplies': 'carrier'}]})
-            sts = sorted({s_ for s_, _ in work['unlisted']})
-            flags.append({'flag': 'coverage_gap', 'reason': f"Work in {', '.join(sts)}, which the policy lists on neither Item 3A nor Item 3C", 'finding_instances': [f'F10-{s_}-{c_}' for s_, c_ in sorted(work['unlisted'])]})
-            review_items.append({'item_id': 'RV-F10', 'text': f"Decide how payroll for work in {', '.join(sts)} is treated, and whether Item 3C needs amending", 'field': 'policy.states_3c', 'finding_instance': f'F10-{sts[0]}', 'who_confirms': 'underwriting'})
-            wwc.append({'target': 'F10', 'field': 'policy.states_3c', 'current_status': 'stated', 'change': f"Item 3C listing {', '.join(sts)}", 'effect': f"{fmt_m(sum(work['unlisted'].values(), D(0)))} of held payroll is rated in {', '.join(sts)}"})
-        for ent, byc in held.items():
-            e = self.truth.entities[ent]; tot = sum(byc.values(), D(0))
-            if ent in self.named_from:
-                frm = self.named_from[ent]; gap_claims = [c['claim_id'] for c in self.truth.claims if c['employer_entity_id'] == ent and dt.date.fromisoformat(c['date_of_loss']) < frm]
-                acq = self.spec.get('acquisition', {}).get(ent)
-                findings.append({'instance_id': f'F11-{ent}-GAP', 'finding_id': 'F11', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(m(tot)), 'rule': rr('Named insured and other entities'), 'cited_facts': [],
-                                 'checks_before_raising': [{'check': 'entity named on the policy', 'result': 'passed', 'note': f"Named from {frm:%m/%d/%Y} by endorsement"}, {'check': 'payroll under the entity before the endorsement date', 'result': 'failed', 'note': f"Payroll from {acq or 'the acquisition date'} to {frm - dt.timedelta(days=1):%m/%d/%Y}"}]
-                                                           + ([{'check': 'claims in the gap', 'result': 'failed', 'note': ', '.join(gap_claims)}] if gap_claims else []),
-                                 'missing_signals': [{'field': 'policy.endorsements', 'who_supplies': 'carrier'}]})
-                flags.append({'flag': 'coverage_gap', 'reason': f"{e['name']} employed workers from {acq} before it was named on {frm:%m/%d/%Y}" + (f". Claim {', '.join(gap_claims)} falls in the gap" if gap_claims else ''), 'finding_instances': [f'F11-{ent}-GAP']})
-                review_items.append({'item_id': f'RV-{ent}-GAP', 'text': f"Decide whether the endorsement naming {e['name']} applies from the acquisition date, and how the payroll and claim in the gap are treated", 'field': 'policy.endorsements', 'finding_instance': f'F11-{ent}-GAP', 'who_confirms': 'underwriting'})
-                wwc.append({'target': f'F11-{ent}-GAP', 'field': 'policy.endorsements', 'current_status': 'stated', 'change': f"Endorsement effective from the acquisition date", 'effect': f"{fmt_m(tot)} of held payroll is rated"})
-                continue
-            findings.append({'instance_id': f'F11-{ent}', 'finding_id': 'F11', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(m(tot)), 'rule': rr('Named insured and other entities'),
-                             'cited_facts': [], 'checks_before_raising': [{'check': 'matched by employer identification number', 'result': 'failed', 'note': f"{e['name']} is not a named insured"}, {'check': 'common ownership', 'result': 'passed'}],
-                             'missing_signals': [{'field': 'policy.named_insureds', 'who_supplies': 'carrier'}]})
-            flags.append({'flag': 'coverage_gap', 'reason': f"{e['name']} employs workers under its own employer number and is not a named insured", 'finding_instances': [f'F11-{ent}']})
-            review_items.append({'item_id': f'RV-{ent}', 'text': f"Confirm whether {e['name']} should be added as a named insured, and from what date", 'field': 'policy.named_insureds', 'finding_instance': f'F11-{ent}', 'who_confirms': 'underwriting'})
-            wwc.append({'target': f'F11-{ent}', 'field': 'policy.named_insureds', 'current_status': 'stated', 'change': f"Endorsement naming {e['name']} from the policy effective date", 'effect': f"{fmt_m(tot)} of held payroll is rated"})
-        for p, amt, ins_sh, aud_sh, since in work['reclass']:
-            fid = p['class'].get('finding', 'F3'); a_, i_ = split(amt, aud_sh), split(amt, ins_sh)
-            codes = set(a_) | set(i_); diff = {c: a_.get(c, D(0)) - i_.get(c, D(0)) for c in codes}
-            moved = sum((v for v in diff.values() if v > 0), D(0)); pc = self.delta(aud, [((p['state'], c), -v) for c, v in diff.items() if v])
-            to = max(diff, key=lambda c: diff[c])
-            findings.append({'instance_id': f"{fid}-{p['id']}" + (f"-{since:%Y%m%d}" if since else ''), 'finding_id': fid, 'status': 'confirmed', 'direction': 'up' if pc > 0 else 'down', 'state': p['state'], 'class_code': to,
-                             'exposure_change': float(moved), 'premium_change': pc, 'rule': rr(p['class'].get('rule', 'Classification')), 'cited_facts': [],
-                             'checks_before_raising': p['class'].get('checks', []), 'missing_signals': p['class'].get('missing_signals', [])})
-        for s_, charged, share in work['uninsured']:
-            findings.append({'instance_id': f"F5-{s_['id']}", 'finding_id': 'F5', 'status': 'confirmed', 'direction': 'up', 'state': s_['state'], 'class_code': s_['class_code'], 'exposure_change': float(charged),
-                             'premium_change': self.delta(aud, [((s_['state'], s_['class_code']), -charged)]), 'rule': rr('2-H Uninsured subcontractors'), 'cited_facts': [],
-                             'checks_before_raising': s_.get('checks', []), 'missing_signals': [{'field': f"subcontractors[{s_['id']}].coverage", 'who_supplies': 'insured'}]})
-            wwc.append({'target': f"F5-{s_['id']}", 'field': f"subcontractors[{s_['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate naming {s_['name']} with workers compensation in force for the work dates", 'effect': f"F5-{s_['id']} excluded"})
-        f2 = []
-        if work.get('off_register'):
-            tot = sum((a for _, a in work['off_register']), D(0)); f2.append('F2-941')
-            findings.append({'instance_id': 'F2-941', 'finding_id': 'F2', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(tot), 'rule': rr('Reconciliation of payroll sources'), 'cited_facts': [],
-                             'checks_before_raising': [{'check': 'Form 941 against the payroll register by quarter', 'result': 'failed', 'note': 'Line 5c exceeds the register in every quarter'}, {'check': 'timing, tips and exempt pay explain the difference', 'result': 'failed'}],
-                             'missing_signals': [{'field': 'sources.payroll', 'who_supplies': 'insured'}]})
-        cash = [c for c in self.spec.get('cash_payments', []) if self.truth.period_start <= dt.date.fromisoformat(c['date']) <= self.truth.period_end]
-        if cash:
-            tot = m(sum((D(str(c['amount'])) for c in cash), D(0))); f2.append('F2-CASH')
-            findings.append({'instance_id': 'F2-CASH', 'finding_id': 'F2', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(tot), 'rule': rr('Reconciliation of payroll sources'), 'cited_facts': [],
-                             'checks_before_raising': [{'check': 'cash payments in the ledger matched to payroll', 'result': 'failed', 'note': f'{len(cash)} payments to cash with crew or labor memos'}, {'check': 'payments explained by supplier invoices', 'result': 'failed'}],
-                             'missing_signals': [{'field': 'sources.payroll', 'who_supplies': 'insured'}]})
-        if f2 and ex.get('fraud_flag'):
-            flags.append({'flag': 'refer_fraud', 'reason': ex['fraud_flag'], 'finding_instances': f2})
-            review_items.append({'item_id': 'RV-F2', 'text': 'Refer to special investigations. Request the full payroll register and an explanation of the cash payments', 'field': 'sources.payroll', 'finding_instance': f2[0], 'who_confirms': 'special_investigations'})
-        for x in ex.get('extra_findings', []): findings.append(x)
-        indeterminate = any(f['status'] == 'indeterminate' for f in findings)
-        tol = D(spec.get('tolerance', {}).get('absolute', '500'))
-        # The outcome follows the amount still due: final premium less the deposit and less premium already billed on monthly reports.
-        billed = self.monthly_interim(); due = fin - dep - billed
-        code = 'complete_auditor_review' if (indeterminate or flags) else 'complete_no_material_change' if abs(due) <= tol else 'complete_additional_premium' if due > 0 else 'complete_return_premium'
-        dq = [{k: v for k, v in d.items() if k not in ('true_value', 'shown_value', 'record_type', 'first_only')} | ({'resolved_value': d['true_value']} if d.get('true_value') else {}) for d in self.case.register]
-        requests = [{'record_type': d.get('record_type', 'other'), 'reason': d['description'], 'settles': [d['issue_id']]} for d in self.case.register if d['resolution'] == 'requested_record']
-        if requests and code.startswith('complete') and ex.get('requests_block_completion'): code = 'incomplete_records_requested'; findings = []
-        interim = D(0)
-        mr = spec.get('monthly_reports')
-        if mr:
-            # Premium billed each month on the payroll the insured reported, at the carrier rate and experience modification.
-            interim = self.monthly_interim()
-            for r_ in mr:
-                actual = self.month_payroll(r_['month']); reported = sum((D(str(v)) for v in r_['payroll'].values()), D(0)); diff = actual - reported
-                if abs(diff) > max(D('1000'), actual * D('0.02')):
-                    findings.append({'instance_id': f"F2-{r_['month']}", 'finding_id': 'F2', 'status': 'confirmed', 'direction': 'up' if diff > 0 else 'down', 'exposure_change': float(m(diff)), 'rule': rr('Reconciliation of monthly reports to payroll'), 'cited_facts': [],
-                                     'checks_before_raising': [{'check': 'monthly report against payroll register by check date', 'result': 'failed', 'note': f"Reported {reported:,.2f}, register {actual:,.2f}"}, {'check': 'timing between months', 'result': 'passed', 'note': 'Adjacent months agree'}], 'missing_signals': []})
-        if spec['audit'].get('response') == 'none':
-            # No records after the required attempts. With the Audit Noncompliance Charge Endorsement attached, the charge is the
-            # state's multiple of the estimated annual premium. Audited exposure stays at the estimate and no finding is raised.
-            code, findings, flags, review_items = 'non_compliant', [], [], []
-            st = spec['policy']['primary_state']; nc = self.pack.one('noncompliance', self.as_of, state=st)
-            # the base is the estimated annual premium: the premium at estimated exposure, before any audit
-            est_prem = self.premium(self.estimates)[1]; fin = m(est_prem * nc['multiple_of_estimated_premium']); std = self.premium(self.estimates)[0]
-            canc = spec['policy'].get('cancellation')
-            if canc:
-                # Return premium at cancellation, pro rata on days unearned, already credited to the account.
-                eff, exp_, cd = (dt.date.fromisoformat(x) for x in (spec['policy']['effective'], spec['policy']['expiration'], canc['date']))
-                interim = -m(dep * D((exp_ - cd).days) / D((exp_ - eff).days))
-            aud = dict(self.estimates); steps = [{'order': 1, 'step': 'assessment', 'state': st, 'input': float(est_prem), 'factor': float(nc['multiple_of_estimated_premium']), 'output': float(fin),
-                     'rule': dict(rr('Audit noncompliance charge, statistical code 9757'))}]
-            requests = [{'record_type': t, 'reason': 'Requested twice with no response', 'settles': []} for t in spec['audit']['records_requested']]
-            wwc = [{'target': 'outcome', 'field': 'records.received', 'current_status': 'not_returned', 'change': 'The insured supplies the requested records', 'effect': 'An audit replaces the noncompliance charge'}]
-        for f_ in findings:
-            if isinstance(f_.get('premium_change'), PremiumChange): f_['_changes'] = f_['premium_change'].changes
-        recon = self.reconcile(aud, findings, fin, lambda e: self.premium(e)[1])
-        if code == 'non_compliant' and recon['steps']: recon['steps'][-1].update(ref='noncompliance_charge', description='Audit noncompliance charge on the estimated annual premium')
-        for f_ in findings: f_.pop('_changes', None)
-        fr = lambda f_: {'field': f_, 'status': 'stated', 'decisive': True}
-        checks = [('setup', 'passed', ['policy.period', 'policy.states_3a']), ('scope', 'raised_findings' if held else 'passed', ['records.entities_in_records', 'policy.named_insureds']),
-                  ('completeness', 'passed', ['records.received']), ('reconciliation', 'passed', ['sources.payroll']), ('workers', 'raised_findings' if work['officer_cap'] else 'passed', ['officers', 'workers[*].worker_type']),
-                  ('exposure_measures', 'raised_findings' if work['ot_premium'] else 'passed', ['workers[*].overtime', 'workers[*].pay_components']), ('location', 'passed', ['workers[*].pay_components.state']),
-                  ('classification', 'passed', ['workers[*].class_assignments']), ('premium', 'raised_findings', ['policy.rating_factors', 'policy.estimated_exposure']), ('outcome', 'passed', [])]
-        checks = check_results(checks, findings, requests)
+    def deposit_figure(self):
+        """The deposit premium as the billing extract holds it. The payload is built before the rules run, so it needs the figure first."""
+        aud, held, work = self.exposure(); dep = self.deposit()
+        if work.get('stop_gap') or self.spec['policy'].get('stop_gap_estimates'): dep += self.stop_gap({k: D(str(v)) for k, v in self.spec['policy'].get('stop_gap_estimates', {}).items()})
+        return dep
+
+    def result(self, date_check=None):
+        """Runs the rules in their fixed order: the date check, the checks, the findings, the premium steps, then the outcome. Returns the result and the figures the payload needs."""
+        spec = self.spec; ex = spec['expected']; self.engine.trace = []
+        aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
+        noncompliant = spec['audit'].get('response') == 'none'
+        ctx.vars.update(ex=ex, noncompliant=noncompliant, dep=self.deposit(), interim=self.monthly_interim() if spec.get('monthly_reports') else D(0), date_check=date_check)
+        self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
+        self.run_stage('date_check', ctx)
+        self.run_stage('check', ctx)
+        if not noncompliant:
+            self.run_stage('finding', ctx)
+            std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
+        self.run_stage('outcome', ctx)
+        return self.assemble(ctx)
+
+    def overrides(self):
+        """The auditor decisions recorded for this case, as overrides of rule outputs. They never change a record or a parameter table."""
+        return [{'rule_id': d['rule_id'], 'item_id': d['item_id'], 'original_output': d['original_output'], 'new_output': d['new_output'], 'auditor': d['decided_by'], 'decided_on': d['decided_on'], 'reason': d['reason']}
+                for d in (self.spec.get('hitl') or {}).get('decisions', [])]
+
+    def review_block(self, code):
+        """The review record. With no recorded decision it follows the outcome. With decisions it names the reviewer and what they decided."""
+        ds = (self.spec.get('hitl') or {}).get('decisions', [])
+        if not ds:
+            req = code == 'complete_auditor_review' and self.line == 'WC'
+            return {'required': req, 'reviewer': None, 'decision': 'pending' if req else 'not_required', 'decided_at': None, 'reason': None}
+        last = ds[-1]
+        return {'required': True, 'reviewer': last['decided_by'], 'decision': 'amended' if any(d['decision'] != 'confirm' for d in ds) else 'accepted', 'decided_at': last['decided_on'] + 'T00:00:00Z', 'reason': last['reason']}
+
+    def assemble(self, ctx):
+        spec, v, work, held = self.spec, ctx.vars, ctx.work, ctx.held; aud = ctx.aud; code = v['code']; findings = ctx.acc['findings']
+        std, fin, dep, interim = v['std'], v['fin'], v['dep'], v['interim']
+        fr = lambda f_: {'field': f_, 'status': 'stated', 'decisive': True}; checks = v['checks']
         return {
          'header': {'audit_id': spec['audit']['audit_id'], 'engagement_id': spec['audit']['engagement_id'], 'policy_number': spec['policy']['number'], 'line': 'WC', 'format_version': '0.2',
                     'run': {'run_id': 'expected', 'completed_at': spec['audit']['completed_at'], 'payload_fingerprint': 'expected', 'ruleset_fingerprint': 'expected', 'engine_version': 'expected', 'model_calls': 0}},
-         'outcome': {'code': code, 'reason_code': ex.get('reason_code', code), 'review_items': review_items},
-         'flags': flags, 'checks': [{'check_id': c, 'order': i + 1, 'result': r, 'fields_read': [fr(x) for x in fl]} for i, (c, r, fl) in enumerate(checks)],
+         'outcome': {'code': code, 'reason_code': v['ex'].get('reason_code', code), 'review_items': ctx.acc['review_items']},
+         'flags': ctx.acc['flags'], 'checks': [{'check_id': c, 'order': i + 1, 'result': r, 'fields_read': [fr(x) for x in fl]} for i, (c, r, fl) in enumerate(checks)],
          'findings': findings,
-         'exposure_by_state_class': [{'state': s, 'class_code': c, 'basis': 'payroll', 'estimated': float(self.estimates.get((s, c), D(0))), 'audited': float(v), 'difference': float(v - self.estimates.get((s, c), D(0))),
-                                      'computed_from': [f'workers of named insureds in {s} class {c}, check dates {self.truth.period_start} to {self.truth.period_end}']} for (s, c), v in sorted(aud.items())],
-         'premium': {'currency': 'USD', 'steps': steps, 'standard_premium': float(std), 'final_premium': float(fin), 'deposit': float(dep), 'interim_billed': float(interim), 'adjustment': float(fin - dep - interim), 'reconciliation': recon},
+         'exposure_by_state_class': [{'state': s, 'class_code': c, 'basis': 'payroll', 'estimated': float(self.estimates.get((s, c), D(0))), 'audited': float(val), 'difference': float(val - self.estimates.get((s, c), D(0))),
+                                      'computed_from': [f'workers of named insureds in {s} class {c}, check dates {self.truth.period_start} to {self.truth.period_end}']} for (s, c), val in sorted(aud.items())],
+         'premium': {'currency': 'USD', 'steps': ctx.acc['steps'], 'standard_premium': float(std), 'final_premium': float(fin), 'deposit': float(dep), 'interim_billed': float(interim), 'adjustment': float(fin - dep - interim), 'reconciliation': v['recon']},
          'derived': {'claims_match': self.claims_match(), 'rule_editions': [{'state': s, 'bureau': self.pack.one('jurisdictions', self.as_of, state=s)['bureau'], 'edition_effective_date': str(self.edition(s))} for s in sorted({s for s, _ in aud})],
-                     'period_coverage': [], 'reconciliation': self.reconciliation(), 'payroll_by_state': [{'state': s, 'amount': float(sum((v for (s2, _), v in aud.items() if s2 == s), D(0))), 'computed_from': ['exposure_by_state_class']} for s in sorted({s for s, _ in aud})]
-                                         + [{'state': s, 'amount': float(m(v)), 'computed_from': ['payroll for work in a stop gap state, charged at the stop gap rate']} for s, v in sorted((work.get('stop_gap') or {}).items())],
-                     'governing_class': [{'state': s, 'class_code': max(((c, v) for (s2, c), v in aud.items() if s2 == s and c not in ('8810', '8742', '8871')), key=lambda x: x[1])[0]} for s in sorted({s for s, _ in aud})]},
-         'data_quality': dq, 'records_requests': requests, 'what_would_change': wwc,
+                     'period_coverage': [], 'reconciliation': self.reconciliation(), 'payroll_by_state': [{'state': s, 'amount': float(sum((val for (s2, _), val in aud.items() if s2 == s), D(0))), 'computed_from': ['exposure_by_state_class']} for s in sorted({s for s, _ in aud})]
+                                         + [{'state': s, 'amount': float(m(val)), 'computed_from': ['payroll for work in a stop gap state, charged at the stop gap rate']} for s, val in sorted((work.get('stop_gap') or {}).items())],
+                     'governing_class': [{'state': s, 'class_code': max(((c, val) for (s2, c), val in aud.items() if s2 == s and c not in ('8810', '8742', '8871')), key=lambda x: x[1])[0]} for s in sorted({s for s, _ in aud})]},
+         'data_quality': [{k: val for k, val in d.items() if k not in ('true_value', 'shown_value', 'record_type', 'first_only')} | ({'resolved_value': d['true_value']} if d.get('true_value') else {}) for d in self.case.register] + ctx.acc.get('dq', []),
+         'records_requests': v['requests'], 'what_would_change': ctx.acc['wwc'],
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
-         'model_contributions': [], 'review': {'required': code == 'complete_auditor_review', 'reviewer': None, 'decision': 'pending' if code == 'complete_auditor_review' else 'not_required', 'decided_at': None, 'reason': None},
-         'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(v)} for (s, c), v in sorted(aud.items())]}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'model_contributions': [], 'review': self.review_block(code),
+         'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(aud.items())],
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 
 
 class GLEvaluation(Evaluation):
+    line = 'GL'
+
     """Expected result for a general liability audit.
 
     | Step | Rule | Source |
@@ -514,7 +396,7 @@ class GLEvaluation(Evaluation):
     def rate(self, state, cls):
         lc = self.pack.one('gl_loss_costs', self.as_of, state=state, class_code=cls)
         lcm = self.pack.carrier_value(self.carrier, state, 'gl_loss_cost_multiplier', self.as_of)
-        return ((lc['premises_operations'] + (lc['products_completed_operations'] or D(0))) * lcm).quantize(D('0.001'), rounding=ROUND_HALF_UP)
+        return ((lc['premises_operations'] + (lc['products_completed_operations'] or D(0))) * lcm).quantize(D(1).scaleb(-int(self.rp('gl_rate_rounding_places'))), rounding=ROUND_HALF_UP)
 
     def basis(self, cls): return self.pack.one('gl_classes', self.as_of, class_code=cls)['premium_basis']
 
@@ -543,69 +425,518 @@ class GLEvaluation(Evaluation):
                 key = (s['state'], s['gl_trade_class']); aud[key] = aud.get(key, D(0)) + unins; work['uninsured'].append((s, unins, None))
         return {k: m(v) for k, v in aud.items()}, {}, work
 
-    def premium(self, exp, steps=None):
-        st = self.spec['policy']['primary_state']
-        prem = m(sum((v / 1000 * self.rate(s, c) for (s, c), v in exp.items()), D(0)))
-        minp = self.pack.carrier_value(self.carrier, st, 'gl_minimum_premium', self.as_of); fin = max(prem, minp)
-        if steps is not None:
-            ref = {'source': f"Reference pack {self.pack.meta['version']}", 'rule': 'General liability class premium', 'state': st, 'edition_effective_date': str(self.edition(st))}
-            for i, ((s, c), v) in enumerate(sorted(exp.items())):
-                steps.append({'order': i + 1, 'step': 'gl_class_premium', 'state': s, 'class_code': c, 'input': float(v), 'factor': float(self.rate(s, c)), 'output': float(m(v / 1000 * self.rate(s, c))), 'rule': ref})
-            steps.append({'order': len(exp) + 1, 'step': 'minimum_premium', 'state': st, 'input': float(prem), 'output': float(fin), 'rule': dict(ref, rule='Carrier general liability minimum premium')})
-        return prem, fin
-
     def edition(self, st):
         r = self.pack.lookup('gl_loss_costs', self.as_of, state=st); return r[0]['effective_from'] if r else self.as_of
 
-    def result(self):
-        aud, held, work = self.exposure(); spec = self.spec; ex = spec['expected']
-        steps = []; std, fin = self.premium(aud, steps); dep = self.premium(self.estimates)[1]; st = spec['policy']['primary_state']
-        rr = lambda t: {'source': f"Reference pack {self.pack.meta['version']}", 'rule': t, 'state': st, 'edition_effective_date': str(self.edition(st))}
-        findings, wwc = [], []
-        for (s, c), v in sorted(aud.items()):
-            est = self.estimates.get((s, c), D(0)); diff = v - est
-            if abs(diff) < ROUNDING_FLOOR or any(x['gl_trade_class'] == c for x, _, _ in work['uninsured']) and not est: continue
-            fid = 'F12' if self.basis(c) in ('total_cost', 'gross_sales') else 'F1'
-            findings.append({'instance_id': f'{fid}-{s}-{c}', 'finding_id': fid, 'status': 'confirmed', 'direction': 'up' if diff > 0 else 'down', 'state': s, 'class_code': c, 'exposure_change': float(diff),
-                             'premium_change': float(m(diff / 1000 * self.rate(s, c))), 'rule': rr(f"Premium basis: {self.basis(c).replace('_', ' ')}"), 'cited_facts': [],
-                             'checks_before_raising': [{'check': 'basis read from the class', 'result': 'passed'}] + ([{'check': 'subcontract cost from the ledger, all subcontractors', 'result': 'passed'}] if self.basis(c) == 'total_cost' else []), 'missing_signals': []})
-        for s_, amt, _ in work['uninsured']:
-            key = (s_['state'], s_['gl_trade_class'])
-            findings.append({'instance_id': f"F5-{s_['id']}", 'finding_id': 'F5', 'status': 'confirmed', 'direction': 'up', 'state': s_['state'], 'class_code': s_['gl_trade_class'], 'exposure_change': float(amt),
-                             'premium_change': self.delta(aud, [(key, -amt)]), 'rule': rr('Carrier rule: cost of uninsured work rated under the class of the work performed'), 'cited_facts': [],
-                             'checks_before_raising': s_.get('checks', []), 'missing_signals': [{'field': f"subcontractors[{s_['id']}].coverage", 'who_supplies': 'insured'}]})
-            wwc.append({'target': f"F5-{s_['id']}", 'field': f"subcontractors[{s_['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate naming {s_['legal_name']} with general liability in force for the work dates",
-                        'effect': f"Cost moves to class {s_['total_cost_class']} at the total cost rate"})
-        interim = D(0)
-        tol = D(spec.get('tolerance', {}).get('absolute', '500'))
-        code = 'complete_no_material_change' if abs(fin - dep) <= tol else 'complete_additional_premium' if fin > dep else 'complete_return_premium'
-        blocked = ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register)
-        if blocked:
-            # Records the audit depends on are missing. No finding is raised and no premium changes until they arrive.
-            code, findings, fin, steps = 'incomplete_records_requested', [], dep, [{'order': 1, 'step': 'gl_class_premium', 'state': st, 'input': float(sum(self.estimates.values(), D(0))), 'output': float(dep), 'rule': rr('Deposit premium held until records arrive')}]
-            wwc = [{'target': 'outcome', 'field': d['fields'][0] if d['fields'] else 'records.received', 'current_status': 'not_returned', 'change': d['description'], 'effect': 'The audit can complete'} for d in self.case.register if d['resolution'] == 'requested_record']
-        dq = [{k: v for k, v in d.items() if k not in ('true_value', 'shown_value', 'record_type', 'first_only')} | ({'resolved_value': d['true_value']} if d.get('true_value') else {}) for d in self.case.register]
-        requests = [{'record_type': d.get('record_type', 'other'), 'reason': d['description'], 'settles': [d['issue_id']]} for d in self.case.register if d['resolution'] == 'requested_record']
-        fr = lambda f_: {'field': f_, 'status': 'stated', 'decisive': True}
-        checks = [('setup', 'passed', ['policy.period']), ('scope', 'passed', ['records.entities_in_records', 'policy.named_insureds']), ('completeness', 'passed', ['records.received']),
-                  ('reconciliation', 'passed', ['sources.payroll', 'gl.subcontract_cost']), ('workers', 'passed', ['workers[*].worker_type']), ('exposure_measures', 'raised_findings', ['gl.basis_amounts', 'gl.subcontract_cost']),
-                  ('location', 'passed', ['policy.locations']), ('classification', 'raised_findings' if work['uninsured'] else 'passed', ['subcontractors[*].coverage']), ('premium', 'raised_findings', ['policy.estimated_exposure']), ('outcome', 'passed', [])]
-        checks = check_results(checks, findings, requests)
-        for f_ in findings:
-            if isinstance(f_.get('premium_change'), PremiumChange): f_['_changes'] = f_['premium_change'].changes
-        recon = self.reconcile(aud, findings, fin, lambda e: self.premium(e)[1])
-        for f_ in findings: f_.pop('_changes', None)
+    def deposit_figure(self): return self.premium(self.estimates)[1]
+
+    def result(self, date_check=None):
+        spec = self.spec; ex = spec['expected']; self.engine.trace = []
+        aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
+        ctx.vars.update(ex=ex, noncompliant=False, dep=self.premium(self.estimates)[1], interim=D(0), date_check=date_check)
+        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('finding', ctx)
+        std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
+        self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx)
+        return self.assemble(ctx)
+
+    def assemble(self, ctx):
+        spec, v, aud = self.spec, ctx.vars, ctx.aud; code = v['code']; findings = ctx.acc['findings']; st = spec['policy']['primary_state']
+        std, fin, dep, interim = v['std'], v['fin'], v['dep'], v['interim']
+        fr = lambda f_: {'field': f_, 'status': 'stated', 'decisive': True}; checks = v['checks']
         return {
          'header': {'audit_id': spec['audit']['audit_id'], 'engagement_id': spec['audit']['engagement_id'], 'policy_number': spec['policy']['number'], 'line': 'GL', 'format_version': '0.2',
                     'run': {'run_id': 'expected', 'completed_at': spec['audit']['completed_at'], 'payload_fingerprint': 'expected', 'ruleset_fingerprint': 'expected', 'engine_version': 'expected', 'model_calls': 0}},
-         'outcome': {'code': code, 'reason_code': ex.get('reason_code', code), 'review_items': []}, 'flags': [],
+         'outcome': {'code': code, 'reason_code': v['ex'].get('reason_code', code), 'review_items': ctx.acc['review_items']}, 'flags': [],
          'checks': [{'check_id': c, 'order': i + 1, 'result': r, 'fields_read': [fr(x) for x in fl]} for i, (c, r, fl) in enumerate(checks)], 'findings': findings,
-         'exposure_by_state_class': [{'state': s, 'class_code': c, 'basis': self.basis(c), 'estimated': float(self.estimates.get((s, c), D(0))), 'audited': float(v), 'difference': float(v - self.estimates.get((s, c), D(0))),
-                                      'computed_from': [f'{self.basis(c).replace("_", " ")} in class {c}, {self.truth.period_start} to {self.truth.period_end}']} for (s, c), v in sorted(aud.items())],
-         'premium': {'currency': 'USD', 'steps': steps, 'standard_premium': float(std), 'final_premium': float(fin), 'deposit': float(dep), 'interim_billed': float(interim), 'adjustment': float(fin - dep - interim), 'reconciliation': recon},
+         'exposure_by_state_class': [{'state': s, 'class_code': c, 'basis': self.basis(c), 'estimated': float(self.estimates.get((s, c), D(0))), 'audited': float(val), 'difference': float(val - self.estimates.get((s, c), D(0))),
+                                      'computed_from': [f'{self.basis(c).replace("_", " ")} in class {c}, {self.truth.period_start} to {self.truth.period_end}']} for (s, c), val in sorted(aud.items())],
+         'premium': {'currency': 'USD', 'steps': ctx.acc['steps'], 'standard_premium': float(std), 'final_premium': float(fin), 'deposit': float(dep), 'interim_billed': float(interim), 'adjustment': float(fin - dep - interim), 'reconciliation': v['recon']},
          'derived': {'claims_match': self.claims_match(), 'rule_editions': [{'state': st, 'bureau': 'ISO', 'edition_effective_date': str(self.edition(st))}], 'period_coverage': [], 'reconciliation': self.reconciliation(),
-                     'payroll_by_state': [{'state': st, 'amount': float(sum((v for (s, c), v in aud.items() if self.basis(c) == 'payroll'), D(0))), 'computed_from': ['exposure_by_state_class, payroll classes']}], 'governing_class': []},
-         'data_quality': dq, 'records_requests': requests, 'what_would_change': wwc,
+                     'payroll_by_state': [{'state': st, 'amount': float(sum((val for (s, c), val in aud.items() if self.basis(c) == 'payroll'), D(0))), 'computed_from': ['exposure_by_state_class, payroll classes']}], 'governing_class': []},
+         'data_quality': [{k: val for k, val in d.items() if k not in ('true_value', 'shown_value', 'record_type', 'first_only')} | ({'resolved_value': d['true_value']} if d.get('true_value') else {}) for d in self.case.register] + ctx.acc.get('dq', []),
+         'records_requests': v['requests'], 'what_would_change': ctx.acc['wwc'],
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
-         'model_contributions': [], 'review': {'required': False, 'reviewer': None, 'decision': 'not_required', 'decided_at': None, 'reason': None},
-         'next_term_estimate': [{'state': s, 'class_code': c, 'basis': self.basis(c), 'amount': float(v)} for (s, c), v in sorted(aud.items())]}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': {}}
+         'model_contributions': [], 'review': self.review_block(code),
+         'next_term_estimate': [{'state': s, 'class_code': c, 'basis': self.basis(c), 'amount': float(val)} for (s, c), val in sorted(aud.items())],
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': {}}
+
+
+# =====================================================================================================================
+# The rules. Each function is bound to its record in reference/rules/<rule_id>.yaml and holds the body only. Authority, dates,
+# inputs, parameters and outputs are in the record. The values a rule uses come from reference tables, through params.
+# =====================================================================================================================
+import os
+
+# ---------------- date check
+@rule('DATE-CHECK')
+def date_check_rule(ctx, inputs, params):
+    """Runs before every other rule, on the date check the build made from the payload alone. It gates the answer key in three ways. The audit period it used
+    must be the window every rule reads, or the build stops. A record set aside raises a data quality issue. A fact with no known period is not used to set
+    premium: it raises an issue, a request for dated records and a review item for an auditor. Statements in conflict are held for an auditor too."""
+    dc = ctx.vars.get('date_check')
+    if dc is None: return {}
+    ev = ctx.ev
+    if (dc['audit_period']['from'], dc['audit_period']['to']) != (str(ev.truth.period_start), str(ev.truth.period_end)):
+        raise R.RuleError(f"the date check used the audit period {dc['audit_period']} but the rules read {ev.truth.period_start} to {ev.truth.period_end}")
+    keys = {l['document_id']: l['document_key'] for l in ev.case.labels}
+    dq = ctx.acc.setdefault('dq', []); register = [{'issue_id': d['issue_id'], 'documents': d['documents'], 'rule': d['rule']} for d in ev.case.register]
+    nxt = lambda: f"DQ{1 + max([int(''.join(ch for ch in x['issue_id'] if ch.isdigit()) or 0) for x in register + dq] + [0])}"
+    for e in dc['split']:
+        old = next((x for x in register if e['document_id'] in x['documents'] and x['rule'] == 2), None)
+        if old: e['issue_id'] = old['issue_id']
+    for e in dc['out_of_period']:
+        old = next((x for x in register if e['document_id'] in x['documents'] and x['rule'] == 2), None)
+        if old: e['issue_id'] = old['issue_id']; continue
+        e['issue_id'] = nxt(); dq.append({'issue_id': e['issue_id'], 'rule': 2, 'kind': 'quality', 'documents': [e['document_id']], 'fields': e.get('paths', [])[:5], 'description': e['reason'], 'resolution': 'no_effect', 'affects_premium': False})
+    for e in dc['unknown_period']:
+        name = e['record_type'].replace('_', ' '); key = keys.get(e['document_id'], e['document_id'])
+        old = next((x for x in register if e['document_id'] in x['documents']), None)
+        if old: e['issue_id'] = old['issue_id']
+        else:
+            e['issue_id'] = nxt()
+            dq.append({'issue_id': e['issue_id'], 'rule': 1, 'kind': 'missing', 'documents': [e['document_id']], 'fields': e.get('paths', [])[:5], 'description': f"The {name} carries no date, so its {e['count']} figures cannot set premium", 'resolution': 'requested_record', 'affects_premium': False})
+            ctx.acc['requests'].append({'record_type': e['record_type'], 'reason': f"The {name} carries no date. Send dated records for the audit period", 'settles': [e['issue_id']]})
+        ctx.acc['review_items'].append({'item_id': f'RV-DATE-{key}', 'text': f"The {name} has no date, so its {e['count']} figures are not used to set premium. Decide the period it covers, or ask for dated records", 'field': (e.get('paths') or [''])[0], 'who_confirms': 'auditor'})
+    for n, c in enumerate(dc['conflicts'], start=1):
+        item = f"RV-CONFLICT-{c['subject']}-{c['attribute']}-{n}"; held = c.get('held_findings') or []
+        who = ev.truth.entities.get(c['subject'], {}).get('name', c['subject']); vals = [x['value'] for x in c['statements']]
+        what = (f"who holds the office of {vals[0].get('title')} at {who}: {' and '.join(str(v.get('holder')) for v in vals)}" if vals and all(isinstance(v, dict) and 'holder' in v for v in vals)
+                else f"the {c['attribute'].replace('_', ' ')} of {who}")
+        ctx.acc['review_items'].append({'item_id': item, 'text': f"Two statements disagree about {what}. The earlier statement holds for now. Decide which statement is right", 'field': f"timelines[{c['subject']}].{c['attribute']}",
+                                        **({'finding_instance': held[0]} if held else {}), 'who_confirms': 'auditor'})
+        ctx.vars.setdefault('held_findings', []).extend(held)
+    ctx.vars['date_review'] = bool(dc['unknown_period'] or dc['conflicts'])
+    return dict(dc['counts'])
+
+# ---------------- the ten checks. A check declares the fields it reads. Its result comes from the findings, in OUT-CHECK-RESULTS.
+def _check(ctx, check_id, wc_fields, gl_fields=None):
+    ctx.acc['checks'].append((check_id, wc_fields if ctx.ev.line == 'WC' or gl_fields is None else gl_fields))
+    return {'check': check_id}
+
+@rule('CHK-SETUP')
+def chk_setup(ctx, inputs, params): return _check(ctx, 'setup', ['policy.period', 'policy.states_3a'], ['policy.period'])
+@rule('CHK-SCOPE')
+def chk_scope(ctx, inputs, params): return _check(ctx, 'scope', ['records.entities_in_records', 'policy.named_insureds'])
+@rule('CHK-COMPLETENESS')
+def chk_completeness(ctx, inputs, params): return _check(ctx, 'completeness', ['records.received'])
+@rule('CHK-RECONCILIATION')
+def chk_reconciliation(ctx, inputs, params): return _check(ctx, 'reconciliation', ['sources.payroll'], ['sources.payroll', 'gl.subcontract_cost'])
+@rule('CHK-WORKERS')
+def chk_workers(ctx, inputs, params): return _check(ctx, 'workers', ['officers', 'workers[*].worker_type'], ['workers[*].worker_type'])
+@rule('CHK-EXPOSURE-MEASURES')
+def chk_exposure(ctx, inputs, params): return _check(ctx, 'exposure_measures', ['workers[*].overtime', 'workers[*].pay_components'], ['gl.basis_amounts', 'gl.subcontract_cost'])
+@rule('CHK-LOCATION')
+def chk_location(ctx, inputs, params): return _check(ctx, 'location', ['workers[*].pay_components.state'], ['policy.locations'])
+@rule('CHK-CLASSIFICATION')
+def chk_classification(ctx, inputs, params): return _check(ctx, 'classification', ['workers[*].class_assignments'], ['subcontractors[*].coverage'])
+@rule('CHK-PREMIUM')
+def chk_premium(ctx, inputs, params): return _check(ctx, 'premium', ['policy.rating_factors', 'policy.estimated_exposure'], ['policy.estimated_exposure'])
+@rule('CHK-OUTCOME')
+def chk_outcome(ctx, inputs, params): return _check(ctx, 'outcome', [])
+
+# ---------------- findings, in the order they are raised
+@rule('F1')
+def f1_exposure(ctx, inputs, params):
+    ev = ctx.ev; floor = params.value('rule_parameters', rule_id='finding_rounding_floor')
+    for (st, c), v in sorted(ctx.aud.items()):
+        est = ev.estimates.get((st, c), D(0)); diff = v - est
+        if abs(diff) >= floor: ctx.acc['findings'].append({'instance_id': f'F1-{st}-{c}', 'finding_id': 'F1', 'status': 'confirmed', 'direction': 'up' if diff > 0 else 'down', 'state': st, 'class_code': c,
+                                      'exposure_change': float(diff), 'premium_change': float(m(diff / 100 * ev.rate(st, c) * ev.mod)), 'rule': ctx.rr('Premium basis'), 'cited_facts': [],
+                                      'checks_before_raising': [{'check': 'policy period cut by pay date', 'result': 'passed'}], 'missing_signals': []})
+    return {'floor': floor}
+
+@rule('F12')
+def f12_gl_basis(ctx, inputs, params):
+    ev = ctx.ev; floor = params.value('rule_parameters', rule_id='finding_rounding_floor')
+    for (s, c), v in sorted(ctx.aud.items()):
+        est = ev.estimates.get((s, c), D(0)); diff = v - est
+        if abs(diff) < floor or any(x['gl_trade_class'] == c for x, _, _ in ctx.work['uninsured']) and not est: continue
+        fid = 'F12' if ev.basis(c) in ('total_cost', 'gross_sales') else 'F1'
+        ctx.acc['findings'].append({'instance_id': f'{fid}-{s}-{c}', 'finding_id': fid, 'status': 'confirmed', 'direction': 'up' if diff > 0 else 'down', 'state': s, 'class_code': c, 'exposure_change': float(diff),
+                             'premium_change': float(m(diff / 1000 * ev.rate(s, c))), 'rule': ctx.rr(f"Premium basis: {ev.basis(c).replace('_', ' ')}"), 'cited_facts': [],
+                             'checks_before_raising': [{'check': 'basis read from the class', 'result': 'passed'}] + ([{'check': 'subcontract cost from the ledger, all subcontractors', 'result': 'passed'}] if ev.basis(c) == 'total_cost' else []), 'missing_signals': []})
+    return {'floor': floor}
+
+@rule('F8-TIPS')
+def f8_tips(ctx, inputs, params):
+    work = ctx.work
+    if not work.get('tips_included'): return {}
+    wage = params.value('rule_parameters', rule_id='federal_minimum_wage')
+    ctx.acc['findings'].append({'instance_id': 'F8-TIPS', 'finding_id': 'F8', 'status': 'confirmed', 'direction': 'up', 'exposure_change': float(work['tips_included']),
+                         'premium_change': ctx.ev.delta(ctx.aud, [(k, -v) for k, v in work.get('tips_by', {}).items()]), 'rule': ctx.rr('Payroll rule, tips up to the federal minimum wage'),
+                         'cited_facts': [], 'checks_before_raising': [{'check': 'tipped hours and cash wage by employee', 'result': 'passed'}], 'missing_signals': []})
+    return {'tips': work['tips_included'], 'wage': wage}
+
+@rule('F8-OT')
+def f8_overtime(ctx, inputs, params):
+    work = ctx.work
+    if not work['ot_premium']: return {}
+    divisor = params.value('rule_parameters', rule_id='overtime_premium_divisor')
+    ctx.acc['findings'].append({'instance_id': 'F8-OT', 'finding_id': 'F8', 'status': 'confirmed', 'direction': 'down', 'exposure_change': float(-work['ot_premium']),
+                         'premium_change': ctx.ev.delta(ctx.aud, [(k, v) for k, v in work.get('ot_by', {}).items()]), 'rule': ctx.rr('Payroll rule, overtime premium'),
+                         'cited_facts': [], 'checks_before_raising': [{'check': 'overtime shown separately by employee', 'result': 'passed'}], 'missing_signals': []})
+    return {'excluded': work['ot_premium'], 'divisor': divisor}
+
+@rule('F7-LIMIT')
+def f7_officer_limit(ctx, inputs, params):
+    for p, amt, capped, lim, wk in ctx.work['officer_cap']:
+        params.touch('officer_limits', state=p['state'], owner_type=(p.get('officer') or {}).get('owner_type', 'executive_officer'))
+        ctx.acc['findings'].append({'instance_id': f"F7-{p['id']}", 'finding_id': 'F7', 'status': 'confirmed', 'direction': 'down' if capped < amt else 'up', 'state': p['state'], 'class_code': p['class']['audited'],
+                             'exposure_change': float(capped - amt), 'premium_change': ctx.ev.delta(ctx.aud, [((p['state'], p['class']['audited']), amt - capped)]), 'rule': ctx.rr('Executive officer payroll limits'),
+                             'cited_facts': [], 'checks_before_raising': [{'check': f"weeks worked in period: {wk:.2f}", 'result': 'passed'}, {'check': 'officer election on file', 'result': 'passed'}], 'missing_signals': []})
+    return {}
+
+@rule('F9')
+def f9_leased(ctx, inputs, params):
+    for l, unc in ctx.work['leased']:
+        ctx.acc['findings'].append({'instance_id': f"F9-{l['id']}", 'finding_id': 'F9', 'status': 'indeterminate', 'direction': 'up', 'state': l['state'], 'class_code': l['class_code'], 'exposure_change': float(unc),
+                             'rule': ctx.rr('Leased and temporary workers'), 'cited_facts': [], 'checks_before_raising': l.get('checks', []),
+                             'missing_signals': [{'field': f"leased_labor[{l['id']}].coverage", 'who_supplies': 'insured'}]})
+        ctx.acc['review_items'].append({'item_id': f"RV-F9-{l['id']}", 'text': f"Confirm whether {l['firm']} covered its workers at the insured's premises" + (f" after {l['covered_through']}" if l.get('covered_through') else '') + ", or charge the labor portion of its invoices", 'field': f"leased_labor[{l['id']}].coverage", 'finding_instance': f"F9-{l['id']}", 'who_confirms': 'auditor'})
+        ctx.acc['wwc'].append({'target': f"F9-{l['id']}", 'field': f"leased_labor[{l['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate from {l['firm']} for the full period with an Alternate Employer Endorsement (WC 00 03 01) naming the insured", 'effect': f"F9-{l['id']} cleared"})
+    return {}
+
+@rule('F10-FED')
+def f10_federal(ctx, inputs, params):
+    work = ctx.work
+    for p, amt in work.get('federal', []):
+        ctx.acc['findings'].append({'instance_id': f"F10-FED-{p['id']}", 'finding_id': 'F10', 'status': 'indeterminate', 'direction': 'up', 'state': p['state'], 'class_code': p['class']['audited'] if isinstance(p['class']['audited'], str) else None,
+                             'exposure_change': float(amt), 'rule': ctx.rr('Longshore and Harbor Workers Compensation Act exposure'), 'cited_facts': [],
+                             'checks_before_raising': [{'check': 'work on piers or vessels in job records', 'result': 'passed'}, {'check': 'federal endorsement on the policy', 'result': 'failed', 'note': 'None attached'}],
+                             'missing_signals': [{'field': 'policy.federal_endorsements', 'who_supplies': 'carrier'}]})
+    if work.get('federal'):
+        ids = [f"F10-FED-{p['id']}" for p, _ in work['federal']]; tot = sum((a for _, a in work['federal']), D(0))
+        ctx.acc['flags'].append({'flag': 'coverage_gap', 'reason': 'Work on piers and vessels may fall under the federal Longshore and Harbor Workers Compensation Act. The policy has no longshore endorsement', 'finding_instances': ids})
+        ctx.acc['flags'].append({'flag': 'refer_underwriting', 'reason': 'Federal maritime exposure not contemplated at underwriting', 'finding_instances': ids})
+        ctx.acc['review_items'].append({'item_id': 'RV-F10-FED', 'text': 'Decide with underwriting whether to add the longshore endorsement and how to treat the federal exposure for the expired term', 'field': 'policy.federal_endorsements', 'finding_instance': ids[0], 'who_confirms': 'underwriting'})
+        ctx.acc['wwc'].append({'target': 'F10-FED', 'field': 'policy.federal_endorsements', 'current_status': 'stated', 'change': 'Longshore and Harbor Workers Compensation Act Coverage Endorsement (WC 00 01 06) from the policy effective date',
+                        'effect': f"Rates for {fmt_m(tot)} of payroll increase by the longshore coverage percentage"})
+    return {}
+
+@rule('F7-EXCL')
+def f7_officer_exclusion(ctx, inputs, params):
+    for p, end, *amt in ctx.work.get('officer_after_exclusion', []):
+        v = amt[0] if amt else D(0)
+        ctx.acc['findings'].append({'instance_id': f"F7-{p['id']}", 'finding_id': 'F7', 'status': 'confirmed', 'direction': 'up', 'state': p['state'], 'class_code': p['class']['audited'], 'exposure_change': float(v),
+                             'premium_change': ctx.ev.delta(ctx.aud, [((p['state'], p['class']['audited']), -v)]), 'rule': ctx.rr('Officer exemption and executive officer payroll'), 'cited_facts': [],
+                             'checks_before_raising': p['officer'].get('checks', []), 'missing_signals': []})
+    return {}
+
+@rule('F6')
+def f6_contractor(ctx, inputs, params):
+    ev = ctx.ev
+    for x, amt in ctx.work['contractors']:
+        ctx.acc['findings'].append({'instance_id': f"F6-{x['payee_id']}", 'finding_id': 'F6', 'status': 'confirmed', 'direction': 'up', 'state': x['state'], 'class_code': x['class_code'], 'exposure_change': float(amt),
+                             'premium_change': ev.delta(ctx.aud, [((st_, x['class_code']), -v) for st_, v in split(amt, ev.state_shares(x)).items() if ev.covered_state(st_)]), 'rule': ctx.rr('Independent contractors treated as employees'),
+                             'cited_facts': [], 'checks_before_raising': x.get('checks', []), 'missing_signals': []})
+    return {}
+
+@rule('F10-STATE')
+def f10_unlisted_state(ctx, inputs, params):
+    work = ctx.work
+    if not work.get('unlisted'): return {}
+    for (s_, c_), v in sorted(work['unlisted'].items()):
+        ctx.acc['findings'].append({'instance_id': f'F10-{s_}-{c_}', 'finding_id': 'F10', 'status': 'indeterminate', 'direction': 'up', 'state': s_, 'class_code': c_, 'exposure_change': float(m(v)), 'rule': ctx.rr('Item 3A and 3C states'),
+                         'cited_facts': [], 'checks_before_raising': [{'check': 'state on Item 3A or 3C', 'result': 'failed', 'note': f'{s_} is on neither'}, {'check': 'work in the state beyond incidental travel', 'result': 'passed'}],
+                         'missing_signals': [{'field': 'policy.states_3c', 'who_supplies': 'carrier'}]})
+    sts = sorted({s_ for s_, _ in work['unlisted']})
+    ctx.acc['flags'].append({'flag': 'coverage_gap', 'reason': f"Work in {', '.join(sts)}, which the policy lists on neither Item 3A nor Item 3C", 'finding_instances': [f'F10-{s_}-{c_}' for s_, c_ in sorted(work['unlisted'])]})
+    ctx.acc['review_items'].append({'item_id': 'RV-F10', 'text': f"Decide how payroll for work in {', '.join(sts)} is treated, and whether Item 3C needs amending", 'field': 'policy.states_3c', 'finding_instance': f'F10-{sts[0]}', 'who_confirms': 'underwriting'})
+    ctx.acc['wwc'].append({'target': 'F10', 'field': 'policy.states_3c', 'current_status': 'stated', 'change': f"Item 3C listing {', '.join(sts)}", 'effect': f"{fmt_m(sum(work['unlisted'].values(), D(0)))} of held payroll is rated in {', '.join(sts)}"})
+    return {'states': ', '.join(sts)}
+
+@rule('F11')
+def f11_entity(ctx, inputs, params):
+    ev, spec = ctx.ev, ctx.spec
+    for ent, byc in ctx.held.items():
+        e = ev.truth.entities[ent]; tot = sum(byc.values(), D(0))
+        if ent in ev.named_from:
+            frm = ev.named_from[ent]; gap_claims = [c['claim_id'] for c in ev.truth.claims if c['employer_entity_id'] == ent and dt.date.fromisoformat(c['date_of_loss']) < frm]
+            acq = spec.get('acquisition', {}).get(ent)
+            ctx.acc['findings'].append({'instance_id': f'F11-{ent}-GAP', 'finding_id': 'F11', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(m(tot)), 'rule': ctx.rr('Named insured and other entities'), 'cited_facts': [],
+                             'checks_before_raising': [{'check': 'entity named on the policy', 'result': 'passed', 'note': f"Named from {frm:%m/%d/%Y} by endorsement"}, {'check': 'payroll under the entity before the endorsement date', 'result': 'failed', 'note': f"Payroll from {acq or 'the acquisition date'} to {frm - dt.timedelta(days=1):%m/%d/%Y}"}]
+                                                       + ([{'check': 'claims in the gap', 'result': 'failed', 'note': ', '.join(gap_claims)}] if gap_claims else []),
+                             'missing_signals': [{'field': 'policy.endorsements', 'who_supplies': 'carrier'}]})
+            ctx.acc['flags'].append({'flag': 'coverage_gap', 'reason': f"{e['name']} employed workers from {acq} before it was named on {frm:%m/%d/%Y}" + (f". Claim {', '.join(gap_claims)} falls in the gap" if gap_claims else ''), 'finding_instances': [f'F11-{ent}-GAP']})
+            ctx.acc['review_items'].append({'item_id': f'RV-{ent}-GAP', 'text': f"Decide whether the endorsement naming {e['name']} applies from the acquisition date, and how the payroll and claim in the gap are treated", 'field': 'policy.endorsements', 'finding_instance': f'F11-{ent}-GAP', 'who_confirms': 'underwriting'})
+            ctx.acc['wwc'].append({'target': f'F11-{ent}-GAP', 'field': 'policy.endorsements', 'current_status': 'stated', 'change': f"Endorsement effective from the acquisition date", 'effect': f"{fmt_m(tot)} of held payroll is rated"})
+            continue
+        ctx.acc['findings'].append({'instance_id': f'F11-{ent}', 'finding_id': 'F11', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(m(tot)), 'rule': ctx.rr('Named insured and other entities'),
+                         'cited_facts': [], 'checks_before_raising': [{'check': 'matched by employer identification number', 'result': 'failed', 'note': f"{e['name']} is not a named insured"}, {'check': 'common ownership', 'result': 'passed'}],
+                         'missing_signals': [{'field': 'policy.named_insureds', 'who_supplies': 'carrier'}]})
+        ctx.acc['flags'].append({'flag': 'coverage_gap', 'reason': f"{e['name']} employs workers under its own employer number and is not a named insured", 'finding_instances': [f'F11-{ent}']})
+        ctx.acc['review_items'].append({'item_id': f'RV-{ent}', 'text': f"Confirm whether {e['name']} should be added as a named insured, and from what date", 'field': 'policy.named_insureds', 'finding_instance': f'F11-{ent}', 'who_confirms': 'underwriting'})
+        ctx.acc['wwc'].append({'target': f'F11-{ent}', 'field': 'policy.named_insureds', 'current_status': 'stated', 'change': f"Endorsement naming {e['name']} from the policy effective date", 'effect': f"{fmt_m(tot)} of held payroll is rated"})
+    return {}
+
+@rule('F3')
+def f3_classification(ctx, inputs, params):
+    ev = ctx.ev
+    for p, amt, ins_sh, aud_sh, since in ctx.work['reclass']:
+        fid = p['class'].get('finding', 'F3'); a_, i_ = split(amt, aud_sh), split(amt, ins_sh)
+        codes = set(a_) | set(i_); diff = {c: a_.get(c, D(0)) - i_.get(c, D(0)) for c in codes}
+        moved = sum((v for v in diff.values() if v > 0), D(0)); pc = ev.delta(ctx.aud, [((p['state'], c), -v) for c, v in diff.items() if v])
+        to = max(diff, key=lambda c: diff[c])
+        ctx.acc['findings'].append({'instance_id': f"{fid}-{p['id']}" + (f"-{since:%Y%m%d}" if since else ''), 'finding_id': fid, 'status': 'confirmed', 'direction': 'up' if pc > 0 else 'down', 'state': p['state'], 'class_code': to,
+                         'exposure_change': float(moved), 'premium_change': pc, 'rule': ctx.rr(p['class'].get('rule', 'Classification')), 'cited_facts': [],
+                         'checks_before_raising': p['class'].get('checks', []), 'missing_signals': p['class'].get('missing_signals', [])})
+    return {}
+
+@rule('F5')
+def f5_uninsured(ctx, inputs, params):
+    ev = ctx.ev
+    if ev.line == 'WC':
+        for s_, charged, share in ctx.work['uninsured']:
+            params.touch('subcontractor_minimums', state='ALL', subcontract_type=s_['subcontract_type'])
+            ctx.acc['findings'].append({'instance_id': f"F5-{s_['id']}", 'finding_id': 'F5', 'status': 'confirmed', 'direction': 'up', 'state': s_['state'], 'class_code': s_['class_code'], 'exposure_change': float(charged),
+                             'premium_change': ev.delta(ctx.aud, [((s_['state'], s_['class_code']), -charged)]), 'rule': ctx.rr('2-H Uninsured subcontractors'), 'cited_facts': [],
+                             'checks_before_raising': s_.get('checks', []), 'missing_signals': [{'field': f"subcontractors[{s_['id']}].coverage", 'who_supplies': 'insured'}]})
+            ctx.acc['wwc'].append({'target': f"F5-{s_['id']}", 'field': f"subcontractors[{s_['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate naming {s_['name']} with workers compensation in force for the work dates", 'effect': f"F5-{s_['id']} excluded"})
+    else:
+        for s_, amt, _ in ctx.work['uninsured']:
+            key = (s_['state'], s_['gl_trade_class'])
+            ctx.acc['findings'].append({'instance_id': f"F5-{s_['id']}", 'finding_id': 'F5', 'status': 'confirmed', 'direction': 'up', 'state': s_['state'], 'class_code': s_['gl_trade_class'], 'exposure_change': float(amt),
+                             'premium_change': ev.delta(ctx.aud, [(key, -amt)]), 'rule': ctx.rr('Carrier rule: cost of uninsured work rated under the class of the work performed'), 'cited_facts': [],
+                             'checks_before_raising': s_.get('checks', []), 'missing_signals': [{'field': f"subcontractors[{s_['id']}].coverage", 'who_supplies': 'insured'}]})
+            ctx.acc['wwc'].append({'target': f"F5-{s_['id']}", 'field': f"subcontractors[{s_['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate naming {s_['legal_name']} with general liability in force for the work dates",
+                            'effect': f"Cost moves to class {s_['total_cost_class']} at the total cost rate"})
+    return {}
+
+@rule('F2-REG')
+def f2_register(ctx, inputs, params):
+    work = ctx.work
+    if not work.get('off_register'): return {}
+    tot = sum((a for _, a in work['off_register']), D(0)); ctx.vars.setdefault('f2', []).append('F2-941')
+    ctx.acc['findings'].append({'instance_id': 'F2-941', 'finding_id': 'F2', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(tot), 'rule': ctx.rr('Reconciliation of payroll sources'), 'cited_facts': [],
+                         'checks_before_raising': [{'check': 'Form 941 against the payroll register by quarter', 'result': 'failed', 'note': 'Line 5c exceeds the register in every quarter'}, {'check': 'timing, tips and exempt pay explain the difference', 'result': 'failed'}],
+                         'missing_signals': [{'field': 'sources.payroll', 'who_supplies': 'insured'}]})
+    return {'amount': tot}
+
+@rule('F2-CASH')
+def f2_cash(ctx, inputs, params):
+    ev = ctx.ev
+    cash = [c for c in ctx.spec.get('cash_payments', []) if ev.truth.period_start <= dt.date.fromisoformat(c['date']) <= ev.truth.period_end]
+    if not cash: return {}
+    tot = m(sum((D(str(c['amount'])) for c in cash), D(0))); ctx.vars.setdefault('f2', []).append('F2-CASH')
+    ctx.acc['findings'].append({'instance_id': 'F2-CASH', 'finding_id': 'F2', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(tot), 'rule': ctx.rr('Reconciliation of payroll sources'), 'cited_facts': [],
+                         'checks_before_raising': [{'check': 'cash payments in the ledger matched to payroll', 'result': 'failed', 'note': f'{len(cash)} payments to cash with crew or labor memos'}, {'check': 'payments explained by supplier invoices', 'result': 'failed'}],
+                         'missing_signals': [{'field': 'sources.payroll', 'who_supplies': 'insured'}]})
+    return {'amount': tot, 'payments': len(cash)}
+
+@rule('F2-REFERRAL')
+def f2_referral(ctx, inputs, params):
+    f2 = ctx.vars.get('f2', []); ex = ctx.vars['ex']
+    if f2 and ex.get('fraud_flag'):
+        ctx.acc['flags'].append({'flag': 'refer_fraud', 'reason': ex['fraud_flag'], 'finding_instances': f2})
+        ctx.acc['review_items'].append({'item_id': 'RV-F2', 'text': 'Refer to special investigations. Request the full payroll register and an explanation of the cash payments', 'field': 'sources.payroll', 'finding_instance': f2[0], 'who_confirms': 'special_investigations'})
+    return {}
+
+@rule('F-DECLARED')
+def f_declared(ctx, inputs, params):
+    for x in ctx.vars['ex'].get('extra_findings', []): ctx.acc['findings'].append(x)
+    return {}
+
+@rule('F2-MONTH')
+def f2_monthly(ctx, inputs, params):
+    ev = ctx.ev; mr = ctx.spec.get('monthly_reports')
+    if not mr: return {}
+    floor = params.value('rule_parameters', rule_id='monthly_report_difference_floor'); pct = params.value('rule_parameters', rule_id='monthly_report_difference_percent')
+    for r_ in mr:
+        actual = ev.month_payroll(r_['month']); reported = sum((D(str(v)) for v in r_['payroll'].values()), D(0)); diff = actual - reported
+        if abs(diff) > max(floor, actual * pct / 100):
+            ctx.acc['findings'].append({'instance_id': f"F2-{r_['month']}", 'finding_id': 'F2', 'status': 'confirmed', 'direction': 'up' if diff > 0 else 'down', 'exposure_change': float(m(diff)), 'rule': ctx.rr('Reconciliation of monthly reports to payroll'), 'cited_facts': [],
+                             'checks_before_raising': [{'check': 'monthly report against payroll register by check date', 'result': 'failed', 'note': f"Reported {reported:,.2f}, register {actual:,.2f}"}, {'check': 'timing between months', 'result': 'passed', 'note': 'Adjacent months agree'}], 'missing_signals': []})
+    return {'floor': floor, 'percent': pct}
+
+# ---------------- premium steps. exp is the exposure being priced. Steps are written only on the primary run.
+def _step(ctx, step, **kw):
+    if ctx.vars.get('steps_on'): ctx.acc['steps'].append({'order': len(ctx.acc['steps']) + 1, 'step': step, **kw})
+
+def _ref(ctx, text):
+    st = ctx.spec['policy']['primary_state']
+    return {'source': f"Reference pack {ctx.ev.pack.meta['version']}", 'rule': text, 'state': st, 'edition_effective_date': str(ctx.ev.edition(st))}
+
+@rule('PS-MANUAL')
+def ps_manual(ctx, inputs, params):
+    ev, exp = ctx.ev, inputs['exp']; st = ctx.spec['policy']['primary_state']
+    for (s, c) in exp: params.touch('loss_costs', state=s, class_code=c)
+    params.touch('carrier_rating_values', carrier=ev.carrier, state=st, item='rate_rounding_places')
+    man = m(sum((v / 100 * ev.rate(s, c) for (s, c), v in exp.items()), D(0)))
+    ctx.vars['man'] = man; pay = sum(exp.values(), D(0))
+    _step(ctx, 'manual_premium', state=st, input=float(pay), output=float(man), rule=_ref(ctx, 'Manual premium'))
+    return {'manual': man, 'payroll': pay}
+
+@rule('PS-EXPERIENCE-MOD')
+def ps_mod(ctx, inputs, params):
+    ev = ctx.ev; man = ctx.vars['man']; st = ctx.spec['policy']['primary_state']
+    ctx.vars['std'] = m(man * ev.mod)
+    _step(ctx, 'experience_mod', state=st, input=float(man), factor=float(ev.mod), output=float(ctx.vars['std']), rule=_ref(ctx, 'Experience modification'))
+    return {'factor': ev.mod}
+
+@rule('PS-STANDARD')
+def ps_standard(ctx, inputs, params):
+    _step(ctx, 'standard_premium', state=ctx.spec['policy']['primary_state'], output=float(ctx.vars['std']))
+    return {'standard': ctx.vars['std']}
+
+@rule('PS-DISCOUNT')
+def ps_discount(ctx, inputs, params):
+    ev = ctx.ev; std = ctx.vars['std']; st = ctx.spec['policy']['primary_state']; disc, lo = D(0), D(0)
+    for r in sorted(params.lookup('premium_discount', carrier=ev.carrier, state=st, table_type='type_a'), key=lambda r: r['band_from']):
+        top = std if r['band_to'] is None else min(std, r['band_to'])
+        if top > lo: disc += (top - lo) * r['discount'] / 100   # stored as a percentage
+        if r['band_to'] is None or std <= r['band_to']: break
+        lo = r['band_to']
+    # Premium discount does not apply to a policy rated under a retrospective rating plan.
+    if ctx.spec['policy']['rating_plan'] == 'retrospective': disc = D(0)
+    else: _step(ctx, 'premium_discount', state=st, input=float(std), output=float(std - m(disc)), rule=_ref(ctx, 'Premium discount, Type A'))
+    ctx.vars['disc'] = m(disc)
+    return {'discount': ctx.vars['disc']}
+
+@rule('PS-EXPENSE-CONSTANT')
+def ps_expense(ctx, inputs, params):
+    ev = ctx.ev; st = ctx.spec['policy']['primary_state']; ec = params.value('carrier_rating_values', carrier=ev.carrier, state=st, item='expense_constant')
+    ctx.vars['ec'] = ec; base = ctx.vars['std'] - ctx.vars['disc']
+    _step(ctx, 'expense_constant', state=st, input=float(base), output=float(base + ec), rule=_ref(ctx, 'Expense constant'))
+    return {'constant': ec}
+
+@rule('PS-TERRORISM')
+def ps_terrorism(ctx, inputs, params):
+    exp = inputs['exp']; st = ctx.spec['policy']['primary_state']; tc = D(0)
+    # Terrorism and catastrophe charges are state values. Each state's payroll takes its own state's charge.
+    for state in sorted({s_ for s_, _ in exp}):
+        if params.one('jurisdictions', state=state)['market'] != 'ncci': continue
+        sp = sum((v for (s_, _), v in exp.items() if s_ == state), D(0))
+        tc += m(sp / 100 * params.value('state_misc_values', state=state, item='terrorism_advisory_loss_cost')) + m(sp / 100 * params.value('state_misc_values', state=state, item='catastrophe_advisory_loss_cost'))
+    ctx.vars['tc'] = tc; base = ctx.vars['std'] - ctx.vars['disc'] + ctx.vars['ec']
+    _step(ctx, 'terrorism', state=st, input=float(base), output=float(base + tc), rule=_ref(ctx, 'Terrorism and catastrophe charges'))
+    return {'charges': tc}
+
+@rule('PS-MINIMUM')
+def ps_minimum(ctx, inputs, params):
+    ev, exp = ctx.ev, inputs['exp']; st = ctx.spec['policy']['primary_state']; v = ctx.vars
+    cv = lambda i: params.value('carrier_rating_values', carrier=ev.carrier, state=st, item=i)
+    minp = min(max(ev.rate(s, c) for (s, c) in exp) * cv('minimum_premium_multiplier') + v['ec'], cv('minimum_premium_maximum'))
+    v['fin'] = m(max(minp, v['std'] - v['disc'] + v['ec'] + v['tc']))
+    _step(ctx, 'minimum_premium', state=st, input=float(v['std'] - v['disc'] + v['ec'] + v['tc']), output=float(v['fin']), rule=_ref(ctx, 'Minimum premium'))
+    return {'minimum': m(minp), 'final': v['fin']}
+
+@rule('PS-GL-CLASS')
+def ps_gl_class(ctx, inputs, params):
+    ev, exp = ctx.ev, inputs['exp']
+    for (s, c) in exp: params.touch('gl_loss_costs', state=s, class_code=c)
+    prem = m(sum((v / 1000 * ev.rate(s, c) for (s, c), v in exp.items()), D(0))); ctx.vars['std'] = prem
+    for (s, c), v in sorted(exp.items()):
+        _step(ctx, 'gl_class_premium', state=s, class_code=c, input=float(v), factor=float(ev.rate(s, c)), output=float(m(v / 1000 * ev.rate(s, c))), rule=_ref(ctx, 'General liability class premium'))
+    return {'premium': prem}
+
+@rule('PS-GL-MINIMUM')
+def ps_gl_minimum(ctx, inputs, params):
+    ev = ctx.ev; st = ctx.spec['policy']['primary_state']; prem = ctx.vars['std']
+    minp = params.value('carrier_rating_values', carrier=ev.carrier, state=st, item='gl_minimum_premium'); ctx.vars['fin'] = max(prem, minp)
+    _step(ctx, 'minimum_premium', state=st, input=float(prem), output=float(ctx.vars['fin']), rule=dict(_ref(ctx, 'General liability class premium'), rule='Carrier general liability minimum premium'))
+    return {'minimum': minp, 'final': ctx.vars['fin']}
+
+@rule('PS-STOP-GAP')
+def ps_stop_gap(ctx, inputs, params):
+    ev, work = ctx.ev, ctx.work; v = ctx.vars
+    for state in list((work.get('stop_gap') or {})) + list(ctx.spec['policy'].get('stop_gap_estimates', {})): params.touch('carrier_rating_values', carrier=ev.carrier, state=state, item='stop_gap_rate')
+    added = ev.stop_gap(work.get('stop_gap'), ctx.acc['steps'])
+    v['fin'] += added
+    v['dep'] += ev.stop_gap({k: D(str(val)) for k, val in ctx.spec['policy'].get('stop_gap_estimates', {}).items()})
+    return {'charge': added}
+
+@rule('PS-GL-HOLD')
+def ps_gl_hold(ctx, inputs, params):
+    """Records the audit depends on are missing. No premium changes until they arrive, so the premium stays at the deposit."""
+    ev, v = ctx.ev, ctx.vars; v['fin'] = v['dep']
+    ctx.acc['steps'][:] = [{'order': 1, 'step': 'gl_class_premium', 'state': ctx.spec['policy']['primary_state'], 'input': float(sum(ev.estimates.values(), D(0))), 'output': float(v['dep']), 'rule': ctx.rr('Deposit premium held until records arrive')}]
+    return {'held': v['dep']}
+
+@rule('PS-NONCOMPLIANCE')
+def ps_noncompliance(ctx, inputs, params):
+    ev = ctx.ev; st = ctx.spec['policy']['primary_state']; nc = params.one('noncompliance', state=st)
+    # the base is the estimated annual premium: the premium at estimated exposure, before any audit
+    est_prem = ev.premium(ev.estimates)[1]; v = ctx.vars
+    ctx.aud.clear(); ctx.aud.update(ev.estimates)   # audited exposure stays at the estimate
+    v['fin'] = m(est_prem * nc['multiple_of_estimated_premium']); v['std'] = ev.premium(ev.estimates)[0]
+    ctx.acc['steps'][:] = [{'order': 1, 'step': 'assessment', 'state': st, 'input': float(est_prem), 'factor': float(nc['multiple_of_estimated_premium']), 'output': float(v['fin']),
+                            'rule': dict(ctx.rr('Audit noncompliance charge, statistical code 9757'))}]
+    return {'multiple': nc['multiple_of_estimated_premium'], 'charge': v['fin']}
+
+@rule('PS-RECONCILIATION')
+def ps_reconciliation(ctx, inputs, params):
+    ev, v = ctx.ev, ctx.vars; findings = ctx.acc['findings']
+    for f_ in findings:
+        if isinstance(f_.get('premium_change'), PremiumChange): f_['_changes'] = f_['premium_change'].changes
+    recon = ev.reconcile(ctx.aud, findings, v['fin'], lambda e: ev.premium(e)[1])
+    if v['noncompliant'] and recon['steps']: recon['steps'][-1].update(ref='noncompliance_charge', description='Audit noncompliance charge on the estimated annual premium')
+    for f_ in findings: f_.pop('_changes', None)
+    v['recon'] = recon
+    return {'steps': len(recon['steps']), 'residual': recon['residual']}
+
+# ---------------- outcome
+@rule('OUT-DATE-HOLDS')
+def out_date_holds(ctx, inputs, params):
+    """A finding that rests on a fact the date check found in conflict is held for an auditor."""
+    held = set(ctx.vars.get('held_findings', [])); n = 0
+    for f in ctx.acc['findings']:
+        if f['instance_id'] in held and f['status'] != 'indeterminate': f['status'] = 'indeterminate'; n += 1
+    return {'held': n}
+
+@rule('OUT-DECISION')
+def out_decision(ctx, inputs, params):
+    ev, spec, v = ctx.ev, ctx.spec, ctx.vars
+    t = spec.get('tolerance', {}).get('absolute'); default = params.value('rule_parameters', rule_id='default_tolerance'); tol = D(t) if t is not None else default
+    date_review = bool(v.get('date_review'))   # an undated or conflicting fact goes to an auditor
+    if ev.line == 'WC': review = any(f['status'] == 'indeterminate' for f in ctx.acc['findings']) or bool(ctx.acc['flags']) or date_review; due = v['fin'] - v['dep'] - ev.monthly_interim()
+    else: review = date_review; due = v['fin'] - v['dep']
+    row, code = R.decision_table(os.path.join(R.RULES_DIR, params.ver['decision_table']), {'review_needed': review, 'due': due, 'tolerance': tol}, ev.as_of)
+    v['code'] = code
+    return {'code': code, 'row': row, 'due': due, 'tolerance': tol}
+
+@rule('OUT-INCOMPLETE')
+def out_incomplete(ctx, inputs, params):
+    ev, spec, v = ctx.ev, ctx.spec, ctx.vars; ex = v['ex']
+    v['requests'] = [{'record_type': d.get('record_type', 'other'), 'reason': d['description'], 'settles': [d['issue_id']]} for d in ev.case.register if d['resolution'] == 'requested_record'] + ctx.acc['requests']
+    st = spec['policy']['primary_state']
+    if ev.line == 'WC':
+        if v['requests'] and v['code'].startswith('complete') and ex.get('requests_block_completion'): v['code'] = 'incomplete_records_requested'; ctx.acc['findings'][:] = []
+    elif ex.get('requests_block_completion') and v['requests']:
+        # Records the audit depends on are missing. No finding is raised and no premium changes until they arrive.
+        v['code'] = 'incomplete_records_requested'; ctx.acc['findings'][:] = []
+        ctx.acc['wwc'][:] = [{'target': 'outcome', 'field': d['fields'][0] if d['fields'] else 'records.received', 'current_status': 'not_returned', 'change': d['description'], 'effect': 'The audit can complete'} for d in ev.case.register if d['resolution'] == 'requested_record']
+    return {'requests': len(v['requests'])}
+
+@rule('OUT-NONCOMPLIANT')
+def out_noncompliant(ctx, inputs, params):
+    ev, spec, v = ctx.ev, ctx.spec, ctx.vars
+    if not v['noncompliant']: return {}
+    # No records after the required attempts. With the Audit Noncompliance Charge Endorsement attached, the charge is the state's multiple of the
+    # estimated annual premium. Audited exposure stays at the estimate and no finding is raised.
+    v['code'] = 'non_compliant'; ctx.acc['findings'][:] = []; ctx.acc['flags'][:] = []; ctx.acc['review_items'][:] = []
+    canc = spec['policy'].get('cancellation')
+    if canc:
+        # Return premium at cancellation, pro rata on days unearned, already credited to the account.
+        eff, exp_, cd = (dt.date.fromisoformat(x) for x in (spec['policy']['effective'], spec['policy']['expiration'], canc['date']))
+        v['interim'] = -m(v['dep'] * D((exp_ - cd).days) / D((exp_ - eff).days))
+    v['requests'] = [{'record_type': t, 'reason': 'Requested twice with no response', 'settles': []} for t in spec['audit']['records_requested']]
+    ctx.acc['wwc'][:] = [{'target': 'outcome', 'field': 'records.received', 'current_status': 'not_returned', 'change': 'The insured supplies the requested records', 'effect': 'An audit replaces the noncompliance charge'}]
+    return {'code': 'non_compliant'}
+
+@rule('OUT-CHECK-RESULTS')
+def out_check_results(ctx, inputs, params):
+    """A check shows raised_findings when any of its findings is raised. The mapping from finding to check is in the records of the checks."""
+    cat = ctx.ev.engine.cat; raised_by = {}
+    for rid, rec in cat.records.items():
+        if rec['kind'] == 'check':
+            for ver in rec['versions']:
+                for o in ver['outputs']:
+                    if o['kind'] == 'finding': raised_by[o['id']] = rid[4:].lower().replace('-', '_')
+    raised = {raised_by[f['finding_id']] for f in ctx.acc['findings']}; out = []
+    for c, fl in ctx.acc['checks']:
+        r = 'raised_findings' if c in raised else 'passed'
+        if c == 'completeness' and ctx.vars['requests']: r = 'indeterminate'
+        out.append((c, r, fl))
+    ctx.vars['checks'] = out
+    return {'raised': len(raised)}

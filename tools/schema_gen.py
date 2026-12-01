@@ -51,14 +51,14 @@ source_ref = obj({
   "formula":{"type":"string","description":"How a derived value is computed from its parts."}
 }, required=["source_class"], desc="Where a value came from. A value read once cites its location. A sum lists its parts. A derived value gives its formula and parts.")
 
-BASES = ["printed","document_period","document_date","message_date","received_date","inferred","system_record"]
+BASES = ["printed","document_period","document_date","message_date","received_date","inferred","system_record","auditor_decision"]
 validity = {
   "type":["object","null"],
   "description":"When the fact is true, and how that was found. Null when no date applies: a fact with no value, or a derived fact whose derivation has no date to take from its parts.",
   "properties":{
     "kind":{"enum":["period","as_of","unknown"],"description":"period for a fact that holds over a span, as_of for a snapshot, unknown when no date can be found"},
     "from":{"type":"string","format":"date"},"to":{"type":"string","format":"date"},"as_of":{"type":"string","format":"date"},
-    "basis":{"enum":BASES,"description":"printed: the date is printed with the fact. document_period: the period printed on the document. document_date: the document's own date, as an as-of date. message_date: the sent date of the email or letter carrying the fact. received_date: only the date received is known, so the period is unknown. inferred: derived from other facts, with a note. system_record: the date fields of the carrier system record"},
+    "basis":{"enum":BASES,"description":"printed: the date is printed with the fact. document_period: the period printed on the document. document_date: the document's own date, as an as-of date. message_date: the sent date of the email or letter carrying the fact. received_date: only the date received is known, so the period is unknown. inferred: derived from other facts, with a note. system_record: the date fields of the carrier system record. auditor_decision: an auditor decided the period of a record that carries no date"},
     "source":{"type":"object","description":"Where the date is printed. Required when basis is printed.","properties":{"document_id":{"type":"string"},"page":{"type":"integer","minimum":1},"box":{"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4},"sheet":{"type":"string"},"cell":{"type":"string"},"line":{"type":"integer","minimum":1},"paragraph":{"type":"integer","minimum":1},"attachment":{"type":"string"},"raw":{"type":"string"}},"required":["document_id","raw"],"additionalProperties":False},
     "note":{"type":"string","description":"How an inferred date was derived"}
   },
@@ -226,6 +226,16 @@ date_check = obj({
 },required=["audit_period","counts","out_of_period","split","unknown_period","conflicts"],
   desc="The check made before any rule runs: which facts fall inside the audit period, which are set aside and which have no known period")
 
+trace_entry = obj({"rule_id":{"type":"string","pattern":"^[A-Z0-9-]+$"},"version":{"type":"string"},
+  "inputs":arr(obj({"path":{"type":"string"},"values":{"type":"integer","minimum":0,"description":"How many stated values the payload holds at the path"},"from":{"type":"string","format":"date"},"to":{"type":"string","format":"date"},"documents":arr({"type":"string"},"The records the values come from")},required=["path"]),"Each input path, with how many values it holds, the dates they cover and the records they come from. Filled from the payload by the engine"),
+  "parameters":arr(obj({"table":{"type":"string"},"key":{"type":"object","additionalProperties":{"type":"string"}}},required=["table","key"]),"Each reference row the rule read"),
+  "selected_by":obj({"date":{"type":"string","format":"date"},"basis":{"type":"string"}},required=["date","basis"],desc="The date used to select the version, and what it is"),
+  "output":{"type":"object","description":"What the rule wrote: counts of what it added to the result, and the figures it reports"},
+  "explanation":{"type":"string","description":"The rule's explanation template filled from the output"},"held":{"type":"boolean","description":"True when the rule did not run because a required input was missing"}},
+  required=["rule_id","version","inputs","parameters","selected_by","output","explanation"],desc="One run of one rule, written by the engine from what it saw the rule read and write")
+override = obj({"rule_id":{"type":"string"},"item_id":{"type":"string","description":"The review item the decision answers"},"original_output":{},"new_output":{},"auditor":{"type":"string"},"decided_on":{"type":"string","format":"date"},"reason":{"type":"string"}},
+  required=["rule_id","original_output","new_output","auditor","reason"],desc="An auditor's override of one rule's output for this audit. It never changes a record or a parameter table")
+
 result = {
  "$schema":"https://json-schema.org/draft/2020-12/schema",
  "$id":"premium_audit.result.v0.3",
@@ -289,6 +299,9 @@ result = {
   "review":obj({"required":{"type":"boolean"},"reviewer":{"type":["string","null"]},"decision":{"enum":["pending","accepted","amended","rejected","not_required"]},"decided_at":{"type":["string","null"],"format":"date-time"},"reason":{"type":["string","null"]}},required=["required","decision"]),
   "next_term_estimate":arr(obj({"state":{"type":"string","pattern":STATES},"class_code":{"type":"string"},"basis":{"type":"string"},"amount":num},required=["state","class_code","basis","amount"])),
   "date_check":date_check,
+  "trace":arr(trace_entry,"Every rule run, in the order it ran"),
+  "ruleset":obj({"id":{"type":"string"},"content_hash":{"type":"string"}},required=["id","content_hash"],desc="The rule set that produced the result: its id and the content hash of every record and table"),
+  "overrides":arr(override,"Auditor overrides of rule outputs, with the reason for each"),
   "lifecycle":obj({"billed_date":{"type":["string","null"],"format":"date"},"dispute_status":{"enum":["none","open","resolved"]},"revised_from_run_id":{"type":["string","null"]},"close_reason":{"type":["string","null"]}})
  },
  "$defs":{**rdefs,"quarter":defs["quarter"]}

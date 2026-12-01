@@ -1,0 +1,73 @@
+id: F12
+title: General liability basis error
+kind: finding
+line: GL
+jurisdiction:
+  states: all
+  bureau: ISO
+layer: bureau_rule
+depends_on: []
+sequence: 15
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: threshold
+  inputs:
+  - path: gl.basis_amounts[*].amount
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters:
+  - table: rule_parameters
+    key:
+    - rule_id
+    columns:
+    - value
+  - table: gl_classes
+    key:
+    - class_code
+    columns:
+    - premium_basis
+  outputs:
+  - kind: finding
+    id: F12
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 9, F12 general liability basis error
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:075f62c9c894ab27b1d81476082f839b6cdbaa5bda431902132befdb15957d48
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 2.3, general liability premium bases
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:d7a18a019773701c06949e2d1798e181440578f2ad6aa650fe68a1142cf5d22f
+    licence: public
+  tests:
+  - tests/rules/test_F12.py::normal
+  - tests/rules/test_F12.py::version_boundary
+  - tests/rules/test_F12.py::floor_below
+  - tests/rules/test_F12.py::floor_at
+  - tests/rules/test_F12.py::nothing_to_do
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_class
+explanation: Compares audited exposure for each general liability class, in the basis the class sets, with the estimate. A difference of at least the floor raises F12 for sales and cost bases and F1 for payroll bases. Classes whose only exposure is uninsured subcontract work are left to F5.
+explanation_template: 'F12: {floor} floor applied to general liability bases'
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

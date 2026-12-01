@@ -1,0 +1,63 @@
+id: PS-EXPENSE-CONSTANT
+title: Expense constant
+kind: premium_step
+line: WC
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: carrier_filing
+depends_on: []
+sequence: 50
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: flat_charge
+  inputs:
+  - name: exp
+    path: policy.rating_factors[*].expense_constant
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters:
+  - table: carrier_rating_values
+    key:
+    - carrier
+    - state
+    - item
+    columns:
+    - value
+  outputs:
+  - kind: premium_step
+    id: PS-EXPENSE-CONSTANT
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 3.1, step 7
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:cbc017a5dd5e90eba114453fcf3be1e6ccad36acd925affc4ce169c7a86b4f1b
+    licence: public
+  tests:
+  - tests/rules/test_PS-EXPENSE-CONSTANT.py::normal
+  - tests/rules/test_PS-EXPENSE-CONSTANT.py::version_boundary
+  - tests/rules/test_PS-EXPENSE-CONSTANT.py::missing_input_holds
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_policy
+explanation: Adds the carrier's expense constant for the state after the premium discount. The expense constant is not discounted or modified.
+explanation_template: Expense constant of {constant} added
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

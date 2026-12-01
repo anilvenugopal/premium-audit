@@ -464,6 +464,487 @@
       "amount": 46000.0
     }
   ],
+  "trace": [
+    {
+      "rule_id": "DATE-CHECK",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "subcontractors[*].payments[*].amount",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "date_rules",
+          "key": {
+            "rule_id": "as_of_statement_max_months",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "date_rules",
+          "key": {
+            "rule_id": "statement_conflict_window_days",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "used": 0,
+        "out_of_period": 0,
+        "split": 0,
+        "unknown_period": 0,
+        "conflicts": 0
+      },
+      "explanation": "Date check: 0 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+    },
+    {
+      "rule_id": "CHK-SETUP",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period.effective_date",
+          "values": 1,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        },
+        {
+          "path": "policy.states_3a[*]",
+          "values": 1,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "setup"
+      },
+      "explanation": "Setup check read its fields and raised setup"
+    },
+    {
+      "rule_id": "CHK-SCOPE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.entities_in_records[*].fein",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "policy.named_insureds[*].fein",
+          "values": 1,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "scope"
+      },
+      "explanation": "Scope check read its fields and raised scope"
+    },
+    {
+      "rule_id": "CHK-COMPLETENESS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.received[*].record_type",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "completeness"
+      },
+      "explanation": "Completeness check read its fields and raised completeness"
+    },
+    {
+      "rule_id": "CHK-RECONCILIATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "reconciliation"
+      },
+      "explanation": "Reconciliation check read its fields and raised reconciliation"
+    },
+    {
+      "rule_id": "CHK-WORKERS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].worker_type",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "officers[*].title",
+          "values": 1,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "workers"
+      },
+      "explanation": "Workers check read its fields and raised workers"
+    },
+    {
+      "rule_id": "CHK-EXPOSURE-MEASURES",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "workers[*].overtime[*].overtime_total",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "exposure_measures"
+      },
+      "explanation": "Exposure measures check read its fields and raised exposure_measures"
+    },
+    {
+      "rule_id": "CHK-LOCATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "jobsites[*].state",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "location"
+      },
+      "explanation": "Location check read its fields and raised location"
+    },
+    {
+      "rule_id": "CHK-CLASSIFICATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "classification"
+      },
+      "explanation": "Classification check read its fields and raised classification"
+    },
+    {
+      "rule_id": "CHK-PREMIUM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        },
+        {
+          "path": "policy.estimated_exposure[*].amount",
+          "values": 2,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "premium"
+      },
+      "explanation": "Premium check read its fields and raised premium"
+    },
+    {
+      "rule_id": "CHK-OUTCOME",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "outcome"
+      },
+      "explanation": "Outcome check read its fields and raised outcome"
+    },
+    {
+      "rule_id": "PS-NONCOMPLIANCE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.attempts[*].attempt_date",
+          "values": 3,
+          "from": "2025-08-05",
+          "to": "2025-09-08",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "noncompliance",
+          "key": {
+            "state": "AZ",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "multiple": "2.0",
+        "charge": "5649.60"
+      },
+      "explanation": "Noncompliance charge of 5649.60 at 2.0 times the estimated premium"
+    },
+    {
+      "rule_id": "PS-RECONCILIATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.estimated_exposure[*].amount",
+          "values": 2,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "residual": 0.0
+      },
+      "explanation": "Reconciliation in 1 steps, residual 0.0"
+    },
+    {
+      "rule_id": "OUT-DATE-HOLDS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "timelines[*].conflicts[*].reason",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "held": 0
+      },
+      "explanation": "Findings held for a date conflict: 0"
+    },
+    {
+      "rule_id": "OUT-DECISION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "default_tolerance",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "code": "complete_additional_premium",
+        "row": "3",
+        "due": "2824.80",
+        "tolerance": "500.00"
+      },
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 2824.80 due against a tolerance of 500.00"
+    },
+    {
+      "rule_id": "OUT-INCOMPLETE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "requests": 0
+      },
+      "explanation": "Records requested: 0"
+    },
+    {
+      "rule_id": "OUT-NONCOMPLIANT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.attempts[*].attempt_date",
+          "values": 3,
+          "from": "2025-08-05",
+          "to": "2025-09-08",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "wwc": 1,
+        "code": "non_compliant"
+      },
+      "explanation": "Outcome non-compliant"
+    },
+    {
+      "rule_id": "OUT-CHECK-RESULTS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.received[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "raised": 0
+      },
+      "explanation": "Check results set, 0 checks raised findings"
+    }
+  ],
+  "ruleset": {
+    "id": "RS-R2-0001",
+    "content_hash": "sha256:40f466a5b56d462b746a83452361248938ece9e371940a4100f6b2a3ba42c30b"
+  },
   "date_check": {
     "audit_period": {
       "from": "2025-01-01",

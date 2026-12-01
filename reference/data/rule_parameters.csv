@@ -1,0 +1,9 @@
+state,rule_id,value,unit,effective_from,effective_to,effective_date_basis,source,verified
+ALL,finding_rounding_floor,1.00,USD,2024-01-01,,coverage_start,Exposure differences below this amount come from dividing salaries across pay dates and raise no finding. Set by the project,design_decision
+ALL,federal_minimum_wage,7.25,USD per hour,2024-01-01,,coverage_start,"Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the statute text",needs_licensed_confirmation
+ALL,overtime_premium_divisor,3,divisor,2024-01-01,,coverage_start,"The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Rule 2-C, as described in the premium audit primer Section 2.2. To confirm against the licensed manual",needs_licensed_confirmation
+ALL,weeks_per_year,52.142857,weeks,2024-01-01,,coverage_start,A year of 365 days divided by 7. Used to turn annual officer limits into limits for the weeks served. Set by the project,design_decision
+ALL,monthly_report_difference_floor,1000.00,USD,2024-01-01,,coverage_start,A monthly report differs from the register by more than the larger of this amount and the percentage below. Set by the project,design_decision
+ALL,monthly_report_difference_percent,2,percent,2024-01-01,,coverage_start,See monthly_report_difference_floor. Set by the project,design_decision
+ALL,default_tolerance,500.00,USD,2024-01-01,,coverage_start,"The tolerance for no material change when the carrier gives none. The primer, Section 14 item 4, says the tolerance is a carrier setting. Set by the project",design_decision
+ALL,gl_rate_rounding_places,3,decimal places,2024-01-01,,coverage_start,The carrier general liability rate is rounded to three places. Set by the project,design_decision

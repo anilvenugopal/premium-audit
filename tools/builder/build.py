@@ -225,18 +225,25 @@ def evaluate_and_write(case, sub, stage, run_id, completed_at, lifecycle):
     """Computes, validates and writes one expected payload and result into expected/<sub>."""
     from payload import build_payload
     from jsonschema import Draft202012Validator
-    result, figs = case.evaluation().result(); payload = build_payload(case, figs)
+    import rules as RULES
+    ev = case.evaluation(); figs = {'deposit': ev.deposit_figure()}; payload = build_payload(case, figs)
     from citations import add_citations
     payload['header']['stage'] = stage
+    dflt = lambda o: float(o) if isinstance(o, D) else str(o)
+    payload = json.loads(json.dumps(payload, default=dflt)); payload['header']['format_version'] = '0.4'
+    # dates first: a validity on every value, timelines of facts that change, then the check of the facts against the audit period. The rules run on it
+    dts = DATES.Dates(case); dts.annotate(payload); lp = RULES.LoggedPack(case.pack); tl, held = DATES.build_timelines(case, payload, dts, lp)
+    dc = DATES.date_check(payload, tl, held)
+    result, figs2 = ev.result(date_check=dc)
+    assert figs2['deposit'] == figs['deposit'], 'the deposit the payload holds is not the deposit the rules used'
+    # the date check ran as a rule. Its entry reads the finished payload and the date rules it used, so they are added here
+    for e in result['trace']:
+        if e['rule_id'] == 'DATE-CHECK': e['parameters'] = lp.log
     result['header']['run']['run_id'] = run_id; result['header']['run']['completed_at'] = completed_at
     if lifecycle: result['lifecycle'] = lifecycle
-    dflt = lambda o: float(o) if isinstance(o, D) else str(o)
-    payload = json.loads(json.dumps(payload, default=dflt)); result = json.loads(json.dumps(result, default=dflt))
+    result = json.loads(json.dumps(result, default=dflt)); result['header']['format_version'] = '0.3'
     add_citations(result, payload)
-    # dates: a validity on every value, timelines of facts that change, then the check of the facts against the audit period
-    payload['header']['format_version'] = '0.4'; result['header']['format_version'] = '0.3'
-    dts = DATES.Dates(case); dts.annotate(payload); tl, held = DATES.build_timelines(case, payload, dts, case.pack)
-    DATES.apply_to_result(result, DATES.date_check(payload, tl, held), payload)
+    RULES.resolve_inputs(result['trace'], payload)
     # record types in the result follow the closed list
     from doctypes import canonical
     for x in result.get('records_requests', []): x['record_type'] = canonical(x['record_type'])

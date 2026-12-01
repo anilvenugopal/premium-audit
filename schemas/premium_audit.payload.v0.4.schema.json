@@ -811,7 +811,8 @@
                   "message_date",
                   "received_date",
                   "inferred",
-                  "system_record"
+                  "system_record",
+                  "auditor_decision"
                 ],
                 "description": "How the document_date, period and as_of_date were found"
               },
@@ -2426,9 +2427,10 @@
             "message_date",
             "received_date",
             "inferred",
-            "system_record"
+            "system_record",
+            "auditor_decision"
           ],
-          "description": "printed: the date is printed with the fact. document_period: the period printed on the document. document_date: the document's own date, as an as-of date. message_date: the sent date of the email or letter carrying the fact. received_date: only the date received is known, so the period is unknown. inferred: derived from other facts, with a note. system_record: the date fields of the carrier system record"
+          "description": "printed: the date is printed with the fact. document_period: the period printed on the document. document_date: the document's own date, as an as-of date. message_date: the sent date of the email or letter carrying the fact. received_date: only the date received is known, so the period is unknown. inferred: derived from other facts, with a note. system_record: the date fields of the carrier system record. auditor_decision: an auditor decided the period of a record that carries no date"
         },
         "source": {
           "type": "object",

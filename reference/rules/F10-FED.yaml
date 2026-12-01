@@ -1,0 +1,61 @@
+id: F10-FED
+title: Federal exposure without an endorsement
+kind: finding
+line: WC
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on: []
+sequence: 60
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: custom
+  inputs:
+  - path: workers[*].federal_indicators[*]
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters: []
+  outputs:
+  - kind: finding
+    id: F10
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 9, F10 unlisted state or federal exposure
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:075f62c9c894ab27b1d81476082f839b6cdbaa5bda431902132befdb15957d48
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 2.4, federal programs
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:af52d873c3fb58b8755d605de3e7c1548e24e042268fba5299d71d7a2aa914d9
+    licence: public
+  tests:
+  - tests/rules/test_F10-FED.py::normal
+  - tests/rules/test_F10-FED.py::version_boundary
+  - tests/rules/test_F10-FED.py::nothing_to_do
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_class
+explanation: Payroll for work on piers or vessels may fall under the Longshore and Harbor Workers' Compensation Act. With no longshore endorsement on the policy, the audit raises an indeterminate F10 finding, a coverage gap flag and an underwriting referral, and an auditor decides.
+explanation_template: 'F10: federal exposure held for review'
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

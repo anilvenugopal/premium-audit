@@ -19,6 +19,13 @@
     "reason_code": "acquired_entity_gap",
     "review_items": [
       {
+        "item_id": "RV-CONFLICT-E2-title-1",
+        "text": "Two statements disagree about who holds the office of Manager at Badger Precision Machining LLC: Robert Lindqvist and Dale Hartmann. The earlier statement holds for now. Decide which statement is right",
+        "field": "timelines[E2].title",
+        "finding_instance": "F11-E2-GAP",
+        "who_confirms": "auditor"
+      },
+      {
         "item_id": "RV-E2-GAP",
         "text": "Decide whether the endorsement naming Badger Precision Machining LLC applies from the acquisition date, and how the payroll and claim in the gap are treated",
         "field": "policy.endorsements",
@@ -1123,6 +1130,1188 @@
       "amount": 309461.63
     }
   ],
+  "trace": [
+    {
+      "rule_id": "DATE-CHECK",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 193,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        },
+        {
+          "path": "subcontractors[*].payments[*].amount",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 22,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D009",
+            "D010",
+            "D011",
+            "D012",
+            "D013",
+            "D014",
+            "D015",
+            "D016",
+            "D017",
+            "D018",
+            "D019",
+            "D028"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "date_rules",
+          "key": {
+            "rule_id": "as_of_statement_max_months",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "date_rules",
+          "key": {
+            "rule_id": "statement_conflict_window_days",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "review_items": 1,
+        "used": 273,
+        "out_of_period": 0,
+        "split": 0,
+        "unknown_period": 0,
+        "conflicts": 1
+      },
+      "explanation": "Date check: 273 facts used, 0 set aside, 0 with no known period, 1 conflicts"
+    },
+    {
+      "rule_id": "CHK-SETUP",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period.effective_date",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        },
+        {
+          "path": "policy.states_3a[*]",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "setup"
+      },
+      "explanation": "Setup check read its fields and raised setup"
+    },
+    {
+      "rule_id": "CHK-SCOPE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.entities_in_records[*].fein",
+          "values": 2,
+          "from": "2024-10-01",
+          "to": "2025-03-31",
+          "documents": [
+            "D002",
+            "D006"
+          ]
+        },
+        {
+          "path": "policy.named_insureds[*].fein",
+          "values": 2,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "scope"
+      },
+      "explanation": "Scope check read its fields and raised scope"
+    },
+    {
+      "rule_id": "CHK-COMPLETENESS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.received[*].record_type",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "completeness"
+      },
+      "explanation": "Completeness check read its fields and raised completeness"
+    },
+    {
+      "rule_id": "CHK-RECONCILIATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 22,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D009",
+            "D010",
+            "D011",
+            "D012",
+            "D013",
+            "D014",
+            "D015",
+            "D016",
+            "D017",
+            "D018",
+            "D019",
+            "D028"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "reconciliation"
+      },
+      "explanation": "Reconciliation check read its fields and raised reconciliation"
+    },
+    {
+      "rule_id": "CHK-WORKERS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].worker_type",
+          "values": 21,
+          "from": "2024-10-11",
+          "to": "2025-03-31",
+          "documents": [
+            "D016",
+            "D017"
+          ]
+        },
+        {
+          "path": "officers[*].title",
+          "values": 2,
+          "from": "2025-01-30",
+          "to": "2025-01-30",
+          "documents": [
+            "D024"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "workers"
+      },
+      "explanation": "Workers check read its fields and raised workers"
+    },
+    {
+      "rule_id": "CHK-EXPOSURE-MEASURES",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 193,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        },
+        {
+          "path": "workers[*].overtime[*].overtime_total",
+          "values": 58,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "exposure_measures"
+      },
+      "explanation": "Exposure measures check read its fields and raised exposure_measures"
+    },
+    {
+      "rule_id": "CHK-LOCATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "jobsites[*].state",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "location"
+      },
+      "explanation": "Location check read its fields and raised location"
+    },
+    {
+      "rule_id": "CHK-CLASSIFICATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "classification"
+      },
+      "explanation": "Classification check read its fields and raised classification"
+    },
+    {
+      "rule_id": "CHK-PREMIUM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        },
+        {
+          "path": "policy.estimated_exposure[*].amount",
+          "values": 3,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "premium"
+      },
+      "explanation": "Premium check read its fields and raised premium"
+    },
+    {
+      "rule_id": "CHK-OUTCOME",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "outcome"
+      },
+      "explanation": "Outcome check read its fields and raised outcome"
+    },
+    {
+      "rule_id": "F1",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 193,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "finding_rounding_floor",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "findings": 3,
+        "floor": "1.00"
+      },
+      "explanation": "F1: 1.00 floor applied to exposure by state and class"
+    },
+    {
+      "rule_id": "F8-TIPS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 193,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F8: tips of 0 counted as payroll at the 0 federal minimum wage"
+    },
+    {
+      "rule_id": "F8-OT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].overtime[*].premium_portion",
+          "values": 58,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "overtime_premium_divisor",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "findings": 1,
+        "excluded": "13864.00",
+        "divisor": "3"
+      },
+      "explanation": "F8: overtime premium of 13864.00 excluded, one in 3 of overtime pay"
+    },
+    {
+      "rule_id": "F7-LIMIT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "officers[*].title",
+          "values": 2,
+          "from": "2025-01-30",
+          "to": "2025-01-30",
+          "documents": [
+            "D024"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F7: officer payroll limited to the state minimum and maximum"
+    },
+    {
+      "rule_id": "F9",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "leased_labor[*].invoices[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F9: staffing invoices held until coverage is shown"
+    },
+    {
+      "rule_id": "F10-FED",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].federal_indicators[*]",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F10: federal exposure held for review"
+    },
+    {
+      "rule_id": "F7-EXCL",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "officers[*].election",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F7: officer payroll after the exemption ended is counted"
+    },
+    {
+      "rule_id": "F6",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "payees_1099[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F6: contractor payments counted as payroll"
+    },
+    {
+      "rule_id": "F10-STATE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F10: payroll in 0 held for review"
+    },
+    {
+      "rule_id": "F11",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.entities_in_records[*].fein",
+          "values": 2,
+          "from": "2024-10-01",
+          "to": "2025-03-31",
+          "documents": [
+            "D002",
+            "D006"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "findings": 1,
+        "flags": 1,
+        "review_items": 1,
+        "wwc": 1
+      },
+      "explanation": "F11: payroll of an entity not covered is held for review"
+    },
+    {
+      "rule_id": "F3",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F3: payroll reclassified"
+    },
+    {
+      "rule_id": "F5",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "subcontractors[*].payments[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F5: uninsured subcontractor payments charged"
+    },
+    {
+      "rule_id": "F2-REG",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 22,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D009",
+            "D010",
+            "D011",
+            "D012",
+            "D013",
+            "D014",
+            "D015",
+            "D016",
+            "D017",
+            "D018",
+            "D019",
+            "D028"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2: 0 on the Forms 941 and not on the register"
+    },
+    {
+      "rule_id": "F2-CASH",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "casual_labor[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2: 0 cash payments of 0 not matched to payroll"
+    },
+    {
+      "rule_id": "F2-REFERRAL",
+      "version": "1.0",
+      "inputs": [],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2 referral raised"
+    },
+    {
+      "rule_id": "F-DECLARED",
+      "version": "1.0",
+      "inputs": [],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "Declared findings passed through"
+    },
+    {
+      "rule_id": "F2-MONTH",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "billing.interim_adjustments[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2: monthly reports checked against a floor of 0 and 0 percent"
+    },
+    {
+      "rule_id": "PS-MANUAL",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 193,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "item": "rate_rounding_places",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "WI",
+            "class_code": "3632",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "WI",
+            "class_code": "8742",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "WI",
+            "class_code": "8810",
+            "effective_from": "2024-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "manual": "17092.81",
+        "payroll": "1029673.63"
+      },
+      "explanation": "Manual premium of 17092.81 on 1029673.63 of payroll"
+    },
+    {
+      "rule_id": "PS-EXPERIENCE-MOD",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "factor": "0.94"
+      },
+      "explanation": "Experience modification 0.94 applied"
+    },
+    {
+      "rule_id": "PS-STANDARD",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "standard": "16067.24"
+      },
+      "explanation": "Standard premium 16067.24"
+    },
+    {
+      "rule_id": "PS-DISCOUNT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].premium_discount_ref",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "table_type": "type_a",
+            "band_from": "0",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "table_type": "type_a",
+            "band_from": "10000",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "table_type": "type_a",
+            "band_from": "1750000",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "table_type": "type_a",
+            "band_from": "200000",
+            "effective_from": "2024-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "discount": "552.12"
+      },
+      "explanation": "Premium discount of 552.12"
+    },
+    {
+      "rule_id": "PS-EXPENSE-CONSTANT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].expense_constant",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "item": "expense_constant",
+            "effective_from": "2024-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "constant": "160"
+      },
+      "explanation": "Expense constant of 160 added"
+    },
+    {
+      "rule_id": "PS-TERRORISM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "jurisdictions",
+          "key": {
+            "state": "WI"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "charges": "0"
+      },
+      "explanation": "Terrorism and catastrophe charges of 0"
+    },
+    {
+      "rule_id": "PS-MINIMUM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 193,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "item": "minimum_premium_maximum",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "WI",
+            "item": "minimum_premium_multiplier",
+            "effective_from": "2024-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "minimum": "676.00",
+        "final": "15675.12"
+      },
+      "explanation": "Minimum premium test gave final premium 15675.12"
+    },
+    {
+      "rule_id": "PS-RECONCILIATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.estimated_exposure[*].amount",
+          "values": 3,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 2,
+        "residual": 0.0
+      },
+      "explanation": "Reconciliation in 2 steps, residual 0.0"
+    },
+    {
+      "rule_id": "OUT-DATE-HOLDS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "timelines[*].conflicts[*].reason",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "held": 0
+      },
+      "explanation": "Findings held for a date conflict: 0"
+    },
+    {
+      "rule_id": "OUT-DECISION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "default_tolerance",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "code": "complete_auditor_review",
+        "row": "1",
+        "due": "437.15",
+        "tolerance": "500.00"
+      },
+      "explanation": "Outcome complete_auditor_review, by decision table row 1, with 437.15 due against a tolerance of 500.00"
+    },
+    {
+      "rule_id": "OUT-INCOMPLETE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "requests": 0
+      },
+      "explanation": "Records requested: 0"
+    },
+    {
+      "rule_id": "OUT-NONCOMPLIANT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.attempts[*].attempt_date",
+          "values": 1,
+          "from": "2025-10-02",
+          "to": "2025-10-02",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "Outcome non-compliant"
+    },
+    {
+      "rule_id": "OUT-CHECK-RESULTS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.received[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "raised": 3
+      },
+      "explanation": "Check results set, 3 checks raised findings"
+    }
+  ],
+  "ruleset": {
+    "id": "RS-R2-0001",
+    "content_hash": "sha256:40f466a5b56d462b746a83452361248938ece9e371940a4100f6b2a3ba42c30b"
+  },
   "date_check": {
     "audit_period": {
       "from": "2024-10-01",

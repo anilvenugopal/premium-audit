@@ -1,0 +1,50 @@
+id: OUT-CHECK-RESULTS
+title: Result of each check
+kind: outcome
+line: both
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on:
+- OUT-INCOMPLETE
+sequence: 40
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: custom
+  inputs:
+  - path: records.received[*].record_type
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters: []
+  outputs: []
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 10.2, order of checks
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:2928ef5e0af1006e48d9dea87c87f5dd7cc8b807969aac6396bcc8b06c9d9e11
+    licence: public
+  tests:
+  - tests/rules/test_OUT-CHECK-RESULTS.py::normal
+  - tests/rules/test_OUT-CHECK-RESULTS.py::version_boundary
+  - tests/rules/test_OUT-CHECK-RESULTS.py::completeness_indeterminate
+explanation: Gives each check its result. A check shows raised_findings when any finding it raises is raised, and passed otherwise. The completeness check is indeterminate when records have been requested.
+explanation_template: Check results set, {raised} checks raised findings
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

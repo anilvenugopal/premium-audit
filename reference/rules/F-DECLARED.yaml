@@ -1,0 +1,47 @@
+id: F-DECLARED
+title: Findings the case declares
+kind: finding
+line: both
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on: []
+sequence: 150
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: custom
+  inputs: []
+  parameters: []
+  outputs:
+  - kind: finding
+    id: F-DECLARED
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 9, findings
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:075f62c9c894ab27b1d81476082f839b6cdbaa5bda431902132befdb15957d48
+    licence: public
+  tests:
+  - tests/rules/test_F-DECLARED.py::normal
+  - tests/rules/test_F-DECLARED.py::version_boundary
+  - tests/rules/test_F-DECLARED.py::nothing_to_do
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_class
+explanation: Passes through findings that a case declares for rules the answer key does not yet implement. It is kept so that those cases keep their findings until a rule replaces them.
+explanation_template: Declared findings passed through
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

@@ -324,7 +324,7 @@ tools/quality_check.py checked 28 files and 2424 labelled values.
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
 | files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 15 |
 | schemas | Payload and result validate | 0 | 0 |
 | provenance | Every value is traced | 0 | 0 |
 | parties | Every printed party fact is in the master | 0 | 0 |
@@ -335,6 +335,21 @@ tools/quality_check.py checked 28 files and 2424 labelled values.
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
+- D007 p1 employer_ein: OCR reads '<< t > --', label says '18-4551255'
+- D007 p1 employer_name: OCR reads '——)) of ee ee ee', label says 'Summit Roofing LLC'
+- D007 p1 trade_name: OCR reads '‘ me Eee are Sh oe', label says 'Summit Roofing'
+- D007 p1 employer_address: OCR reads 'ery Le ESRC Sane We seg ROT es oe LOTT', label says '2215 Canton Road NE, Suite 4'
+- D007 p1 employer_city: OCR reads '', label says 'Marietta, GA 30066'
+- D007 p1 line_1: OCR reads '', label says '10'
+- D007 p1 line_2_wages: OCR reads '', label says '152,203.30'
+- D007 p1 line_3_fed_wh: OCR reads '', label says '15,806.15'
+- D007 p1 line_5a_ss_wages: OCR reads '', label says '157,788.50'
+- D007 p1 line_5b_ss_tips: OCR reads '', label says '0.00'
+- D007 p1 line_5c_medicare_wages: OCR reads '', label says '157,788.50'
+- D007 p1 line_5e: OCR reads 'Netotiky, meee ae', label says '24,141.64'
+- D007 p1 line_6: OCR reads '', label says '39,947.79'
+- D007 p1 line_10: OCR reads '', label says '39,947.79'
+- D007 p1 line_13_deposits: OCR reads '', label says '39,947.79'
 - D035: handwriting reads 'Noon (Mh yak', payload says 'Wes Albright'
 
 ## The expected files

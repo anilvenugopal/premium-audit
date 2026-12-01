@@ -1,6 +1,6 @@
 # Reference pack coverage
 
-Pack premium-audit-reference-pack 2026.11.2: 3229 rows in 21 tables. Validation problems: 0. Lookups with no row: 0.
+Pack premium-audit-reference-pack 2026.11.2: 3237 rows in 22 tables. Validation problems: 0. Lookups with no row: 0.
 
 ## Rows by how they are verified
 
@@ -26,6 +26,7 @@ Every row carries `verified`. public_fact: a public bureau page, filing or statu
 | premium_algorithm | 207 | 117 | 90 | 0 |
 | premium_discount | 376 | 0 | 0 | 376 |
 | retro_tax_multipliers | 6 | 0 | 6 | 0 |
+| rule_parameters | 8 | 0 | 2 | 6 |
 | state_misc_values | 109 | 2 | 107 | 0 |
 | statistical_codes | 14 | 14 | 0 | 0 |
 | subcontractor_minimums | 3 | 3 | 0 | 0 |
@@ -612,6 +613,11 @@ The structure of these rows is in place. Each source line gives the number of ro
 ### retro_tax_multipliers (6 rows)
 
 - Near published retrospective tax multipliers: 6
+
+### rule_parameters (2 rows)
+
+- Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the statute text: 1
+- The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Rule 2-C, as described in the premium audit primer Section 2.2. To confirm against the licensed manual: 1
 
 ### state_misc_values (107 rows)
 

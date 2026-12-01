@@ -1,0 +1,75 @@
+id: PS-GL-CLASS
+title: General liability class premium
+kind: premium_step
+line: GL
+jurisdiction:
+  states: all
+  bureau: ISO
+layer: carrier_filing
+depends_on: []
+sequence: 15
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: rate
+  inputs:
+  - name: exp
+    path: gl.basis_amounts[*].amount
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters:
+  - table: gl_loss_costs
+    key:
+    - state
+    - class_code
+    columns:
+    - premises_operations
+    - products_completed_operations
+  - table: rule_parameters
+    key:
+    - rule_id
+    columns:
+    - value
+  outputs:
+  - kind: premium_step
+    id: PS-GL-CLASS
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 3.2, general liability
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:1eb84426ca337ba014df48b8ef4385148c784389333948563c5ad2d966aea923
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 2.3, premium bases
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:d7a18a019773701c06949e2d1798e181440578f2ad6aa650fe68a1142cf5d22f
+    licence: public
+  tests:
+  - tests/rules/test_PS-GL-CLASS.py::normal
+  - tests/rules/test_PS-GL-CLASS.py::version_boundary
+  - tests/rules/test_PS-GL-CLASS.py::rounding_places
+  - tests/rules/test_PS-GL-CLASS.py::missing_input_holds
+  rounding:
+    step: '0.01'
+    mode: half_up
+    stage: per_policy
+explanation: Divides audited exposure for each class by 1,000 and multiplies by the carrier rate. The rate is the premises and operations loss cost plus the products and completed operations loss cost, times the carrier multiplier, rounded to the places the carrier files.
+explanation_template: General liability class premium of {premium}
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

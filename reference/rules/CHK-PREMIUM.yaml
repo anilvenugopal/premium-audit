@@ -1,0 +1,65 @@
+id: CHK-PREMIUM
+title: Premium check
+kind: check
+line: both
+jurisdiction:
+  states: all
+  bureau: NCCI
+layer: bureau_rule
+depends_on: []
+sequence: 90
+versions:
+- version: '1.0'
+  effective_from: '2024-01-01'
+  effective_to: null
+  effective_basis: policy_effective_date
+  operator: threshold
+  inputs:
+  - path: policy.rating_factors[*].experience_mod
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  - path: policy.estimated_exposure[*].amount
+    type: object
+    required: true
+    accepted_validity:
+    - period
+    - as_of
+    min_confidence: null
+    when_missing: hold
+  parameters: []
+  outputs:
+  - kind: finding
+    id: F1
+  authority:
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 10.2, order of checks, premium check
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:2928ef5e0af1006e48d9dea87c87f5dd7cc8b807969aac6396bcc8b06c9d9e11
+    licence: public
+  - source: Premium audit primer for workers' compensation and general liability
+    citation: Section 5, Question 10 of Section 5
+    edition: Claude Docs, 14 November 2026
+    retrieved_on: '2026-11-30'
+    text_hash: sha256:802c270abd8633e2f90d07c632a1e07ce59b944be4179a0096521941f25fcfb9
+    licence: public
+  tests:
+  - tests/rules/test_CHK-PREMIUM.py::normal
+  - tests/rules/test_CHK-PREMIUM.py::version_boundary
+  - tests/rules/test_CHK-PREMIUM.py::declares_its_fields
+explanation: The policy's rating steps run on audited exposure, giving final premium and the adjustment. F1 is measured here.
+explanation_template: Premium check read its fields and raised {check}
+owner: premium audit
+status: draft
+history:
+- date: '2026-11-30'
+  change: Record written for the rule the answer key applies
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null

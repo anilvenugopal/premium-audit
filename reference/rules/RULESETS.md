@@ -1,0 +1,11 @@
+# Rule sets
+
+A rule set is a numbered release of the whole catalogue: every rule record and decision table in `reference/rules/` and every table in `reference/data/`, as of one commit. Each release is recorded here with its content hash, its date and its approver. Every result names the rule set that produced it, so an audit rerun later can name an older rule set and get the same result.
+
+The content hash is the SHA-256 of every record, decision table and reference table, each with its path. This file, the explanations in `EXPRESSIONS.md` and `CUSTOM.md`, and the primer extract are not part of it. A result built from a catalogue whose hash is not listed here carries the id `RS-UNPUBLISHED`.
+
+| Rule set | Content hash | Date | Approver | Status |
+| --- | --- | --- | --- | --- |
+| RS-R2-0001 | sha256:40f466a5b56d462b746a83452361248938ece9e371940a4100f6b2a3ba42c30b | 2026-12-01 | none yet | draft |
+
+Every record in this release has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.

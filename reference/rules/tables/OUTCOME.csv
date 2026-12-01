@@ -1,0 +1,5 @@
+row_id,state,effective_from,effective_to,condition,formula,source,verified
+1,ALL,2024-01-01,,review_needed,'complete_auditor_review',Premium audit primer Section 10.1: findings that need an auditor or any flag give auditor review,public_fact
+2,ALL,2024-01-01,,due <= tolerance and due >= -tolerance,'complete_no_material_change',Premium audit primer Section 10.1: audited premium within the carrier tolerance of the deposit,public_fact
+3,ALL,2024-01-01,,due > 0,'complete_additional_premium',Premium audit primer Section 10.1: audited premium exceeds the deposit beyond tolerance,public_fact
+4,ALL,2024-01-01,,true,'complete_return_premium',Premium audit primer Section 10.1: audited premium is below the deposit beyond tolerance,public_fact

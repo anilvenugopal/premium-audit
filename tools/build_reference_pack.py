@@ -78,6 +78,8 @@ T = {
    [S, col('class_code', 'string', 'Class code'), col('premises_operations', 'decimal', 'Premises and operations loss cost', False), col('products_completed_operations', 'decimal', 'Products and completed operations loss cost', False)], 'ISO loss costs'),
  'date_rules': ('Parameters of the date model: how long a dated statement holds and when two statements count as being for the same date', 'one row per rule and effective period', ['rule_id', 'effective_date'], True,
    [col('state', 'string', 'State, or ALL', cl='state_or_all'), col('rule_id', 'string', 'The date rule'), col('value', 'integer', 'The value of the rule'), col('unit', 'string', 'Unit of the value')], 'Release 2 specification'),
+ 'rule_parameters': ('Values the answer key rules use that are not state or carrier values: floors, thresholds, divisors and rounding places', 'one row per rule parameter and effective period', ['rule_id', 'effective_date'], True,
+   [col('state', 'string', 'State, or ALL', cl='state_or_all'), col('rule_id', 'string', 'The parameter'), col('value', 'decimal', 'The value'), col('unit', 'string', 'Unit of the value')], 'None'),
  'gl_carrier_rules': ('Carrier rules for general liability audits', 'one row per carrier and rule', ['carrier', 'rule_id'], False,
    [CARRIER, col('rule_id', 'enum', 'Rule', cl='gl_rule'), col('value', 'string', 'Rule value')], 'Carrier general liability manual'),
 }
@@ -286,6 +288,16 @@ for s, codes in [('NY', ['91580', '91583', '91585', '91342', '92338', '92478', '
             add('gl_loss_costs', state=s, class_code=c, premises_operations=q(base, 3), products_completed_operations=q(base * (0.4 if c.startswith('9158') else 0.55 if c.startswith('9') else 0.7), 3), effective_date=e, expiration_date=x, effective_date_basis='coverage_start', provenance='approximation', source_ref='Near published levels')
 add('date_rules', state='ALL', rule_id='as_of_statement_max_months', value='12', unit='months', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Decision D5 of the release 2 specification: an as-of statement holds until the next dated statement about the same subject and no longer than this many months unless a later document confirms it')
 add('date_rules', state='ALL', rule_id='statement_conflict_window_days', value='31', unit='days', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Release 2 specification work package 1: statements that give different values for the same date. Two statements dated within this many days of each other are treated as the same date')
+RP = [('finding_rounding_floor', '1.00', 'USD', 'approximation', 'Exposure differences below this amount come from dividing salaries across pay dates and raise no finding. Set by the project', 'design'),
+      ('federal_minimum_wage', '7.25', 'USD per hour', 'approximation', 'Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the statute text', 'fact'),
+      ('overtime_premium_divisor', '3', 'divisor', 'approximation', 'The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Rule 2-C, as described in the premium audit primer Section 2.2. To confirm against the licensed manual', 'lic'),
+      ('weeks_per_year', '52.142857', 'weeks', 'approximation', 'A year of 365 days divided by 7. Used to turn annual officer limits into limits for the weeks served. Set by the project', 'design'),
+      ('monthly_report_difference_floor', '1000.00', 'USD', 'approximation', 'A monthly report differs from the register by more than the larger of this amount and the percentage below. Set by the project', 'design'),
+      ('monthly_report_difference_percent', '2', 'percent', 'approximation', 'See monthly_report_difference_floor. Set by the project', 'design'),
+      ('default_tolerance', '500.00', 'USD', 'approximation', 'The tolerance for no material change when the carrier gives none. The primer, Section 14 item 4, says the tolerance is a carrier setting. Set by the project', 'design'),
+      ('gl_rate_rounding_places', '3', 'decimal places', 'approximation', 'The carrier general liability rate is rounded to three places. Set by the project', 'design')]
+for rid, v, u, prov, src, kind in RP:
+    add('rule_parameters', state='ALL', rule_id=rid, value=v, unit=u, effective_date='2024-01-01', effective_date_basis='coverage_start', provenance=prov, source_ref=src)
 # ---- write
 def convert(t, r):
     """A row in the release 2 parameter table standard: effective_from, effective_to, source and verified, percentages as percentages."""
@@ -293,7 +305,7 @@ def convert(t, r):
     o['effective_from'] = o.pop('effective_date', '') or COVERAGE_START; o['effective_to'] = o.pop('expiration_date', '')
     src = o.pop('source_ref', '') or (lic if lic != 'None' else 'Reference pack build'); prov = o.pop('provenance', 'public_fact'); conf = o.pop('confirm', 'false')
     o['source'] = src
-    o['verified'] = 'design_decision' if src in ('Case carrier filing',) or t == 'date_rules' else 'public_fact' if (prov == 'public_fact' and conf == 'false') else 'needs_licensed_confirmation'
+    o['verified'] = 'design_decision' if src in ('Case carrier filing',) or t == 'date_rules' or (t == 'rule_parameters' and src.endswith('Set by the project')) else 'public_fact' if (prov == 'public_fact' and conf == 'false') else 'needs_licensed_confirmation'
     o.setdefault('state', 'ALL'); o.setdefault('effective_date_basis', 'coverage_start')
     pct = lambda v: format((D(v) * 100).normalize(), 'f') if v not in ('', None) else v
     for (tt, c) in PERCENT:

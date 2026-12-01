@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hitl.decisions.v0.1",
+  "title": "Human in the loop decisions, version 0.1",
+  "description": "An auditor's decisions on the review items of one audit. The file sits in the case folder as hitl.json. tools/apply_hitl.py checks it against the case's review items and writes the effect into the case configuration. A rebuild then reflects the decisions, and the result records each one as an override.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decisions"
+  ],
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "decision",
+          "decided_by",
+          "decided_on",
+          "reason"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "The review item the decision answers, as the result lists it in outcome.review_items"
+          },
+          "decision": {
+            "enum": [
+              "assign_period",
+              "resolve_conflict",
+              "confirm"
+            ],
+            "description": "assign_period gives a record with no date the period an auditor decided. resolve_conflict says which of two conflicting statements is right. confirm closes the item and changes nothing"
+          },
+          "period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "format": "date"
+              },
+              "to": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "description": "For assign_period"
+          },
+          "use": {
+            "enum": [
+              "earlier",
+              "later"
+            ],
+            "description": "For resolve_conflict"
+          },
+          "decided_by": {
+            "type": "string"
+          },
+          "decided_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "assign_period"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "required": [
+                "period"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "resolve_conflict"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "required": [
+                "use"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

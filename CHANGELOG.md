@@ -65,3 +65,47 @@ Decisions recorded after this work package:
 - The date check stays report-only until work package 2, where it gates the answer key. Facts with no known period, and anything inconclusive, are also flagged for review by a person.
 - The new data quality issues in W2 and W3 stay, because the records they cover are wholly outside the policy period.
 - Every reference table follows the specification's column convention, including the existing tables, which are converted in work package 2. The value `design_decision` is allowed in `verified` for a value the project sets itself.
+
+### 2026-12-01, work package 2: rule records, rule sets and parameter tables
+
+Cases rebuilt: all 23 (W1 to W23).
+
+Result changes: none in final premium, outcome code, finding ids, finding amounts or premium steps for any of the 24 expected results. Each rebuilt result was compared with `baseline/release-1/` field by field. Old and new final premium are equal in every case. The differences beyond the work package 1 differences are these.
+
+| Case | Difference | Cause |
+| --- | --- | --- |
+| Every case | The result carries `trace[]` and `ruleset` (RS-R2-0001) | New in result 0.3. The engine writes both |
+| W13 | A new first review item, RV-CONFLICT-E2-title-1, asking an auditor which of two statements about Badger's manager is right. The existing review item RV-E2-GAP follows it | The date check sends statements in conflict to an auditor |
+| W17 | A new first review item, RV-DATE-crewlist, asking an auditor which period the undated crew list covers. The existing review item RV-F2 follows it | The date check sends facts with no known period to an auditor |
+
+Reference tables (stage 1, committed as 0fd110f):
+
+- All 22 tables follow the parameter table standard: `state`, `effective_from`, `effective_to`, `source` and `verified` on every row, a schema per table in `reference/data/schemas/`, and a gap check in the loader beside the overlap check. `verified` is `public_fact`, `needs_licensed_confirmation` or `design_decision`. Every figure that was set near published levels is now `needs_licensed_confirmation`, and the invented carrier filings and the project's own settings are `design_decision`.
+- Percentages are stored as percentages: the premium discount, the Rule 2-H minimum share, the loss elimination ratio, the rate deviation and the USL&H coverage percentage. The code that reads them divides by 100.
+- New table `rule_parameters` holds the numbers the answer key had in code: the one dollar finding floor, the $7.25 federal minimum wage, the divisor for the overtime premium, 52.142857 weeks a year, the $1,000 and 2 percent monthly report test, the $500 default tolerance and the three places of the general liability rate. `date_rules` is now generated with the pack.
+- The coverage report counts rows by table and by how they are verified.
+
+Rule records and the engine:
+
+- 47 records in `reference/rules/`, validated by `schemas/rule_record.v0.1.schema.json`: the date check, the 10 checks, 18 finding rules covering F1 to F12, 13 premium step rules, and 5 outcome rules. Each holds its explanation, owner, dates, inputs, parameters, outputs, rounding, authority and unit tests. Every record is `draft`.
+- Authority cites the premium audit primer by section. The cited sections are saved in `reference/primer/premium-audit-primer-extract.md`, and each citation carries the SHA-256 of its section, which `tools/rule_catalogue_check.py` recomputes. Licensed sources are cited with a null text hash until the text is retrieved.
+- `tools/builder/rules.py` holds `@rule`, the catalogue with start-up validation, version selection, run order, a parameter reader that records every row a rule reads, and the trace. `tools/builder/expr.py` holds the expression language, documented in `reference/rules/EXPRESSIONS.md`. The outcome is chosen by a decision table, `reference/rules/tables/OUTCOME.csv`.
+- `tools/builder/evaluate.py` is now one bound function per rule. The answer key refuses to run if a record has no function or a function has no record. Findings are raised in the same order as before, so no list in any result moved.
+- Every result carries a trace of every rule that ran. The engine writes it: the rows the rule read, the date that selected its version, what it wrote, its explanation filled from that output, and its inputs read from the payload, with the number of values, the dates they cover and the records they come from.
+- `reference/rules/RULESETS.md` publishes rule set RS-R2-0001 with its content hash. It is a draft, because no approver has signed off. `reference/rules/CUSTOM.md` lists the 16 rules that use the operator `custom`, with the reason for each.
+- New tools: `tools/rule_catalogue_check.py` (the eleven checks of the specification, plus a check of each primer hash) and `tools/rule_impact.py` (the results a rule touched, and with `--rebuild` the ones a change would change).
+- 207 tests under `tests/`. Every rule has `tests/rules/test_<rule_id>.py` with a normal case, the version boundary, and its own boundaries, such as the floor at and just below its limit, each premium discount band edge and the tolerance in both directions. Expected values come from the reference tables.
+
+Date check and human in the loop:
+
+- The payload is now built before the rules run, so the date check is a rule that runs first. It gates the answer key: the build stops if the audit period the check used is not the window the rules read. A fact with no known period, and two statements in conflict, become review items for an auditor, and a finding that rests on conflicting statements is held. Any such item sends the outcome to auditor review.
+- `tools/apply_hitl.py` applies an auditor's decisions from `cases/<folder>/hitl.json` (schema `schemas/hitl.decisions.v0.1.schema.json`) to the case configuration. A rebuild with `--build` then drops the answered item, applies the decision, and records it in the result under `overrides[]` with who decided, when and why. Decisions are `assign_period`, `resolve_conflict` and `confirm`. A new validity basis, `auditor_decision`, marks a period an auditor assigned. `tests/hitl/` proves each decision on W17 and W13.
+
+Changes to the specification's record format, for the record: each input may carry a `name`, the key its function reads it by, and each record may carry a `sequence`, which orders rules of one kind that no data dependency orders, so that results keep their finding order. Three rules were added that the specification does not list: `PS-GL-HOLD`, `OUT-DATE-HOLDS` and `F-DECLARED`. Python needs `pyyaml` and `pytest`, and `pypdf` must be below version 7.
+
+Not done in this work package:
+
+- The exposure arithmetic (overtime, tips, officer limits, the split by state) is still computed from the case truth in `Evaluation.exposure()`, and the finding rules report it. The records name the tables it reads, and the numbers it used to hold now come from `rule_parameters`.
+- The money rounding step of 0.01 is declared in each record but applied by one helper in code.
+- The method page and the examples viewer were rebuilt but not opened in a browser, because no browser tooling is installed here. `site/site.js` was not changed.
+- `CLAUDE.md` and `README.md` do not yet list the new commands. That is work package 10.
