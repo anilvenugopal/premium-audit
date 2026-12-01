@@ -158,8 +158,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 134 |
-| Derived, with formula and every input verified | 61 |
-| Carrier system record | 85 |
+| Derived, with formula and every input verified | 115 |
+| Carrier system record | 103 |
+| Date printed where its validity says, and matching | 63 |
 | Unverified | 0 |
 
 Three values show how W6's evidence is traced.
@@ -232,14 +233,14 @@ tools/quality_check.py checked 18 files and 3226 labelled values.
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
 | files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 5 |
+| labels | Each labelled value is in its file where the label says | 0 | 6 |
 | schemas | Payload and result validate | 0 | 0 |
 | provenance | Every value is traced | 0 | 0 |
 | parties | Every printed party fact is in the master | 0 | 0 |
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 441 of 441 confirmed (416 exactly, 21 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 483 of 483 confirmed (440 exactly, 39 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
@@ -247,6 +248,7 @@ The warnings are OCR readings of scanned or photographed pages that differ from 
 - D004 p7 line_1: OCR reads 'he', label says '11'
 - D020 p1 class_rows[0].payroll: OCR reads '16" COC', label says '168,000'
 - D024 p4 row[TN].jurisdiction: OCR reads 'rh', label says 'TN'
+- D030 p1 employee_ssn[0]: OCR reads '139.4]. 2 34€', label says '939-41-2346'
 - D030 p1 employee_wages[4]: OCR reads '1t 488.9', label says '11,480.00'
 
 ## The expected files

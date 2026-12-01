@@ -26,12 +26,29 @@ class Truth:
             p = dict(p); p.setdefault('ssn', ssn(rng))
             for k in ('hire', 'term'): p[k] = _date(p[k]) if p.get(k) else None
             self.people.append(p)
+        # People who join the roster after the case's main roster is fixed, such as a successor in office. Each carries its own Social Security number,
+        # draws nothing from the case's random stream and is paid on a stream of its own, so the rows of everyone else do not move.
+        base = len(self.people)
+        for p in spec.get('added_people', []):
+            p = dict(p)
+            for k in ('hire', 'term'): p[k] = _date(p[k]) if p.get(k) else None
+            self.people.append(p)
         sched = spec['pay_schedule']
         self.pay_dates = list(P.biweekly(_date(sched['first']), _date(sched['last'])))
         season = spec.get('overtime_hours', {})
         def ot(pd): return season.get(str(pd.month), season.get('default', 0))
         extras = [(_date(x['date']), x['person'], x['kind'], x.get('amount', 0), x.get('memo', '')) for x in spec.get('extras', [])]
-        self.rows = P.build(self.people, self.pay_dates, rng, ot, extras)
+        self.rows = P.build(self.people[:base], self.pay_dates, rng, ot, extras)
+        if base < len(self.people):
+            import random
+            self.rows = sorted(self.rows + P.build(self.people[base:], self.pay_dates, random.Random(f"{spec['seed']}-added"), ot, []), key=lambda r: r['pay_date'])
+        # Pay from before the case's own pay schedule, for a record the insured sends from the wrong year. It prints in that record and enters the
+        # payload, but belongs to no quarter the answer key reconciles. Built on its own random stream, so the case's other rows do not move.
+        stray = sched.get('stray_first')
+        if stray:
+            import random
+            before = list(P.biweekly(_date(stray), _date(sched['first']) - dt.timedelta(days=14)))
+            self.rows = [dict(r, stray=True) for r in P.build(self.people, before, random.Random(f"{spec['seed']}-stray"), ot, extras)] + self.rows
         self.subcontractors = spec.get('subcontractors', [])
         self.claims = spec.get('claims', [])
 
@@ -51,4 +68,4 @@ class Truth:
         return P.by_quarter(self.rows_for(entity=entity)).get(quarter)
 
     def quarters(self, entity=None):
-        return sorted({r['quarter'] for r in self.rows_for(entity=entity)})
+        return sorted({r['quarter'] for r in self.rows_for(entity=entity) if not r.get('stray')})

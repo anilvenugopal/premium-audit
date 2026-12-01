@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000231",
     "policy_number": "WC-PA-552091",
     "line": "WC",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2026-05-29T00:00:00Z",
@@ -908,6 +908,34 @@
       "description": "The fourth-quarter rows of the tip credit report repeat the third quarter's hours, credit and tips. The register gives each server's fourth-quarter hours and tips",
       "resolution": "used_independent_source",
       "affects_premium": false
+    },
+    {
+      "issue_id": "DQ8",
+      "rule": 2,
+      "kind": "quality",
+      "documents": [
+        "D002"
+      ],
+      "fields": [
+        "sources.payroll[0].amount"
+      ],
+      "description": "The record covers 2025-01-01 to 2025-03-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+      "resolution": "no_effect",
+      "affects_premium": false
+    },
+    {
+      "issue_id": "DQ9",
+      "rule": 2,
+      "kind": "quality",
+      "documents": [
+        "D007"
+      ],
+      "fields": [
+        "sources.payroll[5].amount"
+      ],
+      "description": "The record covers 2025-01-01 to 2025-03-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+      "resolution": "no_effect",
+      "affects_premium": false
     }
   ],
   "records_requests": [],
@@ -1124,5 +1152,74 @@
       "basis": "payroll",
       "amount": 52000.0
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2025-04-01",
+      "to": "2026-03-31"
+    },
+    "counts": {
+      "used": 272,
+      "out_of_period": 66,
+      "split": 0,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [
+      {
+        "document_id": "D002",
+        "record_type": "irs_941",
+        "count": 1,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-03-31"
+        },
+        "paths": [
+          "sources.payroll[0].amount"
+        ],
+        "reason": "The record covers 2025-01-01 to 2025-03-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+        "issue_id": "DQ8"
+      },
+      {
+        "document_id": "D007",
+        "record_type": "state_ui_wage_report",
+        "count": 1,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-03-31"
+        },
+        "paths": [
+          "sources.payroll[5].amount"
+        ],
+        "reason": "The record covers 2025-01-01 to 2025-03-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+        "issue_id": "DQ9"
+      }
+    ],
+    "split": [
+      {
+        "document_id": "D012",
+        "record_type": "payroll_register",
+        "inside": 201,
+        "outside": 64,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "by_check_date"
+      },
+      {
+        "document_id": "D014",
+        "record_type": "tip_report",
+        "inside": 0,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "by_check_date"
+      }
+    ],
+    "unknown_period": [],
+    "conflicts": []
+  }
 }

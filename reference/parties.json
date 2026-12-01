@@ -4293,6 +4293,44 @@
     }
    ],
    "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0080",
+   "name": "Dale Hartmann",
+   "names": [
+    {
+     "name": "Dale Hartmann",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W13",
+     "ref": "badger-letter",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": false,
+   "change": "Added as the signer of a Badger Precision Machining letter in W13, who signs as its manager in March 2025"
+  },
+  {
+   "party_id": "PER-0081",
+   "name": "Erik Fjelstad",
+   "names": [
+    {
+     "name": "Erik Fjelstad",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W18",
+     "ref": "402",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true,
+   "change": "Added as an officer record in W18: Chief Executive Officer of Northstar Ledger Software from 1 July 2025, successor to Ingrid Solberg"
   }
  ],
  "links": [
@@ -4843,6 +4881,13 @@
    "to": "ORG-0054",
    "type": "officer_of",
    "title": "Vice President, Sales",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0081",
+   "to": "ORG-0069",
+   "type": "officer_of",
+   "title": "Chief Executive Officer",
    "visible_in": "audit_records"
   }
  ],

@@ -10,7 +10,7 @@ An accounting software developer in Minneapolis that cut sixteen positions in Ma
 | Outcome | Complete, return premium |
 | Final premium | 5,213.10, against a deposit of 7,110.58 |
 | Adjustment | -1,897.48 |
-| Files received | 10 files holding 16 documents |
+| Files received | 12 files holding 18 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -31,6 +31,7 @@ Every party below is recorded once in the party master, reference/parties.json. 
 | --- | --- | --- | --- | --- |
 | Northstar Ledger Software, Inc. (ORG-0069) | named insured | 49-4583274 | 250 Marquette Avenue South, Suite 900, Minneapolis MN 55401 (street) | yes |
 | Ingrid Solberg (PER-0054) | officer |  |  | yes |
+| Erik Fjelstad (PER-0081) | officer |  |  | yes |
 | Prairie Shield Casualty Company (ORG-0025) | carrier |  | PO Box 1150, Peoria IL 61601 (mailing) | no |
 | North Star Business Insurance (ORG-0082) | agent |  |  | no |
 | Holly Peterson (PER-0055) | employee |  |  | no |
@@ -41,12 +42,15 @@ Links between them:
 flowchart LR
   ORG0069["Northstar Ledger Software, Inc."]
   PER0054["Ingrid Solberg"]
+  PER0081["Erik Fjelstad"]
   PER0054 -->|officer of, Chief Executive Officer| ORG0069
+  PER0081 -->|officer of, Chief Executive Officer| ORG0069
 ```
 
 | From | Link | To | Where it can be seen |
 | --- | --- | --- | --- |
 | Ingrid Solberg | officer of, Chief Executive Officer | Northstar Ledger Software, Inc. | audit records |
+| Erik Fjelstad | officer of, Chief Executive Officer | Northstar Ledger Software, Inc. | audit records |
 
 ## The timeline
 
@@ -80,6 +84,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D014 | [Information page WC-MN-4410876.pdf](documents/Information%20page%20WC-MN-4410876.pdf) | Policy information page | PDF, 1 page | The policy information page |
 | D015 | [MN SOS annual renewal Northstar 2025.pdf](documents/MN%20SOS%20annual%20renewal%20Northstar%202025.pdf) | State annual registration | PDF, 1 page | The Minnesota annual renewal, naming Ingrid Solberg as chief executive officer |
 | D016 | [Field service tickets 2025.xlsx](documents/Field%20service%20tickets%202025.xlsx) | Time record | XLSX | Field service tickets for 2025: 48 visits to client sites by the two technicians |
+| D017 | [Board resolution June 2025.pdf](documents/Board%20resolution%20June%202025.pdf) | Officer record | PDF, 1 page | The board resolution of 20 June 2025: the chief executive resigns effective 30 June, and a successor is appointed effective 1 July |
+| D018 | [MN SOS amended annual renewal Northstar 2025.pdf](documents/MN%20SOS%20amended%20annual%20renewal%20Northstar%202025.pdf) | State annual registration | PDF, 1 page | The amended annual renewal filed 14 July 2025, naming the successor as chief executive |
 
 ## The planted data quality issues
 
@@ -118,9 +124,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 165 |
-| Derived, with formula and every input verified | 84 |
-| Carrier system record | 51 |
+| Exact location, printed text verified | 169 |
+| Derived, with formula and every input verified | 121 |
+| Carrier system record | 66 |
+| Date printed where its validity says, and matching | 117 |
 | Unverified | 0 |
 
 Two values show W18's evidence.
@@ -190,19 +197,19 @@ The first service ticket, each cell labelled where it sits:
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 3798 labelled values.
+tools/quality_check.py checked 12 files and 3818 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
 | files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 38 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 0 |
 | schemas | Payload and result validate | 0 | 0 |
 | provenance | Every value is traced | 0 | 0 |
 | parties | Every printed party fact is in the master | 0 | 0 |
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 750 of 750 confirmed (750 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 785 of 785 confirmed (785 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

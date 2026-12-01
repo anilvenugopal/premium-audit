@@ -129,8 +129,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 116 |
-| Derived, with formula and every input verified | 158 |
-| Carrier system record | 56 |
+| Derived, with formula and every input verified | 184 |
+| Carrier system record | 66 |
+| Date printed where its validity says, and matching | 50 |
 | Unverified | 0 |
 
 Two values show how W11's evidence is traced.
@@ -228,7 +229,7 @@ tools/quality_check.py checked 10 files and 2259 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1050 of 1050 confirmed (1040 exactly, 6 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1074 of 1074 confirmed (1054 exactly, 16 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

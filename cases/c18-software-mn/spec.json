@@ -739,7 +739,7 @@
    "location": "L1",
    "title": "Chief Executive Officer",
    "hire": null,
-   "term": null,
+   "term": "2025-06-30",
    "fed": 0.26,
    "k401": 0.05,
    "state_rate": 0.068,
@@ -753,7 +753,8 @@
     "owner_type": "executive_officer",
     "election": "included"
    },
-   "ssn": "977-46-8541"
+   "ssn": "977-46-8541",
+   "final_pay_days": 0
   }
  ],
  "pay_schedule": {
@@ -1577,6 +1578,57 @@
      ]
     ]
    }
+  },
+  {
+   "key": "resolution",
+   "type": "officer_record",
+   "file": "Board resolution June 2025.pdf",
+   "record": {
+    "letterhead": [
+     "{{ORG-0069:legal_name}}",
+     "{{ORG-0069:street.street}}, {{ORG-0069:street.csz}}"
+    ],
+    "title": "RESOLUTION OF THE BOARD OF DIRECTORS",
+    "paragraphs": [
+     "Adopted June 20, 2025.",
+     "{{PER-0054:legal_name}} resigns as Chief Executive Officer effective June 30, 2025.",
+     "{{PER-0081:legal_name}} is appointed Chief Executive Officer effective July 1, 2025.",
+     "The Chief Executive Officer remains included under the workers compensation policy."
+    ],
+    "sign": [
+     [
+      "{{PER-0055:legal_name}}",
+      "Secretary",
+      "06/20/2025"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-mn-amend",
+   "type": "business_registration",
+   "file": "MN SOS amended annual renewal Northstar 2025.pdf",
+   "content": {
+    "state_title": "Minnesota Secretary of State, Business Services",
+    "form_title": "Amended Annual Renewal, Business Corporation",
+    "control_number": "9W-418772",
+    "name": "{{ORG-0069:legal_name}}",
+    "jurisdiction": "Minnesota",
+    "year": "2025",
+    "principal_address": "{{ORG-0069:street.street}}",
+    "principal_city": "{{ORG-0069:street.csz}}",
+    "agent_name": "{{PER-0081:legal_name}}",
+    "agent_address": "{{ORG-0069:street.street}}",
+    "agent_city": "{{ORG-0069:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0081:legal_name}}",
+      "Chief Executive Officer",
+      "{{ORG-0069:street.street}}, {{ORG-0069:street.csz}}"
+     ]
+    ],
+    "filed": "07/14/2025"
+   }
   }
  ],
  "defects": [
@@ -1620,8 +1672,11 @@
  "expected": {
   "reason_code": "payroll_reduction_and_reclassification"
  },
- "narrative": "# Case W18: {{ORG-0069:names.1}} Software, Minneapolis, Minnesota\n\nWorkers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Minnesota only (MWCIA).\n\n## The insured's year\n\n{{ORG-0069:names.1}} develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places the technicians in 8810 |\n| DQ2 | The prior audit placed them in 8810 too |\n| DQ3 | One quarter total in the register is 900.00 too high |\n\n## Expected results\n\nF1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
- "registration_doc": "sos-mn",
+ "narrative": "# Case W18: {{ORG-0069:names.1}} Software, Minneapolis, Minnesota\n\nWorkers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Minnesota only (MWCIA).\n\n## The insured's year\n\n{{ORG-0069:names.1}} develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.\n\nIn June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A successor took office on 1 July at the same salary, as a board resolution and an amended annual renewal show. The office has two terms, each limited by the weeks served. The payroll for the year is the same as before, so no premium changes.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places the technicians in 8810 |\n| DQ2 | The prior audit placed them in 8810 too |\n| DQ3 | One quarter total in the register is 900.00 too high |\n\n## Expected results\n\nF1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "registration_doc": [
+  "sos-mn",
+  "sos-mn-amend"
+ ],
  "operations_evidence": [
   [
    "jd",
@@ -1647,7 +1702,9 @@
    "selfaudit": "The insured's payroll report. Planted: the technicians in 8810",
    "pip": "The policy information page",
    "sos-mn": "The Minnesota annual renewal, naming Ingrid Solberg as chief executive officer",
-   "tickets": "Field service tickets for 2025: 48 visits to client sites by the two technicians"
+   "tickets": "Field service tickets for 2025: 48 visits to client sites by the two technicians",
+   "resolution": "The board resolution of 20 June 2025: the chief executive resigns effective 30 June, and a successor is appointed effective 1 July",
+   "sos-mn-amend": "The amended annual renewal filed 14 July 2025, naming the successor as chief executive"
   },
   "provenance_examples": [
    "Two values show W18's evidence.",
@@ -1660,5 +1717,44 @@
    "",
    "```json\n[\n  {\n    \"field\": \"row[SR-4133].ticket\",\n    \"raw\": \"SR-4133\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"A6\"\n  },\n  {\n    \"field\": \"row[SR-4133].date\",\n    \"raw\": \"01/12/2025\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"B6\"\n  },\n  {\n    \"field\": \"row[SR-4133].client\",\n    \"raw\": \"Client 1268\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"C6\"\n  },\n  {\n    \"field\": \"row[SR-4133].city\",\n    \"raw\": \"St. Paul\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"D6\"\n  },\n  {\n    \"field\": \"row[SR-4133].technician\",\n    \"raw\": \"Tomas Rivera\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"E6\"\n  },\n  {\n    \"field\": \"row[SR-4133].work\",\n    \"raw\": \"Install six workstations and cabling\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"F6\"\n  },\n  {\n    \"field\": \"row[SR-4133].hours\",\n    \"raw\": \"6.0\",\n    \"sheet\": \"Tickets\",\n    \"cell\": \"G6\"\n  }\n]\n```"
   ]
- }
+ },
+ "timeline_statements": [
+  {
+   "entity": "E1",
+   "attribute": "title",
+   "title": "Chief Executive Officer",
+   "holder": "{{PER-0081:legal_name}}",
+   "doc": "resolution",
+   "field": "para[2]",
+   "date_field": "para[2]"
+  }
+ ],
+ "added_people": [
+  {
+   "id": "402",
+   "name": "{{PER-0081:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 220000,
+   "state": "MN",
+   "location": "L1",
+   "title": "Chief Executive Officer",
+   "hire": "2025-07-01",
+   "fed": 0.26,
+   "k401": 0.05,
+   "state_rate": 0.068,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "officer": {
+    "title": "Chief Executive Officer",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   },
+   "ssn": "958-47-3021"
+  }
+ ]
 }

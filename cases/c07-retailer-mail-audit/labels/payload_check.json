@@ -1,0 +1,19 @@
+{
+ "counts": {
+  "unreadable_handwriting": 2,
+  "confirmed_ocr": 8,
+  "confirmed": 12
+ },
+ "problems": [
+  {
+   "level": "warning",
+   "where": ".records.received[].document_date part",
+   "message": "D001: handwriting reads 'relyruary 1. Zo07\u00a2', payload says 'February 18, 2026'"
+  },
+  {
+   "level": "warning",
+   "where": ".records.received[].as_of_date part",
+   "message": "D001: handwriting reads 'relyruary 1. Zo07\u00a2', payload says 'February 18, 2026'"
+  }
+ ]
+}

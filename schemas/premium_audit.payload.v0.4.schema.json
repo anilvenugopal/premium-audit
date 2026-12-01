@@ -1,0 +1,3174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "premium_audit.payload.v0.4",
+  "title": "Premium audit payload, version 0.4",
+  "description": "Input to the premium audit evaluation. One payload per line of business. Every fact is an envelope holding its status, the raw text as seen in the source, the normalized value, a confidence and a source reference. Identifiers that link records are plain strings. Companies carry their full employer identification number. Individuals carry only the last four digits of a Social Security number.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "header",
+    "policy",
+    "billing",
+    "audit_workflow",
+    "records",
+    "sources",
+    "workers",
+    "officers",
+    "subcontractors",
+    "payees_1099",
+    "leased_labor",
+    "casual_labor",
+    "jobsites",
+    "claims"
+  ],
+  "properties": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engagement_id": {
+          "type": "string"
+        },
+        "policy_number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "enum": [
+            "WC",
+            "GL"
+          ]
+        },
+        "audit_type": {
+          "enum": [
+            "field",
+            "telephone",
+            "mail"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "interim",
+            "final",
+            "revised"
+          ]
+        },
+        "format_version": {
+          "enum": [
+            "0.3",
+            "0.4"
+          ]
+        },
+        "profile": {
+          "const": "premium_audit"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "audit_id",
+        "policy_number",
+        "line",
+        "audit_type",
+        "stage",
+        "format_version",
+        "profile"
+      ],
+      "description": "Payload header. Plain values, not envelopes."
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "named_insureds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "$ref": "#/$defs/string_env"
+              },
+              "other_names": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "enum": [
+                        "trade",
+                        "as_printed"
+                      ],
+                      "description": "trade for a trade name or DBA, as_printed for a name printed differently from the legal name"
+                    },
+                    "name": {
+                      "$ref": "#/$defs/string_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "use",
+                    "name"
+                  ]
+                },
+                "description": "Names other than the legal name, each cited where printed"
+              },
+              "fein": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "Full employer identification number of a company, written NN-NNNNNNN."
+              },
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "enum": [
+                        "street",
+                        "mailing",
+                        "location"
+                      ],
+                      "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                    },
+                    "address": {
+                      "$ref": "#/$defs/address_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "use",
+                    "address"
+                  ]
+                },
+                "description": "Addresses found, each with its source."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "entity_id",
+              "name"
+            ]
+          }
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "effective_date": {
+              "$ref": "#/$defs/date_env"
+            },
+            "expiration_date": {
+              "$ref": "#/$defs/date_env"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "effective_date",
+            "expiration_date"
+          ]
+        },
+        "cancellation": {
+          "type": "object",
+          "properties": {
+            "is_cancelled": {
+              "$ref": "#/$defs/bool_env"
+            },
+            "date": {
+              "$ref": "#/$defs/date_env"
+            },
+            "initiated_by": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/string_env"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        "insured",
+                        "carrier",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "is_cancelled"
+          ]
+        },
+        "endorsements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endorsement_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "form_number": {
+                "$ref": "#/$defs/string_env"
+              },
+              "effective_date": {
+                "$ref": "#/$defs/date_env"
+              },
+              "change_type": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "named_insured",
+                          "class",
+                          "state",
+                          "rate",
+                          "rating_plan",
+                          "other",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "detail": {
+                "$ref": "#/$defs/string_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "endorsement_id",
+              "effective_date",
+              "change_type"
+            ]
+          }
+        },
+        "states_3a": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state_env"
+          }
+        },
+        "states_3c": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/string_env"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        "all_except_3a_and_monopolistic",
+                        "listed",
+                        "none",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "states": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/state_env"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "rule"
+          ]
+        },
+        "stop_gap_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state_env"
+          }
+        },
+        "federal_endorsements": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "uslh",
+                      "maritime",
+                      "fela",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "rating_plan": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/string_env"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "guaranteed_cost",
+                    "retrospective",
+                    "large_deductible",
+                    "dividend",
+                    null
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "estimated_exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "basis": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "payroll",
+                          "gross_sales",
+                          "total_cost",
+                          "area",
+                          "units",
+                          "admissions",
+                          "each",
+                          "total_operating_expenditures",
+                          "per_capita",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "$ref": "#/$defs/number_env"
+              },
+              "rate": {
+                "$ref": "#/$defs/number_env"
+              },
+              "effective_from": {
+                "$ref": "#/$defs/date_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "class_code",
+              "basis",
+              "amount"
+            ]
+          }
+        },
+        "rating_factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "experience_mod": {
+                "$ref": "#/$defs/number_env"
+              },
+              "schedule_rating": {
+                "$ref": "#/$defs/number_env"
+              },
+              "el_increased_limits_factor": {
+                "$ref": "#/$defs/number_env"
+              },
+              "per_capita_charges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "class_code": {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    "count": {
+                      "$ref": "#/$defs/number_env"
+                    },
+                    "charge": {
+                      "$ref": "#/$defs/money_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "class_code"
+                  ]
+                }
+              },
+              "premium_discount_ref": {
+                "$ref": "#/$defs/string_env"
+              },
+              "expense_constant": {
+                "$ref": "#/$defs/money_env"
+              },
+              "minimum_premium": {
+                "$ref": "#/$defs/money_env"
+              },
+              "assessments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    "rate": {
+                      "$ref": "#/$defs/number_env"
+                    },
+                    "amount": {
+                      "$ref": "#/$defs/money_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "location_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "city": {
+                "$ref": "#/$defs/string_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "location_id",
+              "state"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "named_insureds",
+        "period",
+        "cancellation",
+        "endorsements",
+        "rating_plan",
+        "estimated_exposure",
+        "rating_factors"
+      ]
+    },
+    "billing": {
+      "type": "object",
+      "properties": {
+        "deposit_premium": {
+          "$ref": "#/$defs/money_env"
+        },
+        "interim_adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "period_start": {
+                "$ref": "#/$defs/date_env"
+              },
+              "period_end": {
+                "$ref": "#/$defs/date_env"
+              },
+              "amount": {
+                "$ref": "#/$defs/money_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "period_start",
+              "period_end",
+              "amount"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "deposit_premium",
+        "interim_adjustments"
+      ]
+    },
+    "audit_workflow": {
+      "type": "object",
+      "properties": {
+        "records_requested": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_type": {
+                "enum": [
+                  "wc_information_page",
+                  "gl_declarations",
+                  "endorsement",
+                  "cancellation_notice",
+                  "audit_request",
+                  "premium_estimate",
+                  "prior_audit_report",
+                  "audit_activity_log",
+                  "voluntary_audit_form",
+                  "payroll_register",
+                  "time_and_overtime_record",
+                  "tip_report",
+                  "irs_941",
+                  "irs_941x",
+                  "irs_940",
+                  "irs_w2",
+                  "irs_w3",
+                  "irs_1096",
+                  "irs_1099_nec",
+                  "irs_1099_misc",
+                  "irs_w9",
+                  "state_ui_wage_report",
+                  "state_fund_report",
+                  "tax_return_business",
+                  "sales_record",
+                  "financial_statement",
+                  "general_ledger",
+                  "job_cost_report",
+                  "bank_statement",
+                  "subcontract_agreement",
+                  "staffing_invoice",
+                  "service_agreement",
+                  "independent_contractor_agreement",
+                  "apprentice_agreement",
+                  "lease_agreement",
+                  "subcontractor_invoice",
+                  "supplier_invoice",
+                  "settlement_statement",
+                  "certificate_of_insurance",
+                  "coverage_exemption",
+                  "officer_record",
+                  "business_registration",
+                  "license_record",
+                  "business_license",
+                  "carrier_registration",
+                  "job_description",
+                  "jobsite_records",
+                  "travel_records",
+                  "fuel_tax_return",
+                  "certified_payroll",
+                  "first_report_of_injury",
+                  "correspondence",
+                  "return_receipt",
+                  "portal_entry",
+                  "blank_page",
+                  "other"
+                ],
+                "description": "A record type from the closed list, the workbook's Document Types sheet"
+              },
+              "period_start": {
+                "$ref": "#/$defs/date_env"
+              },
+              "period_end": {
+                "$ref": "#/$defs/date_env"
+              },
+              "requested_date": {
+                "$ref": "#/$defs/date_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "record_type"
+            ]
+          }
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attempt_date": {
+                "$ref": "#/$defs/date_env"
+              },
+              "method": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "mail",
+                          "email",
+                          "phone",
+                          "portal",
+                          "visit",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "recipient": {
+                "$ref": "#/$defs/string_env"
+              },
+              "request_type": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "initial",
+                          "follow_up",
+                          "final_notice",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "attempt_date",
+              "method"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "records_requested",
+        "attempts"
+      ]
+    },
+    "records": {
+      "type": "object",
+      "properties": {
+        "received": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record_type": {
+                "enum": [
+                  "wc_information_page",
+                  "gl_declarations",
+                  "endorsement",
+                  "cancellation_notice",
+                  "audit_request",
+                  "premium_estimate",
+                  "prior_audit_report",
+                  "audit_activity_log",
+                  "voluntary_audit_form",
+                  "payroll_register",
+                  "time_and_overtime_record",
+                  "tip_report",
+                  "irs_941",
+                  "irs_941x",
+                  "irs_940",
+                  "irs_w2",
+                  "irs_w3",
+                  "irs_1096",
+                  "irs_1099_nec",
+                  "irs_1099_misc",
+                  "irs_w9",
+                  "state_ui_wage_report",
+                  "state_fund_report",
+                  "tax_return_business",
+                  "sales_record",
+                  "financial_statement",
+                  "general_ledger",
+                  "job_cost_report",
+                  "bank_statement",
+                  "subcontract_agreement",
+                  "staffing_invoice",
+                  "service_agreement",
+                  "independent_contractor_agreement",
+                  "apprentice_agreement",
+                  "lease_agreement",
+                  "subcontractor_invoice",
+                  "supplier_invoice",
+                  "settlement_statement",
+                  "certificate_of_insurance",
+                  "coverage_exemption",
+                  "officer_record",
+                  "business_registration",
+                  "license_record",
+                  "business_license",
+                  "carrier_registration",
+                  "job_description",
+                  "jobsite_records",
+                  "travel_records",
+                  "fuel_tax_return",
+                  "certified_payroll",
+                  "first_report_of_injury",
+                  "correspondence",
+                  "return_receipt",
+                  "portal_entry",
+                  "blank_page",
+                  "other"
+                ],
+                "description": "A record type from the closed list, the workbook's Document Types sheet"
+              },
+              "period_start": {
+                "$ref": "#/$defs/date_env"
+              },
+              "period_end": {
+                "$ref": "#/$defs/date_env"
+              },
+              "legibility": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "clear",
+                          "partial",
+                          "illegible",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "received_date": {
+                "$ref": "#/$defs/date_env"
+              },
+              "document_date": {
+                "$ref": "#/$defs/date_env"
+              },
+              "as_of_date": {
+                "$ref": "#/$defs/date_env"
+              },
+              "date_basis": {
+                "enum": [
+                  "printed",
+                  "document_period",
+                  "document_date",
+                  "message_date",
+                  "received_date",
+                  "inferred",
+                  "system_record"
+                ],
+                "description": "How the document_date, period and as_of_date were found"
+              },
+              "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "relation": {
+                      "enum": [
+                        "corrects",
+                        "duplicates",
+                        "replaces",
+                        "part_of"
+                      ],
+                      "description": "How this record relates to the other: corrects (an amended or corrected record), duplicates (the same record received again), replaces (a newer version of the same record), part_of (a page or attachment of the other)"
+                    },
+                    "document_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source": {
+                      "$ref": "#/$defs/source_ref"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "relation",
+                    "document_id"
+                  ]
+                },
+                "description": "Links from this record to other records received"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "document_id",
+              "record_type"
+            ]
+          }
+        },
+        "other_parties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "party_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "payee_1099",
+                  "landlord",
+                  "guarantor",
+                  "parent_company",
+                  "subcontractor_officer",
+                  "registered_agent",
+                  "program_sponsor",
+                  "other"
+                ]
+              },
+              "related_to": {
+                "type": "string",
+                "description": "The entity, subcontractor or other party this party is tied to in the records."
+              },
+              "name": {
+                "$ref": "#/$defs/string_env"
+              },
+              "title": {
+                "$ref": "#/$defs/string_env"
+              },
+              "fein": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "Full employer identification number of a company, written NN-NNNNNNN."
+              },
+              "ssn_last4": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "Last four digits of an individual's Social Security number. The full number is never stored."
+              },
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "enum": [
+                        "street",
+                        "mailing",
+                        "location"
+                      ],
+                      "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                    },
+                    "address": {
+                      "$ref": "#/$defs/address_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "use",
+                    "address"
+                  ]
+                },
+                "description": "Addresses found, each with its source."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "party_ref",
+              "role",
+              "name"
+            ]
+          },
+          "description": "Other companies and people the records name: 1099 recipients outside the subcontractor and contractor sections, landlords, guarantors, subcontractor officers and registered agents. The matching request draws on them."
+        },
+        "entities_in_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "$ref": "#/$defs/string_env"
+              },
+              "other_names": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "enum": [
+                        "trade",
+                        "as_printed"
+                      ],
+                      "description": "trade for a trade name or DBA, as_printed for a name printed differently from the legal name"
+                    },
+                    "name": {
+                      "$ref": "#/$defs/string_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "use",
+                    "name"
+                  ]
+                },
+                "description": "Names other than the legal name, each cited where printed"
+              },
+              "fein": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "Full employer identification number of a company, written NN-NNNNNNN."
+              },
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "enum": [
+                        "street",
+                        "mailing",
+                        "location"
+                      ],
+                      "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                    },
+                    "address": {
+                      "$ref": "#/$defs/address_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "use",
+                    "address"
+                  ]
+                },
+                "description": "Addresses found, each with its source."
+              },
+              "first_period": {
+                "$ref": "#/$defs/quarter"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "entity_id",
+              "name"
+            ]
+          }
+        },
+        "operations_description": {
+          "$ref": "#/$defs/string_env"
+        },
+        "locations_in_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "location_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "city": {
+                "$ref": "#/$defs/string_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "location_id",
+              "state"
+            ]
+          }
+        },
+        "next_term_plans": {
+          "$ref": "#/$defs/string_env"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "received",
+        "entities_in_records",
+        "operations_description"
+      ]
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "payroll": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_type": {
+                "enum": [
+                  "form_941",
+                  "state_ui",
+                  "w3",
+                  "payroll_register",
+                  "general_ledger",
+                  "tax_return",
+                  "voluntary_form"
+                ]
+              },
+              "entity_id": {
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "period": {
+                "$ref": "#/$defs/quarter"
+              },
+              "period_start": {
+                "$ref": "#/$defs/date_env"
+              },
+              "period_end": {
+                "$ref": "#/$defs/date_env"
+              },
+              "amount": {
+                "$ref": "#/$defs/money_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "source_type",
+              "amount"
+            ]
+          }
+        },
+        "sales": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_type": {
+                "enum": [
+                  "tax_return",
+                  "sales_tax_return",
+                  "general_ledger",
+                  "sales_journal",
+                  "voluntary_form"
+                ]
+              },
+              "entity_id": {
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "period": {
+                "$ref": "#/$defs/quarter"
+              },
+              "period_start": {
+                "$ref": "#/$defs/date_env"
+              },
+              "period_end": {
+                "$ref": "#/$defs/date_env"
+              },
+              "amount": {
+                "$ref": "#/$defs/money_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "source_type",
+              "amount"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "payroll",
+        "sales"
+      ]
+    },
+    "workers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "worker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "ssn_last4": {
+            "$ref": "#/$defs/string_env"
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "title": {
+            "$ref": "#/$defs/string_env"
+          },
+          "hire_date": {
+            "$ref": "#/$defs/date_env"
+          },
+          "termination_date": {
+            "$ref": "#/$defs/date_env"
+          },
+          "worker_type": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "employee",
+                      "officer",
+                      "partner",
+                      "member",
+                      "sole_proprietor",
+                      "casual",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "pay_components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "$ref": "#/$defs/quarter"
+                },
+                "period_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "period_end": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "component": {
+                  "enum": [
+                    "regular",
+                    "overtime_straight",
+                    "overtime_premium",
+                    "bonus",
+                    "commission",
+                    "holiday_vacation_sick",
+                    "tips",
+                    "service_charge",
+                    "salary_deferral",
+                    "employer_contribution",
+                    "allowance",
+                    "expense_reimbursement",
+                    "severance",
+                    "board_lodging",
+                    "other"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "class_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The class, or null where the payroll falls in no rated class, as office payroll does in general liability."
+                },
+                "amount": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/money_env"
+                    }
+                  ],
+                  "description": "The amount. A sum of printed values lists each printed value among its source parts. A computed amount, such as the overtime premium, is derived and gives its formula."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "period",
+                "period_start",
+                "period_end",
+                "component",
+                "state",
+                "class_code",
+                "amount"
+              ],
+              "description": "Pay of one kind for one worker over part of a quarter. Period, dates, kind of pay, state and class describe the entry. The dates are the first and last check dates of the rows it adds. Only the amount is read from the records."
+            }
+          },
+          "overtime": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "$ref": "#/$defs/quarter"
+                },
+                "period_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "period_end": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "overtime_total": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "premium_portion": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "shown_separately": {
+                  "$ref": "#/$defs/bool_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "period",
+                "period_start",
+                "period_end",
+                "overtime_total",
+                "premium_portion",
+                "shown_separately"
+              ]
+            }
+          },
+          "expense_allowances": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "$ref": "#/$defs/quarter"
+                },
+                "amount": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "records_support": {
+                  "$ref": "#/$defs/bool_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "amount",
+                "records_support"
+              ]
+            }
+          },
+          "class_assignments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "class_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "period_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "period_end": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "share": {
+                  "type": "number"
+                },
+                "source": {
+                  "$ref": "#/$defs/source_ref"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "class_code",
+                "source"
+              ],
+              "description": "The class the insured assigns to the worker, with the source of that assignment."
+            }
+          },
+          "exception_support": {
+            "type": "object",
+            "properties": {
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "separated_work_area": {
+                "$ref": "#/$defs/bool_env"
+              },
+              "field_duties": {
+                "$ref": "#/$defs/bool_env"
+              }
+            },
+            "additionalProperties": false
+          },
+          "division_support": {
+            "type": "object",
+            "properties": {
+              "records_by_class": {
+                "$ref": "#/$defs/bool_env"
+              }
+            },
+            "additionalProperties": false
+          },
+          "federal_indicators": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/string_env"
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "enum": [
+                        "dock",
+                        "vessel",
+                        "pier",
+                        "railroad",
+                        null
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "worker_id",
+          "name",
+          "worker_type",
+          "pay_components",
+          "class_assignments"
+        ]
+      }
+    },
+    "officers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "worker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "enum": [
+                    "street",
+                    "mailing",
+                    "location"
+                  ],
+                  "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                },
+                "address": {
+                  "$ref": "#/$defs/address_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "use",
+                "address"
+              ]
+            },
+            "description": "Addresses found, each with its source."
+          },
+          "entity_id": {
+            "type": "string",
+            "description": "The entity the officer serves. Officers on the payroll serve the entity of their worker record."
+          },
+          "title": {
+            "$ref": "#/$defs/string_env"
+          },
+          "ownership_pct": {
+            "$ref": "#/$defs/number_env"
+          },
+          "entity_type": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "corporation",
+                      "llc",
+                      "partnership",
+                      "sole_proprietorship",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "state": {
+            "$ref": "#/$defs/state_env"
+          },
+          "election": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "included",
+                      "excluded",
+                      "none",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "election_effective": {
+            "$ref": "#/$defs/date_env"
+          },
+          "valid": {
+            "$ref": "#/$defs/validity"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "election"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "worker_id"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ],
+        "description": "An officer or owner. Officers on the payroll carry worker_id. Owners and officers who draw no payroll carry name, usually from the underwriting submission."
+      }
+    },
+    "subcontractors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sub_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "legal_name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "fein": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              }
+            ],
+            "description": "Full employer identification number of a company, written NN-NNNNNNN."
+          },
+          "ssn_last4": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              }
+            ],
+            "description": "Last four digits of an individual's Social Security number. The full number is never stored."
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "enum": [
+                    "street",
+                    "mailing",
+                    "location"
+                  ],
+                  "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                },
+                "address": {
+                  "$ref": "#/$defs/address_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "use",
+                "address"
+              ]
+            },
+            "description": "Addresses found, each with its source."
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "payment_date": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "amount": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "invoice_ref": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "job_id": {
+                  "type": "string"
+                },
+                "work_start": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "work_end": {
+                  "$ref": "#/$defs/date_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "amount"
+              ]
+            }
+          },
+          "subcontract_type": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              },
+              {
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "labor_only",
+                      "labor_and_materials",
+                      "equipment_with_operator",
+                      "piecework",
+                      null
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "labor_amount": {
+            "$ref": "#/$defs/money_env"
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "coverage_type": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    {
+                      "properties": {
+                        "value": {
+                          "enum": [
+                            "workers_comp",
+                            "general_liability",
+                            null
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "insurer": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "policy_number": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "effective_date": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "expiration_date": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "insured_name_on_certificate": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "insured_address_on_certificate": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/address_env"
+                    }
+                  ],
+                  "description": "The insured's address as printed on the certificate. It belongs to the company the certificate names, which may differ from the subcontractor."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "coverage_type",
+                "effective_date",
+                "expiration_date"
+              ]
+            }
+          },
+          "exemption": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "exemption_type": {
+                "$ref": "#/$defs/string_env"
+              },
+              "effective_date": {
+                "$ref": "#/$defs/date_env"
+              },
+              "expiration_date": {
+                "$ref": "#/$defs/date_env"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "sub_id",
+          "legal_name",
+          "payments",
+          "subcontract_type",
+          "coverage"
+        ]
+      }
+    },
+    "payees_1099": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "payee_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "fein": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              }
+            ],
+            "description": "Full employer identification number of a company, written NN-NNNNNNN."
+          },
+          "ssn_last4": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              }
+            ],
+            "description": "Last four digits of an individual's Social Security number. The full number is never stored."
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "enum": [
+                    "street",
+                    "mailing",
+                    "location"
+                  ],
+                  "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                },
+                "address": {
+                  "$ref": "#/$defs/address_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "use",
+                "address"
+              ]
+            },
+            "description": "Addresses found, each with its source."
+          },
+          "amount": {
+            "$ref": "#/$defs/money_env"
+          },
+          "own_business_registration": {
+            "$ref": "#/$defs/bool_env"
+          },
+          "own_coverage": {
+            "$ref": "#/$defs/bool_env"
+          },
+          "written_contract": {
+            "$ref": "#/$defs/bool_env"
+          },
+          "works_like_employee": {
+            "$ref": "#/$defs/bool_env"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "payee_id",
+          "name",
+          "amount"
+        ]
+      }
+    },
+    "leased_labor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "firm_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "firm_name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "fein": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              }
+            ],
+            "description": "Full employer identification number of a company, written NN-NNNNNNN."
+          },
+          "firm_addresses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "use": {
+                  "enum": [
+                    "street",
+                    "mailing",
+                    "location"
+                  ],
+                  "description": "street for a business address, mailing for a PO box or mail-only address, location for a place of business other than the main one."
+                },
+                "address": {
+                  "$ref": "#/$defs/address_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "use",
+                "address"
+              ]
+            },
+            "description": "Addresses found, each with its source."
+          },
+          "alternate_employer_endorsement": {
+            "$ref": "#/$defs/bool_env"
+          },
+          "invoices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "invoice_ref": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "period_start": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "period_end": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "amount": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "firm_covers_workers": {
+                  "$ref": "#/$defs/bool_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "amount"
+              ]
+            },
+            "description": "Each invoice from the firm, with its period, amount and whether the firm covered its workers for that period"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "firm_id",
+          "firm_name",
+          "invoices"
+        ]
+      }
+    },
+    "casual_labor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "$ref": "#/$defs/quarter"
+          },
+          "amount": {
+            "$ref": "#/$defs/money_env"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "amount"
+        ]
+      }
+    },
+    "gl": {
+      "type": "object",
+      "properties": {
+        "basis_amounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "basis": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "payroll",
+                          "gross_sales",
+                          "total_cost",
+                          "area",
+                          "units",
+                          "admissions",
+                          "each",
+                          "total_operating_expenditures",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "$ref": "#/$defs/number_env"
+              },
+              "exclusions_applied": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "class_code",
+              "basis",
+              "amount"
+            ]
+          }
+        },
+        "subcontract_cost": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sub_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "$ref": "#/$defs/money_env"
+              },
+              "insured_for_gl": {
+                "$ref": "#/$defs/bool_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "sub_id",
+              "amount"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "basis_amounts",
+        "subcontract_cost"
+      ]
+    },
+    "jobsites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "jobsite_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "address": {
+            "$ref": "#/$defs/address_env"
+          },
+          "state": {
+            "$ref": "#/$defs/state_env"
+          },
+          "start_date": {
+            "$ref": "#/$defs/date_env"
+          },
+          "end_date": {
+            "$ref": "#/$defs/date_env"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "jobsite_id",
+          "state"
+        ]
+      },
+      "description": "Job sites the records name, with addresses and dates."
+    },
+    "underwriting": {
+      "type": "object",
+      "properties": {
+        "operations_description": {
+          "$ref": "#/$defs/string_env"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date_of_loss": {
+            "$ref": "#/$defs/date_env"
+          },
+          "claimant_name": {
+            "$ref": "#/$defs/string_env"
+          },
+          "claimant_last4": {
+            "$ref": "#/$defs/string_env"
+          },
+          "employer_entity_id": {
+            "type": "string"
+          },
+          "occupation": {
+            "$ref": "#/$defs/string_env"
+          },
+          "accident_state": {
+            "$ref": "#/$defs/state_env"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "date_of_loss"
+        ]
+      }
+    },
+    "prior_audit": {
+      "type": "object",
+      "properties": {
+        "period_start": {
+          "$ref": "#/$defs/date_env"
+        },
+        "period_end": {
+          "$ref": "#/$defs/date_env"
+        },
+        "exposure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "basis": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "payroll",
+                          "gross_sales",
+                          "total_cost",
+                          "area",
+                          "units",
+                          "admissions",
+                          "each",
+                          "total_operating_expenditures",
+                          "per_capita",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "amount": {
+                "$ref": "#/$defs/number_env"
+              },
+              "rate": {
+                "$ref": "#/$defs/number_env"
+              },
+              "effective_from": {
+                "$ref": "#/$defs/date_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "class_code",
+              "basis",
+              "amount"
+            ]
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^F([1-9]|1[0-2])$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "timelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "The entity or person the timeline describes"
+          },
+          "attribute": {
+            "enum": [
+              "title",
+              "address",
+              "ownership_pct",
+              "legal_name",
+              "class_code"
+            ]
+          },
+          "statements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {},
+                "valid": {
+                  "$ref": "#/$defs/validity"
+                },
+                "source": {
+                  "$ref": "#/$defs/source_ref"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "valid"
+              ],
+              "description": "One dated statement about the subject"
+            }
+          },
+          "intervals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {},
+                "from": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "statements": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "description": "Positions in statements of the statements that support the interval"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "from",
+                "to"
+              ]
+            },
+            "description": "Derived. Each value with the dates it held, by decision D5: until the next dated statement about the subject, and no longer than the maximum months, unless a later statement confirms it"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "statements": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "statements",
+                "reason"
+              ]
+            },
+            "description": "Statements that give different values for the same date"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "subject",
+          "attribute",
+          "statements",
+          "intervals",
+          "conflicts"
+        ]
+      },
+      "description": "Dated statements about facts that change over time, and the intervals and conflicts derived from them"
+    }
+  },
+  "if": {
+    "properties": {
+      "header": {
+        "properties": {
+          "line": {
+            "const": "GL"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "gl"
+    ]
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "source_class": {
+          "enum": [
+            "document",
+            "policy_system",
+            "billing_system",
+            "underwriting_system",
+            "claims_system",
+            "audit_workflow",
+            "reference_data",
+            "external",
+            "derived"
+          ]
+        },
+        "document_id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "box": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Bounding box: left, top, right, bottom. In points from the top left of a PDF page, or in pixels of an image file."
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "cell": {
+          "type": "string",
+          "description": "Cell or range, for example B14 or B2:B40."
+        },
+        "system_file": {
+          "type": "string",
+          "description": "Extract file, for example systems/policy.json."
+        },
+        "record_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Line number in an email file, counting from 1."
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Paragraph number in a Word document, counting from 1."
+        },
+        "attachment": {
+          "type": "string",
+          "description": "File name of the attachment, when the document is attached to an email."
+        },
+        "parts": {
+          "type": "array",
+          "description": "Every printed value a sum or a derived value uses, each with its location and its text as printed.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_id": {
+                "type": "string"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "box": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "sheet": {
+                "type": "string"
+              },
+              "cell": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "paragraph": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "attachment": {
+                "type": "string"
+              },
+              "raw": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document_id",
+              "raw"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "formula": {
+          "type": "string",
+          "description": "How a derived value is computed from its parts."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source_class"
+      ],
+      "description": "Where a value came from. A value read once cites its location. A sum lists its parts. A derived value gives its formula and parts."
+    },
+    "validity": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "When the fact is true, and how that was found. Null when no date applies: a fact with no value, or a derived fact whose derivation has no date to take from its parts.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "period",
+            "as_of",
+            "unknown"
+          ],
+          "description": "period for a fact that holds over a span, as_of for a snapshot, unknown when no date can be found"
+        },
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "to": {
+          "type": "string",
+          "format": "date"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "basis": {
+          "enum": [
+            "printed",
+            "document_period",
+            "document_date",
+            "message_date",
+            "received_date",
+            "inferred",
+            "system_record"
+          ],
+          "description": "printed: the date is printed with the fact. document_period: the period printed on the document. document_date: the document's own date, as an as-of date. message_date: the sent date of the email or letter carrying the fact. received_date: only the date received is known, so the period is unknown. inferred: derived from other facts, with a note. system_record: the date fields of the carrier system record"
+        },
+        "source": {
+          "type": "object",
+          "description": "Where the date is printed. Required when basis is printed.",
+          "properties": {
+            "document_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "box": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "sheet": {
+              "type": "string"
+            },
+            "cell": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "paragraph": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attachment": {
+              "type": "string"
+            },
+            "raw": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "document_id",
+            "raw"
+          ],
+          "additionalProperties": false
+        },
+        "note": {
+          "type": "string",
+          "description": "How an inferred date was derived"
+        }
+      },
+      "required": [
+        "kind",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "period"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "as_of"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "as_of"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "printed"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          }
+        }
+      ]
+    },
+    "string_env": {
+      "type": "object",
+      "description": "A text value with its status and source.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "number_env": {
+      "type": "object",
+      "description": "A numeric value. Read into a decimal type, never binary floating point.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "money_env": {
+      "type": "object",
+      "description": "An amount in US dollars, at most two decimal places. Read into a decimal type, never binary floating point.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "date_env": {
+      "type": "object",
+      "description": "A date as YYYY-MM-DD.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "bool_env": {
+      "type": "object",
+      "description": "A true or false value.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "address_env": {
+      "type": "object",
+      "description": "A postal address in street, city, state and ZIP. The raw text keeps the address as printed.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "street": {
+              "type": "string",
+              "minLength": 1
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "zip": {
+              "type": "string",
+              "pattern": "^\\d{5}(-\\d{4})?$"
+            }
+          },
+          "required": [
+            "street",
+            "city",
+            "state",
+            "zip"
+          ],
+          "additionalProperties": false
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "state_env": {
+      "type": "object",
+      "description": "A two-letter state code.",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "stated",
+            "not_stated",
+            "not_extractable",
+            "not_returned"
+          ]
+        },
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The value exactly as it appears in the source, before normalization."
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "$ref": "#/$defs/validity"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "quarter": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-Q[1-4]$"
+    },
+    "class_ref": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/state_env"
+        },
+        "class_code": {
+          "$ref": "#/$defs/string_env"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "class_code"
+      ],
+      "description": "A class code always travels with its state."
+    }
+  }
+}

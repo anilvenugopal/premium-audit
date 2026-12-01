@@ -1084,6 +1084,21 @@
     "prepared_by": "{{PER-0009:legal_name}}",
     "prepared_date": "04/11/2025"
    }
+  },
+  {
+   "key": "badger-letter",
+   "type": "correspondence",
+   "file": "Badger Precision - letter to payroll service.pdf",
+   "lines": [
+    "March 27, 2025",
+    "",
+    "To the payroll service",
+    "Re: {{ORG-0018:legal_name}}",
+    "Please keep our weekly payroll schedule unchanged during the transition.",
+    "The change of ownership does not alter how our employees are paid.",
+    "{{PER-0080:legal_name}}",
+    "Manager, {{ORG-0018:names.1}}"
+   ]
   }
  ],
  "defects": [
@@ -1128,7 +1143,7 @@
  "expected": {
   "reason_code": "acquired_entity_gap"
  },
- "narrative": "# Case W13: {{ORG-0017:names.1}} Products, Milwaukee, Wisconsin\n\nWorkers' compensation final audit, field audit. Policy WC-WI-5507219, 1 October 2024 to 1 October 2025, written by {{ORG-0025:legal_name}}. Wisconsin only (WCRB, administered rates).\n\n## The insured's year\n\n{{ORG-0017:names.1}} Products runs a machine shop in Milwaukee. On 3 March 2025 it bought {{ORG-0018:legal_name}}, which kept its own employer number and payroll. A policy change endorsement named Badger as an insured from 1 May 2025. A Badger machinist was injured on 10 April 2025, in the gap.\n\nPolicy estimates are the original Lakeshore figures plus the endorsement's Badger figures for the five months from 1 May.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first Badger 941 shows the name without LLC |\n| DQ2 | The insured's payroll report starts Badger payroll at 1 May 2025 |\n| DQ3 | One Badger wage report arrives twice, once by fax |\n\n## Expected results\n\nBadger payroll from 1 May 2025 is rated. Badger payroll from 3 March to 30 April 2025 is held under F11 with a coverage flag, and the claim in the gap is named in the finding. The outcome is complete, auditor review needed.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W13: {{ORG-0017:names.1}} Products, Milwaukee, Wisconsin\n\nWorkers' compensation final audit, field audit. Policy WC-WI-5507219, 1 October 2024 to 1 October 2025, written by {{ORG-0025:legal_name}}. Wisconsin only (WCRB, administered rates).\n\n## The insured's year\n\n{{ORG-0017:names.1}} Products runs a machine shop in Milwaukee. On 3 March 2025 it bought {{ORG-0018:legal_name}}, which kept its own employer number and payroll. A policy change endorsement named Badger as an insured from 1 May 2025. A Badger machinist was injured on 10 April 2025, in the gap.\n\nPolicy estimates are the original Lakeshore figures plus the endorsement's Badger figures for the five months from 1 May.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first Badger 941 shows the name without LLC |\n| DQ2 | The insured's payroll report starts Badger payroll at 1 May 2025 |\n| DQ3 | One Badger wage report arrives twice, once by fax |\n| DQ4 | The state record names Robert Lindqvist as Badger's manager. A Badger letter of the same month is signed by another manager |\n\n## Expected results\n\nBadger payroll from 1 May 2025 is rated. Badger payroll from 3 March to 30 April 2025 is held under F11 with a coverage flag, and the claim in the gap is named in the finding. The outcome is complete, auditor review needed.\n\nThe two statements about who manages Badger conflict. The earlier one holds, and the finding that rests on Badger's management stays held for the auditor. No premium changes.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "dfi-lk",
  "operations_evidence": [
   [
@@ -1155,7 +1170,8 @@
    "pip": "The policy information page as issued, naming Lakeshore only",
    "dfi-lk": "The Wisconsin annual report, naming Robert Lindqvist as president",
    "dfi-bg": "The state's record for Badger, naming Lindqvist as manager",
-   "froi": "The first report of injury for Joe Kaminski, 10 April 2025, under Badger's employer number. Scanned"
+   "froi": "The first report of injury for Joe Kaminski, 10 April 2025, under Badger's employer number. Scanned",
+   "badger-letter": "A letter from Badger to its payroll service, 27 March 2025, signed by a different person as Badger's manager. Planted: the state record of 14 March names Lindqvist as manager"
   },
   "provenance_examples": [
    "The gap finding, and the matching request the payload produces.",
@@ -1168,5 +1184,16 @@
    "",
    "```json\n[\n  {\n    \"from\": \"P3\",\n    \"to\": \"P1\",\n    \"type\": \"officer_of\",\n    \"title\": \"President\",\n    \"evidence\": \"officers[0].title\"\n  },\n  {\n    \"from\": \"P3\",\n    \"to\": \"P2\",\n    \"type\": \"officer_of\",\n    \"title\": \"Manager\",\n    \"evidence\": \"officers[1].title\"\n  },\n  {\n    \"from\": \"P2\",\n    \"to\": \"P1\",\n    \"type\": \"added_by_endorsement\",\n    \"from_date\": \"2025-05-01\",\n    \"evidence\": \"policy.endorsements[0]\"\n  }\n]\n```"
   ]
- }
+ },
+ "timeline_statements": [
+  {
+   "entity": "E2",
+   "attribute": "title",
+   "title": "Manager",
+   "holder": "{{PER-0080:legal_name}}",
+   "doc": "badger-letter",
+   "field": "para[7]",
+   "finding": "F11-E2-GAP"
+  }
+ ]
 }

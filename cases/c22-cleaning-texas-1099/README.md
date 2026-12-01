@@ -171,8 +171,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 80 |
-| Derived, with formula and every input verified | 69 |
-| Carrier system record | 63 |
+| Derived, with formula and every input verified | 117 |
+| Carrier system record | 65 |
+| Date printed where its validity says, and matching | 41 |
 | Unverified | 0 |
 
 One cleaner's evidence, as the payload holds it: her name, amount and number from the 1099, and her lack of a business from her W-9:
@@ -272,7 +273,7 @@ tools/quality_check.py checked 13 files and 3947 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 219 of 219 confirmed (169 exactly, 46 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 261 of 261 confirmed (203 exactly, 54 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

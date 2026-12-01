@@ -6,6 +6,8 @@ Workers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 
 
 Northstar Ledger develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.
 
+In June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A successor took office on 1 July at the same salary, as a board resolution and an amended annual renewal show. The office has two terms, each limited by the weeks served. The payroll for the year is the same as before, so no premium changes.
+
 ## Defects in the records
 
 | Issue | What the records show |

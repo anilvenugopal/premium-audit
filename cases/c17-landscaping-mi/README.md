@@ -10,8 +10,8 @@ A seasonal landscaping company in Grand Rapids, Michigan, whose payroll register
 | Outcome | Complete, auditor review needed |
 | Final premium | 9,832.51, against a deposit of 10,093.06 |
 | Adjustment | -260.55 |
-| Files received | 10 files holding 16 documents |
-| Planted data quality issues | 3 |
+| Files received | 11 files holding 17 documents |
+| Planted data quality issues | 4 |
 
 ## The scenario
 
@@ -89,7 +89,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D013 | [Information page WC-MI-6620183.pdf](documents/Information%20page%20WC-MI-6620183.pdf) | Policy information page | PDF, 1 page | The policy information page |
 | D014 | [MI LARA annual statement Great Lakes Lawn 2025.pdf](documents/MI%20LARA%20annual%20statement%20Great%20Lakes%20Lawn%202025.pdf) | State annual registration | PDF, 1 page | Michigan's annual statement: the resident agent only, as Michigan prints for limited liability companies |
 | D015 | [Form 100 Alvarez.pdf](documents/Form%20100%20Alvarez.pdf) | First report of injury | scanned PDF, 1 page | The employer's basic report of injury for Mateo Alvarez, July 2025. Scanned |
-| D016 | [IMG_2209.jpg](documents/IMG_2209.jpg) | Form 941 | phone photograph |  |
+| D016 | [IMG_2231.jpg](documents/IMG_2231.jpg) | Time record | phone photograph |  |
+| D017 | [IMG_2209.jpg](documents/IMG_2209.jpg) | Form 941 | phone photograph |  |
 
 ## The planted data quality issues
 
@@ -97,7 +98,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- | --- |
 | DQ1 | 13 | conflicting | Line 5c of the 941s exceeds the register in the second and third quarters. The UIA reports list four laborers who do not appear in the register | D010 | sent for review, affects premium |
 | DQ2 | 13 | conflicting | The vendor detail shows weekly cash payments with crew labor memos from May to October. No payroll record accounts for them | D011 | sent for review, affects premium |
-| DQ3 | 16 | duplicated | The third quarter 941 arrived twice, once as a phone photo | D003, D016 | counted once |
+| DQ3 | 16 | duplicated | The third quarter 941 arrived twice, once as a phone photo | D003, D017 | counted once |
+| DQ4 | 1 | missing | A phone photo of a handwritten crew list carries no date. The audit cannot tell which weeks it covers, so its figures cannot set premium | D016 | requested record |
 
 ## The expected findings
 
@@ -126,9 +128,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 107 |
-| Derived, with formula and every input verified | 94 |
-| Carrier system record | 54 |
+| Exact location, printed text verified | 111 |
+| Derived, with formula and every input verified | 127 |
+| Carrier system record | 65 |
+| Date printed where its validity says, and matching | 70 |
 | Unverified | 0 |
 
 Two values show W17's evidence.
@@ -183,7 +186,7 @@ The held finding for the cash payments, with the checks made before raising it:
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 1664 labelled values.
+tools/quality_check.py checked 11 files and 1672 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -195,12 +198,13 @@ tools/quality_check.py checked 10 files and 1664 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 608 of 608 confirmed (596 exactly, 8 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 639 of 640 confirmed (610 exactly, 21 by OCR of the page, 5 by OCR of the value's region) | 0 | 1 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
 - D002 p1 line_1: OCR reads 'ix', label says '13'
 - D003 p4 line_1: OCR reads 'ix', label says '13'
+- D016: handwriting reads 'wis H. &sC', payload says 'Luis H. 850'
 
 ## The expected files
 

@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000045",
     "policy_number": "WC-4410-2291",
     "line": "WC",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2026-04-20T00:00:00Z",
@@ -1666,5 +1666,123 @@
       "basis": "payroll",
       "amount": 25944.0
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2025-03-01",
+      "to": "2026-02-28"
+    },
+    "counts": {
+      "used": 131,
+      "out_of_period": 19,
+      "split": 7,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [],
+    "split": [
+      {
+        "document_id": "D002",
+        "record_type": "payroll_register",
+        "inside": 42,
+        "outside": 9,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-06-30"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D005",
+        "record_type": "payroll_register",
+        "inside": 10,
+        "outside": 10,
+        "period": {
+          "from": "2026-01-01",
+          "to": "2026-03-31"
+        },
+        "treatment": "by_check_date",
+        "issue_id": "DQ4"
+      },
+      {
+        "document_id": "D006",
+        "record_type": "irs_941",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-03-31"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D010",
+        "record_type": "state_ui_wage_report",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-03-31"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D015",
+        "record_type": "irs_w3",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D016",
+        "record_type": "tax_return_business",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D017",
+        "record_type": "general_ledger",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D018",
+        "record_type": "general_ledger",
+        "inside": 9,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "by_check_date"
+      },
+      {
+        "document_id": "D019",
+        "record_type": "irs_1099_nec",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "prorated"
+      }
+    ],
+    "unknown_period": [],
+    "conflicts": []
+  }
 }

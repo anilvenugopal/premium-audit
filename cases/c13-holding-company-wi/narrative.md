@@ -15,9 +15,12 @@ Policy estimates are the original Lakeshore figures plus the endorsement's Badge
 | DQ1 | The first Badger 941 shows the name without LLC |
 | DQ2 | The insured's payroll report starts Badger payroll at 1 May 2025 |
 | DQ3 | One Badger wage report arrives twice, once by fax |
+| DQ4 | The state record names Robert Lindqvist as Badger's manager. A Badger letter of the same month is signed by another manager |
 
 ## Expected results
 
 Badger payroll from 1 May 2025 is rated. Badger payroll from 3 March to 30 April 2025 is held under F11 with a coverage flag, and the claim in the gap is named in the finding. The outcome is complete, auditor review needed.
+
+The two statements about who manages Badger conflict. The earlier one holds, and the finding that rests on Badger's management stays held for the auditor. No premium changes.
 
 Routine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.

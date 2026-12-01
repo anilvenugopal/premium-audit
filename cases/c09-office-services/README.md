@@ -10,8 +10,8 @@ An office services company in Richmond, Virginia, with a clean audit and no mate
 | Outcome | Complete, no material change |
 | Final premium | 2,120.00, against a deposit of 2,125.95 |
 | Adjustment | -5.95 |
-| Files received | 9 files holding 18 documents |
-| Planted data quality issues | 0 |
+| Files received | 10 files holding 19 documents |
+| Planted data quality issues | 1 |
 
 ## The scenario
 
@@ -90,6 +90,13 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D016 | [RE Where our staff work.eml](documents/RE%20Where%20our%20staff%20work.eml) | Email | EML | The team lead's email explaining where staff work, with two attachments |
 | D017 | [RE Where our staff work.eml](documents/RE%20Where%20our%20staff%20work.eml) | Lease | attachment Office lease Suite 1100.docx inside the email | The office lease for Suite 1100, as a Word file attached to the email |
 | D018 | [RE Where our staff work.eml](documents/RE%20Where%20our%20staff%20work.eml) | Mileage or travel log | attachment Mileage log Apr25-Mar26.xlsx inside the email | The mileage log of client visits for the policy year, a spreadsheet attached to the email |
+| D019 | [Payroll register 2024.xlsx](documents/Payroll%20register%202024.xlsx) | Payroll register | XLSX |  |
+
+## The planted data quality issues
+
+| Issue | Rule | Kind | What is wrong | Documents | Expected handling |
+| --- | --- | --- | --- | --- | --- |
+| DQ1 | 2 | quality | The office manager also sent the 2024 payroll register by mistake. It covers 2024, before the policy period, and is set aside | D019 | no effect |
 
 ## The expected findings
 
@@ -117,9 +124,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 130 |
-| Derived, with formula and every input verified | 43 |
-| Carrier system record | 60 |
+| Exact location, printed text verified | 206 |
+| Derived, with formula and every input verified | 82 |
+| Carrier system record | 75 |
+| Date printed where its validity says, and matching | 73 |
 | Unverified | 0 |
 
 Two values show the evidence W9 adds.
@@ -197,7 +205,7 @@ The first trip in the mileage log, each cell labelled where it sits in the attac
 
 ## The quality check
 
-tools/quality_check.py checked 9 files and 3513 labelled values.
+tools/quality_check.py checked 10 files and 6343 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -209,7 +217,7 @@ tools/quality_check.py checked 9 files and 3513 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 552 of 552 confirmed (552 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1054 of 1054 confirmed (1054 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

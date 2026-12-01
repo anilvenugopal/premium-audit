@@ -51,6 +51,23 @@ source_ref = obj({
   "formula":{"type":"string","description":"How a derived value is computed from its parts."}
 }, required=["source_class"], desc="Where a value came from. A value read once cites its location. A sum lists its parts. A derived value gives its formula and parts.")
 
+BASES = ["printed","document_period","document_date","message_date","received_date","inferred","system_record"]
+validity = {
+  "type":["object","null"],
+  "description":"When the fact is true, and how that was found. Null when no date applies: a fact with no value, or a derived fact whose derivation has no date to take from its parts.",
+  "properties":{
+    "kind":{"enum":["period","as_of","unknown"],"description":"period for a fact that holds over a span, as_of for a snapshot, unknown when no date can be found"},
+    "from":{"type":"string","format":"date"},"to":{"type":"string","format":"date"},"as_of":{"type":"string","format":"date"},
+    "basis":{"enum":BASES,"description":"printed: the date is printed with the fact. document_period: the period printed on the document. document_date: the document's own date, as an as-of date. message_date: the sent date of the email or letter carrying the fact. received_date: only the date received is known, so the period is unknown. inferred: derived from other facts, with a note. system_record: the date fields of the carrier system record"},
+    "source":{"type":"object","description":"Where the date is printed. Required when basis is printed.","properties":{"document_id":{"type":"string"},"page":{"type":"integer","minimum":1},"box":{"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4},"sheet":{"type":"string"},"cell":{"type":"string"},"line":{"type":"integer","minimum":1},"paragraph":{"type":"integer","minimum":1},"attachment":{"type":"string"},"raw":{"type":"string"}},"required":["document_id","raw"],"additionalProperties":False},
+    "note":{"type":"string","description":"How an inferred date was derived"}
+  },
+  "required":["kind","basis"],"additionalProperties":False,
+  "allOf":[{"if":{"properties":{"kind":{"const":"period"}},"required":["kind"]},"then":{"required":["from","to"]}},
+           {"if":{"properties":{"kind":{"const":"as_of"}},"required":["kind"]},"then":{"required":["as_of"]}},
+           {"if":{"properties":{"basis":{"const":"printed"}},"required":["basis"]},"then":{"required":["source"]}}]
+}
+
 def base_env(value_schema, desc):
     return {
       "type":"object","description":desc,
@@ -60,7 +77,8 @@ def base_env(value_schema, desc):
         "raw":{"type":["string","null"],"description":"The value exactly as it appears in the source, before normalization."},
         "value":value_schema,
         "confidence":{"type":["number","null"],"minimum":0,"maximum":1,"description":"Extractor confidence from 0 to 1. Null for system and reference values. A derived value carries the lowest confidence among its parts, and is null when it has no parts."},
-        "source":{"oneOf":[ref("source_ref"),{"type":"null"}]}
+        "source":{"oneOf":[ref("source_ref"),{"type":"null"}]},
+        "valid":ref("validity")
       },
       "additionalProperties":False,
       "if":{"properties":{"status":{"const":"stated"}}},
@@ -70,6 +88,7 @@ def base_env(value_schema, desc):
 
 defs = {
  "source_ref": source_ref,
+ "validity": validity,
  "string_env": base_env({"type":["string","null"]},"A text value with its status and source."),
  "number_env": base_env({"type":["number","null"]},"A numeric value. Read into a decimal type, never binary floating point."),
  "money_env": base_env({"type":["number","null"]},"An amount in US dollars, at most two decimal places. Read into a decimal type, never binary floating point."),
@@ -85,7 +104,7 @@ header = obj({
  "audit_id":ID,"engagement_id":{"type":"string"},"policy_number":ID,
  "line":{"enum":["WC","GL"]},"audit_type":{"enum":["field","telephone","mail"]},
  "stage":{"enum":["interim","final","revised"]},
- "format_version":{"const":"0.3"},"profile":{"const":"premium_audit"}
+ "format_version":{"enum":["0.3","0.4"]},"profile":{"const":"premium_audit"}
 },required=["audit_id","policy_number","line","audit_type","stage","format_version","profile"],desc="Payload header. Plain values, not envelopes.")
 
 exposure_item = obj({"state":env(ST),"class_code":env(S),"basis":env(S,["payroll","gross_sales","total_cost","area","units","admissions","each","total_operating_expenditures","per_capita"]),"amount":env(N),"rate":env(N),"effective_from":env(D)},required=["state","class_code","basis","amount"])
@@ -116,7 +135,7 @@ workflow = obj({
 },required=["records_requested","attempts"])
 
 records = obj({
- "received":arr(obj({"document_id":ID,"record_type":RT,"period_start":env(D),"period_end":env(D),"legibility":env(S,["clear","partial","illegible"]),"received_date":env(D),
+ "received":arr(obj({"document_id":ID,"record_type":RT,"period_start":env(D),"period_end":env(D),"legibility":env(S,["clear","partial","illegible"]),"received_date":env(D),"document_date":env(D),"as_of_date":env(D),"date_basis":{"enum":BASES,"description":"How the document_date, period and as_of_date were found"},
    "relations":arr(obj({"relation":{"enum":["corrects","duplicates","replaces","part_of"],"description":"How this record relates to the other: corrects (an amended or corrected record), duplicates (the same record received again), replaces (a newer version of the same record), part_of (a page or attachment of the other)"},
      "document_id":ID,"source":ref("source_ref")},required=["relation","document_id"]),"Links from this record to other records received")},required=["document_id","record_type"])),
  "other_parties":arr(obj({"party_ref":ID,"role":{"enum":["payee_1099","landlord","guarantor","parent_company","subcontractor_officer","registered_agent","program_sponsor","other"]},"related_to":{"type":"string","description":"The entity, subcontractor or other party this party is tied to in the records."},"name":env(S),"title":env(S),"fein":FEIN(),"ssn_last4":SSN4(),"addresses":ADDRS()},required=["party_ref","role","name"]),"Other companies and people the records name: 1099 recipients outside the subcontractor and contractor sections, landlords, guarantors, subcontractor officers and registered agents. The matching request draws on them."),
@@ -145,7 +164,7 @@ worker = obj({
  "federal_indicators":arr(env(S,["dock","vessel","pier","railroad"]))
 },required=["worker_id","name","worker_type","pay_components","class_assignments"])
 
-officer = {**obj({"worker_id":ID,"name":env(S),"addresses":ADDRS(),"entity_id":{"type":"string","description":"The entity the officer serves. Officers on the payroll serve the entity of their worker record."},"title":env(S),"ownership_pct":env(N),"entity_type":env(S,["corporation","llc","partnership","sole_proprietorship"]),"state":env(ST),"election":env(S,["included","excluded","none"]),"election_effective":env(D)},required=["election"]),"anyOf":[{"required":["worker_id"]},{"required":["name"]}],"description":"An officer or owner. Officers on the payroll carry worker_id. Owners and officers who draw no payroll carry name, usually from the underwriting submission."}
+officer = {**obj({"worker_id":ID,"name":env(S),"addresses":ADDRS(),"entity_id":{"type":"string","description":"The entity the officer serves. Officers on the payroll serve the entity of their worker record."},"title":env(S),"ownership_pct":env(N),"entity_type":env(S,["corporation","llc","partnership","sole_proprietorship"]),"state":env(ST),"election":env(S,["included","excluded","none"]),"election_effective":env(D),"valid":ref("validity")},required=["election"]),"anyOf":[{"required":["worker_id"]},{"required":["name"]}],"description":"An officer or owner. Officers on the payroll carry worker_id. Owners and officers who draw no payroll carry name, usually from the underwriting submission."}
 cov = obj({"coverage_type":env(S,["workers_comp","general_liability"]),"insurer":env(S),"policy_number":env(S),"effective_date":env(D),"expiration_date":env(D),"insured_name_on_certificate":env(S),"insured_address_on_certificate":env(AD,desc="The insured's address as printed on the certificate. It belongs to the company the certificate names, which may differ from the subcontractor.")},required=["coverage_type","effective_date","expiration_date"])
 sub = obj({"sub_id":ID,"legal_name":env(S),"fein":FEIN(),"ssn_last4":SSN4(),"addresses":ADDRS(),
  "payments":arr(obj({"payment_date":env(D),"amount":env(M),"invoice_ref":env(S),"job_id":{"type":"string"},"work_start":env(D),"work_end":env(D)},required=["amount"])),
@@ -161,10 +180,18 @@ gl = obj({"basis_amounts":arr(obj({"state":env(ST),"class_code":env(S),"basis":e
 claim = obj({"claim_id":ID,"date_of_loss":env(D),"claimant_name":env(S),"claimant_last4":env(S),"employer_entity_id":{"type":"string"},"occupation":env(S),"accident_state":env(ST)},required=["claim_id","date_of_loss"])
 prior = obj({"period_start":env(D),"period_end":env(D),"exposure":arr(exposure_item),"findings":arr({"type":"string","pattern":"^F([1-9]|1[0-2])$"})})
 
+stmt = obj({"value":{},"valid":ref("validity"),"source":ref("source_ref")},required=["value","valid"],desc="One dated statement about the subject")
+timeline = obj({"subject":{"type":"string","description":"The entity or person the timeline describes"},
+  "attribute":{"enum":["title","address","ownership_pct","legal_name","class_code"]},
+  "statements":arr(stmt),
+  "intervals":arr(obj({"value":{},"from":{"type":"string","format":"date"},"to":{"type":["string","null"],"format":"date"},"statements":{"type":"array","items":{"type":"integer","minimum":0},"description":"Positions in statements of the statements that support the interval"}},required=["value","from","to"]),"Derived. Each value with the dates it held, by decision D5: until the next dated statement about the subject, and no longer than the maximum months, unless a later statement confirms it"),
+  "conflicts":arr(obj({"statements":{"type":"array","items":{"type":"integer","minimum":0}},"reason":{"type":"string"}},required=["statements","reason"]),"Statements that give different values for the same date")},
+  required=["subject","attribute","statements","intervals","conflicts"])
+
 payload = {
  "$schema":"https://json-schema.org/draft/2020-12/schema",
- "$id":"premium_audit.payload.v0.3",
- "title":"Premium audit payload, version 0.3",
+ "$id":"premium_audit.payload.v0.4",
+ "title":"Premium audit payload, version 0.4",
  "description":"Input to the premium audit evaluation. One payload per line of business. Every fact is an envelope holding its status, the raw text as seen in the source, the normalized value, a confidence and a source reference. Identifiers that link records are plain strings. Companies carry their full employer identification number. Individuals carry only the last four digits of a Social Security number.",
  "type":"object","additionalProperties":False,
  "required":["header","policy","billing","audit_workflow","records","sources","workers","officers","subcontractors","payees_1099","leased_labor","casual_labor","jobsites","claims"],
@@ -175,7 +202,7 @@ payload = {
   "gl":gl,
   "jobsites":arr(obj({"jobsite_id":ID,"name":env(S),"address":env(AD),"state":env(ST),"start_date":env(D),"end_date":env(D)},required=["jobsite_id","state"]),"Job sites the records name, with addresses and dates."),
   "underwriting":obj({"operations_description":env(S)}),
-  "claims":arr(claim),"prior_audit":prior
+  "claims":arr(claim),"prior_audit":prior,"timelines":arr(timeline,"Dated statements about facts that change over time, and the intervals and conflicts derived from them")
  },
  "if":{"properties":{"header":{"properties":{"line":{"const":"GL"}}}}},"then":{"required":["gl"]},
  "$defs":defs
@@ -188,15 +215,26 @@ cite=obj({"field":{"type":"string","description":"Payload path of the value."},"
 rule_ref=obj({"source":{"type":"string","description":"Manual or rule set, for example NCCI Basic Manual."},"rule":{"type":"string"},"state":{"type":"string","pattern":STATES},"edition_effective_date":{"type":"string","format":"date"}},required=["source","rule"])
 field_read=obj({"field":{"type":"string"},"status":{"enum":["stated","not_stated","not_extractable","not_returned","derived"]},"decisive":{"type":"boolean"}},required=["field","status"])
 rdefs={"source_ref":source_ref,"citation":cite,"rule_ref":rule_ref,"field_read":field_read}
+dper = obj({"from":{"type":"string","format":"date"},"to":{"type":"string","format":"date"}},required=["from","to"])
+date_check = obj({
+  "audit_period":dper,
+  "counts":obj({"used":{"type":"integer","minimum":0},"out_of_period":{"type":"integer","minimum":0},"split":{"type":"integer","minimum":0},"unknown_period":{"type":"integer","minimum":0},"conflicts":{"type":"integer","minimum":0}},required=["used","out_of_period","split","unknown_period","conflicts"],desc="Facts by treatment"),
+  "out_of_period":arr(obj({"document_id":ID,"record_type":RT,"count":{"type":"integer","minimum":1},"period":dper,"paths":arr({"type":"string"}),"reason":{"type":"string"},"issue_id":{"type":"string","description":"The data quality issue raised for the record"}},required=["document_id","record_type","count","period","reason"]),"Facts valid wholly outside the audit period. Set aside"),
+  "split":arr(obj({"document_id":ID,"record_type":RT,"inside":{"type":"integer","minimum":0},"outside":{"type":"integer","minimum":0},"period":dper,"treatment":{"enum":["by_check_date","prorated"]},"issue_id":{"type":"string","description":"The data quality issue the case already records for this record"}},required=["document_id","record_type","inside","outside","period","treatment"]),"Facts of one record, some inside the audit period and some outside. Used for the part inside"),
+  "unknown_period":arr(obj({"document_id":ID,"record_type":RT,"count":{"type":"integer","minimum":1},"paths":arr({"type":"string"}),"action":{"enum":["records_request","auditor_decision"]},"issue_id":{"type":"string","description":"The data quality issue for the record"}},required=["document_id","record_type","count","action"]),"Facts with no known period. Not used to set premium"),
+  "conflicts":arr(obj({"subject":{"type":"string"},"attribute":{"type":"string"},"statements":arr(obj({"value":{},"as_of":{"type":"string","format":"date"},"document_id":{"type":"string"}},required=["value","as_of"])),"interval_used":{"type":"string"},"held_findings":arr({"type":"string"},"Finding instances that rest on the fact and are held for an auditor")},required=["subject","attribute","statements","interval_used"]),"Statements that disagree about the same date. The earlier timeline interval holds")
+},required=["audit_period","counts","out_of_period","split","unknown_period","conflicts"],
+  desc="The check made before any rule runs: which facts fall inside the audit period, which are set aside and which have no known period")
+
 result = {
  "$schema":"https://json-schema.org/draft/2020-12/schema",
- "$id":"premium_audit.result.v0.2",
- "title":"Premium audit result, version 0.2",
+ "$id":"premium_audit.result.v0.3",
+ "title":"Premium audit result, version 0.3",
  "description":"Output of the premium audit evaluation, with the provenance and trust indicators needed to trace every figure.",
  "type":"object","additionalProperties":False,
  "required":["header","outcome","flags","checks","findings","exposure_by_state_class","premium","derived","data_quality","records_requests","what_would_change","ledger","model_contributions","review"],
  "properties":{
-  "header":obj({"audit_id":ID,"engagement_id":{"type":"string"},"policy_number":ID,"line":{"enum":["WC","GL"]},"format_version":{"const":"0.2"},
+  "header":obj({"audit_id":ID,"engagement_id":{"type":"string"},"policy_number":ID,"line":{"enum":["WC","GL"]},"format_version":{"enum":["0.2","0.3"]},
     "run":obj({"run_id":ID,"completed_at":{"type":"string","format":"date-time"},"payload_fingerprint":{"type":"string"},"ruleset_fingerprint":{"type":"string"},
       "engine_version":{"type":"string"},"extractor_version":{"type":"string"},"classifier_version":{"type":"string"},
       "model_calls":{"type":"integer","minimum":0,"description":"Number of model calls in this run. Zero means fully deterministic."}},
@@ -250,10 +288,12 @@ result = {
     "model_id":{"type":"string"},"accepted":{"type":["boolean","null"]},"decided_by":{"type":["string","null"]},"decided_at":{"type":["string","null"],"format":"date-time"}},required=["contribution_id","kind","target","proposal","model_id","accepted"])),
   "review":obj({"required":{"type":"boolean"},"reviewer":{"type":["string","null"]},"decision":{"enum":["pending","accepted","amended","rejected","not_required"]},"decided_at":{"type":["string","null"],"format":"date-time"},"reason":{"type":["string","null"]}},required=["required","decision"]),
   "next_term_estimate":arr(obj({"state":{"type":"string","pattern":STATES},"class_code":{"type":"string"},"basis":{"type":"string"},"amount":num},required=["state","class_code","basis","amount"])),
+  "date_check":date_check,
   "lifecycle":obj({"billed_date":{"type":["string","null"],"format":"date"},"dispute_status":{"enum":["none","open","resolved"]},"revised_from_run_id":{"type":["string","null"]},"close_reason":{"type":["string","null"]}})
  },
  "$defs":{**rdefs,"quarter":defs["quarter"]}
 }
-json.dump(payload,open('/home/claude/schema/premium_audit.payload.v0.3.schema.json','w'),indent=2)
-json.dump(result,open('/home/claude/schema/premium_audit.result.v0.2.schema.json','w'),indent=2)
+SCHEMAS = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'schemas')
+json.dump(payload,open(_os.path.join(SCHEMAS, 'premium_audit.payload.v0.4.schema.json'),'w'),indent=2)
+json.dump(result,open(_os.path.join(SCHEMAS, 'premium_audit.result.v0.3.schema.json'),'w'),indent=2)
 print("ok")

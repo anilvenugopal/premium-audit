@@ -119,8 +119,9 @@ def build_payload(case, figs):
 
     def officer_title(p):
         """An officer's title as printed on the state registration, or from the underwriting submission."""
-        k_ = spec.get('registration_doc')
-        if k_ in by_key:
+        ks_ = spec.get('registration_doc'); ks_ = ks_ if isinstance(ks_, list) else [ks_]
+        for k_ in ks_:
+            if k_ not in by_key: continue
             for f in by_key[k_]['fields']:
                 mo = re.match(r'officer\[(\d+)\]\.name', f['field'])
                 # cite a registration row only when it prints this officer's title
@@ -439,7 +440,8 @@ def build_payload(case, figs):
                        # each cash payment cites its amount cell in the ledger
                        'amount': cited(float(c['amount']), [loc(spec['ledger_doc'], f"payment[{c['check']}]")], 0.99) if loc(spec['ledger_doc'], f"payment[{c['check']}]")
                                  else E(float(c['amount']), f"-{float(c['amount']):,.2f}", {'source_class': 'document', 'document_id': case.doc_ids[spec['ledger_doc']], 'note': f"Check {c['check']}, {c['memo']}"}, 0.99)}
-                      for c in spec.get('cash_payments', []) if truth.period_start <= dt.date.fromisoformat(c['date']) <= truth.period_end],
+                      for c in spec.get('cash_payments', []) if truth.period_start <= dt.date.fromisoformat(c['date']) <= truth.period_end]
+                     + [{'amount': cited(float(x['amount']), [loc(spec['crew_list']['doc'], x['field'])], 0.6)} for x in spec.get('crew_list', {}).get('entries', []) if loc(spec['crew_list']['doc'], x['field'])],
      'leased_labor': [leased_firm(l) for l in spec.get('leased_labor', [])], 'jobsites': jobsites_from_list(),
      'underwriting': {'operations_description': E(spec.get('underwriting', {}).get('operations_description'), source=sysref('underwriting.json', 'SUB'))},
      **({'prior_audit': prior_audit()} if prior_audit() else {}),

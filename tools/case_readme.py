@@ -130,7 +130,7 @@ def write(folder):
             'Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.', '',
             '| Provenance | Values |', '| --- | --- |',
             f"| Exact location, printed text verified | {counts.get('exact', 0)} |", f"| Derived, with formula and every input verified | {counts.get('derived', 0)} |",
-            f"| Carrier system record | {counts.get('system', 0)} |", f"| Unverified | {sum(v for k, v in counts.items() if k not in ('exact', 'derived', 'system'))} |", '']
+            f"| Carrier system record | {counts.get('system', 0)} |", f"| Date printed where its validity says, and matching | {counts.get('date_printed', 0)} |", f"| Unverified | {sum(v for k, v in counts.items() if k not in ('exact', 'derived', 'system', 'date_printed'))} |", '']
     out += guide.get('provenance_examples', [])
     qp = f'{folder}/labels/quality.json'
     if os.path.exists(qp):

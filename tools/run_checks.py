@@ -2,7 +2,7 @@
 import json, os, sys
 from jsonschema import Draft202012Validator
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
-ps = json.load(open(f'{root}/schemas/premium_audit.payload.v0.3.schema.json')); rs = json.load(open(f'{root}/schemas/premium_audit.result.v0.2.schema.json'))
+ps = json.load(open(f'{root}/schemas/premium_audit.payload.v0.4.schema.json')); rs = json.load(open(f'{root}/schemas/premium_audit.result.v0.3.schema.json'))
 ok = True
 sys.path.insert(0, f'{root}/reference')
 from loader import ReferencePack

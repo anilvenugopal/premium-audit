@@ -5,7 +5,7 @@
 | files | Every file opens in its format, every file has a label and every label has a file |
 | labels | Each labelled value is in its file where the label says: in the box on a native PDF page, the cell of a spreadsheet or CSV file, the line of an email, the paragraph of a Word document. Scanned, faxed and photographed pages are read by OCR, and a weak match there is a warning |
 | schemas | The expected payload and result validate |
-| provenance | Every stated value is exact, derived or from a system, and agrees with its printed text |
+| provenance | Every stated value is exact, derived or from a system, and agrees with its printed text. Every printed date is where it says, and every value carries a valid key |
 | parties | Every printed company name, employer number and street traces to the party master or the case's job sites |
 | dates | No printed date falls after the audit was completed |
 | wording | No file uses words that would mark it as made up |
@@ -147,7 +147,7 @@ def run(folder):
     # ---- schemas
     from jsonschema import Draft202012Validator
     root = os.path.dirname(os.path.dirname(os.path.abspath(folder + '/x')))
-    for nm, fn in (('payload', 'premium_audit.payload.v0.3.schema.json'), ('result', 'premium_audit.result.v0.2.schema.json')):
+    for nm, fn in (('payload', 'premium_audit.payload.v0.4.schema.json'), ('result', 'premium_audit.result.v0.3.schema.json')):
         s = json.load(open(os.path.join(HERE, '..', 'schemas', fn)))
         for sub in ('', 'first/'):
             p = f'{folder}/expected/{sub}{nm}.json'
@@ -157,7 +157,7 @@ def run(folder):
     counts, by_field = provenance_check.run(folder)
     for cls, n in counts.items():
         R.counts[f'provenance {cls}'] += n
-        if cls not in ('exact', 'derived', 'system'): R.err('provenance', f'{n} values {cls}: {dict(by_field[cls])}')
+        if cls not in ('exact', 'derived', 'system', 'date_printed'): R.err('provenance', f'{n} values {cls}: {dict(by_field[cls])}')
     # ---- parties
     idx = index(); P = list(idx.values())
     names = {norm(n['name']).lower() for p in P for n in p.get('names', [{'name': p.get('legal_name') or p.get('name', '')}])}
@@ -165,7 +165,7 @@ def run(folder):
     streets = {norm(a['street'].split(',')[0]).lower() for p in P for a in p.get('addresses', []) if a.get('street')} | {norm(j['street'].split(',')[0]).lower() for j in spec.get('jobsites', [])}
     EIN = re.compile(r'\b\d{2}-\d{7}\b'); STREET = re.compile(r'(?<![A-Z]-)\b(\d{2,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Z][A-Za-z0-9\.]*\s+){1,4}(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Pkwy|Hwy|Parkway|Blvd|Lane|Ln|Way|Pike|Ct|Trl)\b\.?(?:\s+(?:NE|NW|SE|SW))?)|\b(PO Box \d+)')
     COMPANY = re.compile(r"\b([A-Z][A-Za-z0-9&'\.-]*(?:\s+(?:&\s+)?[A-Z][A-Za-z0-9&'\.-]*){0,5}),?\s+(Inc\.?|LLC|LLP|Co\b\.?|Company|Corp\.?|Corporation)")
-    people_names = {p['name'].lower() for p in spec['people']}
+    people_names = {p['name'].lower() for p in spec['people'] + spec.get('added_people', [])}
     for f, t in texts.items():
         for m in EIN.finditer(t):
             if m[0] not in nums and not t[max(0, m.start() - 2):m.start()].endswith('E-'): R.err('parties', f'{f}: employer number {m[0]} is not in the master')
@@ -193,7 +193,7 @@ def run(folder):
     for f, t in texts.items():
         for m in BAD_WORDS.finditer(t): R.err('wording', f'{f}: {m[0]!r}')
     # ---- cross-source
-    ssn = {p['name']: p['ssn'][-4:] for p in spec['people']}
+    ssn = {p['name']: p['ssn'][-4:] for p in spec['people'] + spec.get('added_people', [])}
     for row in csv.DictReader(open(f'{folder}/systems/claims.csv')):
         if row['claimant_name'] in ssn and row['claimant_last4'] != ssn[row['claimant_name']]: R.err('cross_source', f"claim {row['claim_id']}: last four {row['claimant_last4']} differ from {row['claimant_name']}'s {ssn[row['claimant_name']]}")
     pol = json.load(open(f'{folder}/systems/policy.json'))['policy']['periods'][0]

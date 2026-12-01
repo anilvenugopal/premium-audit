@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2025-001388",
     "policy_number": "WC-WI-5507219",
     "line": "WC",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2025-11-05T00:00:00Z",
@@ -880,7 +880,7 @@
       "kind": "duplicated",
       "documents": [
         "D014",
-        "D027"
+        "D028"
       ],
       "fields": [
         "sources.payroll"
@@ -1122,5 +1122,49 @@
       "basis": "payroll",
       "amount": 309461.63
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2024-10-01",
+      "to": "2025-09-30"
+    },
+    "counts": {
+      "used": 273,
+      "out_of_period": 0,
+      "split": 0,
+      "unknown_period": 0,
+      "conflicts": 1
+    },
+    "out_of_period": [],
+    "split": [],
+    "unknown_period": [],
+    "conflicts": [
+      {
+        "subject": "E2",
+        "attribute": "title",
+        "statements": [
+          {
+            "value": {
+              "title": "Manager",
+              "holder": "Robert Lindqvist"
+            },
+            "as_of": "2025-03-14",
+            "document_id": "D025"
+          },
+          {
+            "value": {
+              "title": "Manager",
+              "holder": "Dale Hartmann"
+            },
+            "as_of": "2025-03-27",
+            "document_id": "D027"
+          }
+        ],
+        "interval_used": "2025-03-14 to 2026-03-14",
+        "held_findings": [
+          "F11-E2-GAP"
+        ]
+      }
+    ]
+  }
 }

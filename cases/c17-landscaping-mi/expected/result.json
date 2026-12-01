@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000214",
     "policy_number": "WC-MI-6620183",
     "line": "WC",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2026-05-08T00:00:00Z",
@@ -75,7 +75,7 @@
     {
       "check_id": "completeness",
       "order": 3,
-      "result": "passed",
+      "result": "indeterminate",
       "fields_read": [
         {
           "field": "records.received",
@@ -744,7 +744,7 @@
       "kind": "duplicated",
       "documents": [
         "D003",
-        "D016"
+        "D017"
       ],
       "fields": [
         "sources.payroll"
@@ -752,9 +752,31 @@
       "description": "The third quarter 941 arrived twice, once as a phone photo",
       "resolution": "counted_once",
       "affects_premium": false
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D016"
+      ],
+      "fields": [
+        "casual_labor"
+      ],
+      "description": "A phone photo of a handwritten crew list carries no date. The audit cannot tell which weeks it covers, so its figures cannot set premium",
+      "resolution": "requested_record",
+      "affects_premium": false
     }
   ],
-  "records_requests": [],
+  "records_requests": [
+    {
+      "record_type": "time_and_overtime_record",
+      "reason": "A phone photo of a handwritten crew list carries no date. The audit cannot tell which weeks it covers, so its figures cannot set premium",
+      "settles": [
+        "DQ4"
+      ]
+    }
+  ],
   "what_would_change": [],
   "ledger": {
     "by_check": [
@@ -972,5 +994,48 @@
       "basis": "payroll",
       "amount": 45999.98
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2025-04-01",
+      "to": "2026-03-31"
+    },
+    "counts": {
+      "used": 116,
+      "out_of_period": 0,
+      "split": 0,
+      "unknown_period": 4,
+      "conflicts": 0
+    },
+    "out_of_period": [],
+    "split": [
+      {
+        "document_id": "D011",
+        "record_type": "general_ledger",
+        "inside": 25,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "by_check_date"
+      }
+    ],
+    "unknown_period": [
+      {
+        "document_id": "D016",
+        "record_type": "time_and_overtime_record",
+        "count": 4,
+        "paths": [
+          "casual_labor[25].amount",
+          "casual_labor[26].amount",
+          "casual_labor[27].amount",
+          "casual_labor[28].amount"
+        ],
+        "action": "records_request",
+        "issue_id": "DQ4"
+      }
+    ],
+    "conflicts": []
+  }
 }

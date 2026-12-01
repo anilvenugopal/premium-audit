@@ -21,6 +21,7 @@ from loader import ReferencePack
 from truth import Truth
 import documents as DOC
 import defects as DEF
+import dates as DATES
 from evaluate import Evaluation, GLEvaluation, m
 
 class Case:
@@ -205,6 +206,7 @@ class Case:
             for pg_ in l_['pages']:
                 k_ = l_['document_key'] if l_['document_key'] in override else re.sub(r'-(copy|941x|corrected)$', '', l_['document_key'])   # a copy or correction takes its original's type
                 pg_['doc_type'] = canonical(override[k_] if k_ in override and pg_['doc_type'] != 'blank_page' else pg_['doc_type'])
+        DATES.annotate_labels(self)
         dump({'labels': self.labels}, os.path.join(self.dir, 'labels', 'documents.json'))
         dump({'defects': self.register}, os.path.join(self.dir, 'labels', 'defects.json'))
         open(os.path.join(self.dir, 'narrative.md'), 'w').write(self.spec['narrative'])
@@ -231,12 +233,16 @@ def evaluate_and_write(case, sub, stage, run_id, completed_at, lifecycle):
     dflt = lambda o: float(o) if isinstance(o, D) else str(o)
     payload = json.loads(json.dumps(payload, default=dflt)); result = json.loads(json.dumps(result, default=dflt))
     add_citations(result, payload)
+    # dates: a validity on every value, timelines of facts that change, then the check of the facts against the audit period
+    payload['header']['format_version'] = '0.4'; result['header']['format_version'] = '0.3'
+    dts = DATES.Dates(case); dts.annotate(payload); tl, held = DATES.build_timelines(case, payload, dts, case.pack)
+    DATES.apply_to_result(result, DATES.date_check(payload, tl, held), payload)
     # record types in the result follow the closed list
     from doctypes import canonical
     for x in result.get('records_requests', []): x['record_type'] = canonical(x['record_type'])
     for x in result.get('derived', {}).get('period_coverage', []): x['record_type'] = canonical(x['record_type'])
     for nm, obj in (('payload', payload), ('result', result)):
-        sch = json.load(open(os.path.join(ROOT, 'schemas', f'premium_audit.{nm}.{"v0.3" if nm == "payload" else "v0.2"}.schema.json')))
+        sch = json.load(open(os.path.join(ROOT, 'schemas', f'premium_audit.{nm}.{"v0.4" if nm == "payload" else "v0.3"}.schema.json')))
         errs = list(Draft202012Validator(sch).iter_errors(obj))
         print(f'{sub or "expected"} {nm}: {len(errs)} schema errors'); [print('   ', list(e.path)[:6], e.message[:150]) for e in errs[:6]]
     out = os.path.join(case.dir, 'expected', sub); os.makedirs(out, exist_ok=True)

@@ -127,8 +127,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 120 |
-| Derived, with formula and every input verified | 162 |
-| Carrier system record | 58 |
+| Derived, with formula and every input verified | 190 |
+| Carrier system record | 68 |
+| Date printed where its validity says, and matching | 54 |
 | Unverified | 0 |
 
 Two values show W12's evidence.
@@ -205,19 +206,18 @@ tools/quality_check.py checked 12 files and 2360 labelled values.
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
 | files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 2 |
+| labels | Each labelled value is in its file where the label says | 0 | 1 |
 | schemas | Payload and result validate | 0 | 0 |
 | provenance | Every value is traced | 0 | 0 |
 | parties | Every printed party fact is in the master | 0 | 0 |
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1105 of 1105 confirmed (1091 exactly, 10 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1129 of 1129 confirmed (1105 exactly, 20 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
 - D002 p1 line_1: OCR reads '74', label says '11'
-- D003 p4 line_1: OCR reads '1]', label says '11'
 
 ## The expected files
 

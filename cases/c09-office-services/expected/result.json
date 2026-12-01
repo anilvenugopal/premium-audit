@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000270",
     "policy_number": "WC-VA-2208815",
     "line": "WC",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2026-05-20T00:00:00Z",
@@ -573,7 +573,23 @@
       }
     ]
   },
-  "data_quality": [],
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 2,
+      "kind": "quality",
+      "documents": [
+        "D019"
+      ],
+      "fields": [
+        "workers",
+        "sources.payroll"
+      ],
+      "description": "The office manager also sent the 2024 payroll register by mistake. It covers 2024, before the policy period, and is set aside",
+      "resolution": "no_effect",
+      "affects_premium": false
+    }
+  ],
   "records_requests": [],
   "what_would_change": [],
   "ledger": {
@@ -758,5 +774,53 @@
       "basis": "payroll",
       "amount": 897598.78
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2025-04-01",
+      "to": "2026-03-31"
+    },
+    "counts": {
+      "used": 84,
+      "out_of_period": 76,
+      "split": 1,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [
+      {
+        "document_id": "D019",
+        "record_type": "payroll_register",
+        "count": 76,
+        "period": {
+          "from": "2024-01-01",
+          "to": "2024-12-31"
+        },
+        "paths": [
+          "workers[0].pay_components[0].amount",
+          "workers[0].pay_components[1].amount",
+          "workers[0].pay_components[2].amount",
+          "workers[0].pay_components[3].amount",
+          "workers[1].pay_components[0].amount"
+        ],
+        "reason": "The record covers 2024-01-01 to 2024-12-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+        "issue_id": "DQ1"
+      }
+    ],
+    "split": [
+      {
+        "document_id": "D011",
+        "record_type": "irs_w3",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "prorated"
+      }
+    ],
+    "unknown_period": [],
+    "conflicts": []
+  }
 }

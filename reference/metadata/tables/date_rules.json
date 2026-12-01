@@ -1,0 +1,54 @@
+{
+  "table": "date_rules",
+  "description": "Parameters of the date model: how long a dated statement holds and when two statements count as being for the same date",
+  "file": "data/date_rules.csv",
+  "grain": "one row per rule and effective period",
+  "key": [
+    "rule_id"
+  ],
+  "effective_dated": false,
+  "columns": [
+    {
+      "name": "rule_id",
+      "type": "string",
+      "required": true,
+      "description": "The date rule"
+    },
+    {
+      "name": "value",
+      "type": "integer",
+      "required": true,
+      "description": "The value of the rule"
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": true,
+      "description": "Unit of the value"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last date the row applies to. Blank means in force"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from"
+    },
+    {
+      "name": "verified",
+      "type": "string",
+      "required": true,
+      "description": "public_fact, needs_licensed_confirmation, or design_decision for a value the project sets itself"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "counts": {
+  "confirmed_ocr": 32,
+  "confirmed": 989,
+  "confirmed_ocr_region": 4,
+  "unreadable_ocr": 1,
+  "first_confirmed_ocr": 16,
+  "first_confirmed": 988,
+  "first_confirmed_ocr_region": 3,
+  "first_unreadable_ocr": 1
+ },
+ "problems": [
+  {
+   "level": "warning",
+   "where": ".sources.payroll[].amount",
+   "message": "D003 page 4: OCR does not find '213,224.89'"
+  },
+  {
+   "level": "warning",
+   "where": "first:.sources.payroll[].amount",
+   "message": "D003 page 4: OCR does not find '213,224.89'"
+  }
+ ]
+}

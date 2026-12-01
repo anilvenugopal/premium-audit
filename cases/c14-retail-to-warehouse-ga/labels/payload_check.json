@@ -1,0 +1,20 @@
+{
+ "counts": {
+  "confirmed_ocr": 43,
+  "confirmed": 689,
+  "confirmed_ocr_region": 2,
+  "unreadable_ocr": 2
+ },
+ "problems": [
+  {
+   "level": "warning",
+   "where": ".sources.payroll[].amount",
+   "message": "D003 page 4: OCR does not find '88,214.48'"
+  },
+  {
+   "level": "warning",
+   "where": ".sources.payroll[].amount",
+   "message": "D005 page 10: OCR does not find '97,074.98'"
+  }
+ ]
+}

@@ -71,6 +71,13 @@ class ReferencePack:
         if len(rs) != 1: raise LookupError(f'{table} {keys} on {as_of}: {len(rs)} rows')
         return rs[0]
 
+    def date_rule(self, rule_id, on):
+        """The value of a date rule on a date. Rows carry effective_from and effective_to, the release 2 convention."""
+        on = on if isinstance(on, dt.date) else dt.date.fromisoformat(on)
+        rows = [r for r in self.rows['date_rules'] if r['rule_id'] == rule_id and r['effective_from'] <= on and (r['effective_to'] is None or on <= r['effective_to'])]
+        if len(rows) != 1: raise LookupError(f'date_rules {rule_id} on {on}: {len(rows)} rows')
+        return rows[0]['value']
+
     def carrier_rate(self, carrier, state, class_code, as_of):
         """Carrier rate per 100 of payroll. Loss cost and pure premium states: the bureau value times the carrier multiplier.
         Rate states: the bureau rate times one plus the carrier deviation. Rounded to the places the carrier files."""

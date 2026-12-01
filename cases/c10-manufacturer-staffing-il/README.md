@@ -143,8 +143,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 225 |
-| Derived, with formula and every input verified | 276 |
-| Carrier system record | 63 |
+| Derived, with formula and every input verified | 312 |
+| Carrier system record | 77 |
+| Date printed where its validity says, and matching | 118 |
 | Unverified | 0 |
 
 The July invoice from the leased labor section shows how a staffing invoice is traced.
@@ -339,7 +340,7 @@ tools/quality_check.py checked 12 files and 4051 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1923 of 1923 confirmed (1912 exactly, 6 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1953 of 1953 confirmed (1930 exactly, 18 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

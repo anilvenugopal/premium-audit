@@ -19,7 +19,7 @@ def build(people, pay_dates, rng, season=None, extras=None):
     for pdate in pay_dates:
         for p in people:
             if p.get('hire') and pdate < p['hire']: continue
-            if p.get('term') and pdate > p['term'] + dt.timedelta(days=13): continue
+            if p.get('term') and pdate > p['term'] + dt.timedelta(days=p.get('final_pay_days', 13)): continue
             if p['kind'] == 'hourly':
                 reg_h = D(80) if not p.get('part_time') else D(rng.choice([40, 44, 48]))
                 if p.get('field') and rng.random() < 0.18: reg_h -= D(rng.choice([8, 16]))  # weather days

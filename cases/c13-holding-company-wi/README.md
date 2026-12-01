@@ -10,7 +10,7 @@ A Milwaukee machine shop that bought another machine shop in March 2025 and had 
 | Outcome | Complete, auditor review needed |
 | Final premium | 15,675.12, against a deposit of 15,237.97 |
 | Adjustment | 437.15 |
-| Files received | 17 files holding 27 documents |
+| Files received | 18 files holding 28 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -40,6 +40,7 @@ Every party below is recorded once in the party master, reference/parties.json. 
 | Prairie Shield Casualty Company (ORG-0025) | carrier |  | PO Box 1150, Peoria IL 61601 (mailing) | no |
 | Karen Vogel (PER-0008) | employee |  |  | no |
 | Laura Becker (PER-0009) | employee |  |  | no |
+| Dale Hartmann (PER-0080) | officer |  |  | no |
 
 Links between them:
 
@@ -109,7 +110,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D024 | [WI DFI annual report Lakeshore 2025.pdf](documents/WI%20DFI%20annual%20report%20Lakeshore%202025.pdf) | State annual registration | PDF, 1 page | The Wisconsin annual report, naming Robert Lindqvist as president |
 | D025 | [WI DFI entity record Badger Precision.pdf](documents/WI%20DFI%20entity%20record%20Badger%20Precision.pdf) | State annual registration | PDF, 1 page | The state's record for Badger, naming Lindqvist as manager |
 | D026 | [WKC-12 Kaminski.pdf](documents/WKC-12%20Kaminski.pdf) | First report of injury | scanned PDF, 2 pages | The first report of injury for Joe Kaminski, 10 April 2025, under Badger's employer number. Scanned |
-| D027 | [Badger DWD Q2 resend.pdf](documents/Badger%20DWD%20Q2%20resend.pdf) | State wage report | faxed PDF, 1 page |  |
+| D027 | [Badger Precision - letter to payroll service.pdf](documents/Badger%20Precision%20-%20letter%20to%20payroll%20service.pdf) | Email | PDF, 1 page | A letter from Badger to its payroll service, 27 March 2025, signed by a different person as Badger's manager. Planted: the state record of 14 March names Lindqvist as manager |
+| D028 | [Badger DWD Q2 resend.pdf](documents/Badger%20DWD%20Q2%20resend.pdf) | State wage report | faxed PDF, 1 page |  |
 
 ## The planted data quality issues
 
@@ -117,7 +119,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- | --- |
 | DQ1 | 5 | quality | The first Badger 941 shows the name without LLC. The employer number matches the entity named by endorsement | D006 | corrected value |
 | DQ2 | 13 | conflicting | The payroll report starts Badger payroll at May 1, 2025. The Badger 941s and summaries start in March | D022 | used independent source, affects premium |
-| DQ3 | 16 | duplicated | The second quarter Badger wage report arrived twice, once by fax | D014, D027 | counted once |
+| DQ3 | 16 | duplicated | The second quarter Badger wage report arrived twice, once by fax | D014, D028 | counted once |
 
 ## The expected findings
 
@@ -148,8 +150,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 212 |
-| Derived, with formula and every input verified | 289 |
-| Carrier system record | 83 |
+| Derived, with formula and every input verified | 342 |
+| Carrier system record | 98 |
+| Date printed where its validity says, and matching | 86 |
 | Unverified | 0 |
 
 The gap finding, and the matching request the payload produces.
@@ -212,7 +215,7 @@ The links in the party matching request: Lindqvist is one person serving both co
 
 ## The quality check
 
-tools/quality_check.py checked 17 files and 3299 labelled values.
+tools/quality_check.py checked 18 files and 3306 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -224,7 +227,7 @@ tools/quality_check.py checked 17 files and 3299 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1522 of 1525 confirmed (1504 exactly, 14 by OCR of the page, 4 by OCR of the value's region) | 0 | 3 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1566 of 1569 confirmed (1528 exactly, 34 by OCR of the page, 4 by OCR of the value's region) | 0 | 3 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

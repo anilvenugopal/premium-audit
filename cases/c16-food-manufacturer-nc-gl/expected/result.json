@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000203",
     "policy_number": "GL-NC-3391842",
     "line": "GL",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2026-05-06T00:00:00Z",
@@ -602,5 +602,22 @@
       "basis": "gross_sales",
       "amount": 4729137.54
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2025-04-01",
+      "to": "2026-03-31"
+    },
+    "counts": {
+      "used": 1,
+      "out_of_period": 0,
+      "split": 0,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [],
+    "split": [],
+    "unknown_period": [],
+    "conflicts": []
+  }
 }

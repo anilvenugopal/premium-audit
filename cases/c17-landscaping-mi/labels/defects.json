@@ -34,7 +34,7 @@
       "kind": "duplicated",
       "documents": [
         "D003",
-        "D016"
+        "D017"
       ],
       "fields": [
         "sources.payroll"
@@ -42,6 +42,21 @@
       "description": "The third quarter 941 arrived twice, once as a phone photo",
       "resolution": "counted_once",
       "affects_premium": false
+    },
+    {
+      "issue_id": "DQ4",
+      "rule": 1,
+      "kind": "missing",
+      "documents": [
+        "D016"
+      ],
+      "fields": [
+        "casual_labor"
+      ],
+      "description": "A phone photo of a handwritten crew list carries no date. The audit cannot tell which weeks it covers, so its figures cannot set premium",
+      "resolution": "requested_record",
+      "affects_premium": false,
+      "record_type": "time_and_overtime_record"
     }
   ]
 }

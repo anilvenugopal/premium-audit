@@ -9,10 +9,31 @@
 | derived | The value is computed, says so, and every part it lists is printed where it says |
 | derived_parts_unmatched | A derived value lists a part that is not printed where it says |
 | value_disagrees_with_raw | The raw text is printed where it says, but the value is not what it shows |
+| date_printed | The value's validity has basis printed, and the date is printed where it says and matches |
+| date_unmatched | The validity has basis printed, but the date is not printed where it says, or does not match |
+| valid_missing | A value carries no valid key. Every value carries one, null where no date applies |
 
 Usage: python tools/provenance_check.py <case folder> [--detail]
 """
-import json, sys, re, collections
+import json, sys, re, os, collections, datetime as dt
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'builder'))
+from dates import parse_dates, quarter_span, QTR
+from email.utils import parsedate_to_datetime
+
+def date_matches(raw, v):
+    """A printed date text matches a validity: the quarter, the dates or the period it shows are the ones the validity states."""
+    raw = (raw or '').strip(); ds = parse_dates(raw)
+    if not ds:
+        try: ds = [parsedate_to_datetime(raw).date()]
+        except (TypeError, ValueError): pass
+    lo, hi = (dt.date.fromisoformat(v['from']), dt.date.fromisoformat(v['to'])) if v['kind'] == 'period' else (None, None)
+    if v['kind'] == 'as_of': return dt.date.fromisoformat(v['as_of']) in ds
+    if re.fullmatch(r'[1-4]', raw): return lo is not None and (lo.month - 1) // 3 + 1 == int(raw)
+    q = QTR.findall(raw)
+    if q: return any(quarter_span(f'{y}-Q{n}') == (lo, hi) for y, n in q)
+    if len(ds) >= 2: return ds[0] == lo and hi in (ds[1], ds[1] - dt.timedelta(days=1))
+    if len(ds) == 1: return ds[0] == hi or (ds[0] == lo == hi)
+    return False
 def agrees(value, raw):
     """A value agrees with its raw text: a date appears in its printed form, and an amount equals the printed number."""
     if raw is None or value is None: return True
@@ -58,6 +79,11 @@ def run(folder, detail=False, sub=''):
                 else: cls = 'system'
                 if cls == 'exact' and not agrees(o.get('value'), o.get('raw')): cls = 'value_disagrees_with_raw'
                 counts[cls] += 1; by_field[cls][re.sub(r'\[[^\]]*\]', '[]', path)] += 1
+                v = o.get('valid')
+                if 'valid' not in o: counts['valid_missing'] += 1; by_field['valid_missing'][re.sub(r'\[[^\]]*\]', '[]', path)] += 1
+                elif v and v.get('basis') == 'printed':
+                    src = v.get('source') or {}; ok = bool(src) and printed(src.get('document_id'), src) and date_matches(src.get('raw'), v)
+                    k2 = 'date_printed' if ok else 'date_unmatched'; counts[k2] += 1; by_field[k2][re.sub(r'\[[^\]]*\]', '[]', path)] += 1
                 return
             for k, v in o.items(): walk(v, f'{path}.{k}')
         elif isinstance(o, list):
@@ -72,5 +98,5 @@ if __name__ == '__main__':
         c1, bf1 = run(sys.argv[1], sub='first/'); print('first audit', dict(c1))
         for k_, v_ in bf1.items(): bf[k_].update({'first: ' + n_: x_ for n_, x_ in v_.items()})
     if '--detail' in sys.argv:
-        for cls in ('located_unmatched', 'document_only', 'derived_parts_unmatched', 'value_disagrees_with_raw'):
+        for cls in ('located_unmatched', 'document_only', 'derived_parts_unmatched', 'value_disagrees_with_raw', 'date_unmatched', 'valid_missing'):
             print(f'== {cls}'); [print(f'   {n:4} {k}') for k, n in bf[cls].most_common()]

@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000081",
     "policy_number": "GL-MO-4402917",
     "line": "GL",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "expected",
       "completed_at": "2026-02-27T00:00:00Z",
@@ -494,5 +494,45 @@
       "basis": "gross_sales",
       "amount": 928473.7
     }
-  ]
+  ],
+  "date_check": {
+    "audit_period": {
+      "from": "2025-02-01",
+      "to": "2026-01-31"
+    },
+    "counts": {
+      "used": 1,
+      "out_of_period": 0,
+      "split": 0,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [],
+    "split": [
+      {
+        "document_id": "D003",
+        "record_type": "sales_record",
+        "inside": 0,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-03-31"
+        },
+        "treatment": "by_check_date"
+      },
+      {
+        "document_id": "D011",
+        "record_type": "business_license",
+        "inside": 0,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "by_check_date"
+      }
+    ],
+    "unknown_period": [],
+    "conflicts": []
+  }
 }

@@ -4,7 +4,7 @@
     "engagement_id": "ENG-2026-000436",
     "policy_number": "WC-MA-3307741",
     "line": "WC",
-    "format_version": "0.2",
+    "format_version": "0.3",
     "run": {
       "run_id": "RUN-2026-08-20-0412",
       "completed_at": "2026-08-20T00:00:00Z",
@@ -992,5 +992,34 @@
     "dispute_status": "none",
     "revised_from_run_id": null,
     "close_reason": null
+  },
+  "date_check": {
+    "audit_period": {
+      "from": "2025-07-01",
+      "to": "2026-06-30"
+    },
+    "counts": {
+      "used": 140,
+      "out_of_period": 0,
+      "split": 0,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [],
+    "split": [
+      {
+        "document_id": "D011",
+        "record_type": "general_ledger",
+        "inside": 4,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2026-12-31"
+        },
+        "treatment": "by_check_date"
+      }
+    ],
+    "unknown_period": [],
+    "conflicts": []
   }
 }

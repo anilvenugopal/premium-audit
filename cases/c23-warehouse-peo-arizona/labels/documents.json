@@ -276,7 +276,26 @@
         }
       ],
       "document_key": "cover",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "where": {
+          "period": {
+            "document_id": "D001",
+            "raw": "Good morning. Your policy WC-AZ-6640215 is due for its premium audit for the period 01/01/2025 to 01/01/2026. Please",
+            "page": 1,
+            "box": [
+              54,
+              260.0,
+              547.4,
+              272.0
+            ]
+          }
+        },
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "period_basis": "printed",
+        "date_basis": "printed"
+      }
     },
     {
       "document_id": "D002",
@@ -562,7 +581,26 @@
         }
       ],
       "document_key": "941-Q1",
-      "rendering": "scanned"
+      "rendering": "scanned",
+      "dates": {
+        "where": {
+          "period": {
+            "document_id": "D002",
+            "raw": "1",
+            "page": 1,
+            "box": [
+              392.0,
+              73.9,
+              556.2,
+              87.9
+            ]
+          }
+        },
+        "period_start": "2025-01-01",
+        "period_end": "2025-03-31",
+        "period_basis": "printed",
+        "date_basis": "printed"
+      }
     },
     {
       "document_id": "D003",
@@ -1212,7 +1250,26 @@
         }
       ],
       "document_key": "ui-Q1",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "where": {
+          "period": {
+            "document_id": "D003",
+            "raw": "03/31/2025",
+            "page": 1,
+            "box": [
+              200,
+              82,
+              260.2,
+              94
+            ]
+          }
+        },
+        "period_start": "2025-01-01",
+        "period_end": "2025-03-31",
+        "period_basis": "printed",
+        "date_basis": "printed"
+      }
     },
     {
       "document_id": "D004",
@@ -5251,7 +5308,13 @@
         }
       ],
       "document_key": "reg",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "period_start": "2025-01-01",
+        "period_end": "2025-03-31",
+        "period_basis": "document_period",
+        "date_basis": "document_period"
+      }
     },
     {
       "document_id": "D005",
@@ -5397,7 +5460,10 @@
         }
       ],
       "document_key": "csa",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "date_basis": "received_date"
+      }
     },
     {
       "document_id": "D006",
@@ -6063,7 +6129,14 @@
         }
       ],
       "document_key": "stmt",
-      "rendering": "scanned"
+      "rendering": "scanned",
+      "dates": {
+        "period_start": "2025-04-01",
+        "period_end": "2025-12-31",
+        "period_basis": "inferred",
+        "period_note": "The span of the dates printed in its rows",
+        "date_basis": "inferred"
+      }
     },
     {
       "document_id": "D007",
@@ -6152,7 +6225,26 @@
         }
       ],
       "document_key": "selfaudit",
-      "rendering": "scanned"
+      "rendering": "scanned",
+      "dates": {
+        "where": {
+          "period": {
+            "document_id": "D007",
+            "raw": "01/01/2025 - 01/01/2026",
+            "page": 1,
+            "box": [
+              130.4,
+              100.2,
+              243.3,
+              113.0
+            ]
+          }
+        },
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "period_basis": "printed",
+        "date_basis": "printed"
+      }
     },
     {
       "document_id": "D008",
@@ -6466,7 +6558,26 @@
         }
       ],
       "document_key": "pip",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "where": {
+          "period": {
+            "document_id": "D008",
+            "raw": "01/01/2025 to 01/01/2026, 12:01 a.m. standard time at the insured's mailing address",
+            "page": 1,
+            "box": [
+              60,
+              165,
+              446.7,
+              176
+            ]
+          }
+        },
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "period_basis": "printed",
+        "date_basis": "printed"
+      }
     },
     {
       "document_id": "D009",
@@ -6660,7 +6771,25 @@
         }
       ],
       "document_key": "acc",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "where": {
+          "date": {
+            "document_id": "D009",
+            "raw": "06/03/2019",
+            "page": 1,
+            "box": [
+              90,
+              265,
+              141.9,
+              276
+            ]
+          }
+        },
+        "document_date": "2019-06-03",
+        "as_of_date": "2019-06-03",
+        "date_basis": "printed"
+      }
     },
     {
       "document_id": "D010",
@@ -6746,7 +6875,19 @@
         }
       ],
       "document_key": "eml-peo",
-      "rendering": "native"
+      "rendering": "native",
+      "dates": {
+        "where": {
+          "date": {
+            "document_id": "D010",
+            "raw": "Wed, 18 Feb 2026 10:51:20 -0700",
+            "line": 3
+          }
+        },
+        "document_date": "2026-02-18",
+        "as_of_date": "2026-02-18",
+        "date_basis": "message_date"
+      }
     },
     {
       "document_id": "D011",
@@ -6959,7 +7100,26 @@
           "relation": "duplicates",
           "document_id": "D002"
         }
-      ]
+      ],
+      "dates": {
+        "where": {
+          "period": {
+            "document_id": "D011",
+            "raw": "1",
+            "page": 1,
+            "box": [
+              908.9,
+              286.5,
+              1224.5,
+              315.1
+            ]
+          }
+        },
+        "period_start": "2025-01-01",
+        "period_end": "2025-03-31",
+        "period_basis": "printed",
+        "date_basis": "printed"
+      }
     }
   ]
 }

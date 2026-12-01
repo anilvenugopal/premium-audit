@@ -839,6 +839,27 @@
     "prepared_by": "{{PER-0035:legal_name}}",
     "prepared_date": "07/18/2025"
    }
+  },
+  {
+   "key": "crewlist",
+   "type": "correspondence",
+   "file": "IMG_2231.jpg",
+   "treatment": "phone_photo",
+   "record_type": "time_and_overtime_record",
+   "handwritten": true,
+   "letterhead": [
+    "{{ORG-0051:names.1}}",
+    "{{ORG-0051:street.street}}, {{ORG-0051:street.csz}}",
+    "{{ORG-0051:phone}}"
+   ],
+   "lines": [
+    "Crew - paid cash every week",
+    "",
+    "Mateo A.    850",
+    "Luis H.      850",
+    "Pedro S.     800",
+    "Hugo R.      810"
+   ]
   }
  ],
  "defects": [
@@ -879,13 +900,27 @@
    "payload_fields": [
     "sources.payroll"
    ]
+  },
+  {
+   "id": "DQ4",
+   "op": "declare",
+   "document": "crewlist",
+   "rule": 1,
+   "kind": "missing",
+   "description": "A phone photo of a handwritten crew list carries no date. The audit cannot tell which weeks it covers, so its figures cannot set premium",
+   "resolution": "requested_record",
+   "record_type": "time_and_overtime_record",
+   "affects_premium": false,
+   "payload_fields": [
+    "casual_labor"
+   ]
   }
  ],
  "expected": {
   "reason_code": "unreconciled_payroll_and_cash",
   "fraud_flag": "Four workers on the 941s and UIA reports are missing from the register. Weekly cash payments for crew labor sit outside payroll. A claim comes from one of the missing workers"
  },
- "narrative": "# Case W17: {{ORG-0051:names.1}}, Grand Rapids, Michigan\n\nWorkers' compensation final audit, field audit. Policy WC-MI-6620183, 1 April 2025 to 1 April 2026, written by {{ORG-0025:legal_name}}. Michigan only (CAOM).\n\n## The insured's year\n\n{{ORG-0051:names.1}} runs seasonal landscaping crews (0042) from April to November and an office (8810). Four seasonal laborers were paid through the payroll service and appear on the 941s and the UIA reports, but the register given to the auditor leaves them out. From May to October the vendor detail shows weekly cash payments for crew labor. One of the missing laborers filed a claim for an injury in July.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The 941s and UIA reports show four workers missing from the register |\n| DQ2 | Weekly cash payments for crew labor sit outside payroll |\n| DQ3 | One 941 arrives twice, once as a phone photo |\n\n## Expected results\n\nF2 is raised twice and held for review: once for the payroll missing from the register, and once for the cash payments. F1 is recorded for the register payroll. The fraud indicators lead to a referral to special investigations. The outcome is complete, auditor review needed, with a fraud flag.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W17: {{ORG-0051:names.1}}, Grand Rapids, Michigan\n\nWorkers' compensation final audit, field audit. Policy WC-MI-6620183, 1 April 2025 to 1 April 2026, written by {{ORG-0025:legal_name}}. Michigan only (CAOM).\n\n## The insured's year\n\n{{ORG-0051:names.1}} runs seasonal landscaping crews (0042) from April to November and an office (8810). Four seasonal laborers were paid through the payroll service and appear on the 941s and the UIA reports, but the register given to the auditor leaves them out. From May to October the vendor detail shows weekly cash payments for crew labor. One of the missing laborers filed a claim for an injury in July.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The 941s and UIA reports show four workers missing from the register |\n| DQ2 | Weekly cash payments for crew labor sit outside payroll |\n| DQ3 | One 941 arrives twice, once as a phone photo |\n| DQ4 | A phone photo of a handwritten crew list has no date |\n\n## Expected results\n\nF2 is raised twice and held for review: once for the payroll missing from the register, and once for the cash payments. F1 is recorded for the register payroll. The fraud indicators lead to a referral to special investigations. The outcome is complete, auditor review needed, with a fraud flag.\n\nThe undated crew list is not used to set premium. The audit asks for dated crew records. Premium is unchanged.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "lara",
  "operations_evidence": [
   [
@@ -919,6 +954,27 @@
    "The held finding for the cash payments, with the checks made before raising it:",
    "",
    "```json\n{\n  \"instance_id\": \"F2-CASH\",\n  \"finding_id\": \"F2\",\n  \"status\": \"indeterminate\",\n  \"exposure_change\": 75335.99,\n  \"checks_before_raising\": [\n    {\n      \"check\": \"cash payments in the ledger matched to payroll\",\n      \"result\": \"failed\",\n      \"note\": \"25 payments to cash with crew or labor memos\"\n    },\n    {\n      \"check\": \"payments explained by supplier invoices\",\n      \"result\": \"failed\"\n    }\n  ],\n  \"missing_signals\": [\n    {\n      \"field\": \"sources.payroll\",\n      \"who_supplies\": \"insured\"\n    }\n  ]\n}\n```"
+  ]
+ },
+ "crew_list": {
+  "doc": "crewlist",
+  "entries": [
+   {
+    "field": "para[2]",
+    "amount": 850
+   },
+   {
+    "field": "para[3]",
+    "amount": 850
+   },
+   {
+    "field": "para[4]",
+    "amount": 800
+   },
+   {
+    "field": "para[5]",
+    "amount": 810
+   }
   ]
  }
 }
