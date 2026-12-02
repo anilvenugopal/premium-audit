@@ -238,7 +238,7 @@ Engine and data changes:
 
 Gaps and dataset needs found while building:
 
-- Payload 0.4 has no field for the severance detail, the telecommute share, whether the basic class includes clerical, the overnight days of a per diem, the payments of an officer by corporation, or an athlete's weekly pay. The rules take these as inputs. Work package 6 must add the fields before a case can use them. The `inputs` paths in two records point at the nearest existing field and are marked as such in the explanation.
+- Payload 0.4 has no field for the severance detail, the telecommute share, whether the basic class includes clerical, the overnight days of a per diem, the payments of an officer by corporation, or an athlete's weekly pay. The rules take these as inputs. Work package 6 must add the fields before a case can use them. The input path of TELECOMMUTER-8871 points at the nearest existing field, the class assignment share, and its explanation says so.
 - No class in `class_codes` has the F designation, so OVERTIME-EXCLUSION never finds one.
 - `class_codes` holds only class 8810 for New York, so every New York construction class goes to review.
 - No amount is loaded for passenger seats or per capita bases.

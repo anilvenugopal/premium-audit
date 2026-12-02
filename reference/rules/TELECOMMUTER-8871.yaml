@@ -36,7 +36,7 @@ depends_on: []
 sequence: 70
 
 # What the rule does, written for an auditor.
-explanation: Moves a clerical telecommuter from code 8810 to code 8871 where the state has adopted 8871 for the policy date, the employee telecommutes enough of the time, and the basic class of the business does not include clerical. A state order that says at least 50 percent uses that share. Otherwise the share must be more than half. Texas adopts 8871 from 1 July 2026.
+explanation: Moves a clerical telecommuter from code 8810 to code 8871 where the state has adopted 8871 for the policy date, the employee telecommutes enough of the time, and the basic class of the business does not include clerical. A state order that says at least 50 percent uses that share. Otherwise the share must be more than half. Texas adopts 8871 from 1 July 2026. Payload 0.4 has no field for the telecommute share, so the input path names the nearest field, the class assignment share. Work package 6 must add a field before a case can use this rule.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Telecommuters: {moved} moved to code 8871'
