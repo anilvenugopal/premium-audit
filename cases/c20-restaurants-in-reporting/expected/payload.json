@@ -2523,6 +2523,87 @@
       },
       {
         "document_id": "D015",
+        "record_type": "other",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-06",
+          "value": "2026-02-06",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-02-06"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-12-31",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
+      },
+      {
+        "document_id": "D016",
         "record_type": "irs_941",
         "legibility": {
           "status": "stated",
@@ -2558,7 +2639,7 @@
             "document_id": "D004",
             "source": {
               "source_class": "document",
-              "document_id": "D015"
+              "document_id": "D016"
             }
           }
         ],
@@ -2572,7 +2653,7 @@
             "formula": "The first day of the period the record covers",
             "parts": [
               {
-                "document_id": "D015",
+                "document_id": "D016",
                 "raw": "3",
                 "page": 1,
                 "box": [
@@ -2596,7 +2677,7 @@
             "formula": "The last day of the period the record covers",
             "parts": [
               {
-                "document_id": "D015",
+                "document_id": "D016",
                 "raw": "3",
                 "page": 1,
                 "box": [
@@ -3404,7 +3485,7 @@
           "confidence": 0.97,
           "source": {
             "source_class": "document",
-            "document_id": "D015",
+            "document_id": "D016",
             "page": 1,
             "box": [
               659.6,
@@ -3419,7 +3500,7 @@
             "from": "2025-07-01",
             "to": "2025-09-30",
             "source": {
-              "document_id": "D015",
+              "document_id": "D016",
               "raw": "3",
               "page": 1,
               "box": [
@@ -9487,6 +9568,48 @@
               "note": "The span of the 6 printed values it is built from"
             }
           }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "component": "store_certificate",
+          "state": "IN",
+          "class_code": "9082",
+          "amount": {
+            "status": "stated",
+            "raw": "1,560.00",
+            "value": 1560.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D015",
+              "page": 1,
+              "box": [
+                498.0,
+                82.5,
+                532.0,
+                93.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "source": {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
+            }
+          }
         }
       ],
       "overtime": [],
@@ -10134,6 +10257,48 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "component": "store_certificate",
+          "state": "IN",
+          "class_code": "9082",
+          "amount": {
+            "status": "stated",
+            "raw": "1,560.00",
+            "value": 1560.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D015",
+              "page": 1,
+              "box": [
+                498.0,
+                97.5,
+                532.0,
+                108.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "source": {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
             }
           }
         }
@@ -10785,6 +10950,48 @@
               "note": "The span of the 6 printed values it is built from"
             }
           }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "component": "store_certificate",
+          "state": "IN",
+          "class_code": "9082",
+          "amount": {
+            "status": "stated",
+            "raw": "1,560.00",
+            "value": 1560.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D015",
+              "page": 1,
+              "box": [
+                498.0,
+                112.5,
+                532.0,
+                123.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "source": {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
+            }
+          }
         }
       ],
       "overtime": [],
@@ -11434,6 +11641,48 @@
               "note": "The span of the 6 printed values it is built from"
             }
           }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "component": "store_certificate",
+          "state": "IN",
+          "class_code": "9082",
+          "amount": {
+            "status": "stated",
+            "raw": "1,560.00",
+            "value": 1560.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D015",
+              "page": 1,
+              "box": [
+                498.0,
+                127.5,
+                532.0,
+                138.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "source": {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
+            }
+          }
         }
       ],
       "overtime": [],
@@ -12081,6 +12330,48 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "component": "store_certificate",
+          "state": "IN",
+          "class_code": "9082",
+          "amount": {
+            "status": "stated",
+            "raw": "1,560.00",
+            "value": 1560.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D015",
+              "page": 1,
+              "box": [
+                498.0,
+                142.5,
+                532.0,
+                153.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "source": {
+                "document_id": "D015",
+                "raw": "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  320.5,
+                  68.0
+                ]
+              }
             }
           }
         }

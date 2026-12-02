@@ -6,6 +6,8 @@ Workers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 
 
 Hoosier Grill runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.
 
+The grills give each server a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, so it is in no register or tax form. Indiana counts the value of meals as payroll, so the audit adds 1,560 for each of five servers.
+
 The August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.
 
 ## Defects in the records
@@ -20,4 +22,4 @@ The August report understated payroll. The payroll service filed it for the Indi
 
 F2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.
 
-Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee.
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals, which the audit adds to payroll. The final premium is higher for that reason.

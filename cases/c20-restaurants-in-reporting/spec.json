@@ -1080,6 +1080,80 @@
      ]
     ]
    }
+  },
+  {
+   "key": "meals",
+   "type": "table_document",
+   "file": "Staff meal log 2025.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0052:legal_name}}",
+     "Staff meal log, full-service grills",
+     "Meals served free to servers on shift. Period 01/01/2025 to 12/31/2025"
+    ],
+    "cols": [
+     "Employee",
+     "Position",
+     "Meals",
+     ">Value per meal",
+     ">Value of meals"
+    ],
+    "rows": [
+     [
+      "Alyssa Brock",
+      "Server",
+      "312",
+      "$5.00",
+      "1,560.00"
+     ],
+     [
+      "Jordan Pike",
+      "Server",
+      "312",
+      "$5.00",
+      "1,560.00"
+     ],
+     [
+      "Megan Yoder",
+      "Server",
+      "312",
+      "$5.00",
+      "1,560.00"
+     ],
+     [
+      "Chris Ewing",
+      "Server",
+      "312",
+      "$5.00",
+      "1,560.00"
+     ],
+     [
+      "Sasha Lind",
+      "Server",
+      "312",
+      "$5.00",
+      "1,560.00"
+     ],
+     [
+      "**Total",
+      "",
+      "1,560",
+      "",
+      "7,800.00"
+     ]
+    ],
+    "widths": [
+     150,
+     90,
+     70,
+     90,
+     100
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -1129,7 +1203,7 @@
  "expected": {
   "reason_code": "monthly_report_understated"
  },
- "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe grills give each server a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, so it is in no register or tax form. Indiana counts the value of meals as payroll, so the audit adds 1,560 for each of five servers.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals, which the audit adds to payroll. The final premium is higher for that reason.\n",
  "registration_doc": "sos-in",
  "operations_evidence": [
   [
@@ -1167,5 +1241,67 @@
    "",
    "```json\n{\n  \"final_premium\": 4689.91,\n  \"deposit\": 0.0,\n  \"interim_billed\": 4164.25,\n  \"adjustment\": 525.66\n}\n```"
   ]
- }
+ },
+ "off_payroll": [
+  {
+   "person": "200",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1560,
+   "date": "2025-12-31",
+   "doc": "meals",
+   "cell": [
+    0,
+    4
+   ]
+  },
+  {
+   "person": "201",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1560,
+   "date": "2025-12-31",
+   "doc": "meals",
+   "cell": [
+    1,
+    4
+   ]
+  },
+  {
+   "person": "202",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1560,
+   "date": "2025-12-31",
+   "doc": "meals",
+   "cell": [
+    2,
+    4
+   ]
+  },
+  {
+   "person": "203",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1560,
+   "date": "2025-12-31",
+   "doc": "meals",
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "person": "204",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1560,
+   "date": "2025-12-31",
+   "doc": "meals",
+   "cell": [
+    4,
+    4
+   ]
+  }
+ ]
 }

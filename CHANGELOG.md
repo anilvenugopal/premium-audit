@@ -465,3 +465,29 @@ Result change:
 The final premium does not move, as in W13, because the audit removes the fringe from payroll again. The held federal exposure does not include the fringe either.
 
 Code change: the answer key now applies the pay component rule inside the worker's payroll, before the officer limits and the federal share, instead of on the class totals afterwards. The result is the same for W13 and W18, and it makes the held federal exposure agree with the rated exposure.
+
+### 2026-12-02, work package 6, case W20
+
+Cases rebuilt: all 23, for the new handling of pay that the payroll records leave out. W20 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0011`). All 661 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for W20 with 0 errors.
+
+Facts planted in W20:
+
+- The grills give each of five servers a free meal on every shift, valued at 5.00. A new document, the staff meal log, lists each server, 312 meals and 1,560.00 of value, and a total of 7,800.00. It is added at the end of the document plan, so no existing document number moves.
+- The value is in no register, 941 or wage report, because the insured does not run it through payroll. Indiana counts the value of meals as payroll, so the audit adds 7,800.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 4,689.91 | 4,763.02 |
+| Additional premium due | 525.66 | 598.77 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New finding | | F8-STORE_CERTIFICATE, payroll up 7,800, premium effect +73.11 |
+
+The premium rises by 73.11, because the audit adds pay that no payroll record shows.
+
+Not planted: automatic gratuities, employee discounts and uniform allowances. W20 already holds the payroll service's service charge column, and a change to it would move the monthly report understatement that the case is built around. They stay for a later step.
+
+Mechanism: a case lists pay the payroll records leave out under `off_payroll`, with the person, the component, the amount, the date, and the document and cell that show it. The answer key runs the pay component rule over each item as not in payroll, and the payload cites the cell. The staff meal log needs a printed period line, because the date check otherwise treats the record as undated and sends the case to review.
+
+W20 is not complete for the specification's row: its automatic gratuities, employee discounts and uniform allowances are not planted.

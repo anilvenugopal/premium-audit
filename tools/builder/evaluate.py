@@ -99,6 +99,7 @@ class Evaluation:
             segs = self.segments(p, all_rows)
             for rows, code, rated in segs:
                 self.add_segment(p, rows, code, rated, len(segs) == 1, aud, held, work)
+        self.off_payroll(aud, work)
         work['uninsured'] = []
         for s in self.truth.subcontractors:
             share = self.pack.one('subcontractor_minimums', self.as_of, state='ALL', subcontract_type=s['subcontract_type'])['minimum_share'] / 100   # stored as a percentage
@@ -127,6 +128,23 @@ class Evaluation:
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
         return {k: m(v) for k, v in aud.items()}, held, work
+
+    def off_payroll(self, aud, work):
+        """Pay the payroll records leave out, which another document shows (staff meals, for example). The case lists each item under off_payroll. The pay component rule is run,
+        quietly, with the item marked as not in payroll, and what it adds is applied to the audited exposure."""
+        for it in self.spec.get('off_payroll', []):
+            p = self.truth.person(it['person']); d = dt.date.fromisoformat(it['date'])
+            if p['entity'] not in self.named or not (self.truth.period_start <= d <= self.truth.period_end): continue
+            cls = p['class']['audited']
+            item = {'component': it['component'], 'detail': it.get('detail'), 'state': p['state'], 'class_code': cls if isinstance(cls, str) else sorted(shares(cls))[0], 'amount': m(D(str(it['amount']))), 'person': p['id'], 'in_payroll': False}
+            work['components'].append(item); one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('PAYROLL-COMPONENT-TREATMENT', one, components=[item])
+            change = sum((a['amount'] for a in one.acc['adjustments']), D(0))
+            if not change: continue
+            by_class = {}
+            for state, sp in split(change, self.state_shares(p)).items():
+                for c, part in split(sp, shares(cls)).items(): by_class[(state, c)] = by_class.get((state, c), D(0)) + part; aud[(state, c)] = aud.get((state, c), D(0)) + part
+            work['component_adjust'].append(dict(item, change=change, by_class=by_class))
 
     def component_change(self, p, rows, work, cls, rated):
         """Runs the pay component rule, quietly, over each component row of a worker's checks. Returns what the rule adds to or removes from the worker's payroll, and records each change

@@ -8,9 +8,9 @@ A restaurant group in and around Indianapolis on a monthly payroll reporting pla
 | Policy | WC-IN-2209184, 2025-01-01 to 2026-01-01, states IN |
 | Carrier and agent | Prairie Shield Casualty Company, through Crossroads Insurance Group |
 | Outcome | Complete, additional premium |
-| Final premium | 4,689.91, against a deposit of 0.00 |
-| Adjustment | 525.66 |
-| Files received | 9 files holding 15 documents |
+| Final premium | 4,763.02, against a deposit of 0.00 |
+| Adjustment | 598.77 |
+| Files received | 10 files holding 16 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -81,7 +81,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D012 | [Information page WC-IN-2209184.pdf](documents/Information%20page%20WC-IN-2209184.pdf) | Policy information page | PDF, 1 page | The policy information page, with the monthly payroll reporting endorsement |
 | D013 | [IN business entity report Hoosier Grill 2025.pdf](documents/IN%20business%20entity%20report%20Hoosier%20Grill%202025.pdf) | State annual registration | PDF, 1 page | Indiana's business entity report, naming Dale Whitacre as managing member |
 | D014 | [Hoosier Grill stores.xlsx](documents/Hoosier%20Grill%20stores.xlsx) | Job list | XLSX | The three restaurants: address, kind of service and seats |
-| D015 | [IMG_5520.jpg](documents/IMG_5520.jpg) | Form 941 | phone photograph |  |
+| D015 | [Staff meal log 2025.pdf](documents/Staff%20meal%20log%202025.pdf) | Other | PDF, 1 page |  |
+| D016 | [IMG_5520.jpg](documents/IMG_5520.jpg) | Form 941 | phone photograph |  |
 
 ## The planted data quality issues
 
@@ -89,28 +90,29 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- | --- |
 | DQ3 | 9 | quality | Two gross pay cells in the register are stored as text | D010 | corrected value |
 | DQ1 | 13 | conflicting | The August monthly report shows about 30 percent of the payroll the register shows for August checks. The Carmel and Fishers stores are missing from it | D011 | used independent source, affects premium |
-| DQ2 | 16 | duplicated | The third quarter 941 arrived twice, once as a phone photo | D004, D015 | counted once |
+| DQ2 | 16 | duplicated | The third quarter 941 arrived twice, once as a phone photo | D004, D016 | counted once |
 
 ## The expected findings
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-IN-9082 | confirmed | 8,265.12 | 77.47 |
+| F1 Exposure differs from estimate | F1-IN-9082 | confirmed | 16,065.12 | 150.58 |
 | F1 Exposure differs from estimate | F1-IN-9083 | confirmed | 1,578.00 | 11.70 |
 | F8 Pay component error | F8-OT | confirmed | -6,426.00 | -60.23 |
+| F8 Pay component error | F8-STORE_CERTIFICATE | confirmed | 7,800.00 | 73.11 |
 | F2 Unreconciled payroll or sales | F2-2025-08 | confirmed | 50,121.99 | within class totals |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | IN |  |  | 4,397.97 |
-| experience mod | IN |  | 1.03 | 4,529.91 |
-| standard premium | IN |  |  | 4,529.91 |
-| premium discount | IN |  |  | 4,529.91 |
-| expense constant | IN |  |  | 4,689.91 |
-| terrorism | IN |  |  | 4,689.91 |
-| minimum premium | IN |  |  | 4,689.91 |
+| manual premium | IN |  |  | 4,468.95 |
+| experience mod | IN |  | 1.03 | 4,603.02 |
+| standard premium | IN |  |  | 4,603.02 |
+| premium discount | IN |  |  | 4,603.02 |
+| expense constant | IN |  |  | 4,763.02 |
+| terrorism | IN |  |  | 4,763.02 |
+| minimum premium | IN |  |  | 4,763.02 |
 
 ## How the extracted data is traced
 
@@ -118,10 +120,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 279 |
-| Derived, with formula and every input verified | 220 |
-| Carrier system record | 100 |
-| Date printed where its validity says, and matching | 109 |
+| Exact location, printed text verified | 284 |
+| Derived, with formula and every input verified | 223 |
+| Carrier system record | 101 |
+| Date printed where its validity says, and matching | 114 |
 | Unverified | 0 |
 
 The August finding and the year's reconciliation.
@@ -162,7 +164,7 @@ Premium billed on the monthly reports against the final premium:
 
 ## The quality check
 
-tools/quality_check.py checked 9 files and 5865 labelled values.
+tools/quality_check.py checked 10 files and 5903 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -174,7 +176,7 @@ tools/quality_check.py checked 9 files and 5865 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1967 of 1967 confirmed (1946 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1974 of 1974 confirmed (1953 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

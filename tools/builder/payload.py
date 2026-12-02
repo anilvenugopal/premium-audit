@@ -286,6 +286,16 @@ def build_payload(case, figs):
                     ots.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'overtime_total': cited(float(ot), ot_c),
                                 'premium_portion': derived(float(m(ot / 3)), 'One third of the overtime pay printed for the worker', ot_c),
                                 'shown_separately': derived(True, 'The record prints overtime pay in its own column for each worker', [loc(k, 'column[Overtime]')])})
+        # Pay the payroll records leave out, which another document shows. It is cited to that document.
+        for it in spec.get('off_payroll', []):
+            if it['person'] != p['id']: continue
+            part = loc(it['doc'], f"cell[{it['cell'][0]}][{it['cell'][1]}]"); d_ = dt.date.fromisoformat(it['date'])
+            if not part: continue
+            ins_ = p['class']['insured']
+            for code, share in ([(ins_, None)] if not isinstance(ins_, dict) else list(ins_.items())):
+                amt_ = D(str(it['amount'])) if share is None else m(D(str(it['amount'])) * D(str(share)))
+                comps.append({'period': f'{d_.year}-Q{(d_.month - 1) // 3 + 1}', 'period_start': str(d_), 'period_end': str(d_), 'component': it['component'], 'state': p['state'], 'class_code': code,
+                              'amount': cited(float(amt_), [part]) if share is None else cited(float(amt_), [part], formula=f'{share} of the amount, by the share of payroll the insured reports in class {code}'), **({'detail': derived(it['detail'], 'The kind of pay the record describes', [part])} if it.get('detail') else {})})
         ssn = ui_rows.get(p['ssn'][-4:], [])
         ssn_part = loc(*ssn[0]) if ssn else None
         if ssn_part: ssn_part = dict(ssn_part, raw=ssn_part['raw'][-4:])   # the full number is masked at extraction
