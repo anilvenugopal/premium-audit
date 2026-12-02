@@ -363,7 +363,53 @@
   "7": 6,
   "8": 6
  },
- "extras": [],
+ "extras": [
+  {
+   "date": "2025-06-06",
+   "person": "100",
+   "kind": "component",
+   "component": "prevailing_wage_trust",
+   "detail": null,
+   "amount": 2400,
+   "memo": "Prevailing wage fringe paid to benefit trust"
+  },
+  {
+   "date": "2025-06-06",
+   "person": "101",
+   "kind": "component",
+   "component": "prevailing_wage_trust",
+   "detail": null,
+   "amount": 2400,
+   "memo": "Prevailing wage fringe paid to benefit trust"
+  },
+  {
+   "date": "2025-06-06",
+   "person": "102",
+   "kind": "component",
+   "component": "prevailing_wage_trust",
+   "detail": null,
+   "amount": 2400,
+   "memo": "Prevailing wage fringe paid to benefit trust"
+  },
+  {
+   "date": "2025-06-06",
+   "person": "103",
+   "kind": "component",
+   "component": "prevailing_wage_trust",
+   "detail": null,
+   "amount": 2400,
+   "memo": "Prevailing wage fringe paid to benefit trust"
+  },
+  {
+   "date": "2025-06-06",
+   "person": "104",
+   "kind": "component",
+   "component": "prevailing_wage_trust",
+   "detail": null,
+   "amount": 2400,
+   "memo": "Prevailing wage fringe paid to benefit trust"
+  }
+ ],
  "claims": [
   {
    "claim_id": "NJ-25-55102",
@@ -756,6 +802,88 @@
      "Office Manager, {{ORG-0065:legal_name}}"
     ]
    }
+  },
+  {
+   "key": "certpay",
+   "type": "table_document",
+   "file": "Certified payroll - Perth Amboy ferry slip.pdf",
+   "record_type": "certified_payroll",
+   "content": {
+    "doc_type": "certified_payroll",
+    "header": [
+     "{{ORG-0065:legal_name}}",
+     "Certified payroll, job 25-021, Perth Amboy ferry slip pier repair",
+     "Public work, prevailing wage. Period 04/14/2025 to 06/06/2025"
+    ],
+    "cols": [
+     "Employee",
+     "Class",
+     "Hours",
+     "Wage rate",
+     ">Fringe rate",
+     ">Fringe paid to trust"
+    ],
+    "rows": [
+     [
+      "Anthony Rizzo",
+      "Crew Foreman",
+      "60.0",
+      "$52.00",
+      "$40.00",
+      "2,400.00"
+     ],
+     [
+      "Kwame Asante",
+      "Dock Carpenter",
+      "60.0",
+      "$52.00",
+      "$40.00",
+      "2,400.00"
+     ],
+     [
+      "Liam Gallagher",
+      "Dock Carpenter",
+      "60.0",
+      "$52.00",
+      "$40.00",
+      "2,400.00"
+     ],
+     [
+      "Pedro Almeida",
+      "Dock Carpenter",
+      "60.0",
+      "$52.00",
+      "$40.00",
+      "2,400.00"
+     ],
+     [
+      "Dmitri Volkov",
+      "Dock Carpenter",
+      "60.0",
+      "$52.00",
+      "$40.00",
+      "2,400.00"
+     ],
+     [
+      "**Total",
+      "",
+      "",
+      "",
+      "",
+      "12,000.00"
+     ]
+    ],
+    "widths": [
+     120,
+     90,
+     50,
+     60,
+     70,
+     100
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -805,7 +933,7 @@
  "expected": {
   "reason_code": "federal_maritime_exposure"
  },
- "narrative": "# Case W11: {{ORG-0065:names.1}}, Perth Amboy, New Jersey\n\nWorkers' compensation final audit, field audit. Policy WC-NJ-6610288, 1 January 2025 to 1 January 2026, written by {{ORG-0023:legal_name}}. New Jersey only (CRIB). The policy carries no federal endorsement.\n\n## The insured's year\n\nRaritan Marine builds residential docks, boardwalks and bulkheads from land. In 2025 it also repaired the pier at the Perth Amboy ferry slip, over water, and the decks of two barges afloat at a client's dock. Five of its eight carpenters spent between 30 and 50 percent of their hours on that work, as the crew time records show. The underwriting submission says the company does no work over water or on vessels.\n\nWork on piers and vessels may fall under the federal Longshore and Harbor Workers Compensation Act. With the longshore endorsement (WC 00 01 06) attached, the rates for that payroll would increase by the longshore coverage percentage. Without it, the exposure is uncovered.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report calls the crew land based |\n| DQ2 | The second quarter WR-30 is missing |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nAll crew payroll is rated in 5403 under the state act. The payroll for pier and vessel work is held under F10 as federal exposure, with a coverage flag and a referral to underwriting. The outcome is complete, auditor review needed.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W11: {{ORG-0065:names.1}}, Perth Amboy, New Jersey\n\nWorkers' compensation final audit, field audit. Policy WC-NJ-6610288, 1 January 2025 to 1 January 2026, written by {{ORG-0023:legal_name}}. New Jersey only (CRIB). The policy carries no federal endorsement.\n\n## The insured's year\n\nRaritan Marine builds residential docks, boardwalks and bulkheads from land. In 2025 it also repaired the pier at the Perth Amboy ferry slip, over water, and the decks of two barges afloat at a client's dock. Five of its eight carpenters spent between 30 and 50 percent of their hours on that work, as the crew time records show. The underwriting submission says the company does no work over water or on vessels.\n\nThe pier repair is public work paid at the prevailing wage. For five carpenters the payroll service paid a fringe benefit of 2,400 each to a benefit trust on 6 June 2025 and shows it on its own line of the register with a memo. The certified payroll for the job lists the same amounts. Fringe paid to a trust is not payroll for premium purposes, so the audit removes it.\n\nWork on piers and vessels may fall under the federal Longshore and Harbor Workers Compensation Act. With the longshore endorsement (WC 00 01 06) attached, the rates for that payroll would increase by the longshore coverage percentage. Without it, the exposure is uncovered.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report calls the crew land based |\n| DQ2 | The second quarter WR-30 is missing |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nAll crew payroll is rated in 5403 under the state act. The payroll for pier and vessel work is held under F10 as federal exposure, with a coverage flag and a referral to underwriting. The outcome is complete, auditor review needed.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the fringe paid to the benefit trust.\n",
  "registration_doc": "sos-nj",
  "operations_evidence": [
   [

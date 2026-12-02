@@ -89,7 +89,7 @@ class Evaluation:
     # ---------------- exposure
     def exposure(self):
         """Returns audited exposure by (state, class), held exposure by entity, and the working figures behind each finding."""
-        aud, held, work = {}, {}, {'ot_premium': D(0), 'officer_cap': [], 'reclass_periods': []}
+        aud, held, work = {}, {}, {'ot_premium': D(0), 'officer_cap': [], 'reclass_periods': [], 'components': [], 'component_adjust': []}
         for p in self.truth.people:
             all_rows = self.truth.rows_for(person=p['id'], policy_only=True)
             if not all_rows: continue
@@ -126,24 +126,24 @@ class Evaluation:
         work['reclass'] = [(p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), None) for p in self.truth.people
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
-        self.apply_components(aud, work)
         return {k: m(v) for k, v in aud.items()}, held, work
 
-    def apply_components(self, aud, work):
-        """Runs the pay component rule over each component row of the policy period, quietly, and applies what it adds or removes to the audited exposure. The rule runs again,
-        with its trace, in the exposure adjustment stage of the result. Nothing happens where the case has no component rows."""
-        work['components'], work['component_adjust'] = [], []
-        for p in self.truth.people:
-            if p['entity'] not in self.named or p.get('on_register') is False: continue
-            for r in self.truth.rows_for(person=p['id'], policy_only=True):
-                if not r.get('component'): continue
-                for code, sh in shares(p['class']['audited']).items():
-                    work['components'].append({'component': r['component'], 'detail': r.get('detail') or None, 'state': p['state'], 'class_code': code, 'amount': m(r['bonus'] * sh), 'person': p['id']})
-        for item in work['components']:
-            one = Ctx(self, {}, {}, {})
+    def component_change(self, p, rows, work, cls, rated):
+        """Runs the pay component rule, quietly, over each component row of a worker's checks. Returns what the rule adds to or removes from the worker's payroll, and records each change
+        for the finding and each component for the trace. The rule runs again, with its trace, in the exposure adjustment stage of the result. Nothing happens for a check with no component."""
+        total = D(0)
+        for r in rows:
+            if not r.get('component') or not rated: continue
+            item = {'component': r['component'], 'detail': r.get('detail') or None, 'state': p['state'], 'class_code': cls if isinstance(cls, str) else sorted(shares(cls))[0], 'amount': m(r['bonus']), 'person': p['id']}
+            work['components'].append(item); one = Ctx(self, {}, {}, {})
             with self.engine.quiet(): self.engine.run('PAYROLL-COMPONENT-TREATMENT', one, components=[item])
             change = sum((a['amount'] for a in one.acc['adjustments']), D(0))
-            if change: key = (item['state'], item['class_code']); aud[key] = aud.get(key, D(0)) + change; work['component_adjust'].append(dict(item, change=change))
+            if not change: continue
+            by_class = {}
+            for state, sp in split(change, self.state_shares(p)).items():
+                for c, part in split(sp, shares(cls)).items(): by_class[(state, c)] = by_class.get((state, c), D(0)) + part
+            work['component_adjust'].append(dict(item, change=change, by_class=by_class)); total += change
+        return total
 
     def tips_included(self, p, rows, work):
         """Tips counted as payroll. Where the state includes tips up to the federal minimum wage, the amount counted is the
@@ -176,7 +176,7 @@ class Evaluation:
         gross = sum((r['gross'] for r in rows), D(0)); ot = sum((r['ot_pay'] for r in rows), D(0))
         rule = self.pack.one('payroll_rules', self.as_of, state=st, rule_id='overtime_premium_excluded')['value']
         otp = m(ot / self.rp('overtime_premium_divisor')) if (rule == 'true' and p.get('overtime_shown_separately', True)) else D(0)
-        tip = self.tips_included(p, rows, work); amt = gross - otp + tip
+        tip = self.tips_included(p, rows, work); amt = gross - otp + tip + self.component_change(p, rows, work, code or p['class']['audited'], rated)
         off = p.get('officer') if whole else None
         if off and off.get('election') == 'excluded':
             if not off.get('excluded_until'): return
@@ -589,8 +589,9 @@ def f8_component(ctx, inputs, params):
     for a in ctx.work.get('component_adjust', []): groups.setdefault((a['component'], a['detail']), []).append(a)
     for (comp, det), items in groups.items():
         by_class = {}
-        for a in items: by_class[(a['state'], a['class_code'])] = by_class.get((a['state'], a['class_code']), D(0)) + a['change']
-        total = sum(by_class.values(), D(0))
+        for a in items:
+            for k, v in a['by_class'].items(): by_class[k] = by_class.get(k, D(0)) + v
+        total = sum((a['change'] for a in items), D(0))
         ctx.acc['findings'].append({'instance_id': 'F8-' + comp.upper() + ('-' + det.upper() if det else ''), 'finding_id': 'F8', 'status': 'confirmed', 'direction': 'up' if total > 0 else 'down', 'state': items[0]['state'], 'class_code': items[0]['class_code'],
                                     'exposure_change': float(total), 'premium_change': ctx.ev.delta(ctx.aud, [(k, -v) for k, v in by_class.items()]), 'rule': ctx.rr('Payroll rule, pay components'),
                                     'cited_facts': [], 'checks_before_raising': [{'check': 'component named on the payroll record', 'result': 'passed'}], 'missing_signals': []})

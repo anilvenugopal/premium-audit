@@ -10,7 +10,7 @@ A dock and bulkhead builder in Perth Amboy, New Jersey, whose crew spent part of
 | Outcome | Complete, auditor review needed |
 | Final premium | 59,903.95, against a deposit of 55,908.92 |
 | Adjustment | 3,995.03 |
-| Files received | 10 files holding 15 documents |
+| Files received | 11 files holding 16 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -88,6 +88,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D014 | [Information page WC-NJ-6610288.pdf](documents/Information%20page%20WC-NJ-6610288.pdf) | Policy information page | PDF, 1 page | The policy information page. Its forms schedule shows no longshore endorsement |
 | D015 | [NJ annual report Raritan Marine 2025.pdf](documents/NJ%20annual%20report%20Raritan%20Marine%202025.pdf) | State annual registration | PDF, 1 page | The New Jersey annual report, naming Frank Raritano as president and director |
 | D016 | [RE Pier and barge work.eml](documents/RE%20Pier%20and%20barge%20work.eml) | Email | EML | The office manager's email describing the work over water at the ferry slip and on the barges |
+| D017 | [Certified payroll - Perth Amboy ferry slip.pdf](documents/Certified%20payroll%20-%20Perth%20Amboy%20ferry%20slip.pdf) | Certified payroll for prevailing wage work | PDF, 1 page |  |
 
 ## The planted data quality issues
 
@@ -104,6 +105,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F1 Exposure differs from estimate | F1-NJ-5403 | confirmed | 47,041.00 | 4,387.98 |
 | F1 Exposure differs from estimate | F1-NJ-8810 | confirmed | 3,000.00 | 7.00 |
 | F8 Pay component error | F8-OT | confirmed | -14,274.50 | -1,210.35 |
+| F8 Pay component error | F8-PREVAILING_WAGE_TRUST | confirmed | -12,000.00 | -1,017.50 |
 | F10 Unlisted state or federal exposure | F10-FED-100 | indeterminate | 41,580.00 | within class totals |
 | F10 Unlisted state or federal exposure | F10-FED-101 | indeterminate | 43,741.00 | within class totals |
 | F10 Unlisted state or federal exposure | F10-FED-102 | indeterminate | 31,906.00 | within class totals |
@@ -138,10 +140,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 116 |
-| Derived, with formula and every input verified | 184 |
-| Carrier system record | 66 |
-| Date printed where its validity says, and matching | 50 |
+| Exact location, printed text verified | 121 |
+| Derived, with formula and every input verified | 187 |
+| Carrier system record | 67 |
+| Date printed where its validity says, and matching | 55 |
 | Unverified | 0 |
 
 Two values show how W11's evidence is traced.
@@ -227,7 +229,7 @@ A held federal exposure finding, for one carpenter:
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 2259 labelled values.
+tools/quality_check.py checked 11 files and 2339 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -239,7 +241,7 @@ tools/quality_check.py checked 10 files and 2259 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1074 of 1074 confirmed (1054 exactly, 16 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1106 of 1106 confirmed (1086 exactly, 16 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

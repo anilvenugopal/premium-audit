@@ -1738,6 +1738,87 @@
           "valid": null
         },
         "date_basis": "message_date"
+      },
+      {
+        "document_id": "D017",
+        "record_type": "certified_payroll",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-10",
+          "value": "2026-02-10",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-02-10"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-04-14",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "Public work, prevailing wage. Period 04/14/2025 to 06/06/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  288.7,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-06-06",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "Public work, prevailing wage. Period 04/14/2025 to 06/06/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  288.7,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
       }
     ],
     "entities_in_records": [
@@ -2023,8 +2104,8 @@
         "period": "2025-Q2",
         "amount": {
           "status": "stated",
-          "raw": "226,416.00",
-          "value": 226416.0,
+          "raw": "238,416.00",
+          "value": 238416.0,
           "confidence": 0.97,
           "source": {
             "source_class": "document",
@@ -2401,14 +2482,14 @@
         "period": "2025-Q2",
         "amount": {
           "status": "stated",
-          "raw": "226,416.00",
-          "value": 226416.0,
+          "raw": "238,416.00",
+          "value": 238416.0,
           "confidence": 0.99,
           "source": {
             "source_class": "document",
             "document_id": "D010",
             "sheet": "Payroll Register",
-            "cell": "K163"
+            "cell": "K168"
           },
           "valid": {
             "kind": "period",
@@ -2432,7 +2513,7 @@
             "source_class": "document",
             "document_id": "D010",
             "sheet": "Payroll Register",
-            "cell": "K248"
+            "cell": "K253"
           },
           "valid": {
             "kind": "period",
@@ -2456,7 +2537,7 @@
             "source_class": "document",
             "document_id": "D010",
             "sheet": "Payroll Register",
-            "cell": "K321"
+            "cell": "K326"
           },
           "valid": {
             "kind": "period",
@@ -2778,9 +2859,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "3,168.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G139"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G151"
+                  "cell": "G156"
                 }
               ]
             },
@@ -2789,7 +2876,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           }
         },
@@ -2829,9 +2916,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H139"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H151"
+                  "cell": "H156"
                 }
               ]
             },
@@ -2840,7 +2933,7 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 4 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
@@ -2880,9 +2973,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H139"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H151"
+                  "cell": "H156"
                 }
               ]
             },
@@ -2891,7 +2990,39 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 4 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q2",
+          "period_start": "2025-04-11",
+          "period_end": "2025-06-20",
+          "component": "prevailing_wage_trust",
+          "state": "NJ",
+          "class_code": "5403",
+          "amount": {
+            "status": "stated",
+            "raw": "2,400.00",
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "J150"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-06",
+              "to": "2025-06-06",
+              "source": {
+                "document_id": "D010",
+                "raw": "06/06/2025",
+                "sheet": "Payroll Register",
+                "cell": "A139"
+              }
             }
           }
         },
@@ -2915,43 +3046,43 @@
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G164"
+                  "cell": "G169"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G176"
+                  "cell": "G181"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,816.00",
                   "sheet": "Payroll Register",
-                  "cell": "G188"
+                  "cell": "G193"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G200"
+                  "cell": "G205"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G212"
+                  "cell": "G217"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G224"
+                  "cell": "G229"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G236"
+                  "cell": "G241"
                 }
               ]
             },
@@ -2984,43 +3115,43 @@
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H164"
+                  "cell": "H169"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H176"
+                  "cell": "H181"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H188"
+                  "cell": "H193"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H200"
+                  "cell": "H205"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H212"
+                  "cell": "H217"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H224"
+                  "cell": "H229"
                 },
                 {
                   "document_id": "D010",
                   "raw": "264.00",
                   "sheet": "Payroll Register",
-                  "cell": "H236"
+                  "cell": "H241"
                 }
               ]
             },
@@ -3053,43 +3184,43 @@
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H164"
+                  "cell": "H169"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H176"
+                  "cell": "H181"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H188"
+                  "cell": "H193"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H200"
+                  "cell": "H205"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H212"
+                  "cell": "H217"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H224"
+                  "cell": "H229"
                 },
                 {
                   "document_id": "D010",
                   "raw": "264.00",
                   "sheet": "Payroll Register",
-                  "cell": "H236"
+                  "cell": "H241"
                 }
               ]
             },
@@ -3122,37 +3253,37 @@
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G249"
+                  "cell": "G254"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G261"
+                  "cell": "G266"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G273"
+                  "cell": "G278"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G285"
+                  "cell": "G290"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G297"
+                  "cell": "G302"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G309"
+                  "cell": "G314"
                 }
               ]
             },
@@ -3185,19 +3316,19 @@
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H249"
+                  "cell": "H254"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H297"
+                  "cell": "H302"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H309"
+                  "cell": "H314"
                 }
               ]
             },
@@ -3230,19 +3361,19 @@
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H249"
+                  "cell": "H254"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H297"
+                  "cell": "H302"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H309"
+                  "cell": "H314"
                 }
               ]
             },
@@ -3393,9 +3524,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H139"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H151"
+                  "cell": "H156"
                 }
               ]
             },
@@ -3404,7 +3541,7 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 4 printed values it is built from"
+              "note": "The span of the 5 printed values it is built from"
             }
           },
           "premium_portion": {
@@ -3436,9 +3573,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H139"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H151"
+                  "cell": "H156"
                 }
               ]
             },
@@ -3447,7 +3590,7 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 4 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           },
           "shown_separately": {
@@ -3492,43 +3635,43 @@
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H164"
+                  "cell": "H169"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H176"
+                  "cell": "H181"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H188"
+                  "cell": "H193"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H200"
+                  "cell": "H205"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H212"
+                  "cell": "H217"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H224"
+                  "cell": "H229"
                 },
                 {
                   "document_id": "D010",
                   "raw": "264.00",
                   "sheet": "Payroll Register",
-                  "cell": "H236"
+                  "cell": "H241"
                 }
               ]
             },
@@ -3553,43 +3696,43 @@
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H164"
+                  "cell": "H169"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H176"
+                  "cell": "H181"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H188"
+                  "cell": "H193"
                 },
                 {
                   "document_id": "D010",
                   "raw": "528.00",
                   "sheet": "Payroll Register",
-                  "cell": "H200"
+                  "cell": "H205"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H212"
+                  "cell": "H217"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H224"
+                  "cell": "H229"
                 },
                 {
                   "document_id": "D010",
                   "raw": "264.00",
                   "sheet": "Payroll Register",
-                  "cell": "H236"
+                  "cell": "H241"
                 }
               ]
             },
@@ -3643,19 +3786,19 @@
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H249"
+                  "cell": "H254"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H297"
+                  "cell": "H302"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H309"
+                  "cell": "H314"
                 }
               ]
             },
@@ -3680,19 +3823,19 @@
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H249"
+                  "cell": "H254"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H297"
+                  "cell": "H302"
                 },
                 {
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H309"
+                  "cell": "H314"
                 }
               ]
             },
@@ -4082,7 +4225,13 @@
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G152"
+                  "cell": "G140"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "3,320.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G157"
                 }
               ]
             },
@@ -4091,7 +4240,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           }
         },
@@ -4143,9 +4292,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "373.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H140"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "498.00",
                   "sheet": "Payroll Register",
-                  "cell": "H152"
+                  "cell": "H157"
                 }
               ]
             },
@@ -4154,7 +4309,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 7 values it is derived from"
             }
           }
         },
@@ -4206,9 +4361,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "373.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H140"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "498.00",
                   "sheet": "Payroll Register",
-                  "cell": "H152"
+                  "cell": "H157"
                 }
               ]
             },
@@ -4217,7 +4378,39 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 7 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q2",
+          "period_start": "2025-04-11",
+          "period_end": "2025-06-20",
+          "component": "prevailing_wage_trust",
+          "state": "NJ",
+          "class_code": "5403",
+          "amount": {
+            "status": "stated",
+            "raw": "2,400.00",
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "J151"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-06",
+              "to": "2025-06-06",
+              "source": {
+                "document_id": "D010",
+                "raw": "06/06/2025",
+                "sheet": "Payroll Register",
+                "cell": "A140"
+              }
             }
           }
         },
@@ -4241,43 +4434,43 @@
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G165"
+                  "cell": "G170"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G177"
+                  "cell": "G182"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G189"
+                  "cell": "G194"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G201"
+                  "cell": "G206"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G213"
+                  "cell": "G218"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G225"
+                  "cell": "G230"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,656.00",
                   "sheet": "Payroll Register",
-                  "cell": "G237"
+                  "cell": "G242"
                 }
               ]
             },
@@ -4310,37 +4503,37 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H165"
+                  "cell": "H170"
                 },
                 {
                   "document_id": "D010",
                   "raw": "622.50",
                   "sheet": "Payroll Register",
-                  "cell": "H177"
+                  "cell": "H182"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H189"
+                  "cell": "H194"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H201"
+                  "cell": "H206"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H213"
+                  "cell": "H218"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H225"
+                  "cell": "H230"
                 }
               ]
             },
@@ -4373,37 +4566,37 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H165"
+                  "cell": "H170"
                 },
                 {
                   "document_id": "D010",
                   "raw": "622.50",
                   "sheet": "Payroll Register",
-                  "cell": "H177"
+                  "cell": "H182"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H189"
+                  "cell": "H194"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H201"
+                  "cell": "H206"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H213"
+                  "cell": "H218"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H225"
+                  "cell": "H230"
                 }
               ]
             },
@@ -4436,37 +4629,37 @@
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G250"
+                  "cell": "G255"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G262"
+                  "cell": "G267"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,988.00",
                   "sheet": "Payroll Register",
-                  "cell": "G274"
+                  "cell": "G279"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G286"
+                  "cell": "G291"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,988.00",
                   "sheet": "Payroll Register",
-                  "cell": "G298"
+                  "cell": "G303"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G310"
+                  "cell": "G315"
                 }
               ]
             },
@@ -4499,31 +4692,31 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H250"
+                  "cell": "H255"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H262"
+                  "cell": "H267"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H274"
+                  "cell": "H279"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H298"
+                  "cell": "H303"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H310"
+                  "cell": "H315"
                 }
               ]
             },
@@ -4556,31 +4749,31 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H250"
+                  "cell": "H255"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H262"
+                  "cell": "H267"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H274"
+                  "cell": "H279"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H298"
+                  "cell": "H303"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H310"
+                  "cell": "H315"
                 }
               ]
             },
@@ -4767,9 +4960,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "373.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H140"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "498.00",
                   "sheet": "Payroll Register",
-                  "cell": "H152"
+                  "cell": "H157"
                 }
               ]
             },
@@ -4778,7 +4977,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           },
           "premium_portion": {
@@ -4822,9 +5021,15 @@
                 },
                 {
                   "document_id": "D010",
+                  "raw": "373.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H140"
+                },
+                {
+                  "document_id": "D010",
                   "raw": "498.00",
                   "sheet": "Payroll Register",
-                  "cell": "H152"
+                  "cell": "H157"
                 }
               ]
             },
@@ -4833,7 +5038,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 7 values it is derived from"
             }
           },
           "shown_separately": {
@@ -4878,37 +5083,37 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H165"
+                  "cell": "H170"
                 },
                 {
                   "document_id": "D010",
                   "raw": "622.50",
                   "sheet": "Payroll Register",
-                  "cell": "H177"
+                  "cell": "H182"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H189"
+                  "cell": "H194"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H201"
+                  "cell": "H206"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H213"
+                  "cell": "H218"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H225"
+                  "cell": "H230"
                 }
               ]
             },
@@ -4933,37 +5138,37 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H165"
+                  "cell": "H170"
                 },
                 {
                   "document_id": "D010",
                   "raw": "622.50",
                   "sheet": "Payroll Register",
-                  "cell": "H177"
+                  "cell": "H182"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H189"
+                  "cell": "H194"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H201"
+                  "cell": "H206"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H213"
+                  "cell": "H218"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H225"
+                  "cell": "H230"
                 }
               ]
             },
@@ -5017,31 +5222,31 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H250"
+                  "cell": "H255"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H262"
+                  "cell": "H267"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H274"
+                  "cell": "H279"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H298"
+                  "cell": "H303"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H310"
+                  "cell": "H315"
                 }
               ]
             },
@@ -5066,31 +5271,31 @@
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H250"
+                  "cell": "H255"
                 },
                 {
                   "document_id": "D010",
                   "raw": "249.00",
                   "sheet": "Payroll Register",
-                  "cell": "H262"
+                  "cell": "H267"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H274"
+                  "cell": "H279"
                 },
                 {
                   "document_id": "D010",
                   "raw": "373.50",
                   "sheet": "Payroll Register",
-                  "cell": "H298"
+                  "cell": "H303"
                 },
                 {
                   "document_id": "D010",
                   "raw": "124.50",
                   "sheet": "Payroll Register",
-                  "cell": "H310"
+                  "cell": "H315"
                 }
               ]
             },
@@ -5492,7 +5697,13 @@
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G153"
+                  "cell": "G141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "3,440.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G158"
                 }
               ]
             },
@@ -5501,7 +5712,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           }
         },
@@ -5555,7 +5766,13 @@
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H153"
+                  "cell": "H141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "387.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H158"
                 }
               ]
             },
@@ -5564,7 +5781,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 7 values it is derived from"
             }
           }
         },
@@ -5618,7 +5835,13 @@
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H153"
+                  "cell": "H141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "387.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H158"
                 }
               ]
             },
@@ -5627,7 +5850,39 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 7 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q2",
+          "period_start": "2025-04-11",
+          "period_end": "2025-06-20",
+          "component": "prevailing_wage_trust",
+          "state": "NJ",
+          "class_code": "5403",
+          "amount": {
+            "status": "stated",
+            "raw": "2,400.00",
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "J152"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-06",
+              "to": "2025-06-06",
+              "source": {
+                "document_id": "D010",
+                "raw": "06/06/2025",
+                "sheet": "Payroll Register",
+                "cell": "A141"
+              }
             }
           }
         },
@@ -5651,43 +5906,43 @@
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G166"
+                  "cell": "G171"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G178"
+                  "cell": "G183"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G190"
+                  "cell": "G195"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G202"
+                  "cell": "G207"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G214"
+                  "cell": "G219"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G226"
+                  "cell": "G231"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G238"
+                  "cell": "G243"
                 }
               ]
             },
@@ -5720,43 +5975,43 @@
                   "document_id": "D010",
                   "raw": "516.00",
                   "sheet": "Payroll Register",
-                  "cell": "H166"
+                  "cell": "H171"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H178"
+                  "cell": "H183"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H190"
+                  "cell": "H195"
                 },
                 {
                   "document_id": "D010",
                   "raw": "645.00",
                   "sheet": "Payroll Register",
-                  "cell": "H202"
+                  "cell": "H207"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H214"
+                  "cell": "H219"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H226"
+                  "cell": "H231"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H238"
+                  "cell": "H243"
                 }
               ]
             },
@@ -5789,43 +6044,43 @@
                   "document_id": "D010",
                   "raw": "516.00",
                   "sheet": "Payroll Register",
-                  "cell": "H166"
+                  "cell": "H171"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H178"
+                  "cell": "H183"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H190"
+                  "cell": "H195"
                 },
                 {
                   "document_id": "D010",
                   "raw": "645.00",
                   "sheet": "Payroll Register",
-                  "cell": "H202"
+                  "cell": "H207"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H214"
+                  "cell": "H219"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H226"
+                  "cell": "H231"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H238"
+                  "cell": "H243"
                 }
               ]
             },
@@ -5858,37 +6113,37 @@
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G251"
+                  "cell": "G256"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G263"
+                  "cell": "G268"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G275"
+                  "cell": "G280"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G287"
+                  "cell": "G292"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,440.00",
                   "sheet": "Payroll Register",
-                  "cell": "G299"
+                  "cell": "G304"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,096.00",
                   "sheet": "Payroll Register",
-                  "cell": "G311"
+                  "cell": "G316"
                 }
               ]
             },
@@ -5921,31 +6176,31 @@
                   "document_id": "D010",
                   "raw": "258.00",
                   "sheet": "Payroll Register",
-                  "cell": "H263"
+                  "cell": "H268"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H275"
+                  "cell": "H280"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H287"
+                  "cell": "H292"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H299"
+                  "cell": "H304"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H311"
+                  "cell": "H316"
                 }
               ]
             },
@@ -5978,31 +6233,31 @@
                   "document_id": "D010",
                   "raw": "258.00",
                   "sheet": "Payroll Register",
-                  "cell": "H263"
+                  "cell": "H268"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H275"
+                  "cell": "H280"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H287"
+                  "cell": "H292"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H299"
+                  "cell": "H304"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H311"
+                  "cell": "H316"
                 }
               ]
             },
@@ -6203,7 +6458,13 @@
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H153"
+                  "cell": "H141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "387.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H158"
                 }
               ]
             },
@@ -6212,7 +6473,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           },
           "premium_portion": {
@@ -6258,7 +6519,13 @@
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H153"
+                  "cell": "H141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "387.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H158"
                 }
               ]
             },
@@ -6267,7 +6534,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 7 values it is derived from"
             }
           },
           "shown_separately": {
@@ -6312,43 +6579,43 @@
                   "document_id": "D010",
                   "raw": "516.00",
                   "sheet": "Payroll Register",
-                  "cell": "H166"
+                  "cell": "H171"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H178"
+                  "cell": "H183"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H190"
+                  "cell": "H195"
                 },
                 {
                   "document_id": "D010",
                   "raw": "645.00",
                   "sheet": "Payroll Register",
-                  "cell": "H202"
+                  "cell": "H207"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H214"
+                  "cell": "H219"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H226"
+                  "cell": "H231"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H238"
+                  "cell": "H243"
                 }
               ]
             },
@@ -6373,43 +6640,43 @@
                   "document_id": "D010",
                   "raw": "516.00",
                   "sheet": "Payroll Register",
-                  "cell": "H166"
+                  "cell": "H171"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H178"
+                  "cell": "H183"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H190"
+                  "cell": "H195"
                 },
                 {
                   "document_id": "D010",
                   "raw": "645.00",
                   "sheet": "Payroll Register",
-                  "cell": "H202"
+                  "cell": "H207"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H214"
+                  "cell": "H219"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H226"
+                  "cell": "H231"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H238"
+                  "cell": "H243"
                 }
               ]
             },
@@ -6463,31 +6730,31 @@
                   "document_id": "D010",
                   "raw": "258.00",
                   "sheet": "Payroll Register",
-                  "cell": "H263"
+                  "cell": "H268"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H275"
+                  "cell": "H280"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H287"
+                  "cell": "H292"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H299"
+                  "cell": "H304"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H311"
+                  "cell": "H316"
                 }
               ]
             },
@@ -6512,31 +6779,31 @@
                   "document_id": "D010",
                   "raw": "258.00",
                   "sheet": "Payroll Register",
-                  "cell": "H263"
+                  "cell": "H268"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H275"
+                  "cell": "H280"
                 },
                 {
                   "document_id": "D010",
                   "raw": "387.00",
                   "sheet": "Payroll Register",
-                  "cell": "H287"
+                  "cell": "H292"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H299"
+                  "cell": "H304"
                 },
                 {
                   "document_id": "D010",
                   "raw": "129.00",
                   "sheet": "Payroll Register",
-                  "cell": "H311"
+                  "cell": "H316"
                 }
               ]
             },
@@ -6914,7 +7181,13 @@
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G154"
+                  "cell": "G142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "3,200.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G159"
                 }
               ]
             },
@@ -6923,7 +7196,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           }
         },
@@ -6971,7 +7244,13 @@
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H154"
+                  "cell": "H142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "120.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H159"
                 }
               ]
             },
@@ -6980,7 +7259,7 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 5 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           }
         },
@@ -7028,7 +7307,13 @@
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H154"
+                  "cell": "H142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "120.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H159"
                 }
               ]
             },
@@ -7037,7 +7322,39 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 5 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q2",
+          "period_start": "2025-04-11",
+          "period_end": "2025-06-20",
+          "component": "prevailing_wage_trust",
+          "state": "NJ",
+          "class_code": "5403",
+          "amount": {
+            "status": "stated",
+            "raw": "2,400.00",
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "J153"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-06",
+              "to": "2025-06-06",
+              "source": {
+                "document_id": "D010",
+                "raw": "06/06/2025",
+                "sheet": "Payroll Register",
+                "cell": "A142"
+              }
             }
           }
         },
@@ -7061,43 +7378,43 @@
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G167"
+                  "cell": "G172"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G179"
+                  "cell": "G184"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G191"
+                  "cell": "G196"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G203"
+                  "cell": "G208"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,880.00",
                   "sheet": "Payroll Register",
-                  "cell": "G215"
+                  "cell": "G220"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G227"
+                  "cell": "G232"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G239"
+                  "cell": "G244"
                 }
               ]
             },
@@ -7130,37 +7447,37 @@
                   "document_id": "D010",
                   "raw": "480.00",
                   "sheet": "Payroll Register",
-                  "cell": "H167"
+                  "cell": "H172"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H179"
+                  "cell": "H184"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H191"
+                  "cell": "H196"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H203"
+                  "cell": "H208"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H215"
+                  "cell": "H220"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H239"
+                  "cell": "H244"
                 }
               ]
             },
@@ -7193,37 +7510,37 @@
                   "document_id": "D010",
                   "raw": "480.00",
                   "sheet": "Payroll Register",
-                  "cell": "H167"
+                  "cell": "H172"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H179"
+                  "cell": "H184"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H191"
+                  "cell": "H196"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H203"
+                  "cell": "H208"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H215"
+                  "cell": "H220"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H239"
+                  "cell": "H244"
                 }
               ]
             },
@@ -7256,37 +7573,37 @@
                   "document_id": "D010",
                   "raw": "2,880.00",
                   "sheet": "Payroll Register",
-                  "cell": "G252"
+                  "cell": "G257"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G264"
+                  "cell": "G269"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G276"
+                  "cell": "G281"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G288"
+                  "cell": "G293"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G300"
+                  "cell": "G305"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,200.00",
                   "sheet": "Payroll Register",
-                  "cell": "G312"
+                  "cell": "G317"
                 }
               ]
             },
@@ -7319,25 +7636,25 @@
                   "document_id": "D010",
                   "raw": "240.00",
                   "sheet": "Payroll Register",
-                  "cell": "H276"
+                  "cell": "H281"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H288"
+                  "cell": "H293"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H300"
+                  "cell": "H305"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H312"
+                  "cell": "H317"
                 }
               ]
             },
@@ -7370,25 +7687,25 @@
                   "document_id": "D010",
                   "raw": "240.00",
                   "sheet": "Payroll Register",
-                  "cell": "H276"
+                  "cell": "H281"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H288"
+                  "cell": "H293"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H300"
+                  "cell": "H305"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H312"
+                  "cell": "H317"
                 }
               ]
             },
@@ -7559,7 +7876,13 @@
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H154"
+                  "cell": "H142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "120.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H159"
                 }
               ]
             },
@@ -7568,7 +7891,7 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 5 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           },
           "premium_portion": {
@@ -7608,7 +7931,13 @@
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H154"
+                  "cell": "H142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "120.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H159"
                 }
               ]
             },
@@ -7617,7 +7946,7 @@
               "basis": "inferred",
               "from": "2025-04-25",
               "to": "2025-06-20",
-              "note": "The span of the 5 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           },
           "shown_separately": {
@@ -7662,37 +7991,37 @@
                   "document_id": "D010",
                   "raw": "480.00",
                   "sheet": "Payroll Register",
-                  "cell": "H167"
+                  "cell": "H172"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H179"
+                  "cell": "H184"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H191"
+                  "cell": "H196"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H203"
+                  "cell": "H208"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H215"
+                  "cell": "H220"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H239"
+                  "cell": "H244"
                 }
               ]
             },
@@ -7717,37 +8046,37 @@
                   "document_id": "D010",
                   "raw": "480.00",
                   "sheet": "Payroll Register",
-                  "cell": "H167"
+                  "cell": "H172"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H179"
+                  "cell": "H184"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H191"
+                  "cell": "H196"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H203"
+                  "cell": "H208"
                 },
                 {
                   "document_id": "D010",
                   "raw": "600.00",
                   "sheet": "Payroll Register",
-                  "cell": "H215"
+                  "cell": "H220"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H239"
+                  "cell": "H244"
                 }
               ]
             },
@@ -7801,25 +8130,25 @@
                   "document_id": "D010",
                   "raw": "240.00",
                   "sheet": "Payroll Register",
-                  "cell": "H276"
+                  "cell": "H281"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H288"
+                  "cell": "H293"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H300"
+                  "cell": "H305"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H312"
+                  "cell": "H317"
                 }
               ]
             },
@@ -7844,25 +8173,25 @@
                   "document_id": "D010",
                   "raw": "240.00",
                   "sheet": "Payroll Register",
-                  "cell": "H276"
+                  "cell": "H281"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H288"
+                  "cell": "H293"
                 },
                 {
                   "document_id": "D010",
                   "raw": "120.00",
                   "sheet": "Payroll Register",
-                  "cell": "H300"
+                  "cell": "H305"
                 },
                 {
                   "document_id": "D010",
                   "raw": "360.00",
                   "sheet": "Payroll Register",
-                  "cell": "H312"
+                  "cell": "H317"
                 }
               ]
             },
@@ -8252,7 +8581,13 @@
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G155"
+                  "cell": "G143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "3,400.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G160"
                 }
               ]
             },
@@ -8261,7 +8596,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 7 printed values it is built from"
             }
           }
         },
@@ -8309,7 +8644,13 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H155"
+                  "cell": "H143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "382.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H160"
                 }
               ]
             },
@@ -8318,7 +8659,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 5 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           }
         },
@@ -8366,7 +8707,13 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H155"
+                  "cell": "H143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "382.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H160"
                 }
               ]
             },
@@ -8375,7 +8722,39 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 5 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q2",
+          "period_start": "2025-04-11",
+          "period_end": "2025-06-20",
+          "component": "prevailing_wage_trust",
+          "state": "NJ",
+          "class_code": "5403",
+          "amount": {
+            "status": "stated",
+            "raw": "2,400.00",
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "J154"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-06",
+              "to": "2025-06-06",
+              "source": {
+                "document_id": "D010",
+                "raw": "06/06/2025",
+                "sheet": "Payroll Register",
+                "cell": "A143"
+              }
             }
           }
         },
@@ -8399,43 +8778,43 @@
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G168"
+                  "cell": "G173"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G180"
+                  "cell": "G185"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G192"
+                  "cell": "G197"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G204"
+                  "cell": "G209"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G216"
+                  "cell": "G221"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G228"
+                  "cell": "G233"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G240"
+                  "cell": "G245"
                 }
               ]
             },
@@ -8468,37 +8847,37 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H168"
+                  "cell": "H173"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H180"
+                  "cell": "H185"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H192"
+                  "cell": "H197"
                 },
                 {
                   "document_id": "D010",
                   "raw": "510.00",
                   "sheet": "Payroll Register",
-                  "cell": "H204"
+                  "cell": "H209"
                 },
                 {
                   "document_id": "D010",
                   "raw": "637.50",
                   "sheet": "Payroll Register",
-                  "cell": "H216"
+                  "cell": "H221"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H228"
+                  "cell": "H233"
                 }
               ]
             },
@@ -8531,37 +8910,37 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H168"
+                  "cell": "H173"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H180"
+                  "cell": "H185"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H192"
+                  "cell": "H197"
                 },
                 {
                   "document_id": "D010",
                   "raw": "510.00",
                   "sheet": "Payroll Register",
-                  "cell": "H204"
+                  "cell": "H209"
                 },
                 {
                   "document_id": "D010",
                   "raw": "637.50",
                   "sheet": "Payroll Register",
-                  "cell": "H216"
+                  "cell": "H221"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H228"
+                  "cell": "H233"
                 }
               ]
             },
@@ -8594,37 +8973,37 @@
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G253"
+                  "cell": "G258"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G265"
+                  "cell": "G270"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G277"
+                  "cell": "G282"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,060.00",
                   "sheet": "Payroll Register",
-                  "cell": "G289"
+                  "cell": "G294"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G301"
+                  "cell": "G306"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,400.00",
                   "sheet": "Payroll Register",
-                  "cell": "G313"
+                  "cell": "G318"
                 }
               ]
             },
@@ -8657,31 +9036,31 @@
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H253"
+                  "cell": "H258"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H265"
+                  "cell": "H270"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H277"
+                  "cell": "H282"
                 },
                 {
                   "document_id": "D010",
                   "raw": "127.50",
                   "sheet": "Payroll Register",
-                  "cell": "H289"
+                  "cell": "H294"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H313"
+                  "cell": "H318"
                 }
               ]
             },
@@ -8714,31 +9093,31 @@
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H253"
+                  "cell": "H258"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H265"
+                  "cell": "H270"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H277"
+                  "cell": "H282"
                 },
                 {
                   "document_id": "D010",
                   "raw": "127.50",
                   "sheet": "Payroll Register",
-                  "cell": "H289"
+                  "cell": "H294"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H313"
+                  "cell": "H318"
                 }
               ]
             },
@@ -8921,7 +9300,13 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H155"
+                  "cell": "H143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "382.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H160"
                 }
               ]
             },
@@ -8930,7 +9315,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 5 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           },
           "premium_portion": {
@@ -8970,7 +9355,13 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H155"
+                  "cell": "H143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "382.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H160"
                 }
               ]
             },
@@ -8979,7 +9370,7 @@
               "basis": "inferred",
               "from": "2025-04-11",
               "to": "2025-06-20",
-              "note": "The span of the 5 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           },
           "shown_separately": {
@@ -9024,37 +9415,37 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H168"
+                  "cell": "H173"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H180"
+                  "cell": "H185"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H192"
+                  "cell": "H197"
                 },
                 {
                   "document_id": "D010",
                   "raw": "510.00",
                   "sheet": "Payroll Register",
-                  "cell": "H204"
+                  "cell": "H209"
                 },
                 {
                   "document_id": "D010",
                   "raw": "637.50",
                   "sheet": "Payroll Register",
-                  "cell": "H216"
+                  "cell": "H221"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H228"
+                  "cell": "H233"
                 }
               ]
             },
@@ -9079,37 +9470,37 @@
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H168"
+                  "cell": "H173"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H180"
+                  "cell": "H185"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H192"
+                  "cell": "H197"
                 },
                 {
                   "document_id": "D010",
                   "raw": "510.00",
                   "sheet": "Payroll Register",
-                  "cell": "H204"
+                  "cell": "H209"
                 },
                 {
                   "document_id": "D010",
                   "raw": "637.50",
                   "sheet": "Payroll Register",
-                  "cell": "H216"
+                  "cell": "H221"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H228"
+                  "cell": "H233"
                 }
               ]
             },
@@ -9163,31 +9554,31 @@
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H253"
+                  "cell": "H258"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H265"
+                  "cell": "H270"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H277"
+                  "cell": "H282"
                 },
                 {
                   "document_id": "D010",
                   "raw": "127.50",
                   "sheet": "Payroll Register",
-                  "cell": "H289"
+                  "cell": "H294"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H313"
+                  "cell": "H318"
                 }
               ]
             },
@@ -9212,31 +9603,31 @@
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H253"
+                  "cell": "H258"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H265"
+                  "cell": "H270"
                 },
                 {
                   "document_id": "D010",
                   "raw": "255.00",
                   "sheet": "Payroll Register",
-                  "cell": "H277"
+                  "cell": "H282"
                 },
                 {
                   "document_id": "D010",
                   "raw": "127.50",
                   "sheet": "Payroll Register",
-                  "cell": "H289"
+                  "cell": "H294"
                 },
                 {
                   "document_id": "D010",
                   "raw": "382.50",
                   "sheet": "Payroll Register",
-                  "cell": "H313"
+                  "cell": "H318"
                 }
               ]
             },
@@ -9638,7 +10029,7 @@
                   "document_id": "D010",
                   "raw": "2,496.00",
                   "sheet": "Payroll Register",
-                  "cell": "G156"
+                  "cell": "G161"
                 }
               ]
             },
@@ -9701,7 +10092,7 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H156"
+                  "cell": "H161"
                 }
               ]
             },
@@ -9764,7 +10155,7 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H156"
+                  "cell": "H161"
                 }
               ]
             },
@@ -9797,43 +10188,43 @@
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G169"
+                  "cell": "G174"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,808.00",
                   "sheet": "Payroll Register",
-                  "cell": "G181"
+                  "cell": "G186"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G193"
+                  "cell": "G198"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G205"
+                  "cell": "G210"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,496.00",
                   "sheet": "Payroll Register",
-                  "cell": "G217"
+                  "cell": "G222"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G229"
+                  "cell": "G234"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,808.00",
                   "sheet": "Payroll Register",
-                  "cell": "G241"
+                  "cell": "G246"
                 }
               ]
             },
@@ -9866,37 +10257,37 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H169"
+                  "cell": "H174"
                 },
                 {
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H181"
+                  "cell": "H186"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H193"
+                  "cell": "H198"
                 },
                 {
                   "document_id": "D010",
                   "raw": "468.00",
                   "sheet": "Payroll Register",
-                  "cell": "H205"
+                  "cell": "H210"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H217"
+                  "cell": "H222"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H241"
+                  "cell": "H246"
                 }
               ]
             },
@@ -9929,37 +10320,37 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H169"
+                  "cell": "H174"
                 },
                 {
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H181"
+                  "cell": "H186"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H193"
+                  "cell": "H198"
                 },
                 {
                   "document_id": "D010",
                   "raw": "468.00",
                   "sheet": "Payroll Register",
-                  "cell": "H205"
+                  "cell": "H210"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H217"
+                  "cell": "H222"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H241"
+                  "cell": "H246"
                 }
               ]
             },
@@ -9992,37 +10383,37 @@
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G254"
+                  "cell": "G259"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G266"
+                  "cell": "G271"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G278"
+                  "cell": "G283"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G290"
+                  "cell": "G295"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G302"
+                  "cell": "G307"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,120.00",
                   "sheet": "Payroll Register",
-                  "cell": "G314"
+                  "cell": "G319"
                 }
               ]
             },
@@ -10055,31 +10446,31 @@
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H266"
+                  "cell": "H271"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H278"
+                  "cell": "H283"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H290"
+                  "cell": "H295"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H302"
+                  "cell": "H307"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H314"
+                  "cell": "H319"
                 }
               ]
             },
@@ -10112,31 +10503,31 @@
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H266"
+                  "cell": "H271"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H278"
+                  "cell": "H283"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H290"
+                  "cell": "H295"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H302"
+                  "cell": "H307"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H314"
+                  "cell": "H319"
                 }
               ]
             },
@@ -10337,7 +10728,7 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H156"
+                  "cell": "H161"
                 }
               ]
             },
@@ -10392,7 +10783,7 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H156"
+                  "cell": "H161"
                 }
               ]
             },
@@ -10446,37 +10837,37 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H169"
+                  "cell": "H174"
                 },
                 {
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H181"
+                  "cell": "H186"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H193"
+                  "cell": "H198"
                 },
                 {
                   "document_id": "D010",
                   "raw": "468.00",
                   "sheet": "Payroll Register",
-                  "cell": "H205"
+                  "cell": "H210"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H217"
+                  "cell": "H222"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H241"
+                  "cell": "H246"
                 }
               ]
             },
@@ -10501,37 +10892,37 @@
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H169"
+                  "cell": "H174"
                 },
                 {
                   "document_id": "D010",
                   "raw": "351.00",
                   "sheet": "Payroll Register",
-                  "cell": "H181"
+                  "cell": "H186"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H193"
+                  "cell": "H198"
                 },
                 {
                   "document_id": "D010",
                   "raw": "468.00",
                   "sheet": "Payroll Register",
-                  "cell": "H205"
+                  "cell": "H210"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H217"
+                  "cell": "H222"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H241"
+                  "cell": "H246"
                 }
               ]
             },
@@ -10585,31 +10976,31 @@
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H266"
+                  "cell": "H271"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H278"
+                  "cell": "H283"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H290"
+                  "cell": "H295"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H302"
+                  "cell": "H307"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H314"
+                  "cell": "H319"
                 }
               ]
             },
@@ -10634,31 +11025,31 @@
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H266"
+                  "cell": "H271"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H278"
+                  "cell": "H283"
                 },
                 {
                   "document_id": "D010",
                   "raw": "234.00",
                   "sheet": "Payroll Register",
-                  "cell": "H290"
+                  "cell": "H295"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H302"
+                  "cell": "H307"
                 },
                 {
                   "document_id": "D010",
                   "raw": "117.00",
                   "sheet": "Payroll Register",
-                  "cell": "H314"
+                  "cell": "H319"
                 }
               ]
             },
@@ -11048,7 +11439,7 @@
                   "document_id": "D010",
                   "raw": "2,464.00",
                   "sheet": "Payroll Register",
-                  "cell": "G157"
+                  "cell": "G162"
                 }
               ]
             },
@@ -11099,7 +11490,7 @@
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H157"
+                  "cell": "H162"
                 }
               ]
             },
@@ -11150,7 +11541,7 @@
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H157"
+                  "cell": "H162"
                 }
               ]
             },
@@ -11183,43 +11574,43 @@
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G170"
+                  "cell": "G175"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,772.00",
                   "sheet": "Payroll Register",
-                  "cell": "G182"
+                  "cell": "G187"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G194"
+                  "cell": "G199"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G206"
+                  "cell": "G211"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G218"
+                  "cell": "G223"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G230"
+                  "cell": "G235"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G242"
+                  "cell": "G247"
                 }
               ]
             },
@@ -11252,43 +11643,43 @@
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H170"
+                  "cell": "H175"
                 },
                 {
                   "document_id": "D010",
                   "raw": "577.50",
                   "sheet": "Payroll Register",
-                  "cell": "H182"
+                  "cell": "H187"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H194"
+                  "cell": "H199"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H206"
+                  "cell": "H211"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H218"
+                  "cell": "H223"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H230"
+                  "cell": "H235"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H242"
+                  "cell": "H247"
                 }
               ]
             },
@@ -11321,43 +11712,43 @@
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H170"
+                  "cell": "H175"
                 },
                 {
                   "document_id": "D010",
                   "raw": "577.50",
                   "sheet": "Payroll Register",
-                  "cell": "H182"
+                  "cell": "H187"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H194"
+                  "cell": "H199"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H206"
+                  "cell": "H211"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H218"
+                  "cell": "H223"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H230"
+                  "cell": "H235"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H242"
+                  "cell": "H247"
                 }
               ]
             },
@@ -11390,37 +11781,37 @@
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G255"
+                  "cell": "G260"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G267"
+                  "cell": "G272"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,464.00",
                   "sheet": "Payroll Register",
-                  "cell": "G279"
+                  "cell": "G284"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G291"
+                  "cell": "G296"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G303"
+                  "cell": "G308"
                 },
                 {
                   "document_id": "D010",
                   "raw": "3,080.00",
                   "sheet": "Payroll Register",
-                  "cell": "G315"
+                  "cell": "G320"
                 }
               ]
             },
@@ -11453,37 +11844,37 @@
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H255"
+                  "cell": "H260"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H267"
+                  "cell": "H272"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H279"
+                  "cell": "H284"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H291"
+                  "cell": "H296"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H303"
+                  "cell": "H308"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H315"
+                  "cell": "H320"
                 }
               ]
             },
@@ -11516,37 +11907,37 @@
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H255"
+                  "cell": "H260"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H267"
+                  "cell": "H272"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H279"
+                  "cell": "H284"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H291"
+                  "cell": "H296"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H303"
+                  "cell": "H308"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H315"
+                  "cell": "H320"
                 }
               ]
             },
@@ -11723,7 +12114,7 @@
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H157"
+                  "cell": "H162"
                 }
               ]
             },
@@ -11766,7 +12157,7 @@
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H157"
+                  "cell": "H162"
                 }
               ]
             },
@@ -11820,43 +12211,43 @@
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H170"
+                  "cell": "H175"
                 },
                 {
                   "document_id": "D010",
                   "raw": "577.50",
                   "sheet": "Payroll Register",
-                  "cell": "H182"
+                  "cell": "H187"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H194"
+                  "cell": "H199"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H206"
+                  "cell": "H211"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H218"
+                  "cell": "H223"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H230"
+                  "cell": "H235"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H242"
+                  "cell": "H247"
                 }
               ]
             },
@@ -11881,43 +12272,43 @@
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H170"
+                  "cell": "H175"
                 },
                 {
                   "document_id": "D010",
                   "raw": "577.50",
                   "sheet": "Payroll Register",
-                  "cell": "H182"
+                  "cell": "H187"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H194"
+                  "cell": "H199"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H206"
+                  "cell": "H211"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H218"
+                  "cell": "H223"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H230"
+                  "cell": "H235"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H242"
+                  "cell": "H247"
                 }
               ]
             },
@@ -11971,37 +12362,37 @@
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H255"
+                  "cell": "H260"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H267"
+                  "cell": "H272"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H279"
+                  "cell": "H284"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H291"
+                  "cell": "H296"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H303"
+                  "cell": "H308"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H315"
+                  "cell": "H320"
                 }
               ]
             },
@@ -12026,37 +12417,37 @@
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H255"
+                  "cell": "H260"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H267"
+                  "cell": "H272"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H279"
+                  "cell": "H284"
                 },
                 {
                   "document_id": "D010",
                   "raw": "231.00",
                   "sheet": "Payroll Register",
-                  "cell": "H291"
+                  "cell": "H296"
                 },
                 {
                   "document_id": "D010",
                   "raw": "346.50",
                   "sheet": "Payroll Register",
-                  "cell": "H303"
+                  "cell": "H308"
                 },
                 {
                   "document_id": "D010",
                   "raw": "115.50",
                   "sheet": "Payroll Register",
-                  "cell": "H315"
+                  "cell": "H320"
                 }
               ]
             },
@@ -12458,7 +12849,7 @@
                   "document_id": "D010",
                   "raw": "2,664.00",
                   "sheet": "Payroll Register",
-                  "cell": "G158"
+                  "cell": "G163"
                 }
               ]
             },
@@ -12515,7 +12906,7 @@
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H158"
+                  "cell": "H163"
                 }
               ]
             },
@@ -12572,7 +12963,7 @@
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H158"
+                  "cell": "H163"
                 }
               ]
             },
@@ -12605,43 +12996,43 @@
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G171"
+                  "cell": "G176"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,664.00",
                   "sheet": "Payroll Register",
-                  "cell": "G183"
+                  "cell": "G188"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G195"
+                  "cell": "G200"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G207"
+                  "cell": "G212"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G219"
+                  "cell": "G224"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G231"
+                  "cell": "G236"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G243"
+                  "cell": "G248"
                 }
               ]
             },
@@ -12674,37 +13065,37 @@
                   "document_id": "D010",
                   "raw": "333.00",
                   "sheet": "Payroll Register",
-                  "cell": "H171"
+                  "cell": "H176"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H183"
+                  "cell": "H188"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H195"
+                  "cell": "H200"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H207"
+                  "cell": "H212"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H219"
+                  "cell": "H224"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H231"
+                  "cell": "H236"
                 }
               ]
             },
@@ -12737,37 +13128,37 @@
                   "document_id": "D010",
                   "raw": "333.00",
                   "sheet": "Payroll Register",
-                  "cell": "H171"
+                  "cell": "H176"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H183"
+                  "cell": "H188"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H195"
+                  "cell": "H200"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H207"
+                  "cell": "H212"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H219"
+                  "cell": "H224"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H231"
+                  "cell": "H236"
                 }
               ]
             },
@@ -12800,37 +13191,37 @@
                   "document_id": "D010",
                   "raw": "2,664.00",
                   "sheet": "Payroll Register",
-                  "cell": "G256"
+                  "cell": "G261"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G268"
+                  "cell": "G273"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G280"
+                  "cell": "G285"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G292"
+                  "cell": "G297"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G304"
+                  "cell": "G309"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,960.00",
                   "sheet": "Payroll Register",
-                  "cell": "G316"
+                  "cell": "G321"
                 }
               ]
             },
@@ -12863,19 +13254,19 @@
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H280"
+                  "cell": "H285"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H304"
+                  "cell": "H309"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H316"
+                  "cell": "H321"
                 }
               ]
             },
@@ -12908,19 +13299,19 @@
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H280"
+                  "cell": "H285"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H304"
+                  "cell": "H309"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H316"
+                  "cell": "H321"
                 }
               ]
             },
@@ -13115,7 +13506,7 @@
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H158"
+                  "cell": "H163"
                 }
               ]
             },
@@ -13164,7 +13555,7 @@
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H158"
+                  "cell": "H163"
                 }
               ]
             },
@@ -13218,37 +13609,37 @@
                   "document_id": "D010",
                   "raw": "333.00",
                   "sheet": "Payroll Register",
-                  "cell": "H171"
+                  "cell": "H176"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H183"
+                  "cell": "H188"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H195"
+                  "cell": "H200"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H207"
+                  "cell": "H212"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H219"
+                  "cell": "H224"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H231"
+                  "cell": "H236"
                 }
               ]
             },
@@ -13273,37 +13664,37 @@
                   "document_id": "D010",
                   "raw": "333.00",
                   "sheet": "Payroll Register",
-                  "cell": "H171"
+                  "cell": "H176"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H183"
+                  "cell": "H188"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H195"
+                  "cell": "H200"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H207"
+                  "cell": "H212"
                 },
                 {
                   "document_id": "D010",
                   "raw": "555.00",
                   "sheet": "Payroll Register",
-                  "cell": "H219"
+                  "cell": "H224"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H231"
+                  "cell": "H236"
                 }
               ]
             },
@@ -13357,19 +13748,19 @@
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H280"
+                  "cell": "H285"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H304"
+                  "cell": "H309"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H316"
+                  "cell": "H321"
                 }
               ]
             },
@@ -13394,19 +13785,19 @@
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H280"
+                  "cell": "H285"
                 },
                 {
                   "document_id": "D010",
                   "raw": "222.00",
                   "sheet": "Payroll Register",
-                  "cell": "H304"
+                  "cell": "H309"
                 },
                 {
                   "document_id": "D010",
                   "raw": "111.00",
                   "sheet": "Payroll Register",
-                  "cell": "H316"
+                  "cell": "H321"
                 }
               ]
             },
@@ -13682,7 +14073,7 @@
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G159"
+                  "cell": "G164"
                 }
               ]
             },
@@ -13715,43 +14106,43 @@
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G172"
+                  "cell": "G177"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G184"
+                  "cell": "G189"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G196"
+                  "cell": "G201"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G208"
+                  "cell": "G213"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G220"
+                  "cell": "G225"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G232"
+                  "cell": "G237"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G244"
+                  "cell": "G249"
                 }
               ]
             },
@@ -13784,37 +14175,37 @@
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G257"
+                  "cell": "G262"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G269"
+                  "cell": "G274"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G281"
+                  "cell": "G286"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G293"
+                  "cell": "G298"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G305"
+                  "cell": "G310"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G317"
+                  "cell": "G322"
                 }
               ]
             },
@@ -14067,7 +14458,7 @@
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G160"
+                  "cell": "G165"
                 }
               ]
             },
@@ -14100,43 +14491,43 @@
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G173"
+                  "cell": "G178"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G185"
+                  "cell": "G190"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G197"
+                  "cell": "G202"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G209"
+                  "cell": "G214"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G221"
+                  "cell": "G226"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G233"
+                  "cell": "G238"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G245"
+                  "cell": "G250"
                 }
               ]
             },
@@ -14169,37 +14560,37 @@
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G258"
+                  "cell": "G263"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G270"
+                  "cell": "G275"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G282"
+                  "cell": "G287"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G294"
+                  "cell": "G299"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G306"
+                  "cell": "G311"
                 },
                 {
                   "document_id": "D010",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G318"
+                  "cell": "G323"
                 }
               ]
             },
@@ -14452,7 +14843,7 @@
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G161"
+                  "cell": "G166"
                 }
               ]
             },
@@ -14485,43 +14876,43 @@
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G174"
+                  "cell": "G179"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G186"
+                  "cell": "G191"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G198"
+                  "cell": "G203"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G210"
+                  "cell": "G215"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G222"
+                  "cell": "G227"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G234"
+                  "cell": "G239"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G246"
+                  "cell": "G251"
                 }
               ]
             },
@@ -14554,37 +14945,37 @@
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G259"
+                  "cell": "G264"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G271"
+                  "cell": "G276"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G283"
+                  "cell": "G288"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G295"
+                  "cell": "G300"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G307"
+                  "cell": "G312"
                 },
                 {
                   "document_id": "D010",
                   "raw": "5,384.62",
                   "sheet": "Payroll Register",
-                  "cell": "G319"
+                  "cell": "G324"
                 }
               ]
             },

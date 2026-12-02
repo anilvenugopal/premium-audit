@@ -443,3 +443,25 @@ Result change:
 | New finding | | F8-SEVERANCE-RELEASE_PAYMENT, payroll down 48,000, premium effect -69.88 |
 
 The final premium rises by 73.39. The kept payroll (6,400 of accrued vacation and 44,000 of stock) raises the audited payroll, and the removed severance does not change it. The deposit and the other findings keep their meaning. The classification findings F3 and the planted tests are unchanged.
+
+### 2026-12-02, work package 6, case W11
+
+Cases rebuilt: all 23, for a change in how the answer key applies pay components. W11 is the only case whose payload, result and documents change. The other 22 expected payloads and results, and W13 and W18 as already committed, are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0011`). All 661 tests pass. The quality check (the one warning is an OCR note on the first page of the 941 bundle, which was there before), the payload against document check, and the schema, cross-case and matching checks pass for W11.
+
+Facts planted in W11:
+
+- Five pier carpenters (the foreman and four carpenters, the same workers the case already holds under F10) received a prevailing wage fringe of 2,400 each, paid to a benefit trust on 6 June 2025. The register shows it on its own line with the memo "Prevailing wage fringe paid to benefit trust".
+- A new document, the certified payroll for job 25-021 (the ferry slip pier repair), lists the same five amounts, with hours, wage rate and fringe rate. It is added at the end of the document plan, so no existing document number moves.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 59,903.95 | 59,903.95 |
+| Outcome | complete_auditor_review | complete_auditor_review |
+| New finding | | F8-PREVAILING_WAGE_TRUST, payroll down 12,000, premium effect -1,017.50 |
+| F10 held federal exposure | 41,580.00, 43,741.00, 31,906.00, 34,144.00, 27,106.50 | the same |
+
+The final premium does not move, as in W13, because the audit removes the fringe from payroll again. The held federal exposure does not include the fringe either.
+
+Code change: the answer key now applies the pay component rule inside the worker's payroll, before the officer limits and the federal share, instead of on the class totals afterwards. The result is the same for W13 and W18, and it makes the held federal exposure agree with the rated exposure.

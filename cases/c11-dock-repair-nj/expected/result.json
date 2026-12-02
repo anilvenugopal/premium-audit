@@ -391,6 +391,75 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F8-PREVAILING_WAGE_TRUST",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "NJ",
+      "class_code": "5403",
+      "exposure_change": -12000.0,
+      "premium_change": -1017.5,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "NJ",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[100].pay_components[6].amount",
+          "raw": "2,400.00",
+          "value": 2400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J150"
+          }
+        },
+        {
+          "field": "workers[101].pay_components[6].amount",
+          "raw": "2,400.00",
+          "value": 2400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J151"
+          }
+        },
+        {
+          "field": "workers[102].pay_components[6].amount",
+          "raw": "2,400.00",
+          "value": 2400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J152"
+          }
+        },
+        {
+          "field": "workers[103].pay_components[6].amount",
+          "raw": "2,400.00",
+          "value": 2400.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J153"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F10-FED-100",
       "finding_id": "F10",
       "status": "indeterminate",
@@ -1008,9 +1077,17 @@
         {
           "order": 2,
           "kind": "finding",
+          "ref": "F8-PREVAILING_WAGE_TRUST",
+          "description": "Payroll rule, pay components",
+          "amount": -1017.49,
+          "running_total": 53681.06
+        },
+        {
+          "order": 3,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 5205.4,
+          "amount": 6222.89,
           "running_total": 59903.95
         }
       ],
@@ -1062,8 +1139,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 226416.0,
-        "amount_b": 226416.0,
+        "amount_a": 238416.0,
+        "amount_b": 238416.0,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -1073,9 +1150,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 219623.47,
-        "amount_b": 226416.0,
-        "difference": -6792.53,
+        "amount_a": 231263.47,
+        "amount_b": 238416.0,
+        "difference": -7152.53,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -1386,6 +1463,31 @@
         ]
       },
       {
+        "instance_id": "F8-PREVAILING_WAGE_TRUST",
+        "fields": [
+          {
+            "field": "workers[100].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[102].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[103].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F10-FED-100",
         "fields": [
           {
@@ -1491,7 +1593,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 108,
+          "values": 113,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1541,13 +1643,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 151,
+        "used": 156,
         "out_of_period": 0,
         "split": 0,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 151 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 156 facts used, 0 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1709,7 +1811,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 108,
+          "values": 113,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1836,12 +1938,49 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "PAYROLL-COMPONENT-TREATMENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 113,
+          "from": "2025-01-03",
+          "to": "2025-12-19",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "prevailing_wage_trust_included",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 5,
+        "excluded": "12000.00",
+        "added": "0.00",
+        "kept": "0.00",
+        "held": 0
+      },
+      "explanation": "Pay components: 12000.00 excluded from payroll, 0.00 added, 0.00 kept, 0 held for review"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 108,
+          "values": 113,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1874,7 +2013,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 108,
+          "values": 113,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1940,9 +2079,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "components": 0
+        "findings": 1,
+        "components": 1
       },
-      "explanation": "F8: 0 pay components changed payroll"
+      "explanation": "F8: 1 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -2216,7 +2356,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 108,
+          "values": 113,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -2437,7 +2577,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 108,
+          "values": 113,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -2494,10 +2634,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 2,
+        "steps": 3,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 2 steps, residual 0.0"
+      "explanation": "Reconciliation in 3 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2623,7 +2763,7 @@
       "to": "2025-12-31"
     },
     "counts": {
-      "used": 151,
+      "used": 156,
       "out_of_period": 0,
       "split": 0,
       "unknown_period": 0,

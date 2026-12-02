@@ -6,7 +6,7 @@ from decimal import Decimal as D
 import pytest
 from harness import *
 RULE = 'F8-COMPONENT'
-ADJ = lambda comp, det, change, **k: {'component': comp, 'detail': det, 'state': 'GA', 'class_code': '5551', 'amount': D('1000.00'), 'change': D(change), 'person': '1', **k}
+ADJ = lambda comp, det, change, **k: {'component': comp, 'detail': det, 'state': 'GA', 'class_code': '5551', 'amount': D('1000.00'), 'change': D(change), 'by_class': {('GA', '5551'): D(change)}, 'person': '1', **k}
 
 
 def test_normal():
