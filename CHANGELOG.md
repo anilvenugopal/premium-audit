@@ -321,7 +321,7 @@ Gaps and dataset needs found while building:
 
 Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips. The results now name rule set `RS-R2-0008`. The slow document and quality checks were not rerun, because no document or label changed.
 
-Fourteen rules, each with a record, a function in `tools/builder/rules_process.py` and unit tests. All 631 tests pass.
+Fourteen rules, each with a record, a function in `tools/builder/rules_process.py` and unit tests. All 614 tests pass.
 
 | Rule | My reading of it |
 | --- | --- |
