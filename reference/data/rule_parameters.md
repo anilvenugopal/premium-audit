@@ -40,10 +40,11 @@ Rules that declare it as a parameter table:
 - F7-LIMIT, reading rule_id, value
 - F8-OT, reading rule_id, value
 - F8-TIPS, reading rule_id, value
+- OFFICER-EDGE-CASES, reading rule_id, value
 - OUT-DECISION, reading rule_id, value
 - PS-GL-CLASS, reading rule_id, value
 
-Code that names it: tools/builder/evaluate.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_payroll.py.
 
 ## What it holds now
 

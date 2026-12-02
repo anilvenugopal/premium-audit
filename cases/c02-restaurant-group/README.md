@@ -285,6 +285,28 @@ A server's reported tips for a quarter, added from each register cell. Tennessee
 }
 ```
 
+## The quality check
+
+tools/quality_check.py checked 18 files and 5653 labelled values.
+
+| Check | What it confirms | Errors | Warnings |
+| --- | --- | --- | --- |
+| files | Every file opens, and files and labels match | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 1 |
+| schemas | Payload and result validate | 0 | 0 |
+| provenance | Every value is traced | 0 | 0 |
+| parties | Every printed party fact is in the master | 0 | 0 |
+| dates | No printed date after the audit | 0 | 0 |
+| wording | No forbidden wording | 0 | 0 |
+| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2099 of 2101 confirmed (2056 exactly, 35 by OCR of the page, 8 by OCR of the value's region) | 0 | 2 |
+
+The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
+
+- D024 p1 class_rows[0].payroll: OCR reads '7¥Z,.00C', label says '982,000'
+- D007 page 7: OCR does not find '20,078.00'
+- D009 page 19: OCR does not find '24,584.00'
+
 ## The expected files
 
 | File | Holds |

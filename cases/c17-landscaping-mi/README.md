@@ -195,6 +195,28 @@ The held finding for the cash payments, with the checks made before raising it:
 }
 ```
 
+## The quality check
+
+tools/quality_check.py checked 11 files and 1672 labelled values.
+
+| Check | What it confirms | Errors | Warnings |
+| --- | --- | --- | --- |
+| files | Every file opens, and files and labels match | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 2 |
+| schemas | Payload and result validate | 0 | 0 |
+| provenance | Every value is traced | 0 | 0 |
+| parties | Every printed party fact is in the master | 0 | 0 |
+| dates | No printed date after the audit | 0 | 0 |
+| wording | No forbidden wording | 0 | 0 |
+| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 639 of 640 confirmed (610 exactly, 21 by OCR of the page, 5 by OCR of the value's region) | 0 | 1 |
+
+The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
+
+- D002 p1 line_1: OCR reads 'ix', label says '13'
+- D003 p4 line_1: OCR reads 'ix', label says '13'
+- D016: handwriting reads 'wis H. &sC', payload says 'Luis H. 850'
+
 ## The expected files
 
 | File | Holds |

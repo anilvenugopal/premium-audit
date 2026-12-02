@@ -9,7 +9,7 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [audit_type_rules](audit_type_rules.md) | 3 | One row per state and effective period | none yet |
 | [cancellation_rules](cancellation_rules.md) | 8 | One row per state, reason and effective period | none yet |
 | [carrier_rating_values](carrier_rating_values.md) | 250 | One row per carrier, state, item and effective period | PS-EXPENSE-CONSTANT, PS-GL-MINIMUM, PS-MANUAL, PS-MINIMUM, PS-STOP-GAP |
-| [class_codes](class_codes.md) | 73 | One row per state, class code and effective period | none yet |
+| [class_codes](class_codes.md) | 73 | One row per state, class code and effective period | NY-PAYROLL-LIMITATION, OVERTIME-EXCLUSION |
 | [classification_correction](classification_correction.md) | 9 | One row per state, direction, window and condition | none yet |
 | [classification_rules](classification_rules.md) | 2 | One row per state, rule and effective period | none yet |
 | [code_crosswalk](code_crosswalk.md) | 9 | One row per pair | none yet |
@@ -17,7 +17,7 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [date_rules](date_rules.md) | 2 | One row per rule and effective period | DATE-CHECK |
 | [deductible_ler](deductible_ler.md) | 1638 | One row per state, deductible, hazard group and effective period | none yet |
 | [el_increased_limits](el_increased_limits.md) | 90 | One row per state, limits and effective period | none yet |
-| [expense_allowance](expense_allowance.md) | 14 | One row per state and effective period | none yet |
+| [expense_allowance](expense_allowance.md) | 14 | One row per state and effective period | EXPENSE-ALLOWANCE |
 | [expense_constant_rules](expense_constant_rules.md) | 6 | One row per rule and effective period | none yet |
 | [gl_basis_definitions](gl_basis_definitions.md) | 7 | One row per basis and item | none yet |
 | [gl_carrier_rules](gl_carrier_rules.md) | 16 | One row per carrier and rule | none yet |
@@ -28,19 +28,19 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [jurisdictions](jurisdictions.md) | 51 | One row per state | PS-TERRORISM |
 | [loss_costs](loss_costs.md) | 154 | One row per state, class code and effective period | PS-MANUAL |
 | [noncompliance](noncompliance.md) | 10 | One row per state and effective period | PS-NONCOMPLIANCE |
-| [ny_payroll_limitation](ny_payroll_limitation.md) | 3 | One row per state and effective period | none yet |
-| [officer_limits](officer_limits.md) | 90 | One row per state, owner type and effective period | F7-EXCL, F7-LIMIT |
-| [overtime_rules](overtime_rules.md) | 6 | One row per state, rule and effective period | none yet |
-| [payroll_rules](payroll_rules.md) | 201 | One row per state, rule and effective period | F8-OT, F8-TIPS |
+| [ny_payroll_limitation](ny_payroll_limitation.md) | 3 | One row per state and effective period | NY-PAYROLL-LIMITATION |
+| [officer_limits](officer_limits.md) | 90 | One row per state, owner type and effective period | F7-EXCL, F7-LIMIT, OFFICER-EDGE-CASES |
+| [overtime_rules](overtime_rules.md) | 6 | One row per state, rule and effective period | OVERTIME-EXCLUSION |
+| [payroll_rules](payroll_rules.md) | 219 | One row per state, rule and effective period | F8-OT, F8-TIPS, PAYROLL-COMPONENT-TREATMENT |
 | [premium_algorithm](premium_algorithm.md) | 207 | One row per state, step and effective period | none yet |
 | [premium_credits](premium_credits.md) | 3 | One row per state, credit type and effective period | none yet |
 | [premium_discount](premium_discount.md) | 376 | One row per carrier, state, table type, band and effective period | PS-DISCOUNT |
 | [retro_tax_multipliers](retro_tax_multipliers.md) | 6 | One row per state and effective period | none yet |
-| [rule_parameters](rule_parameters.md) | 8 | One row per rule parameter and effective period | F1, F12, F2-MONTH, F7-LIMIT, F8-OT, F8-TIPS, OUT-DECISION, PS-GL-CLASS |
-| [state_misc_values](state_misc_values.md) | 114 | One row per state, item and effective period | PS-TERRORISM |
+| [rule_parameters](rule_parameters.md) | 8 | One row per rule parameter and effective period | F1, F12, F2-MONTH, F7-LIMIT, F8-OT, F8-TIPS, OFFICER-EDGE-CASES, OUT-DECISION, PS-GL-CLASS |
+| [state_misc_values](state_misc_values.md) | 114 | One row per state, item and effective period | NON-PAYROLL-BASIS, PS-TERRORISM |
 | [statistical_codes](statistical_codes.md) | 14 | One row per code and scope | none yet |
 | [statistical_reporting](statistical_reporting.md) | 5 | One row per report and effective period | none yet |
 | [subcontractor_minimums](subcontractor_minimums.md) | 3 | One row per state, type and effective period | F5 |
-| [telecommuter_rules](telecommuter_rules.md) | 5 | One row per state, rule and effective period | none yet |
+| [telecommuter_rules](telecommuter_rules.md) | 7 | One row per state, rule and effective period | TELECOMMUTER-8871 |
 | [uslh_percentages](uslh_percentages.md) | 6 | One row per state, plan and effective period | none yet |
 | [waiver_of_subrogation](waiver_of_subrogation.md) | 4 | One row per carrier, state, type and effective period | none yet |

@@ -271,6 +271,26 @@ A server's tips for a quarter, added from the register cells. Pennsylvania count
 }
 ```
 
+## The quality check
+
+tools/quality_check.py checked 13 files and 5780 labelled values.
+
+| Check | What it confirms | Errors | Warnings |
+| --- | --- | --- | --- |
+| files | Every file opens, and files and labels match | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 1 |
+| schemas | Payload and result validate | 0 | 0 |
+| provenance | Every value is traced | 0 | 0 |
+| parties | Every printed party fact is in the master | 0 | 0 |
+| dates | No printed date after the audit | 0 | 0 |
+| wording | No forbidden wording | 0 | 0 |
+| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2047 of 2047 confirmed (1975 exactly, 67 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+
+The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
+
+- D011 p20 total_gross_wages: OCR reads 'CER UST', label says '211,777.41'
+
 ## The expected files
 
 | File | Holds |

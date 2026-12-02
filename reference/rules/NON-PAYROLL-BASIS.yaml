@@ -1,0 +1,136 @@
+# Rule record NON-PAYROLL-BASIS. Every field is explained in the comment above it, and in reference/rules/README.md.
+# The record says what the rule is, where it comes from, when it applies and which tables it reads.
+# The function named in the field "function" holds the calculation. The tables in reference/data hold the numbers.
+
+# The rule's stable name. It is never reused. The function in evaluate.py is bound to it with @rule("<id>").
+id: NON-PAYROLL-BASIS
+
+# The rule in a few plain words.
+title: Payroll set by a count of vehicles, volunteers or athlete weeks
+
+# The stage the rule runs in. The engine runs the stages in this order: date_check, check, classification,
+# exposure_adjustment, finding, premium_step, outcome, collectability.
+kind: exposure_adjustment
+
+# The line of business the rule applies to: WC for workers compensation, GL for general liability, or both.
+line: WC
+
+# The function that runs this rule, as <file>::<name>. It is the only code that implements the rule.
+# tools/rule_catalogue_check.py checks that the function exists and is bound to this id.
+function: tools/builder/rules_payroll.py::non_payroll_basis
+
+# Where the rule has force: the states it covers (all, or a list) and the rating bureau whose manual it follows.
+jurisdiction:
+  states: all
+  bureau: NCCI
+
+# The kind of authority the rule rests on. When two rules apply to the same facts, statute outranks bureau_rule, which
+# outranks carrier_filing, which outranks carrier_guideline.
+layer: bureau_rule
+
+# The ids of rules whose output this rule reads. The engine runs them first. The list must not form a cycle.
+depends_on: []
+
+# The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
+# findings in every result in one documented order.
+sequence: 50
+
+# What the rule does, written for an auditor.
+explanation: Gives the payroll the state sets for each vehicle (class 7370), volunteer or athlete week, from the table of state values. An athlete week counts at the state weekly maximum, or at the weekly pay when that is lower. A passenger seat or a per capita basis has no amount loaded, so it goes to an auditor.
+
+# The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
+explanation_template: 'Non-payroll bases: {added} of payroll set'
+
+# The role accountable for the rule: premium audit, actuarial or compliance.
+owner: premium audit
+
+# Where the record is in its life: draft (written, authority not yet confirmed), in_review, approved (a second person
+# reviewed it), published (in a rule set) or retired.
+status: draft
+
+# One entry for each version of the rule's method. The engine picks the version whose dates contain the selection date.
+versions:
+    # MAJOR.MINOR. MAJOR changes when the method or the outputs change. MINOR changes for a correction that changes no
+    # result.
+  - version: '1.0'
+    # First date the version applies, inclusive.
+    effective_from: '2024-01-01'
+    # Date the version stops applying, exclusive. Null means it is still in force.
+    effective_to: null
+    # Which date of the audit selects the version: policy_effective_date, exposure_date, audit_completed_date,
+    # notice_date or transaction_date.
+    effective_basis: policy_effective_date
+    # The kind of calculation, from the list in the specification. The value custom means a bound function holds a
+    # calculation no operator expresses.
+    operator: rate
+    # The facts the rule reads, as paths in payload 0.4 with [*] for every item of a list. The engine uses them to
+    # report in the trace how many values the rule had and from where. A name is the key the function reads the value
+    # by. name (optional): the key the function reads. path: where the fact is in payload 0.4. type: the kind of value.
+    # required: whether the rule needs it. accepted_validity: the date kinds the rule accepts. min_confidence: the least
+    # extraction confidence. when_missing: hold, skip, use_default or request_records.
+    inputs:
+    - name: units
+      path: exposure_units[*].count
+      type: object
+      required: true
+      accepted_validity:
+      - period
+      - as_of
+      min_confidence: null
+      when_missing: skip
+    # The reference tables the rule may read, with the key columns it searches by and the value columns it takes. The
+    # engine refuses a read of any other table. table: the reference table. key: the columns the rule searches by.
+    # columns: the columns it takes values from.
+    parameters:
+    - table: state_misc_values
+      key:
+      - state
+      - item
+      columns:
+      - value
+    # What the rule writes into the result: findings, premium steps, data quality issues, records requests or flags.
+    # kind: finding, premium_step, exposure_change, data_quality_issue, records_request or flag. id: the id of what it
+    # writes.
+    outputs:
+    - kind: exposure_change
+      id: payroll_adjustment
+    # For a rule that produces money: the step, the mode and the stage at which amounts are rounded.
+    rounding:
+      step: '0.01'
+      mode: half_up
+      stage: per_class
+    # The legal or manual basis of the rule. Each entry names its source, the section cited, the edition, the date it
+    # was retrieved, a hash of the cited text (null until retrieved) and the licence. source, citation, edition,
+    # retrieved_on, text_hash and licence (public or licensed_reference_only).
+    authority:
+    - source: NCCI Basic Manual
+      citation: Rule 2-B and state miscellaneous values, non-payroll bases
+      edition: As described in the release 2 specification and the research report of 29 November 2026
+      retrieved_on: '2026-12-02'
+      text_hash: null
+      licence: licensed_reference_only
+    - source: Premium audit primer for workers' compensation and general liability
+      citation: Section 2.2, payroll rules by state
+      edition: Claude Docs, 14 November 2026
+      retrieved_on: '2026-11-30'
+      text_hash: sha256:ab79df78a220b18df197e031b83ce8efa5715e22974d856535373968afc61bd5
+      licence: public
+    # The unit tests of this version, as <file>::<test name>. The checker requires each one to exist.
+    tests:
+    - tests/rules/test_NON-PAYROLL-BASIS.py::normal
+    - tests/rules/test_NON-PAYROLL-BASIS.py::athlete_week_capped_by_pay
+    - tests/rules/test_NON-PAYROLL-BASIS.py::seat_has_no_amount_loaded
+    - tests/rules/test_NON-PAYROLL-BASIS.py::state_without_row_goes_to_review
+    - tests/rules/test_NON-PAYROLL-BASIS.py::amount_comes_from_the_table
+    - tests/rules/test_NON-PAYROLL-BASIS.py::version_boundary
+    - tests/rules/test_NON-PAYROLL-BASIS.py::nothing_to_do
+
+# Every change to the record, with who made it, who approved it and why.
+# date, change, author, approver, reason and ticket.
+history:
+- date: '2026-12-02'
+  change: Record written for the rule added in release 2 work package 5, batch A
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null

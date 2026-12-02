@@ -39,9 +39,12 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 ## Who reads it
 
-No rule record declares this table yet.
+Rules that declare it as a parameter table:
 
-Code that names it: tools/builder/documents.py, tools/builder/evaluate.py.
+- NY-PAYROLL-LIMITATION, reading class_code, industry_group, state
+- OVERTIME-EXCLUSION, reading class_code, federal_flag, state
+
+Code that names it: tools/builder/documents.py, tools/builder/evaluate.py, tools/builder/rules_payroll.py.
 
 ## What it holds now
 

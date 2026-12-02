@@ -33,7 +33,7 @@ Each file in code_lists holds the allowed values of one coded column, with a des
 | match_type | 2 | Whether two class codes correspond exactly or only in part. |
 | noncompliance_method | 3 | How the audit noncompliance charge is set: a multiple of premium, a multiple of payroll, or the cost of the audit. |
 | owner_type | 4 | The kind of owner whose payroll an officer limit applies to. |
-| payroll_rule | 27 | The payroll rules held in payroll_rules: overtime, tips, service charges, deferrals, and whether each pay component counts. |
+| payroll_rule | 30 | The payroll rules held in payroll_rules: overtime, tips, service charges, deferrals, and whether each pay component counts. |
 | premium_basis | 2 | What the premium of a workers compensation class is measured on. |
 | pricing_type | 4 | What the bureau publishes for a class: a loss cost, a pure premium or a rate. |
 | products_rating | 2 | Whether products and completed operations are rated within the class or separately. |

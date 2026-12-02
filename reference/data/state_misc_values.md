@@ -34,9 +34,10 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 Rules that declare it as a parameter table:
 
+- NON-PAYROLL-BASIS, reading item, state, value
 - PS-TERRORISM, reading item, state, value
 
-Code that names it: reference/loader.py, tools/builder/evaluate.py.
+Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builder/rules_payroll.py.
 
 ## What it holds now
 

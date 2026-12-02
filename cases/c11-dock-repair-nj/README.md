@@ -225,6 +225,26 @@ A held federal exposure finding, for one carpenter:
 }
 ```
 
+## The quality check
+
+tools/quality_check.py checked 10 files and 2259 labelled values.
+
+| Check | What it confirms | Errors | Warnings |
+| --- | --- | --- | --- |
+| files | Every file opens, and files and labels match | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 1 |
+| schemas | Payload and result validate | 0 | 0 |
+| provenance | Every value is traced | 0 | 0 |
+| parties | Every printed party fact is in the master | 0 | 0 |
+| dates | No printed date after the audit | 0 | 0 |
+| wording | No forbidden wording | 0 | 0 |
+| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1074 of 1074 confirmed (1054 exactly, 16 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+
+The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
+
+- D002 p1 line_1: OCR reads 'Be', label says '11'
+
 ## The expected files
 
 | File | Holds |

@@ -212,3 +212,34 @@ Companion files:
 - The table schemas gained a `minimum_premium` column for `el_increased_limits`.
 - `tools/table_docs.py` writes all of these, and the pack build now runs it, because the build removes the folders the companion files sit in. `tools/rule_catalogue_check.py` reports a missing or out of date companion.
 - Published rule set `RS-R2-0004`.
+
+### 2026-12-02, work package 5, batch A: rules for what counts as payroll
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips and writes nothing. The results now name rule set `RS-R2-0005`. The slow document and quality checks were not rerun for this batch, because no document or label changed. They run again at the end of work package 5.
+
+Seven rules, each with a record in `reference/rules/`, a function in `tools/builder/rules_payroll.py`, and eight unit tests in `tests/rules/`. All 313 tests pass.
+
+| Rule | What it does |
+| --- | --- |
+| PAYROLL-COMPONENT-TREATMENT | Includes or excludes each pay component by state from the table of payroll rules. Severance is payroll only for pay for time worked or accrued vacation. A perquisite needs its detail. A component the table does not settle goes to an auditor |
+| OVERTIME-EXCLUSION | Removes all extra pay shown separately, one third of a combined total at time and a half, one half of double time pay. Nothing where the state does not allow it, with no rate increase, or in a class with the F designation |
+| EXPENSE-ALLOWANCE | Excludes documented expenses. For overnight travel without receipts applies the state method: a daily cap, substantiated only, or a review |
+| OFFICER-EDGE-CASES | Limits officers to the weeks served, charges an unpaid officer at the minimum, adds up pay from several corporations, and counts a partner or sole proprietor at the flat amount |
+| NON-PAYROLL-BASIS | Sets payroll for a count of vehicles, volunteers or athlete weeks from the state values. Seats and per capita go to review |
+| NY-PAYROLL-LIMITATION | Caps weekly pay in eligible New York construction classes, and skips one and two family residential work |
+| TELECOMMUTER-8871 | Moves a clerical telecommuter from 8810 to 8871 where the state has adopted it, at least 50 percent of the time in Texas and more than half elsewhere |
+
+Engine and data changes:
+
+- The answer key now runs the `exposure_adjustment` stage before the findings. Rules of that stage write `ctx.acc['adjustments']` (a change of payroll by state and class) and, where they cannot conclude, review items. No rule of this stage existed before.
+- New rule modules register with `@rule` and are imported at the end of `evaluate.py`.
+- `payroll_rules` gains severance, bonus and profit sharing, and the state exceptions of research item A10 from the report of 29 November 2026 (a secondary source, so `needs_licensed_confirmation`). A value of `conditional` goes to an auditor.
+- `telecommuter_rules` gains rows that say Texas and Wisconsin do not use code 8871 before 1 July 2026.
+
+Gaps and dataset needs found while building:
+
+- Payload 0.4 has no field for the severance detail, the telecommute share, whether the basic class includes clerical, the overnight days of a per diem, the payments of an officer by corporation, or an athlete's weekly pay. The rules take these as inputs. Work package 6 must add the fields before a case can use them. The `inputs` paths in two records point at the nearest existing field and are marked as such in the explanation.
+- No class in `class_codes` has the F designation, so OVERTIME-EXCLUSION never finds one.
+- `class_codes` holds only class 8810 for New York, so every New York construction class goes to review.
+- No amount is loaded for passenger seats or per capita bases.
+- The meals and lodging minimums of Montana, Nevada, New Jersey and Wisconsin, and the holiday and vacation exceptions of Kansas and South Dakota, are not in the report.

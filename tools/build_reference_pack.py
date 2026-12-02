@@ -27,7 +27,7 @@ KNOWN_GAPS = {
  'construction_wage_credit': 'Loaded: the Pennsylvania credit bands for policies from 1 October 2026 (PCRB Filing 347, as filed, approval not read) and the qualifying wages of Pennsylvania and New Jersey. The New Jersey 2026 bands (W29) and the New York bands (W27) are test values (design_decision), because the NJCRIB table and the NYCIRB wage and credit table by class code were not found. The Pennsylvania bands for 2025, the Delaware DCCPAP table and the NCCI CCPAP states are not loaded.',
  'expense_allowance': 'Texas, Mississippi, Massachusetts and Michigan are marked open, because the state treatment is not yet confirmed.',
  'state_misc_values': 'The domestic per capita amounts are not loaded, because the specification does not state them.',
- 'payroll_rules': 'The state exceptions from research item A10 are not loaded. The research report is not in the repository.',
+ 'payroll_rules': 'The state exceptions of research item A10 are loaded from the report of 29 November 2026, which rests on a secondary source. A value of conditional means the state treats the pay by a condition the rule cannot test alone, and it goes to an auditor. The minimum values of meals and lodging in Montana, Nevada, New Jersey and Wisconsin, and the holiday and vacation exceptions of Kansas and South Dakota, are not stated in the report.',
  'gl_sales_items': 'The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded.',
  'classification_rules': 'The states where interchange of labor applies to all business, and where it applies only to construction, erection or stevedoring, are not loaded.',
  'cancellation_rules': 'The short-rate tables themselves are not loaded. The rows only name them.',
@@ -61,7 +61,9 @@ PAY_TREATMENT = [  # component, included, rule reference, condition
  ('prevailing_wage_trust', 'false', 'Basic Manual Rule 2-B-2-c', 'Prevailing wage trust payments'), ('military_pay', 'false', 'Basic Manual Rule 2-B-2-f', 'Active military duty pay'), ('third_party_sick_pay', 'false', 'Basic Manual Rule 2-B-2-k', 'Third-party disability benefits'),
  ('perquisite', 'false', 'Basic Manual Rule 2-B-2-l', 'Company car, flights, incentive vacations, education and relocation. The detail decides'), ('group_insurance', 'false', 'Basic Manual Rule 2-B-2-b', 'Group insurance and pension payments'),
  ('employee_discount', 'false', 'Basic Manual Rule 2-B-2-g', None), ('supper_money', 'false', 'Basic Manual Rule 2-B-2-i', None), ('uniform_allowance', 'false', 'Basic Manual Rule 2-B-2-j', None), ('employer_plan_contribution', 'false', 'Basic Manual Rule 2-B-2-m', 'Employer contributions to benefit plans'),
- ('automatic_gratuities', 'true', 'NCCI Item B-1449', 'Automatic gratuities, for policies effective from 1 January 2024')]
+ ('automatic_gratuities', 'true', 'NCCI Item B-1449', 'Automatic gratuities, for policies effective from 1 January 2024'),
+ ('severance', 'false', 'Basic Manual Rule 2-B-2, as described in the release 2 specification', 'Severance pay. Pay for time worked and accrued vacation is payroll'),
+ ('bonus', 'true', 'Basic Manual Rule 2-B-1', 'Bonuses'), ('profit_sharing', 'true', 'Basic Manual Rule 2-B-1-g', 'Profit sharing')]
 PAY_RULES = [f'{c}_included' for c, *_ in PAY_TREATMENT]
 S = col('state', 'string', 'Two-letter state code', cl='state')
 CARRIER = col('carrier', 'string', 'Carrier name', cl='carrier')
@@ -463,6 +465,19 @@ for st in SET_A:
 ILX = 'Test value set by the project for cases W15 and W21. NCCI sets a state exception to Table 1 for Louisiana and Oregon, and the exception table was not found. The national Table 1 value of Item B-1425 is used in its place'
 for st in ('LA', 'OR'):
     for lim, fac, mn in ILF: R2('el_increased_limits', ILX, design=True, state=st, limits=lim, factor=fac, minimum_premium=mn or '')
+# state exceptions to payroll, research item A10 of the report of 29 November 2026
+A10 = 'Research report of 29 November 2026, item A10, from Cal Audits training material. A secondary source: the report says to confirm each against the current state pages'
+for st, rid, v, cond in [('OR', 'bonus_included', 'conditional', 'Unanticipated bonuses are excluded'), ('TN', 'bonus_included', 'conditional', 'Bonuses are included only if paid in place of wages and set out in the wage contract'),
+                         ('FL', 'profit_sharing_included', 'false', 'Voluntary profit sharing is excluded'), ('LA', 'profit_sharing_included', 'false', 'Voluntary profit sharing is excluded'), ('OR', 'profit_sharing_included', 'false', 'Voluntary profit sharing is excluded'),
+                         ('AZ', 'store_certificate_included', 'false', 'Meals and lodging are excluded'),
+                         ('CA', 'store_certificate_included', 'conditional', 'Meals and lodging are excluded unless given in place of wages or required by the class wording'),
+                         ('MT', 'store_certificate_included', 'conditional', 'The state sets minimum values for meals and lodging. The values are not loaded'), ('NV', 'store_certificate_included', 'conditional', 'The state sets minimum values for meals and lodging. The values are not loaded'),
+                         ('NJ', 'store_certificate_included', 'conditional', 'The state sets minimum values for meals and lodging. The values are not loaded'), ('WI', 'store_certificate_included', 'conditional', 'The state sets minimum values for meals and lodging. The values are not loaded'),
+                         ('KS', 'holiday_vacation_sick_included', 'conditional', 'The state has exceptions on holiday and vacation pay. The exceptions are not loaded'), ('SD', 'holiday_vacation_sick_included', 'conditional', 'The state has exceptions on holiday and vacation pay. The exceptions are not loaded'),
+                         ('KY', 'tool_allowance_included', 'conditional', 'Chain-saw allowances in logging are excluded'), ('ME', 'tool_allowance_included', 'conditional', 'Chain-saw allowances in logging are excluded')]:
+    R2('payroll_rules', A10, state=st, rule_id=rid, value=v, condition=cond, rule_ref='State exception')
+# Texas and Wisconsin adopt code 8871 on 1 July 2026. Before that date a clerical telecommuter stays in 8810
+for st in ('TX', 'WI'): R2('telecommuter_rules', 'Code 8871 is not yet adopted in this state before 1 July 2026. A clerical telecommuter is rated under code 8810', actual=True, prov='public_fact' if st == 'TX' else 'approximation', state=st, rule_id='applies', value='false', effective_date='2024-01-01', expiration_date='2026-06-30')
 # gl gross sales items
 for it, inc in [('Total charged for goods, products, operations and rentals during the period', 'true'), ('Sales or excise taxes collected and submitted to a governmental division', 'false'), ('Credits for repossessed, damaged or returned merchandise', 'false'), ('Finance charges for items sold on installments', 'false'),
                 ('Freight charges', 'false'), ('Royalty income from patents or copyrights that is not product sales', 'false')]:

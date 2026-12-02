@@ -36,7 +36,7 @@ class Ctx:
     """What the rules of one run share: the evaluation, the facts it computed, and what the rules have produced so far."""
     def __init__(self, ev, aud=None, held=None, work=None):
         self.ev, self.spec, self.aud, self.held, self.work = ev, ev.spec, aud if aud is not None else {}, held if held is not None else {}, work if work is not None else {}
-        self.acc = {'findings': [], 'flags': [], 'review_items': [], 'wwc': [], 'steps': [], 'requests': [], 'checks': []}
+        self.acc = {'findings': [], 'flags': [], 'review_items': [], 'wwc': [], 'steps': [], 'requests': [], 'checks': [], 'adjustments': []}
         self.vars = {}
     def rr(self, text):
         st = self.spec['policy']['primary_state']
@@ -331,6 +331,7 @@ class Evaluation:
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx)
+        self.run_stage('exposure_adjustment', ctx)
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
@@ -438,7 +439,7 @@ class GLEvaluation(Evaluation):
         spec = self.spec; ex = spec['expected']; self.engine.trace = []
         aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
         ctx.vars.update(ex=ex, noncompliant=False, dep=self.premium(self.estimates)[1], interim=D(0), date_check=date_check)
-        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('finding', ctx)
+        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('exposure_adjustment', ctx); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx)
@@ -946,3 +947,6 @@ def out_check_results(ctx, inputs, params):
         out.append((c, r, fl))
     ctx.vars['checks'] = out
     return {'raised': len(raised)}
+
+# rule modules of release 2 work package 5. Importing a module registers its rules with @rule
+import rules_payroll  # noqa: E402,F401

@@ -241,6 +241,22 @@ An apprentice's regular pay in the low-wage class. The insured reports 70 percen
 }
 ```
 
+## The quality check
+
+tools/quality_check.py checked 12 files and 3589 labelled values.
+
+| Check | What it confirms | Errors | Warnings |
+| --- | --- | --- | --- |
+| files | Every file opens, and files and labels match | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 0 |
+| schemas | Payload and result validate | 0 | 0 |
+| provenance | Every value is traced | 0 | 0 |
+| parties | Every printed party fact is in the master | 0 | 0 |
+| dates | No printed date after the audit | 0 | 0 |
+| wording | No forbidden wording | 0 | 0 |
+| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2425 of 2425 confirmed (2347 exactly, 75 by OCR of the page, 3 by OCR of the value's region) | 0 | 0 |
+
 ## The expected files
 
 | File | Holds |

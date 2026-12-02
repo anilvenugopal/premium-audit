@@ -187,6 +187,27 @@ Daniel Kessler as the matching request sends him, with his address from the Geor
 }
 ```
 
+## The quality check
+
+tools/quality_check.py checked 9 files and 2786 labelled values.
+
+| Check | What it confirms | Errors | Warnings |
+| --- | --- | --- | --- |
+| files | Every file opens, and files and labels match | 0 | 0 |
+| labels | Each labelled value is in its file where the label says | 0 | 0 |
+| schemas | Payload and result validate | 0 | 0 |
+| provenance | Every value is traced | 0 | 0 |
+| parties | Every printed party fact is in the master | 0 | 0 |
+| dates | No printed date after the audit | 0 | 0 |
+| wording | No forbidden wording | 0 | 0 |
+| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 734 of 736 confirmed (689 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
+
+The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
+
+- D003 page 4: OCR does not find '88,214.48'
+- D005 page 10: OCR does not find '97,074.98'
+
 ## The expected files
 
 | File | Holds |

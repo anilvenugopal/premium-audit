@@ -127,7 +127,7 @@ A record holds one or more versions. The engine selects the version by the date 
 
 ## Add a rule
 
-1. Write the function in tools/builder/evaluate.py and bind it with @rule("<rule id>"). Read every number through params, never as a literal.
+1. Write the function in tools/builder/evaluate.py, or in a rules_*.py module that evaluate.py imports at its end, and bind it with @rule("<rule id>"). Read every number through params, never as a literal.
 2. Add any new numbers as rows in a table, in tools/build_reference_pack.py, and regenerate the pack and the table files.
 3. Write the record. Copy a record of the same kind, change its fields, then run python tools/rule_record_docs.py <rule id> to put it in canonical form.
 4. Write the unit tests in tests/rules/test_<rule id>.py. The record lists them in tests.

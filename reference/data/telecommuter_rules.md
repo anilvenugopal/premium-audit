@@ -31,16 +31,18 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 ## Who reads it
 
-No rule record declares this table yet.
+Rules that declare it as a parameter table:
 
-Code that names it: none yet.
+- TELECOMMUTER-8871, reading rule_id, state, value
+
+Code that names it: tools/builder/rules_payroll.py.
 
 ## What it holds now
 
-5 rows. States: ALL, TX, WI.
+7 rows. States: ALL, TX, WI.
 Effective dates run from 2024-01-01 to 2026-07-01.
-Verified: needs_licensed_confirmation 3, public_fact 2.
-Most common sources: NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5 (1 rows); NCCI Basic Manual Rule 1-B-2-a (1 rows); Texas Commissioner of Insurance Order No. 2026-9844, 18 March 2026, approving NCCI Item B-1451: the changes... (1 rows).
+Verified: needs_licensed_confirmation 4, public_fact 3.
+Most common sources: Code 8871 is not yet adopted in this state before 1 July 2026. A clerical telecommuter is rated under code ... (2 rows); NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5 (1 rows); NCCI Basic Manual Rule 1-B-2-a (1 rows).
 
 ## Known gaps
 

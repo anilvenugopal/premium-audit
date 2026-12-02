@@ -21,7 +21,7 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 | Column | Type | Required | Unit | Meaning |
 | --- | --- | --- | --- | --- |
 | state | string | yes |  | State, or ALL where the row applies everywhere. One of the 52 values in code list state_or_all. |
-| rule_id | enum | yes |  | Rule. One of the 27 values in code list payroll_rule. |
+| rule_id | enum | yes |  | Rule. One of the 30 values in code list payroll_rule. |
 | value | string | yes |  | Rule value. |
 | condition | string | no |  | Condition. |
 | rule_ref | string | no |  | Manual rule or filing item. |
@@ -37,19 +37,20 @@ Rules that declare it as a parameter table:
 
 - F8-OT, reading rule_id, state, value
 - F8-TIPS, reading rule_id, state, value
+- PAYROLL-COMPONENT-TREATMENT, reading condition, rule_id, state, value
 
-Code that names it: tools/builder/build.py, tools/builder/evaluate.py.
+Code that names it: tools/builder/build.py, tools/builder/evaluate.py, tools/builder/rules_payroll.py.
 
 ## What it holds now
 
-201 rows. States: 48 states.
+219 rows. States: 48 states.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 51, public_fact 150.
+Verified: needs_licensed_confirmation 69, public_fact 150.
 Most common sources: ICW Group payroll reporting instructions; NCCI payroll rule (47 rows); NCCI payroll rule (47 rows); NCCI payroll rule; bureau equivalents to confirm (44 rows).
 
 ## Known gaps
 
-The state exceptions from research item A10 are not loaded. The research report is not in the repository.
+The state exceptions of research item A10 are loaded from the report of 29 November 2026, which rests on a secondary source. A value of conditional means the state treats the pay by a condition the rule cannot test alone, and it goes to an auditor. The minimum values of meals and lodging in Montana, Nevada, New Jersey and Wisconsin, and the holiday and vacation exceptions of Kansas and South Dakota, are not stated in the report.
 
 ## Sample rows
 
