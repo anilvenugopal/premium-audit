@@ -197,7 +197,8 @@ class Case:
     def write_truth_and_labels(self):
         rows = self.truth.rows
         with open(os.path.join(self.dir, 'truth', 'payroll_rows.csv'), 'w', newline='') as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+            names = list(rows[0].keys()) + [k for k in dict.fromkeys(k for r in rows for k in r) if k not in rows[0]]
+            w = csv.DictWriter(f, fieldnames=names, restval=''); w.writeheader(); w.writerows(rows)
         dump({'entities': self.truth.entities, 'people': self.truth.people, 'subcontractors': self.truth.subcontractors}, os.path.join(self.dir, 'truth', 'facts.json'))
         # every page's type passes through the closed list; a document's own record_type in the case definition comes first
         from doctypes import canonical

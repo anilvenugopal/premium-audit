@@ -36,10 +36,10 @@ depends_on: []
 sequence: 10
 
 # What the rule does, written for an auditor.
-explanation: Includes or excludes each pay component in payroll by state, using the table of payroll rules. A state row overrides the all-states row. Severance is payroll only when it is pay for time worked or accrued vacation. A perquisite needs its detail, because the detail decides the treatment. Per diem is left to the expense allowance rule. A component the table does not settle goes to an auditor.
+explanation: Includes or excludes each pay component in payroll by state, using the table of payroll rules. A state row overrides the all-states row. A component the table includes, and that is not in the payroll records, is added. A component the table excludes, and that is in the payroll records, is removed. Severance is payroll only when it is pay for time worked or accrued vacation. A perquisite needs its detail, because the detail decides the treatment. Per diem is left to the expense allowance rule. A component the table does not settle goes to an auditor.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
-explanation_template: 'Pay components: {excluded} excluded from payroll, {kept} kept, {held} held for review'
+explanation_template: 'Pay components: {excluded} excluded from payroll, {added} added, {kept} kept, {held} held for review'
 
 # The role accountable for the rule: premium audit, actuarial or compliance.
 owner: premium audit
@@ -134,6 +134,8 @@ versions:
     - tests/rules/test_PAYROLL-COMPONENT-TREATMENT.py::table_row_is_read
     - tests/rules/test_PAYROLL-COMPONENT-TREATMENT.py::version_boundary
     - tests/rules/test_PAYROLL-COMPONENT-TREATMENT.py::nothing_to_do
+    - tests/rules/test_PAYROLL-COMPONENT-TREATMENT.py::included_component_missing_from_payroll_is_added
+    - tests/rules/test_PAYROLL-COMPONENT-TREATMENT.py::excluded_component_missing_from_payroll_changes_nothing
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -143,4 +145,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-02'
+  change: The rule adds a component the table includes and the payroll records leave out
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: staff meals are not paid through payroll, and the audit adds them'
   ticket: null

@@ -37,7 +37,7 @@ class Truth:
         self.pay_dates = list(P.biweekly(_date(sched['first']), _date(sched['last'])))
         season = spec.get('overtime_hours', {})
         def ot(pd): return season.get(str(pd.month), season.get('default', 0))
-        extras = [(_date(x['date']), x['person'], x['kind'], x.get('amount', 0), x.get('memo', '')) for x in spec.get('extras', [])]
+        extras = [(_date(x['date']), x['person'], x['kind'], x.get('amount', 0), x.get('memo', ''), x.get('component'), x.get('detail')) for x in spec.get('extras', [])]
         self.rows = P.build(self.people[:base], self.pay_dates, rng, ot, extras)
         if base < len(self.people):
             import random

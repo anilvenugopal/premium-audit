@@ -35,22 +35,24 @@ def _d(v): return D(str(v))
 
 @rule('PAYROLL-COMPONENT-TREATMENT')
 def payroll_component_treatment(ctx, inputs, params):
-    """Includes or excludes each pay component, by state, from the table payroll_rules. Severance is payroll only when it is pay for time worked or accrued vacation."""
-    kept = excluded = D(0); held = 0
+    """Includes or excludes each pay component in payroll, by state, from the table payroll_rules. A component that the table includes and that is not in the payroll records is added. A component that the table excludes and that is in
+    the payroll records is removed. Severance is payroll only when it is pay for time worked or accrued vacation."""
+    kept = excluded = added = D(0); held = 0
     for c in inputs['components']:
-        name, st, amt = c['component'], c['state'], _d(c['amount'])
+        name, st, amt = c['component'], c['state'], _d(c['amount']); in_payroll = c.get('in_payroll', True)
         if name == 'per_diem': continue                      # priced by EXPENSE-ALLOWANCE
-        if name == 'severance' and c.get('detail') in ('time_worked', 'accrued_vacation'):
-            kept += amt; continue
-        if name == 'perquisite' and not c.get('detail'):
+        if name == 'severance' and c.get('detail') in ('time_worked', 'accrued_vacation'): include = True
+        elif name == 'perquisite' and not c.get('detail'):
             held += 1; _review(ctx, 'PAYROLL-COMPONENT-TREATMENT', f"{st}-perquisite", f'A perquisite of {m(amt)} in {st} has no detail, so its treatment cannot be set. The detail decides it', field='workers[].pay_components[].detail'); continue
-        row = _row(params, 'payroll_rules', st, rule_id=f'{name}_included')
-        if not row or row['value'] not in ('true', 'false'):
-            held += 1; _review(ctx, 'PAYROLL-COMPONENT-TREATMENT', f'{st}-{name}', f"The treatment of {name.replace('_', ' ')} in {st} is not set in the reference tables ({row['value'] if row else 'no row'}). Confirm it from the state's payroll rule"); continue
-        if row['value'] == 'true': kept += amt
         else:
-            excluded += amt; _adjust(ctx, 'PAYROLL-COMPONENT-TREATMENT', st, c.get('class_code'), -m(amt), f"{name.replace('_', ' ')} is not payroll in {st}")
-    return {'excluded': m(excluded), 'kept': m(kept), 'held': held}
+            row = _row(params, 'payroll_rules', st, rule_id=f'{name}_included')
+            if not row or row['value'] not in ('true', 'false'):
+                held += 1; _review(ctx, 'PAYROLL-COMPONENT-TREATMENT', f'{st}-{name}', f"The treatment of {name.replace('_', ' ')} in {st} is not set in the reference tables ({row['value'] if row else 'no row'}). Confirm it from the state's payroll rule"); continue
+            include = row['value'] == 'true'
+        if include and in_payroll: kept += amt
+        elif include: added += amt; _adjust(ctx, 'PAYROLL-COMPONENT-TREATMENT', st, c.get('class_code'), m(amt), f"{name.replace('_', ' ')} is payroll in {st} and is not in the payroll records")
+        elif in_payroll: excluded += amt; _adjust(ctx, 'PAYROLL-COMPONENT-TREATMENT', st, c.get('class_code'), -m(amt), f"{name.replace('_', ' ')} is not payroll in {st}")
+    return {'excluded': m(excluded), 'added': m(added), 'kept': m(kept), 'held': held}
 
 
 @rule('OVERTIME-EXCLUSION')

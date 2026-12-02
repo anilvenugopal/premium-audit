@@ -385,3 +385,15 @@ Gaps and dataset needs found while building:
 - The GL flat officer, partner and sole proprietor amounts, and every charge in `gl_coverage_charges`, are test values. The carrier filings are needed.
 - The carrier rule in `gl_carrier_rules` says intercompany sales are excluded, and the specification says they are included unless an endorsement removes them. The rule follows the specification. The two need to be reconciled.
 - No payload field holds the ledger totals by subline for coverage parts, or the per space area. Work package 6 must add them.
+
+### 2026-12-02, work package 6, step 1: payroll model for pay components
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. The expected payloads, truth files and documents are unchanged in content. The results now name rule set `RS-R2-0010`. All 656 tests pass.
+
+This step prepares the cases of work package 6 and changes no case.
+
+- A payroll row can now carry a pay component other than a bonus (a company car, relocation, severance), with its detail. A case lists it under `extras` with `kind: component`, `component` and `detail`. It prints in the Bonus/Other column of the register, counts in gross pay, and its memo says what it is. The payload lists it under its own component name, with the detail read from the memo.
+- The truth file lists every column any row has, so a case without component rows is written as before.
+- The detail of a pay component now allows `time_worked`, `accrued_vacation` and `release_payment` for severance.
+- The rule PAYROLL-COMPONENT-TREATMENT now adds a component that the table includes and the payroll records leave out (staff meals, for example), as well as removing one the table excludes. It has two new unit tests.
+- Document files were not committed. A rebuild re-saves every document with a new creation date. I compared the text of all 243 PDFs, the cells of the spreadsheets and the text of the emails against the committed files. Only creation dates and the zip dates inside email attachments differ, so I restored the committed files.

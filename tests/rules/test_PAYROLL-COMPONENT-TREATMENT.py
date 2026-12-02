@@ -50,6 +50,16 @@ def test_table_row_is_read():
     ev = make(**KW); _, entry = run(RULE, ev, components=[{'component': 'commission', 'state': 'GA', 'amount': '10.00'}])
     assert {'table': 'payroll_rules', 'key': {'state': 'ALL', 'rule_id': 'commission_included', 'effective_from': '2024-01-01'}} in entry['parameters']
 
+def test_included_component_missing_from_payroll_is_added():
+    ev = make(**KW); ctx, entry = run(RULE, ev, components=[{'component': 'store_certificate', 'state': 'GA', 'class_code': '5551', 'amount': '400.00', 'in_payroll': False}])
+    assert [a['amount'] for a in ctx.acc['adjustments']] == [D('400.00')] and entry['output']['added'] == '400.00'
+
+
+def test_excluded_component_missing_from_payroll_changes_nothing():
+    ev = make(**KW); ctx, entry = run(RULE, ev, components=[{'component': 'military_pay', 'state': 'GA', 'class_code': '5551', 'amount': '250.00', 'in_payroll': False}])
+    assert not ctx.acc.get('adjustments') and entry['output']['excluded'] == '0.00'
+
+
 def test_version_boundary():
     check_version_boundary(RULE)
 

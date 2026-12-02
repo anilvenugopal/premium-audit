@@ -265,19 +265,23 @@ def build_payload(case, figs):
                     entries += [('overtime_straight', m(ot * 2 / 3), ot_c, 'Two thirds of the overtime pay printed for the worker'),
                                 ('overtime_premium', m(ot / 3), ot_c, 'One third of the overtime pay printed for the worker')]
                 for comp, col in (('bonus', 'bonus'), ('service_charge', 'service_charge'), ('tips', 'tips')):
-                    amt = tot(col)
+                    plain = [r for r in xr if not (col == 'bonus' and r.get('component'))]       # a component row is listed under its own name below
+                    amt = m(sum((r[col] for r in plain), D(0)))
                     if not amt: continue
-                    cs_ = cells(k, q, p['id'], xr, col)
+                    cs_ = cells(k, q, p['id'], plain, col)
                     if all(cs_): entries.append((comp, amt, cs_, None))
                     else: entries.append((comp, amt, gross_c + reg_c + ot_c, f'Gross pay less regular and overtime pay, since the record prints no {col.replace("_", " ")} column'))
+                for cname in sorted({r['component'] for r in xr if r.get('component')}):
+                    rc = [r for r in xr if r.get('component') == cname]; det = next((r['detail'] for r in rc if r.get('detail')), None)
+                    entries.append((cname, m(sum((r['bonus'] for r in rc), D(0))), cells(k, q, p['id'], rc, 'bonus'), None, det, cells(k, q, p['id'], rc, 'memo')))
                 ins = p['class']['insured']
-                for comp, amt, cs_, formula in entries:
+                for comp, amt, cs_, formula, *more in entries:
                     if not amt: continue
                     for code, share in ([(ins, None)] if not isinstance(ins, dict) else list(ins.items())):
                         part = amt if share is None else m(D(str(amt)) * D(str(share)))
                         f_ = formula if share is None else f'{share} of the amount, by the share of payroll the insured reports in class {code}' + (f'. {formula}' if formula else '')
                         comps.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'component': comp, 'state': p['state'], 'class_code': code,
-                                      'amount': cited(float(part), cs_, formula=f_)})
+                                      'amount': cited(float(part), cs_, formula=f_), **({'detail': derived(more[0], 'The kind of pay the record describes on the check', [c_ for c_ in more[1] if c_])} if more and more[0] else {})})
                 if ot and sep:
                     ots.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'overtime_total': cited(float(ot), ot_c),
                                 'premium_portion': derived(float(m(ot / 3)), 'One third of the overtime pay printed for the worker', ot_c),

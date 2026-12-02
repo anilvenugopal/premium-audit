@@ -14,7 +14,9 @@ def quarter(d): return f"{d.year}-Q{(d.month - 1) // 3 + 1}"
 
 def build(people, pay_dates, rng, season=None, extras=None):
     """people: dicts with id, name, ssn, dept, kind ('hourly'|'salary'), rate, hire, term, k401 (fraction), fed (fraction), state_rate.
-    season(date) -> overtime hours expected per period for field staff. extras: list of (pay_date, emp_id, kind, amount, memo)."""
+    season(date) -> overtime hours expected per period for field staff. extras: list of (pay_date, emp_id, kind, amount, memo, component, detail).
+    kind is bonus, retro, void, or component. A component row carries a pay component other than a bonus (a company car, relocation pay, severance), shown in the Bonus/Other
+    column and counted in gross pay. Its row names the component and its detail."""
     rows, ytd_ss = [], {}
     for pdate in pay_dates:
         for p in people:
@@ -32,7 +34,7 @@ def build(people, pay_dates, rng, season=None, extras=None):
         for e in (extras or []):
             if e[0] == pdate:
                 p = next(x for x in people if x['id'] == e[1])
-                bonus = m(e[3]) if e[2] in ('bonus', 'retro') else D('0.00')
+                bonus = m(e[3]) if e[2] in ('bonus', 'retro', 'component') else D('0.00')
                 r = _row(pdate, p, D(0), D(0), D('0.00'), D('0.00'), bonus, e[4])
                 if e[2] == 'void':
                     src = next(x for x in reversed(rows) if x['emp_id'] == p['id'] and x['pay_date'] < pdate and x['memo'] == '')
@@ -41,6 +43,7 @@ def build(people, pay_dates, rng, season=None, extras=None):
                     r2 = dict(src); r2.update(pay_date=pdate, memo='Reissue of voided check', check_type='manual')
                     rows.append(r2); continue
                 r['check_type'] = 'retro' if e[2] == 'retro' else 'bonus'
+                if e[2] == 'component': r['component'], r['detail'] = e[5], e[6] or ''
                 rows.append(r)
     ytd = {}
     for r in sorted(rows, key=lambda r: r['pay_date']):
