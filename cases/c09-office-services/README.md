@@ -203,22 +203,6 @@ The first trip in the mileage log, each cell labelled where it sits in the attac
 ]
 ```
 
-## The quality check
-
-tools/quality_check.py checked 10 files and 6343 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1054 of 1054 confirmed (1054 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
-
 ## The expected files
 
 | File | Holds |

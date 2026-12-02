@@ -175,27 +175,6 @@ The operations description, summarized from the report's class description and t
 }
 ```
 
-## The quality check
-
-tools/quality_check.py checked 9 files and 155 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 20 of 22 confirmed (12 exactly, 8 by OCR of the page, 0 by OCR of the value's region) | 0 | 2 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D001: handwriting reads 'relyruary 1. Zo07¢', payload says 'February 18, 2026'
-- D001: handwriting reads 'relyruary 1. Zo07¢', payload says 'February 18, 2026'
-
 ## The expected files
 
 | File | Holds |

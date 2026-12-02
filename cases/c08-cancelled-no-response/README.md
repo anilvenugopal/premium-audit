@@ -152,26 +152,6 @@ The operations description, taken from the commission's character of business:
 }
 ```
 
-## The quality check
-
-tools/quality_check.py checked 8 files and 115 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 1 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 12 of 12 confirmed (10 exactly, 2 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D007 p1 signature: OCR reads 'Ondbaok Wtken', label says 'Rafael Ochoa'
-
 ## The expected files
 
 | File | Holds |

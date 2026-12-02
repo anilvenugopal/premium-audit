@@ -317,26 +317,6 @@ Blue Ridge Sheet Metal's employer number, read from its W-9, which arrived attac
 }
 ```
 
-## The quality check
-
-tools/quality_check.py checked 28 files and 2424 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 750 of 751 confirmed (683 exactly, 61 by OCR of the page, 6 by OCR of the value's region) | 0 | 1 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D035: handwriting reads 'Noon (Mh yak', payload says 'Wes Albright'
-
 ## The expected files
 
 | File | Holds |

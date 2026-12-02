@@ -42,7 +42,7 @@
       "name": "band_from",
       "type": "decimal",
       "required": true,
-      "description": "From",
+      "description": "Start of the band of standard premium. The band begins just after this amount",
       "unit": "USD",
       "currency": "USD",
       "decimals": 2
@@ -51,7 +51,7 @@
       "name": "band_to",
       "type": "decimal",
       "required": false,
-      "description": "To. Blank for the top band",
+      "description": "End of the band of standard premium, inclusive. Blank for the top band",
       "unit": "USD",
       "currency": "USD",
       "decimals": 2
@@ -60,7 +60,7 @@
       "name": "discount",
       "type": "decimal",
       "required": true,
-      "description": "Discount",
+      "description": "The share of the standard premium inside this band that is discounted",
       "unit": "percent"
     },
     {

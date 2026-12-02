@@ -162,3 +162,20 @@ Extended tables: `payroll_rules` gains the treatment of 22 pay components and au
 The rule `PS-NONCOMPLIANCE` now reads the state's own row, else the countrywide row, and refuses a method it does not price yet. `COVERAGE.md` lists every new table and its states.
 
 Values the specification asks for but does not state, so the tables are empty or incomplete and nothing was invented: increased limits factors for employers liability, waiver of subrogation charges, the New York CPAP and Delaware DCCPAP tables and the NCCI CCPAP states, the credit bands for the New Jersey and Pennsylvania programs, the domestic per capita amounts, the research item A10 state payroll exceptions, the research item D1 list of Rule 24 items (the six gross sales items come from the pack's own gl_basis_definitions), the states where interchange of labor applies, the short-rate tables themselves, the date North Carolina's B-1451 telecommuter rule starts for Texas, and the ISO classification revision adoption dates. The specification names North Carolina's noncompliance charge as a multiple of premium and of payroll, and the table holds payroll, to confirm.
+
+### 2026-12-01, explanation of the rule design, self-documenting records and tables, and the human review demo
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. The expected payloads and results are the same as at the work package 4 commit, apart from the `trace` and `ruleset` entries. The review items of W13 and W17 are unchanged, because the committed results show each audit before an auditor's decisions.
+
+Why: the design of the rule records, tables and checks was hard to follow. This entry adds the explanation and makes the files explain themselves. It adds no rule and changes no rate.
+
+- Added `reference/primer/how-the-audit-bench-works.md`. It follows case W1 from a printed cell to a finding, with diagrams and snippets, says what lives in a record, in code and in a table, explains how the parts check each other, and lists the gaps.
+- Every rule record now begins with a header and has a comment above each field. A new field, `function`, names the function that runs the rule, as `tools/builder/evaluate.py::<name>`. `tools/rule_catalogue_check.py` fails if a record has no function, names a different function from the one bound to it, or is not in the canonical form that `tools/rule_record_docs.py` writes. The same file writes `reference/rules/README.md`, and the rule record schema is built from the same field guide (`tools/rule_schema_gen.py`).
+- Every reference table has a companion file, `reference/data/<table>.md`, and `reference/data/README.md` indexes them. `tools/table_docs.py` writes them from the table schemas, the rows and the rule records, and `--check` reports any that is missing or out of date. The checker runs it. The table schemas gained a `known_gaps` text and the code lists gained descriptions.
+- Answer sheets for the seven cases that have review items: W2, W6, W10, W11, W13, W17 and W23 (`cases/<case>/hitl.json`). `tools/hitl_demo.py` applies a sheet to a scratch copy of a case, rebuilds it and prints the result before and after. `tests/hitl/test_answer_sheets.py` checks that each sheet answers exactly the open items and that applying it leaves premium and outcome as they were.
+- A review item that an answer sheet has answered no longer appears in the rebuilt result's open list. It is recorded in `overrides[]`.
+- Case guides gained a "Human review" section.
+- Published rule set `RS-R2-0003` in `reference/rules/RULESETS.md`. The content hash changed because the record files changed. No rate or result changed.
+- Tests: 255 pass.
+
+Decisions waiting for the project owner: whether to fill the empty tables from licensed sources or to use labelled `design_decision` test values for W12, W15, W21, W27, W28 and W29; the North Carolina noncompliance base; the Texas B-1451 date.

@@ -1,71 +1,135 @@
+# Rule record PS-GL-CLASS. Every field is explained in the comment above it, and in reference/rules/README.md.
+# The record says what the rule is, where it comes from, when it applies and which tables it reads.
+# The function named in the field "function" holds the calculation. The tables in reference/data hold the numbers.
+
+# The rule's stable name. It is never reused. The function in evaluate.py is bound to it with @rule("<id>").
 id: PS-GL-CLASS
+
+# The rule in a few plain words.
 title: General liability class premium
+
+# The stage the rule runs in. The engine runs the stages in this order: date_check, check, classification,
+# exposure_adjustment, finding, premium_step, outcome, collectability.
 kind: premium_step
+
+# The line of business the rule applies to: WC for workers compensation, GL for general liability, or both.
 line: GL
+
+# The function that runs this rule, as <file>::<name>. It is the only code that implements the rule.
+# tools/rule_catalogue_check.py checks that the function exists and is bound to this id.
+function: tools/builder/evaluate.py::ps_gl_class
+
+# Where the rule has force: the states it covers (all, or a list) and the rating bureau whose manual it follows.
 jurisdiction:
   states: all
   bureau: ISO
+
+# The kind of authority the rule rests on. When two rules apply to the same facts, statute outranks bureau_rule, which
+# outranks carrier_filing, which outranks carrier_guideline.
 layer: carrier_filing
+
+# The ids of rules whose output this rule reads. The engine runs them first. The list must not form a cycle.
 depends_on: []
+
+# The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
+# findings in every result in one documented order.
 sequence: 15
-versions:
-- version: '1.0'
-  effective_from: '2024-01-01'
-  effective_to: null
-  effective_basis: policy_effective_date
-  operator: rate
-  inputs:
-  - name: exp
-    path: gl.basis_amounts[*].amount
-    type: object
-    required: true
-    accepted_validity:
-    - period
-    - as_of
-    min_confidence: null
-    when_missing: hold
-  parameters:
-  - table: gl_loss_costs
-    key:
-    - state
-    - class_code
-    columns:
-    - premises_operations
-    - products_completed_operations
-  - table: rule_parameters
-    key:
-    - rule_id
-    columns:
-    - value
-  outputs:
-  - kind: premium_step
-    id: PS-GL-CLASS
-  authority:
-  - source: Premium audit primer for workers' compensation and general liability
-    citation: Section 3.2, general liability
-    edition: Claude Docs, 14 November 2026
-    retrieved_on: '2026-11-30'
-    text_hash: sha256:1eb84426ca337ba014df48b8ef4385148c784389333948563c5ad2d966aea923
-    licence: public
-  - source: Premium audit primer for workers' compensation and general liability
-    citation: Section 2.3, premium bases
-    edition: Claude Docs, 14 November 2026
-    retrieved_on: '2026-11-30'
-    text_hash: sha256:d7a18a019773701c06949e2d1798e181440578f2ad6aa650fe68a1142cf5d22f
-    licence: public
-  tests:
-  - tests/rules/test_PS-GL-CLASS.py::normal
-  - tests/rules/test_PS-GL-CLASS.py::version_boundary
-  - tests/rules/test_PS-GL-CLASS.py::rounding_places
-  - tests/rules/test_PS-GL-CLASS.py::missing_input_holds
-  rounding:
-    step: '0.01'
-    mode: half_up
-    stage: per_policy
+
+# What the rule does, written for an auditor.
 explanation: Divides audited exposure for each class by 1,000 and multiplies by the carrier rate. The rate is the premises and operations loss cost plus the products and completed operations loss cost, times the carrier multiplier, rounded to the places the carrier files.
+
+# The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: General liability class premium of {premium}
+
+# The role accountable for the rule: premium audit, actuarial or compliance.
 owner: premium audit
+
+# Where the record is in its life: draft (written, authority not yet confirmed), in_review, approved (a second person
+# reviewed it), published (in a rule set) or retired.
 status: draft
+
+# One entry for each version of the rule's method. The engine picks the version whose dates contain the selection date.
+versions:
+    # MAJOR.MINOR. MAJOR changes when the method or the outputs change. MINOR changes for a correction that changes no
+    # result.
+  - version: '1.0'
+    # First date the version applies, inclusive.
+    effective_from: '2024-01-01'
+    # Date the version stops applying, exclusive. Null means it is still in force.
+    effective_to: null
+    # Which date of the audit selects the version: policy_effective_date, exposure_date, audit_completed_date,
+    # notice_date or transaction_date.
+    effective_basis: policy_effective_date
+    # The kind of calculation, from the list in the specification. The value custom means a bound function holds a
+    # calculation no operator expresses.
+    operator: rate
+    # The facts the rule reads, as paths in payload 0.4 with [*] for every item of a list. The engine uses them to
+    # report in the trace how many values the rule had and from where. A name is the key the function reads the value
+    # by. name (optional): the key the function reads. path: where the fact is in payload 0.4. type: the kind of value.
+    # required: whether the rule needs it. accepted_validity: the date kinds the rule accepts. min_confidence: the least
+    # extraction confidence. when_missing: hold, skip, use_default or request_records.
+    inputs:
+    - name: exp
+      path: gl.basis_amounts[*].amount
+      type: object
+      required: true
+      accepted_validity:
+      - period
+      - as_of
+      min_confidence: null
+      when_missing: hold
+    # The reference tables the rule may read, with the key columns it searches by and the value columns it takes. The
+    # engine refuses a read of any other table. table: the reference table. key: the columns the rule searches by.
+    # columns: the columns it takes values from.
+    parameters:
+    - table: gl_loss_costs
+      key:
+      - state
+      - class_code
+      columns:
+      - premises_operations
+      - products_completed_operations
+    - table: rule_parameters
+      key:
+      - rule_id
+      columns:
+      - value
+    # What the rule writes into the result: findings, premium steps, data quality issues, records requests or flags.
+    # kind: finding, premium_step, exposure_change, data_quality_issue, records_request or flag. id: the id of what it
+    # writes.
+    outputs:
+    - kind: premium_step
+      id: PS-GL-CLASS
+    # For a rule that produces money: the step, the mode and the stage at which amounts are rounded.
+    rounding:
+      step: '0.01'
+      mode: half_up
+      stage: per_policy
+    # The legal or manual basis of the rule. Each entry names its source, the section cited, the edition, the date it
+    # was retrieved, a hash of the cited text (null until retrieved) and the licence. source, citation, edition,
+    # retrieved_on, text_hash and licence (public or licensed_reference_only).
+    authority:
+    - source: Premium audit primer for workers' compensation and general liability
+      citation: Section 3.2, general liability
+      edition: Claude Docs, 14 November 2026
+      retrieved_on: '2026-11-30'
+      text_hash: sha256:1eb84426ca337ba014df48b8ef4385148c784389333948563c5ad2d966aea923
+      licence: public
+    - source: Premium audit primer for workers' compensation and general liability
+      citation: Section 2.3, premium bases
+      edition: Claude Docs, 14 November 2026
+      retrieved_on: '2026-11-30'
+      text_hash: sha256:d7a18a019773701c06949e2d1798e181440578f2ad6aa650fe68a1142cf5d22f
+      licence: public
+    # The unit tests of this version, as <file>::<test name>. The checker requires each one to exist.
+    tests:
+    - tests/rules/test_PS-GL-CLASS.py::normal
+    - tests/rules/test_PS-GL-CLASS.py::version_boundary
+    - tests/rules/test_PS-GL-CLASS.py::rounding_places
+    - tests/rules/test_PS-GL-CLASS.py::missing_input_holds
+
+# Every change to the record, with who made it, who approved it and why.
+# date, change, author, approver, reason and ticket.
 history:
 - date: '2026-11-30'
   change: Record written for the rule the answer key applies

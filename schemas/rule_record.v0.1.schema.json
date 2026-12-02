@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "rule_record.v0.1",
   "title": "Rule record, version 0.1",
-  "description": "The record of one rule of the premium audit answer key. The rule's details live here once. Code holds the body of the rule and nothing else.",
+  "description": "The record of one rule of the premium audit answer key. The record holds the rule's identity, authority, dates, inputs, parameters and outputs, and names the function that runs it. The calculation is in that function. The numbers are in reference tables. reference/rules/README.md explains how they fit together.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,6 +10,7 @@
     "title",
     "kind",
     "line",
+    "function",
     "jurisdiction",
     "layer",
     "depends_on",
@@ -23,10 +24,12 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[A-Z0-9-]+$"
+      "pattern": "^[A-Z0-9-]+$",
+      "description": "The rule's stable name. It is never reused. The function in evaluate.py is bound to it with @rule(\"<id>\")."
     },
     "title": {
-      "type": "string"
+      "type": "string",
+      "description": "The rule in a few plain words."
     },
     "kind": {
       "enum": [
@@ -38,14 +41,21 @@
         "premium_step",
         "outcome",
         "collectability"
-      ]
+      ],
+      "description": "The stage the rule runs in. The engine runs the stages in this order: date_check, check, classification, exposure_adjustment, finding, premium_step, outcome, collectability."
     },
     "line": {
       "enum": [
         "WC",
         "GL",
         "both"
-      ]
+      ],
+      "description": "The line of business the rule applies to: WC for workers compensation, GL for general liability, or both."
+    },
+    "function": {
+      "type": "string",
+      "pattern": "^tools/builder/[a-z_]+\\.py::[A-Za-z_0-9]+$",
+      "description": "The function that runs this rule, as <file>::<name>. It is the only code that implements the rule. tools/rule_catalogue_check.py checks that the function exists and is bound to this id."
     },
     "jurisdiction": {
       "type": "object",
@@ -72,7 +82,8 @@
         "bureau": {
           "type": "string"
         }
-      }
+      },
+      "description": "Where the rule has force: the states it covers (all, or a list) and the rating bureau whose manual it follows."
     },
     "layer": {
       "enum": [
@@ -80,23 +91,26 @@
         "bureau_rule",
         "carrier_filing",
         "carrier_guideline"
-      ]
+      ],
+      "description": "The kind of authority the rule rests on. When two rules apply to the same facts, statute outranks bureau_rule, which outranks carrier_filing, which outranks carrier_guideline."
     },
     "overrides": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "The ids of rules this rule replaces where both apply. Needed when a narrower rule replaces a general one."
     },
     "depends_on": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "The ids of rules whose output this rule reads. The engine runs them first. The list must not form a cycle."
     },
     "sequence": {
       "type": "integer",
-      "description": "The place of the rule among rules of its kind that no data dependency orders. It keeps result lists in one documented order"
+      "description": "The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the findings in every result in one documented order."
     },
     "carrier_option": {
       "type": "object",
@@ -110,7 +124,8 @@
           "type": "string"
         },
         "default": {}
-      }
+      },
+      "description": "For a rule a carrier adopts by choice, the option name and its default."
     },
     "versions": {
       "type": "array",
@@ -133,11 +148,13 @@
         "properties": {
           "version": {
             "type": "string",
-            "pattern": "^[0-9]+\\.[0-9]+$"
+            "pattern": "^[0-9]+\\.[0-9]+$",
+            "description": "MAJOR.MINOR. MAJOR changes when the method or the outputs change. MINOR changes for a correction that changes no result."
           },
           "effective_from": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "First date the version applies, inclusive."
           },
           "effective_to": {
             "anyOf": [
@@ -149,7 +166,7 @@
                 "type": "null"
               }
             ],
-            "description": "Inclusive at the start and exclusive at the end"
+            "description": "Date the version stops applying, exclusive. Null means it is still in force."
           },
           "effective_basis": {
             "enum": [
@@ -158,11 +175,12 @@
               "audit_completed_date",
               "notice_date",
               "transaction_date"
-            ]
+            ],
+            "description": "Which date of the audit selects the version: policy_effective_date, exposure_date, audit_completed_date, notice_date or transaction_date."
           },
           "applies_when": {
             "type": "string",
-            "description": "An expression in the language of reference/rules/EXPRESSIONS.md"
+            "description": "An extra condition, written in the expression language of reference/rules/EXPRESSIONS.md. The engine reads it against the facts of the run."
           },
           "operator": {
             "enum": [
@@ -184,7 +202,8 @@
               "date_window",
               "decision_table",
               "custom"
-            ]
+            ],
+            "description": "The kind of calculation, from the list in the specification. The value custom means a bound function holds a calculation no operator expresses."
           },
           "inputs": {
             "type": "array",
@@ -197,6 +216,7 @@
                 "required",
                 "when_missing"
               ],
+              "description": "name (optional): the key the function reads. path: where the fact is in payload 0.4. type: the kind of value. required: whether the rule needs it. accepted_validity: the date kinds the rule accepts. min_confidence: the least extraction confidence. when_missing: hold, skip, use_default or request_records.",
               "properties": {
                 "name": {
                   "type": "string",
@@ -207,10 +227,12 @@
                   "description": "A path in payload 0.4, with [*] for every item of a list"
                 },
                 "type": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The kind of value"
                 },
                 "required": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "description": "Whether the rule needs the input"
                 },
                 "accepted_validity": {
                   "type": "array",
@@ -230,7 +252,8 @@
                     "null"
                   ],
                   "minimum": 0,
-                  "maximum": 1
+                  "maximum": 1,
+                  "description": "The least extraction confidence the rule accepts"
                 },
                 "when_missing": {
                   "enum": [
@@ -238,10 +261,12 @@
                     "skip",
                     "use_default",
                     "request_records"
-                  ]
+                  ],
+                  "description": "What the engine does when the input is missing"
                 }
               }
-            }
+            },
+            "description": "The facts the rule reads, as paths in payload 0.4 with [*] for every item of a list. The engine uses them to report in the trace how many values the rule had and from where. A name is the key the function reads the value by."
           },
           "parameters": {
             "type": "array",
@@ -253,27 +278,33 @@
                 "key",
                 "columns"
               ],
+              "description": "table: the reference table. key: the columns the rule searches by. columns: the columns it takes values from.",
               "properties": {
                 "table": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "A table in reference/data"
                 },
                 "key": {
                   "type": "array",
                   "items": {
                     "type": "string"
-                  }
+                  },
+                  "description": "The columns the rule searches by"
                 },
                 "columns": {
                   "type": "array",
                   "items": {
                     "type": "string"
-                  }
+                  },
+                  "description": "The columns the rule takes values from"
                 }
               }
-            }
+            },
+            "description": "The reference tables the rule may read, with the key columns it searches by and the value columns it takes. The engine refuses a read of any other table."
           },
           "decision_table": {
-            "type": "string"
+            "type": "string",
+            "description": "For a rule that picks its result from a dated table of conditions, the file in reference/rules/tables."
           },
           "outputs": {
             "type": "array",
@@ -299,7 +330,8 @@
                   "type": "string"
                 }
               }
-            }
+            },
+            "description": "What the rule writes into the result: findings, premium steps, data quality issues, records requests or flags."
           },
           "rounding": {
             "type": "object",
@@ -328,7 +360,8 @@
                   "per_policy"
                 ]
               }
-            }
+            },
+            "description": "For a rule that produces money: the step, the mode and the stage at which amounts are rounded."
           },
           "authority": {
             "type": "array",
@@ -344,19 +377,24 @@
                 "text_hash",
                 "licence"
               ],
+              "description": "source, citation, edition, retrieved_on, text_hash and licence (public or licensed_reference_only).",
               "properties": {
                 "source": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The document the authority is in"
                 },
                 "citation": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The section cited. A primer citation starts with Section and the number"
                 },
                 "edition": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The edition or date of the source"
                 },
                 "retrieved_on": {
                   "type": "string",
-                  "format": "date"
+                  "format": "date",
+                  "description": "The date the cited text was read"
                 },
                 "text_hash": {
                   "type": [
@@ -369,32 +407,39 @@
                   "enum": [
                     "public",
                     "licensed_reference_only"
-                  ]
+                  ],
+                  "description": "Whether the source is public or licensed"
                 }
               }
-            }
+            },
+            "description": "The legal or manual basis of the rule. Each entry names its source, the section cited, the edition, the date it was retrieved, a hash of the cited text (null until retrieved) and the licence."
           },
           "tests": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The unit tests of this version, as <file>::<test name>. The checker requires each one to exist."
           }
         }
-      }
+      },
+      "description": "One entry for each version of the rule's method. The engine picks the version whose dates contain the selection date."
     },
     "explanation": {
-      "type": "string"
+      "type": "string",
+      "description": "What the rule does, written for an auditor."
     },
     "explanation_template": {
-      "type": "string"
+      "type": "string",
+      "description": "The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output."
     },
     "owner": {
       "enum": [
         "premium audit",
         "actuarial",
         "compliance"
-      ]
+      ],
+      "description": "The role accountable for the rule: premium audit, actuarial or compliance."
     },
     "status": {
       "enum": [
@@ -403,7 +448,8 @@
         "approved",
         "published",
         "retired"
-      ]
+      ],
+      "description": "Where the record is in its life: draft (written, authority not yet confirmed), in_review, approved (a second person reviewed it), published (in a rule set) or retired."
     },
     "history": {
       "type": "array",
@@ -446,7 +492,8 @@
             ]
           }
         }
-      }
+      },
+      "description": "Every change to the record, with who made it, who approved it and why. date, change, author, approver, reason and ticket."
     }
   }
 }

@@ -151,6 +151,16 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | terrorism | MS |  |  | 29,719.01 |
 | minimum premium | MS |  |  | 29,719.01 |
 
+## Human review
+
+The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.
+
+| Item | Who confirms | What the auditor decides | Answer sheet |
+| --- | --- | --- | --- |
+| RV-F10 | underwriting | Decide how payroll for work in TN is treated, and whether Item 3C needs amending | confirm: Underwriting will amend Item 3C to list Tennessee at renewal. The Tennessee payroll stays held in this audit. |
+
+The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py c06-trucking-multistate. The committed result shows the audit before the decisions.
+
 ## How the extracted data is traced
 
 Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.
@@ -225,31 +235,6 @@ The net pay on the settlement statement, which equals the ledger payment of 22 A
   ]
 }
 ```
-
-## The quality check
-
-tools/quality_check.py checked 18 files and 3226 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 6 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 483 of 483 confirmed (440 exactly, 39 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D003 p4 line_1: OCR reads 'th', label says '11'
-- D004 p7 line_1: OCR reads 'he', label says '11'
-- D020 p1 class_rows[0].payroll: OCR reads '16" COC', label says '168,000'
-- D024 p4 row[TN].jurisdiction: OCR reads 'rh', label says 'TN'
-- D030 p1 employee_ssn[0]: OCR reads '139.4]. 2 34€', label says '939-41-2346'
-- D030 p1 employee_wages[4]: OCR reads '1t 488.9', label says '11,480.00'
 
 ## The expected files
 

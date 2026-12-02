@@ -143,6 +143,17 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | terrorism | WI |  |  | 15,675.12 |
 | minimum premium | WI |  |  | 15,675.12 |
 
+## Human review
+
+The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.
+
+| Item | Who confirms | What the auditor decides | Answer sheet |
+| --- | --- | --- | --- |
+| RV-CONFLICT-E2-title-1 | auditor | Two statements disagree about who holds the office of Manager at Badger Precision Machining LLC: Robert Lindqvist and Dale Hartmann. The earlier statement holds for now. Decide which statement is right | resolve_conflict: The later letter is the current statement of who manages Badger. The auditor uses it from 27 March. |
+| RV-E2-GAP | underwriting | Decide whether the endorsement naming Badger Precision Machining LLC applies from the acquisition date, and how the payroll and claim in the gap are treated | confirm: Underwriting will decide the endorsement date with the carrier. The payroll and the claim in the gap stay held in this audit. |
+
+The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py c13-holding-company-wi. The committed result shows the audit before the decisions.
+
 ## How the extracted data is traced
 
 Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.
@@ -212,28 +223,6 @@ The links in the party matching request: Lindqvist is one person serving both co
   }
 ]
 ```
-
-## The quality check
-
-tools/quality_check.py checked 18 files and 3306 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1566 of 1569 confirmed (1528 exactly, 34 by OCR of the page, 4 by OCR of the value's region) | 0 | 3 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D006 page 1: OCR does not find '28,018.96'
-- D007 page 4: OCR does not find '81,676.63'
-- D008 page 7: OCR does not find '95,797.36'
 
 ## The expected files
 

@@ -343,6 +343,10 @@ class Evaluation:
         return [{'rule_id': d['rule_id'], 'item_id': d['item_id'], 'original_output': d['original_output'], 'new_output': d['new_output'], 'auditor': d['decided_by'], 'decided_on': d['decided_on'], 'reason': d['reason']}
                 for d in (self.spec.get('hitl') or {}).get('decisions', [])]
 
+    def answered(self):
+        """The review items an auditor has answered. They leave the list of open items and stay in the result as overrides."""
+        return {d['item_id'] for d in (self.spec.get('hitl') or {}).get('decisions', [])}
+
     def review_block(self, code):
         """The review record. With no recorded decision it follows the outcome. With decisions it names the reviewer and what they decided."""
         ds = (self.spec.get('hitl') or {}).get('decisions', [])
@@ -359,7 +363,7 @@ class Evaluation:
         return {
          'header': {'audit_id': spec['audit']['audit_id'], 'engagement_id': spec['audit']['engagement_id'], 'policy_number': spec['policy']['number'], 'line': 'WC', 'format_version': '0.2',
                     'run': {'run_id': 'expected', 'completed_at': spec['audit']['completed_at'], 'payload_fingerprint': 'expected', 'ruleset_fingerprint': 'expected', 'engine_version': 'expected', 'model_calls': 0}},
-         'outcome': {'code': code, 'reason_code': v['ex'].get('reason_code', code), 'review_items': ctx.acc['review_items']},
+         'outcome': {'code': code, 'reason_code': v['ex'].get('reason_code', code), 'review_items': [i for i in ctx.acc['review_items'] if i['item_id'] not in self.answered()]},
          'flags': ctx.acc['flags'], 'checks': [{'check_id': c, 'order': i + 1, 'result': r, 'fields_read': [fr(x) for x in fl]} for i, (c, r, fl) in enumerate(checks)],
          'findings': findings,
          'exposure_by_state_class': [{'state': s, 'class_code': c, 'basis': 'payroll', 'estimated': float(self.estimates.get((s, c), D(0))), 'audited': float(val), 'difference': float(val - self.estimates.get((s, c), D(0))),
@@ -447,7 +451,7 @@ class GLEvaluation(Evaluation):
         return {
          'header': {'audit_id': spec['audit']['audit_id'], 'engagement_id': spec['audit']['engagement_id'], 'policy_number': spec['policy']['number'], 'line': 'GL', 'format_version': '0.2',
                     'run': {'run_id': 'expected', 'completed_at': spec['audit']['completed_at'], 'payload_fingerprint': 'expected', 'ruleset_fingerprint': 'expected', 'engine_version': 'expected', 'model_calls': 0}},
-         'outcome': {'code': code, 'reason_code': v['ex'].get('reason_code', code), 'review_items': ctx.acc['review_items']}, 'flags': [],
+         'outcome': {'code': code, 'reason_code': v['ex'].get('reason_code', code), 'review_items': [i for i in ctx.acc['review_items'] if i['item_id'] not in self.answered()]}, 'flags': [],
          'checks': [{'check_id': c, 'order': i + 1, 'result': r, 'fields_read': [fr(x) for x in fl]} for i, (c, r, fl) in enumerate(checks)], 'findings': findings,
          'exposure_by_state_class': [{'state': s, 'class_code': c, 'basis': self.basis(c), 'estimated': float(self.estimates.get((s, c), D(0))), 'audited': float(val), 'difference': float(val - self.estimates.get((s, c), D(0))),
                                       'computed_from': [f'{self.basis(c).replace("_", " ")} in class {c}, {self.truth.period_start} to {self.truth.period_end}']} for (s, c), val in sorted(aud.items())],

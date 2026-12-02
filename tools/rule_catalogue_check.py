@@ -19,7 +19,7 @@ Exit status 0 when nothing is reported.
 import os, sys, re, json, csv, ast, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [os.path.join(HERE, 'builder'), HERE, os.path.join(ROOT, 'reference')]
-import rules as R, evaluate, primer
+import rules as R, evaluate, primer, rule_record_docs, table_docs
 from loader import ReferencePack
 
 def schema_has_path(schema, path):
@@ -52,6 +52,9 @@ def run():
     payload = json.load(open(os.path.join(ROOT, 'schemas', 'premium_audit.payload.v0.4.schema.json')))
     pack = ReferencePack(os.path.join(ROOT, 'reference')); sections = primer.sections()
     for rid, rec in sorted(cat.records.items()):
+        fn = R.REGISTRY.get(rid)
+        if fn and rec.get('function') != f'tools/builder/{fn.__module__}.py::{fn.__name__}': out.append(f"{rid}: the record names {rec.get('function')} but the function bound to it is {fn.__qualname__}")
+        if open(rec['_file']).read() != rule_record_docs.render(rec): out.append(f'{rid}: the file is not in canonical form. Run python tools/rule_record_docs.py {rid}')
         spans = []
         for v in rec['versions']:
             tag = f"{rid} {v['version']}"
@@ -108,6 +111,9 @@ def run():
             if r.get('verified') not in allowed: out.append(f"table {t} row {i}: verified {r.get('verified')!r} is not allowed")
             if not r.get('source'): out.append(f'table {t} row {i}: no source')
     out += [f'pack: {e}' for e in pack.validate()]
+    rp = os.path.join(R.RULES_DIR, 'README.md')
+    if not os.path.exists(rp) or open(rp).read() != rule_record_docs.render_readme(): out.append('reference/rules/README.md is out of date. Run python tools/rule_record_docs.py')
+    out += [f'table docs: {e}' for e in table_docs.check()]
     # decision tables
     for f in sorted(os.listdir(os.path.join(R.RULES_DIR, 'tables'))):
         rows = list(csv.DictReader(open(os.path.join(R.RULES_DIR, 'tables', f))))

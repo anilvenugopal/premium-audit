@@ -158,6 +158,16 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | terrorism | TN |  |  | 7,328.64 |
 | minimum premium | TN |  |  | 7,328.64 |
 
+## Human review
+
+The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.
+
+| Item | Who confirms | What the auditor decides | Answer sheet |
+| --- | --- | --- | --- |
+| RV-E2 | underwriting | Confirm whether Copper Kettle Catering LLC should be added as a named insured, and from what date | confirm: Underwriting will review adding Copper Kettle Catering LLC as a named insured from the policy effective date. This audit keeps its payroll held until the endorsement is issued. |
+
+The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py c02-restaurant-group. The committed result shows the audit before the decisions.
+
 ## How the extracted data is traced
 
 Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.
@@ -274,28 +284,6 @@ A server's reported tips for a quarter, added from each register cell. Tennessee
   }
 }
 ```
-
-## The quality check
-
-tools/quality_check.py checked 18 files and 5653 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 1 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2099 of 2101 confirmed (2056 exactly, 35 by OCR of the page, 8 by OCR of the value's region) | 0 | 2 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D024 p1 class_rows[0].payroll: OCR reads '7¥Z,.00C', label says '982,000'
-- D007 page 7: OCR does not find '20,078.00'
-- D009 page 19: OCR does not find '24,584.00'
 
 ## The expected files
 

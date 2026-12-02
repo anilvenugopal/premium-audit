@@ -136,6 +136,16 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | terrorism | IL |  |  | 33,435.12 |
 | minimum premium | IL |  |  | 33,435.12 |
 
+## Human review
+
+The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.
+
+| Item | Who confirms | What the auditor decides | Answer sheet |
+| --- | --- | --- | --- |
+| RV-F9-L01 | auditor | Confirm whether Lakefront Staffing Solutions, Inc. covered its workers at the insured's premises after 2025-06-30, or charge the labor portion of its invoices | confirm: The staffing firm sent no certificate for the months after its coverage ended. The auditor has asked for it, and the labor portion stays held until it arrives. |
+
+The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py c10-manufacturer-staffing-il. The committed result shows the audit before the decisions.
+
 ## How the extracted data is traced
 
 Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.
@@ -325,22 +335,6 @@ Its period and amount are read from the statement row, the firm's address from i
   }
 }
 ```
-
-## The quality check
-
-tools/quality_check.py checked 12 files and 4051 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1953 of 1953 confirmed (1930 exactly, 18 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

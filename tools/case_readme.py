@@ -124,6 +124,17 @@ def write(folder):
         out.append(f"| {f['finding_id']} {FINDINGS[f['finding_id']]} | {f['instance_id']} | {f['status']} | {money(f['exposure_change'])} | {money(f['premium_change']) if f.get('premium_change') is not None else 'within class totals'} |")
     out += ['', '## The expected premium', '', '| Step | State | Class | Factor | Amount |', '| --- | --- | --- | --- | --- |']
     for s in pr['steps']: out.append(f"| {s['step'].replace('_', ' ')} | {s.get('state', '')} | {s.get('class_code', '')} | {s.get('factor', '') if s.get('factor') is not None else ''} | {money(s['output'])} |")
+    # human review
+    items = r['outcome']['review_items']; hp = f'{folder}/hitl.json'
+    if items or os.path.exists(hp):
+        out += ['', '## Human review', '', 'The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.', '']
+        sheet = {d['item_id']: d for d in json.load(open(hp))['decisions']} if os.path.exists(hp) else {}
+        if items:
+            out += ['| Item | Who confirms | What the auditor decides | Answer sheet |', '| --- | --- | --- | --- |']
+            out += [f"| {i['item_id']} | {i['who_confirms']} | {i['text']} | {(sheet[i['item_id']]['decision'] + ': ' + sheet[i['item_id']]['reason']) if i['item_id'] in sheet else 'none'} |" for i in items]
+        if sheet: out += ['', 'The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py ' + os.path.basename(folder) + '. The committed result shows the audit before the decisions.']
+        else: out += ['', 'No answer sheet exists for this case.']
+        out.append('')
     # provenance
     counts, _ = provenance_check.run(folder)
     out += ['', '## How the extracted data is traced', '',

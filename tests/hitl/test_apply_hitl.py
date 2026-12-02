@@ -48,7 +48,8 @@ def test_confirm_closes_an_item_and_changes_nothing_else():
         before = result(dst)
         decide(dst, [dict(D, item_id='RV-DATE-crewlist', decision='confirm', reason='Seen. The list stays unused until dated crew records arrive')])
         apply_hitl.apply(dst, build=True); after = result(dst)
-        assert after['date_check']['counts'] == before['date_check']['counts'] and after['overrides'][0]['decision' if False else 'item_id'] == 'RV-DATE-crewlist'
+        assert after['date_check']['counts'] == before['date_check']['counts'] and after['overrides'][0]['item_id'] == 'RV-DATE-crewlist'
+        assert 'RV-DATE-crewlist' not in [i['item_id'] for i in after['outcome']['review_items']]   # answered, so no longer open
         assert after['premium'] == before['premium']
     finally: shutil.rmtree(tmp)
 

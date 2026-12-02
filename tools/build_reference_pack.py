@@ -19,6 +19,34 @@ EFF = [col('effective_from', 'date', 'First policy effective date the row applie
 PROV = [col('source', 'string', 'Where the value comes from, or the basis of an approximation'),
         col('verified', 'enum', 'public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself', cl='verified')]
 COVERAGE_START = '2024-01-01'
+# What a table does not yet hold, so a reader of its companion file knows where it stops
+KNOWN_GAPS = {
+ 'el_increased_limits': 'No rows yet. The specification names the table and states no factors. Rule increased_limits_charge needs it in work package 5, and so do W15 and W21.',
+ 'waiver_of_subrogation': 'No rows yet. The charges are carrier filings and the specification states none. W12 needs it.',
+ 'gl_class_versions': 'No rows yet. The dates on which each state adopts the ISO classification revision are not stated.',
+ 'construction_wage_credit': 'Only the qualifying wages are loaded. The credit bands for New Jersey and Pennsylvania, the New York CPAP table, the Delaware DCCPAP table and the NCCI CCPAP states are not stated. W27, W28 and W29 need them.',
+ 'expense_allowance': 'Texas, Mississippi, Massachusetts and Michigan are marked open, because the state treatment is not yet confirmed.',
+ 'state_misc_values': 'The domestic per capita amounts are not loaded, because the specification does not state them.',
+ 'payroll_rules': 'The state exceptions from research item A10 are not loaded. The research report is not in the repository.',
+ 'gl_sales_items': 'The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded.',
+ 'classification_rules': 'The states where interchange of labor applies to all business, and where it applies only to construction, erection or stevedoring, are not loaded.',
+ 'cancellation_rules': 'The short-rate tables themselves are not loaded. The rows only name them.',
+ 'telecommuter_rules': 'Texas is left out, because the date NCCI Item B-1451 adds it is not stated.',
+ 'noncompliance': 'North Carolina is loaded as a multiple of payroll. The specification also describes it as a multiple of premium.',
+}
+CL_DOC = {
+ 'state': 'Two-letter codes of the 50 states and the District of Columbia.', 'state_or_all': 'A state code, or ALL for a row that applies in every state.', 'state_or_ncci': 'A state code, or NCCI for the national code.',
+ 'bureau': 'The rating organization whose manual applies: NCCI, a state fund, or an independent bureau.', 'market': 'How workers compensation is sold in a state: through NCCI, through an independent bureau, or only by a state fund.',
+ 'pricing_type': 'What the bureau publishes for a class: a loss cost, a pure premium or a rate.', 'industry_group': 'The industry group of a workers compensation class.', 'hazard_group': 'The hazard group, A to G, of a class.',
+ 'premium_basis': 'What the premium of a workers compensation class is measured on.', 'federal_flag': 'F for a class that includes federal exposure, M for admiralty or railroad exposure.', 'dual_wage_side': 'For a class that exists in a high wage and a low wage form, which side a row is.',
+ 'footnote_flag_set': 'The flags printed after a class code on a loss cost page.', 'state_misc_item': 'The kinds of state value held in state_misc_values.', 'expense_method': 'How a per diem is treated: a daily cap, substantiated expense only, a reasonableness review, or open.',
+ 'owner_type': 'The kind of owner whose payroll an officer limit applies to.', 'payroll_rule': 'The payroll rules held in payroll_rules: overtime, tips, service charges, deferrals, and whether each pay component counts.',
+ 'subcontract_type': 'The kind of subcontract, which sets the Rule 2-H minimum share.', 'carrier': 'The carriers that write the case suite.', 'carrier_item': 'The values a carrier files for a state.',
+ 'discount_table': 'The premium discount table: type_a for stock carriers, type_b for non-stock.', 'algorithm_step': 'The steps of the rating algorithm, in the names the result uses.', 'audit_requirement': 'The audit requirements held in audit_requirements.',
+ 'noncompliance_method': 'How the audit noncompliance charge is set: a multiple of premium, a multiple of payroll, or the cost of the audit.', 'match_type': 'Whether two class codes correspond exactly or only in part.',
+ 'gl_basis': 'The premium bases of general liability classes.', 'products_rating': 'Whether products and completed operations are rated within the class or separately.', 'treatment': 'Whether an item is included in or excluded from a premium basis.',
+ 'gl_rule': 'The carrier rules for general liability audits.', 'verified': 'How far a row has been confirmed: public_fact, needs_licensed_confirmation or design_decision.', 'effective_date_basis': 'How the effective date of a row was set.',
+}
 # Columns that hold a percentage are stored as percentages, never as fractions.
 PERCENT = {('premium_discount', 'discount'), ('subcontractor_minimums', 'minimum_share'), ('deductible_ler', 'loss_elimination_ratio')}
 PERCENT_ITEMS = {('carrier_rating_values', 'rate_deviation'), ('state_misc_values', 'uslh_coverage_percentage')}
@@ -66,7 +94,7 @@ T = {
  'carrier_rating_values': ('Values a carrier files for a state', 'one row per carrier, state, item and effective period', ['carrier', 'state', 'item', 'effective_date'], True,
    [CARRIER, S, col('item', 'enum', 'Value', cl='carrier_item'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'Carrier rate filings'),
  'premium_discount': ('Premium discount by band of standard premium', 'one row per carrier, state, table type, band and effective period', ['carrier', 'state', 'table_type', 'band_from', 'effective_date'], True,
-   [CARRIER, S, col('table_type', 'enum', 'type_a (stock, code 0063) or type_b (non-stock, code 0064)', cl='discount_table'), col('band_from', 'decimal', 'From', unit='USD'), col('band_to', 'decimal', 'To. Blank for the top band', False, unit='USD'), col('discount', 'decimal', 'Discount', unit='fraction')], 'Carrier rate filings'),
+   [CARRIER, S, col('table_type', 'enum', 'type_a (stock, code 0063) or type_b (non-stock, code 0064)', cl='discount_table'), col('band_from', 'decimal', 'Start of the band of standard premium. The band begins just after this amount', unit='USD'), col('band_to', 'decimal', 'End of the band of standard premium, inclusive. Blank for the top band', False, unit='USD'), col('discount', 'decimal', 'The share of the standard premium inside this band that is discounted', unit='fraction')], 'Carrier rate filings'),
  'premium_algorithm': ('Rating steps in order with their statistical codes', 'one row per state, step and effective period', ['state', 'step_order', 'effective_date'], True,
    [S, col('step_order', 'integer', 'Order'), col('step_id', 'enum', 'Step', cl='algorithm_step'), col('statistical_code', 'string', 'Statistical code', False), col('basis', 'string', 'What the step applies to')], 'Bureau premium algorithms; statistical plans'),
  'statistical_codes': ('Statistical codes for premium items', 'one row per code and scope', ['code', 'scope'], False,
@@ -147,7 +175,7 @@ J('metadata/dataset.json', ds)
 for t, (desc, grain, key, dated, cols, lic) in T.items():
     names = [c['name'] for c in cols]; std = ([] if 'state' in names else [col('state', 'string', 'State, or ALL where the row applies everywhere', cl='state_or_all')]) + EFF + PROV
     J(f'data/schemas/{t}.json', {'table': t, 'description': desc, 'file': f'data/{t}.csv', 'grain': grain, 'key': [('effective_from' if k == 'effective_date' else k) for k in key], 'effective_dated': dated,
-        'lookup': LOOKUP.get(t, {'kind': 'exact'}), 'allow_gaps': False, 'columns': cols + std, 'licensed_equivalent': lic})
+        'lookup': LOOKUP.get(t, {'kind': 'exact'}), 'allow_gaps': False, 'columns': cols + std, 'licensed_equivalent': lic, **({'known_gaps': KNOWN_GAPS[t]} if t in KNOWN_GAPS else {})})
 
 STATES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut', 'DE': 'Delaware', 'DC': 'District of Columbia', 'FL': 'Florida', 'GA': 'Georgia', 'HI': 'Hawaii', 'ID': 'Idaho', 'IL': 'Illinois', 'IN': 'Indiana', 'IA': 'Iowa', 'KS': 'Kansas', 'KY': 'Kentucky', 'LA': 'Louisiana', 'ME': 'Maine', 'MD': 'Maryland', 'MA': 'Massachusetts', 'MI': 'Michigan', 'MN': 'Minnesota', 'MS': 'Mississippi', 'MO': 'Missouri', 'MT': 'Montana', 'NE': 'Nebraska', 'NV': 'Nevada', 'NH': 'New Hampshire', 'NJ': 'New Jersey', 'NM': 'New Mexico', 'NY': 'New York', 'NC': 'North Carolina', 'ND': 'North Dakota', 'OH': 'Ohio', 'OK': 'Oklahoma', 'OR': 'Oregon', 'PA': 'Pennsylvania', 'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming'}
 BUREAU = {'CA': 'WCIRB-CA', 'DE': 'DCRB-DE', 'IN': 'ICRB-IN', 'MA': 'WCRIBMA-MA', 'MI': 'CAOM-MI', 'MN': 'MWCIA-MN', 'NJ': 'CRIB-NJ', 'NY': 'NYCIRB-NY', 'NC': 'NCRB-NC', 'PA': 'PCRB-PA', 'WI': 'WCRB-WI'}
@@ -172,7 +200,7 @@ CL = {'state': sorted(STATES), 'state_or_all': ['ALL'] + sorted(STATES), 'state_
  'gl_basis': ['admissions', 'area', 'each', 'gross_sales', 'payroll', 'total_cost', 'total_operating_expenditures', 'units'], 'products_rating': ['included', 'separate'], 'treatment': ['include', 'exclude'],
  'gl_rule': ['uninsured_subcontractor_treatment', 'intercompany_sales_between_named_insureds', 'minimum_premium_applies', 'clerical_payroll_rated'],
  'verified': ['public_fact', 'needs_licensed_confirmation', 'design_decision'], 'effective_date_basis': ['actual', 'filing_cycle', 'coverage_start']}
-for k, v in CL.items(): J(f'metadata/code_lists/{k}.json', {'code_list': k, 'values': v})
+for k, v in CL.items(): J(f'metadata/code_lists/{k}.json', {'code_list': k, 'description': CL_DOC[k], 'values': v})
 ROWS = {t: [] for t in T}
 def add(t, **r):
     r.setdefault('confirm', 'false'); ROWS[t].append({k: ('true' if v is True else 'false' if v is False else v) for k, v in r.items()})

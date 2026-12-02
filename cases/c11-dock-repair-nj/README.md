@@ -122,6 +122,16 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | terrorism | NJ |  |  | 59,903.95 |
 | minimum premium | NJ |  |  | 59,903.95 |
 
+## Human review
+
+The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.
+
+| Item | Who confirms | What the auditor decides | Answer sheet |
+| --- | --- | --- | --- |
+| RV-F10-FED | underwriting | Decide with underwriting whether to add the longshore endorsement and how to treat the federal exposure for the expired term | confirm: Underwriting will add the longshore endorsement at renewal and has referred the federal exposure of the expired term to coverage counsel. The figures in this audit do not change. |
+
+The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py c11-dock-repair-nj. The committed result shows the audit before the decisions.
+
 ## How the extracted data is traced
 
 Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.
@@ -214,26 +224,6 @@ A held federal exposure finding, for one carpenter:
   ]
 }
 ```
-
-## The quality check
-
-tools/quality_check.py checked 10 files and 2259 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 1 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1074 of 1074 confirmed (1054 exactly, 16 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D002 p1 line_1: OCR reads 'Be', label says '11'
 
 ## The expected files
 

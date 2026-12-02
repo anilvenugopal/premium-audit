@@ -48,7 +48,8 @@ class Catalogue:
         missing = sorted(set(self.records) - set(REGISTRY)); extra = sorted(set(REGISTRY) - set(self.records))
         if missing or extra or self.errors: raise RuleError(f'catalogue mismatch. Records with no function: {missing}. Functions with no record: {extra}. Record errors: {self.errors[:5]}')
         for rid, fn in REGISTRY.items():
-            if getattr(fn, 'kind', None) not in (None, self.records[rid]['kind']): raise RuleError(f'{rid}: the function and the record disagree about the kind')
+            named = self.records[rid].get('function')
+            if named != f'tools/builder/{fn.__module__}.py::{fn.__name__}': raise RuleError(f"{rid}: the record names {named} but the function bound to it is tools/builder/{fn.__module__}.py::{fn.__name__}")
 
     def content_hash(self):
         """The content hash of every record, decision table and reference table."""

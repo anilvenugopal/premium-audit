@@ -21,7 +21,7 @@ def fmt_spec(path, spec):
         if json.dumps(json.loads(raw), indent=1, ensure_ascii=ea) in (raw, raw.rstrip('\n')): return json.dumps(spec, indent=1, ensure_ascii=ea) + ('\n' if raw.endswith('\n') else '')
     return json.dumps(spec, indent=1, ensure_ascii=False)
 
-def apply(folder, build=False):
+def apply(folder, build=False, quiet=False):
     folder = folder.rstrip('/'); hp = os.path.join(folder, 'hitl.json'); sp = os.path.join(folder, 'spec.json'); rp = os.path.join(folder, 'expected', 'result.json')
     if not os.path.exists(hp): raise SystemExit(f'{hp} does not exist. Write the decisions there first')
     schema = json.load(open(os.path.join(ROOT, 'schemas', 'hitl.decisions.v0.1.schema.json'))); data = json.load(open(hp))
@@ -50,8 +50,8 @@ def apply(folder, build=False):
         plan['decisions'].append(rec); out.append(f"  {iid}: {d['decision']} recorded")
     spec['hitl'] = plan; text = fmt_spec(sp, spec)
     with open(sp, 'w') as f: f.write(text)
-    print(f"{folder}: {len(plan['decisions'])} of {len(data['decisions'])} decisions applied to spec.json"); [print(x) for x in out]
-    if build: subprocess.run([sys.executable, os.path.join(HERE, 'builder', 'build.py'), folder], check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+    if not quiet: print(f"{folder}: {len(plan['decisions'])} of {len(data['decisions'])} decisions applied to spec.json"); [print(x) for x in out]
+    if build: subprocess.run([sys.executable, os.path.join(HERE, 'builder', 'build.py'), folder], check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'), stdout=subprocess.DEVNULL if quiet else None)
     return plan
 
 if __name__ == '__main__':

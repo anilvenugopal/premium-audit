@@ -118,6 +118,16 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | terrorism | AZ |  |  | 3,060.76 |
 | minimum premium | AZ |  |  | 3,060.76 |
 
+## Human review
+
+The engine does not guess what it cannot conclude. It lists a review item for an auditor, and the item names who confirms it.
+
+| Item | Who confirms | What the auditor decides | Answer sheet |
+| --- | --- | --- | --- |
+| RV-F9-L01 | auditor | Confirm whether Saguaro HR Partners, Inc. covered its workers at the insured's premises, or charge the labor portion of its invoices | confirm: The auditor has asked the professional employer organization for its certificate and client endorsement. The invoiced wages stay held under F9 until they arrive. |
+
+The answer sheet is hitl.json in the case folder. To see the decisions applied, run python tools/hitl_demo.py c23-warehouse-peo-arizona. The committed result shows the audit before the decisions.
+
 ## How the extracted data is traced
 
 Every stated value in the expected payload names where it was read. The provenance check, tools/provenance_check.py, confirms each one against the labels.
@@ -230,26 +240,6 @@ The first invoice, its period and amount read from the statement row:
   }
 }
 ```
-
-## The quality check
-
-tools/quality_check.py checked 11 files and 811 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 406 of 407 confirmed (356 exactly, 48 by OCR of the page, 2 by OCR of the value's region) | 0 | 1 |
-
-The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
-
-- D006 page 1: OCR does not find '46,355.03'
 
 ## The expected files
 
