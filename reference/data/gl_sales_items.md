@@ -23,6 +23,7 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 | state | string | yes |  | State, or ALL where the row applies everywhere. One of the 52 values in code list state_or_all. |
 | item | string | yes |  | The item. |
 | include | boolean | yes |  | True when the item is part of gross sales, false when it is deducted. |
+| base | string | yes |  | all, or products_completed_operations where the item is deducted from that premium base only. |
 | effective_from | date | yes |  | First policy effective date the row applies to. |
 | effective_to | date | no |  | Last policy effective date the row applies to. Blank means in force. |
 | effective_date_basis | enum | yes |  | How the effective date was set. One of: actual, filing_cycle, coverage_start. |
@@ -31,28 +32,30 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 ## Who reads it
 
-No rule record declares this table yet.
+Rules that declare it as a parameter table:
 
-Code that names it: none yet.
+- GL-GROSS-SALES, reading base, include, item, state
+
+Code that names it: tools/builder/rules_gl.py.
 
 ## What it holds now
 
-6 rows. States: ALL.
+16 rows. States: ALL.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 6.
-Most common sources: ISO Commercial Lines Manual Rule 24, through secondary training material, and the reference pack table gl_b... (6 rows).
+Verified: needs_licensed_confirmation 16.
+Most common sources: Research report of 29 November 2026, item D1: ISO Rule 24 as summarised by the Cal Audits guide and the Pat... (14 rows); Release 2 specification work package 5, rule gl_gross_sales: intercompany sales are included unless an endo... (2 rows).
 
 ## Known gaps
 
-The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded.
+Loaded from research item D1 of the report of 29 November 2026, which rests on secondary sources (Cal Audits and Patriot guides). The ISO manual itself is not read. An item the table does not list goes to an auditor.
 
 ## Sample rows
 
 ```csv
-state,item,include,effective_from,effective_to,effective_date_basis,source,verified
-ALL,"Total charged for goods, products, operations and rentals during the period",true,2024-01-01,,coverage_start,"ISO Commercial Lines Manual Rule 24, through secondary training material, and the refer...",needs_licensed_confirmation
-ALL,Sales or excise taxes collected and submitted to a governmental division,false,2024-01-01,,coverage_start,"ISO Commercial Lines Manual Rule 24, through secondary training material, and the refer...",needs_licensed_confirmation
-ALL,"Credits for repossessed, damaged or returned merchandise",false,2024-01-01,,coverage_start,"ISO Commercial Lines Manual Rule 24, through secondary training material, and the refer...",needs_licensed_confirmation
+state,item,include,base,effective_from,effective_to,effective_date_basis,source,verified
+ALL,"Total charged for goods, operations performed, product rentals, and dues or fees, by th...",true,all,2024-01-01,,coverage_start,"Research report of 29 November 2026, item D1: ISO Rule 24 as summarised by the Cal Audi...",needs_licensed_confirmation
+ALL,Foreign exchange discounts,true,all,2024-01-01,,coverage_start,"Research report of 29 November 2026, item D1: ISO Rule 24 as summarised by the Cal Audi...",needs_licensed_confirmation
+ALL,Freight allowances to customers,true,all,2024-01-01,,coverage_start,"Research report of 29 November 2026, item D1: ISO Rule 24 as summarised by the Cal Audi...",needs_licensed_confirmation
 ```
 
 ## Changing a row

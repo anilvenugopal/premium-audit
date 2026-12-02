@@ -33,6 +33,12 @@
       "description": "True when the item is part of gross sales, false when it is deducted"
     },
     {
+      "name": "base",
+      "type": "string",
+      "required": true,
+      "description": "all, or products_completed_operations where the item is deducted from that premium base only"
+    },
+    {
       "name": "effective_from",
       "type": "date",
       "required": true,
@@ -66,5 +72,5 @@
     }
   ],
   "licensed_equivalent": "ISO Commercial Lines Manual Rule 24, through secondary sources",
-  "known_gaps": "The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded."
+  "known_gaps": "Loaded from research item D1 of the report of 29 November 2026, which rests on secondary sources (Cal Audits and Patriot guides). The ISO manual itself is not read. An item the table does not list goes to an auditor."
 }

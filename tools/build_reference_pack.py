@@ -28,7 +28,8 @@ KNOWN_GAPS = {
  'expense_allowance': 'Texas, Mississippi, Massachusetts and Michigan are marked open, because the state treatment is not yet confirmed.',
  'state_misc_values': 'The domestic per capita amounts are not loaded, because the specification does not state them.',
  'payroll_rules': 'The state exceptions of research item A10 are loaded from the report of 29 November 2026, which rests on a secondary source. A value of conditional means the state treats the pay by a condition the rule cannot test alone, and it goes to an auditor. The minimum values of meals and lodging in Montana, Nevada, New Jersey and Wisconsin, and the holiday and vacation exceptions of Kansas and South Dakota, are not stated in the report.',
- 'gl_sales_items': 'The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded.',
+ 'gl_sales_items': 'Loaded from research item D1 of the report of 29 November 2026, which rests on secondary sources (Cal Audits and Patriot guides). The ISO manual itself is not read. An item the table does not list goes to an auditor.',
+ 'gl_coverage_charges': 'Test values only (design_decision). The charges for owners and contractors protective, liquor liability, additional insured and per project aggregate were not found in a source. Replace them with the carrier filings.',
  'classification_rules': 'The states where interchange of labor applies to all business are not loaded, so every state carries the test value construction_erection_stevedoring. The conditions of Rule 1-D-3 are held as a count of three, and the exceptions to the three-year re-audit limit are not loaded.',
  'disease_loadings': 'Two test rows only, so the rule can be tested. The bureau disease loadings by state and class were not found.',
  'cancellation_rules': 'The short-rate tables themselves are not loaded. The rows only name them.',
@@ -145,7 +146,10 @@ T = {
  'telecommuter_rules': ('Class code 8871 for clerical telecommuters', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
    [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value')], 'NCCI Item B-1451 and bureau circulars'),
  'gl_sales_items': ('Items of general liability gross sales, included or deducted', 'one row per item and effective period', ['item', 'effective_date'], True,
-   [SA, col('item', 'string', 'The item'), col('include', 'boolean', 'True when the item is part of gross sales, false when it is deducted')], 'ISO Commercial Lines Manual Rule 24, through secondary sources'),
+   [SA, col('item', 'string', 'The item'), col('include', 'boolean', 'True when the item is part of gross sales, false when it is deducted'), col('base', 'string', 'all, or products_completed_operations where the item is deducted from that premium base only')], 'ISO Commercial Lines Manual Rule 24, through secondary sources'),
+ 'gl_coverage_charges': ('Charges for general liability coverage parts that are not a class premium', 'one row per state, coverage part and effective period', ['state', 'coverage', 'effective_date'], True,
+   [SA, col('coverage', 'string', 'The coverage part: owners_contractors_protective, liquor_liability, additional_insured, per_project_aggregate or if_any_flat'), col('method', 'string', 'flat_per_item, flat_per_project, percent_of_premises_premium or if_any_flat'),
+    col('value', 'decimal', 'The amount in USD, or the percent for percent_of_premises_premium', unit='USD or percent')], 'Carrier general liability filings'),
  'disease_loadings': ('Disease loadings added to the rate of a class', 'one row per state, class, kind and effective period', ['state', 'class_code', 'kind', 'effective_date'], True,
    [SA, col('class_code', 'string', 'Class code'), col('kind', 'string', 'specific, supplemental or supplementary'), col('loading', 'decimal', 'The amount added to the class rate, in USD for each 100 of payroll', unit='USD per 100 of payroll')], 'NCCI Basic Manual Rule 3-A-7 and bureau disease loading tables'),
  'classification_rules': ('Rules of classification that vary by state', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
@@ -364,9 +368,14 @@ for c, d_, b, u, pr, cf in [('91580', 'Contractors—Executive Supervisors or Ex
                             ('10100', 'Bakeries', 'gross_sales', 'per 1,000 of gross sales', 'separate', False), ('53374', 'Food Products Mfg.—Dry', 'gross_sales', 'per 1,000 of gross sales', 'separate', False),
                             ('15224', 'Meat, Fish, Poultry or Seafood Stores', 'gross_sales', 'per 1,000 of gross sales', 'separate', False)]:
     add('gl_classes', class_code=c, description=d_, premium_basis=b, basis_unit=u, products_rating=pr, provenance='public_fact', confirm=cf, source_ref='Published class lists and cross-references. Exact ISO wording to confirm where flagged')
+add('gl_classes', class_code='99001', description='Warehouse, rated by area (test class)', premium_basis='area', basis_unit='per 1,000 square feet', products_rating='included', provenance='approximation', design=True, source_ref='Test class set by the project for case W32 and the unit tests. The ISO class for an area-rated warehouse was not found. Replace it with the ISO class')
+add('gl_classes', class_code='99002', description='Event venue, rated by admissions (test class)', premium_basis='admissions', basis_unit='per 1,000 admissions', products_rating='included', provenance='approximation', design=True, source_ref='Test class set by the project for the unit tests. The ISO class for an admissions-rated venue was not found. Replace it with the ISO class')
 for b, it, tr in [('gross_sales', 'sales or excise taxes collected and submitted to a governmental division', 'exclude'), ('gross_sales', 'credits for repossessed, damaged or returned merchandise', 'exclude'),
                   ('gross_sales', 'finance charges for items sold on installments', 'exclude'), ('gross_sales', 'freight charges', 'exclude'), ('gross_sales', 'royalty income from patents or copyrights that is not product sales', 'exclude'),
-                  ('total_cost', 'labor, materials and equipment for all work let or sublet', 'include'), ('payroll', 'remuneration as defined for the class', 'include')]:
+                  ('total_cost', 'labor, materials and equipment for all work let or sublet', 'include'), ('payroll', 'remuneration as defined for the class', 'include'),
+                  ('area', 'balconies, shafts, stairways, tenant and vacant space, and basements', 'include'), ('area', 'the part of a floor used for building maintenance or mechanical equipment, only where that use covers 50 percent or more of the floor', 'exclude'),
+                  ('admissions', 'every person admitted to an event, whether paid or complimentary', 'include'), ('admissions', 'the insureds own employees, who are working attendees', 'exclude'),
+                  ('total_cost', 'finished equipment installed by a subcontractor that does no other work on it', 'exclude')]:
     add('gl_basis_definitions', premium_basis=b, item=it, treatment=tr, provenance='public_fact', source_ref='RSUI premium base definitions; Penn National premium audit guidance; PropertyCasualty360')
 for s, codes in [('NY', ['91580', '91583', '91585', '91342', '92338', '92478', '98305']), ('MO', ['10100', '15224']), ('NC', ['53374'])]:
     for e, x in [('2024-01-01', '')]:
@@ -438,6 +447,9 @@ for st, m_, f_, src in [('MT', 'multiple_of_premium', '1', 'Premium audit primer
     R2('noncompliance', src, state=st, method=m_, factor=f_, conditions='Up to the multiple' if f_ else 'Cost of the audit', attempts_required='2', statistical_code='9757')
 R2('noncompliance', 'North Carolina Rate Bureau Circular C-16-29, 2 November 2016, Exhibit 1, NC Basic Manual Rule 3.A.12.b: the charge basis is estimated annual premium and the multiplier is up to three times. Conditions: the endorsement WC 00 04 24 is attached at inception and the carrier makes two attempts to obtain the records',
    actual=True, prov='public_fact', state='NC', method='multiple_of_premium', factor='3', conditions='Audit noncompliance charge endorsement attached at inception, and two attempts to obtain the records', attempts_required='2', statistical_code='9757', effective_date='2017-01-01')
+GLC = 'Test value set by the project for the unit tests of the rule GL-COVERAGE-PARTS and case W32. The carrier filing for this coverage part was not found. Replace it with the carrier filing'
+for cov, meth, val in [('owners_contractors_protective', 'flat_per_project', '600'), ('liquor_liability', 'percent_of_premises_premium', '10'), ('additional_insured', 'flat_per_item', '75'), ('per_project_aggregate', 'percent_of_premises_premium', '2'), ('if_any_flat', 'if_any_flat', '250')]:
+    R2('gl_coverage_charges', GLC, design=True, state='ALL', coverage=cov, method=meth, value=val)
 # audit clock
 R2('audit_clock', '11 NYCRR 161.10', actual=True, state='NY', audit_deadline_days='180')
 R2('audit_clock', 'RSA 412:35', actual=True, state='NH', audit_deadline_days='120')
@@ -484,10 +496,14 @@ for st, rid, v, cond in [('OR', 'bonus_included', 'conditional', 'Unanticipated 
     R2('payroll_rules', A10, state=st, rule_id=rid, value=v, condition=cond, rule_ref='State exception')
 # Texas and Wisconsin adopt code 8871 on 1 July 2026. Before that date a clerical telecommuter stays in 8810
 for st in ('TX', 'WI'): R2('telecommuter_rules', 'Code 8871 is not yet adopted in this state before 1 July 2026. A clerical telecommuter is rated under code 8810', actual=True, prov='public_fact' if st == 'TX' else 'approximation', state=st, rule_id='applies', value='false', effective_date='2024-01-01', expiration_date='2026-06-30')
-# gl gross sales items
-for it, inc in [('Total charged for goods, products, operations and rentals during the period', 'true'), ('Sales or excise taxes collected and submitted to a governmental division', 'false'), ('Credits for repossessed, damaged or returned merchandise', 'false'), ('Finance charges for items sold on installments', 'false'),
-                ('Freight charges', 'false'), ('Royalty income from patents or copyrights that is not product sales', 'false')]:
-    R2('gl_sales_items', 'ISO Commercial Lines Manual Rule 24, through secondary training material, and the reference pack table gl_basis_definitions. Needs licensed confirmation. Research item D1 was not available', state='ALL', item=it, include=inc)
+# gl gross sales items: research item D1 of the report of 29 November 2026 (ISO Rule 24, through the Cal Audits guide and the Patriot audit guide, which are secondary sources)
+D1 = 'Research report of 29 November 2026, item D1: ISO Rule 24 as summarised by the Cal Audits guide and the Patriot audit guide, secondary sources. To confirm against the ISO manual'
+for it, inc, base in [('Total charged for goods, operations performed, product rentals, and dues or fees, by the named insured, its concessionaires and anyone trading under its name', 'true', 'all'),
+                      ('Foreign exchange discounts', 'true', 'all'), ('Freight allowances to customers', 'true', 'all'), ('Total sales of consigned goods and warehouse receipts', 'true', 'all'), ('Trade or cash discounts', 'true', 'all'), ('Bad debts', 'true', 'all'),
+                      ('Repossessed installment sales, the amount actually collected', 'true', 'all'), ('Shipping and handling charges', 'true', 'all'), ('Intercompany sales between named insureds', 'true', 'all'), ('Goods moved to the insureds own store, at wholesale value', 'true', 'all'),
+                      ('Sales and excise taxes collected and remitted', 'false', 'all'), ('Credits for returns and repossessions, and allowances for damaged goods', 'false', 'all'), ('Finance charges shown separately', 'false', 'all'),
+                      ('Freight billed separately', 'false', 'all'), ('Royalties that are not product sales', 'false', 'all'), ('Rental receipts', 'false', 'products_completed_operations')]:
+    R2('gl_sales_items', D1 if it not in ('Intercompany sales between named insureds', 'Goods moved to the insureds own store, at wholesale value') else 'Release 2 specification work package 5, rule gl_gross_sales: intercompany sales are included unless an endorsement removes them, and goods moved to the insureds own store count at wholesale value', state='ALL', item=it, include=inc, base=base)
 # classification
 R2('classification_rules', 'NCCI Basic Manual Rule 1-E', state='ALL', rule_id='miscellaneous_employees_take_governing_class', value='true')
 R2('classification_rules', 'NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau', state='NC', rule_id='classification_request_months_after_term', value='12')
@@ -529,7 +545,11 @@ for rep_, val, due, basis, note in [('first', '18', '20', 'from_policy_effective
                                     ('no_exposure', '18', '20', 'from_policy_effective_month', 'A policy with no exposure is reported with no exposure records')]:
     R2('statistical_reporting', 'NCCI Statistical Plan as published by the North Carolina Rate Bureau; PCRB, WCIRB and WCRIBMA statistical pages', state='ALL', report=rep_, valuation_months=val, due_months=due, basis=basis, note=note)
 R2('statistical_reporting', 'PCRB Statistical Plan Section II', state='PA', report='no_exposure_class_code', valuation_months='18', due_months='20', basis='from_policy_effective_month', note='Class code 1111 for a policy with no exposure')
-RP = [('federal_form_difference_floor', '1000.00', 'USD', 'approximation', 'Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and the percentage below before an auditor reviews it. Set by the project', 'design'),
+RP = [('area_mechanical_exclusion_percent', '50', 'percent', 'approximation', 'Research report of 29 November 2026, item D3: the part of a floor used for building maintenance or mechanical equipment is excluded from area only where that use covers 50 percent or more of the floor. A secondary source. To confirm against the ISO manual', 'lic'),
+      ('gl_flat_amount_executive_officer', '50000.00', 'USD per year', 'approximation', 'Test value set by the project. GL payroll counts an executive officer at a flat amount, and the amount was not found. Set by the project', 'design'),
+      ('gl_flat_amount_partner', '50000.00', 'USD per year', 'approximation', 'Test value set by the project. GL payroll counts a partner at a flat amount, and the amount was not found. Set by the project', 'design'),
+      ('gl_flat_amount_sole_proprietor', '50000.00', 'USD per year', 'approximation', 'Test value set by the project. GL payroll counts a sole proprietor at a flat amount, and the amount was not found. Set by the project', 'design'),
+      ('federal_form_difference_floor', '1000.00', 'USD', 'approximation', 'Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and the percentage below before an auditor reviews it. Set by the project', 'design'),
       ('federal_form_difference_percent', '2', 'percent', 'approximation', 'See federal_form_difference_floor. Set by the project', 'design'),
       ('vehicle_contract_payroll_divisor', '3', 'divisor', 'approximation', 'Release 2 specification work package 5, rule vehicles_under_contract: one third of the contract price, with fuel and maintenance added, counts as drivers payroll. To confirm against the licensed manual', 'lic'),
       ('finding_rounding_floor', '1.00', 'USD', 'approximation', 'Exposure differences below this amount come from dividing salaries across pay dates and raise no finding. Set by the project', 'design'),

@@ -40,20 +40,22 @@ Rules that declare it as a parameter table:
 - F7-LIMIT, reading rule_id, value
 - F8-OT, reading rule_id, value
 - F8-TIPS, reading rule_id, value
+- GL-AREA-ADMISSIONS-TOTAL-COST, reading rule_id, value
+- GL-PAYROLL-DEFINITION, reading rule_id, value
 - OFFICER-EDGE-CASES, reading rule_id, value
 - OUT-DECISION, reading rule_id, value
 - PS-GL-CLASS, reading rule_id, value
 - VEHICLES-UNDER-CONTRACT, reading rule_id, value
 - VERIFICATION-940-943, reading rule_id, value
 
-Code that names it: tools/builder/evaluate.py, tools/builder/rules_payroll.py, tools/builder/rules_process.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_gl.py, tools/builder/rules_payroll.py, tools/builder/rules_process.py.
 
 ## What it holds now
 
-11 rows. States: ALL.
+15 rows. States: ALL.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: design_decision 8, needs_licensed_confirmation 3.
-Most common sources: Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and the percentage below... (1 rows); See federal_form_difference_floor. Set by the project (1 rows); Release 2 specification work package 5, rule vehicles_under_contract: one third of the contract price, with... (1 rows).
+Verified: design_decision 11, needs_licensed_confirmation 4.
+Most common sources: Research report of 29 November 2026, item D3: the part of a floor used for building maintenance or mechanic... (1 rows); Test value set by the project. GL payroll counts an executive officer at a flat amount, and the amount was ... (1 rows); Test value set by the project. GL payroll counts a partner at a flat amount, and the amount was not found. ... (1 rows).
 
 ## Known gaps
 
@@ -63,9 +65,9 @@ None recorded.
 
 ```csv
 state,rule_id,value,unit,effective_from,effective_to,effective_date_basis,source,verified
-ALL,federal_form_difference_floor,1000.00,USD,2024-01-01,,coverage_start,"Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and ...",design_decision
-ALL,federal_form_difference_percent,2,percent,2024-01-01,,coverage_start,See federal_form_difference_floor. Set by the project,design_decision
-ALL,vehicle_contract_payroll_divisor,3,divisor,2024-01-01,,coverage_start,"Release 2 specification work package 5, rule vehicles_under_contract: one third of the ...",needs_licensed_confirmation
+ALL,area_mechanical_exclusion_percent,50,percent,2024-01-01,,coverage_start,"Research report of 29 November 2026, item D3: the part of a floor used for building mai...",needs_licensed_confirmation
+ALL,gl_flat_amount_executive_officer,50000.00,USD per year,2024-01-01,,coverage_start,"Test value set by the project. GL payroll counts an executive officer at a flat amount,...",design_decision
+ALL,gl_flat_amount_partner,50000.00,USD per year,2024-01-01,,coverage_start,"Test value set by the project. GL payroll counts a partner at a flat amount, and the am...",design_decision
 ```
 
 ## Changing a row

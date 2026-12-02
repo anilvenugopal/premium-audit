@@ -38,10 +38,10 @@ Code that names it: none yet.
 
 ## What it holds now
 
-7 rows. States: ALL.
+12 rows. States: ALL.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: public_fact 7.
-Most common sources: RSUI premium base definitions; Penn National premium audit guidance; PropertyCasualty360 (7 rows).
+Verified: public_fact 12.
+Most common sources: RSUI premium base definitions; Penn National premium audit guidance; PropertyCasualty360 (12 rows).
 
 ## Known gaps
 

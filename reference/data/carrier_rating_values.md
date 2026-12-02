@@ -36,13 +36,15 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 Rules that declare it as a parameter table:
 
 - EXPENSE-CONSTANT-POLICY, reading carrier, item, state, value
+- GL-COVERAGE-PARTS, reading carrier, item, state, value
+- GL-PAYROLL-DEFINITION, reading carrier, item, state, value
 - PS-EXPENSE-CONSTANT, reading carrier, item, state, value
 - PS-GL-MINIMUM, reading carrier, item, state, value
 - PS-MANUAL, reading carrier, item, state, value
 - PS-MINIMUM, reading carrier, item, state, value
 - PS-STOP-GAP, reading carrier, item, state, value
 
-Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builder/rules_charges.py.
+Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builder/rules_charges.py, tools/builder/rules_gl.py.
 
 ## What it holds now
 

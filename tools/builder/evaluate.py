@@ -955,3 +955,4 @@ import rules_payroll  # noqa: E402,F401
 import rules_class  # noqa: E402,F401
 import rules_charges  # noqa: E402,F401
 import rules_process  # noqa: E402,F401
+import rules_gl  # noqa: E402,F401

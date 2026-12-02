@@ -34,9 +34,10 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 Rules that declare it as a parameter table:
 
+- GL-COVERAGE-PARTS, reading class_code, products_completed_operations, state
 - PS-GL-CLASS, reading class_code, premises_operations, products_completed_operations, state
 
-Code that names it: tools/builder/evaluate.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_gl.py.
 
 ## What it holds now
 

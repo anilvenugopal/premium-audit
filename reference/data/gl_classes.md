@@ -37,15 +37,17 @@ The table is not dated. The key alone identifies a row, and effective_from is th
 Rules that declare it as a parameter table:
 
 - F12, reading class_code, premium_basis
+- GL-AREA-ADMISSIONS-TOTAL-COST, reading basis_unit, class_code, premium_basis
+- GL-COVERAGE-PARTS, reading class_code, products_rating
 
-Code that names it: tools/builder/documents.py, tools/builder/evaluate.py.
+Code that names it: tools/builder/documents.py, tools/builder/evaluate.py, tools/builder/rules_gl.py.
 
 ## What it holds now
 
-10 rows. States: ALL.
+12 rows. States: ALL.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 3, public_fact 7.
-Most common sources: Published class lists and cross-references. Exact ISO wording to confirm where flagged (10 rows).
+Verified: design_decision 2, needs_licensed_confirmation 3, public_fact 7.
+Most common sources: Published class lists and cross-references. Exact ISO wording to confirm where flagged (10 rows); Test class set by the project for case W32 and the unit tests. The ISO class for an area-rated warehouse wa... (1 rows); Test class set by the project for the unit tests. The ISO class for an admissions-rated venue was not found... (1 rows).
 
 ## Known gaps
 

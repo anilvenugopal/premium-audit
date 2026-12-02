@@ -356,3 +356,32 @@ Gaps and dataset needs found while building:
 - The specification does not say whether fuel and maintenance are inside the contract price of a vehicle, or how master policy payroll is allocated to clients. The rules take the reading above and send the second to review.
 - The notice deadline of Louisiana counting from the completed audit is my reading of Act 490 of 2025.
 - No payload field holds many of the facts these rules read. Work package 6 must add them.
+
+### 2026-12-02, work package 5, batch E: general liability rules
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips. The results now name rule set `RS-R2-0009`.
+
+Four rules, each with a record, a function in `tools/builder/rules_gl.py` and unit tests. All 602 tests pass. This completes the 50 rules of work package 5: 7 in batch A, 14 in batch B, 11 in batch C, 14 in batch D and 4 in batch E.
+
+| Rule | My reading of it |
+| --- | --- |
+| GL-GROSS-SALES | Gross sales line by line from the ledger with the Rule 24 table. A line the table includes is added (a discount or bad debt is added back, because gross sales are not net sales) and a line it deducts is subtracted. Intercompany sales are included unless an endorsement removes the line. Goods moved to the insured own store count at wholesale value. A rental receipt leaves the products and completed operations base only |
+| GL-AREA-ADMISSIONS-TOTAL-COST | Area counts every space, and excludes the part of a floor used for building maintenance or mechanical equipment only where that use is at least 50 percent of the floor. Admissions count everyone admitted, paid or complimentary, except the insured own employees. Total cost counts labor, materials and equipment whoever furnishes them, except finished equipment installed by a subcontractor that does no other work on it |
+| GL-PAYROLL-DEFINITION | Overtime premium is excluded in every state. An executive officer, partner or sole proprietor counts at a flat amount for the weeks served. The carrier minimum premium applies to each subline separately |
+| GL-COVERAGE-PARTS | Products and completed operations are charged only for a class with a separate products rating. Owners and contractors protective, additional insured, liquor liability and per project aggregate use the table method. An if-any part is charged only with exposure |
+
+Data changes:
+
+- `gl_sales_items` is rebuilt from research item D1 of the report of 29 November 2026 (15 items, secondary sources) and gains a `base` column. `gl_basis_definitions` gains the area, admissions and total cost definitions of item D3.
+- Two test classes in `gl_classes` (99001, rated by area, and 99002, rated by admissions), marked `design_decision`.
+- New table `gl_coverage_charges` with test values for owners and contractors protective, liquor liability, additional insured, per project aggregate and an if-any flat charge, marked `design_decision`.
+- New rule parameters: `area_mechanical_exclusion_percent` (50, from item D3) and `gl_flat_amount_executive_officer`, `gl_flat_amount_partner` and `gl_flat_amount_sole_proprietor` (test values).
+
+Gaps and dataset needs found while building:
+
+- The report gives no unit of rating, no treatment of part years and no records an auditor accepts for area or admissions. The rule divides by the unit written in the class (1,000) and does not handle part years.
+- D1 and D3 rest on secondary sources, and the ISO manual itself was not read.
+- The ISO classes for an area-rated warehouse and an admissions-rated venue were not found, so the two classes are test classes.
+- The GL flat officer, partner and sole proprietor amounts, and every charge in `gl_coverage_charges`, are test values. The carrier filings are needed.
+- The carrier rule in `gl_carrier_rules` says intercompany sales are excluded, and the specification says they are included unless an endorsement removes them. The rule follows the specification. The two need to be reconciled.
+- No payload field holds the ledger totals by subline for coverage parts, or the per space area. Work package 6 must add them.
