@@ -23,8 +23,8 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 | carrier | string | yes |  | Carrier name. One of: Allegheny Atlantic Insurance Company, Pacific Crest Indemnity Company, Peachstate Mutual Insurance Company, Prairie Shield Casualty Company. |
 | state | string | yes |  | State, or ALL where the row applies everywhere. One of the 52 values in code list state_or_all. |
 | type | string | yes |  | blanket or specific. |
-| percent | decimal | yes | percent | Charge as a percent of premium. |
-| minimum | decimal | no | USD | Minimum charge. |
+| percent | decimal | yes | percent | Charge as a percent of premium. The rule names which premium, for example total manual premium. |
+| minimum | decimal | no | USD | Minimum charge. For a blanket waiver it is per policy and for a specific waiver it is per waiver. |
 | effective_from | date | yes |  | First policy effective date the row applies to. |
 | effective_to | date | no |  | Last policy effective date the row applies to. Blank means in force. |
 | effective_date_basis | enum | yes |  | How the effective date was set. One of: actual, filing_cycle, coverage_start. |
@@ -39,20 +39,28 @@ Code that names it: tools/schema_gen.py.
 
 ## What it holds now
 
-No rows yet.
+4 rows. States: FL, NC.
+Effective dates run from 2006-09-01 to 2024-01-01.
+Verified: design_decision 2, public_fact 2.
+Most common sources: Test value set by the project for case W12. The Florida charge was not found in a source that could be read... (2 rows); North Carolina Rate Bureau Circular C-06-13, 31 May 2006: uniform premium charge for endorsement WC 00 03 1... (1 rows); North Carolina Rate Bureau Circular C-06-13, 31 May 2006: uniform premium charge for endorsement WC 00 03 1... (1 rows).
 
 ## Known gaps
 
-No rows yet. The charges are carrier filings and the specification states none. W12 needs it.
+Loaded: the uniform North Carolina charge (Circular C-06-13). The Florida rows for W12 are test values (design_decision) that copy it, because the Florida charge was not found. The circulars of Louisiana, New York and Tennessee were not read.
 
 ## Sample rows
 
-The table has a header and no rows.
+```csv
+carrier,state,type,percent,minimum,effective_from,effective_to,effective_date_basis,source,verified
+Allegheny Atlantic Insurance Company,NC,blanket,2,100,2006-09-01,,actual,"North Carolina Rate Bureau Circular C-06-13, 31 May 2006: uniform premium charge for en...",public_fact
+Allegheny Atlantic Insurance Company,NC,specific,5,100,2006-09-01,,actual,"North Carolina Rate Bureau Circular C-06-13, 31 May 2006: uniform premium charge for en...",public_fact
+Peachstate Mutual Insurance Company,FL,blanket,2,100,2024-01-01,,coverage_start,"Test value set by the project for case W12. The Florida charge was not found in a sourc...",design_decision
+```
 
 ## Changing a row
 
 1. Edit the value in tools/build_reference_pack.py. The CSV is generated and is not edited by hand.
 2. To change a value that is already in force, end the old row with an effective_to date and add a new row from the date the change takes effect. A row is never edited after a rule set is published.
 3. Give the new row a source and a verified value. Use public_fact only after opening the cited source.
-4. Run python tools/build_reference_pack.py reference, then python tools/table_docs.py, then python tools/rule_catalogue_check.py.
+4. Run python tools/build_reference_pack.py reference. It also writes these companion files again. Then run python tools/rule_catalogue_check.py.
 5. The rule set content hash changes, so publish a new row in reference/rules/RULESETS.md and rebuild the cases.

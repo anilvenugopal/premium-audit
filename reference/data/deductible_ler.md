@@ -61,5 +61,5 @@ GA,100,C,2.4,2025-03-01,2026-02-28,filing_cycle,Shape of the Georgia table,needs
 1. Edit the value in tools/build_reference_pack.py. The CSV is generated and is not edited by hand.
 2. To change a value that is already in force, end the old row with an effective_to date and add a new row from the date the change takes effect. A row is never edited after a rule set is published.
 3. Give the new row a source and a verified value. Use public_fact only after opening the cited source.
-4. Run python tools/build_reference_pack.py reference, then python tools/table_docs.py, then python tools/rule_catalogue_check.py.
+4. Run python tools/build_reference_pack.py reference. It also writes these companion files again. Then run python tools/rule_catalogue_check.py.
 5. The rule set content hash changes, so publish a new row in reference/rules/RULESETS.md and rebuild the cases.

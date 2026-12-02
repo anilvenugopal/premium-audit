@@ -21,18 +21,18 @@ PROV = [col('source', 'string', 'Where the value comes from, or the basis of an 
 COVERAGE_START = '2024-01-01'
 # What a table does not yet hold, so a reader of its companion file knows where it stops
 KNOWN_GAPS = {
- 'el_increased_limits': 'No rows yet. The specification names the table and states no factors. Rule increased_limits_charge needs it in work package 5, and so do W15 and W21.',
- 'waiver_of_subrogation': 'No rows yet. The charges are carrier filings and the specification states none. W12 needs it.',
+ 'el_increased_limits': 'Loaded: the national Table 1 of NCCI Item B-1425 for three limit combinations in 28 states, from the 2011 filing. Not loaded: other combinations of limits, the 2011 table for the states that keep an exception (Alabama, Florida, Illinois, Nebraska, Oklahoma, Tennessee, West Virginia), and any later revision. Louisiana and Oregon have a state exception that was not found, so their rows are test values (design_decision) that copy the national table. W15 and W21 use them.',
+ 'waiver_of_subrogation': 'Loaded: the uniform North Carolina charge (Circular C-06-13). The Florida rows for W12 are test values (design_decision) that copy it, because the Florida charge was not found. The circulars of Louisiana, New York and Tennessee were not read.',
  'gl_class_versions': 'No rows yet. The dates on which each state adopts the ISO classification revision are not stated.',
- 'construction_wage_credit': 'Only the qualifying wages are loaded. The credit bands for New Jersey and Pennsylvania, the New York CPAP table, the Delaware DCCPAP table and the NCCI CCPAP states are not stated. W27, W28 and W29 need them.',
+ 'construction_wage_credit': 'Loaded: the Pennsylvania credit bands for policies from 1 October 2026 (PCRB Filing 347, as filed, approval not read) and the qualifying wages of Pennsylvania and New Jersey. The New Jersey 2026 bands (W29) and the New York bands (W27) are test values (design_decision), because the NJCRIB table and the NYCIRB wage and credit table by class code were not found. The Pennsylvania bands for 2025, the Delaware DCCPAP table and the NCCI CCPAP states are not loaded.',
  'expense_allowance': 'Texas, Mississippi, Massachusetts and Michigan are marked open, because the state treatment is not yet confirmed.',
  'state_misc_values': 'The domestic per capita amounts are not loaded, because the specification does not state them.',
  'payroll_rules': 'The state exceptions from research item A10 are not loaded. The research report is not in the repository.',
  'gl_sales_items': 'The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded.',
  'classification_rules': 'The states where interchange of labor applies to all business, and where it applies only to construction, erection or stevedoring, are not loaded.',
  'cancellation_rules': 'The short-rate tables themselves are not loaded. The rows only name them.',
- 'telecommuter_rules': 'Texas is left out, because the date NCCI Item B-1451 adds it is not stated.',
- 'noncompliance': 'North Carolina is loaded as a multiple of payroll. The specification also describes it as a multiple of premium.',
+ 'telecommuter_rules': 'None known. The all-states row says more than half of the time, and the Texas order says at least 50 percent of the time. The Texas rows follow the order.',
+ 'noncompliance': 'South Carolina is loaded as a multiple of payroll, from the release 2 specification. It was not confirmed in a source and the answer key cannot price it. North Carolina is confirmed as a multiple of premium (Circular C-16-29).',
 }
 CL_DOC = {
  'state': 'Two-letter codes of the 50 states and the District of Columbia.', 'state_or_all': 'A state code, or ALL for a row that applies in every state.', 'state_or_ncci': 'A state code, or NCCI for the national code.',
@@ -120,10 +120,12 @@ T = {
    [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value'), col('condition', 'string', 'Condition', False)], 'NCCI Basic Manual Rule 2-C'),
  'expense_allowance': ('Treatment of a per diem paid in addition to wages for documented overnight travel without receipts', 'one row per state and effective period', ['state', 'effective_date'], True,
    [SA, col('method', 'enum', 'daily_cap, substantiated_only, reasonable, or open where the state treatment is not yet confirmed', cl='expense_method'), col('per_day_undocumented', 'decimal', 'The most that may be excluded for a day without receipts', False, unit='USD per day'), col('note', 'string', 'Note', False)], 'NCCI Item B-1433 and B-1448, and bureau manuals'),
- 'el_increased_limits': ('Factors for employers liability limits above the standard of 100,000, 500,000 and 100,000', 'one row per state, limits and effective period', ['state', 'limits', 'effective_date'], True,
-   [SA, col('limits', 'string', 'Each accident, policy limit and each employee, for example 500000/500000/500000'), col('factor', 'decimal', 'Factor', unit='factor')], 'Bureau and carrier increased limits filings'),
+ 'el_increased_limits': ('Additional premium for employers liability limits above the standard of 100,000, 500,000 and 100,000', 'one row per state, limits and effective period', ['state', 'limits', 'effective_date'], True,
+   [SA, col('limits', 'string', 'Each accident, policy limit and each employee, for example 500000/500000/500000'),
+    col('factor', 'decimal', 'The additional premium as a share of the total manual premium. NCCI prints it as a percentage, so 0.8 percent is stored as 0.008', unit='factor'),
+    col('minimum_premium', 'decimal', 'The least additional premium where the manual sets one, in USD. Blank where the carrier files it or the manual sets none', False, unit='USD')], 'NCCI Basic Manual Appendix C, Table 1, and state exceptions'),
  'waiver_of_subrogation': ('Charge for a waiver of subrogation, as the carrier files it', 'one row per carrier, state, type and effective period', ['carrier', 'state', 'type', 'effective_date'], True,
-   [CARRIER, SA, col('type', 'string', 'blanket or specific'), col('percent', 'decimal', 'Charge as a percent of premium', unit='percent'), col('minimum', 'decimal', 'Minimum charge', False, unit='USD')], 'Carrier rate filings'),
+   [CARRIER, SA, col('type', 'string', 'blanket or specific'), col('percent', 'decimal', 'Charge as a percent of premium. The rule names which premium, for example total manual premium', unit='percent'), col('minimum', 'decimal', 'Minimum charge. For a blanket waiver it is per policy and for a specific waiver it is per waiver', False, unit='USD')], 'Carrier rate filings, and uniform bureau filings such as North Carolina Circular C-06-13'),
  'ny_payroll_limitation': ('New York weekly limit on payroll per employee in eligible construction classes', 'one row per state and effective period', ['state', 'effective_date'], True,
    [SA, col('weekly_cap', 'decimal', 'The most weekly pay counted for one employee', unit='USD per week'), col('territory_differential', 'decimal', 'Territory differential', unit='percent')], 'NYCIRB rate circulars and Manual Rule V'),
  'construction_wage_credit': ('Construction classification premium adjustment programs: the qualifying wage and the credit by wage band', 'one row per state, program, class, band and effective period', ['state', 'program', 'class_code', 'wage_band_from', 'effective_date'], True,
@@ -370,9 +372,10 @@ add('date_rules', state='ALL', rule_id='as_of_statement_max_months', value='12',
 add('date_rules', state='ALL', rule_id='statement_conflict_window_days', value='31', unit='days', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Release 2 specification work package 1: statements that give different values for the same date. Two statements dated within this many days of each other are treated as the same date')
 
 # ---- release 2 work package 4. Every value is stated by the release 2 specification or the primer. Each carries needs_licensed_confirmation until its cited source has been opened.
-def R2(table, src, actual=False, **kw):
+def R2(table, src, actual=False, prov='approximation', design=False, **kw):
+    """One release 2 row. prov='public_fact' marks a value whose cited source was opened and read. design=True marks a test value the project sets itself."""
     kw.setdefault('effective_date', '2024-01-01'); kw.setdefault('effective_date_basis', 'actual' if actual else 'coverage_start')
-    add(table, provenance='approximation', source_ref=src, **kw)
+    add(table, provenance=prov, source_ref=src, **({'design': True} if design else {}), **kw)
 for c, inc, ref, cond in PAY_TREATMENT:
     new = c in ('equity_vesting', 'automatic_gratuities')
     R2('payroll_rules', f'{ref}. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026' + ('' if not new else '. Applies to policies effective from 1 January 2024'), actual=new, state='ALL', rule_id=f'{c}_included', value=inc, condition=cond or '', rule_ref=ref, **({'effective_date': '2024-01-01'}))
@@ -391,11 +394,24 @@ for st in ('TX', 'MS', 'MA', 'MI'): R2('expense_allowance', 'Release 2 specifica
 for e, x, cap, circ in [('2024-07-01', '2025-06-30', '1757.19', 'NYCIRB R.C. 2601'), ('2025-07-01', '2026-06-30', '1833.63', 'NYCIRB R.C. 2633'), ('2026-07-01', '', '1922.25', 'NYCIRB R.C. 2659')]:
     R2('ny_payroll_limitation', f'{circ}; New York Manual Rule V(G)', actual=True, state='NY', weekly_cap=cap, territory_differential='0', effective_date=e, expiration_date=x)
 # construction wage credit programs
-for e, x, w, src, nj in [('2024-01-01', '2025-12-31', '34.00', 'NJCRIB CCPAP program information', True), ('2026-01-01', '2026-12-31', '38.00', 'NJCRIB CCPAP program information (changes from 1 January 2026)', True),
-                         ('2027-01-01', '', '40.00', 'WorkCompCentral, 7 April 2026. Unconfirmed: NJCRIB Circular 2517 was not read. Decision D7: not to be used in any case until confirmed', True)]:
+for e, x, w, src, nj in [('2024-01-01', '2025-12-31', '34.00', 'NJCRIB CCPAP program information', True), ('2026-01-01', '2026-12-31', '38.00', 'NJCRIB CCPAP program information (changes from 1 January 2026). WorkCompCentral, 7 April 2026, reports the 2026 wage as 38 dollars, going to 40 dollars at the start of 2027. The NJCRIB circular was not read', True),
+                         ('2027-01-01', '', '40.00', 'WorkCompCentral, 7 April 2026: the minimum hourly wage goes to 40 dollars from 38 dollars at the start of 2027. Unconfirmed: the NJCRIB circular was not read. Decision D7: not to be used in any case until confirmed', True)]:
     R2('construction_wage_credit', src, actual=True, state='NJ', program='CCPAP', class_code='ALL', min_hourly_wage=w, overtime_in_wage='false', effective_date=e, expiration_date=x)
 for e, x, w in [('2025-10-01', '2026-09-30', '40.15'), ('2026-10-01', '2027-09-30', '38.40')]:
-    R2('construction_wage_credit', 'PCRB PCCPAP application (January 2026) and 2025 analysis of experience. Circular 1843, Filing 347, as cited by a broker', actual=True, state='PA', program='PCCPAP', class_code='ALL', min_hourly_wage=w, overtime_in_wage='true', effective_date=e, expiration_date=x)
+    R2('construction_wage_credit', 'PCRB Pennsylvania Construction Classification Premium Credit Application, which lists 40.15 for policies from 1 October 2025 and 38.40 from 1 October 2026. PCRB Filing No. 347, 13 February 2026, Exhibit B, proposes the change from 40.15 to 38.40. Approval of the filing was not read', actual=True, state='PA', program='PCCPAP', class_code='ALL', min_hourly_wage=w, overtime_in_wage='true', effective_date=e, expiration_date=x)
+PCB = [('0.00', '38.39', '0'), ('38.40', '38.99', '5'), ('39.00', '39.59', '6'), ('39.60', '40.19', '7'), ('40.20', '40.84', '8'), ('40.85', '41.49', '9'), ('41.50', '42.19', '10'), ('42.20', '42.89', '11'), ('42.90', '43.59', '12'),
+       ('43.60', '44.29', '13'), ('44.30', '45.04', '14'), ('45.05', '45.79', '15'), ('45.80', '46.54', '16'), ('46.55', '47.34', '17'), ('47.35', '48.14', '18'), ('48.15', '48.99', '19'), ('49.00', '49.84', '20'), ('49.85', '50.74', '21'),
+       ('50.75', '51.64', '22'), ('51.65', '52.59', '23'), ('52.60', '53.54', '24'), ('53.55', '54.54', '25'), ('54.55', '55.54', '26'), ('55.55', '56.59', '27'), ('56.60', '57.64', '28'), ('57.65', '58.74', '29'), ('58.75', '', '30')]
+for lo, hi, cr in PCB:
+    R2('construction_wage_credit', 'PCRB Filing No. 347, 13 February 2026, Exhibit A, table of premium credits for policies effective on or after 1 October 2026. Filed as proposed. Approval of the filing was not read. Overtime premium pay counts in the average hourly wage (PCRB application)', actual=True,
+       state='PA', program='PCCPAP', class_code='ALL', wage_band_from=lo, wage_band_to=hi, credit_percent=cr, overtime_in_wage='true', effective_date='2026-10-01', expiration_date='2027-09-30')
+NJT = 'Test value set by the project for case W29. NJCRIB credit table was not found in a source that could be read. The wage bands start at the reported 38.00 qualifying wage and the credit rises 1 percent for each dollar, to 10 percent. Replace it with the NJCRIB table'
+for i, lo in enumerate(['0.00', '38.00', '39.00', '40.00', '41.00', '42.00', '43.00', '44.00', '45.00', '46.00', '47.00']):
+    hi = '37.99' if i == 0 else '' if i == 10 else f'{float(lo) + 0.99:.2f}'
+    R2('construction_wage_credit', NJT, design=True, state='NJ', program='CCPAP', class_code='ALL', wage_band_from=lo, wage_band_to=hi, credit_percent=str(i), overtime_in_wage='false', effective_date='2026-01-01', expiration_date='2026-12-31')
+NYT = 'Test value set by the project for case W27. NYCIRB sets the credit by class code in a wage and credit table that was not found in a source that could be read. These bands apply to every eligible class and are not real credits'
+for lo, hi, cr in [('0.00', '44.99', '0'), ('45.00', '47.49', '2'), ('47.50', '49.99', '4'), ('50.00', '52.49', '6'), ('52.50', '54.99', '8'), ('55.00', '', '10')]:
+    R2('construction_wage_credit', NYT, design=True, state='NY', program='CPAP', class_code='ALL', wage_band_from=lo, wage_band_to=hi, credit_percent=cr, overtime_in_wage='false', effective_date='2025-10-01')
 # premium credits
 R2('premium_credits', 'Release 2 specification work package 4: Pennsylvania safety committee credit', state='PA', type='safety_committee', percent='5', qualifier='fixed')
 R2('premium_credits', 'Release 2 specification work package 4: Florida drug-free workplace credit', state='FL', type='drug_free_workplace', percent='5', qualifier='fixed')
@@ -410,9 +426,10 @@ R2('state_misc_values', 'NCCI Item B-1397', state='ALL', item='volunteer_ambulan
 R2('noncompliance', 'NCCI Item B-1429: up to two times the estimated annual premium, after at least two attempts to obtain records', state='ALL', method='multiple_of_premium', factor='2', conditions='Audit noncompliance charge endorsement attached at inception, and at least two attempts to obtain records', attempts_required='2', statistical_code='9757')
 for st, m_, f_, src in [('MT', 'multiple_of_premium', '1', 'Premium audit primer Section 2.2'), ('NV', 'multiple_of_premium', '1', 'Premium audit primer Section 2.2'), ('MO', 'multiple_of_premium', '1', 'Release 2 specification work package 4'),
                         ('NH', 'multiple_of_premium', '3', 'Release 2 specification work package 4; RSA 412:35'), ('FL', 'multiple_of_premium', '3', 'Release 2 specification work package 4; Fla. Stat. 440.381'), ('MA', 'multiple_of_premium', '2', 'Premium audit primer Section 2.2: a uniform charge'),
-                        ('NC', 'multiple_of_payroll', '3', 'Release 2 specification work package 4: NC Rule 3-A-12-b, up to three times. The specification names North Carolina both as a multiple of premium and of payroll. Payroll is loaded, to confirm'),
                         ('SC', 'multiple_of_payroll', '3', 'Release 2 specification work package 4: up to three times estimated payroll'), ('CA', 'audit_cost', '', 'Cal. Ins. Code 11760.1: recovery of the cost of the audit')]:
     R2('noncompliance', src, state=st, method=m_, factor=f_, conditions='Up to the multiple' if f_ else 'Cost of the audit', attempts_required='2', statistical_code='9757')
+R2('noncompliance', 'North Carolina Rate Bureau Circular C-16-29, 2 November 2016, Exhibit 1, NC Basic Manual Rule 3.A.12.b: the charge basis is estimated annual premium and the multiplier is up to three times. Conditions: the endorsement WC 00 04 24 is attached at inception and the carrier makes two attempts to obtain the records',
+   actual=True, prov='public_fact', state='NC', method='multiple_of_premium', factor='3', conditions='Audit noncompliance charge endorsement attached at inception, and two attempts to obtain the records', attempts_required='2', statistical_code='9757', effective_date='2017-01-01')
 # audit clock
 R2('audit_clock', '11 NYCRR 161.10', actual=True, state='NY', audit_deadline_days='180')
 R2('audit_clock', 'RSA 412:35', actual=True, state='NH', audit_deadline_days='120')
@@ -426,7 +443,26 @@ R2('audit_type_rules', 'NYCIRB R.C. 2482 and 2617', state='NY', physical_thresho
 # telecommuters
 R2('telecommuter_rules', 'NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5', state='ALL', rule_id='more_than_half_time_clerical_at_home', value='true')
 R2('telecommuter_rules', 'NCCI Basic Manual Rule 1-B-2-a', state='ALL', rule_id='not_where_basic_class_includes_clerical', value='true')
+TXO = "Texas Commissioner of Insurance Order No. 2026-9844, 18 March 2026, approving NCCI Item B-1451: the changes apply to new and renewal policies effective on or after 12:01 a.m. on 1 July 2026"
+R2('telecommuter_rules', TXO + '. Code 8871 is established in Texas for clerical telecommuter employees', actual=True, prov='public_fact', state='TX', rule_id='applies', value='true', effective_date='2026-07-01')
+R2('telecommuter_rules', TXO + '. Finding of fact 2: the employee telecommutes at least 50 percent of the time. Before that date a remote clerical employee in Texas is rated under code 8810', actual=True, prov='public_fact', state='TX', rule_id='minimum_telecommute_share_percent', value='50', effective_date='2026-07-01')
 R2('telecommuter_rules', 'NCRB Circular C-25-9 and WCRB Circular 3267, as cited in the release 2 specification', actual=True, state='WI', rule_id='applies', value='true', effective_date='2026-07-01')
+# waiver of subrogation: the North Carolina charge is uniform for every carrier, so every carrier that writes North Carolina uses it
+NCW = 'North Carolina Rate Bureau Circular C-06-13, 31 May 2006: uniform premium charge for endorsement WC 00 03 13, effective 1 September 2006'
+R2('waiver_of_subrogation', NCW + '. A blanket waiver is 2 percent of total manual premium, at least 100 dollars a policy', actual=True, prov='public_fact', carrier='Allegheny Atlantic Insurance Company', state='NC', type='blanket', percent='2', minimum='100', effective_date='2006-09-01')
+R2('waiver_of_subrogation', NCW + '. A specific waiver is 5 percent of the applicable manual premium, at least 100 dollars a waiver', actual=True, prov='public_fact', carrier='Allegheny Atlantic Insurance Company', state='NC', type='specific', percent='5', minimum='100', effective_date='2006-09-01')
+FLW = 'Test value set by the project for case W12. The Florida charge was not found in a source that could be read. It is set to the uniform North Carolina charge (Circular C-06-13). Replace it with the carrier filing'
+R2('waiver_of_subrogation', FLW, design=True, carrier='Peachstate Mutual Insurance Company', state='FL', type='blanket', percent='2', minimum='100')
+R2('waiver_of_subrogation', FLW, design=True, carrier='Peachstate Mutual Insurance Company', state='FL', type='specific', percent='5', minimum='100')
+# employers liability increased limits, Table 1 of Appendix C, as filed in NCCI Item B-1425
+B1425 = 'NCCI Item B-1425, Exhibit 3, Appendix C Table 1, as published in North Carolina Rate Bureau Circular C-12-4. The table was filed in 2011 for policies from 1 January 2013. Applied to the total manual premium'
+ILF = [('100000/500000/100000', '0', None), ('500000/500000/500000', '0.008', '75'), ('1000000/1000000/1000000', '0.011', '120')]
+SET_A = ['AK', 'AR', 'AZ', 'CO', 'CT', 'DC', 'GA', 'HI', 'IA', 'ID', 'IN', 'KS', 'KY', 'MD', 'ME', 'MO', 'MS', 'MT', 'NC', 'NH', 'NM', 'NV', 'RI', 'SC', 'SD', 'UT', 'VA', 'VT']
+for st in SET_A:
+    for lim, fac, mn in ILF: R2('el_increased_limits', B1425, actual=True, state=st, limits=lim, factor=fac, minimum_premium=(mn or '') if st != 'HI' else '', effective_date='2013-01-01')
+ILX = 'Test value set by the project for cases W15 and W21. NCCI sets a state exception to Table 1 for Louisiana and Oregon, and the exception table was not found. The national Table 1 value of Item B-1425 is used in its place'
+for st in ('LA', 'OR'):
+    for lim, fac, mn in ILF: R2('el_increased_limits', ILX, design=True, state=st, limits=lim, factor=fac, minimum_premium=mn or '')
 # gl gross sales items
 for it, inc in [('Total charged for goods, products, operations and rentals during the period', 'true'), ('Sales or excise taxes collected and submitted to a governmental division', 'false'), ('Credits for repossessed, damaged or returned merchandise', 'false'), ('Finance charges for items sold on installments', 'false'),
                 ('Freight charges', 'false'), ('Royalty income from patents or copyrights that is not product sales', 'false')]:
@@ -482,7 +518,8 @@ def convert(t, r):
     o['effective_from'] = o.pop('effective_date', '') or COVERAGE_START; o['effective_to'] = o.pop('expiration_date', '')
     src = o.pop('source_ref', '') or (lic if lic != 'None' else 'Reference pack build'); prov = o.pop('provenance', 'public_fact'); conf = o.pop('confirm', 'false')
     o['source'] = src
-    o['verified'] = 'design_decision' if src in ('Case carrier filing',) or t == 'date_rules' or (t == 'rule_parameters' and src.endswith('Set by the project')) else 'public_fact' if (prov == 'public_fact' and conf == 'false') else 'needs_licensed_confirmation'
+    design = o.pop('design', 'false') == 'true'
+    o['verified'] = 'design_decision' if design or src in ('Case carrier filing',) or t == 'date_rules' or (t == 'rule_parameters' and src.endswith('Set by the project')) else 'public_fact' if (prov == 'public_fact' and conf == 'false') else 'needs_licensed_confirmation'
     o.setdefault('state', 'ALL'); o.setdefault('effective_date_basis', 'coverage_start')
     pct = lambda v: format((D(v) * 100).normalize(), 'f') if v not in ('', None) else v
     for (tt, c) in PERCENT:
@@ -495,3 +532,5 @@ for t, rows in ROWS.items():
     with open(os.path.join(P, 'data', f'{t}.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); [w.writerow({k: convert(t, r).get(k, '') for k in cols}) for r in rows]
 print({t: len(r) for t, r in ROWS.items()})
+# the build removes the data and metadata folders, so the companion files are written again at once
+import subprocess as _sp; _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'table_docs.py')], check=True, stdout=_sp.DEVNULL)

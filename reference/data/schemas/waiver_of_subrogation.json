@@ -39,14 +39,14 @@
       "name": "percent",
       "type": "decimal",
       "required": true,
-      "description": "Charge as a percent of premium",
+      "description": "Charge as a percent of premium. The rule names which premium, for example total manual premium",
       "unit": "percent"
     },
     {
       "name": "minimum",
       "type": "decimal",
       "required": false,
-      "description": "Minimum charge",
+      "description": "Minimum charge. For a blanket waiver it is per policy and for a specific waiver it is per waiver",
       "unit": "USD",
       "currency": "USD",
       "decimals": 2
@@ -84,6 +84,6 @@
       "code_list": "verified"
     }
   ],
-  "licensed_equivalent": "Carrier rate filings",
-  "known_gaps": "No rows yet. The charges are carrier filings and the specification states none. W12 needs it."
+  "licensed_equivalent": "Carrier rate filings, and uniform bureau filings such as North Carolina Circular C-06-13",
+  "known_gaps": "Loaded: the uniform North Carolina charge (Circular C-06-13). The Florida rows for W12 are test values (design_decision) that copy it, because the Florida charge was not found. The circulars of Louisiana, New York and Tennessee were not read."
 }

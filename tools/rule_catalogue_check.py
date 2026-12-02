@@ -115,7 +115,7 @@ def run():
     if not os.path.exists(rp) or open(rp).read() != rule_record_docs.render_readme(): out.append('reference/rules/README.md is out of date. Run python tools/rule_record_docs.py')
     out += [f'table docs: {e}' for e in table_docs.check()]
     # decision tables
-    for f in sorted(os.listdir(os.path.join(R.RULES_DIR, 'tables'))):
+    for f in sorted(x for x in os.listdir(os.path.join(R.RULES_DIR, 'tables')) if x.endswith('.csv')):
         rows = list(csv.DictReader(open(os.path.join(R.RULES_DIR, 'tables', f))))
         if not rows or rows[-1]['condition'].strip() != 'true': out.append(f'decision table {f}: the last row must have the condition true')
         for r in rows:

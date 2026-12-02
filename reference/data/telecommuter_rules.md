@@ -37,14 +37,14 @@ Code that names it: none yet.
 
 ## What it holds now
 
-3 rows. States: ALL, WI.
+5 rows. States: ALL, TX, WI.
 Effective dates run from 2024-01-01 to 2026-07-01.
-Verified: needs_licensed_confirmation 3.
-Most common sources: NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5 (1 rows); NCCI Basic Manual Rule 1-B-2-a (1 rows); NCRB Circular C-25-9 and WCRB Circular 3267, as cited in the release 2 specification (1 rows).
+Verified: needs_licensed_confirmation 3, public_fact 2.
+Most common sources: NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5 (1 rows); NCCI Basic Manual Rule 1-B-2-a (1 rows); Texas Commissioner of Insurance Order No. 2026-9844, 18 March 2026, approving NCCI Item B-1451: the changes... (1 rows).
 
 ## Known gaps
 
-Texas is left out, because the date NCCI Item B-1451 adds it is not stated.
+None known. The all-states row says more than half of the time, and the Texas order says at least 50 percent of the time. The Texas rows follow the order.
 
 ## Sample rows
 
@@ -52,7 +52,7 @@ Texas is left out, because the date NCCI Item B-1451 adds it is not stated.
 state,rule_id,value,effective_from,effective_to,effective_date_basis,source,verified
 ALL,more_than_half_time_clerical_at_home,true,2024-01-01,,coverage_start,NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5,needs_licensed_confirmation
 ALL,not_where_basic_class_includes_clerical,true,2024-01-01,,coverage_start,NCCI Basic Manual Rule 1-B-2-a,needs_licensed_confirmation
-WI,applies,true,2026-07-01,,actual,"NCRB Circular C-25-9 and WCRB Circular 3267, as cited in the release 2 specification",needs_licensed_confirmation
+TX,applies,true,2026-07-01,,actual,"Texas Commissioner of Insurance Order No. 2026-9844, 18 March 2026, approving NCCI Item...",public_fact
 ```
 
 ## Changing a row
@@ -60,5 +60,5 @@ WI,applies,true,2026-07-01,,actual,"NCRB Circular C-25-9 and WCRB Circular 3267,
 1. Edit the value in tools/build_reference_pack.py. The CSV is generated and is not edited by hand.
 2. To change a value that is already in force, end the old row with an effective_to date and add a new row from the date the change takes effect. A row is never edited after a rule set is published.
 3. Give the new row a source and a verified value. Use public_fact only after opening the cited source.
-4. Run python tools/build_reference_pack.py reference, then python tools/table_docs.py, then python tools/rule_catalogue_check.py.
+4. Run python tools/build_reference_pack.py reference. It also writes these companion files again. Then run python tools/rule_catalogue_check.py.
 5. The rule set content hash changes, so publish a new row in reference/rules/RULESETS.md and rebuild the cases.

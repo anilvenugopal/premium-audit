@@ -13,10 +13,10 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [classification_correction](classification_correction.md) | 9 | One row per state, direction, window and condition | none yet |
 | [classification_rules](classification_rules.md) | 2 | One row per state, rule and effective period | none yet |
 | [code_crosswalk](code_crosswalk.md) | 9 | One row per pair | none yet |
-| [construction_wage_credit](construction_wage_credit.md) | 5 | One row per state, program, class, band and effective period | none yet |
+| [construction_wage_credit](construction_wage_credit.md) | 49 | One row per state, program, class, band and effective period | none yet |
 | [date_rules](date_rules.md) | 2 | One row per rule and effective period | DATE-CHECK |
 | [deductible_ler](deductible_ler.md) | 1638 | One row per state, deductible, hazard group and effective period | none yet |
-| [el_increased_limits](el_increased_limits.md) | 0 | One row per state, limits and effective period | none yet |
+| [el_increased_limits](el_increased_limits.md) | 90 | One row per state, limits and effective period | none yet |
 | [expense_allowance](expense_allowance.md) | 14 | One row per state and effective period | none yet |
 | [expense_constant_rules](expense_constant_rules.md) | 6 | One row per rule and effective period | none yet |
 | [gl_basis_definitions](gl_basis_definitions.md) | 7 | One row per basis and item | none yet |
@@ -41,6 +41,6 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [statistical_codes](statistical_codes.md) | 14 | One row per code and scope | none yet |
 | [statistical_reporting](statistical_reporting.md) | 5 | One row per report and effective period | none yet |
 | [subcontractor_minimums](subcontractor_minimums.md) | 3 | One row per state, type and effective period | F5 |
-| [telecommuter_rules](telecommuter_rules.md) | 3 | One row per state, rule and effective period | none yet |
+| [telecommuter_rules](telecommuter_rules.md) | 5 | One row per state, rule and effective period | none yet |
 | [uslh_percentages](uslh_percentages.md) | 6 | One row per state, plan and effective period | none yet |
-| [waiver_of_subrogation](waiver_of_subrogation.md) | 0 | One row per carrier, state, type and effective period | none yet |
+| [waiver_of_subrogation](waiver_of_subrogation.md) | 4 | One row per carrier, state, type and effective period | none yet |

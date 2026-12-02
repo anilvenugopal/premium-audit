@@ -43,13 +43,13 @@ Code that names it: tools/builder/evaluate.py, tools/schema_gen.py.
 ## What it holds now
 
 10 rows. States: ALL, CA, FL, MA, MO, MT, NC, NH, NV, SC.
-Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 10.
+Effective dates run from 2017-01-01 to 2024-01-01.
+Verified: needs_licensed_confirmation 9, public_fact 1.
 Most common sources: Premium audit primer Section 2.2 (2 rows); NCCI Item B-1429: up to two times the estimated annual premium, after at least two attempts to obtain records (1 rows); Release 2 specification work package 4 (1 rows).
 
 ## Known gaps
 
-North Carolina is loaded as a multiple of payroll. The specification also describes it as a multiple of premium.
+South Carolina is loaded as a multiple of payroll, from the release 2 specification. It was not confirmed in a source and the answer key cannot price it. North Carolina is confirmed as a multiple of premium (Circular C-16-29).
 
 ## Sample rows
 
@@ -65,5 +65,5 @@ NV,multiple_of_premium,1,Up to the multiple,2,9757,2024-01-01,,coverage_start,Pr
 1. Edit the value in tools/build_reference_pack.py. The CSV is generated and is not edited by hand.
 2. To change a value that is already in force, end the old row with an effective_to date and add a new row from the date the change takes effect. A row is never edited after a rule set is published.
 3. Give the new row a source and a verified value. Use public_fact only after opening the cited source.
-4. Run python tools/build_reference_pack.py reference, then python tools/table_docs.py, then python tools/rule_catalogue_check.py.
+4. Run python tools/build_reference_pack.py reference. It also writes these companion files again. Then run python tools/rule_catalogue_check.py.
 5. The rule set content hash changes, so publish a new row in reference/rules/RULESETS.md and rebuild the cases.

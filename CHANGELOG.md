@@ -179,3 +179,36 @@ Why: the design of the rule records, tables and checks was hard to follow. This 
 - Tests: 255 pass.
 
 Decisions waiting for the project owner: whether to fill the empty tables from licensed sources or to use labelled `design_decision` test values for W12, W15, W21, W27, W28 and W29; the North Carolina noncompliance base; the Texas B-1451 date.
+
+### 2026-12-02, reference tables: researched values, test values and companion files for every data file
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No rule reads the new rows yet. The results now name rule set `RS-R2-0004`.
+
+Decisions from the project owner: source the real values where possible and otherwise use test values; research and confirm the North Carolina noncompliance base; the Texas date for NCCI Item B-1451 is 1 July 2026.
+
+Values sourced from documents that were opened and read:
+
+| Table | What was loaded | Source | Verified |
+| --- | --- | --- | --- |
+| noncompliance | North Carolina changed from a multiple of payroll to a multiple of estimated annual premium, up to three times, from 1 January 2017 | North Carolina Rate Bureau Circular C-16-29, Exhibit 1, NC Basic Manual Rule 3.A.12.b | public_fact |
+| telecommuter_rules | Texas applies code 8871 from 1 July 2026, when the employee telecommutes at least 50 percent of the time | Texas Commissioner of Insurance Order No. 2026-9844, 18 March 2026, finding of fact 2 and the order | public_fact |
+| waiver_of_subrogation | North Carolina blanket 2 percent of total manual premium, minimum 100 dollars a policy. Specific 5 percent, minimum 100 dollars a waiver. From 1 September 2006 | North Carolina Rate Bureau Circular C-06-13 | public_fact |
+| el_increased_limits | The national Table 1 of NCCI Item B-1425 for three limit combinations (100,000/500,000/100,000 at 0, 500,000/500,000/500,000 at 0.8 percent with a 75 dollar minimum, 1,000,000/1,000,000/1,000,000 at 1.1 percent with a 120 dollar minimum) in 28 states | North Carolina Rate Bureau Circular C-12-4, Item B-1425 Exhibit 3. The table was filed in 2011 for 1 January 2013 | needs_licensed_confirmation |
+| construction_wage_credit | The 27 Pennsylvania credit bands for policies from 1 October 2026, from 0 percent below 38.40 dollars to 30 percent from 58.75 dollars | PCRB Filing No. 347, Exhibit A, as filed on 13 February 2026. Approval was not read | needs_licensed_confirmation |
+
+Differences between what the project owner supplied and the source: the Texas order says at least 50 percent of the time, and the all-states telecommuter row says more than half. The Texas rows follow the order. The Pennsylvania qualifying wage fell from 40.15 to 38.40 dollars, and the PCRB filing explains the fall as a reset of the starting wage.
+
+Test values, marked `design_decision`, because the real value was not found in a source that could be read. Each says so in its source column and none is a real rate:
+
+- waiver_of_subrogation: Florida blanket and specific charges for W12, copied from the North Carolina charge.
+- el_increased_limits: Louisiana and Oregon (W15 and W21), copied from the national Table 1, because NCCI sets a state exception for both.
+- construction_wage_credit: New Jersey 2026 bands (W29), 1 percent a dollar from 38 dollars to 10 percent, and New York bands (W27), five bands from 45 dollars to 10 percent.
+
+Still not loaded: South Carolina noncompliance (loaded as a multiple of payroll from the specification, and unconfirmed), gl_class_versions (no planned case needs it), the Pennsylvania 2025 bands, the Delaware and NCCI program tables, and the domestic per capita amounts.
+
+Companion files:
+
+- Each decision table now has a companion (`reference/rules/tables/OUTCOME.md` and an index). New indexes for `reference/data/schemas/`, `reference/metadata/` and `reference/primer/`. `reference/README.md` lists every companion.
+- The table schemas gained a `minimum_premium` column for `el_increased_limits`.
+- `tools/table_docs.py` writes all of these, and the pack build now runs it, because the build removes the folders the companion files sit in. `tools/rule_catalogue_check.py` reports a missing or out of date companion.
+- Published rule set `RS-R2-0004`.

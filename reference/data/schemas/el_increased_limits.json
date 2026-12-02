@@ -1,6 +1,6 @@
 {
   "table": "el_increased_limits",
-  "description": "Factors for employers liability limits above the standard of 100,000, 500,000 and 100,000",
+  "description": "Additional premium for employers liability limits above the standard of 100,000, 500,000 and 100,000",
   "file": "data/el_increased_limits.csv",
   "grain": "one row per state, limits and effective period",
   "key": [
@@ -31,8 +31,17 @@
       "name": "factor",
       "type": "decimal",
       "required": true,
-      "description": "Factor",
+      "description": "The additional premium as a share of the total manual premium. NCCI prints it as a percentage, so 0.8 percent is stored as 0.008",
       "unit": "factor"
+    },
+    {
+      "name": "minimum_premium",
+      "type": "decimal",
+      "required": false,
+      "description": "The least additional premium where the manual sets one, in USD. Blank where the carrier files it or the manual sets none",
+      "unit": "USD",
+      "currency": "USD",
+      "decimals": 2
     },
     {
       "name": "effective_from",
@@ -67,6 +76,6 @@
       "code_list": "verified"
     }
   ],
-  "licensed_equivalent": "Bureau and carrier increased limits filings",
-  "known_gaps": "No rows yet. The specification names the table and states no factors. Rule increased_limits_charge needs it in work package 5, and so do W15 and W21."
+  "licensed_equivalent": "NCCI Basic Manual Appendix C, Table 1, and state exceptions",
+  "known_gaps": "Loaded: the national Table 1 of NCCI Item B-1425 for three limit combinations in 28 states, from the 2011 filing. Not loaded: other combinations of limits, the 2011 table for the states that keep an exception (Alabama, Florida, Illinois, Nebraska, Oklahoma, Tennessee, West Virginia), and any later revision. Louisiana and Oregon have a state exception that was not found, so their rows are test values (design_decision) that copy the national table. W15 and W21 use them."
 }

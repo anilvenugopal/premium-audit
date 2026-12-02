@@ -478,20 +478,37 @@ Gaps in how it works:
 - All 47 records have the status `draft`, and the `text_hash` of every licensed source is null. Nothing is approved.
 - The decisions on an answer sheet that would price a held finding (a `confirm`) are only recorded.
 
-Gaps in the tables, listed in each table's companion file under Known gaps:
+Gaps in the tables, listed in each table's companion file under Known gaps. Rows marked `design_decision` below are test values the project set, because the real value was not found in a source that could be read:
 
-- Empty tables: el_increased_limits, waiver_of_subrogation, gl_class_versions.
-- Incomplete bands: construction_wage_credit.
-- Values the primer does not give: domestic per capita amounts, interchange of labor states, short-rate tables, the Texas B-1451 date, and the North Carolina noncompliance base.
-- Many rows are marked `needs_licensed_confirmation` and one value was marked `design_decision`, so those numbers can move when the licensed source is read.
+- Employers liability increased limits: the national Table 1 of NCCI Item B-1425 is loaded for three limit combinations in 28 states, from the 2011 filing. Louisiana and Oregon have a state exception that was not found, so their rows are test values that copy the national table (cases W15 and W21).
+- Waiver of subrogation: the uniform North Carolina charge is loaded from the rate bureau's circular. The Florida rows for W12 are test values that copy it.
+- Construction wage credits: the Pennsylvania bands for policies from 1 October 2026 come from the PCRB filing as filed, and approval was not read. The New Jersey 2026 bands (W29) and the New York bands (W27) are test values, because the NJCRIB table and the NYCIRB table by class code were not found.
+- Still empty: gl_class_versions. No planned case needs it.
+- Not loaded: the domestic per capita amounts, the interchange of labor states, the short-rate tables and the Pennsylvania credit bands for 2025. The South Carolina noncompliance basis is loaded as a multiple of payroll, and the answer key cannot price that.
+- Many rows are marked `needs_licensed_confirmation`, so those numbers can move when the licensed source is read.
 
 Work not yet done is work packages 5 to 11 of the release 2 specification. They cover the rules fully in the answer key, changes to existing cases, new cases W25 to W36, more checks, the method page, documentation and outside documents.
+
+## Companion files
+
+Every file that holds data has a companion that says what it is and how to maintain it. The index is reference/README.md.
+
+| Files | Companion | Made by |
+| --- | --- | --- |
+| reference/data/*.csv (40 tables) | reference/data/<table>.md and reference/data/README.md | tools/table_docs.py, run by the pack build |
+| reference/data/schemas/*.json | reference/data/schemas/README.md, and the description fields inside each schema | the pack build |
+| reference/metadata/dataset.json and code_lists/*.json | reference/metadata/README.md, and the description field inside each file | tools/table_docs.py |
+| reference/rules/*.yaml (47 rules) | the comment above every field, and reference/rules/README.md | tools/rule_record_docs.py |
+| reference/rules/tables/*.csv (decision tables) | reference/rules/tables/<table>.md and README.md | tools/table_docs.py |
+| reference/primer/*.md | reference/primer/README.md | written by hand |
+
+tools/rule_catalogue_check.py reports any companion that is missing or out of date, so a maintainer who changes a table or a record learns at once if the explanation no longer matches.
 
 ## How to work with the parts
 
 | To do this | Edit | Then run |
 | --- | --- | --- |
-| Change a rate or a limit | The row in tools/build_reference_pack.py (end the old row, add a new one) | python tools/build_reference_pack.py reference, python tools/table_docs.py, python tools/rule_catalogue_check.py, rebuild the cases |
+| Change a rate or a limit | The row in tools/build_reference_pack.py (end the old row, add a new one) | python tools/build_reference_pack.py reference (it also rewrites the companion files), python tools/rule_catalogue_check.py, rebuild the cases |
 | Change what a rule says or reads | The record, then python tools/rule_record_docs.py <id> | python tools/rule_catalogue_check.py, python -m pytest tests |
 | Change how a rule calculates | The function in evaluate.py, and a new version of the record if the method changed | The same, then compare every result with the committed one |
 | Add a rule | A function, a record, tests | The steps in reference/rules/README.md |
@@ -514,6 +531,6 @@ After any change, publish a new row in reference/rules/RULESETS.md, because the 
 
 Owner of each is the project owner.
 
-- Whether to fill the empty tables from licensed sources, or to use labelled `design_decision` test values for the cases that need them (W12, W15, W21, W27, W28 and W29).
-- The North Carolina noncompliance base and the Texas B-1451 date.
+- The real Louisiana and Oregon increased limits tables, the Florida waiver charge, the New Jersey credit table and the New York wage and credit table, to replace the test values.
+- The South Carolina noncompliance basis, and whether Pennsylvania Filing 347 was approved as filed.
 - When to approve records, which needs a second reviewer and the licensed manuals.

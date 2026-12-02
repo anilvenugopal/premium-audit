@@ -42,22 +42,22 @@ Code that names it: tools/schema_gen.py.
 
 ## What it holds now
 
-5 rows. States: NJ, PA.
+49 rows. States: NJ, NY, PA.
 Effective dates run from 2024-01-01 to 2027-01-01.
-Verified: needs_licensed_confirmation 5.
-Most common sources: PCRB PCCPAP application (January 2026) and 2025 analysis of experience. Circular 1843, Filing 347, as cited... (2 rows); NJCRIB CCPAP program information (1 rows); NJCRIB CCPAP program information (changes from 1 January 2026) (1 rows).
+Verified: design_decision 17, needs_licensed_confirmation 32.
+Most common sources: PCRB Filing No. 347, 13 February 2026, Exhibit A, table of premium credits for policies effective on or aft... (27 rows); Test value set by the project for case W29. NJCRIB credit table was not found in a source that could be rea... (11 rows); Test value set by the project for case W27. NYCIRB sets the credit by class code in a wage and credit table... (6 rows).
 
 ## Known gaps
 
-Only the qualifying wages are loaded. The credit bands for New Jersey and Pennsylvania, the New York CPAP table, the Delaware DCCPAP table and the NCCI CCPAP states are not stated. W27, W28 and W29 need them.
+Loaded: the Pennsylvania credit bands for policies from 1 October 2026 (PCRB Filing 347, as filed, approval not read) and the qualifying wages of Pennsylvania and New Jersey. The New Jersey 2026 bands (W29) and the New York bands (W27) are test values (design_decision), because the NJCRIB table and the NYCIRB wage and credit table by class code were not found. The Pennsylvania bands for 2025, the Delaware DCCPAP table and the NCCI CCPAP states are not loaded.
 
 ## Sample rows
 
 ```csv
 state,program,class_code,min_hourly_wage,wage_band_from,wage_band_to,credit_percent,overtime_in_wage,effective_from,effective_to,effective_date_basis,source,verified
 NJ,CCPAP,ALL,34.00,,,,false,2024-01-01,2025-12-31,actual,NJCRIB CCPAP program information,needs_licensed_confirmation
-NJ,CCPAP,ALL,38.00,,,,false,2026-01-01,2026-12-31,actual,NJCRIB CCPAP program information (changes from 1 January 2026),needs_licensed_confirmation
-NJ,CCPAP,ALL,40.00,,,,false,2027-01-01,,actual,"WorkCompCentral, 7 April 2026. Unconfirmed: NJCRIB Circular 2517 was not read. Decision...",needs_licensed_confirmation
+NJ,CCPAP,ALL,38.00,,,,false,2026-01-01,2026-12-31,actual,"NJCRIB CCPAP program information (changes from 1 January 2026). WorkCompCentral, 7 Apri...",needs_licensed_confirmation
+NJ,CCPAP,ALL,40.00,,,,false,2027-01-01,,actual,"WorkCompCentral, 7 April 2026: the minimum hourly wage goes to 40 dollars from 38 dolla...",needs_licensed_confirmation
 ```
 
 ## Changing a row
@@ -65,5 +65,5 @@ NJ,CCPAP,ALL,40.00,,,,false,2027-01-01,,actual,"WorkCompCentral, 7 April 2026. U
 1. Edit the value in tools/build_reference_pack.py. The CSV is generated and is not edited by hand.
 2. To change a value that is already in force, end the old row with an effective_to date and add a new row from the date the change takes effect. A row is never edited after a rule set is published.
 3. Give the new row a source and a verified value. Use public_fact only after opening the cited source.
-4. Run python tools/build_reference_pack.py reference, then python tools/table_docs.py, then python tools/rule_catalogue_check.py.
+4. Run python tools/build_reference_pack.py reference. It also writes these companion files again. Then run python tools/rule_catalogue_check.py.
 5. The rule set content hash changes, so publish a new row in reference/rules/RULESETS.md and rebuild the cases.
