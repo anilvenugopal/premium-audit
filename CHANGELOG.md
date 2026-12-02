@@ -422,3 +422,24 @@ Code changes for this case:
 - `Evaluation.apply_components` runs PAYROLL-COMPONENT-TREATMENT over each component row and applies what it adds or removes to the audited exposure.
 - New finding rule F8-COMPONENT reports each component the audit changed. Its citations list the pay components of the workers.
 - Documents of W13 are committed. The documents of the other cases were restored, because only creation dates changed.
+
+### 2026-12-02, work package 6, case W18
+
+Cases rebuilt: W18. No code changed in this step, so the other 22 cases are unchanged. The quality and payload against document checks pass for W18 with 0 errors, and the schema, cross-case and matching checks pass.
+
+Facts planted in W18, all in the payroll register on 28 March and 6 June 2025, each on its own line with a memo:
+
+- Four laid-off engineers received a severance payment of 12,000 each under a separation agreement. Minnesota does not count severance as payroll, so the audit removes it.
+- Two laid-off engineers received 3,200 each for accrued vacation. Pay for accrued vacation is payroll, so it stays.
+- Two engineers had restricted stock vest for 22,000 each. Equity at vesting is payroll for policies from 1 January 2024, so it stays.
+- The layoff notice already in W18 mentions severance under the separation agreement, and is unchanged.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 5,213.10 | 5,286.49 |
+| Outcome | complete_return_premium | complete_return_premium |
+| New finding | | F8-SEVERANCE-RELEASE_PAYMENT, payroll down 48,000, premium effect -69.88 |
+
+The final premium rises by 73.39. The kept payroll (6,400 of accrued vacation and 44,000 of stock) raises the audited payroll, and the removed severance does not change it. The deposit and the other findings keep their meaning. The classification findings F3 and the planted tests are unchanged.

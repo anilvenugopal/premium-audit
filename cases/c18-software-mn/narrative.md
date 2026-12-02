@@ -6,6 +6,8 @@ Workers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 
 
 Northstar Ledger develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.
 
+Four of the laid-off engineers received a severance payment of 12,000 each under a separation agreement, and two received 3,200 each for accrued vacation. The payroll service paid them on 28 March 2025 and shows each on its own line with a memo. Two engineers also had restricted stock vest in June 2025, and the register shows the taxable value of 22,000 for each. In Minnesota the severance is not payroll, pay for accrued vacation is, and stock that vests is payroll for policies from 1 January 2024.
+
 In June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A successor took office on 1 July at the same salary, as a board resolution and an amended annual renewal show. The office has two terms, each limited by the weeks served. The payroll for the year is the same as before, so no premium changes.
 
 ## Defects in the records
@@ -20,4 +22,4 @@ In June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A 
 
 F1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.
 
-Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee.
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the severance payments, which the audit removes from payroll. The accrued vacation pay and the stock that vested stay in payroll and raise the audited payroll.

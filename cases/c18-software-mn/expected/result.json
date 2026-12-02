@@ -249,8 +249,8 @@
       "direction": "down",
       "state": "MN",
       "class_code": "8810",
-      "exposure_change": -2064384.84,
-      "premium_change": -3005.74,
+      "exposure_change": -2013984.84,
+      "premium_change": -2932.36,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -283,7 +283,7 @@
       "status": "confirmed",
       "direction": "down",
       "exposure_change": -1453.0,
-      "premium_change": -19.18,
+      "premium_change": -19.17,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, overtime premium",
@@ -411,6 +411,75 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F8-SEVERANCE-RELEASE_PAYMENT",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "MN",
+      "class_code": "8810",
+      "exposure_change": -48000.0,
+      "premium_change": -69.88,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "MN",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[110].pay_components[1].amount",
+          "raw": "12,000.00",
+          "value": 12000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J213"
+          }
+        },
+        {
+          "field": "workers[111].pay_components[1].amount",
+          "raw": "12,000.00",
+          "value": 12000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J214"
+          }
+        },
+        {
+          "field": "workers[112].pay_components[1].amount",
+          "raw": "12,000.00",
+          "value": 12000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J215"
+          }
+        },
+        {
+          "field": "workers[113].pay_components[1].amount",
+          "raw": "12,000.00",
+          "value": 12000.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J216"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F3-300",
       "finding_id": "F3",
       "status": "confirmed",
@@ -418,7 +487,7 @@
       "state": "MN",
       "class_code": "5191",
       "exposure_change": 63674.0,
-      "premium_change": 747.46,
+      "premium_change": 747.47,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification by duties",
@@ -466,7 +535,7 @@
       "state": "MN",
       "class_code": "5191",
       "exposure_change": 65472.0,
-      "premium_change": 768.57,
+      "premium_change": 768.58,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification by duties",
@@ -535,8 +604,8 @@
       "class_code": "8810",
       "basis": "payroll",
       "estimated": 3800000.0,
-      "audited": 1735615.16,
-      "difference": -2064384.84,
+      "audited": 1786015.16,
+      "difference": -2013984.84,
       "computed_from": [
         "workers of named insureds in MN class 8810, check dates 2025-01-01 to 2025-12-31"
       ]
@@ -549,8 +618,8 @@
         "order": 1,
         "step": "manual_premium",
         "state": "MN",
-        "input": 2085068.8,
-        "output": 5552.86,
+        "input": 2135468.8,
+        "output": 5633.5,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -562,9 +631,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "MN",
-        "input": 5552.86,
+        "input": 5633.5,
         "factor": 0.91,
-        "output": 5053.1,
+        "output": 5126.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -576,14 +645,14 @@
         "order": 3,
         "step": "standard_premium",
         "state": "MN",
-        "output": 5053.1
+        "output": 5126.49
       },
       {
         "order": 4,
         "step": "premium_discount",
         "state": "MN",
-        "input": 5053.1,
-        "output": 5053.1,
+        "input": 5126.49,
+        "output": 5126.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -595,8 +664,8 @@
         "order": 5,
         "step": "expense_constant",
         "state": "MN",
-        "input": 5053.1,
-        "output": 5213.1,
+        "input": 5126.49,
+        "output": 5286.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -608,8 +677,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "MN",
-        "input": 5213.1,
-        "output": 5213.1,
+        "input": 5286.49,
+        "output": 5286.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -621,8 +690,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "MN",
-        "input": 5213.1,
-        "output": 5213.1,
+        "input": 5286.49,
+        "output": 5286.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -631,11 +700,11 @@
         }
       }
     ],
-    "standard_premium": 5053.1,
-    "final_premium": 5213.1,
+    "standard_premium": 5126.49,
+    "final_premium": 5286.49,
     "deposit": 7110.58,
     "interim_billed": 0.0,
-    "adjustment": -1897.48,
+    "adjustment": -1824.09,
     "reconciliation": {
       "estimated_premium": 7110.58,
       "steps": [
@@ -650,29 +719,37 @@
         {
           "order": 2,
           "kind": "finding",
-          "ref": "F3-300",
-          "description": "Classification by duties",
-          "amount": 747.47,
-          "running_total": 7838.88
+          "ref": "F8-SEVERANCE-RELEASE_PAYMENT",
+          "description": "Payroll rule, pay components",
+          "amount": -69.89,
+          "running_total": 7021.52
         },
         {
           "order": 3,
           "kind": "finding",
-          "ref": "F3-301",
+          "ref": "F3-300",
           "description": "Classification by duties",
-          "amount": 768.57,
-          "running_total": 8607.45
+          "amount": 747.47,
+          "running_total": 7768.99
         },
         {
           "order": 4,
           "kind": "finding",
+          "ref": "F3-301",
+          "description": "Classification by duties",
+          "amount": 768.57,
+          "running_total": 8537.56
+        },
+        {
+          "order": 5,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": -3394.35,
-          "running_total": 5213.1
+          "amount": -3251.07,
+          "running_total": 5286.49
         }
       ],
-      "final_premium": 5213.1,
+      "final_premium": 5286.49,
       "residual": 0.0
     }
   },
@@ -692,8 +769,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 871567.47,
-        "amount_b": 871567.47,
+        "amount_a": 925967.47,
+        "amount_b": 925967.47,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -703,9 +780,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 827989.3,
-        "amount_b": 871567.47,
-        "difference": -43578.17,
+        "amount_a": 879669.3,
+        "amount_b": 925967.47,
+        "difference": -46298.17,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -714,8 +791,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 382566.42,
-        "amount_b": 382566.42,
+        "amount_a": 426566.42,
+        "amount_b": 426566.42,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -725,9 +802,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 363438.17,
-        "amount_b": 382566.42,
-        "difference": -19128.25,
+        "amount_a": 405238.17,
+        "amount_b": 426566.42,
+        "difference": -21328.25,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -801,7 +878,7 @@
     "payroll_by_state": [
       {
         "state": "MN",
-        "amount": 2085068.8,
+        "amount": 2135468.8,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -1045,6 +1122,31 @@
         ]
       },
       {
+        "instance_id": "F8-SEVERANCE-RELEASE_PAYMENT",
+        "fields": [
+          {
+            "field": "workers[110].pay_components[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[111].pay_components[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[112].pay_components[1].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[113].pay_components[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F3-300",
         "fields": [
           {
@@ -1091,7 +1193,7 @@
       "state": "MN",
       "class_code": "8810",
       "basis": "payroll",
-      "amount": 1735615.16
+      "amount": 1786015.16
     }
   ],
   "trace": [
@@ -1101,7 +1203,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 92,
+          "values": 100,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1152,13 +1254,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 112,
+        "used": 120,
         "out_of_period": 0,
         "split": 0,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 112 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 120 facts used, 0 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1322,7 +1424,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 92,
+          "values": 100,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1449,12 +1551,57 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "PAYROLL-COMPONENT-TREATMENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 100,
+          "from": "2025-01-03",
+          "to": "2025-12-19",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "equity_vesting_included",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "severance_included",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 4,
+        "excluded": "48000.00",
+        "added": "0.00",
+        "kept": "50400.00",
+        "held": 0
+      },
+      "explanation": "Pay components: 48000.00 excluded from payroll, 0.00 added, 50400.00 kept, 0 held for review"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 92,
+          "values": 100,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1487,7 +1634,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 92,
+          "values": 100,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1553,9 +1700,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "components": 0
+        "findings": 1,
+        "components": 1
       },
-      "explanation": "F8: 0 pay components changed payroll"
+      "explanation": "F8: 1 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -1828,7 +1976,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 92,
+          "values": 100,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1877,10 +2025,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "5552.86",
-        "payroll": "2085068.80"
+        "manual": "5633.50",
+        "payroll": "2135468.80"
       },
-      "explanation": "Manual premium of 5552.86 on 2085068.80 of payroll"
+      "explanation": "Manual premium of 5633.50 on 2135468.80 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -1924,9 +2072,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "5053.10"
+        "standard": "5126.49"
       },
-      "explanation": "Standard premium 5053.10"
+      "explanation": "Standard premium 5126.49"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2057,7 +2205,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 92,
+          "values": 100,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -2092,9 +2240,9 @@
       "output": {
         "steps": 1,
         "minimum": "450.00",
-        "final": "5213.10"
+        "final": "5286.49"
       },
-      "explanation": "Minimum premium test gave final premium 5213.10"
+      "explanation": "Minimum premium test gave final premium 5286.49"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2114,10 +2262,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 4,
+        "steps": 5,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 4 steps, residual 0.0"
+      "explanation": "Reconciliation in 5 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2167,10 +2315,10 @@
       "output": {
         "code": "complete_return_premium",
         "row": "4",
-        "due": "-1897.48",
+        "due": "-1824.09",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_return_premium, by decision table row 4, with -1897.48 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_return_premium, by decision table row 4, with -1824.09 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2243,7 +2391,7 @@
       "to": "2025-12-31"
     },
     "counts": {
-      "used": 112,
+      "used": 120,
       "out_of_period": 0,
       "split": 0,
       "unknown_period": 0,
