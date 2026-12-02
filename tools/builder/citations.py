@@ -12,7 +12,7 @@ values are cited.
 | F5 | The subcontractor's coverage dates and the insured name on the certificate, and the payments |
 | F6 | The payee's amount, coverage, contract and conduct evidence |
 | F7 | The officer's title and election |
-| F8 | Overtime premium portions, or tip components, for the first workers that have them |
+| F8 | Overtime premium portions, tip components, or the pay components the audit added or removed, for the first workers that have them |
 | F9 | The leased labor rows not shown as covered |
 | F10 | The states on Item 3A, and the worker's pay for federal exposure |
 | F11 | The entity's name and full employer number as found in the records |
@@ -68,6 +68,11 @@ def add_citations(result, payload):
                 for wid, w in workers.items():
                     out += [cite(c['amount'], f"workers[{wid}].pay_components[{i}].amount") for i, c in enumerate(w.get('pay_components', [])) if c['component'] == 'tips'][:1]
                     if len(out) >= 3: break
+            elif iid != 'F8-OT':
+                comp = iid.split('-')[1].lower()
+                for wid, w in workers.items():
+                    out += [cite(c['amount'], f"workers[{wid}].pay_components[{i}].amount") for i, c in enumerate(w.get('pay_components', [])) if c['component'] == comp][:2]
+                    if len(out) >= 4: break
             else:
                 for wid, w in workers.items():
                     if w.get('overtime'): out.append(cite(w['overtime'][0]['premium_portion'], f'workers[{wid}].overtime[0].premium_portion')); out.append(cite(w['overtime'][0]['shown_separately'], f'workers[{wid}].overtime[0].shown_separately'))

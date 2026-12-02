@@ -17,6 +17,7 @@ These rules use the operator `custom`: a bound function holds the calculation, b
 | F11 | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
 | F2-REFERRAL | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
 | F7-EXCL | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
+| F8-COMPONENT | finding | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
 | F9 | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
 | GL-AREA-ADMISSIONS-TOTAL-COST | exposure_adjustment | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
 | GL-GROSS-SALES | exposure_adjustment | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |

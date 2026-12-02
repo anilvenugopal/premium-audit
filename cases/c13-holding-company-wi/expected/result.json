@@ -418,6 +418,100 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F8-PERQUISITE-RELOCATION",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "WI",
+      "class_code": "3632",
+      "exposure_change": -7500.0,
+      "premium_change": -165.34,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "WI",
+        "edition_effective_date": "2024-10-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[109].pay_components[6].amount",
+          "raw": "7,500.00",
+          "value": 7500.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D016",
+            "sheet": "Payroll Register",
+            "cell": "J126"
+          }
+        },
+        {
+          "field": "workers[301].pay_components[2].amount",
+          "raw": "4,800.00",
+          "value": 4800.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D016",
+            "sheet": "Payroll Register",
+            "cell": "J187"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-PERQUISITE-COMPANY_AUTO",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "WI",
+      "class_code": "8742",
+      "exposure_change": -4800.0,
+      "premium_change": -16.41,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "WI",
+        "edition_effective_date": "2024-10-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[109].pay_components[6].amount",
+          "raw": "7,500.00",
+          "value": 7500.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D016",
+            "sheet": "Payroll Register",
+            "cell": "J126"
+          }
+        },
+        {
+          "field": "workers[301].pay_components[2].amount",
+          "raw": "4,800.00",
+          "value": 4800.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D016",
+            "sheet": "Payroll Register",
+            "cell": "J187"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F11-E2-GAP",
       "finding_id": "F11",
       "status": "indeterminate",
@@ -631,9 +725,25 @@
         {
           "order": 2,
           "kind": "finding",
+          "ref": "F8-PERQUISITE-RELOCATION",
+          "description": "Payroll rule, pay components",
+          "amount": -165.34,
+          "running_total": 14767.0
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F8-PERQUISITE-COMPANY_AUTO",
+          "description": "Payroll rule, pay components",
+          "amount": -16.4,
+          "running_total": 14750.6
+        },
+        {
+          "order": 4,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 742.78,
+          "amount": 924.52,
           "running_total": 15675.12
         }
       ],
@@ -707,8 +817,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 239837.95,
-        "amount_b": 239837.95,
+        "amount_a": 252137.95,
+        "amount_b": 252137.95,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -718,9 +828,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 230244.46,
-        "amount_b": 239837.95,
-        "difference": -9593.49,
+        "amount_a": 242052.46,
+        "amount_b": 252137.95,
+        "difference": -10085.49,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -1086,6 +1196,36 @@
         ]
       },
       {
+        "instance_id": "F8-PERQUISITE-RELOCATION",
+        "fields": [
+          {
+            "field": "workers[109].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].pay_components[2].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F8-PERQUISITE-COMPANY_AUTO",
+        "fields": [
+          {
+            "field": "workers[109].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].pay_components[2].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F11-E2-GAP",
         "fields": [
           {
@@ -1137,7 +1277,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 193,
+          "values": 195,
           "from": "2024-10-11",
           "to": "2025-09-30",
           "documents": [
@@ -1202,13 +1342,13 @@
       },
       "output": {
         "review_items": 1,
-        "used": 273,
+        "used": 275,
         "out_of_period": 0,
         "split": 0,
         "unknown_period": 0,
         "conflicts": 1
       },
-      "explanation": "Date check: 273 facts used, 0 set aside, 0 with no known period, 1 conflicts"
+      "explanation": "Date check: 275 facts used, 0 set aside, 0 with no known period, 1 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1383,7 +1523,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 193,
+          "values": 195,
           "from": "2024-10-11",
           "to": "2025-09-30",
           "documents": [
@@ -1516,12 +1656,52 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "PAYROLL-COMPONENT-TREATMENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 195,
+          "from": "2024-10-11",
+          "to": "2025-09-30",
+          "documents": [
+            "D016",
+            "D017",
+            "D018",
+            "D019"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "perquisite_included",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 2,
+        "excluded": "12300.00",
+        "added": "0.00",
+        "kept": "0.00",
+        "held": 0
+      },
+      "explanation": "Pay components: 12300.00 excluded from payroll, 0.00 added, 0.00 kept, 0 held for review"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 193,
+          "values": 195,
           "from": "2024-10-11",
           "to": "2025-09-30",
           "documents": [
@@ -1557,7 +1737,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 193,
+          "values": 195,
           "from": "2024-10-11",
           "to": "2025-09-30",
           "documents": [
@@ -1612,6 +1792,27 @@
         "divisor": "3"
       },
       "explanation": "F8: overtime premium of 13864.00 excluded, one in 3 of overtime pay"
+    },
+    {
+      "rule_id": "F8-COMPONENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].component",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "findings": 2,
+        "components": 2
+      },
+      "explanation": "F8: 2 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -1897,7 +2098,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 193,
+          "values": 195,
           "from": "2024-10-11",
           "to": "2025-09-30",
           "documents": [
@@ -2129,7 +2330,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 193,
+          "values": 195,
           "from": "2024-10-11",
           "to": "2025-09-30",
           "documents": [
@@ -2189,10 +2390,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 2,
+        "steps": 4,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 2 steps, residual 0.0"
+      "explanation": "Reconciliation in 4 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2309,8 +2510,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0010",
-    "content_hash": "sha256:2df90d8396804534c0522ec9e8234c9672a5f68244d5a04ed0a2f4b839d02721"
+    "id": "RS-R2-0011",
+    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
   },
   "date_check": {
     "audit_period": {
@@ -2318,7 +2519,7 @@
       "to": "2025-09-30"
     },
     "counts": {
-      "used": 273,
+      "used": 275,
       "out_of_period": 0,
       "split": 0,
       "unknown_period": 0,

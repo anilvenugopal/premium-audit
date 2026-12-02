@@ -397,3 +397,28 @@ This step prepares the cases of work package 6 and changes no case.
 - The detail of a pay component now allows `time_worked`, `accrued_vacation` and `release_payment` for severance.
 - The rule PAYROLL-COMPONENT-TREATMENT now adds a component that the table includes and the payroll records leave out (staff meals, for example), as well as removing one the table excludes. It has two new unit tests.
 - Document files were not committed. A rebuild re-saves every document with a new creation date. I compared the text of all 243 PDFs, the cells of the spreadsheets and the text of the emails against the committed files. Only creation dates and the zip dates inside email attachments differ, so I restored the committed files.
+
+### 2026-12-02, work package 6, case W13
+
+Cases rebuilt: all 23 for the code change, and W13 for its new facts. W13 is the only case whose payload, result and documents change. The other 22 expected payloads and results are unchanged, apart from `trace` and `ruleset`. The results now name rule set `RS-R2-0011`. All 661 tests pass. The quality and payload against document checks pass for W13, with 0 errors.
+
+Facts planted in W13:
+
+- The sales manager (Mark Ellison) has a company vehicle. His gross pay for 14 March 2025 includes 4,800, the personal use value, with the memo "Company vehicle, personal use value".
+- A machinist (Paul Mertz) received a relocation allowance of 7,500 in his gross pay for 17 January 2025, with the memo "Relocation allowance". The specification asks for a new machinist. W13 has no new machinist, and adding one would add payroll, so the allowance goes to an existing machinist.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 15,675.12 | 15,675.12 |
+| Outcome | complete_auditor_review | complete_auditor_review |
+| Findings | F1 by class, F8-OT, F11-E2-GAP | The same, and F8-PERQUISITE-RELOCATION (down 7,500 of payroll, premium effect -165.34) and F8-PERQUISITE-COMPANY_AUTO (down 4,800, -16.41) |
+
+The final premium does not move, and this is how the answer key works. The audited payroll is the register payroll less what the rules exclude. A pay item that the audit then excludes leaves the audited payroll where it was without the item, and the policy estimates are fixed. The two new findings state the premium effect of the exclusion on its own, as F8-OT does. The specification expected the premium to fall slightly, and it does not.
+
+Code changes for this case:
+
+- `Evaluation.apply_components` runs PAYROLL-COMPONENT-TREATMENT over each component row and applies what it adds or removes to the audited exposure.
+- New finding rule F8-COMPONENT reports each component the audit changed. Its citations list the pay components of the workers.
+- Documents of W13 are committed. The documents of the other cases were restored, because only creation dates changed.

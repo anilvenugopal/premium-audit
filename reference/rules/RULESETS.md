@@ -16,6 +16,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0008 | sha256:3b775b28946b2de2e522d8fed957855090c310e3e1caebb1173f3dc759b1b1c3 | 2026-12-02 | none yet | draft |
 | RS-R2-0009 | sha256:0711c7d38b60a0d771de2904f75970ba59a41f6249a29c2d349dadc1e03696bc | 2026-12-02 | none yet | draft |
 | RS-R2-0010 | sha256:2df90d8396804534c0522ec9e8234c9672a5f68244d5a04ed0a2f4b839d02721 | 2026-12-02 | none yet | draft |
+| RS-R2-0011 | sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8 | 2026-12-02 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -34,3 +35,5 @@ RS-R2-0008 adds the fourteen audit process rules of work package 5, batch D. It 
 RS-R2-0009 adds the four general liability rules of work package 5, batch E. It loads the Rule 24 gross sales items and the area, admissions and total cost definitions from the report of 29 November 2026, adds a base column to gl_sales_items, adds two test classes to gl_classes (one rated by area and one by admissions), adds the table gl_coverage_charges with test values, and adds rule parameters for the area exclusion percentage and the flat amounts of general liability payroll. No case gives these rules their facts yet, so no result changes.
 
 RS-R2-0010 changes one rule, PAYROLL-COMPONENT-TREATMENT: it now adds a pay component that the table includes and the payroll records leave out, as well as removing one the table excludes. No case changes.
+
+RS-R2-0011 adds the finding rule F8-COMPONENT, which reports a pay component the audit removed from payroll or added to it. Case W13 is the first to use it.

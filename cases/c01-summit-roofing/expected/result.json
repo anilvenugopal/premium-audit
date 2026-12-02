@@ -2143,6 +2143,26 @@
       "explanation": "F8: overtime premium of 13724.50 excluded, one in 3 of overtime pay"
     },
     {
+      "rule_id": "F8-COMPONENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].component",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "components": 0
+      },
+      "explanation": "F8: 0 pay components changed payroll"
+    },
+    {
       "rule_id": "F7-LIMIT",
       "version": "1.0",
       "inputs": [
@@ -2857,8 +2877,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0010",
-    "content_hash": "sha256:2df90d8396804534c0522ec9e8234c9672a5f68244d5a04ed0a2f4b839d02721"
+    "id": "RS-R2-0011",
+    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
   },
   "date_check": {
     "audit_period": {

@@ -126,7 +126,24 @@ class Evaluation:
         work['reclass'] = [(p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), None) for p in self.truth.people
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
+        self.apply_components(aud, work)
         return {k: m(v) for k, v in aud.items()}, held, work
+
+    def apply_components(self, aud, work):
+        """Runs the pay component rule over each component row of the policy period, quietly, and applies what it adds or removes to the audited exposure. The rule runs again,
+        with its trace, in the exposure adjustment stage of the result. Nothing happens where the case has no component rows."""
+        work['components'], work['component_adjust'] = [], []
+        for p in self.truth.people:
+            if p['entity'] not in self.named or p.get('on_register') is False: continue
+            for r in self.truth.rows_for(person=p['id'], policy_only=True):
+                if not r.get('component'): continue
+                for code, sh in shares(p['class']['audited']).items():
+                    work['components'].append({'component': r['component'], 'detail': r.get('detail') or None, 'state': p['state'], 'class_code': code, 'amount': m(r['bonus'] * sh), 'person': p['id']})
+        for item in work['components']:
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('PAYROLL-COMPONENT-TREATMENT', one, components=[item])
+            change = sum((a['amount'] for a in one.acc['adjustments']), D(0))
+            if change: key = (item['state'], item['class_code']); aud[key] = aud.get(key, D(0)) + change; work['component_adjust'].append(dict(item, change=change))
 
     def tips_included(self, p, rows, work):
         """Tips counted as payroll. Where the state includes tips up to the federal minimum wage, the amount counted is the
@@ -332,7 +349,7 @@ class Evaluation:
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx)
         self.run_stage('classification', ctx)
-        self.run_stage('exposure_adjustment', ctx)
+        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
@@ -564,6 +581,20 @@ def f12_gl_basis(ctx, inputs, params):
                              'premium_change': float(m(diff / 1000 * ev.rate(s, c))), 'rule': ctx.rr(f"Premium basis: {ev.basis(c).replace('_', ' ')}"), 'cited_facts': [],
                              'checks_before_raising': [{'check': 'basis read from the class', 'result': 'passed'}] + ([{'check': 'subcontract cost from the ledger, all subcontractors', 'result': 'passed'}] if ev.basis(c) == 'total_cost' else []), 'missing_signals': []})
     return {'floor': floor}
+
+@rule('F8-COMPONENT')
+def f8_component(ctx, inputs, params):
+    """One finding for each pay component the audit removed from payroll or added to it, with the premium it changes."""
+    groups = {}
+    for a in ctx.work.get('component_adjust', []): groups.setdefault((a['component'], a['detail']), []).append(a)
+    for (comp, det), items in groups.items():
+        by_class = {}
+        for a in items: by_class[(a['state'], a['class_code'])] = by_class.get((a['state'], a['class_code']), D(0)) + a['change']
+        total = sum(by_class.values(), D(0))
+        ctx.acc['findings'].append({'instance_id': 'F8-' + comp.upper() + ('-' + det.upper() if det else ''), 'finding_id': 'F8', 'status': 'confirmed', 'direction': 'up' if total > 0 else 'down', 'state': items[0]['state'], 'class_code': items[0]['class_code'],
+                                    'exposure_change': float(total), 'premium_change': ctx.ev.delta(ctx.aud, [(k, -v) for k, v in by_class.items()]), 'rule': ctx.rr('Payroll rule, pay components'),
+                                    'cited_facts': [], 'checks_before_raising': [{'check': 'component named on the payroll record', 'result': 'passed'}], 'missing_signals': []})
+    return {'components': len(groups)}
 
 @rule('F8-TIPS')
 def f8_tips(ctx, inputs, params):

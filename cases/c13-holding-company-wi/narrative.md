@@ -8,6 +8,8 @@ Lakeshore Industrial Products runs a machine shop in Milwaukee. On 3 March 2025 
 
 Policy estimates are the original Lakeshore figures plus the endorsement's Badger figures for the five months from 1 May.
 
+The payroll service adds the personal use value of the sales manager's company vehicle to his gross pay in March 2025, and a relocation allowance of 7,500 to a machinist's gross pay in January 2025. The register shows both on their own lines, with a memo. Neither is payroll for premium purposes.
+
 ## Defects in the records
 
 | Issue | What the records show |
@@ -23,4 +25,4 @@ Badger payroll from 1 May 2025 is rated. Badger payroll from 3 March to 30 April
 
 The two statements about who manages Badger conflict. The earlier one holds, and the finding that rests on Badger's management stays held for the auditor. No premium changes.
 
-Routine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.
+Routine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the company vehicle and the relocation allowance, which the audit removes from payroll.
