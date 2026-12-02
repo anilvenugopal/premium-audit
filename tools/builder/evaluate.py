@@ -952,3 +952,4 @@ def out_check_results(ctx, inputs, params):
 # rule modules of release 2 work package 5. Importing a module registers its rules with @rule
 import rules_payroll  # noqa: E402,F401
 import rules_class  # noqa: E402,F401
+import rules_charges  # noqa: E402,F401

@@ -281,3 +281,38 @@ Gaps and dataset needs found while building:
 - The class table holds six or fewer classes in most states. There is no class 8748, and no class table for the farm and mercantile classes. The mercantile rule finds the class by the merchandise and channel in the wording, so it needs those classes loaded.
 - The carrier filing for migrant and seasonal farm workers is not loaded.
 - No payload field holds the facts these rules read, such as the activity of an employee or the three conditions. Work package 6 must add them.
+
+### 2026-12-02, work package 5, batch C: rules for charges, credits and bureau rules
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips. The results now name rule set `RS-R2-0007`. The slow document and quality checks were not rerun, because no document or label changed.
+
+Eleven rules, each with a record, a function in `tools/builder/rules_charges.py` and unit tests. All 505 tests pass.
+
+| Rule | My reading of it |
+| --- | --- |
+| CONSTRUCTION-WAGE-CREDIT | Average hourly wage is payroll (less overtime premium where the program excludes it) over hours. Below the qualifying wage no credit. Otherwise the credit of the band applies to the class manual premium |
+| PREMIUM-CREDIT-VERIFICATION | A credit stands only when its certificate covers the whole audited period. Otherwise it is reversed. A credit above the table cap is reversed above the cap |
+| INCREASED-LIMITS-CHARGE | The table percentage of total manual premium, and not less than the table minimum. Standard limits carry none |
+| WAIVER-OF-SUBROGATION-CHARGE | The filed percent of the premium for each waiver, and not less than the filed minimum, from the case carrier row |
+| USLH-LOADING | Raises a non-F class premium by the state percentage or factor on the federal share of payroll only |
+| EXPENSE-CONSTANT-POLICY | One constant for a policy: the highest of the states at inception, a tie to the state with the larger standard premium, the full constant on a short term except for a binder replacement or aligned dates |
+| SCHEDULE-RATING-AT-AUDIT | The schedule set at inception applies to audited premium unless the filing allows a change at audit |
+| DEDUCTIBLE-POLICY | The loss elimination ratio of the deductible and hazard group as a credit. The table is not interpolated |
+| VOLUNTARY-COMPENSATION | A designated group at the loss cost of the state the endorsement names, for each 100 of payroll |
+| ASSIGNED-RISK | The assigned risk audit deadline from the state table, the adjustment program surcharge factor, and loss-sensitive rating to review |
+| BUREAU-OVERRIDES | A national rating council state uses its own rules. Delaware follows Pennsylvania. Any other independent bureau goes to review |
+
+Engine and data changes:
+
+- Rules of this batch write `ctx.acc['charges']`: premium steps in the form of the result, a credit negative and a charge positive. Work package 6 places each step in the premium chain.
+- `classification_rules` gains `bureau_variant_of` for Delaware (Pennsylvania), from the specification.
+
+Gaps and dataset needs found while building:
+
+- The result 0.3 step list has no value for the deductible credit or for voluntary compensation. The rules label them `deductible_credit` and `manual_premium`. Work package 6 must add `deductible_credit` and `voluntary_compensation` to the step list.
+- The independent bureaus other than Delaware have no differences loaded. California, Michigan, Minnesota, New Jersey, New York, Pennsylvania, Wisconsin, Massachusetts, Indiana, North Carolina and the state funds all go to review when named.
+- Loss-sensitive rating is not loaded.
+- The adjustment program surcharge factor of an assigned risk policy is taken from the policy. It is not in a table.
+- The credit tables for New Jersey and New York are test values, and the Pennsylvania table is as filed. The increased limits for Louisiana and Oregon, and the Florida waiver charge, are test values.
+- Eligibility of a class for a construction wage credit is not in a table. The caller passes only eligible classes.
+- No payload field holds the facts these rules read, such as the hours and payroll by construction class, the certificate dates of a credit, or the term days of a short policy. Work package 6 must add them.

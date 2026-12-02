@@ -45,8 +45,9 @@ Rules that declare it as a parameter table:
 - INTERCHANGE-OF-LABOR, reading class_code, state, value
 - MULTIPLE-BASIC-CLASSES, reading class_code, state, value
 - PS-MANUAL, reading class_code, state, value
+- VOLUNTARY-COMPENSATION, reading class_code, state, value
 
-Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builder/rules_class.py.
+Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builder/rules_charges.py, tools/builder/rules_class.py.
 
 ## What it holds now
 

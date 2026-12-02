@@ -39,8 +39,9 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 Rules that declare it as a parameter table:
 
 - APPEAL-AND-REAUDIT-WINDOWS, reading lookback_years, state
+- ASSIGNED-RISK, reading audit_deadline_days, condition, state
 
-Code that names it: tools/builder/rules_class.py.
+Code that names it: tools/builder/rules_charges.py, tools/builder/rules_class.py.
 
 ## What it holds now
 

@@ -34,17 +34,18 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 Rules that declare it as a parameter table:
 
 - APPEAL-AND-REAUDIT-WINDOWS, reading rule_id, state, value
+- BUREAU-OVERRIDES, reading rule_id, state, value
 - GOVERNING-CLASS-ASSIGNMENT, reading rule_id, state, value
 - INTERCHANGE-OF-LABOR, reading rule_id, state, value
 - MULTIPLE-BASIC-CLASSES, reading rule_id, state, value
 
-Code that names it: tools/builder/rules_class.py.
+Code that names it: tools/builder/rules_charges.py, tools/builder/rules_class.py.
 
 ## What it holds now
 
-6 rows. States: ALL, NC.
+7 rows. States: ALL, DE, NC.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: design_decision 1, needs_licensed_confirmation 5.
+Verified: design_decision 1, needs_licensed_confirmation 6.
 Most common sources: NCCI Basic Manual Rule 1-E (1 rows); NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau (1 rows); NCCI Basic Manual Rule 1-F-5. Premium audit coverage matrix of 29 November 2026, row C25: applications with... (1 rows).
 
 ## Known gaps

@@ -32,9 +32,11 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 ## Who reads it
 
-No rule record declares this table yet.
+Rules that declare it as a parameter table:
 
-Code that names it: none yet.
+- DEDUCTIBLE-POLICY, reading deductible_amount, hazard_group, loss_elimination_ratio, state
+
+Code that names it: tools/builder/rules_charges.py.
 
 ## What it holds now
 

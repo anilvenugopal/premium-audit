@@ -32,9 +32,11 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 ## Who reads it
 
-No rule record declares this table yet.
+Rules that declare it as a parameter table:
 
-Code that names it: tools/schema_gen.py.
+- PREMIUM-CREDIT-VERIFICATION, reading percent, qualifier, state, type
+
+Code that names it: tools/builder/rules_charges.py, tools/schema_gen.py.
 
 ## What it holds now
 
