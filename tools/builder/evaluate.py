@@ -855,14 +855,16 @@ def ps_gl_hold(ctx, inputs, params):
 
 @rule('PS-NONCOMPLIANCE')
 def ps_noncompliance(ctx, inputs, params):
-    ev = ctx.ev; st = ctx.spec['policy']['primary_state']; nc = params.one('noncompliance', state=st)
+    ev = ctx.ev; st = ctx.spec['policy']['primary_state']
+    nc = (params.lookup('noncompliance', state=st) or params.lookup('noncompliance', state='ALL'))[0]   # the state's own row, else the NCCI countrywide row
+    if nc['method'] != 'multiple_of_premium': raise R.RuleError(f"the noncompliance charge in {st} is {nc['method']}, which the answer key does not price yet")
     # the base is the estimated annual premium: the premium at estimated exposure, before any audit
     est_prem = ev.premium(ev.estimates)[1]; v = ctx.vars
     ctx.aud.clear(); ctx.aud.update(ev.estimates)   # audited exposure stays at the estimate
-    v['fin'] = m(est_prem * nc['multiple_of_estimated_premium']); v['std'] = ev.premium(ev.estimates)[0]
-    ctx.acc['steps'][:] = [{'order': 1, 'step': 'assessment', 'state': st, 'input': float(est_prem), 'factor': float(nc['multiple_of_estimated_premium']), 'output': float(v['fin']),
+    v['fin'] = m(est_prem * nc['factor']); v['std'] = ev.premium(ev.estimates)[0]
+    ctx.acc['steps'][:] = [{'order': 1, 'step': 'assessment', 'state': st, 'input': float(est_prem), 'factor': float(nc['factor']), 'output': float(v['fin']),
                             'rule': dict(ctx.rr('Audit noncompliance charge, statistical code 9757'))}]
-    return {'multiple': nc['multiple_of_estimated_premium'], 'charge': v['fin']}
+    return {'multiple': nc['factor'], 'charge': v['fin']}
 
 @rule('PS-RECONCILIATION')
 def ps_reconciliation(ctx, inputs, params):

@@ -24,6 +24,17 @@ PERCENT = {('premium_discount', 'discount'), ('subcontractor_minimums', 'minimum
 PERCENT_ITEMS = {('carrier_rating_values', 'rate_deviation'), ('state_misc_values', 'uslh_coverage_percentage')}
 # How a table is searched: by exact key, or by band
 LOOKUP = {'premium_discount': {'kind': 'band', 'bounds': 'The band starts after band_from and ends at band_to, inclusive'}}
+SA = col('state', 'string', 'State, or ALL where the row applies everywhere', cl='state_or_all')
+PAY_TREATMENT = [  # component, included, rule reference, condition
+ ('equity_vesting', 'true', 'NCCI Item B-1448', 'Equity compensation at vesting, for policies effective from 1 January 2024'), ('commission', 'true', 'Basic Manual Rule 2-B-1-b', None), ('holiday_vacation_sick', 'true', 'Basic Manual Rule 2-B-1-e', None),
+ ('piecework', 'true', 'Basic Manual Rule 2-B-1-g', 'Piecework, profit sharing and incentives'), ('tool_allowance', 'true', 'Basic Manual Rule 2-B-1-h', 'Hand tool allowances'), ('store_certificate', 'true', 'Basic Manual Rule 2-B-1-i to l', 'Housing, lodging, meals and store certificates, at value'),
+ ('annuity', 'true', 'Basic Manual Rule 2-B-1-o', None), ('idle_time', 'true', 'Basic Manual Rule 2-F-1', 'Included in the normal class'), ('retroactive_wage', 'true', 'Basic Manual Rule 2-B-1-a', None), ('deferred_compensation', 'true', 'Basic Manual Rule 2-B-1-m', 'Salary reductions to retirement or cafeteria plans'),
+ ('guaranteed_wage', 'true', 'Basic Manual Rule 2-C-1', 'A guaranteed wage is not overtime'), ('shift_differential', 'true', 'Basic Manual Rule 2-C-1', 'A shift differential is not overtime'),
+ ('prevailing_wage_trust', 'false', 'Basic Manual Rule 2-B-2-c', 'Prevailing wage trust payments'), ('military_pay', 'false', 'Basic Manual Rule 2-B-2-f', 'Active military duty pay'), ('third_party_sick_pay', 'false', 'Basic Manual Rule 2-B-2-k', 'Third-party disability benefits'),
+ ('perquisite', 'false', 'Basic Manual Rule 2-B-2-l', 'Company car, flights, incentive vacations, education and relocation. The detail decides'), ('group_insurance', 'false', 'Basic Manual Rule 2-B-2-b', 'Group insurance and pension payments'),
+ ('employee_discount', 'false', 'Basic Manual Rule 2-B-2-g', None), ('supper_money', 'false', 'Basic Manual Rule 2-B-2-i', None), ('uniform_allowance', 'false', 'Basic Manual Rule 2-B-2-j', None), ('employer_plan_contribution', 'false', 'Basic Manual Rule 2-B-2-m', 'Employer contributions to benefit plans'),
+ ('automatic_gratuities', 'true', 'NCCI Item B-1449', 'Automatic gratuities, for policies effective from 1 January 2024')]
+PAY_RULES = [f'{c}_included' for c, *_ in PAY_TREATMENT]
 S = col('state', 'string', 'Two-letter state code', cl='state')
 CARRIER = col('carrier', 'string', 'Carrier name', cl='carrier')
 T = {
@@ -42,14 +53,14 @@ T = {
     col('footnote_flags', 'string', 'Flags printed after the code', False, cl='footnote_flag_set'), col('expected_loss_rate', 'decimal', 'Expected loss rate (NCCI states)', False), col('d_ratio', 'decimal', 'Discount ratio (NCCI states)', False),
     col('elf_a1', 'decimal', 'Expected loss factor A-1 (Pennsylvania and Delaware)', False), col('elf_a2', 'decimal', 'Expected loss factor A-2', False), col('elf_a3', 'decimal', 'Expected loss factor A-3', False)], 'Bureau loss cost, pure premium or rate pages'),
  'state_misc_values': ('State advisory miscellaneous values', 'one row per state, item and effective period', ['state', 'item', 'effective_date'], True,
-   [S, col('item', 'enum', 'Value', cl='state_misc_item'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'Bureau miscellaneous values pages; state notices'),
+   [SA, col('item', 'enum', 'Value', cl='state_misc_item'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'Bureau miscellaneous values pages; state notices'),
  'deductible_ler': ('Advisory loss elimination ratios for per-claim deductibles', 'one row per state, deductible, hazard group and effective period', ['state', 'deductible_amount', 'hazard_group', 'effective_date'], True,
    [S, col('deductible_amount', 'decimal', 'Per-claim deductible', unit='USD'), col('hazard_group', 'enum', 'Hazard group', cl='hazard_group'), col('loss_elimination_ratio', 'decimal', 'Share of losses eliminated', unit='fraction')], 'Bureau miscellaneous values pages'),
  'officer_limits': ('Payroll limits for officers, partners and sole proprietors, in the unit the state publishes', 'one row per state, owner type and effective period', ['state', 'owner_type', 'effective_date'], True,
    [S, col('owner_type', 'enum', 'Owner type', cl='owner_type'), col('weekly_minimum', 'decimal', 'Weekly minimum', False, unit='USD'), col('weekly_maximum', 'decimal', 'Weekly maximum', False, unit='USD'),
     col('annual_minimum', 'decimal', 'Annual minimum where the state publishes annual limits', False, unit='USD'), col('annual_maximum', 'decimal', 'Annual maximum', False, unit='USD'), col('annual_payroll', 'decimal', 'Fixed annual payroll assigned', False, unit='USD')], 'Bureau miscellaneous values pages'),
  'payroll_rules': ('State rules on what counts as payroll', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
-   [S, col('rule_id', 'enum', 'Rule', cl='payroll_rule'), col('value', 'string', 'Rule value'), col('condition', 'string', 'Condition', False), col('rule_ref', 'string', 'Manual rule or filing item', False)], 'Bureau manual payroll rules'),
+   [SA, col('rule_id', 'enum', 'Rule', cl='payroll_rule'), col('value', 'string', 'Rule value'), col('condition', 'string', 'Condition', False), col('rule_ref', 'string', 'Manual rule or filing item', False)], 'Bureau manual payroll rules'),
  'subcontractor_minimums': ('Minimum share of a subcontract price charged when uninsured subcontractor payroll is not available', 'one row per state, type and effective period', ['state', 'subcontract_type', 'effective_date'], True,
    [col('state', 'string', 'State, or ALL', cl='state_or_all'), col('subcontract_type', 'enum', 'Type of work', cl='subcontract_type'), col('minimum_share', 'decimal', 'Minimum share', unit='fraction'), col('rule_ref', 'string', 'Manual rule', False)], 'NCCI Basic Manual Rule 2-H'),
  'carrier_rating_values': ('Values a carrier files for a state', 'one row per carrier, state, item and effective period', ['carrier', 'state', 'item', 'effective_date'], True,
@@ -60,8 +71,9 @@ T = {
    [S, col('step_order', 'integer', 'Order'), col('step_id', 'enum', 'Step', cl='algorithm_step'), col('statistical_code', 'string', 'Statistical code', False), col('basis', 'string', 'What the step applies to')], 'Bureau premium algorithms; statistical plans'),
  'statistical_codes': ('Statistical codes for premium items', 'one row per code and scope', ['code', 'scope'], False,
    [col('code', 'string', 'Four-digit code'), col('description', 'string', 'What the code reports'), col('scope', 'string', 'ALL, or the state or bureau')], 'NCCI and bureau statistical plans'),
- 'noncompliance': ('Audit noncompliance charge', 'one row per state and effective period', ['state', 'effective_date'], True,
-   [S, col('multiple_of_estimated_premium', 'decimal', 'Maximum multiple of estimated premium'), col('attempts_required', 'integer', 'Attempts before the charge'), col('statistical_code', 'string', 'Code', False)], 'NCCI filing and state adoptions'),
+ 'noncompliance': ('Audit noncompliance charge by state', 'one row per state and effective period', ['state', 'effective_date'], True,
+   [SA, col('method', 'enum', 'How the charge is set: a multiple of estimated premium, a multiple of estimated payroll, or the cost of the audit', cl='noncompliance_method'), col('factor', 'decimal', 'The multiple. Blank where the charge is the cost of the audit', False, unit='times'),
+    col('conditions', 'string', 'What must hold before the charge applies', False), col('attempts_required', 'integer', 'Attempts to obtain records before the charge', False), col('statistical_code', 'string', 'Statistical code of the charge', False)], 'NCCI Item B-1429 and state adoptions'),
  'audit_requirements': ('State requirements on audit timing and method', 'one row per state, requirement and effective period', ['state', 'requirement', 'effective_date'], True,
    [S, col('requirement', 'enum', 'Requirement', cl='audit_requirement'), col('value', 'decimal', 'Value'), col('unit', 'string', 'Unit')], 'State statutes, regulations and bureau rules'),
  'retro_tax_multipliers': ('Tax multipliers for retrospective rating', 'one row per state and effective period', ['state', 'effective_date'], True,
@@ -76,6 +88,48 @@ T = {
    [col('premium_basis', 'enum', 'Premium basis', cl='gl_basis'), col('item', 'string', 'Item'), col('treatment', 'enum', 'include or exclude', cl='treatment')], 'ISO Commercial Lines Manual premium base definitions'),
  'gl_loss_costs': ('General liability loss costs per unit of exposure', 'one row per state, class and effective period', ['state', 'class_code', 'effective_date'], True,
    [S, col('class_code', 'string', 'Class code'), col('premises_operations', 'decimal', 'Premises and operations loss cost', False), col('products_completed_operations', 'decimal', 'Products and completed operations loss cost', False)], 'ISO loss costs'),
+ 'overtime_rules': ('Overtime exclusion rules: how much of overtime pay is excluded, and where it is not', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
+   [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value'), col('condition', 'string', 'Condition', False)], 'NCCI Basic Manual Rule 2-C'),
+ 'expense_allowance': ('Treatment of a per diem paid in addition to wages for documented overnight travel without receipts', 'one row per state and effective period', ['state', 'effective_date'], True,
+   [SA, col('method', 'enum', 'daily_cap, substantiated_only, reasonable, or open where the state treatment is not yet confirmed', cl='expense_method'), col('per_day_undocumented', 'decimal', 'The most that may be excluded for a day without receipts', False, unit='USD per day'), col('note', 'string', 'Note', False)], 'NCCI Item B-1433 and B-1448, and bureau manuals'),
+ 'el_increased_limits': ('Factors for employers liability limits above the standard of 100,000, 500,000 and 100,000', 'one row per state, limits and effective period', ['state', 'limits', 'effective_date'], True,
+   [SA, col('limits', 'string', 'Each accident, policy limit and each employee, for example 500000/500000/500000'), col('factor', 'decimal', 'Factor', unit='factor')], 'Bureau and carrier increased limits filings'),
+ 'waiver_of_subrogation': ('Charge for a waiver of subrogation, as the carrier files it', 'one row per carrier, state, type and effective period', ['carrier', 'state', 'type', 'effective_date'], True,
+   [CARRIER, SA, col('type', 'string', 'blanket or specific'), col('percent', 'decimal', 'Charge as a percent of premium', unit='percent'), col('minimum', 'decimal', 'Minimum charge', False, unit='USD')], 'Carrier rate filings'),
+ 'ny_payroll_limitation': ('New York weekly limit on payroll per employee in eligible construction classes', 'one row per state and effective period', ['state', 'effective_date'], True,
+   [SA, col('weekly_cap', 'decimal', 'The most weekly pay counted for one employee', unit='USD per week'), col('territory_differential', 'decimal', 'Territory differential', unit='percent')], 'NYCIRB rate circulars and Manual Rule V'),
+ 'construction_wage_credit': ('Construction classification premium adjustment programs: the qualifying wage and the credit by wage band', 'one row per state, program, class, band and effective period', ['state', 'program', 'class_code', 'wage_band_from', 'effective_date'], True,
+   [SA, col('program', 'string', 'The program, for example CPAP, CCPAP or PCCPAP'), col('class_code', 'string', 'Class code, or ALL for every eligible class'), col('min_hourly_wage', 'decimal', 'The qualifying average hourly wage', False, unit='USD per hour'),
+    col('wage_band_from', 'decimal', 'Start of a wage band', False, unit='USD per hour'), col('wage_band_to', 'decimal', 'End of a wage band', False, unit='USD per hour'), col('credit_percent', 'decimal', 'Credit for the band', False, unit='percent'),
+    col('overtime_in_wage', 'boolean', 'Whether overtime premium pay counts in the average hourly wage')], 'Bureau program rules'),
+ 'premium_credits': ('Credits that need proof at audit', 'one row per state, credit type and effective period', ['state', 'type', 'effective_date'], True,
+   [SA, col('type', 'string', 'The credit'), col('percent', 'decimal', 'The credit', unit='percent'), col('qualifier', 'string', 'fixed, or up_to where the credit is a maximum')], 'State programs'),
+ 'audit_clock': ('State audit timing, notice and look-back limits', 'one row per state, condition and effective period', ['state', 'condition', 'effective_date'], True,
+   [SA, col('condition', 'string', 'When the row applies, such as assigned_risk. Blank for every policy', False), col('audit_deadline_days', 'integer', 'Days after expiration or cancellation to complete the audit', False), col('notice_deadline_days', 'integer', 'Days after expiration or cancellation to give notice of additional premium', False),
+    col('notice_methods', 'string', 'Accepted methods of notice', False), col('lookback_years', 'integer', 'Years after the policy ends within which an audit or re-audit may be made', False), col('refund_deadline_business_days', 'integer', 'Business days to return unearned premium', False), col('note', 'string', 'Note', False)], 'State statutes and regulations'),
+ 'audit_type_rules': ('State thresholds for the type of audit', 'one row per state and effective period', ['state', 'effective_date'], True,
+   [SA, col('physical_threshold', 'decimal', 'Final premium from which a physical audit is required', False, unit='USD'), col('class_rule', 'string', 'Classes or businesses that need a physical audit whatever the premium', False), col('waiver_threshold', 'decimal', 'Premium below which the audit may be waived', False, unit='USD')], 'State regulations and bureau rules'),
+ 'telecommuter_rules': ('Class code 8871 for clerical telecommuters', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
+   [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value')], 'NCCI Item B-1451 and bureau circulars'),
+ 'gl_sales_items': ('Items of general liability gross sales, included or deducted', 'one row per item and effective period', ['item', 'effective_date'], True,
+   [SA, col('item', 'string', 'The item'), col('include', 'boolean', 'True when the item is part of gross sales, false when it is deducted')], 'ISO Commercial Lines Manual Rule 24, through secondary sources'),
+ 'classification_rules': ('Rules of classification that vary by state', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
+   [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value')], 'Basic Manual Rule 1'),
+ 'classification_correction': ('When a reclassification takes effect', 'one row per state, direction, window and condition', ['state', 'direction', 'window', 'condition', 'effective_date'], True,
+   [SA, col('direction', 'string', 'lowers_premium or raises_premium'), col('window', 'string', 'The part of the policy term in which the correction is found'), col('condition', 'string', 'An exception, such as misrepresentation by the insured. Blank for the general rule', False),
+    col('applies_from', 'string', 'inception, discovery, endorsement_date or renewal'), col('from_day', 'integer', 'First day of the window, counted from inception', False), col('to_days_before_expiration', 'integer', 'Last day of the window, counted back from expiration', False), col('note', 'string', 'Note', False)], 'NCCI Basic Manual Rule 1-F and bureau rules'),
+ 'cancellation_rules': ('Pro rata or short rate earning of premium at cancellation', 'one row per state, reason and effective period', ['state', 'reason', 'effective_date'], True,
+   [SA, col('reason', 'string', 'Who cancelled and why'), col('method', 'string', 'pro_rata or short_rate'), col('short_rate_table', 'string', 'The short-rate table, where the method is short rate', False), col('expense_constant_minimum', 'decimal', 'The least expense constant earned on a pro rata cancellation', False, unit='USD'),
+    col('fee_percent_maximum', 'decimal', 'The most a fee may be, as a percent of unearned premium', False, unit='percent')], 'NCCI Basic Manual Rule 3-A-3 and state orders'),
+ 'uslh_percentages': ('USL&H loading percentages and factors', 'one row per state, plan and effective period', ['state', 'plan', 'effective_date'], True,
+   [SA, col('plan', 'string', 'The plan the percentage applies to'), col('percent', 'decimal', 'The percentage of the non-F class rate', False, unit='percent'), col('factor', 'decimal', 'A factor, where the state files one', False, unit='factor')], 'State loss cost and assigned risk filings'),
+ 'expense_constant_rules': ('How the expense constant applies across states and on short policies', 'one row per rule and effective period', ['rule_id', 'effective_date'], True,
+   [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value')], 'NCCI Basic Manual Rule 3-A-10'),
+ 'statistical_reporting': ('Unit statistical report timing', 'one row per report and effective period', ['state', 'report', 'effective_date'], True,
+   [SA, col('report', 'string', 'The report'), col('valuation_months', 'integer', 'Months from the policy effective month to valuation, or between valuations'), col('due_months', 'integer', 'Months from the policy effective month to the due date, or from valuation'),
+    col('basis', 'string', 'from_policy_effective_month or after_previous_valuation'), col('note', 'string', 'Note', False)], 'NCCI Statistical Plan and bureau statistical plans'),
+ 'gl_class_versions': ('The ISO general liability classification revision, by state adoption', 'one row per class, revision and state', ['state', 'class_code', 'iso_revision', 'effective_date'], True,
+   [SA, col('class_code', 'string', 'Class code'), col('iso_revision', 'string', 'The revision'), col('adopted_from', 'date', 'The date the state adopts the revision')], 'ISO classification revision filings'),
  'date_rules': ('Parameters of the date model: how long a dated statement holds and when two statements count as being for the same date', 'one row per rule and effective period', ['rule_id', 'effective_date'], True,
    [col('state', 'string', 'State, or ALL', cl='state_or_all'), col('rule_id', 'string', 'The date rule'), col('value', 'integer', 'The value of the rule'), col('unit', 'string', 'Unit of the value')], 'Release 2 specification'),
  'rule_parameters': ('Values the answer key rules use that are not state or carrier values: floors, thresholds, divisors and rounding places', 'one row per rule parameter and effective period', ['rule_id', 'effective_date'], True,
@@ -108,12 +162,13 @@ CARRIERS = {'Peachstate Mutual Insurance Company': ('GA', 'TN', 'AL', 'MS', 'FL'
 CL = {'state': sorted(STATES), 'state_or_all': ['ALL'] + sorted(STATES), 'state_or_ncci': ['NCCI'] + sorted(STATES), 'bureau': ['NCCI', 'STATE_FUND'] + sorted(BUREAU.values()), 'market': ['ncci', 'independent', 'monopolistic'],
  'pricing_type': ['loss_cost', 'pure_premium', 'rate', 'none'], 'industry_group': ['Manufacturing', 'Contracting', 'Office and Clerical', 'Goods and Services', 'Miscellaneous'], 'hazard_group': list('ABCDEFG'), 'premium_basis': ['payroll', 'per_capita'],
  'federal_flag': ['F', 'M'], 'dual_wage_side': ['high', 'low'], 'footnote_flag_set': ['F', 'M', 'N', 'P', '*', 'F*', 'M*', 'N*', 'P*'],
- 'state_misc_item': ['terrorism_advisory_loss_cost', 'catastrophe_advisory_loss_cost', 'uslh_coverage_percentage', 'non_f_uslh_factor', 'payroll_cap_per_employee', 'employer_assessment_factor'],
- 'owner_type': ['executive_officer', 'llc_member', 'partner', 'sole_proprietor'], 'payroll_rule': ['overtime_premium_excluded', 'tips_included', 'service_charges_included', 'salary_deferrals_included', 'payroll_cap_per_employee'],
+ 'state_misc_item': ['terrorism_advisory_loss_cost', 'catastrophe_advisory_loss_cost', 'uslh_coverage_percentage', 'non_f_uslh_factor', 'payroll_cap_per_employee', 'employer_assessment_factor', 'payroll_per_vehicle_7370', 'payroll_per_vehicle_7370_employee_operated', 'payroll_per_vehicle_7370_leased', 'athlete_weekly_maximum', 'volunteer_ambulance_minimum'],
+ 'expense_method': ['daily_cap', 'substantiated_only', 'reasonable', 'open'],
+ 'owner_type': ['executive_officer', 'llc_member', 'partner', 'sole_proprietor'], 'payroll_rule': ['overtime_premium_excluded', 'tips_included', 'service_charges_included', 'salary_deferrals_included', 'payroll_cap_per_employee'] + PAY_RULES,
  'subcontract_type': ['labor_only', 'labor_and_materials', 'equipment_with_operator', 'piecework'], 'carrier': sorted(CARRIERS),
  'carrier_item': ['loss_cost_multiplier', 'rate_deviation', 'rate_rounding_places', 'expense_constant', 'minimum_premium_multiplier', 'minimum_premium_maximum', 'stop_gap_rate', 'gl_loss_cost_multiplier', 'gl_minimum_premium'],
  'discount_table': ['type_a', 'type_b'], 'algorithm_step': ['manual_premium', 'flat_charges', 'employers_liability', 'experience_mod', 'schedule_rating', 'standard_premium', 'premium_discount', 'expense_constant', 'terrorism', 'catastrophe', 'minimum_premium', 'assessment'],
- 'audit_requirement': ['complete_within_days', 'physical_audit_premium_threshold'], 'match_type': ['exact', 'partial'],
+ 'audit_requirement': ['complete_within_days', 'physical_audit_premium_threshold'], 'noncompliance_method': ['multiple_of_premium', 'multiple_of_payroll', 'audit_cost'], 'match_type': ['exact', 'partial'],
  'gl_basis': ['admissions', 'area', 'each', 'gross_sales', 'payroll', 'total_cost', 'total_operating_expenditures', 'units'], 'products_rating': ['included', 'separate'], 'treatment': ['include', 'exclude'],
  'gl_rule': ['uninsured_subcontractor_treatment', 'intercompany_sales_between_named_insureds', 'minimum_premium_applies', 'clerical_payroll_rated'],
  'verified': ['public_fact', 'needs_licensed_confirmation', 'design_decision'], 'effective_date_basis': ['actual', 'filing_cycle', 'coverage_start']}
@@ -258,9 +313,6 @@ for c, d_, s, r in [('0063', 'Premium discount, Type A (stock)', 'ALL', 'Texas a
                    ('9757', 'Audit noncompliance charge', 'ALL', 'PCRB statistical plan codes'), ('9898', 'Experience modification', 'ALL', 'Issued policy schedules'), ('9887', 'Schedule rating', 'ALL', 'Issued policy schedules'),
                    ('9664', 'Deductible applied to manual premium before experience modification', 'PCRB-PA', 'PCRB statistical plan codes'), ('0932', 'State assessment', 'NY', 'New York Workers Compensation Board assessment code guide')]:
     add('statistical_codes', code=c, description=d_, scope=s, provenance='public_fact', source_ref=r)
-for s in sorted(set(NEED) | {'PA', 'CA'}):
-    m_ = '1.0' if s in ('MT', 'NV') else '2.0'
-    add('noncompliance', **CS, state=s, multiple_of_estimated_premium=m_, attempts_required='2', statistical_code='9757', provenance='approximation', confirm=True, source_ref='NCCI Item B-1429 countrywide value. State adoption to confirm')
 add('audit_requirements', state='MO', requirement='complete_within_days', value='120', unit='days after expiration or cancellation', **CS, provenance='public_fact', source_ref='Missouri Department of Insurance market conduct stipulation citing section 287.955 and 20 CSR 500-6.500')
 add('audit_requirements', state='CA', requirement='physical_audit_premium_threshold', value='10500', unit='USD final premium', **CS, provenance='public_fact', source_ref='WCIRB, physical audit requirements')
 for s, v in [('TX', '1.035'), ('OK', '1.045'), ('LA', '1.050')]:
@@ -288,6 +340,103 @@ for s, codes in [('NY', ['91580', '91583', '91585', '91342', '92338', '92478', '
             add('gl_loss_costs', state=s, class_code=c, premises_operations=q(base, 3), products_completed_operations=q(base * (0.4 if c.startswith('9158') else 0.55 if c.startswith('9') else 0.7), 3), effective_date=e, expiration_date=x, effective_date_basis='coverage_start', provenance='approximation', source_ref='Near published levels')
 add('date_rules', state='ALL', rule_id='as_of_statement_max_months', value='12', unit='months', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Decision D5 of the release 2 specification: an as-of statement holds until the next dated statement about the same subject and no longer than this many months unless a later document confirms it')
 add('date_rules', state='ALL', rule_id='statement_conflict_window_days', value='31', unit='days', effective_date='2024-01-01', effective_date_basis='coverage_start', provenance='approximation', source_ref='Release 2 specification work package 1: statements that give different values for the same date. Two statements dated within this many days of each other are treated as the same date')
+
+# ---- release 2 work package 4. Every value is stated by the release 2 specification or the primer. Each carries needs_licensed_confirmation until its cited source has been opened.
+def R2(table, src, actual=False, **kw):
+    kw.setdefault('effective_date', '2024-01-01'); kw.setdefault('effective_date_basis', 'actual' if actual else 'coverage_start')
+    add(table, provenance='approximation', source_ref=src, **kw)
+for c, inc, ref, cond in PAY_TREATMENT:
+    new = c in ('equity_vesting', 'automatic_gratuities')
+    R2('payroll_rules', f'{ref}. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026' + ('' if not new else '. Applies to policies effective from 1 January 2024'), actual=new, state='ALL', rule_id=f'{c}_included', value=inc, condition=cond or '', rule_ref=ref, **({'effective_date': '2024-01-01'}))
+# overtime
+for rid, v, cond in [('time_and_a_half_divisor', '3', 'One third of the combined total at time and a half is the premium portion'), ('double_time_divisor', '2', 'One half of the combined total at double time is the premium portion'),
+                     ('exclusion_requires_rate_increase', 'true', 'Overtime is pay at a higher rate. Without a rate increase there is no overtime'), ('exclusion_allowed_for_f_classes', 'false', 'No exclusion for classes with the F designation')]:
+    R2('overtime_rules', 'NCCI Basic Manual Rule 2-C-2, as published by the North Carolina Rate Bureau. Premium audit primer Section 2.2', state='ALL', rule_id=rid, value=v, condition=cond)
+for st in ('PA', 'DE'): R2('overtime_rules', 'Premium audit primer Section 2.2: Pennsylvania and Delaware do not allow the exclusion', state=st, rule_id='exclusion_allowed', value='false', condition='No overtime exclusion')
+# expense allowance (per diem)
+for st in ('ALL', 'NC', 'IN', 'NY', 'MN', 'WI'):
+    R2('expense_allowance', 'NCCI Item B-1433, restated by B-1448 for policies from 1 January 2024' + (' (Exhibit 6, ICRB Circular 2023-08, MWCIA Circular 23-1832)' if st in ('IN', 'MN') else ''), actual=True, effective_date='2024-01-01', state=st, method='daily_cap', per_day_undocumented='75.00', note='NCRB: the $30 in the 2016 North Carolina manual is superseded' if st == 'NC' else '')
+for st in ('PA', 'DE', 'NJ'): R2('expense_allowance', 'PCRB and DCRB Manual Section 1 Rule V F.1; New Jersey Manual 3:3-47.1', state=st, method='substantiated_only', note='No daily allowance. Only substantiated expense is excluded')
+R2('expense_allowance', 'WCIRB USRP Part 3 Section V', state='CA', method='reasonable', note='Reasonable subsistence with no cap. An auditor reviews it')
+for st in ('TX', 'MS', 'MA', 'MI'): R2('expense_allowance', 'Release 2 specification work package 4: open, to confirm against the licensed source', state=st, method='open', note='State treatment not yet confirmed')
+# New York payroll limitation
+for e, x, cap, circ in [('2024-07-01', '2025-06-30', '1757.19', 'NYCIRB R.C. 2601'), ('2025-07-01', '2026-06-30', '1833.63', 'NYCIRB R.C. 2633'), ('2026-07-01', '', '1922.25', 'NYCIRB R.C. 2659')]:
+    R2('ny_payroll_limitation', f'{circ}; New York Manual Rule V(G)', actual=True, state='NY', weekly_cap=cap, territory_differential='0', effective_date=e, expiration_date=x)
+# construction wage credit programs
+for e, x, w, src, nj in [('2024-01-01', '2025-12-31', '34.00', 'NJCRIB CCPAP program information', True), ('2026-01-01', '2026-12-31', '38.00', 'NJCRIB CCPAP program information (changes from 1 January 2026)', True),
+                         ('2027-01-01', '', '40.00', 'WorkCompCentral, 7 April 2026. Unconfirmed: NJCRIB Circular 2517 was not read. Decision D7: not to be used in any case until confirmed', True)]:
+    R2('construction_wage_credit', src, actual=True, state='NJ', program='CCPAP', class_code='ALL', min_hourly_wage=w, overtime_in_wage='false', effective_date=e, expiration_date=x)
+for e, x, w in [('2025-10-01', '2026-09-30', '40.15'), ('2026-10-01', '2027-09-30', '38.40')]:
+    R2('construction_wage_credit', 'PCRB PCCPAP application (January 2026) and 2025 analysis of experience. Circular 1843, Filing 347, as cited by a broker', actual=True, state='PA', program='PCCPAP', class_code='ALL', min_hourly_wage=w, overtime_in_wage='true', effective_date=e, expiration_date=x)
+# premium credits
+R2('premium_credits', 'Release 2 specification work package 4: Pennsylvania safety committee credit', state='PA', type='safety_committee', percent='5', qualifier='fixed')
+R2('premium_credits', 'Release 2 specification work package 4: Florida drug-free workplace credit', state='FL', type='drug_free_workplace', percent='5', qualifier='fixed')
+R2('premium_credits', 'Release 2 specification work package 4: Florida safety program credit, up to 2 percent', state='FL', type='safety_program', percent='2', qualifier='up_to')
+# miscellaneous state values
+R2('state_misc_values', 'Florida NCCI filing, as cited in the release 2 specification', actual=True, state='FL', item='payroll_per_vehicle_7370', value='101000', unit='USD per vehicle per year', effective_date='2026-01-01')
+R2('state_misc_values', 'Connecticut NCCI filing, as cited in the release 2 specification. The 2025 value', actual=True, state='CT', item='payroll_per_vehicle_7370_employee_operated', value='129000', unit='USD per vehicle per year', effective_date='2025-01-01', expiration_date='2025-12-31')
+R2('state_misc_values', 'Connecticut NCCI filing, as cited in the release 2 specification. The 2025 value', actual=True, state='CT', item='payroll_per_vehicle_7370_leased', value='86000', unit='USD per vehicle per year', effective_date='2025-01-01', expiration_date='2025-12-31')
+R2('state_misc_values', 'Connecticut NCCI filing, as cited in the release 2 specification. The 2025 value', actual=True, state='CT', item='athlete_weekly_maximum', value='1650', unit='USD per week', effective_date='2025-01-01', expiration_date='2025-12-31')
+R2('state_misc_values', 'NCCI Item B-1397', state='ALL', item='volunteer_ambulance_minimum', value='300', unit='USD per year')
+# noncompliance, by state
+R2('noncompliance', 'NCCI Item B-1429: up to two times the estimated annual premium, after at least two attempts to obtain records', state='ALL', method='multiple_of_premium', factor='2', conditions='Audit noncompliance charge endorsement attached at inception, and at least two attempts to obtain records', attempts_required='2', statistical_code='9757')
+for st, m_, f_, src in [('MT', 'multiple_of_premium', '1', 'Premium audit primer Section 2.2'), ('NV', 'multiple_of_premium', '1', 'Premium audit primer Section 2.2'), ('MO', 'multiple_of_premium', '1', 'Release 2 specification work package 4'),
+                        ('NH', 'multiple_of_premium', '3', 'Release 2 specification work package 4; RSA 412:35'), ('FL', 'multiple_of_premium', '3', 'Release 2 specification work package 4; Fla. Stat. 440.381'), ('MA', 'multiple_of_premium', '2', 'Premium audit primer Section 2.2: a uniform charge'),
+                        ('NC', 'multiple_of_payroll', '3', 'Release 2 specification work package 4: NC Rule 3-A-12-b, up to three times. The specification names North Carolina both as a multiple of premium and of payroll. Payroll is loaded, to confirm'),
+                        ('SC', 'multiple_of_payroll', '3', 'Release 2 specification work package 4: up to three times estimated payroll'), ('CA', 'audit_cost', '', 'Cal. Ins. Code 11760.1: recovery of the cost of the audit')]:
+    R2('noncompliance', src, state=st, method=m_, factor=f_, conditions='Up to the multiple' if f_ else 'Cost of the audit', attempts_required='2', statistical_code='9757')
+# audit clock
+R2('audit_clock', '11 NYCRR 161.10', actual=True, state='NY', audit_deadline_days='180')
+R2('audit_clock', 'RSA 412:35', actual=True, state='NH', audit_deadline_days='120')
+R2('audit_clock', 'Georgia assigned risk rules, as cited in the release 2 specification', state='GA', condition='assigned_risk', audit_deadline_days='90', note='Extendable if the audit is applied for within 95 days')
+R2('audit_clock', 'Act 490 of 2025, R.S. 23:1172.3', actual=True, state='LA', notice_deadline_days='90', lookback_years='3', effective_date='2025-07-01')
+R2('audit_clock', 'California Insurance Code 481.5', state='CA', refund_deadline_business_days='80')
+# audit type
+R2('audit_type_rules', 'Fla. Admin. Code 69O-189.003', state='FL', physical_threshold='10000', class_rule='All new construction business')
+R2('audit_type_rules', 'WCIRB USRP Part 3 Section VI Rule 4', state='CA', physical_threshold='10500', class_rule='C-39 roofing contractors')
+R2('audit_type_rules', 'NYCIRB R.C. 2482 and 2617', state='NY', physical_threshold='10000', waiver_threshold='1500')
+# telecommuters
+R2('telecommuter_rules', 'NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5', state='ALL', rule_id='more_than_half_time_clerical_at_home', value='true')
+R2('telecommuter_rules', 'NCCI Basic Manual Rule 1-B-2-a', state='ALL', rule_id='not_where_basic_class_includes_clerical', value='true')
+R2('telecommuter_rules', 'NCRB Circular C-25-9 and WCRB Circular 3267, as cited in the release 2 specification', actual=True, state='WI', rule_id='applies', value='true', effective_date='2026-07-01')
+# gl gross sales items
+for it, inc in [('Total charged for goods, products, operations and rentals during the period', 'true'), ('Sales or excise taxes collected and submitted to a governmental division', 'false'), ('Credits for repossessed, damaged or returned merchandise', 'false'), ('Finance charges for items sold on installments', 'false'),
+                ('Freight charges', 'false'), ('Royalty income from patents or copyrights that is not product sales', 'false')]:
+    R2('gl_sales_items', 'ISO Commercial Lines Manual Rule 24, through secondary training material, and the reference pack table gl_basis_definitions. Needs licensed confirmation. Research item D1 was not available', state='ALL', item=it, include=inc)
+# classification
+R2('classification_rules', 'NCCI Basic Manual Rule 1-E', state='ALL', rule_id='miscellaneous_employees_take_governing_class', value='true')
+R2('classification_rules', 'NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau', state='NC', rule_id='classification_request_months_after_term', value='12')
+CC = lambda **k: R2('classification_correction', 'NCCI Basic Manual Rule 1-F, as published by the North Carolina Rate Bureau. Premium audit primer Section 5', **k)
+CC(state='ALL', direction='lowers_premium', window='any_time', applies_from='inception', note='A correction that lowers premium applies from inception')
+CC(state='ALL', direction='raises_premium', window='first_120_days', applies_from='inception', from_day='0', to_days_before_expiration='', note='Found in the first 120 days of the term')
+CC(state='ALL', direction='raises_premium', window='after_120_days_until_last_90_days', applies_from='discovery', from_day='121', to_days_before_expiration='90', note='From the date of discovery')
+CC(state='ALL', direction='raises_premium', window='last_90_days', applies_from='renewal', to_days_before_expiration='90', note='Only to the renewal policy')
+CC(state='ALL', direction='raises_premium', window='any_time', condition='misrepresentation by the insured', applies_from='inception', note='Exception to the limits above')
+CC(state='ALL', direction='raises_premium', window='any_time', condition='construction, oil and gas field, employee leasing or labor contracting risk', applies_from='inception', note='Exception to the limits above')
+R2('classification_correction', 'NCCI Item B-1438, Florida exhibit', state='FL', direction='raises_premium', window='after_120_days_until_last_90_days', applies_from='endorsement_date', from_day='121', to_days_before_expiration='90', note='The middle period runs from the date the policy is endorsed')
+R2('classification_correction', 'WCIRB Bulletin 2017-11', state='CA', direction='raises_premium', window='after_120_days_until_last_90_days', applies_from='discovery', note='Prospective, unless within three months of inception or after notice of review', from_day='121', to_days_before_expiration='90')
+R2('classification_correction', 'WCIRB Bulletin 2017-11', state='CA', direction='raises_premium', window='first_three_months', applies_from='inception', from_day='0', note='Within three months of inception')
+# cancellation
+for reason, note in [('carrier_cancels', 'Pro rata when the carrier cancels'), ('insured_retires_from_business', 'Pro rata when the insured retires from the business'), ('assigned_risk_replaced_in_voluntary_market', 'Pro rata when an assigned risk policy is replaced in the voluntary market'), ('pro_rata_cancellation_endorsement', 'Pro rata when a pro rata cancellation endorsement applies')]:
+    R2('cancellation_rules', 'NCCI Basic Manual Rule 3-A revision of 1 January 2013; North Carolina Basic Manual Rule 3-A-3', state='ALL', reason=reason, method='pro_rata')
+R2('cancellation_rules', 'NCCI Basic Manual Rule 3-A revision of 1 January 2013; North Carolina Basic Manual Rule 3-A-3', state='ALL', reason='insured_cancels_otherwise', method='short_rate', short_rate_table='state_short_rate_table')
+R2('cancellation_rules', 'Alaska Order R95-02', state='AK', reason='insured_cancels_otherwise', method='pro_rata', fee_percent_maximum='7.5')
+R2('cancellation_rules', 'California short-rate table, as cited in the release 2 specification', state='CA', reason='insured_cancels_otherwise', method='short_rate', short_rate_table='california_short_rate_table')
+R2('cancellation_rules', 'North Carolina Basic Manual Rule 3-A-3', state='NC', reason='carrier_cancels', method='pro_rata', expense_constant_minimum='15.00')
+# USL&H
+for st, plan, pct, fac, e, src in [('NC', 'assigned_risk', '58', '', '2023-04-01', 'North Carolina assigned risk filing'), ('CT', 'voluntary', '50', '', '2026-01-01', 'Connecticut filing'), ('MI', 'facility', '63', '', '2025-01-01', 'Michigan filing'),
+                                   ('AL', 'assigned_risk', '29', '', '2025-03-01', 'Alabama assigned risk filing'), ('NJ', 'voluntary', '50', '', '2025-01-01', 'New Jersey filing'), ('CO', 'voluntary', '', '1.75', '2026-01-01', 'Colorado filing')]:
+    R2('uslh_percentages', src + ', as cited in the release 2 specification', actual=True, state=st, plan=plan, percent=pct, factor=fac, effective_date=e)
+# expense constant
+for rid, v in [('highest_state_expense_constant_applies', 'true'), ('if_any_state_counts', 'true'), ('tie_goes_to_state_with_largest_standard_premium', 'true'), ('unchanged_when_state_added_or_deleted', 'true'), ('full_on_short_term_policy', 'true'), ('short_term_exceptions', 'binder replacement; aligning policy dates')]:
+    R2('expense_constant_rules', 'NCCI Basic Manual Rule 3-A-10. Premium audit primer Section 5', state='ALL', rule_id=rid, value=v)
+# statistical reporting
+for rep_, val, due, basis, note in [('first', '18', '20', 'from_policy_effective_month', 'The first report is valued 18 months after the policy effective month and due by month 20'),
+                                    ('subsequent', '12', '2', 'after_previous_valuation', 'Later reports every 12 months, due 2 months after valuation, to the tenth'),
+                                    ('fixed_rate_first', '42', '44', 'from_policy_effective_month', 'Three-year fixed-rate policies are first reported at 42 months, due at 44'),
+                                    ('no_exposure', '18', '20', 'from_policy_effective_month', 'A policy with no exposure is reported with no exposure records')]:
+    R2('statistical_reporting', 'NCCI Statistical Plan as published by the North Carolina Rate Bureau; PCRB, WCIRB and WCRIBMA statistical pages', state='ALL', report=rep_, valuation_months=val, due_months=due, basis=basis, note=note)
+R2('statistical_reporting', 'PCRB Statistical Plan Section II', state='PA', report='no_exposure_class_code', valuation_months='18', due_months='20', basis='from_policy_effective_month', note='Class code 1111 for a policy with no exposure')
 RP = [('finding_rounding_floor', '1.00', 'USD', 'approximation', 'Exposure differences below this amount come from dividing salaries across pay dates and raise no finding. Set by the project', 'design'),
       ('federal_minimum_wage', '7.25', 'USD per hour', 'approximation', 'Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the statute text', 'fact'),
       ('overtime_premium_divisor', '3', 'divisor', 'approximation', 'The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Rule 2-C, as described in the premium audit primer Section 2.2. To confirm against the licensed manual', 'lic'),

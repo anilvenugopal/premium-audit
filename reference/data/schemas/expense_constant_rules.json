@@ -1,0 +1,69 @@
+{
+  "table": "expense_constant_rules",
+  "description": "How the expense constant applies across states and on short policies",
+  "file": "data/expense_constant_rules.csv",
+  "grain": "one row per rule and effective period",
+  "key": [
+    "rule_id",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "rule_id",
+      "type": "string",
+      "required": true,
+      "description": "The rule"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "NCCI Basic Manual Rule 3-A-10"
+}

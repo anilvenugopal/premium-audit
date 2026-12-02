@@ -1,0 +1,78 @@
+{
+  "table": "uslh_percentages",
+  "description": "USL&H loading percentages and factors",
+  "file": "data/uslh_percentages.csv",
+  "grain": "one row per state, plan and effective period",
+  "key": [
+    "state",
+    "plan",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "plan",
+      "type": "string",
+      "required": true,
+      "description": "The plan the percentage applies to"
+    },
+    {
+      "name": "percent",
+      "type": "decimal",
+      "required": false,
+      "description": "The percentage of the non-F class rate",
+      "unit": "percent"
+    },
+    {
+      "name": "factor",
+      "type": "decimal",
+      "required": false,
+      "description": "A factor, where the state files one",
+      "unit": "factor"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "State loss cost and assigned risk filings"
+}

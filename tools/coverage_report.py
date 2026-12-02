@@ -23,7 +23,7 @@ for c in req:
             lines.append(check(f'{s} premium algorithm', lambda: f"{len(pack.lookup('premium_algorithm', d, state=s))} steps"))
             lines.append(check(f'{s} officer limits', lambda: f"{len(pack.lookup('officer_limits', d, state=s))} rows"))
             lines.append(check(f'{s} overtime rule', lambda: pack.one('payroll_rules', d, state=s, rule_id='overtime_premium_excluded')['value']))
-            lines.append(check(f'{s} noncompliance charge', lambda: pack.one('noncompliance', d, state=s)['multiple_of_estimated_premium']))
+            lines.append(check(f'{s} noncompliance charge', lambda: (lambda r: f"{r['method']} {r['factor'] or ''}".strip())((pack.lookup('noncompliance', d, state=s) or pack.lookup('noncompliance', d, state='ALL'))[0])))
             if j['market'] == 'ncci': lines.append(check(f'{s} terrorism advisory loss cost', lambda: pack.state_value(s, 'terrorism_advisory_loss_cost', d)))
         else:
             for cl in codes:
@@ -42,8 +42,15 @@ for t, rows in pack.rows.items():
         if r['verified'] == 'needs_licensed_confirmation': conf[t][r['source']] += 1
 vt = ['| Table | Rows | public_fact | needs_licensed_confirmation | design_decision |', '| --- | --- | --- | --- | --- |'] + [
     f"| {t} | {sum(c.values())} | {c['public_fact']} | {c['needs_licensed_confirmation']} | {c['design_decision']} |" for t, c in sorted(counts.items())]
+NEW = ['overtime_rules', 'expense_allowance', 'el_increased_limits', 'waiver_of_subrogation', 'ny_payroll_limitation', 'construction_wage_credit', 'premium_credits', 'audit_clock', 'audit_type_rules', 'telecommuter_rules', 'gl_sales_items',
+       'classification_rules', 'classification_correction', 'cancellation_rules', 'uslh_percentages', 'expense_constant_rules', 'statistical_reporting', 'gl_class_versions']
+EXT = ['payroll_rules', 'state_misc_values', 'officer_limits', 'noncompliance']
+def states_of(t):
+    ss = sorted({r['state'] for r in pack.rows[t] if r.get('state')}); return 'no rows yet' if not pack.rows[t] else ', '.join(ss) if len(ss) <= 14 else f'{len(ss)} states'
+newt = ['| Table | Rows | States |', '| --- | --- | --- |'] + [f"| {t} | {len(pack.rows[t])} | {states_of(t)} |" for t in NEW + EXT]
 out = [f"# Reference pack coverage\n\nPack {pack.meta['name']} {pack.meta['version']}: {sum(len(r) for r in pack.rows.values())} rows in {len(pack.tables)} tables. Validation problems: {len(problems)}. Lookups with no row: {fails}.\n",
        "## Rows by how they are verified\n\nEvery row carries `verified`. public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source, which includes figures set near published levels. design_decision: a value the project sets itself.\n"] + vt + [
+       "\n## Release 2 tables and the states they cover\n\nThe first group is new in release 2. The second group is extended. A table with no rows yet has its structure in place and waits for values that the specification does not state.\n"] + newt + [
        "\n## Lookups by case"] + lines + ["\n## Rows still to confirm, by table and source\n\nThe structure of these rows is in place. Each source line gives the number of rows that rest on it. A value, code, wording, rule or unit needs checking against the licensed source."]
 for t, items in sorted(conf.items()):
     out.append(f"\n### {t} ({sum(items.values())} rows)\n"); out += [f'- {x}: {n}' for x, n in sorted(items.items())]

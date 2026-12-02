@@ -1,0 +1,77 @@
+{
+  "table": "gl_class_versions",
+  "description": "The ISO general liability classification revision, by state adoption",
+  "file": "data/gl_class_versions.csv",
+  "grain": "one row per class, revision and state",
+  "key": [
+    "state",
+    "class_code",
+    "iso_revision",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "class_code",
+      "type": "string",
+      "required": true,
+      "description": "Class code"
+    },
+    {
+      "name": "iso_revision",
+      "type": "string",
+      "required": true,
+      "description": "The revision"
+    },
+    {
+      "name": "adopted_from",
+      "type": "date",
+      "required": true,
+      "description": "The date the state adopts the revision"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "ISO classification revision filings"
+}

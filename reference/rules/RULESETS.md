@@ -7,5 +7,6 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | Rule set | Content hash | Date | Approver | Status |
 | --- | --- | --- | --- | --- |
 | RS-R2-0001 | sha256:40f466a5b56d462b746a83452361248938ece9e371940a4100f6b2a3ba42c30b | 2026-12-01 | none yet | draft |
+| RS-R2-0002 | sha256:90df233343411d8c82eba080b9f06eb22fc6deae42dfd8e84e4871cfdc0da3f8 | 2026-12-01 | none yet | draft |
 
-Every record in this release has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
+RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.

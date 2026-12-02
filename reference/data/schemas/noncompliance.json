@@ -1,6 +1,6 @@
 {
   "table": "noncompliance",
-  "description": "Audit noncompliance charge",
+  "description": "Audit noncompliance charge by state",
   "file": "data/noncompliance.csv",
   "grain": "one row per state and effective period",
   "key": [
@@ -17,26 +17,40 @@
       "name": "state",
       "type": "string",
       "required": true,
-      "description": "Two-letter state code",
-      "code_list": "state"
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
     },
     {
-      "name": "multiple_of_estimated_premium",
-      "type": "decimal",
+      "name": "method",
+      "type": "enum",
       "required": true,
-      "description": "Maximum multiple of estimated premium"
+      "description": "How the charge is set: a multiple of estimated premium, a multiple of estimated payroll, or the cost of the audit",
+      "code_list": "noncompliance_method"
+    },
+    {
+      "name": "factor",
+      "type": "decimal",
+      "required": false,
+      "description": "The multiple. Blank where the charge is the cost of the audit",
+      "unit": "times"
+    },
+    {
+      "name": "conditions",
+      "type": "string",
+      "required": false,
+      "description": "What must hold before the charge applies"
     },
     {
       "name": "attempts_required",
       "type": "integer",
-      "required": true,
-      "description": "Attempts before the charge"
+      "required": false,
+      "description": "Attempts to obtain records before the charge"
     },
     {
       "name": "statistical_code",
       "type": "string",
       "required": false,
-      "description": "Code"
+      "description": "Statistical code of the charge"
     },
     {
       "name": "effective_from",
@@ -71,5 +85,5 @@
       "code_list": "verified"
     }
   ],
-  "licensed_equivalent": "NCCI filing and state adoptions"
+  "licensed_equivalent": "NCCI Item B-1429 and state adoptions"
 }

@@ -1,0 +1,81 @@
+{
+  "table": "audit_type_rules",
+  "description": "State thresholds for the type of audit",
+  "file": "data/audit_type_rules.csv",
+  "grain": "one row per state and effective period",
+  "key": [
+    "state",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "physical_threshold",
+      "type": "decimal",
+      "required": false,
+      "description": "Final premium from which a physical audit is required",
+      "unit": "USD",
+      "currency": "USD",
+      "decimals": 2
+    },
+    {
+      "name": "class_rule",
+      "type": "string",
+      "required": false,
+      "description": "Classes or businesses that need a physical audit whatever the premium"
+    },
+    {
+      "name": "waiver_threshold",
+      "type": "decimal",
+      "required": false,
+      "description": "Premium below which the audit may be waived",
+      "unit": "USD",
+      "currency": "USD",
+      "decimals": 2
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "State regulations and bureau rules"
+}

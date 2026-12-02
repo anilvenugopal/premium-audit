@@ -131,3 +131,34 @@ Where the specification overlaps an existing field or leaves a type open, this i
 | `gl.sales_ledger[].item` | A text value. The closed list of ISO Rule 24 items comes with the `gl_sales_items` table in work package 4 |
 | `statistical_report.report_level` and `correction_type`, and the `window` of a classification correction | Text, because the specification names no values. Work package 5 fixes them when the rules use them |
 | `officers[].other_corporations` | A list of entity ids |
+
+### 2026-12-01, work package 4: reference tables
+
+Cases rebuilt: all 23, to stamp the new rule set. No result changes: final premium, outcome, findings and premium steps are identical to `baseline/release-1`, and every payload and result matches the previous commit apart from the rule set id and the table rows the trace names. The new rule set is RS-R2-0002, a draft.
+
+The pack now holds 40 tables and 3,335 rows, and validates with no problems. Every new row has a source and an effective date. Every new row is `needs_licensed_confirmation`, except the project's own settings, because a value is `public_fact` only after its cited source has been opened, and none of these sources was.
+
+New tables, with what each holds:
+
+| Table | Rows | Holds |
+| --- | --- | --- |
+| overtime_rules | 6 | One third at time and a half, one half at double time, a rate increase required, no exclusion for F classes, no exclusion in Pennsylvania and Delaware |
+| expense_allowance | 14 | The per diem method by state: $75 a day under NCCI and in North Carolina, Indiana, New York, Minnesota and Wisconsin, substantiated expense only in Pennsylvania, Delaware and New Jersey, reasonable subsistence in California, and open in Texas, Mississippi, Massachusetts and Michigan |
+| ny_payroll_limitation | 3 | The New York weekly cap from 1 July 2024, 2025 and 2026 |
+| construction_wage_credit | 5 | New Jersey CCPAP qualifying wages of $34.00, $38.00 and, unconfirmed, $40.00 for 2027 (decision D7), and Pennsylvania PCCPAP rates of $40.15 and $38.40 |
+| premium_credits | 3 | Pennsylvania safety committee, Florida drug-free workplace, Florida safety program |
+| audit_clock | 5 | New York, New Hampshire, Georgia assigned risk, Louisiana notice and look-back, California refund |
+| audit_type_rules | 3 | Florida, California and New York physical audit thresholds |
+| telecommuter_rules | 3 | The 8871 tests, and Wisconsin from 1 July 2026 |
+| gl_sales_items | 6 | The gross sales deductions and the total charged |
+| classification_rules, classification_correction | 2, 9 | The governing class for miscellaneous employees, the North Carolina request window, and the correction timing windows with the misrepresentation and risk exceptions, Florida and California |
+| cancellation_rules | 8 | Pro rata and short rate by reason, Alaska's fee, California's table, North Carolina's expense constant minimum |
+| uslh_percentages | 6 | North Carolina, Connecticut, Michigan, Alabama, New Jersey and Colorado |
+| expense_constant_rules, statistical_reporting | 6, 5 | The multistate and short-term rules, and the statistical report timing |
+| el_increased_limits, waiver_of_subrogation, gl_class_versions | 0 | Structure only. See below |
+
+Extended tables: `payroll_rules` gains the treatment of 22 pay components and automatic gratuities (B-1448 and B-1449 from 1 January 2024). `state_misc_values` gains the 7370 payroll per vehicle, the Connecticut athlete weekly maximum and the volunteer ambulance minimum. `noncompliance` is replaced by the specification's method and factor, with the NCCI two times as a countrywide row and exceptions by state. California's officer limits from 1 September 2026 were already in the pack.
+
+The rule `PS-NONCOMPLIANCE` now reads the state's own row, else the countrywide row, and refuses a method it does not price yet. `COVERAGE.md` lists every new table and its states.
+
+Values the specification asks for but does not state, so the tables are empty or incomplete and nothing was invented: increased limits factors for employers liability, waiver of subrogation charges, the New York CPAP and Delaware DCCPAP tables and the NCCI CCPAP states, the credit bands for the New Jersey and Pennsylvania programs, the domestic per capita amounts, the research item A10 state payroll exceptions, the research item D1 list of Rule 24 items (the six gross sales items come from the pack's own gl_basis_definitions), the states where interchange of labor applies, the short-rate tables themselves, the date North Carolina's B-1451 telecommuter rule starts for Texas, and the ISO classification revision adoption dates. The specification names North Carolina's noncompliance charge as a multiple of premium and of payroll, and the table holds payroll, to confirm.

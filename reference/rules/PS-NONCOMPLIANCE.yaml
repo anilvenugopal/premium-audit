@@ -28,7 +28,8 @@ versions:
     key:
     - state
     columns:
-    - multiple_of_estimated_premium
+    - method
+    - factor
     - attempts_required
   outputs:
   - kind: premium_step
@@ -56,6 +57,7 @@ versions:
   - tests/rules/test_PS-NONCOMPLIANCE.py::normal
   - tests/rules/test_PS-NONCOMPLIANCE.py::version_boundary
   - tests/rules/test_PS-NONCOMPLIANCE.py::multiple_from_table
+  - tests/rules/test_PS-NONCOMPLIANCE.py::state_row_wins_over_the_countrywide_row
   applies_when: noncompliant
   rounding:
     step: '0.01'

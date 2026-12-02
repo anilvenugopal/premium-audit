@@ -1,6 +1,6 @@
 # Reference pack coverage
 
-Pack premium-audit-reference-pack 2026.11.2: 3237 rows in 22 tables. Validation problems: 0. Lookups with no row: 0.
+Pack premium-audit-reference-pack 2026.11.2: 3335 rows in 40 tables. Validation problems: 0. Lookups with no row: 0.
 
 ## Rows by how they are verified
 
@@ -8,28 +8,72 @@ Every row carries `verified`. public_fact: a public bureau page, filing or statu
 
 | Table | Rows | public_fact | needs_licensed_confirmation | design_decision |
 | --- | --- | --- | --- | --- |
+| audit_clock | 5 | 0 | 5 | 0 |
 | audit_requirements | 2 | 2 | 0 | 0 |
+| audit_type_rules | 3 | 0 | 3 | 0 |
+| cancellation_rules | 8 | 0 | 8 | 0 |
 | carrier_rating_values | 250 | 0 | 0 | 250 |
 | class_codes | 73 | 37 | 36 | 0 |
+| classification_correction | 9 | 0 | 9 | 0 |
+| classification_rules | 2 | 0 | 2 | 0 |
 | code_crosswalk | 9 | 6 | 3 | 0 |
+| construction_wage_credit | 5 | 0 | 5 | 0 |
 | date_rules | 2 | 0 | 0 | 2 |
 | deductible_ler | 1638 | 0 | 1638 | 0 |
+| expense_allowance | 14 | 0 | 14 | 0 |
+| expense_constant_rules | 6 | 0 | 6 | 0 |
 | gl_basis_definitions | 7 | 7 | 0 | 0 |
 | gl_carrier_rules | 16 | 0 | 16 | 0 |
 | gl_classes | 10 | 7 | 3 | 0 |
 | gl_loss_costs | 10 | 0 | 10 | 0 |
+| gl_sales_items | 6 | 0 | 6 | 0 |
 | jurisdictions | 51 | 44 | 7 | 0 |
 | loss_costs | 154 | 0 | 154 | 0 |
-| noncompliance | 23 | 0 | 23 | 0 |
+| noncompliance | 10 | 0 | 10 | 0 |
+| ny_payroll_limitation | 3 | 0 | 3 | 0 |
 | officer_limits | 90 | 1 | 89 | 0 |
-| payroll_rules | 179 | 150 | 29 | 0 |
+| overtime_rules | 6 | 0 | 6 | 0 |
+| payroll_rules | 201 | 150 | 51 | 0 |
 | premium_algorithm | 207 | 117 | 90 | 0 |
+| premium_credits | 3 | 0 | 3 | 0 |
 | premium_discount | 376 | 0 | 0 | 376 |
 | retro_tax_multipliers | 6 | 0 | 6 | 0 |
 | rule_parameters | 8 | 0 | 2 | 6 |
-| state_misc_values | 109 | 2 | 107 | 0 |
+| state_misc_values | 114 | 2 | 112 | 0 |
 | statistical_codes | 14 | 14 | 0 | 0 |
+| statistical_reporting | 5 | 0 | 5 | 0 |
 | subcontractor_minimums | 3 | 3 | 0 | 0 |
+| telecommuter_rules | 3 | 0 | 3 | 0 |
+| uslh_percentages | 6 | 0 | 6 | 0 |
+
+## Release 2 tables and the states they cover
+
+The first group is new in release 2. The second group is extended. A table with no rows yet has its structure in place and waits for values that the specification does not state.
+
+| Table | Rows | States |
+| --- | --- | --- |
+| overtime_rules | 6 | ALL, DE, PA |
+| expense_allowance | 14 | ALL, CA, DE, IN, MA, MI, MN, MS, NC, NJ, NY, PA, TX, WI |
+| el_increased_limits | 0 | no rows yet |
+| waiver_of_subrogation | 0 | no rows yet |
+| ny_payroll_limitation | 3 | NY |
+| construction_wage_credit | 5 | NJ, PA |
+| premium_credits | 3 | FL, PA |
+| audit_clock | 5 | CA, GA, LA, NH, NY |
+| audit_type_rules | 3 | CA, FL, NY |
+| telecommuter_rules | 3 | ALL, WI |
+| gl_sales_items | 6 | ALL |
+| classification_rules | 2 | ALL, NC |
+| classification_correction | 9 | ALL, CA, FL |
+| cancellation_rules | 8 | AK, ALL, CA, NC |
+| uslh_percentages | 6 | AL, CO, CT, MI, NC, NJ |
+| expense_constant_rules | 6 | ALL |
+| statistical_reporting | 5 | ALL, PA |
+| gl_class_versions | 0 | no rows yet |
+| payroll_rules | 201 | 48 states |
+| state_misc_values | 114 | 17 states |
+| officer_limits | 90 | 23 states |
+| noncompliance | 10 | ALL, CA, FL, MA, MO, MT, NC, NH, NV, SC |
 
 ## Lookups by case
 
@@ -51,7 +95,7 @@ WC, policy effective 2025-03-01, Peachstate Mutual Insurance Company
 | GA premium algorithm | yes | 9 steps |
 | GA officer limits | yes | 3 rows |
 | GA overtime rule | yes | true |
-| GA noncompliance charge | yes | 2.0 |
+| GA noncompliance charge | yes | multiple_of_premium 2 |
 | GA terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -73,7 +117,7 @@ WC, policy effective 2025-04-01, Peachstate Mutual Insurance Company
 | TN premium algorithm | yes | 9 steps |
 | TN officer limits | yes | 3 rows |
 | TN overtime rule | yes | true |
-| TN noncompliance charge | yes | 2.0 |
+| TN noncompliance charge | yes | multiple_of_premium 2 |
 | TN terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -95,7 +139,7 @@ WC, policy effective 2025-04-01, Allegheny Atlantic Insurance Company
 | PA premium algorithm | yes | 9 steps |
 | PA officer limits | yes | 1 rows |
 | PA overtime rule | yes | false |
-| PA noncompliance charge | yes | 2.0 |
+| PA noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W4 c04-electrical-california
@@ -120,7 +164,7 @@ WC, policy effective 2025-09-01, Pacific Crest Indemnity Company
 | CA premium algorithm | yes | 9 steps |
 | CA officer limits | yes | 1 rows |
 | CA overtime rule | yes | true |
-| CA noncompliance charge | yes | 2.0 |
+| CA noncompliance charge | yes | audit_cost |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W5 c05-general-contractor-ny-gl
@@ -161,7 +205,7 @@ WC, policy effective 2025-03-01, Peachstate Mutual Insurance Company
 | AL premium algorithm | yes | 9 steps |
 | AL officer limits | yes | 3 rows |
 | AL overtime rule | yes | true |
-| AL noncompliance charge | yes | 2.0 |
+| AL noncompliance charge | yes | multiple_of_premium 2 |
 | AL terrorism advisory loss cost | yes | 0.005 |
 | MS jurisdiction | yes | NCCI, loss_cost, cycle 03-01 |
 | MS 7228 class | yes | Trucking: Local Hauling Only—All Employees & Drivers |
@@ -173,7 +217,7 @@ WC, policy effective 2025-03-01, Peachstate Mutual Insurance Company
 | MS premium algorithm | yes | 9 steps |
 | MS officer limits | yes | 3 rows |
 | MS overtime rule | yes | true |
-| MS noncompliance charge | yes | 2.0 |
+| MS noncompliance charge | yes | multiple_of_premium 2 |
 | MS terrorism advisory loss cost | yes | 0.005 |
 | TN jurisdiction | yes | NCCI, loss_cost, cycle 03-01 |
 | TN 7229 class | yes | Trucking: Long Distance Hauling—All Employees & Drivers |
@@ -183,7 +227,7 @@ WC, policy effective 2025-03-01, Peachstate Mutual Insurance Company
 | TN premium algorithm | yes | 9 steps |
 | TN officer limits | yes | 3 rows |
 | TN overtime rule | yes | true |
-| TN noncompliance charge | yes | 2.0 |
+| TN noncompliance charge | yes | multiple_of_premium 2 |
 | TN terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -215,7 +259,7 @@ WC, policy effective 2025-01-01, Pacific Crest Indemnity Company
 | AZ premium algorithm | yes | 9 steps |
 | AZ officer limits | yes | 3 rows |
 | AZ overtime rule | yes | true |
-| AZ noncompliance charge | yes | 2.0 |
+| AZ noncompliance charge | yes | multiple_of_premium 2 |
 | AZ terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -237,7 +281,7 @@ WC, policy effective 2025-04-01, Peachstate Mutual Insurance Company
 | VA premium algorithm | yes | 9 steps |
 | VA officer limits | yes | 3 rows |
 | VA overtime rule | yes | true |
-| VA noncompliance charge | yes | 2.0 |
+| VA noncompliance charge | yes | multiple_of_premium 2 |
 | VA terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -259,7 +303,7 @@ WC, policy effective 2025-01-01, Prairie Shield Casualty Company
 | IL premium algorithm | yes | 9 steps |
 | IL officer limits | yes | 3 rows |
 | IL overtime rule | yes | true |
-| IL noncompliance charge | yes | 2.0 |
+| IL noncompliance charge | yes | multiple_of_premium 2 |
 | IL terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -281,7 +325,7 @@ WC, policy effective 2025-01-01, Allegheny Atlantic Insurance Company
 | NJ premium algorithm | yes | 9 steps |
 | NJ officer limits | yes | 1 rows |
 | NJ overtime rule | yes | true |
-| NJ noncompliance charge | yes | 2.0 |
+| NJ noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W12 c12-framing-florida
@@ -300,7 +344,7 @@ WC, policy effective 2025-01-01, Peachstate Mutual Insurance Company
 | FL premium algorithm | yes | 9 steps |
 | FL officer limits | yes | 3 rows |
 | FL overtime rule | yes | true |
-| FL noncompliance charge | yes | 2.0 |
+| FL noncompliance charge | yes | multiple_of_premium 3 |
 | FL terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -322,7 +366,7 @@ WC, policy effective 2024-10-01, Prairie Shield Casualty Company
 | WI premium algorithm | yes | 9 steps |
 | WI officer limits | yes | 1 rows |
 | WI overtime rule | yes | true |
-| WI noncompliance charge | yes | 2.0 |
+| WI noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W14 c14-retail-to-warehouse-ga
@@ -343,7 +387,7 @@ WC, policy effective 2025-03-01, Peachstate Mutual Insurance Company
 | GA premium algorithm | yes | 9 steps |
 | GA officer limits | yes | 3 rows |
 | GA overtime rule | yes | true |
-| GA noncompliance charge | yes | 2.0 |
+| GA noncompliance charge | yes | multiple_of_premium 2 |
 | GA terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -365,7 +409,7 @@ WC, policy effective 2025-07-01, Prairie Shield Casualty Company
 | TX premium algorithm | yes | 9 steps |
 | TX officer limits | yes | 3 rows |
 | TX overtime rule | yes | true |
-| TX noncompliance charge | yes | 2.0 |
+| TX noncompliance charge | yes | multiple_of_premium 2 |
 | TX terrorism advisory loss cost | yes | 0.005 |
 | OK jurisdiction | yes | NCCI, loss_cost, cycle 01-01 |
 | OK 8018 class | yes | Store: Wholesale NOC |
@@ -377,7 +421,7 @@ WC, policy effective 2025-07-01, Prairie Shield Casualty Company
 | OK premium algorithm | yes | 9 steps |
 | OK officer limits | yes | 3 rows |
 | OK overtime rule | yes | true |
-| OK noncompliance charge | yes | 2.0 |
+| OK noncompliance charge | yes | multiple_of_premium 2 |
 | OK terrorism advisory loss cost | yes | 0.005 |
 | LA jurisdiction | yes | NCCI, loss_cost, cycle 05-01 |
 | LA 8018 class | yes | Store: Wholesale NOC |
@@ -389,7 +433,7 @@ WC, policy effective 2025-07-01, Prairie Shield Casualty Company
 | LA premium algorithm | yes | 9 steps |
 | LA officer limits | yes | 3 rows |
 | LA overtime rule | yes | true |
-| LA noncompliance charge | yes | 2.0 |
+| LA noncompliance charge | yes | multiple_of_premium 2 |
 | LA terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 | TX retro tax multiplier | yes | 1.035 |
@@ -424,7 +468,7 @@ WC, policy effective 2025-01-01, Prairie Shield Casualty Company
 | MI premium algorithm | yes | 9 steps |
 | MI officer limits | yes | 1 rows |
 | MI overtime rule | yes | true |
-| MI noncompliance charge | yes | 2.0 |
+| MI noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W18 c18-software-mn
@@ -445,7 +489,7 @@ WC, policy effective 2025-01-01, Prairie Shield Casualty Company
 | MN premium algorithm | yes | 9 steps |
 | MN officer limits | yes | 1 rows |
 | MN overtime rule | yes | true |
-| MN noncompliance charge | yes | 2.0 |
+| MN noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W19 c19-hvac-ma-dispute
@@ -464,7 +508,7 @@ WC, policy effective 2025-07-01, Allegheny Atlantic Insurance Company
 | MA premium algorithm | yes | 9 steps |
 | MA officer limits | yes | 1 rows |
 | MA overtime rule | yes | true |
-| MA noncompliance charge | yes | 2.0 |
+| MA noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W20 c20-restaurants-in-reporting
@@ -485,7 +529,7 @@ WC, policy effective 2025-01-01, Prairie Shield Casualty Company
 | IN premium algorithm | yes | 9 steps |
 | IN officer limits | yes | 1 rows |
 | IN overtime rule | yes | true |
-| IN noncompliance charge | yes | 2.0 |
+| IN noncompliance charge | yes | multiple_of_premium 2 |
 | Rule 2-H minimums | yes | 3 types |
 
 ### W21 c21-oregon-washington-stopgap
@@ -504,7 +548,7 @@ WC, policy effective 2025-01-01, Pacific Crest Indemnity Company
 | OR premium algorithm | yes | 9 steps |
 | OR officer limits | yes | 3 rows |
 | OR overtime rule | yes | true |
-| OR noncompliance charge | yes | 2.0 |
+| OR noncompliance charge | yes | multiple_of_premium 2 |
 | OR terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 | WA stop gap rate | yes | 0.120 |
@@ -525,7 +569,7 @@ WC, policy effective 2025-07-01, Prairie Shield Casualty Company
 | TX premium algorithm | yes | 9 steps |
 | TX officer limits | yes | 3 rows |
 | TX overtime rule | yes | true |
-| TX noncompliance charge | yes | 2.0 |
+| TX noncompliance charge | yes | multiple_of_premium 2 |
 | TX terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -545,7 +589,7 @@ WC, policy effective 2025-01-01, Pacific Crest Indemnity Company
 | AZ premium algorithm | yes | 9 steps |
 | AZ officer limits | yes | 3 rows |
 | AZ overtime rule | yes | true |
-| AZ noncompliance charge | yes | 2.0 |
+| AZ noncompliance charge | yes | multiple_of_premium 2 |
 | AZ terrorism advisory loss cost | yes | 0.005 |
 | Rule 2-H minimums | yes | 3 types |
 
@@ -553,17 +597,68 @@ WC, policy effective 2025-01-01, Pacific Crest Indemnity Company
 
 The structure of these rows is in place. Each source line gives the number of rows that rest on it. A value, code, wording, rule or unit needs checking against the licensed source.
 
+### audit_clock (5 rows)
+
+- 11 NYCRR 161.10: 1
+- Act 490 of 2025, R.S. 23:1172.3: 1
+- California Insurance Code 481.5: 1
+- Georgia assigned risk rules, as cited in the release 2 specification: 1
+- RSA 412:35: 1
+
+### audit_type_rules (3 rows)
+
+- Fla. Admin. Code 69O-189.003: 1
+- NYCIRB R.C. 2482 and 2617: 1
+- WCIRB USRP Part 3 Section VI Rule 4: 1
+
+### cancellation_rules (8 rows)
+
+- Alaska Order R95-02: 1
+- California short-rate table, as cited in the release 2 specification: 1
+- NCCI Basic Manual Rule 3-A revision of 1 January 2013; North Carolina Basic Manual Rule 3-A-3: 5
+- North Carolina Basic Manual Rule 3-A-3: 1
+
 ### class_codes (36 rows)
 
 - Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table: 36
+
+### classification_correction (9 rows)
+
+- NCCI Basic Manual Rule 1-F, as published by the North Carolina Rate Bureau. Premium audit primer Section 5: 6
+- NCCI Item B-1438, Florida exhibit: 1
+- WCIRB Bulletin 2017-11: 2
+
+### classification_rules (2 rows)
+
+- NCCI Basic Manual Rule 1-E: 1
+- NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau: 1
 
 ### code_crosswalk (3 rows)
 
 - Published cross-references: 3
 
+### construction_wage_credit (5 rows)
+
+- NJCRIB CCPAP program information: 1
+- NJCRIB CCPAP program information (changes from 1 January 2026): 1
+- PCRB PCCPAP application (January 2026) and 2025 analysis of experience. Circular 1843, Filing 347, as cited by a broker: 2
+- WorkCompCentral, 7 April 2026. Unconfirmed: NJCRIB Circular 2517 was not read. Decision D7: not to be used in any case until confirmed: 1
+
 ### deductible_ler (1638 rows)
 
 - Shape of the Georgia table: 1638
+
+### expense_allowance (14 rows)
+
+- NCCI Item B-1433, restated by B-1448 for policies from 1 January 2024: 4
+- NCCI Item B-1433, restated by B-1448 for policies from 1 January 2024 (Exhibit 6, ICRB Circular 2023-08, MWCIA Circular 23-1832): 2
+- PCRB and DCRB Manual Section 1 Rule V F.1; New Jersey Manual 3:3-47.1: 3
+- Release 2 specification work package 4: open, to confirm against the licensed source: 4
+- WCIRB USRP Part 3 Section V: 1
+
+### expense_constant_rules (6 rows)
+
+- NCCI Basic Manual Rule 3-A-10. Premium audit primer Section 5: 6
 
 ### gl_carrier_rules (16 rows)
 
@@ -580,6 +675,10 @@ The structure of these rows is in place. Each source line gives the number of ro
 
 - Near published levels: 10
 
+### gl_sales_items (6 rows)
+
+- ISO Commercial Lines Manual Rule 24, through secondary training material, and the reference pack table gl_basis_definitions. Needs licensed confirmation. Research item D1 was not available: 6
+
 ### jurisdictions (7 rows)
 
 - NCCI Anticipated Effective Dates by State; bureau circulars: 7
@@ -588,9 +687,23 @@ The structure of these rows is in place. Each source line gives the number of ro
 
 - Near published levels for the class and state: 154
 
-### noncompliance (23 rows)
+### noncompliance (10 rows)
 
-- NCCI Item B-1429 countrywide value. State adoption to confirm: 23
+- Cal. Ins. Code 11760.1: recovery of the cost of the audit: 1
+- NCCI Item B-1429: up to two times the estimated annual premium, after at least two attempts to obtain records: 1
+- Premium audit primer Section 2.2: 2
+- Premium audit primer Section 2.2: a uniform charge: 1
+- Release 2 specification work package 4: 1
+- Release 2 specification work package 4: NC Rule 3-A-12-b, up to three times. The specification names North Carolina both as a multiple of premium and of payroll. Payroll is loaded, to confirm: 1
+- Release 2 specification work package 4: up to three times estimated payroll: 1
+- Release 2 specification work package 4; Fla. Stat. 440.381: 1
+- Release 2 specification work package 4; RSA 412:35: 1
+
+### ny_payroll_limitation (3 rows)
+
+- NYCIRB R.C. 2601; New York Manual Rule V(G): 1
+- NYCIRB R.C. 2633; New York Manual Rule V(G): 1
+- NYCIRB R.C. 2659; New York Manual Rule V(G): 1
 
 ### officer_limits (89 rows)
 
@@ -600,15 +713,47 @@ The structure of these rows is in place. Each source line gives the number of ro
 - Reported 2026 California limits. Confirm against the WCIRB USRP: 1
 - Unit and value to confirm against the bureau table: 8
 
-### payroll_rules (29 rows)
+### overtime_rules (6 rows)
 
+- NCCI Basic Manual Rule 2-C-2, as published by the North Carolina Rate Bureau. Premium audit primer Section 2.2: 4
+- Premium audit primer Section 2.2: Pennsylvania and Delaware do not allow the exclusion: 2
+
+### payroll_rules (51 rows)
+
+- Basic Manual Rule 2-B-1-a. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-b. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-e. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-g. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-h. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-i to l. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-m. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-1-o. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-b. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-c. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-f. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-g. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-i. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-j. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-k. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-l. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-B-2-m. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
+- Basic Manual Rule 2-C-1. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 2
+- Basic Manual Rule 2-F-1. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026: 1
 - ICW Group payroll reporting instructions; NCCI payroll rule: 9
+- NCCI Item B-1448. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026. Applies to policies effective from 1 January 2024: 1
+- NCCI Item B-1449. Premium audit primer Sections 2.2 and 5, and the coverage matrix of 29 November 2026. Applies to policies effective from 1 January 2024: 1
 - NCCI payroll rule: 11
 - NCCI payroll rule; bureau equivalents to confirm: 9
 
 ### premium_algorithm (90 rows)
 
 - Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm: 90
+
+### premium_credits (3 rows)
+
+- Release 2 specification work package 4: Florida drug-free workplace credit: 1
+- Release 2 specification work package 4: Florida safety program credit, up to 2 percent: 1
+- Release 2 specification work package 4: Pennsylvania safety committee credit: 1
 
 ### retro_tax_multipliers (6 rows)
 
@@ -619,10 +764,33 @@ The structure of these rows is in place. Each source line gives the number of ro
 - Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the statute text: 1
 - The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Rule 2-C, as described in the premium audit primer Section 2.2. To confirm against the licensed manual: 1
 
-### state_misc_values (107 rows)
+### state_misc_values (112 rows)
 
+- Connecticut NCCI filing, as cited in the release 2 specification. The 2025 value: 3
+- Florida NCCI filing, as cited in the release 2 specification: 1
+- NCCI Item B-1397: 1
 - Near the Georgia miscellaneous values page: 104
 - Near the PA State Workers Insurance Fund value: 3
+
+### statistical_reporting (5 rows)
+
+- NCCI Statistical Plan as published by the North Carolina Rate Bureau; PCRB, WCIRB and WCRIBMA statistical pages: 4
+- PCRB Statistical Plan Section II: 1
+
+### telecommuter_rules (3 rows)
+
+- NCCI Basic Manual Rule 1-B-2-a: 1
+- NCCI Basic Manual Rule 1-B-2-a and Item B-1451. Premium audit primer Section 5: 1
+- NCRB Circular C-25-9 and WCRB Circular 3267, as cited in the release 2 specification: 1
+
+### uslh_percentages (6 rows)
+
+- Alabama assigned risk filing, as cited in the release 2 specification: 1
+- Colorado filing, as cited in the release 2 specification: 1
+- Connecticut filing, as cited in the release 2 specification: 1
+- Michigan filing, as cited in the release 2 specification: 1
+- New Jersey filing, as cited in the release 2 specification: 1
+- North Carolina assigned risk filing, as cited in the release 2 specification: 1
 
 ## Defect coverage across built cases
 

@@ -1,0 +1,73 @@
+{
+  "table": "ny_payroll_limitation",
+  "description": "New York weekly limit on payroll per employee in eligible construction classes",
+  "file": "data/ny_payroll_limitation.csv",
+  "grain": "one row per state and effective period",
+  "key": [
+    "state",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "weekly_cap",
+      "type": "decimal",
+      "required": true,
+      "description": "The most weekly pay counted for one employee",
+      "unit": "USD per week",
+      "currency": "USD",
+      "decimals": 2
+    },
+    {
+      "name": "territory_differential",
+      "type": "decimal",
+      "required": true,
+      "description": "Territory differential",
+      "unit": "percent"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "NYCIRB rate circulars and Manual Rule V"
+}

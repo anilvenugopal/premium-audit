@@ -1,0 +1,112 @@
+{
+  "table": "construction_wage_credit",
+  "description": "Construction classification premium adjustment programs: the qualifying wage and the credit by wage band",
+  "file": "data/construction_wage_credit.csv",
+  "grain": "one row per state, program, class, band and effective period",
+  "key": [
+    "state",
+    "program",
+    "class_code",
+    "wage_band_from",
+    "effective_from"
+  ],
+  "effective_dated": true,
+  "lookup": {
+    "kind": "exact"
+  },
+  "allow_gaps": false,
+  "columns": [
+    {
+      "name": "state",
+      "type": "string",
+      "required": true,
+      "description": "State, or ALL where the row applies everywhere",
+      "code_list": "state_or_all"
+    },
+    {
+      "name": "program",
+      "type": "string",
+      "required": true,
+      "description": "The program, for example CPAP, CCPAP or PCCPAP"
+    },
+    {
+      "name": "class_code",
+      "type": "string",
+      "required": true,
+      "description": "Class code, or ALL for every eligible class"
+    },
+    {
+      "name": "min_hourly_wage",
+      "type": "decimal",
+      "required": false,
+      "description": "The qualifying average hourly wage",
+      "unit": "USD per hour",
+      "currency": "USD",
+      "decimals": 2
+    },
+    {
+      "name": "wage_band_from",
+      "type": "decimal",
+      "required": false,
+      "description": "Start of a wage band",
+      "unit": "USD per hour",
+      "currency": "USD",
+      "decimals": 2
+    },
+    {
+      "name": "wage_band_to",
+      "type": "decimal",
+      "required": false,
+      "description": "End of a wage band",
+      "unit": "USD per hour",
+      "currency": "USD",
+      "decimals": 2
+    },
+    {
+      "name": "credit_percent",
+      "type": "decimal",
+      "required": false,
+      "description": "Credit for the band",
+      "unit": "percent"
+    },
+    {
+      "name": "overtime_in_wage",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether overtime premium pay counts in the average hourly wage"
+    },
+    {
+      "name": "effective_from",
+      "type": "date",
+      "required": true,
+      "description": "First policy effective date the row applies to"
+    },
+    {
+      "name": "effective_to",
+      "type": "date",
+      "required": false,
+      "description": "Last policy effective date the row applies to. Blank means in force"
+    },
+    {
+      "name": "effective_date_basis",
+      "type": "enum",
+      "required": true,
+      "description": "How the effective date was set",
+      "code_list": "effective_date_basis"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "Where the value comes from, or the basis of an approximation"
+    },
+    {
+      "name": "verified",
+      "type": "enum",
+      "required": true,
+      "description": "public_fact: a public bureau page, filing or statute states the value. needs_licensed_confirmation: not yet confirmed against a licensed source. design_decision: a value the project sets itself",
+      "code_list": "verified"
+    }
+  ],
+  "licensed_equivalent": "Bureau program rules"
+}
