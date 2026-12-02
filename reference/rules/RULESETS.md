@@ -13,6 +13,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0005 | sha256:264d447e4c00bc2b2bdca284e7a523a1fe10d14de11841bf8160033374c73502 | 2026-12-02 | none yet | draft |
 | RS-R2-0006 | sha256:d7e993a7f12c2c1c9e71de9b03dc31c44be0b107755639c79d8f342e68df8b08 | 2026-12-02 | none yet | draft |
 | RS-R2-0007 | sha256:e78f5b980d2b3eac5f54e811e13b7449b81bec15b4122401167d71d72faeeb49 | 2026-12-02 | none yet | draft |
+| RS-R2-0008 | sha256:3b775b28946b2de2e522d8fed957855090c310e3e1caebb1173f3dc759b1b1c3 | 2026-12-02 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -25,3 +26,5 @@ RS-R2-0005 adds the seven payroll rules of work package 5, batch A (payroll comp
 RS-R2-0006 adds the fourteen classification rules of work package 5, batch B, and the table disease_loadings. It adds rows to classification_rules (the re-audit look-back, the request window for all states, the count of conditions for a second basic class, and a test value for the scope of interchange of labor). No case gives these rules their facts yet, so no result changes.
 
 RS-R2-0007 adds the eleven charge, credit and bureau rules of work package 5, batch C, and a row in classification_rules that makes Delaware a Pennsylvania variant. No case gives these rules their facts yet, so no result changes.
+
+RS-R2-0008 adds the fourteen audit process rules of work package 5, batch D. It adds three date rules (the audit period tolerance, the long-term policy threshold and the date from which NCCI policies have no anniversary rating date), three rule parameters (the Form 940 and 943 tolerance, and the divisor for vehicles under contract), and it changes the value column of date_rules from integer to string so that it can hold a date. The answer key now runs the collectability stage. No case gives these rules their facts yet, so no result changes.

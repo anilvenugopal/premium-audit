@@ -40,8 +40,10 @@ Rules that declare it as a parameter table:
 
 - APPEAL-AND-REAUDIT-WINDOWS, reading lookback_years, state
 - ASSIGNED-RISK, reading audit_deadline_days, condition, state
+- AUDIT-CLOCK, reading audit_deadline_days, condition, lookback_years, notice_deadline_days, state
+- RETURN-PREMIUM-TIMING, reading refund_deadline_business_days, state
 
-Code that names it: tools/builder/rules_charges.py, tools/builder/rules_class.py.
+Code that names it: tools/builder/rules_charges.py, tools/builder/rules_class.py, tools/builder/rules_process.py.
 
 ## What it holds now
 

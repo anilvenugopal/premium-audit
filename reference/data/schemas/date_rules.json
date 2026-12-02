@@ -28,15 +28,15 @@
     },
     {
       "name": "value",
-      "type": "integer",
+      "type": "string",
       "required": true,
-      "description": "The value of the rule"
+      "description": "The value of the rule: a whole number, or a date written YYYY-MM-DD where the unit is date"
     },
     {
       "name": "unit",
       "type": "string",
       "required": true,
-      "description": "Unit of the value"
+      "description": "Unit of the value: days, months or date"
     },
     {
       "name": "effective_from",

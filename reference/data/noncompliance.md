@@ -36,9 +36,10 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 Rules that declare it as a parameter table:
 
+- NONCOMPLIANCE-BY-STATE, reading attempts_required, factor, method, state
 - PS-NONCOMPLIANCE, reading attempts_required, factor, method, state
 
-Code that names it: tools/builder/evaluate.py, tools/schema_gen.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_process.py, tools/schema_gen.py.
 
 ## What it holds now
 

@@ -316,3 +316,43 @@ Gaps and dataset needs found while building:
 - The credit tables for New Jersey and New York are test values, and the Pennsylvania table is as filed. The increased limits for Louisiana and Oregon, and the Florida waiver charge, are test values.
 - Eligibility of a class for a construction wage credit is not in a table. The caller passes only eligible classes.
 - No payload field holds the facts these rules read, such as the hours and payroll by construction class, the certificate dates of a credit, or the term days of a short policy. Work package 6 must add them.
+
+### 2026-12-02, work package 5, batch D: rules for the audit process
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips. The results now name rule set `RS-R2-0008`. The slow document and quality checks were not rerun, because no document or label changed.
+
+Fourteen rules, each with a record, a function in `tools/builder/rules_process.py` and unit tests. All 631 tests pass.
+
+| Rule | My reading of it |
+| --- | --- |
+| AUDIT-PERIOD | The audit period when it starts and ends within 30 days of the policy period. Otherwise the policy period and a data quality issue under primer Section 11 rule 2 |
+| ZERO-EXPOSURE | When every class has no exposure, the outcome is complete_zero_exposure and the minimum premium applies |
+| ADD-CLASS-OR-STATE-AT-AUDIT | A new class needs operations that support it. A new state must be in Item 3C. Otherwise the finding is held |
+| VERIFICATION-940-943 | Audited payroll against Form 940, and farm payroll against Form 943. A difference above the larger of the floor and the percentage goes to review |
+| LONG-TERM-POLICY-UNITS | A policy longer than 381 days is split into 12-month units. A three-year fixed-rate policy keeps inception rates. NCCI policies from 1 May 2017 have no anniversary rating date |
+| NONCOMPLIANCE-BY-STATE | The state method of the table: a multiple of premium, of payroll, or the cost of the audit, only with the endorsement at inception and the required attempts |
+| AUDIT-CLOCK | Audit and notice deadlines from the state table. A late audit or notice makes the additional premium refund only. An audit after the look-back limit is not collectable. The notice deadline counts from the day the audit is completed |
+| AUDIT-TYPE-CHECK | Physical at or above the premium threshold or for the class the state names, waivable at or below the waiver threshold, otherwise mail or physical |
+| RETURN-PREMIUM-TIMING | The state business days after the audit is completed. Holidays are not excluded |
+| CANCELLATION-METHOD | Pro rata or short rate by the reason and the endorsements, with the state table, expense constant minimum and fee limit |
+| STATISTICAL-REPORT | The first unit report: exposure records, valuation and due dates counted in months from the month the policy takes effect, and a no-exposure report |
+| WRAP-UP-CARVE-OUT | Payroll and subcontract cost of an enrolled project removed only with a certificate for the period and project payroll records |
+| VEHICLES-UNDER-CONTRACT | Contract price plus fuel and maintenance, divided by three, as drivers payroll when no coverage is shown and payroll cannot be obtained |
+| PEO-POLICY-MODEL | Client level for multiple coordinated and multiple PEO policies. A master policy is at the PEO level and goes to review |
+
+Engine and data changes:
+
+- The answer key now runs the `collectability` stage after the outcome.
+- New date rules: `audit_period_tolerance_days` (30), `long_term_policy_threshold_days` (381) and `no_anniversary_rating_date_from` (2017-05-01). The value column of `date_rules` changed from integer to string so it can hold a date. The readers already cast to integer.
+- New rule parameters: `federal_form_difference_floor` (1,000 dollars) and `federal_form_difference_percent` (2), set by the project, and `vehicle_contract_payroll_divisor` (3), from the specification.
+
+Gaps and dataset needs found while building:
+
+- The outcome code `complete_zero_exposure` is not in the result 0.3 list. Work package 6 must add it.
+- The statistical report object in the result takes `report_level` as free text, and the rule writes first, fixed_rate_first or no_exposure.
+- The short-rate tables are named and not loaded, so a short-rate cancellation goes to review.
+- No holiday table is loaded, so the refund deadline counts only weekends as non-business days.
+- The Pennsylvania no-exposure class code is read from the text of a note in the table. A column for it would be cleaner.
+- The specification does not say whether fuel and maintenance are inside the contract price of a vehicle, or how master policy payroll is allocated to clients. The rules take the reading above and send the second to review.
+- The notice deadline of Louisiana counting from the completed audit is my reading of Act 490 of 2025.
+- No payload field holds many of the facts these rules read. Work package 6 must add them.

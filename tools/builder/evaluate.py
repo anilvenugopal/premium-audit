@@ -338,6 +338,7 @@ class Evaluation:
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
         self.run_stage('outcome', ctx)
+        self.run_stage('collectability', ctx)
         return self.assemble(ctx)
 
     def overrides(self):
@@ -443,7 +444,7 @@ class GLEvaluation(Evaluation):
         self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx)
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx)
         return self.assemble(ctx)
 
     def assemble(self, ctx):
@@ -953,3 +954,4 @@ def out_check_results(ctx, inputs, params):
 import rules_payroll  # noqa: E402,F401
 import rules_class  # noqa: E402,F401
 import rules_charges  # noqa: E402,F401
+import rules_process  # noqa: E402,F401

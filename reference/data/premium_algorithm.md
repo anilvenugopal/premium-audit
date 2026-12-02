@@ -36,8 +36,9 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 Rules that declare it as a parameter table:
 
 - SCHEDULE-RATING-AT-AUDIT, reading state, step_id, step_order
+- ZERO-EXPOSURE, reading state, step_id, step_order
 
-Code that names it: tools/builder/rules_charges.py.
+Code that names it: tools/builder/rules_charges.py, tools/builder/rules_process.py.
 
 ## What it holds now
 

@@ -1,3 +1,6 @@
 state,rule_id,value,unit,effective_from,effective_to,effective_date_basis,source,verified
 ALL,as_of_statement_max_months,12,months,2024-01-01,,coverage_start,Decision D5 of the release 2 specification: an as-of statement holds until the next dated statement about the same subject and no longer than this many months unless a later document confirms it,design_decision
 ALL,statement_conflict_window_days,31,days,2024-01-01,,coverage_start,Release 2 specification work package 1: statements that give different values for the same date. Two statements dated within this many days of each other are treated as the same date,design_decision
+ALL,audit_period_tolerance_days,30,days,2024-01-01,,coverage_start,"Release 2 specification work package 5, rule audit_period: the audit period is used when it is within 30 days of the policy period",design_decision
+ALL,long_term_policy_threshold_days,381,days,2024-01-01,,coverage_start,"Release 2 specification work package 5, rule long_term_policy_units: a policy longer than one year and 16 days is split into 12-month units (365 plus 16 days)",design_decision
+ALL,no_anniversary_rating_date_from,2017-05-01,date,2024-01-01,,coverage_start,"NCCI Item B-1430, as cited in the release 2 specification: no anniversary rating date for NCCI policies from 1 May 2017",design_decision

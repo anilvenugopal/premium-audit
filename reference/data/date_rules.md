@@ -22,8 +22,8 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 | --- | --- | --- | --- | --- |
 | state | string | yes |  | State, or ALL. One of the 52 values in code list state_or_all. |
 | rule_id | string | yes |  | The date rule. |
-| value | integer | yes |  | The value of the rule. |
-| unit | string | yes |  | Unit of the value. |
+| value | string | yes |  | The value of the rule: a whole number, or a date written YYYY-MM-DD where the unit is date. |
+| unit | string | yes |  | Unit of the value: days, months or date. |
 | effective_from | date | yes |  | First policy effective date the row applies to. |
 | effective_to | date | no |  | Last policy effective date the row applies to. Blank means in force. |
 | effective_date_basis | enum | yes |  | How the effective date was set. One of: actual, filing_cycle, coverage_start. |
@@ -34,16 +34,18 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 Rules that declare it as a parameter table:
 
+- AUDIT-PERIOD, reading rule_id, value
 - DATE-CHECK, reading rule_id, value
+- LONG-TERM-POLICY-UNITS, reading rule_id, value
 
-Code that names it: reference/loader.py, tools/builder/rules.py.
+Code that names it: reference/loader.py, tools/builder/rules.py, tools/builder/rules_process.py.
 
 ## What it holds now
 
-2 rows. States: ALL.
+5 rows. States: ALL.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: design_decision 2.
-Most common sources: Decision D5 of the release 2 specification: an as-of statement holds until the next dated statement about t... (1 rows); Release 2 specification work package 1: statements that give different values for the same date. Two statem... (1 rows).
+Verified: design_decision 5.
+Most common sources: Decision D5 of the release 2 specification: an as-of statement holds until the next dated statement about t... (1 rows); Release 2 specification work package 1: statements that give different values for the same date. Two statem... (1 rows); Release 2 specification work package 5, rule audit_period: the audit period is used when it is within 30 da... (1 rows).
 
 ## Known gaps
 
@@ -55,6 +57,7 @@ None recorded.
 state,rule_id,value,unit,effective_from,effective_to,effective_date_basis,source,verified
 ALL,as_of_statement_max_months,12,months,2024-01-01,,coverage_start,"Decision D5 of the release 2 specification: an as-of statement holds until the next dat...",design_decision
 ALL,statement_conflict_window_days,31,days,2024-01-01,,coverage_start,"Release 2 specification work package 1: statements that give different values for the s...",design_decision
+ALL,audit_period_tolerance_days,30,days,2024-01-01,,coverage_start,"Release 2 specification work package 5, rule audit_period: the audit period is used whe...",design_decision
 ```
 
 ## Changing a row

@@ -43,15 +43,17 @@ Rules that declare it as a parameter table:
 - OFFICER-EDGE-CASES, reading rule_id, value
 - OUT-DECISION, reading rule_id, value
 - PS-GL-CLASS, reading rule_id, value
+- VEHICLES-UNDER-CONTRACT, reading rule_id, value
+- VERIFICATION-940-943, reading rule_id, value
 
-Code that names it: tools/builder/evaluate.py, tools/builder/rules_payroll.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_payroll.py, tools/builder/rules_process.py.
 
 ## What it holds now
 
-8 rows. States: ALL.
+11 rows. States: ALL.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: design_decision 6, needs_licensed_confirmation 2.
-Most common sources: Exposure differences below this amount come from dividing salaries across pay dates and raise no finding. S... (1 rows); Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the st... (1 rows); The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Ru... (1 rows).
+Verified: design_decision 8, needs_licensed_confirmation 3.
+Most common sources: Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and the percentage below... (1 rows); See federal_form_difference_floor. Set by the project (1 rows); Release 2 specification work package 5, rule vehicles_under_contract: one third of the contract price, with... (1 rows).
 
 ## Known gaps
 
@@ -61,9 +63,9 @@ None recorded.
 
 ```csv
 state,rule_id,value,unit,effective_from,effective_to,effective_date_basis,source,verified
-ALL,finding_rounding_floor,1.00,USD,2024-01-01,,coverage_start,"Exposure differences below this amount come from dividing salaries across pay dates and...",design_decision
-ALL,federal_minimum_wage,7.25,USD per hour,2024-01-01,,coverage_start,"Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confi...",needs_licensed_confirmation
-ALL,overtime_premium_divisor,3,divisor,2024-01-01,,coverage_start,"The premium part of overtime paid at time and a half is one third of the overtime pay. ...",needs_licensed_confirmation
+ALL,federal_form_difference_floor,1000.00,USD,2024-01-01,,coverage_start,"Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and ...",design_decision
+ALL,federal_form_difference_percent,2,percent,2024-01-01,,coverage_start,See federal_form_difference_floor. Set by the project,design_decision
+ALL,vehicle_contract_payroll_divisor,3,divisor,2024-01-01,,coverage_start,"Release 2 specification work package 5, rule vehicles_under_contract: one third of the ...",needs_licensed_confirmation
 ```
 
 ## Changing a row

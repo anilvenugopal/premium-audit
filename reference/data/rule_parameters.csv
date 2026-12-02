@@ -1,4 +1,7 @@
 state,rule_id,value,unit,effective_from,effective_to,effective_date_basis,source,verified
+ALL,federal_form_difference_floor,1000.00,USD,2024-01-01,,coverage_start,Audited payroll may differ from Form 940 or 943 by up to the larger of this amount and the percentage below before an auditor reviews it. Set by the project,design_decision
+ALL,federal_form_difference_percent,2,percent,2024-01-01,,coverage_start,See federal_form_difference_floor. Set by the project,design_decision
+ALL,vehicle_contract_payroll_divisor,3,divisor,2024-01-01,,coverage_start,"Release 2 specification work package 5, rule vehicles_under_contract: one third of the contract price, with fuel and maintenance added, counts as drivers payroll. To confirm against the licensed manual",needs_licensed_confirmation
 ALL,finding_rounding_floor,1.00,USD,2024-01-01,,coverage_start,Exposure differences below this amount come from dividing salaries across pay dates and raise no finding. Set by the project,design_decision
 ALL,federal_minimum_wage,7.25,USD per hour,2024-01-01,,coverage_start,"Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C), in force since 24 July 2009. To confirm by reading the statute text",needs_licensed_confirmation
 ALL,overtime_premium_divisor,3,divisor,2024-01-01,,coverage_start,"The premium part of overtime paid at time and a half is one third of the overtime pay. NCCI Basic Manual Rule 2-C, as described in the premium audit primer Section 2.2. To confirm against the licensed manual",needs_licensed_confirmation
