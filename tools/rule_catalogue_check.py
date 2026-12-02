@@ -113,6 +113,8 @@ def run():
     out += [f'pack: {e}' for e in pack.validate()]
     rp = os.path.join(R.RULES_DIR, 'README.md')
     if not os.path.exists(rp) or open(rp).read() != rule_record_docs.render_readme(): out.append('reference/rules/README.md is out of date. Run python tools/rule_record_docs.py')
+    cp = os.path.join(R.RULES_DIR, 'CUSTOM.md')
+    if not os.path.exists(cp) or open(cp).read() != rule_record_docs.render_custom(): out.append('reference/rules/CUSTOM.md is out of date. Run python tools/rule_record_docs.py')
     out += [f'table docs: {e}' for e in table_docs.check()]
     # decision tables
     for f in sorted(x for x in os.listdir(os.path.join(R.RULES_DIR, 'tables')) if x.endswith('.csv')):

@@ -6,7 +6,7 @@ This document explains how the premium audit rules are built, what lives in a ru
 
 The case suite holds invented audit cases and, for each, the answer an auditor should reach. A small rule engine produces the answer. Each rule has three parts. The record is a YAML file that says what the rule is, where it comes from and which tables it may read. The function is Python code that does the calculation. The rows are lines in CSV tables that hold the numbers. The engine reads the records and picks the version of each rule that applies on the policy date. It runs the function, hands it only the table rows the record allows, and writes a trace of what it did.
 
-Today the engine, the records, the tables and the checks all work together for the 47 rules of the answer key, and every case reproduces its release 1 premium. The answer key still computes some exposure amounts in code beside the rules, so the trace leaves out a few table reads, and the gap section lists each one. All 47 records are drafts, because the licensed manuals they cite are not yet confirmed.
+Today the engine, the records, the tables and the checks all work together for the 97 rules of the answer key, and every case reproduces its release 1 premium. 47 of the rules run in every case. The other 50 were added in release 2 work package 5 and run only when a case gives them their facts, which no case does yet. The answer key still computes some exposure amounts in code beside the rules, so the trace leaves out a few table reads, and the gap section lists each one. All 47 records are drafts, because the licensed manuals they cite are not yet confirmed.
 
 ## Context and scope
 
@@ -83,7 +83,7 @@ flowchart TB
   spec["Case spec<br/>cases/&lt;case&gt;/spec.json"]
   builder["Builder<br/>tools/builder/build.py<br/>(draws documents, writes extracts, calls the evaluator)"]
   truth["Case truth<br/>cases/&lt;case&gt;/truth"]
-  eval["Answer key<br/>tools/builder/evaluate.py<br/>(47 rule functions)"]
+  eval["Answer key<br/>tools/builder/evaluate.py<br/>(97 rule functions in six files)"]
   engine["Rule engine<br/>tools/builder/rules.py<br/>(catalogue, version choice, trace)"]
   records["Rule records<br/>reference/rules/*.yaml"]
   tables["Reference tables<br/>reference/data/*.csv and *.md"]
@@ -109,15 +109,16 @@ The folders, in plain terms:
 
 | Path | What it is |
 | --- | --- |
-| reference/rules/*.yaml | One record per rule, 47 in all, and reference/rules/README.md that explains every field |
+| reference/rules/*.yaml | One record per rule, 97 in all, and reference/rules/README.md that explains every field |
 | reference/rules/tables/OUTCOME.csv | A decision table: the rule OUT-DECISION picks the audit outcome from it |
-| reference/data/*.csv | 40 reference tables of rates, limits, thresholds and state rules |
+| reference/data/*.csv | 42 reference tables of rates, limits, thresholds and state rules |
 | reference/data/*.md | One companion file for each CSV, generated, saying what a row is, how it is found, who reads it and what is missing |
 | reference/data/schemas/*.json | The columns, types and key of each table |
 | reference/metadata/ | The lists of allowed values (code lists) and the dataset description |
 | reference/primer/ | The cited authority text and this document |
 | tools/builder/rules.py | The engine |
-| tools/builder/evaluate.py | The 47 rule functions and the assembly of a result |
+| tools/builder/evaluate.py | The 47 rule functions that run in every case, and the assembly of a result |
+| tools/builder/rules_payroll.py, rules_class.py, rules_charges.py, rules_process.py, rules_gl.py | The 50 rule functions of work package 5: what counts as payroll, which class applies, charges and credits, the audit process and general liability. Each runs only when its inputs are given |
 | tools/builder/expr.py | The small expression language of conditions and decision tables |
 | cases/<case>/ | One case: documents, extracts, truth, labels, expected files and, where review items exist, hitl.json |
 
@@ -426,7 +427,7 @@ A condition in a record (`applies_when`) or a row in a decision table is written
 
 ### Rule sets
 
-A rule set is a fingerprint of all 47 records, the decision table and every reference table. reference/rules/RULESETS.md lists each published fingerprint under an id. Every result names the id of the rule set that produced it. Changing one rate or one record changes the fingerprint, so a new row must be published.
+A rule set is a fingerprint of all 97 records, the decision table and every reference table. reference/rules/RULESETS.md lists each published fingerprint under an id. Every result names the id of the rule set that produced it. Changing one rate or one record changes the fingerprint, so a new row must be published.
 
 ### Table conventions
 
@@ -466,16 +467,17 @@ The answer is that coverage is complete for the cases that exist and has known g
 
 What is covered:
 
-- Every rule the answer key applies has a record, a bound function, unit tests and a cited authority. The count is 47 records and 47 functions, and 255 tests pass.
+- Every rule the answer key applies has a record, a bound function, unit tests and a cited authority. The count is 97 records and 97 functions, and 654 tests pass.
 - Every finding the 23 cases raise (F1 to F12) is produced by a rule with a record. Finding F4 is raised by the function of rule F3, which chooses the finding id from the case's class entry.
 - All 23 audit cases reproduce their release 1 premium, outcome and findings, apart from the changes already reported.
 
 Gaps in how it works:
 
+- The 50 rules of work package 5 are tested and have records, but they run on no case yet. Work package 6 plants the facts they read, adds the payload fields they need, and places their results in the exposure arithmetic and the premium chain. Until then they skip, and no result changes.
 - The exposure arithmetic is still in `Evaluation.exposure` and its helpers in evaluate.py. The finding rules report it and the premium rules read it. Because of this, a trace shows the table reads that the rule's own function makes and omits the reads made earlier in the exposure step (the `payroll_rules` read for F8-OT is one). Moving this arithmetic into the rules is later work.
 - Money rounding to 0.01 is in code, not in a table.
 - The answer key is computed from the case's truth. It is not inferred from documents, so it shows what a correct audit reaches, not how a pipeline reads a page.
-- All 47 records have the status `draft`, and the `text_hash` of every licensed source is null. Nothing is approved.
+- All 97 records have the status `draft`, and the `text_hash` of every licensed source is null. Nothing is approved.
 - The decisions on an answer sheet that would price a held finding (a `confirm`) are only recorded.
 
 Gaps in the tables, listed in each table's companion file under Known gaps. Rows marked `design_decision` below are test values the project set, because the real value was not found in a source that could be read:
@@ -495,10 +497,10 @@ Every file that holds data has a companion that says what it is and how to maint
 
 | Files | Companion | Made by |
 | --- | --- | --- |
-| reference/data/*.csv (40 tables) | reference/data/<table>.md and reference/data/README.md | tools/table_docs.py, run by the pack build |
+| reference/data/*.csv (42 tables) | reference/data/<table>.md and reference/data/README.md | tools/table_docs.py, run by the pack build |
 | reference/data/schemas/*.json | reference/data/schemas/README.md, and the description fields inside each schema | the pack build |
 | reference/metadata/dataset.json and code_lists/*.json | reference/metadata/README.md, and the description field inside each file | tools/table_docs.py |
-| reference/rules/*.yaml (47 rules) | the comment above every field, and reference/rules/README.md | tools/rule_record_docs.py |
+| reference/rules/*.yaml (97 rules) | the comment above every field, and reference/rules/README.md | tools/rule_record_docs.py |
 | reference/rules/tables/*.csv (decision tables) | reference/rules/tables/<table>.md and README.md | tools/table_docs.py |
 | reference/primer/*.md | reference/primer/README.md | written by hand |
 

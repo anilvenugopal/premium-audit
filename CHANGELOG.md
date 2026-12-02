@@ -361,7 +361,7 @@ Gaps and dataset needs found while building:
 
 Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips. The results now name rule set `RS-R2-0009`.
 
-Four rules, each with a record, a function in `tools/builder/rules_gl.py` and unit tests. All 602 tests pass. This completes the 50 rules of work package 5: 7 in batch A, 14 in batch B, 11 in batch C, 14 in batch D and 4 in batch E.
+Four rules, each with a record, a function in `tools/builder/rules_gl.py` and unit tests. All 654 tests pass. This completes the 50 rules of work package 5: 7 in batch A, 14 in batch B, 11 in batch C, 14 in batch D and 4 in batch E.
 
 | Rule | My reading of it |
 | --- | --- |
