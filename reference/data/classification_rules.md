@@ -31,20 +31,25 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 ## Who reads it
 
-No rule record declares this table yet.
+Rules that declare it as a parameter table:
 
-Code that names it: none yet.
+- APPEAL-AND-REAUDIT-WINDOWS, reading rule_id, state, value
+- GOVERNING-CLASS-ASSIGNMENT, reading rule_id, state, value
+- INTERCHANGE-OF-LABOR, reading rule_id, state, value
+- MULTIPLE-BASIC-CLASSES, reading rule_id, state, value
+
+Code that names it: tools/builder/rules_class.py.
 
 ## What it holds now
 
-2 rows. States: ALL, NC.
+6 rows. States: ALL, NC.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 2.
-Most common sources: NCCI Basic Manual Rule 1-E (1 rows); NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau (1 rows).
+Verified: design_decision 1, needs_licensed_confirmation 5.
+Most common sources: NCCI Basic Manual Rule 1-E (1 rows); NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau (1 rows); NCCI Basic Manual Rule 1-F-5. Premium audit coverage matrix of 29 November 2026, row C25: applications with... (1 rows).
 
 ## Known gaps
 
-The states where interchange of labor applies to all business, and where it applies only to construction, erection or stevedoring, are not loaded.
+The states where interchange of labor applies to all business are not loaded, so every state carries the test value construction_erection_stevedoring. The conditions of Rule 1-D-3 are held as a count of three, and the exceptions to the three-year re-audit limit are not loaded.
 
 ## Sample rows
 
@@ -52,6 +57,7 @@ The states where interchange of labor applies to all business, and where it appl
 state,rule_id,value,effective_from,effective_to,effective_date_basis,source,verified
 ALL,miscellaneous_employees_take_governing_class,true,2024-01-01,,coverage_start,NCCI Basic Manual Rule 1-E,needs_licensed_confirmation
 NC,classification_request_months_after_term,12,2024-01-01,,coverage_start,NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau,needs_licensed_confirmation
+ALL,classification_request_months_after_term,12,2024-01-01,,coverage_start,"NCCI Basic Manual Rule 1-F-5. Premium audit coverage matrix of 29 November 2026, row C2...",needs_licensed_confirmation
 ```
 
 ## Changing a row

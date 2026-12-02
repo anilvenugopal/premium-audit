@@ -29,7 +29,8 @@ KNOWN_GAPS = {
  'state_misc_values': 'The domestic per capita amounts are not loaded, because the specification does not state them.',
  'payroll_rules': 'The state exceptions of research item A10 are loaded from the report of 29 November 2026, which rests on a secondary source. A value of conditional means the state treats the pay by a condition the rule cannot test alone, and it goes to an auditor. The minimum values of meals and lodging in Montana, Nevada, New Jersey and Wisconsin, and the holiday and vacation exceptions of Kansas and South Dakota, are not stated in the report.',
  'gl_sales_items': 'The six items come from the pack itself. The full ISO Rule 24 list from research item D1 is not loaded.',
- 'classification_rules': 'The states where interchange of labor applies to all business, and where it applies only to construction, erection or stevedoring, are not loaded.',
+ 'classification_rules': 'The states where interchange of labor applies to all business are not loaded, so every state carries the test value construction_erection_stevedoring. The conditions of Rule 1-D-3 are held as a count of three, and the exceptions to the three-year re-audit limit are not loaded.',
+ 'disease_loadings': 'Two test rows only, so the rule can be tested. The bureau disease loadings by state and class were not found.',
  'cancellation_rules': 'The short-rate tables themselves are not loaded. The rows only name them.',
  'telecommuter_rules': 'None known. The all-states row says more than half of the time, and the Texas order says at least 50 percent of the time. The Texas rows follow the order.',
  'noncompliance': 'South Carolina is loaded as a multiple of payroll, from the release 2 specification. It was not confirmed in a source and the answer key cannot price it. North Carolina is confirmed as a multiple of premium (Circular C-16-29).',
@@ -145,6 +146,8 @@ T = {
    [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value')], 'NCCI Item B-1451 and bureau circulars'),
  'gl_sales_items': ('Items of general liability gross sales, included or deducted', 'one row per item and effective period', ['item', 'effective_date'], True,
    [SA, col('item', 'string', 'The item'), col('include', 'boolean', 'True when the item is part of gross sales, false when it is deducted')], 'ISO Commercial Lines Manual Rule 24, through secondary sources'),
+ 'disease_loadings': ('Disease loadings added to the rate of a class', 'one row per state, class, kind and effective period', ['state', 'class_code', 'kind', 'effective_date'], True,
+   [SA, col('class_code', 'string', 'Class code'), col('kind', 'string', 'specific, supplemental or supplementary'), col('loading', 'decimal', 'The amount added to the class rate, in USD for each 100 of payroll', unit='USD per 100 of payroll')], 'NCCI Basic Manual Rule 3-A-7 and bureau disease loading tables'),
  'classification_rules': ('Rules of classification that vary by state', 'one row per state, rule and effective period', ['state', 'rule_id', 'effective_date'], True,
    [SA, col('rule_id', 'string', 'The rule'), col('value', 'string', 'The value')], 'Basic Manual Rule 1'),
  'classification_correction': ('When a reclassification takes effect', 'one row per state, direction, window and condition', ['state', 'direction', 'window', 'condition', 'effective_date'], True,
@@ -485,6 +488,12 @@ for it, inc in [('Total charged for goods, products, operations and rentals duri
 # classification
 R2('classification_rules', 'NCCI Basic Manual Rule 1-E', state='ALL', rule_id='miscellaneous_employees_take_governing_class', value='true')
 R2('classification_rules', 'NCCI Basic Manual Rule 1-F-5 as published by the North Carolina Rate Bureau', state='NC', rule_id='classification_request_months_after_term', value='12')
+R2('classification_rules', 'NCCI Basic Manual Rule 1-F-5. Premium audit coverage matrix of 29 November 2026, row C25: applications within the term or 12 months after', state='ALL', rule_id='classification_request_months_after_term', value='12')
+R2('classification_rules', 'NCCI Basic Manual Rule 1-F-5. Premium audit coverage matrix of 29 November 2026, row C25: audit or re-audit within three years after the policy ends', state='ALL', rule_id='reaudit_lookback_years', value='3')
+R2('classification_rules', 'Release 2 specification work package 5: a second basic classification is allowed only when all three conditions of Rule 1-D-3 hold', state='ALL', rule_id='second_basic_class_conditions', value='3')
+R2('classification_rules', 'Test value set by the project for case W12. The states where interchange of labor applies to all business were not found, so every state uses the construction, erection and stevedoring scope. Replace it with the state list', design=True, state='ALL', rule_id='interchange_of_labor_scope', value='construction_erection_stevedoring')
+for st_, cc_, k_, v_ in [('ALL', '5551', 'supplemental', '0.02'), ('ALL', '8292', 'specific', '0.05')]:
+    R2('disease_loadings', 'Test value set by the project for the unit tests of the rule DISEASE-LOADING. The disease loadings by class were not found. Replace them with the bureau tables', design=True, state=st_, class_code=cc_, kind=k_, loading=v_)
 CC = lambda **k: R2('classification_correction', 'NCCI Basic Manual Rule 1-F, as published by the North Carolina Rate Bureau. Premium audit primer Section 5', **k)
 CC(state='ALL', direction='lowers_premium', window='any_time', applies_from='inception', note='A correction that lowers premium applies from inception')
 CC(state='ALL', direction='raises_premium', window='first_120_days', applies_from='inception', from_day='0', to_days_before_expiration='', note='Found in the first 120 days of the term')

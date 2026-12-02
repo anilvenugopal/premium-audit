@@ -4,18 +4,19 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 
 | Table | Rows | What a row is | Rules that read it |
 | --- | --- | --- | --- |
-| [audit_clock](audit_clock.md) | 5 | One row per state, condition and effective period | none yet |
+| [audit_clock](audit_clock.md) | 5 | One row per state, condition and effective period | APPEAL-AND-REAUDIT-WINDOWS |
 | [audit_requirements](audit_requirements.md) | 2 | One row per state, requirement and effective period | none yet |
 | [audit_type_rules](audit_type_rules.md) | 3 | One row per state and effective period | none yet |
 | [cancellation_rules](cancellation_rules.md) | 8 | One row per state, reason and effective period | none yet |
 | [carrier_rating_values](carrier_rating_values.md) | 250 | One row per carrier, state, item and effective period | PS-EXPENSE-CONSTANT, PS-GL-MINIMUM, PS-MANUAL, PS-MINIMUM, PS-STOP-GAP |
-| [class_codes](class_codes.md) | 73 | One row per state, class code and effective period | NY-PAYROLL-LIMITATION, OVERTIME-EXCLUSION |
-| [classification_correction](classification_correction.md) | 9 | One row per state, direction, window and condition | none yet |
-| [classification_rules](classification_rules.md) | 2 | One row per state, rule and effective period | none yet |
+| [class_codes](class_codes.md) | 73 | One row per state, class code and effective period | CLASSIFICATION-WORDING, FARM-OPERATIONS, GENERAL-EXCLUSIONS, GENERAL-INCLUSION-EXCLUSION, GOVERNING-CLASS-ASSIGNMENT, MERCANTILE-CLASSIFICATION, NY-PAYROLL-LIMITATION, OVERTIME-EXCLUSION, PRINCIPAL-BUSINESS, STANDARD-EXCEPTION-8748-DRAFTING, UNCLASSIFIED-BUSINESS |
+| [classification_correction](classification_correction.md) | 9 | One row per state, direction, window and condition | CLASSIFICATION-CORRECTION-TIMING |
+| [classification_rules](classification_rules.md) | 6 | One row per state, rule and effective period | APPEAL-AND-REAUDIT-WINDOWS, GOVERNING-CLASS-ASSIGNMENT, INTERCHANGE-OF-LABOR, MULTIPLE-BASIC-CLASSES |
 | [code_crosswalk](code_crosswalk.md) | 9 | One row per pair | none yet |
 | [construction_wage_credit](construction_wage_credit.md) | 49 | One row per state, program, class, band and effective period | none yet |
 | [date_rules](date_rules.md) | 2 | One row per rule and effective period | DATE-CHECK |
 | [deductible_ler](deductible_ler.md) | 1638 | One row per state, deductible, hazard group and effective period | none yet |
+| [disease_loadings](disease_loadings.md) | 2 | One row per state, class, kind and effective period | DISEASE-LOADING |
 | [el_increased_limits](el_increased_limits.md) | 90 | One row per state, limits and effective period | none yet |
 | [expense_allowance](expense_allowance.md) | 14 | One row per state and effective period | EXPENSE-ALLOWANCE |
 | [expense_constant_rules](expense_constant_rules.md) | 6 | One row per rule and effective period | none yet |
@@ -26,7 +27,7 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [gl_loss_costs](gl_loss_costs.md) | 10 | One row per state, class and effective period | PS-GL-CLASS |
 | [gl_sales_items](gl_sales_items.md) | 6 | One row per item and effective period | none yet |
 | [jurisdictions](jurisdictions.md) | 51 | One row per state | PS-TERRORISM |
-| [loss_costs](loss_costs.md) | 154 | One row per state, class code and effective period | PS-MANUAL |
+| [loss_costs](loss_costs.md) | 154 | One row per state, class code and effective period | INTERCHANGE-OF-LABOR, MULTIPLE-BASIC-CLASSES, PS-MANUAL |
 | [noncompliance](noncompliance.md) | 10 | One row per state and effective period | PS-NONCOMPLIANCE |
 | [ny_payroll_limitation](ny_payroll_limitation.md) | 3 | One row per state and effective period | NY-PAYROLL-LIMITATION |
 | [officer_limits](officer_limits.md) | 90 | One row per state, owner type and effective period | F7-EXCL, F7-LIMIT, OFFICER-EDGE-CASES |

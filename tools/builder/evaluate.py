@@ -331,6 +331,7 @@ class Evaluation:
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx)
+        self.run_stage('classification', ctx)
         self.run_stage('exposure_adjustment', ctx)
         if not noncompliant:
             self.run_stage('finding', ctx)
@@ -439,7 +440,7 @@ class GLEvaluation(Evaluation):
         spec = self.spec; ex = spec['expected']; self.engine.trace = []
         aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
         ctx.vars.update(ex=ex, noncompliant=False, dep=self.premium(self.estimates)[1], interim=D(0), date_check=date_check)
-        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('exposure_adjustment', ctx); self.run_stage('finding', ctx)
+        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx)
@@ -950,3 +951,4 @@ def out_check_results(ctx, inputs, params):
 
 # rule modules of release 2 work package 5. Importing a module registers its rules with @rule
 import rules_payroll  # noqa: E402,F401
+import rules_class  # noqa: E402,F401

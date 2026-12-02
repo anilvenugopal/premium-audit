@@ -41,10 +41,19 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 Rules that declare it as a parameter table:
 
+- CLASSIFICATION-WORDING, reading class_code, phraseology, state
+- FARM-OPERATIONS, reading class_code, phraseology, state
+- GENERAL-EXCLUSIONS, reading class_code, phraseology, state
+- GENERAL-INCLUSION-EXCLUSION, reading class_code, phraseology, state
+- GOVERNING-CLASS-ASSIGNMENT, reading class_code, standard_exception, state
+- MERCANTILE-CLASSIFICATION, reading class_code, phraseology, state
 - NY-PAYROLL-LIMITATION, reading class_code, industry_group, state
 - OVERTIME-EXCLUSION, reading class_code, federal_flag, state
+- PRINCIPAL-BUSINESS, reading class_code, standard_exception, state
+- STANDARD-EXCEPTION-8748-DRAFTING, reading class_code, phraseology, state
+- UNCLASSIFIED-BUSINESS, reading class_code, phraseology, state
 
-Code that names it: tools/builder/documents.py, tools/builder/evaluate.py, tools/builder/rules_payroll.py.
+Code that names it: tools/builder/documents.py, tools/builder/evaluate.py, tools/builder/rules_class.py, tools/builder/rules_payroll.py.
 
 ## What it holds now
 

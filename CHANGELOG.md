@@ -243,3 +243,41 @@ Gaps and dataset needs found while building:
 - `class_codes` holds only class 8810 for New York, so every New York construction class goes to review.
 - No amount is loaded for passenger seats or per capita bases.
 - The meals and lodging minimums of Montana, Nevada, New Jersey and Wisconsin, and the holiday and vacation exceptions of Kansas and South Dakota, are not in the report.
+
+### 2026-12-02, work package 5, batch B: rules for which class applies
+
+Cases rebuilt: all 23 (W1 to W23). Result changes: none in final premium, outcome, finding ids, findings or premium steps for any of the 24 expected results, compared with `baseline/release-1/`. No case gives these rules their facts yet, so each rule skips. The results now name rule set `RS-R2-0006`. The slow document and quality checks were not rerun, because no document or label changed.
+
+Fourteen rules, each with a record, a function in `tools/builder/rules_class.py` and unit tests. All 423 tests pass.
+
+| Rule | My reading of it |
+| --- | --- |
+| GOVERNING-CLASS-ASSIGNMENT | Miscellaneous employees take the class with the largest payroll at their location that is not a standard exception. A tie goes to review |
+| INTERCHANGE-OF-LABOR | Split pay by hours only where the state allows it for the business and time records exist. Otherwise all pay goes to the highest rated class worked |
+| STANDARD-EXCEPTION-8748-DRAFTING | Automobile salespersons in 8748 and draftsmen in 8810, when the records support it |
+| GENERAL-INCLUSION-EXCLUSION | Cafeteria, containers, clinic, maintenance and printing stay in the basic class. New construction by own staff is classed separately |
+| GENERAL-EXCLUSIONS | Aviation, alterations, stevedoring, sawmills and day care are classed separately unless the basic class wording includes them |
+| PRINCIPAL-BUSINESS | The basic class with the largest payroll, ignoring standard exceptions |
+| CLASSIFICATION-WORDING | Reads all employees, includes or &, No or Not, NOC, to be separately rated, stories in height and local manager |
+| UNCLASSIFIED-BUSINESS | The candidate class with the highest score, with its wording recorded |
+| MULTIPLE-BASIC-CLASSES | A second basic class needs all three conditions. Otherwise the principal class. Construction without records takes the highest rated class at the job |
+| FARM-OPERATIONS | Divide by records, else by acreage. Migrant and seasonal workers go to review |
+| MERCANTILE-CLASSIFICATION | The merchandise with more than 50 percent of receipts, and wholesale or retail by the larger share |
+| CLASSIFICATION-CORRECTION-TIMING | A lowering correction from inception. A raising one from inception in 120 days, or for misrepresentation or construction, oil and gas, leasing and labor contracting risks. From discovery to the last 90 days, then renewal only. Florida from the endorsement date, California three months |
+| APPEAL-AND-REAUDIT-WINDOWS | A request is accepted until the state months after the term. An audit is completed or revised within the look-back, three years by default |
+| DISEASE-LOADING | Adds the loadings of a class for each 100 of payroll |
+
+Engine and data changes:
+
+- The answer key now runs the `classification` stage before `exposure_adjustment`. Rules of that stage write payroll moves between classes, and also `corrections`, `windows`, `wording` and `loadings` lists that work package 6 will turn into result fields.
+- New table `disease_loadings` with two test rows (`design_decision`). `classification_rules` gains the re-audit look-back (three years), the request window for all states (12 months), the number of conditions for a second basic class (three), and a test value for the scope of interchange of labor (`construction_erection_stevedoring`).
+
+Gaps and dataset needs found while building:
+
+- The three conditions of Rule 1-D-3 are my reading (separate and distinct, not incidental, separate payroll records). They need the licensed text.
+- The states where interchange of labor applies to all business are not loaded.
+- The exceptions to the three-year re-audit limit are not loaded. The caller states whether one applies.
+- The disease loadings by state and class were not found, and `disease_loadings` holds two test rows.
+- The class table holds six or fewer classes in most states. There is no class 8748, and no class table for the farm and mercantile classes. The mercantile rule finds the class by the merchandise and channel in the wording, so it needs those classes loaded.
+- The carrier filing for migrant and seasonal farm workers is not loaded.
+- No payload field holds the facts these rules read, such as the activity of an employee or the three conditions. Work package 6 must add them.
