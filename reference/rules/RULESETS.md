@@ -31,6 +31,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0023 | sha256:38851b4293a0f9a0c2dd426ecd4f150ebb29a85a333759b01a9d839cf5019fa8 | 2026-12-03 | none yet | draft |
 | RS-R2-0024 | sha256:fb35e6099565ab94c69f82133fba85b3d677c60d73f8d65d7c091df31614c437 | 2026-12-03 | none yet | draft |
 | RS-R2-0025 | sha256:a56a282ab169d6d3e1a38e463786528b5491699b88c6dadcafda6c7bbf74494d | 2026-12-03 | none yet | draft |
+| RS-R2-0026 | sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc | 2026-12-03 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -79,3 +80,5 @@ RS-R2-0023 lets the rule MERCANTILE-CLASSIFICATION classify a store with no majo
 RS-R2-0024 puts the schedule credit set at inception in the premium chain, after the experience modification, and lets a case run the rule VEHICLES-UNDER-CONTRACT. Case W15 has a schedule credit of 5 percent and an outside hauler with no coverage shown. W15 final premium 28,429.92 to 27,386.47.
 
 RS-R2-0025 only changes the wording of the rule CLASSIFICATION-CORRECTION-TIMING and of its table, to say that the rule is a possible reading of Rule 1-F, that it is not confirmed for a class error found at a final audit, and that only case W18 applies it. No result changes except the rule set id.
+
+RS-R2-0026 adds class 7380, drivers, to the Missouri class table and loss costs (approximations to confirm against the bureau filing), so a driver's short job in a state that Item 3C lists can be rated. Case W15 is the first to use it. The rule for additions at audit now runs, with its trace, for a state that Item 3C lists and the payroll shows.

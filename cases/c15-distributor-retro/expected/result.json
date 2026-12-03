@@ -268,14 +268,38 @@
       "missing_signals": []
     },
     {
-      "instance_id": "F1-OK-7380",
+      "instance_id": "F1-MO-7380",
       "finding_id": "F1",
       "status": "confirmed",
       "direction": "up",
+      "state": "MO",
+      "class_code": "7380",
+      "exposure_change": 6211.29,
+      "premium_change": 217.54,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "LA",
+        "edition_effective_date": "2025-05-01"
+      },
+      "cited_facts": [],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-OK-7380",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "down",
       "state": "OK",
       "class_code": "7380",
-      "exposure_change": 3521.46,
-      "premium_change": 125.81,
+      "exposure_change": -2689.83,
+      "premium_change": -96.1,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -413,7 +437,7 @@
       "status": "confirmed",
       "direction": "down",
       "exposure_change": -25746.91,
-      "premium_change": -509.3,
+      "premium_change": -535.56,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, overtime premium",
@@ -566,7 +590,7 @@
       "state": "TX",
       "class_code": "8018",
       "exposure_change": -7560.0,
-      "premium_change": -81.53,
+      "premium_change": -85.72,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, pay components",
@@ -635,7 +659,7 @@
       "state": "TX",
       "class_code": "7380",
       "exposure_change": 18400.0,
-      "premium_change": 344.42,
+      "premium_change": 362.22,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "2-H-3 Vehicles under contract",
@@ -698,12 +722,23 @@
       ]
     },
     {
+      "state": "MO",
+      "class_code": "7380",
+      "basis": "payroll",
+      "estimated": 0.0,
+      "audited": 6211.29,
+      "difference": 6211.29,
+      "computed_from": [
+        "workers of named insureds in MO class 7380, check dates 2025-07-01 to 2026-06-30"
+      ]
+    },
+    {
       "state": "OK",
       "class_code": "7380",
       "basis": "payroll",
       "estimated": 100000.0,
-      "audited": 103521.46,
-      "difference": 3521.46,
+      "audited": 97310.17,
+      "difference": -2689.83,
       "computed_from": [
         "workers of named insureds in OK class 7380, check dates 2025-07-01 to 2026-06-30"
       ]
@@ -750,7 +785,7 @@
         "step": "manual_premium",
         "state": "LA",
         "input": 1653093.8,
-        "output": 31947.28,
+        "output": 31942.31,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -762,9 +797,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "LA",
-        "input": 31947.28,
+        "input": 31942.31,
         "factor": 0.88,
-        "output": 28113.61,
+        "output": 28109.23,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -774,25 +809,11 @@
       },
       {
         "order": 3,
-        "step": "schedule_rating",
-        "state": "LA",
-        "input": 28113.61,
-        "factor": -5.0,
-        "output": 26707.93,
-        "rule": {
-          "source": "Reference pack 2026.11.2",
-          "rule": "Schedule rating",
-          "state": "LA",
-          "edition_effective_date": "2025-05-01"
-        }
-      },
-      {
-        "order": 4,
         "step": "increased_limits",
         "state": "LA",
-        "input": 31947.28,
+        "input": 31942.31,
         "factor": 0.008,
-        "output": 26963.51,
+        "output": 28364.77,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Employers liability increased limits",
@@ -801,17 +822,17 @@
         }
       },
       {
-        "order": 5,
+        "order": 4,
         "step": "standard_premium",
         "state": "LA",
-        "output": 26963.51
+        "output": 28364.77
       },
       {
-        "order": 6,
+        "order": 5,
         "step": "expense_constant",
         "state": "OK",
-        "input": 26963.51,
-        "output": 27138.51,
+        "input": 28364.77,
+        "output": 28539.77,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -820,11 +841,11 @@
         }
       },
       {
-        "order": 7,
+        "order": 6,
         "step": "terrorism",
         "state": "LA",
-        "input": 27138.51,
-        "output": 27386.47,
+        "input": 28539.77,
+        "output": 28787.73,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -833,11 +854,11 @@
         }
       },
       {
-        "order": 8,
+        "order": 7,
         "step": "minimum_premium",
         "state": "LA",
-        "input": 27386.47,
-        "output": 27386.47,
+        "input": 28787.73,
+        "output": 28787.73,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -846,48 +867,48 @@
         }
       }
     ],
-    "standard_premium": 26963.51,
-    "final_premium": 27386.47,
-    "deposit": 25387.93,
+    "standard_premium": 28364.77,
+    "final_premium": 28787.73,
+    "deposit": 26690.46,
     "interim_billed": 0.0,
-    "adjustment": 1998.54,
+    "adjustment": 2097.27,
     "reconciliation": {
-      "estimated_premium": 25387.93,
+      "estimated_premium": 26690.46,
       "steps": [
         {
           "order": 1,
           "kind": "finding",
           "ref": "F8-OT",
           "description": "Payroll rule, overtime premium",
-          "amount": -509.3,
-          "running_total": 24878.63
+          "amount": -535.55,
+          "running_total": 26154.91
         },
         {
           "order": 2,
           "kind": "finding",
           "ref": "F8-GROUP_INSURANCE",
           "description": "Payroll rule, pay components",
-          "amount": -81.53,
-          "running_total": 24797.1
+          "amount": -85.72,
+          "running_total": 26069.19
         },
         {
           "order": 3,
           "kind": "finding",
           "ref": "F5-V1",
           "description": "2-H-3 Vehicles under contract",
-          "amount": 344.42,
-          "running_total": 25141.52
+          "amount": 362.23,
+          "running_total": 26431.42
         },
         {
           "order": 4,
           "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 2244.95,
-          "running_total": 27386.47
+          "amount": 2356.31,
+          "running_total": 28787.73
         }
       ],
-      "final_premium": 27386.47,
+      "final_premium": 28787.73,
       "residual": 0.0
     }
   },
@@ -898,6 +919,11 @@
         "state": "LA",
         "bureau": "NCCI",
         "edition_effective_date": "2025-05-01"
+      },
+      {
+        "state": "MO",
+        "bureau": "NCCI",
+        "edition_effective_date": "2025-01-01"
       },
       {
         "state": "OK",
@@ -1054,8 +1080,15 @@
         ]
       },
       {
+        "state": "MO",
+        "amount": 6211.29,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      },
+      {
         "state": "OK",
-        "amount": 360607.38,
+        "amount": 354396.09,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -1072,6 +1105,10 @@
       {
         "state": "LA",
         "class_code": "8018"
+      },
+      {
+        "state": "MO",
+        "class_code": "7380"
       },
       {
         "state": "OK",
@@ -1118,7 +1155,7 @@
       "kind": "duplicated",
       "documents": [
         "D011",
-        "D025"
+        "D026"
       ],
       "fields": [
         "sources.payroll"
@@ -1292,6 +1329,10 @@
         ]
       },
       {
+        "instance_id": "F1-MO-7380",
+        "fields": []
+      },
+      {
         "instance_id": "F1-OK-7380",
         "fields": [
           {
@@ -1415,10 +1456,16 @@
       "amount": 305999.98
     },
     {
+      "state": "MO",
+      "class_code": "7380",
+      "basis": "payroll",
+      "amount": 6211.29
+    },
+    {
       "state": "OK",
       "class_code": "7380",
       "basis": "payroll",
-      "amount": 103521.46
+      "amount": 97310.17
     },
     {
       "state": "OK",
@@ -1481,7 +1528,7 @@
             "D016",
             "D017",
             "D018",
-            "D025"
+            "D026"
           ]
         }
       ],
@@ -1629,7 +1676,7 @@
             "D016",
             "D017",
             "D018",
-            "D025"
+            "D026"
           ]
         }
       ],
@@ -1811,6 +1858,30 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "ADD-CLASS-OR-STATE-AT-AUDIT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.states_3c",
+          "values": 2,
+          "from": "2025-07-01",
+          "to": "2026-06-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "additions": 1,
+        "allowed": 1,
+        "held": 0
+      },
+      "explanation": "Additions at audit: 1 allowed, 0 held"
+    },
+    {
       "rule_id": "PAYROLL-COMPONENT-TREATMENT",
       "version": "1.0",
       "inputs": [
@@ -1904,7 +1975,7 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "findings": 7,
+        "findings": 8,
         "floor": "1.00"
       },
       "explanation": "F1: 1.00 floor applied to exposure by state and class"
@@ -2188,7 +2259,7 @@
             "D016",
             "D017",
             "D018",
-            "D025"
+            "D026"
           ]
         }
       ],
@@ -2287,6 +2358,14 @@
         {
           "table": "loss_costs",
           "key": {
+            "state": "MO",
+            "class_code": "7380",
+            "effective_from": "2025-01-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
             "state": "OK",
             "class_code": "7380",
             "effective_from": "2025-01-01"
@@ -2347,10 +2426,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "31947.28",
+        "manual": "31942.31",
         "payroll": "1653093.80"
       },
-      "explanation": "Manual premium of 31947.28 on 1653093.80 of payroll"
+      "explanation": "Manual premium of 31942.31 on 1653093.80 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -2374,37 +2453,6 @@
         "factor": "0.88"
       },
       "explanation": "Experience modification 0.88 applied"
-    },
-    {
-      "rule_id": "SCHEDULE-RATING-AT-AUDIT",
-      "version": "1.0",
-      "inputs": [
-        {
-          "path": "policy.schedule_rating",
-          "values": 0,
-          "documents": []
-        }
-      ],
-      "parameters": [
-        {
-          "table": "premium_algorithm",
-          "key": {
-            "state": "LA",
-            "step_order": "3",
-            "effective_from": "2024-01-01"
-          }
-        }
-      ],
-      "selected_by": {
-        "date": "2025-07-01",
-        "basis": "policy_effective_date"
-      },
-      "output": {
-        "charges": 1,
-        "schedule": "-1405.68",
-        "percent": "-5"
-      },
-      "explanation": "Schedule rating: -1405.68 at -5 percent"
     },
     {
       "rule_id": "INCREASED-LIMITS-CHARGE",
@@ -2434,10 +2482,10 @@
       },
       "output": {
         "charges": 1,
-        "charge": "255.58",
+        "charge": "255.54",
         "limits": "500000/500000/500000"
       },
-      "explanation": "Increased limits 500000/500000/500000: 255.58"
+      "explanation": "Increased limits 500000/500000/500000: 255.54"
     },
     {
       "rule_id": "PS-STANDARD",
@@ -2458,9 +2506,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "26963.51"
+        "standard": "28364.77"
       },
-      "explanation": "Standard premium 26963.51"
+      "explanation": "Standard premium 28364.77"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2634,6 +2682,12 @@
         {
           "table": "jurisdictions",
           "key": {
+            "state": "MO"
+          }
+        },
+        {
+          "table": "jurisdictions",
+          "key": {
             "state": "OK"
           }
         },
@@ -2646,8 +2700,24 @@
         {
           "table": "state_misc_values",
           "key": {
+            "state": "MO",
+            "item": "catastrophe_advisory_loss_cost",
+            "effective_from": "2025-01-01"
+          }
+        },
+        {
+          "table": "state_misc_values",
+          "key": {
             "state": "OK",
             "item": "catastrophe_advisory_loss_cost",
+            "effective_from": "2025-01-01"
+          }
+        },
+        {
+          "table": "state_misc_values",
+          "key": {
+            "state": "MO",
+            "item": "terrorism_advisory_loss_cost",
             "effective_from": "2025-01-01"
           }
         },
@@ -2743,9 +2813,9 @@
       "output": {
         "steps": 1,
         "minimum": "1129.00",
-        "final": "27386.47"
+        "final": "28787.73"
       },
-      "explanation": "Minimum premium test gave final premium 27386.47"
+      "explanation": "Minimum premium test gave final premium 28787.73"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2818,10 +2888,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "1998.54",
+        "due": "2097.27",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 1998.54 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 2097.27 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2895,9 +2965,9 @@
       },
       "output": {
         "level": "first",
-        "records": 7
+        "records": 8
       },
-      "explanation": "Statistical report first: 7 records"
+      "explanation": "Statistical report first: 8 records"
     },
     {
       "rule_id": "OUT-NONCOMPLIANT",
@@ -2941,8 +3011,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0025",
-    "content_hash": "sha256:a56a282ab169d6d3e1a38e463786528b5491699b88c6dadcafda6c7bbf74494d"
+    "id": "RS-R2-0026",
+    "content_hash": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc"
   },
   "date_check": {
     "audit_period": {
@@ -2988,11 +3058,18 @@
         "premium": 520.2
       },
       {
+        "state": "MO",
+        "class_code": "7380",
+        "exposure": 6211.29,
+        "rate": 3.98,
+        "premium": 247.21
+      },
+      {
         "state": "OK",
         "class_code": "7380",
-        "exposure": 103521.46,
+        "exposure": 97310.17,
         "rate": 4.06,
-        "premium": 4202.97
+        "premium": 3950.79
       },
       {
         "state": "OK",

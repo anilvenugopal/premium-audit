@@ -501,6 +501,9 @@ class Evaluation:
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
         ops = self.insured_subcontractor_operations() if spec.get('multiple_basic_classes') else []
         if ops: self.engine.run('MULTIPLE-BASIC-CLASSES', ctx, operations=ops)
+        # A state outside Item 3A with payroll that Item 3C lists is added at audit by the rule, which runs here with its trace.
+        listed = sorted({s_ for s_, _ in aud if s_ not in spec['policy']['states_3a'] and self.covered_state(s_)})
+        if listed: self.engine.run('ADD-CLASS-OR-STATE-AT-AUDIT', ctx, additions=[{'kind': 'state', 'state': s_, 'in_item_3c': True} for s_ in listed])
         cw = spec.get('classification_wording')
         if cw: self.engine.run('CLASSIFICATION-WORDING', ctx, assignments=[{'state': cw['state'], **a} for a in cw['assignments']])
         if spec.get('mercantile'): self.engine.run('MERCANTILE-CLASSIFICATION', ctx, mercantile={'state': spec['mercantile']['state'], 'receipts': [{'merchandise_type': r['merchandise_type'], 'wholesale': r['wholesale'], 'amount': D(str(r['amount']))} for r in spec['mercantile']['receipts']]})

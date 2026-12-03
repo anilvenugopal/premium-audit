@@ -15,8 +15,10 @@
    "OK"
   ],
   "states_3c": {
-   "rule": "none",
-   "states": []
+   "rule": "listed",
+   "states": [
+    "MO"
+   ]
   },
   "rating_plan": "retrospective",
   "experience_mod": "0.88",
@@ -74,9 +76,6 @@
    "each_accident": 500000,
    "policy_limit": 500000,
    "each_employee": 500000
-  },
-  "schedule_rating": {
-   "inception_percent": -5
   }
  },
  "entities": [
@@ -621,7 +620,11 @@
     "audited": "7380"
    },
    "field": true,
-   "ssn": "966-46-2084"
+   "ssn": "966-46-2084",
+   "state_shares": {
+    "OK": 0.94,
+    "MO": 0.06
+   }
   },
   {
    "id": "OK08",
@@ -644,7 +647,11 @@
     "audited": "7380"
    },
    "field": true,
-   "ssn": "911-43-5234"
+   "ssn": "911-43-5234",
+   "state_shares": {
+    "OK": 0.94,
+    "MO": 0.06
+   }
   },
   {
    "id": "LA01",
@@ -1022,6 +1029,7 @@
     "Attached is the audit package for July 2025 to June 2026: 941s, state wage reports for Louisiana, Texas and Oklahoma, the payroll register and our payroll report.",
     "Our Texarkana warehouse added a second shift last fall.",
     "We also hire an outside hauler, {{ORG-0091:legal_name}}, for the Texarkana deliveries. Its monthly summary is attached. We do not have its payroll or a certificate of insurance.",
+    "Two Ardmore drivers also spent three weeks in September on a delivery job in Joplin, Missouri. Their hours are on the attached log. Our policy lists Missouri in Item 3C.",
     "{{PER-0053:legal_name}}",
     "Payroll Manager"
    ]
@@ -1301,10 +1309,10 @@
      "TX",
      "OK"
     ],
-    "states_3c": "None",
+    "states_3c": "MO",
     "el_limits": "$500,000 each accident / $500,000 policy limit / $500,000 each employee",
     "rows": [],
-    "deposit": "25,387.93",
+    "deposit": "26,690.46",
     "forms": [
      [
       "WC 00 00 00 C",
@@ -1558,6 +1566,59 @@
     "font": 8.5,
     "row_h": 15
    }
+  },
+  {
+   "key": "mo",
+   "type": "table_document",
+   "file": "Out of state deliveries Joplin Missouri.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0068:legal_name}}",
+     "Out of state deliveries, Joplin Missouri job",
+     "Ardmore drivers on a three week delivery job for a customer in Joplin, Missouri. Hours for the policy year"
+    ],
+    "cols": [
+     "Driver",
+     "Dates in Missouri",
+     ">Hours in Missouri",
+     ">Hours in Oklahoma",
+     ">Share in Missouri"
+    ],
+    "rows": [
+     [
+      "Derrick Garza",
+      "09/08/2025 to 09/26/2025",
+      "120",
+      "1,880",
+      "6.0%"
+     ],
+     [
+      "Amber Nguyen",
+      "09/08/2025 to 09/26/2025",
+      "120",
+      "1,880",
+      "6.0%"
+     ],
+     [
+      "**Total",
+      "",
+      "240",
+      "3,760",
+      "6.0%"
+     ]
+    ],
+    "widths": [
+     120,
+     150,
+     90,
+     90,
+     80
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -1600,7 +1661,7 @@
  "expected": {
   "reason_code": "audited_standard_premium_to_retrospective_plan"
  },
- "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\nThe policy carries employers liability limits of 500,000 for each accident, each employee and the policy. The carrier charges a percentage of the manual premium for them, and not less than a minimum. The policy carries a schedule rating credit of 5 percent, set at inception. The audit keeps it, because the carrier filing does not let it change at audit. The insured also pays an outside hauler, {{ORG-0091:legal_name}}, 48,000.00 for the year and 7,200.00 of fuel and maintenance. The hauler sent no certificate of insurance and the insured has no payroll records for it. The employer pays group term life cover for its employees. For six Texas warehouse employees the cover is above the tax free amount, so the register shows the value of it as imputed income on the check of 12 December 2025.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class, F8 for the group insurance removed from payroll, and F5 for the hauler, whose drivers' payroll the audit estimates as one third of the contract price and the fuel and maintenance. The increased limits charge is added to the standard premium. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\nThe policy carries employers liability limits of 500,000 for each accident, each employee and the policy. The carrier charges a percentage of the manual premium for them, and not less than a minimum. Item 3C lists Missouri, where two Ardmore drivers spent three weeks on a delivery job in September 2025. The audit counts 6 percent of their pay in Missouri at the Missouri rate, and the rule for additions at audit allows the state because Item 3C lists it. The insured also pays an outside hauler, {{ORG-0091:legal_name}}, 48,000.00 for the year and 7,200.00 of fuel and maintenance. The hauler sent no certificate of insurance and the insured has no payroll records for it. The employer pays group term life cover for its employees. For six Texas warehouse employees the cover is above the tax free amount, so the register shows the value of it as imputed income on the check of 12 December 2025.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class, F8 for the group insurance removed from payroll, and F5 for the hauler, whose drivers' payroll the audit estimates as one third of the contract price and the fuel and maintenance. The increased limits charge is added to the standard premium. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "sos-la",
  "operations_evidence": [
   [
@@ -1622,7 +1683,7 @@
  ],
  "guide": {
   "summary": "A building products distributor with warehouses in Louisiana, Texas and Oklahoma, on a retrospective rating plan. The audit splits payroll by state and class, applies no premium discount because the plan replaces it, and passes the audited standard premium to the plan.",
-  "scenario": "Gulf Plains Distribution, Inc. runs three warehouses, rated in 8018, with company delivery drivers based at each in 7380 and an office in Shreveport in 8810. Its policy with Prairie Shield ran from 1 July 2025 to 1 July 2026, with Louisiana, Texas and Oklahoma in Item 3A, on a one-year retrospective rating plan.\n\n| Location | State | Warehouse staff | Drivers | Office |\n| --- | --- | --- | --- | --- |\n| Shreveport | Louisiana | 6 | 2 | 3 |\n| Texarkana | Texas | 11, two shifts from October 2025 | 3 | |\n| Ardmore | Oklahoma | 6 | 2 | |\n\nThe state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects. The insured also pays an outside hauler, Cypress Bend Hauling, 48,000.00 for the year plus 7,200.00 of fuel and maintenance, and has no certificate of insurance or payroll records for it. The rule for vehicles under contract adds one third of the price and the fuel and maintenance, 18,400.00, to Texas driver payroll (class 7380) in finding F5. The policy also carries a schedule credit of 5 percent set at inception, which the audit keeps.\n\nUnder a retrospective plan, the final premium depends on the insured's own losses, calculated after the rating period. The audit's part is to fix the audited standard premium, with no premium discount, which the plan replaces. The plan then computes the retrospective premium later.",
+  "scenario": "Gulf Plains Distribution, Inc. runs three warehouses, rated in 8018, with company delivery drivers based at each in 7380 and an office in Shreveport in 8810. Its policy with Prairie Shield ran from 1 July 2025 to 1 July 2026, with Louisiana, Texas and Oklahoma in Item 3A, on a one-year retrospective rating plan.\n\n| Location | State | Warehouse staff | Drivers | Office |\n| --- | --- | --- | --- | --- |\n| Shreveport | Louisiana | 6 | 2 | 3 |\n| Texarkana | Texas | 11, two shifts from October 2025 | 3 | |\n| Ardmore | Oklahoma | 6 | 2 | |\n\nThe state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects. The insured also pays an outside hauler, Cypress Bend Hauling, 48,000.00 for the year plus 7,200.00 of fuel and maintenance, and has no certificate of insurance or payroll records for it. The rule for vehicles under contract adds one third of the price and the fuel and maintenance, 18,400.00, to Texas driver payroll (class 7380) in finding F5. Two Ardmore drivers also spent three weeks on a delivery job in Joplin, Missouri, which Item 3C of the policy lists. The audit counts their Missouri pay (6 percent of their pay) in Missouri at the Missouri rate, and the rule for additions at audit allows the state because Item 3C lists it.\n\nUnder a retrospective plan, the final premium depends on the insured's own losses, calculated after the rating period. The audit's part is to fix the audited standard premium, with no premium discount, which the plan replaces. The plan then computes the retrospective premium later.",
   "files": {
    "cover": "The payroll manager's email with the audit package",
    "reg": "The payroll register for the policy year. Planted: one quarter total 1,800.00 low",
@@ -1631,7 +1692,8 @@
    "pip": "The policy information page: three states and the retrospective endorsement",
    "sos-la": "The Louisiana annual report, naming Paul Doucet as president",
    "locs": "The location list: each warehouse's address, state, staff and drivers",
-   "haul": "The monthly summary of the outside hauler's trucks for the Texarkana deliveries. No certificate of insurance"
+   "haul": "The monthly summary of the outside hauler's trucks for the Texarkana deliveries. No certificate of insurance",
+   "mo": "The hours of two Ardmore drivers on a three week delivery job in Joplin, Missouri"
   },
   "provenance_examples": [
    "Two values show W15's evidence and pricing.",

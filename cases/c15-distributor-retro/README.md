@@ -8,9 +8,9 @@ A building products distributor with warehouses in Louisiana, Texas and Oklahoma
 | Policy | WC-LA-8810452, 2025-07-01 to 2026-07-01, states LA, TX, OK |
 | Carrier and agent | Prairie Shield Casualty Company, through Ark-La-Tex Commercial Insurance |
 | Outcome | Complete, additional premium |
-| Final premium | 27,386.47, against a deposit of 25,387.93 |
-| Adjustment | 1,998.54 |
-| Files received | 13 files holding 25 documents |
+| Final premium | 28,787.73, against a deposit of 26,690.46 |
+| Adjustment | 2,097.27 |
+| Files received | 14 files holding 26 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -23,7 +23,7 @@ Gulf Plains Distribution, Inc. runs three warehouses, rated in 8018, with compan
 | Texarkana | Texas | 11, two shifts from October 2025 | 3 | |
 | Ardmore | Oklahoma | 6 | 2 | |
 
-The state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects. The insured also pays an outside hauler, Cypress Bend Hauling, 48,000.00 for the year plus 7,200.00 of fuel and maintenance, and has no certificate of insurance or payroll records for it. The rule for vehicles under contract adds one third of the price and the fuel and maintenance, 18,400.00, to Texas driver payroll (class 7380) in finding F5. The policy also carries a schedule credit of 5 percent set at inception, which the audit keeps.
+The state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects. The insured also pays an outside hauler, Cypress Bend Hauling, 48,000.00 for the year plus 7,200.00 of fuel and maintenance, and has no certificate of insurance or payroll records for it. The rule for vehicles under contract adds one third of the price and the fuel and maintenance, 18,400.00, to Texas driver payroll (class 7380) in finding F5. Two Ardmore drivers also spent three weeks on a delivery job in Joplin, Missouri, which Item 3C of the policy lists. The audit counts their Missouri pay (6 percent of their pay) in Missouri at the Missouri rate, and the rule for additions at audit allows the state because Item 3C lists it.
 
 Under a retrospective plan, the final premium depends on the insured's own losses, calculated after the rating period. The audit's part is to fix the audited standard premium, with no premium discount, which the plan replaces. The plan then computes the retrospective premium later.
 
@@ -93,7 +93,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D022 | [LA SOS annual report Gulf Plains 2025.pdf](documents/LA%20SOS%20annual%20report%20Gulf%20Plains%202025.pdf) | State annual registration | PDF, 1 page | The Louisiana annual report, naming Paul Doucet as president |
 | D023 | [Gulf Plains locations and staff.xlsx](documents/Gulf%20Plains%20locations%20and%20staff.xlsx) | Job list | XLSX | The location list: each warehouse's address, state, staff and drivers |
 | D024 | [Contract hauling summary Cypress Bend.pdf](documents/Contract%20hauling%20summary%20Cypress%20Bend.pdf) | Other | PDF, 1 page | The monthly summary of the outside hauler's trucks for the Texarkana deliveries. No certificate of insurance |
-| D025 | [TWC C-3 Q4 2025 copy.pdf](documents/TWC%20C-3%20Q4%202025%20copy.pdf) | State wage report | faxed PDF, 1 page |  |
+| D025 | [Out of state deliveries Joplin Missouri.pdf](documents/Out%20of%20state%20deliveries%20Joplin%20Missouri.pdf) | Other | PDF, 1 page | The hours of two Ardmore drivers on a three week delivery job in Joplin, Missouri |
+| D026 | [TWC C-3 Q4 2025 copy.pdf](documents/TWC%20C-3%20Q4%202025%20copy.pdf) | State wage report | faxed PDF, 1 page |  |
 
 ## The planted data quality issues
 
@@ -101,7 +102,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- | --- |
 | DQ2 | 18 | quality | The first quarter 2026 total in the register is 1,800.00 lower than its check date totals | D018 | corrected value, affects premium |
 | DQ1 | 13 | conflicting | The payroll report puts the Ardmore warehouse in Texas and all drivers in Louisiana. The state wage reports place each worker in the state where they work | D020 | used independent source, affects premium |
-| DQ3 | 16 | duplicated | The fourth quarter Texas wage report arrived twice, once by fax | D011, D025 | counted once |
+| DQ3 | 16 | duplicated | The fourth quarter Texas wage report arrived twice, once by fax | D011, D026 | counted once |
 
 ## The expected findings
 
@@ -110,26 +111,26 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F1 Exposure differs from estimate | F1-LA-7380 | confirmed | -3,193.20 | -134.04 |
 | F1 Exposure differs from estimate | F1-LA-8018 | confirmed | 11,342.98 | 272.50 |
 | F1 Exposure differs from estimate | F1-LA-8810 | confirmed | -14,000.02 | -20.94 |
-| F1 Exposure differs from estimate | F1-OK-7380 | confirmed | 3,521.46 | 125.81 |
+| F1 Exposure differs from estimate | F1-MO-7380 | confirmed | 6,211.29 | 217.54 |
+| F1 Exposure differs from estimate | F1-OK-7380 | confirmed | -2,689.83 | -96.10 |
 | F1 Exposure differs from estimate | F1-OK-8018 | confirmed | 17,085.92 | 348.83 |
 | F1 Exposure differs from estimate | F1-TX-7380 | confirmed | 19,183.66 | 371.40 |
 | F1 Exposure differs from estimate | F1-TX-8018 | confirmed | 99,153.00 | 1,099.41 |
-| F8 Pay component error | F8-OT | confirmed | -25,746.91 | -509.30 |
-| F8 Pay component error | F8-GROUP_INSURANCE | confirmed | -7,560.00 | -81.53 |
-| F5 Uninsured subcontractor | F5-V1 | confirmed | 18,400.00 | 344.42 |
+| F8 Pay component error | F8-OT | confirmed | -25,746.91 | -535.56 |
+| F8 Pay component error | F8-GROUP_INSURANCE | confirmed | -7,560.00 | -85.72 |
+| F5 Uninsured subcontractor | F5-V1 | confirmed | 18,400.00 | 362.22 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | LA |  |  | 31,947.28 |
-| experience mod | LA |  | 0.88 | 28,113.61 |
-| schedule rating | LA |  | -5.0 | 26,707.93 |
-| increased limits | LA |  | 0.008 | 26,963.51 |
-| standard premium | LA |  |  | 26,963.51 |
-| expense constant | OK |  |  | 27,138.51 |
-| terrorism | LA |  |  | 27,386.47 |
-| minimum premium | LA |  |  | 27,386.47 |
+| manual premium | LA |  |  | 31,942.31 |
+| experience mod | LA |  | 0.88 | 28,109.23 |
+| increased limits | LA |  | 0.008 | 28,364.77 |
+| standard premium | LA |  |  | 28,364.77 |
+| expense constant | OK |  |  | 28,539.77 |
+| terrorism | LA |  |  | 28,787.73 |
+| minimum premium | LA |  |  | 28,787.73 |
 
 ## How the extracted data is traced
 
@@ -138,8 +139,8 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 352 |
-| Derived, with formula and every input verified | 598 |
-| Carrier system record | 101 |
+| Derived, with formula and every input verified | 599 |
+| Carrier system record | 102 |
 | Date printed where its validity says, and matching | 150 |
 | Unverified | 0 |
 
@@ -245,7 +246,7 @@ The first premium steps, by state, without a premium discount step:
 
 ## The quality check
 
-tools/quality_check.py checked 13 files and 6709 labelled values.
+tools/quality_check.py checked 14 files and 6734 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |

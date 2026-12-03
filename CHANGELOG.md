@@ -982,3 +982,31 @@ Decision of the project owner: the correction timing rule stays in W18 only, and
 - that other cases that raise premium by reclassifying workers at audit (for example W2 and W10) are rated from the start of the policy, and would change, with lower premiums, if the licensed text confirms the reading.
 
 The same statement is in the explanation of the rule record and in the notes of the reference table `classification_correction`.
+
+### 2026-12-03, work package 6, case W15 (schedule credit removed, short job in Missouri under Item 3C)
+
+Cases rebuilt: all 23. W15 changes in its payload, result, documents, labels and guide. The other 22 cases are unchanged apart from `trace` and `ruleset` (RS-R2-0026). Tests: 694. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W15 report no errors.
+
+Two decisions of the project owner.
+
+**The schedule credit is removed from W15.** A retrospective rating plan normally replaces schedule rating, so the 5 percent credit did not suit W15. No case now carries a schedule credit, so SCHEDULE-RATING-AT-AUDIT and its place in the premium chain are covered by unit tests only. The credit could be moved to a guaranteed cost case later.
+
+**W15 has a short job in Missouri, which Item 3C lists.** Two Ardmore drivers (OK07 and OK08) spent three weeks in September 2025 on a delivery job in Joplin, Missouri. A new document, the out of state delivery log, shows 120 hours in Missouri and 1,880 in Oklahoma for each, a Missouri share of 6 percent. The cover email mentions it. Item 3C of the information page and the policy record now list Missouri. The audit counts 6 percent of their pay (6,211.29) in Missouri at the Missouri rate, and the rule ADD-CLASS-OR-STATE-AT-AUDIT allows the state because Item 3C lists it. The rule now runs, with its trace, for any state that Item 3C lists and the payroll shows. Until now it ran only for states that were not listed, as in W6 (Tennessee, held).
+
+| | Before (this morning's commit) | After |
+| --- | --- | --- |
+| Final premium | 27,386.47 | 28,787.73 |
+| Deposit | 25,387.93 | 26,690.46 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| Schedule credit step | -1,405.68 | none |
+| F1-MO-7380 | none | +217.54 |
+| F1-OK-7380 | +125.81 | -96.10 |
+| F5-V1 | +344.42 | +362.22 |
+| F8-OT | -509.30 | -535.56 |
+| F8-GROUP_INSURANCE | -81.53 | -85.72 |
+
+- Without the two changes of work package 6 on this case (the hauler and the schedule credit), the premium was 28,429.92. The schedule credit is gone, the hauler's payroll stays, and Missouri adds a small amount.
+- Class 7380, drivers, is added to the Missouri class table and loss costs, with approximate values (2.80 and 2.716 per 100, loss costs near published levels). This is a dataset need: replace them with the bureau filing.
+- The expense constant is not changed by Missouri. The constant counts the states in Item 3A at inception only.
+- The wage reports are unchanged. Wages are reported to the state where the work is localized, which is Oklahoma, so a short job elsewhere does not create a Missouri wage report.
+- Both the schedule credit and the Texas short job from the first plan are settled: the credit is removed, and the short job is planted in Missouri instead of Texas, because Texas is already in Item 3A.
