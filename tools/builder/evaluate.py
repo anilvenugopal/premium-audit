@@ -89,7 +89,7 @@ class Evaluation:
     # ---------------- exposure
     def exposure(self):
         """Returns audited exposure by (state, class), held exposure by entity, and the working figures behind each finding."""
-        aud, held, work = {}, {}, {'ot_premium': D(0), 'officer_cap': [], 'reclass_periods': [], 'components': [], 'component_adjust': []}
+        aud, held, work = {}, {}, {'ot_premium': D(0), 'officer_cap': [], 'reclass_periods': [], 'components': [], 'component_adjust': [], 'overtime_items': []}
         self.resolve_governing(work)
         for p in self.truth.people:
             all_rows = self.truth.rows_for(person=p['id'], policy_only=True)
@@ -177,8 +177,14 @@ class Evaluation:
         for r in rows:
             if not r.get('component') or not rated: continue
             item = {'component': r['component'], 'detail': r.get('detail') or None, 'state': p['state'], 'class_code': cls if isinstance(cls, str) else sorted(shares(cls))[0], 'amount': m(r['bonus']), 'person': p['id']}
-            work['components'].append(item); one = Ctx(self, {}, {}, {})
-            with self.engine.quiet(): self.engine.run('PAYROLL-COMPONENT-TREATMENT', one, components=[item])
+            one = Ctx(self, {}, {}, {})
+            if r['component'] == 'double_time':      # overtime at twice the rate: the rule removes one half
+                ot = {'state': item['state'], 'class_code': item['class_code'], 'total': D(0), 'double_time_pay': item['amount'], 'record_basis': 'combined_total', 'rate_increase': True}
+                work['overtime_items'].append(ot)
+                with self.engine.quiet(): self.engine.run('OVERTIME-EXCLUSION', one, overtime=[ot])
+            else:
+                work['components'].append(item)
+                with self.engine.quiet(): self.engine.run('PAYROLL-COMPONENT-TREATMENT', one, components=[item])
             change = sum((a['amount'] for a in one.acc['adjustments']), D(0))
             if not change: continue
             by_class = {}
@@ -402,7 +408,7 @@ class Evaluation:
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx, verifications=self.federal_forms() or None)
         self.run_stage('classification', ctx, locations=work.get('governing') or None)
-        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None)
+        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)

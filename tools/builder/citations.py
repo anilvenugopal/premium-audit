@@ -68,6 +68,10 @@ def add_citations(result, payload):
                 for wid, w in workers.items():
                     out += [cite(c['amount'], f"workers[{wid}].pay_components[{i}].amount") for i, c in enumerate(w.get('pay_components', [])) if c['component'] == 'tips'][:1]
                     if len(out) >= 3: break
+            elif iid == 'F8-DOUBLE_TIME':
+                for wid, w in workers.items():
+                    out += [cite(o['double_time_pay'], f'workers[{wid}].overtime[{i}].double_time_pay') for i, o in enumerate(w.get('overtime', [])) if o.get('double_time_pay')][:2]
+                    if len(out) >= 4: break
             elif iid != 'F8-OT':
                 comp = iid.split('-')[1].lower()
                 for wid, w in workers.items():

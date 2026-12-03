@@ -275,6 +275,13 @@ def build_payload(case, figs):
                     else: entries.append((comp, amt, gross_c + reg_c + ot_c, f'Gross pay less regular and overtime pay, since the record prints no {col.replace("_", " ")} column'))
                 for cname in sorted({r['component'] for r in xr if r.get('component')}):
                     rc = [r for r in xr if r.get('component') == cname]; det = next((r['detail'] for r in rc if r.get('detail')), None)
+                    if cname == 'double_time':      # overtime paid at twice the rate, printed on its own line: half is straight pay and half is the premium
+                        dtp = m(sum((r['bonus'] for r in rc), D(0))); dcs = cells(k, q, p['id'], rc, 'bonus'); half = m(dtp / 2)
+                        entries += [('overtime_straight', half, dcs, 'One half of the double time pay printed for the worker'), ('overtime_premium', half, dcs, 'One half of the double time pay printed for the worker')]
+                        ots.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'overtime_total': cited(float(dtp), dcs), 'premium_portion': derived(float(half), 'One half of the double time pay printed for the worker', dcs),
+                                    'shown_separately': derived(True, 'The record prints the double time pay on its own line', dcs), 'double_time_pay': cited(float(dtp), dcs),
+                                    'record_basis': derived('combined_total', 'The record prints the total paid, and not the premium part', dcs), 'rate_increase': derived(True, 'Double time is paid at twice the regular rate', dcs)})
+                        continue
                     entries.append((cname, m(sum((r['bonus'] for r in rc), D(0))), cells(k, q, p['id'], rc, 'bonus'), None, det, cells(k, q, p['id'], rc, 'memo')))
                 ins = p['class']['insured']
                 for comp, amt, cs_, formula, *more in entries:

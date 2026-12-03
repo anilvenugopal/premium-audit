@@ -169,8 +169,8 @@
       "direction": "up",
       "state": "CA",
       "class_code": "5140",
-      "exposure_change": 85046.05,
-      "premium_change": 4448.93,
+      "exposure_change": 88170.85,
+      "premium_change": 4612.39,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -239,8 +239,8 @@
       "direction": "down",
       "state": "CA",
       "class_code": "5195",
-      "exposure_change": -109161.35,
-      "premium_change": -4870.34,
+      "exposure_change": -108350.15,
+      "premium_change": -4834.15,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -343,7 +343,7 @@
       "status": "confirmed",
       "direction": "down",
       "exposure_change": -18996.75,
-      "premium_change": -928.28,
+      "premium_change": -928.29,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, overtime premium",
@@ -477,6 +477,118 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F8-DOUBLE_TIME",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "CA",
+      "class_code": "5140",
+      "exposure_change": -3936.0,
+      "premium_change": -181.49,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "CA",
+        "edition_effective_date": "2025-09-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1101].overtime[2].double_time_pay",
+          "raw": null,
+          "value": 2592.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "864.00",
+                "sheet": "Payroll Register",
+                "cell": "J132"
+              },
+              {
+                "document_id": "D010",
+                "raw": "864.00",
+                "sheet": "Payroll Register",
+                "cell": "J149"
+              },
+              {
+                "document_id": "D010",
+                "raw": "864.00",
+                "sheet": "Payroll Register",
+                "cell": "J166"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1102].overtime[2].double_time_pay",
+          "raw": null,
+          "value": 2496.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "832.00",
+                "sheet": "Payroll Register",
+                "cell": "J133"
+              },
+              {
+                "document_id": "D010",
+                "raw": "832.00",
+                "sheet": "Payroll Register",
+                "cell": "J150"
+              },
+              {
+                "document_id": "D010",
+                "raw": "832.00",
+                "sheet": "Payroll Register",
+                "cell": "J167"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1103].overtime[2].double_time_pay",
+          "raw": null,
+          "value": 2784.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "928.00",
+                "sheet": "Payroll Register",
+                "cell": "J134"
+              },
+              {
+                "document_id": "D010",
+                "raw": "928.00",
+                "sheet": "Payroll Register",
+                "cell": "J151"
+              },
+              {
+                "document_id": "D010",
+                "raw": "928.00",
+                "sheet": "Payroll Register",
+                "cell": "J168"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F7-3001",
       "finding_id": "F7",
       "status": "confirmed",
@@ -542,8 +654,8 @@
       "direction": "up",
       "state": "CA",
       "class_code": "5140",
-      "exposure_change": 5681.5,
-      "premium_change": 39.75,
+      "exposure_change": 5811.1,
+      "premium_change": 40.65,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Division of payroll",
@@ -781,8 +893,8 @@
       "direction": "up",
       "state": "CA",
       "class_code": "5140",
-      "exposure_change": 34298.4,
-      "premium_change": 239.94,
+      "exposure_change": 35047.2,
+      "premium_change": 245.18,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Division of payroll",
@@ -859,8 +971,8 @@
       "direction": "down",
       "state": "CA",
       "class_code": "5195",
-      "exposure_change": 6254.2,
-      "premium_change": -43.75,
+      "exposure_change": 6393.4,
+      "premium_change": -44.72,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Division of payroll",
@@ -1099,7 +1211,7 @@
       "state": "CA",
       "class_code": "5140",
       "exposure_change": 35460.0,
-      "premium_change": 248.06,
+      "premium_change": 248.07,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Division of payroll",
@@ -1177,7 +1289,7 @@
       "state": "CA",
       "class_code": "5190",
       "exposure_change": 6021.1,
-      "premium_change": 336.97,
+      "premium_change": 336.98,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Division of payroll",
@@ -1559,8 +1671,8 @@
       "class_code": "5140",
       "basis": "payroll",
       "estimated": 390000.0,
-      "audited": 475046.05,
-      "difference": 85046.05,
+      "audited": 478170.85,
+      "difference": 88170.85,
       "computed_from": [
         "workers of named insureds in CA class 5140, check dates 2025-09-01 to 2026-08-31"
       ]
@@ -1581,8 +1693,8 @@
       "class_code": "5195",
       "basis": "payroll",
       "estimated": 300000.0,
-      "audited": 190838.65,
-      "difference": -109161.35,
+      "audited": 191649.85,
+      "difference": -108350.15,
       "computed_from": [
         "workers of named insureds in CA class 5195, check dates 2025-09-01 to 2026-08-31"
       ]
@@ -1617,8 +1729,8 @@
         "order": 1,
         "step": "manual_premium",
         "state": "CA",
-        "input": 1224662.34,
-        "output": 53178.83,
+        "input": 1228598.34,
+        "output": 53370.81,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -1630,9 +1742,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "CA",
-        "input": 53178.83,
+        "input": 53370.81,
         "factor": 1.04,
-        "output": 55305.98,
+        "output": 55505.64,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -1644,14 +1756,14 @@
         "order": 3,
         "step": "standard_premium",
         "state": "CA",
-        "output": 55305.98
+        "output": 55505.64
       },
       {
         "order": 4,
         "step": "premium_discount",
         "state": "CA",
-        "input": 55305.98,
-        "output": 51183.14,
+        "input": 55505.64,
+        "output": 51364.63,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -1663,8 +1775,8 @@
         "order": 5,
         "step": "expense_constant",
         "state": "CA",
-        "input": 51183.14,
-        "output": 51183.14,
+        "input": 51364.63,
+        "output": 51364.63,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -1676,8 +1788,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "CA",
-        "input": 51183.14,
-        "output": 51183.14,
+        "input": 51364.63,
+        "output": 51364.63,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -1689,8 +1801,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "CA",
-        "input": 51183.14,
-        "output": 51183.14,
+        "input": 51364.63,
+        "output": 51364.63,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -1699,11 +1811,11 @@
         }
       }
     ],
-    "standard_premium": 55305.98,
-    "final_premium": 51183.14,
+    "standard_premium": 55505.64,
+    "final_premium": 51364.63,
     "deposit": 47423.13,
     "interim_billed": 0.0,
-    "adjustment": 3760.01,
+    "adjustment": 3941.5,
     "reconciliation": {
       "estimated_premium": 47423.13,
       "steps": [
@@ -1718,77 +1830,85 @@
         {
           "order": 2,
           "kind": "finding",
-          "ref": "F7-3001",
-          "description": "Executive officer payroll limits",
-          "amount": -161.54,
-          "running_total": 46333.3
+          "ref": "F8-DOUBLE_TIME",
+          "description": "Payroll rule, pay components",
+          "amount": -181.49,
+          "running_total": 46313.35
         },
         {
           "order": 3,
           "kind": "finding",
-          "ref": "F3-1101",
-          "description": "Division of payroll",
-          "amount": 39.74,
-          "running_total": 46373.04
+          "ref": "F7-3001",
+          "description": "Executive officer payroll limits",
+          "amount": -161.54,
+          "running_total": 46151.81
         },
         {
           "order": 4,
           "kind": "finding",
-          "ref": "F4-1102",
+          "ref": "F3-1101",
           "description": "Division of payroll",
-          "amount": 239.94,
-          "running_total": 46612.98
+          "amount": 40.65,
+          "running_total": 46192.46
         },
         {
           "order": 5,
           "kind": "finding",
-          "ref": "F3-1103",
+          "ref": "F4-1102",
           "description": "Division of payroll",
-          "amount": -43.75,
-          "running_total": 46569.23
+          "amount": 245.18,
+          "running_total": 46437.64
         },
         {
           "order": 6,
           "kind": "finding",
-          "ref": "F4-1105",
+          "ref": "F3-1103",
           "description": "Division of payroll",
-          "amount": 248.07,
-          "running_total": 46817.3
+          "amount": -44.73,
+          "running_total": 46392.91
         },
         {
           "order": 7,
           "kind": "finding",
-          "ref": "F3-1201",
+          "ref": "F4-1105",
           "description": "Division of payroll",
-          "amount": 336.97,
-          "running_total": 47154.27
+          "amount": 248.07,
+          "running_total": 46640.98
         },
         {
           "order": 8,
           "kind": "finding",
-          "ref": "F4-1202",
+          "ref": "F3-1201",
           "description": "Division of payroll",
-          "amount": 1031.56,
-          "running_total": 48185.83
+          "amount": 336.97,
+          "running_total": 46977.95
         },
         {
           "order": 9,
           "kind": "finding",
-          "ref": "F4-1203",
+          "ref": "F4-1202",
           "description": "Division of payroll",
-          "amount": 1163.33,
-          "running_total": 49349.16
+          "amount": 1031.56,
+          "running_total": 48009.51
         },
         {
           "order": 10,
           "kind": "finding",
+          "ref": "F4-1203",
+          "description": "Division of payroll",
+          "amount": 1163.33,
+          "running_total": 49172.84
+        },
+        {
+          "order": 11,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 1833.98,
-          "running_total": 51183.14
+          "amount": 2191.79,
+          "running_total": 51364.63
         }
       ],
-      "final_premium": 51183.14,
+      "final_premium": 51364.63,
       "residual": 0.0
     }
   },
@@ -1836,8 +1956,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 288055.57,
-        "amount_b": 288055.57,
+        "amount_a": 295927.57,
+        "amount_b": 295927.57,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -1847,9 +1967,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 278133.12,
-        "amount_b": 288055.57,
-        "difference": -9922.45,
+        "amount_a": 285768.96,
+        "amount_b": 295927.57,
+        "difference": -10158.61,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -1923,7 +2043,7 @@
     "payroll_by_state": [
       {
         "state": "CA",
-        "amount": 1224662.34,
+        "amount": 1228598.34,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -2218,6 +2338,26 @@
         ]
       },
       {
+        "instance_id": "F8-DOUBLE_TIME",
+        "fields": [
+          {
+            "field": "workers[1101].overtime[2].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1102].overtime[2].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1103].overtime[2].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F7-3001",
         "fields": [
           {
@@ -2392,7 +2532,7 @@
       "state": "CA",
       "class_code": "5140",
       "basis": "payroll",
-      "amount": 475046.05
+      "amount": 478170.85
     },
     {
       "state": "CA",
@@ -2404,7 +2544,7 @@
       "state": "CA",
       "class_code": "5195",
       "basis": "payroll",
-      "amount": 190838.65
+      "amount": 191649.85
     },
     {
       "state": "CA",
@@ -2426,7 +2566,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 346,
+          "values": 358,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -2477,13 +2617,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 295,
+        "used": 310,
         "out_of_period": 108,
         "split": 3,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 295 facts used, 108 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 310 facts used, 108 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -2641,7 +2781,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 346,
+          "values": 358,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -2651,7 +2791,7 @@
         },
         {
           "path": "workers[*].overtime[*].overtime_total",
-          "values": 49,
+          "values": 52,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -2770,12 +2910,79 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "OVERTIME-EXCLUSION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].overtime[*].overtime_total",
+          "values": 52,
+          "from": "2025-07-04",
+          "to": "2026-09-25",
+          "documents": [
+            "D010",
+            "D011"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "CA",
+            "class_code": "5140",
+            "effective_from": "2024-09-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "double_time_divisor",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "exclusion_allowed_for_f_classes",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "exclusion_requires_rate_increase",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "time_and_a_half_divisor",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-09-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 9,
+        "excluded": "3936.00"
+      },
+      "explanation": "Overtime: 3936.00 excluded from payroll"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 346,
+          "values": 358,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -2809,7 +3016,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 346,
+          "values": 358,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -2832,7 +3039,7 @@
       "inputs": [
         {
           "path": "workers[*].overtime[*].premium_portion",
-          "values": 49,
+          "values": 52,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -2877,9 +3084,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "components": 0
+        "findings": 1,
+        "components": 1
       },
-      "explanation": "F8: 0 pay components changed payroll"
+      "explanation": "F8: 1 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -3157,7 +3365,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 346,
+          "values": 358,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -3223,10 +3431,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "53178.83",
-        "payroll": "1224662.34"
+        "manual": "53370.81",
+        "payroll": "1228598.34"
       },
-      "explanation": "Manual premium of 53178.83 on 1224662.34 of payroll"
+      "explanation": "Manual premium of 53370.81 on 1228598.34 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -3270,9 +3478,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "55305.98"
+        "standard": "55505.64"
       },
-      "explanation": "Standard premium 55305.98"
+      "explanation": "Standard premium 55505.64"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -3334,9 +3542,9 @@
       },
       "output": {
         "steps": 1,
-        "discount": "4122.84"
+        "discount": "4141.01"
       },
-      "explanation": "Premium discount of 4122.84"
+      "explanation": "Premium discount of 4141.01"
     },
     {
       "rule_id": "PS-EXPENSE-CONSTANT",
@@ -3403,7 +3611,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 346,
+          "values": 358,
           "from": "2025-07-04",
           "to": "2026-09-25",
           "documents": [
@@ -3439,9 +3647,9 @@
       "output": {
         "steps": 1,
         "minimum": "1500.00",
-        "final": "51183.14"
+        "final": "51364.63"
       },
-      "explanation": "Minimum premium test gave final premium 51183.14"
+      "explanation": "Minimum premium test gave final premium 51364.63"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -3461,10 +3669,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 10,
+        "steps": 11,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 10 steps, residual 0.0"
+      "explanation": "Reconciliation in 11 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -3514,10 +3722,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "3760.01",
+        "due": "3941.50",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 3760.01 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 3941.50 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -3590,7 +3798,7 @@
       "to": "2026-08-31"
     },
     "counts": {
-      "used": 295,
+      "used": 310,
       "out_of_period": 108,
       "split": 3,
       "unknown_period": 0,
@@ -3623,7 +3831,7 @@
       {
         "document_id": "D010",
         "record_type": "payroll_register",
-        "inside": 237,
+        "inside": 252,
         "outside": 54,
         "period": {
           "from": "2025-07-01",

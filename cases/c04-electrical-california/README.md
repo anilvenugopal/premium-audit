@@ -8,8 +8,8 @@ An electrical contractor in San Jose, California, whose electricians also pull l
 | Policy | WC-CA-2290471, 2025-09-01 to 2026-09-01, states CA |
 | Carrier and agent | Pacific Crest Indemnity Company, through Santa Clara Valley Insurance Services |
 | Outcome | Complete, additional premium |
-| Final premium | 51,183.14, against a deposit of 47,423.13 |
-| Adjustment | 3,760.01 |
+| Final premium | 51,364.63, against a deposit of 47,423.13 |
+| Adjustment | 3,941.50 |
 | Files received | 12 files holding 21 documents |
 | Planted data quality issues | 5 |
 
@@ -115,18 +115,19 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-CA-5140 | confirmed | 85,046.05 | 4,448.93 |
+| F1 Exposure differs from estimate | F1-CA-5140 | confirmed | 88,170.85 | 4,612.39 |
 | F1 Exposure differs from estimate | F1-CA-5190 | confirmed | 43,897.80 | 4,661.24 |
-| F1 Exposure differs from estimate | F1-CA-5195 | confirmed | -109,161.35 | -4,870.34 |
+| F1 Exposure differs from estimate | F1-CA-5195 | confirmed | -108,350.15 | -4,834.15 |
 | F1 Exposure differs from estimate | F1-CA-8742 | confirmed | -12,200.04 | -112.92 |
 | F1 Exposure differs from estimate | F1-CA-8810 | confirmed | 2,079.88 | 9.52 |
-| F8 Pay component error | F8-OT | confirmed | -18,996.75 | -928.28 |
+| F8 Pay component error | F8-OT | confirmed | -18,996.75 | -928.29 |
+| F8 Pay component error | F8-DOUBLE_TIME | confirmed | -3,936.00 | -181.49 |
 | F7 Officer or owner error | F7-3001 | confirmed | -19,199.88 | -161.54 |
-| F3 Wrong classification | F3-1101 | confirmed | 5,681.50 | 39.75 |
-| F4 Unsupported split or exception class | F4-1102 | confirmed | 34,298.40 | 239.94 |
-| F3 Wrong classification | F3-1103 | confirmed | 6,254.20 | -43.75 |
-| F4 Unsupported split or exception class | F4-1105 | confirmed | 35,460.00 | 248.06 |
-| F3 Wrong classification | F3-1201 | confirmed | 6,021.10 | 336.97 |
+| F3 Wrong classification | F3-1101 | confirmed | 5,811.10 | 40.65 |
+| F4 Unsupported split or exception class | F4-1102 | confirmed | 35,047.20 | 245.18 |
+| F3 Wrong classification | F3-1103 | confirmed | 6,393.40 | -44.72 |
+| F4 Unsupported split or exception class | F4-1105 | confirmed | 35,460.00 | 248.07 |
+| F3 Wrong classification | F3-1201 | confirmed | 6,021.10 | 336.98 |
 | F4 Unsupported split or exception class | F4-1202 | confirmed | 18,432.00 | 1,031.55 |
 | F4 Unsupported split or exception class | F4-1203 | confirmed | 20,786.70 | 1,163.33 |
 
@@ -134,13 +135,13 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | CA |  |  | 53,178.83 |
-| experience mod | CA |  | 1.04 | 55,305.98 |
-| standard premium | CA |  |  | 55,305.98 |
-| premium discount | CA |  |  | 51,183.14 |
-| expense constant | CA |  |  | 51,183.14 |
-| terrorism | CA |  |  | 51,183.14 |
-| minimum premium | CA |  |  | 51,183.14 |
+| manual premium | CA |  |  | 53,370.81 |
+| experience mod | CA |  | 1.04 | 55,505.64 |
+| standard premium | CA |  |  | 55,505.64 |
+| premium discount | CA |  |  | 51,364.63 |
+| expense constant | CA |  |  | 51,364.63 |
+| terrorism | CA |  |  | 51,364.63 |
+| minimum premium | CA |  |  | 51,364.63 |
 
 ## How the extracted data is traced
 
@@ -148,8 +149,8 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 128 |
-| Derived, with formula and every input verified | 496 |
+| Exact location, printed text verified | 134 |
+| Derived, with formula and every input verified | 520 |
 | Carrier system record | 101 |
 | Date printed where its validity says, and matching | 69 |
 | Unverified | 0 |
@@ -243,7 +244,7 @@ An apprentice's regular pay in the low-wage class. The insured reports 70 percen
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 3589 labelled values.
+tools/quality_check.py checked 12 files and 3652 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -255,7 +256,7 @@ tools/quality_check.py checked 12 files and 3589 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2425 of 2425 confirmed (2347 exactly, 75 by OCR of the page, 3 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2617 of 2617 confirmed (2539 exactly, 75 by OCR of the page, 3 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

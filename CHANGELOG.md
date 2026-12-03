@@ -537,3 +537,24 @@ Result change:
 The final premium does not move, because the audit removes the supper money from payroll again. The case's own figures in the narrative are unchanged.
 
 The payload lists the Form 940 under `sources.payroll` with the source type `form_940`.
+
+### 2026-12-02, work package 6, case W4
+
+Cases rebuilt: all 23, for the new handling of double time. W4 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0011`). All 661 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for W4 with 0 errors.
+
+Facts planted in W4:
+
+- Three journeymen (1101, 1102, 1103) worked days of more than 12 hours in October and November 2025. The payroll service paid double time pay on its own line of the register on 24 October, 7 November and 21 November: 864, 832 and 928 on each date, 7,872 in all. The memo reads "Double time, hours over 12 in a day". The register prints the total paid, not the premium part.
+- The rule OVERTIME-EXCLUSION removes one half of the double time pay, as the table says (`double_time_divisor` 2). The payload lists each double time line as half straight pay and half premium, with the double time pay, `record_basis` of `combined_total` and a rate increase in `overtime[]`.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 51,183.14 | 51,364.63 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New finding | | F8-DOUBLE_TIME, payroll down 3,936, premium effect -181.49 |
+
+The premium rises by 181.49, not falls as the specification says. The double time pay of 7,872 adds to gross pay. The audit removes one half of it, so the audited payroll rises by 3,936.
+
+Code change: a payroll line of the component `double_time` is sent to the rule OVERTIME-EXCLUSION, not to the pay component rule. The finding rule F8-COMPONENT reports it as F8-DOUBLE_TIME. The time records for the double time are not planted. The case's task time report is unchanged.
