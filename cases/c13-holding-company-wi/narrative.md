@@ -10,6 +10,8 @@ Policy estimates are the original Lakeshore figures plus the endorsement's Badge
 
 The payroll service adds the personal use value of the sales manager's company vehicle to his gross pay in March 2025, and a relocation allowance of 7,500 to a machinist's gross pay in January 2025. The register shows both on their own lines, with a memo. Neither is payroll for premium purposes.
 
+The sales manager also earns a sales commission, paid with his check on 20 December 2024 (4,200) and 20 June 2025 (5,600). The register shows it on its own line. Commission is payroll, so the audit keeps it.
+
 ## Defects in the records
 
 | Issue | What the records show |

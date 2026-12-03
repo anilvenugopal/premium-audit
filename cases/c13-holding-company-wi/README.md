@@ -8,8 +8,8 @@ A Milwaukee machine shop that bought another machine shop in March 2025 and had 
 | Policy | WC-WI-5507219, 2024-10-01 to 2025-10-01, states WI |
 | Carrier and agent | Prairie Shield Casualty Company, through Brew City Insurance Partners |
 | Outcome | Complete, auditor review needed |
-| Final premium | 15,675.12, against a deposit of 15,237.97 |
-| Adjustment | 437.15 |
+| Final premium | 15,708.62, against a deposit of 15,237.97 |
+| Adjustment | 470.65 |
 | Files received | 18 files holding 28 documents |
 | Planted data quality issues | 3 |
 
@@ -126,7 +126,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
 | F1 Exposure differs from estimate | F1-WI-3632 | confirmed | 19,212.00 | 465.93 |
-| F1 Exposure differs from estimate | F1-WI-8742 | confirmed | 1,000.00 | 3.76 |
+| F1 Exposure differs from estimate | F1-WI-8742 | confirmed | 10,800.00 | 40.61 |
 | F1 Exposure differs from estimate | F1-WI-8810 | confirmed | 7,461.63 | 11.22 |
 | F8 Pay component error | F8-OT | confirmed | -13,864.00 | -305.63 |
 | F8 Pay component error | F8-PERQUISITE-RELOCATION | confirmed | -7,500.00 | -165.34 |
@@ -137,13 +137,13 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | WI |  |  | 17,092.81 |
-| experience mod | WI |  | 0.94 | 16,067.24 |
-| standard premium | WI |  |  | 16,067.24 |
-| premium discount | WI |  |  | 15,515.12 |
-| expense constant | WI |  |  | 15,675.12 |
-| terrorism | WI |  |  | 15,675.12 |
-| minimum premium | WI |  |  | 15,675.12 |
+| manual premium | WI |  |  | 17,132.01 |
+| experience mod | WI |  | 0.94 | 16,104.09 |
+| standard premium | WI |  |  | 16,104.09 |
+| premium discount | WI |  |  | 15,548.62 |
+| expense constant | WI |  |  | 15,708.62 |
+| terrorism | WI |  |  | 15,708.62 |
+| minimum premium | WI |  |  | 15,708.62 |
 
 ## Human review
 
@@ -162,10 +162,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 214 |
+| Exact location, printed text verified | 216 |
 | Derived, with formula and every input verified | 344 |
 | Carrier system record | 98 |
-| Date printed where its validity says, and matching | 90 |
+| Date printed where its validity says, and matching | 92 |
 | Unverified | 0 |
 
 The gap finding, and the matching request the payload produces.
@@ -228,7 +228,7 @@ The links in the party matching request: Lindqvist is one person serving both co
 
 ## The quality check
 
-tools/quality_check.py checked 18 files and 3320 labelled values.
+tools/quality_check.py checked 18 files and 3334 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -240,7 +240,7 @@ tools/quality_check.py checked 18 files and 3320 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1576 of 1579 confirmed (1538 exactly, 34 by OCR of the page, 4 by OCR of the value's region) | 0 | 3 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1580 of 1583 confirmed (1542 exactly, 34 by OCR of the page, 4 by OCR of the value's region) | 0 | 3 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
