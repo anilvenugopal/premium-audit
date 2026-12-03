@@ -245,7 +245,7 @@ The first premium steps, by state, without a premium discount step:
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 6647 labelled values.
+tools/quality_check.py checked 13 files and 6709 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |

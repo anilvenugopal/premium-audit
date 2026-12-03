@@ -111,7 +111,7 @@ exposure_item = obj({"state":env(ST),"class_code":env(S),"basis":env(S,["payroll
 
 EVIDENCE = arr(ref("source_ref"), "The records that show the fact, each as a source")
 PAY_COMPONENTS_R2 = ["equity_vesting","prevailing_wage_trust","military_pay","third_party_sick_pay","perquisite","store_certificate","group_insurance","idle_time","retroactive_wage","deferred_compensation","guaranteed_wage","shift_differential","per_diem",
-                     "piecework","tool_allowance","annuity","employee_discount","supper_money","uniform_allowance","employer_plan_contribution"]
+                     "piecework","tool_allowance","annuity","employee_discount","supper_money","uniform_allowance","employer_plan_contribution","automatic_gratuities"]
 policy_r2 = {
  "employers_liability_limits":obj({"each_accident":env(M),"policy_limit":env(M),"each_employee":env(M)},desc="Employers liability limits printed on the information page"),
  "audit_period":obj({"from":env(D),"to":env(D)},required=["from","to"],desc="The audit period, when it differs from the policy period"),

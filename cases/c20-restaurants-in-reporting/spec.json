@@ -912,6 +912,7 @@
     "Subject: Audit",
     "",
     "Attached are the 941s, our state wage reports, the payroll register and the monthly payroll reports our payroll service filed with you during the year.",
+    "Our servers also receive the automatic 20 percent charge on parties of eight or more. The menu notice and the year's totals by server are attached.",
     "{{PER-0036:legal_name}}",
     "Bookkeeper"
    ]
@@ -1227,6 +1228,104 @@
     "font": 8.5,
     "row_h": 15
    }
+  },
+  {
+   "key": "gratuity",
+   "type": "table_document",
+   "file": "Automatic gratuity report 2025.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0052:legal_name}}",
+     "Automatic gratuity report, full-service grills",
+     "Service charge on parties of eight or more, paid to the server on the party. Period 01/01/2025 to 12/31/2025"
+    ],
+    "cols": [
+     "Employee",
+     "Position",
+     ">Parties",
+     ">Gratuity paid"
+    ],
+    "rows": [
+     [
+      "Alyssa Brock",
+      "Server",
+      "38",
+      "2,244.00"
+     ],
+     [
+      "Jordan Pike",
+      "Server",
+      "31",
+      "1,860.00"
+     ],
+     [
+      "Megan Yoder",
+      "Server",
+      "35",
+      "2,100.00"
+     ],
+     [
+      "Chris Ewing",
+      "Server",
+      "29",
+      "1,740.00"
+     ],
+     [
+      "Sasha Lind",
+      "Server",
+      "33",
+      "1,980.00"
+     ],
+     [
+      "**Total",
+      "",
+      "166",
+      "9,924.00"
+     ]
+    ],
+    "widths": [
+     150,
+     90,
+     80,
+     110
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "menu",
+   "type": "table_document",
+   "file": "Menu notice parties of eight or more.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0052:legal_name}}",
+     "Menu notice at the full-service grills"
+    ],
+    "cols": [
+     "Party size",
+     "Service charge",
+     "Paid to"
+    ],
+    "rows": [
+     [
+      "Eight guests or more",
+      "20 percent of the check",
+      "The server on the party"
+     ]
+    ],
+    "widths": [
+     140,
+     140,
+     150
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -1276,7 +1375,7 @@
  "expected": {
   "reason_code": "monthly_report_understated"
  },
- "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe grills give each server a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, so it is in no register or tax form. Indiana counts the value of meals as payroll, so the audit adds 1,560 for each of five servers.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\nThe four cooks receive a uniform allowance of 600 each on 14 February 2025, and the five counter staff are charged tax on the value of their meal discount, 320 each, on 5 December 2025. The register shows each on its own line. Neither is payroll for premium purposes.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals, which the audit adds to payroll. The final premium is higher for that reason.\n",
+ "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe grills give each server a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, so it is in no register or tax form. Indiana counts the value of meals as payroll, so the audit adds 1,560 for each of five servers.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\nThe four cooks receive a uniform allowance of 600 each on 14 February 2025, and the five counter staff are charged tax on the value of their meal discount, 320 each, on 5 December 2025. The register shows each on its own line. Neither is payroll for premium purposes.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals and F8 for the automatic gratuities (9,924.00 paid to five servers on parties of eight or more), which the audit adds to payroll because the register leaves them out. The final premium is higher for that reason.\n",
  "registration_doc": "sos-in",
  "operations_evidence": [
   [
@@ -1301,7 +1400,9 @@
    "monthly": "The monthly payroll reports the payroll service filed. Planted: August covers one store",
    "pip": "The policy information page, with the monthly payroll reporting endorsement",
    "sos-in": "Indiana's business entity report, naming Dale Whitacre as managing member",
-   "stores": "The three restaurants: address, kind of service and seats"
+   "stores": "The three restaurants: address, kind of service and seats",
+   "gratuity": "The automatic gratuity report: the service charge on large parties, paid to each server in 2025. Planted: not in the payroll register",
+   "menu": "The menu notice: a 20 percent service charge on parties of eight or more, paid to the server"
   },
   "provenance_examples": [
    "The August finding and the year's reconciliation.",
@@ -1374,6 +1475,66 @@
    "cell": [
     4,
     4
+   ]
+  },
+  {
+   "person": "200",
+   "component": "automatic_gratuities",
+   "detail": null,
+   "amount": 2244,
+   "date": "2025-12-31",
+   "doc": "gratuity",
+   "cell": [
+    0,
+    3
+   ]
+  },
+  {
+   "person": "201",
+   "component": "automatic_gratuities",
+   "detail": null,
+   "amount": 1860,
+   "date": "2025-12-31",
+   "doc": "gratuity",
+   "cell": [
+    1,
+    3
+   ]
+  },
+  {
+   "person": "202",
+   "component": "automatic_gratuities",
+   "detail": null,
+   "amount": 2100,
+   "date": "2025-12-31",
+   "doc": "gratuity",
+   "cell": [
+    2,
+    3
+   ]
+  },
+  {
+   "person": "203",
+   "component": "automatic_gratuities",
+   "detail": null,
+   "amount": 1740,
+   "date": "2025-12-31",
+   "doc": "gratuity",
+   "cell": [
+    3,
+    3
+   ]
+  },
+  {
+   "person": "204",
+   "component": "automatic_gratuities",
+   "detail": null,
+   "amount": 1980,
+   "date": "2025-12-31",
+   "doc": "gratuity",
+   "cell": [
+    4,
+    3
    ]
   }
  ]

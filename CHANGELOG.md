@@ -895,3 +895,20 @@ Cases rebuilt: all 23. W15 changes in its payload, result, billing and policy re
 - The other findings move because each is sized against the whole premium, which now holds the credit and the hauler's payroll.
 - A schedule credit on a retrospectively rated policy is odd, because the retrospective plan replaces schedule rating. I planted it because the specification asks for it. The note in the guide does not call this out. This is a point to confirm.
 - The Texas short job through Item 3C is not planted. W15 would need a fourth state, wage reports for it and a worker who splits pay across states, and the carrier has no rates for a state outside its list. This is a gap.
+
+### 2026-12-03, work package 6, case W20 (automatic gratuities)
+
+Cases rebuilt: all 23. W20 changes in its payload, result, documents, labels and narrative. The other 22 cases are unchanged apart from nothing: no rule record changed, so the rule set stays RS-R2-0024 and no result moves. Tests: 690. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W20 report no errors.
+
+**W20, automatic gratuities.** The restaurants add a 20 percent service charge to parties of eight or more and pay it to the server on the party. Two new documents show it: a menu notice, and the automatic gratuity report for 2025 (166 parties, 9,924.00 paid to five servers). The payroll register leaves the charge out. The rule PAYROLL-COMPONENT-TREATMENT includes automatic gratuities in payroll for policies from 1 January 2024 (NCCI Item B-1449), so the audit adds them. The cover email mentions both documents. A new finding, F8-AUTOMATIC_GRATUITIES, reports the amount.
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 4,763.02 | 4,856.04 |
+| Adjustment | 564.41 | 657.43 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| F8-AUTOMATIC_GRATUITIES | none | +93.02 |
+| F1-IN-9082 | +150.58 | +243.60 |
+
+- The payload schema 0.4 lists the pay components a payload may hold. I added `automatic_gratuities` to it. The component was already in the payroll rules table and the rule.
+- Tips the guest chooses to leave stay out of payroll as before. Only the automatic charge is added.

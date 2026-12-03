@@ -24,4 +24,4 @@ The four cooks receive a uniform allowance of 600 each on 14 February 2025, and 
 
 F2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.
 
-Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals, which the audit adds to payroll. The final premium is higher for that reason.
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals and F8 for the automatic gratuities (9,924.00 paid to five servers on parties of eight or more), which the audit adds to payroll because the register leaves them out. The final premium is higher for that reason.

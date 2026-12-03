@@ -8,9 +8,9 @@ A restaurant group in and around Indianapolis on a monthly payroll reporting pla
 | Policy | WC-IN-2209184, 2025-01-01 to 2026-01-01, states IN |
 | Carrier and agent | Prairie Shield Casualty Company, through Crossroads Insurance Group |
 | Outcome | Complete, additional premium |
-| Final premium | 4,763.02, against a deposit of 0.00 |
-| Adjustment | 564.41 |
-| Files received | 10 files holding 16 documents |
+| Final premium | 4,856.04, against a deposit of 0.00 |
+| Adjustment | 657.43 |
+| Files received | 12 files holding 18 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -82,7 +82,9 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D013 | [IN business entity report Hoosier Grill 2025.pdf](documents/IN%20business%20entity%20report%20Hoosier%20Grill%202025.pdf) | State annual registration | PDF, 1 page | Indiana's business entity report, naming Dale Whitacre as managing member |
 | D014 | [Hoosier Grill stores.xlsx](documents/Hoosier%20Grill%20stores.xlsx) | Job list | XLSX | The three restaurants: address, kind of service and seats |
 | D015 | [Staff meal log 2025.pdf](documents/Staff%20meal%20log%202025.pdf) | Other | PDF, 1 page |  |
-| D016 | [IMG_5520.jpg](documents/IMG_5520.jpg) | Form 941 | phone photograph |  |
+| D016 | [Automatic gratuity report 2025.pdf](documents/Automatic%20gratuity%20report%202025.pdf) | Other | PDF, 1 page | The automatic gratuity report: the service charge on large parties, paid to each server in 2025. Planted: not in the payroll register |
+| D017 | [Menu notice parties of eight or more.pdf](documents/Menu%20notice%20parties%20of%20eight%20or%20more.pdf) | Other | PDF, 1 page | The menu notice: a 20 percent service charge on parties of eight or more, paid to the server |
+| D018 | [IMG_5520.jpg](documents/IMG_5520.jpg) | Form 941 | phone photograph |  |
 
 ## The planted data quality issues
 
@@ -90,31 +92,32 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- | --- |
 | DQ3 | 9 | quality | Two gross pay cells in the register are stored as text | D010 | corrected value |
 | DQ1 | 13 | conflicting | The August monthly report shows about 30 percent of the payroll the register shows for August checks. The Carmel and Fishers stores are missing from it | D011 | used independent source, affects premium |
-| DQ2 | 16 | duplicated | The third quarter 941 arrived twice, once as a phone photo | D004, D016 | counted once |
+| DQ2 | 16 | duplicated | The third quarter 941 arrived twice, once as a phone photo | D004, D018 | counted once |
 
 ## The expected findings
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-IN-9082 | confirmed | 16,065.12 | 150.58 |
+| F1 Exposure differs from estimate | F1-IN-9082 | confirmed | 25,989.12 | 243.60 |
 | F1 Exposure differs from estimate | F1-IN-9083 | confirmed | 1,578.00 | 11.70 |
 | F8 Pay component error | F8-OT | confirmed | -6,426.00 | -60.23 |
 | F8 Pay component error | F8-UNIFORM_ALLOWANCE | confirmed | -2,400.00 | -22.49 |
 | F8 Pay component error | F8-EMPLOYEE_DISCOUNT | confirmed | -1,600.00 | -11.86 |
 | F8 Pay component error | F8-STORE_CERTIFICATE | confirmed | 7,800.00 | 73.11 |
+| F8 Pay component error | F8-AUTOMATIC_GRATUITIES | confirmed | 9,924.00 | 93.02 |
 | F2 Unreconciled payroll or sales | F2-2025-08 | confirmed | 50,121.99 | within class totals |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | IN |  |  | 4,468.95 |
-| experience mod | IN |  | 1.03 | 4,603.02 |
-| standard premium | IN |  |  | 4,603.02 |
-| premium discount | IN |  |  | 4,603.02 |
-| expense constant | IN |  |  | 4,763.02 |
-| terrorism | IN |  |  | 4,763.02 |
-| minimum premium | IN |  |  | 4,763.02 |
+| manual premium | IN |  |  | 4,559.26 |
+| experience mod | IN |  | 1.03 | 4,696.04 |
+| standard premium | IN |  |  | 4,696.04 |
+| premium discount | IN |  |  | 4,696.04 |
+| expense constant | IN |  |  | 4,856.04 |
+| terrorism | IN |  |  | 4,856.04 |
+| minimum premium | IN |  |  | 4,856.04 |
 
 ## How the extracted data is traced
 
@@ -122,10 +125,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 293 |
-| Derived, with formula and every input verified | 223 |
-| Carrier system record | 101 |
-| Date printed where its validity says, and matching | 123 |
+| Exact location, printed text verified | 298 |
+| Derived, with formula and every input verified | 227 |
+| Carrier system record | 103 |
+| Date printed where its validity says, and matching | 128 |
 | Unverified | 0 |
 
 The August finding and the year's reconciliation.
