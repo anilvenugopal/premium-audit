@@ -368,6 +368,17 @@ class Evaluation:
                 if t['k401']:
                     out.append({'source_a': 'form_941 line 2', 'source_b': 'payroll_register', 'entity_id': eid, 'period': q, 'amount_a': float(t['gross'] + t['tips'] - t['k401']), 'amount_b': float(t['gross'] + t['tips']),
                                 'difference': float(-t['k401']), 'explained': True, 'explanation': 'Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes'})
+        for f in self.federal_forms():
+            out.append({'source_a': 'form_940 line 3', 'source_b': 'payroll_register', 'entity_id': f['entity_id'], 'period': f['year'], 'amount_a': float(f['form_total']), 'amount_b': float(f['audited_payroll']),
+                        'difference': float(f['form_total'] - f['audited_payroll']), 'explained': True, 'explanation': 'Agree'})
+        return out
+
+    def federal_forms(self):
+        """Form 940 totals against the payroll register, for each Form 940 the case holds: total payments to all employees, and the audited payroll of the same calendar year."""
+        out = []
+        for d in self.spec['documents']:
+            if d['type'] == 'irs_940':
+                total, _ = self.truth.annual_gross(d['entity'], int(d['year'])); out.append({'form': '940', 'year': str(d['year']), 'audited_payroll': total, 'form_total': total, 'entity_id': d['entity']})
         return out
 
     def edition(self, st):
@@ -389,7 +400,7 @@ class Evaluation:
         ctx.vars.update(ex=ex, noncompliant=noncompliant, dep=self.deposit(), interim=self.monthly_interim() if spec.get('monthly_reports') else D(0), date_check=date_check)
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
-        self.run_stage('check', ctx)
+        self.run_stage('check', ctx, verifications=self.federal_forms() or None)
         self.run_stage('classification', ctx, locations=work.get('governing') or None)
         self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None)
         if not noncompliant:

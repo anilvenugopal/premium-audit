@@ -514,3 +514,26 @@ Result change:
 The premium rises by 508.46. The technician's pay and the meals raise the audited payroll, and the technician's class moves to the restaurant class. The other findings keep their figures, apart from F1 for the restaurant class, which now includes the technician and the meals.
 
 Code change: a worker whose audited class is the word `governing` takes the class the rule finds. The class is set before any amount is split by class, and the rule runs again, with its trace, in the classification stage.
+
+### 2026-12-02, work package 6, case W1
+
+Cases rebuilt: all 23, for the new Form 940 and the check against it. W1 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0011`). All 661 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for W1 with 0 errors (its one warning is the handwriting note that was there before).
+
+Facts planted in W1:
+
+- Four roofers received supper money of 150 on four overtime nights, 4 and 18 April and 2 and 16 May 2025, 2,400 in all. The register shows each on its own line with the memo "Supper money, overtime night". Supper money is not payroll for premium purposes, so the audit removes it.
+- A new document, the 2025 Form 940 for the insured, is added at the end of the document plan. It prints the total payments to all employees for the calendar year (565,935.90), the part above 7,000 for each employee, the taxable FUTA wages and the FUTA tax. It is drawn from the payroll rows, so it agrees with the register and the W-3. The new form is in `tools/forms.py` and the model in `tools/builder/documents.py`.
+- The rule VERIFICATION-940-943 compares the audited payroll with Form 940 line 3 and finds no difference. The check is in the trace and in `derived.reconciliation`.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 65,023.42 | 65,023.42 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New finding | | F8-SUPPER_MONEY, payroll down 2,400, premium effect -328.11 |
+| Reconciliation | | form_940 line 3 against the register, difference 0.00 |
+
+The final premium does not move, because the audit removes the supper money from payroll again. The case's own figures in the narrative are unchanged.
+
+The payload lists the Form 940 under `sources.payroll` with the source type `form_940`.

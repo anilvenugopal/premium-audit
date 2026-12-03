@@ -264,37 +264,61 @@
                 "document_id": "D002",
                 "raw": "283.50",
                 "sheet": "Payroll Register",
-                "cell": "H77"
+                "cell": "H67"
               },
               {
                 "document_id": "D002",
                 "raw": "283.50",
                 "sheet": "Payroll Register",
-                "cell": "H87"
+                "cell": "H81"
+              },
+              {
+                "document_id": "D002",
+                "raw": "283.50",
+                "sheet": "Payroll Register",
+                "cell": "H81"
+              },
+              {
+                "document_id": "D002",
+                "raw": "283.50",
+                "sheet": "Payroll Register",
+                "cell": "H95"
+              },
+              {
+                "document_id": "D002",
+                "raw": "283.50",
+                "sheet": "Payroll Register",
+                "cell": "H95"
               },
               {
                 "document_id": "D002",
                 "raw": "472.50",
                 "sheet": "Payroll Register",
-                "cell": "H97"
-              },
-              {
-                "document_id": "D002",
-                "raw": "567.00",
-                "sheet": "Payroll Register",
-                "cell": "H108"
+                "cell": "H109"
               },
               {
                 "document_id": "D002",
                 "raw": "472.50",
                 "sheet": "Payroll Register",
-                "cell": "H119"
+                "cell": "H109"
               },
               {
                 "document_id": "D002",
                 "raw": "567.00",
                 "sheet": "Payroll Register",
-                "cell": "H130"
+                "cell": "H124"
+              },
+              {
+                "document_id": "D002",
+                "raw": "472.50",
+                "sheet": "Payroll Register",
+                "cell": "H135"
+              },
+              {
+                "document_id": "D002",
+                "raw": "567.00",
+                "sheet": "Payroll Register",
+                "cell": "H146"
               }
             ]
           }
@@ -332,51 +356,75 @@
               },
               {
                 "document_id": "D002",
-                "raw": "216.00",
+                "raw": "288.00",
                 "sheet": "Payroll Register",
-                "cell": "H78"
+                "cell": "H68"
               },
               {
                 "document_id": "D002",
                 "raw": "216.00",
                 "sheet": "Payroll Register",
-                "cell": "H88"
+                "cell": "H82"
+              },
+              {
+                "document_id": "D002",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H82"
+              },
+              {
+                "document_id": "D002",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H96"
+              },
+              {
+                "document_id": "D002",
+                "raw": "216.00",
+                "sheet": "Payroll Register",
+                "cell": "H96"
               },
               {
                 "document_id": "D002",
                 "raw": "504.00",
                 "sheet": "Payroll Register",
-                "cell": "H98"
+                "cell": "H110"
+              },
+              {
+                "document_id": "D002",
+                "raw": "504.00",
+                "sheet": "Payroll Register",
+                "cell": "H110"
               },
               {
                 "document_id": "D002",
                 "raw": "432.00",
                 "sheet": "Payroll Register",
-                "cell": "H109"
+                "cell": "H125"
               },
               {
                 "document_id": "D002",
                 "raw": "504.00",
                 "sheet": "Payroll Register",
-                "cell": "H120"
+                "cell": "H136"
               },
               {
                 "document_id": "D002",
                 "raw": "504.00",
                 "sheet": "Payroll Register",
-                "cell": "H131"
+                "cell": "H147"
               },
               {
                 "document_id": "D002",
                 "raw": "504.00",
                 "sheet": "Payroll Register",
-                "cell": "H131"
+                "cell": "H147"
               },
               {
                 "document_id": "D002",
                 "raw": "504.00",
                 "sheet": "Payroll Register",
-                "cell": "H131"
+                "cell": "H147"
               }
             ]
           }
@@ -402,6 +450,171 @@
       "checks_before_raising": [
         {
           "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-SUPPER_MONEY",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "GA",
+      "class_code": "5551",
+      "exposure_change": -2400.0,
+      "premium_change": -328.11,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[1001].pay_components[5].amount",
+          "raw": null,
+          "value": 600.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J76"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J90"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J104"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J119"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1002].pay_components[5].amount",
+          "raw": null,
+          "value": 600.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J77"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J91"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J105"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J120"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1003].pay_components[5].amount",
+          "raw": null,
+          "value": 600.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J78"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J92"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J106"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J121"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[1004].pay_components[5].amount",
+          "raw": null,
+          "value": 600.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D002",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J79"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J93"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J107"
+              },
+              {
+                "document_id": "D002",
+                "raw": "150.00",
+                "sheet": "Payroll Register",
+                "cell": "J122"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
           "result": "passed"
         }
       ],
@@ -1051,33 +1264,41 @@
         {
           "order": 2,
           "kind": "finding",
-          "ref": "F4-2001",
-          "description": "1-B-2-a Standard exception, clerical",
-          "amount": 7392.5,
-          "running_total": 61384.24
+          "ref": "F8-SUPPER_MONEY",
+          "description": "Payroll rule, pay components",
+          "amount": -328.12,
+          "running_total": 53663.62
         },
         {
           "order": 3,
           "kind": "finding",
-          "ref": "F5-S01",
-          "description": "2-H Uninsured subcontractors",
-          "amount": 2214.77,
-          "running_total": 63599.01
+          "ref": "F4-2001",
+          "description": "1-B-2-a Standard exception, clerical",
+          "amount": 7392.5,
+          "running_total": 61056.12
         },
         {
           "order": 4,
           "kind": "finding",
-          "ref": "F5-S02",
+          "ref": "F5-S01",
           "description": "2-H Uninsured subcontractors",
-          "amount": 3260.64,
-          "running_total": 66859.65
+          "amount": 2214.77,
+          "running_total": 63270.89
         },
         {
           "order": 5,
           "kind": "finding",
+          "ref": "F5-S02",
+          "description": "2-H Uninsured subcontractors",
+          "amount": 3260.65,
+          "running_total": 66531.54
+        },
+        {
+          "order": 6,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": -1836.23,
+          "amount": -1508.12,
           "running_total": 65023.42
         }
       ],
@@ -1134,8 +1355,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 157788.5,
-        "amount_b": 157788.5,
+        "amount_a": 160188.5,
+        "amount_b": 160188.5,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -1145,9 +1366,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 152203.3,
-        "amount_b": 157788.5,
-        "difference": -5585.2,
+        "amount_a": 154555.3,
+        "amount_b": 160188.5,
+        "difference": -5633.2,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -1216,6 +1437,17 @@
         "difference": -4488.4,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
+      },
+      {
+        "source_a": "form_940 line 3",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025",
+        "amount_a": 565935.9,
+        "amount_b": 565935.9,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
       }
     ],
     "payroll_by_state": [
@@ -1494,6 +1726,31 @@
         ]
       },
       {
+        "instance_id": "F8-SUPPER_MONEY",
+        "fields": [
+          {
+            "field": "workers[1001].pay_components[5].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1002].pay_components[5].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1003].pay_components[5].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[1004].pay_components[5].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F4-2001",
         "fields": [
           {
@@ -1674,7 +1931,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 111,
+          "values": 115,
           "from": "2025-01-10",
           "to": "2026-03-20",
           "documents": [
@@ -1695,7 +1952,7 @@
         },
         {
           "path": "sources.payroll[*].amount",
-          "values": 15,
+          "values": 16,
           "from": "2025-01-01",
           "to": "2025-12-31",
           "documents": [
@@ -1712,7 +1969,8 @@
             "D013",
             "D015",
             "D016",
-            "D017"
+            "D017",
+            "D041"
           ]
         }
       ],
@@ -1737,13 +1995,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 131,
+        "used": 135,
         "out_of_period": 19,
-        "split": 7,
+        "split": 8,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 131 facts used, 19 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 135 facts used, 19 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1834,12 +2092,48 @@
       "explanation": "Completeness check read its fields and raised completeness"
     },
     {
+      "rule_id": "VERIFICATION-940-943",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "sources.payroll[*].source_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "federal_form_difference_floor",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "federal_form_difference_percent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "reconciliations": 1,
+        "over_tolerance": 0
+      },
+      "explanation": "Federal forms: 0 over tolerance"
+    },
+    {
       "rule_id": "CHK-RECONCILIATION",
       "version": "1.0",
       "inputs": [
         {
           "path": "sources.payroll[*].amount",
-          "values": 15,
+          "values": 16,
           "from": "2025-01-01",
           "to": "2025-12-31",
           "documents": [
@@ -1856,7 +2150,8 @@
             "D013",
             "D015",
             "D016",
-            "D017"
+            "D017",
+            "D041"
           ]
         }
       ],
@@ -1912,7 +2207,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 111,
+          "values": 115,
           "from": "2025-01-10",
           "to": "2026-03-20",
           "documents": [
@@ -2046,12 +2341,52 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "PAYROLL-COMPONENT-TREATMENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 115,
+          "from": "2025-01-10",
+          "to": "2026-03-20",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "supper_money_included",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 16,
+        "excluded": "2400.00",
+        "added": "0.00",
+        "kept": "0.00",
+        "held": 0
+      },
+      "explanation": "Pay components: 2400.00 excluded from payroll, 0.00 added, 0.00 kept, 0 held for review"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 111,
+          "values": 115,
           "from": "2025-01-10",
           "to": "2026-03-20",
           "documents": [
@@ -2087,7 +2422,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 111,
+          "values": 115,
           "from": "2025-01-10",
           "to": "2026-03-20",
           "documents": [
@@ -2158,9 +2493,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "components": 0
+        "findings": 1,
+        "components": 1
       },
-      "explanation": "F8: 0 pay components changed payroll"
+      "explanation": "F8: 1 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -2362,7 +2698,7 @@
       "inputs": [
         {
           "path": "sources.payroll[*].amount",
-          "values": 15,
+          "values": 16,
           "from": "2025-01-01",
           "to": "2025-12-31",
           "documents": [
@@ -2379,7 +2715,8 @@
             "D013",
             "D015",
             "D016",
-            "D017"
+            "D017",
+            "D041"
           ]
         }
       ],
@@ -2457,7 +2794,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 111,
+          "values": 115,
           "from": "2025-01-10",
           "to": "2026-03-20",
           "documents": [
@@ -2697,7 +3034,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 111,
+          "values": 115,
           "from": "2025-01-10",
           "to": "2026-03-20",
           "documents": [
@@ -2757,10 +3094,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 5,
+        "steps": 6,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 5 steps, residual 0.0"
+      "explanation": "Reconciliation in 6 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2886,9 +3223,9 @@
       "to": "2026-02-28"
     },
     "counts": {
-      "used": 131,
+      "used": 135,
       "out_of_period": 19,
-      "split": 7,
+      "split": 8,
       "unknown_period": 0,
       "conflicts": 0
     },
@@ -2897,7 +3234,7 @@
       {
         "document_id": "D002",
         "record_type": "payroll_register",
-        "inside": 42,
+        "inside": 46,
         "outside": 9,
         "period": {
           "from": "2025-01-01",
@@ -2986,6 +3323,17 @@
       {
         "document_id": "D019",
         "record_type": "irs_1099_nec",
+        "inside": 1,
+        "outside": 0,
+        "period": {
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        },
+        "treatment": "prorated"
+      },
+      {
+        "document_id": "D041",
+        "record_type": "irs_940",
         "inside": 1,
         "outside": 0,
         "period": {

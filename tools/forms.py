@@ -459,6 +459,30 @@ def f8027(c, rec, d):
     c.setFont('Sans', 7); c.drawString(36, 30, 'For Privacy Act and Paperwork Reduction Act Notice, see the separate instructions.'); c.drawRightString(576, 30, 'Form 8027 (%s)' % d['year']); c.showPage()
 
 
+def f940(c, rec, d):
+    """Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return. d: year, ein, name, trade, address, city, l3, l4, l5, l7, l8, l13, signer, title, date."""
+    rec.new_page('irs_940')
+    c.setFont('SansB', 15); c.drawString(36, 750, 'Form 940 for %s:' % d['year'])
+    c.setFont('SansB', 11); c.drawString(205, 752, "Employer's Annual Federal Unemployment (FUTA) Tax Return")
+    c.setFont('Sans', 7); c.drawString(205, 742, 'Department of the Treasury - Internal Revenue Service'); c.drawRightString(576, 752, 'OMB No. 1545-0028')
+    _box(c, 36, 640, 540, 92); c.setFont('Sans', 7.5)
+    c.drawString(40, 722, 'Employer identification number (EIN)'); rec.text(c, 200, 720, d['ein'], 'employer_ein', 'Mono', 11)
+    c.setFont('Sans', 7.5); c.drawString(40, 704, 'Name (not your trade name)'); rec.text(c, 160, 702, d['name'], 'employer_name', 'Sans', 9.5)
+    c.setFont('Sans', 7.5); c.drawString(40, 686, 'Trade name (if any)'); rec.text(c, 160, 684, d.get('trade', ''), 'trade_name' if d.get('trade') else None, 'Sans', 9.5)
+    c.setFont('Sans', 7.5); c.drawString(40, 668, 'Address'); rec.text(c, 160, 666, d['address'], 'employer_address', 'Sans', 9.5); rec.text(c, 160, 652, d['city'], 'employer_city', 'Sans', 9.5)
+    c.setFont('SansB', 9); c.setFillGray(0.85); c.rect(36, 612, 540, 14, fill=1, stroke=0); c.setFillGray(0)
+    c.drawString(40, 616, 'Part 2:  Determine your FUTA tax before adjustments for %s.' % d['year'])
+    y = 592
+    for n, t, v, f in [('3', 'Total payments to all employees', d['l3'], 'line_3_total_payments'), ('4', 'Payments exempt from FUTA tax', d['l4'], None),
+                       ('5', 'Total of payments made to each employee in excess of $7,000', d['l5'], 'line_5_excess_payments'), ('6', 'Subtotal. Add lines 4 and 5', D(d['l4']) + D(d['l5']), None),
+                       ('7', 'Total taxable FUTA wages. Subtract line 6 from line 3', d['l7'], 'line_7_taxable_wages'), ('8', 'FUTA tax before adjustments. Multiply line 7 by 0.006', d['l8'], 'line_8_futa_tax'),
+                       ('12', 'Total FUTA tax after adjustments', d['l8'], None), ('13', 'FUTA tax deposited for the year', d['l13'], None)]:
+        c.setFont('SansB', 8); c.drawString(40, y, n); c.setFont('Sans', 7.8); c.drawString(62, y, t); _box(c, 466, y - 3, 110, 13); rec.rtext(c, 572, y, fmt(v), f, 'Mono', 9, value=D(v)); y -= 20
+    y -= 16; c.setFont('Sans', 7.3); c.drawString(36, y, 'Under penalties of perjury, I declare that I have examined this return and to the best of my knowledge and belief, it is true, correct, and complete.')
+    y -= 26; c.drawString(36, y, 'Signature'); c.setFont('Hand2', 12); c.drawString(84, y, d['signer']); c.setFont('Sans', 7.3); c.drawString(300, y, 'Title  ' + d['title'] + '     Date  ' + d['date'])
+    c.setFont('Sans', 7); c.drawString(36, 30, 'For Privacy Act and Paperwork Reduction Act Notice, see the separate instructions.'); c.drawRightString(576, 30, 'Form 940 (%s)' % d['year']); c.showPage()
+
+
 def policy_information_page(c, rec, d):
     """Workers compensation and employers liability policy information page. d: carrier, producer, policy_number,
     period_from, period_to, name, fein, address, city, entity_type, states_3a, states_3c, el_limits, rows [(state, class, description, estimate, rate)], deposit."""

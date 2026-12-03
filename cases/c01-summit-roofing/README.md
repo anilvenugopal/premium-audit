@@ -10,7 +10,7 @@ A roofing contractor in Marietta, Georgia, audited in the field after a year in 
 | Outcome | Complete, additional premium |
 | Final premium | 65,023.42, against a deposit of 55,868.08 |
 | Adjustment | 9,155.34 |
-| Files received | 28 files holding 40 documents |
+| Files received | 29 files holding 41 documents |
 | Planted data quality issues | 5 |
 
 ## The scenario
@@ -183,6 +183,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D038 | [GA SOS annual registration 2025.pdf](documents/GA%20SOS%20annual%20registration%202025.pdf) | State annual registration | PDF, 1 page | Summit's Georgia annual registration, naming Daniel Kessler as managing member and registered agent |
 | D039 | [Summit job list 2025-26.pdf](documents/Summit%20job%20list%202025-26.pdf) | Job list | PDF, 1 page | The job list for the policy year: ten jobs with site addresses, dates and crews |
 | D040 | [Peak Gutter labor agreement.docx](documents/Peak%20Gutter%20labor%20agreement.docx) | Subcontract agreement | DOCX | Peak Gutter's labor-only agreement, as a Word document |
+| D041 | [2025 Form 940 Summit Roofing.pdf](documents/2025%20Form%20940%20Summit%20Roofing.pdf) | Form 940 annual federal unemployment return | PDF, 1 page |  |
 
 ## The planted data quality issues
 
@@ -201,6 +202,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F1 Exposure differs from estimate | F1-GA-5551 | confirmed | 67,537.40 | 10,146.55 |
 | F1 Exposure differs from estimate | F1-GA-8810 | confirmed | -59,056.00 | -76.06 |
 | F8 Pay component error | F8-OT | confirmed | -13,724.50 | -1,876.34 |
+| F8 Pay component error | F8-SUPPER_MONEY | confirmed | -2,400.00 | -328.11 |
 | F4 Unsupported split or exception class | F4-2001 | confirmed | 54,600.00 | 7,392.50 |
 | F5 Uninsured subcontractor | F5-S01 | confirmed | 16,200.00 | 2,214.78 |
 | F5 Uninsured subcontractor | F5-S02 | confirmed | 23,850.00 | 3,260.65 |
@@ -223,9 +225,9 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 278 |
-| Derived, with formula and every input verified | 209 |
-| Carrier system record | 109 |
+| Exact location, printed text verified | 283 |
+| Derived, with formula and every input verified | 212 |
+| Carrier system record | 110 |
 | Date printed where its validity says, and matching | 121 |
 | Unverified | 0 |
 
@@ -319,7 +321,7 @@ Blue Ridge Sheet Metal's employer number, read from its W-9, which arrived attac
 
 ## The quality check
 
-tools/quality_check.py checked 28 files and 2424 labelled values.
+tools/quality_check.py checked 29 files and 2545 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -331,7 +333,7 @@ tools/quality_check.py checked 28 files and 2424 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 750 of 751 confirmed (683 exactly, 61 by OCR of the page, 6 by OCR of the value's region) | 0 | 1 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 847 of 848 confirmed (780 exactly, 61 by OCR of the page, 6 by OCR of the value's region) | 0 | 1 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

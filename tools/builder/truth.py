@@ -64,6 +64,13 @@ class Truth:
         if policy_only: out = [r for r in out if self.in_policy(r)]
         return out
 
+    def annual_gross(self, entity, year):
+        """Gross pay of an entity's checks dated in a calendar year, and each worker's share of it. Pay from before the case's own schedule is left out."""
+        by = {}
+        for r in self.rows_for(entity=entity):
+            if r['pay_date'].year == year and not r.get('stray'): by[r['emp_id']] = by.get(r['emp_id'], D(0)) + r['gross']
+        return sum(by.values(), D(0)), by
+
     def quarter_totals(self, entity, quarter):
         return P.by_quarter(self.rows_for(entity=entity)).get(quarter)
 

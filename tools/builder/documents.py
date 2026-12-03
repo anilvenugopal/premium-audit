@@ -304,6 +304,15 @@ def m_w3(case, doc):
 @renderer('irs_w3')
 def r_w3(c, rec, v, case, doc): F.w3(c, rec, v)
 
+@model('irs_940')
+def m_940(case, doc):
+    e = case.truth.entities[doc['entity']]; y = int(doc['year']); total, by = case.truth.annual_gross(doc['entity'], y)
+    excess = sum((max(D(0), v - D(str(doc.get('wage_base', 7000)))) for v in by.values()), D(0)); taxable = total - excess; tax = m(taxable * D('0.006'))
+    return dict(year=str(y), ein=e['ein'], name=e['name'], trade=e.get('trade', ''), address=e['address'], city=e['city'], l3=total, l4=D(0), l5=excess, l7=taxable, l8=tax, l13=tax, signer=e['signer'], title=e['signer_title'], date=f'01/29/{y + 1}')
+
+@renderer('irs_940')
+def r_940(c, rec, v, case, doc): F.f940(c, rec, v)
+
 def dept_wages(case, entity, year, depts):
     return sum((r['gross'] for r in case.truth.rows_for(entity=entity) if r['pay_date'].year == int(year) and r['dept'] in depts), D(0))
 

@@ -107,6 +107,8 @@ def build_payload(case, figs):
         d = plan.get(l['document_key'].replace('-copy', ''), {}); t = l['pages'][0]['doc_type'] if l['pages'] else ''
         if t == 'irs_941' and 'quarter' in d:
             sources.append({'source_type': 'form_941', 'entity_id': d['entity'], 'period': d['quarter'], 'amount': doc_value(l['document_key'], 'line_5c_medicare_wages')})
+        elif t == 'irs_940':
+            sources.append({'source_type': 'form_940', 'entity_id': d['entity'], 'amount': doc_value(l['document_key'], 'line_3_total_payments')})
         elif t == 'irs_941x':
             orig = l['document_key'].replace('-941x', ''); od = plan[orig]
             sources.append({'source_type': 'form_941', 'entity_id': od['entity'], 'period': od['quarter'], 'amount': doc_value(l['document_key'], f"line_{[x for x in spec['defects'] if x.get('document') == orig][0]['correction']['line']}_corrected")})

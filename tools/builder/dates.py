@@ -52,7 +52,7 @@ def location(lab, f):
 # ---------------------------------------------------------------- 1. dates of each document
 # Where the plan gives the quarter, the year or the span, and which printed field repeats it.
 QUARTER_PLAN = {'irs_941': 'quarter', 'state_ui_wage_report': 'quarter_end', 'payroll_summary_pdf': None, 'payroll_journal_pdf': None}
-YEAR_PLAN = {'irs_w3', 'irs_1099_set', 'irs_8027', 'tax_return_business', 'trial_balance_xlsx', 'vendor_detail_csv'}
+YEAR_PLAN = {'irs_940', 'irs_w3', 'irs_1099_set', 'irs_8027', 'tax_return_business', 'trial_balance_xlsx', 'vendor_detail_csv'}
 SPAN_PLAN = {'payroll_register_xlsx', 'dispatch_summary'}
 PERIOD_FIELD = {'policy_information_page': ('policy_period', True), 'voluntary_audit_form': ('policy_period', True), 'gl_declarations': ('policy_period', True), 'business_license': ('license_period', False)}
 DATE_FIELD = {'business_registration': 'filed_date', 'certificate_of_insurance': 'issue_date', 'irs_w9': 'w9_date', 'apprentice_agreement': 'signed_date', 'cancellation_notice': 'notice_date',
