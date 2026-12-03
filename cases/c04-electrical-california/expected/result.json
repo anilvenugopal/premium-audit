@@ -3748,6 +3748,62 @@
       "explanation": "Records requested: 1"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-09-01",
+          "to": "2026-08-31",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-09-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 5
+      },
+      "explanation": "Statistical report first: 5 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -3789,8 +3845,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -3864,5 +3920,48 @@
     ],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2027-03-01",
+    "due_date": "2027-05-01",
+    "exposure_records": [
+      {
+        "state": "CA",
+        "class_code": "5140",
+        "exposure": 478170.85,
+        "rate": 5.03,
+        "premium": 24051.99
+      },
+      {
+        "state": "CA",
+        "class_code": "5190",
+        "exposure": 178897.8,
+        "rate": 10.21,
+        "premium": 18265.47
+      },
+      {
+        "state": "CA",
+        "class_code": "5195",
+        "exposure": 191649.85,
+        "rate": 4.29,
+        "premium": 8221.78
+      },
+      {
+        "state": "CA",
+        "class_code": "8742",
+        "exposure": 257799.96,
+        "rate": 0.89,
+        "premium": 2294.42
+      },
+      {
+        "state": "CA",
+        "class_code": "8810",
+        "exposure": 122079.88,
+        "rate": 0.44,
+        "premium": 537.15
+      }
+    ],
+    "no_exposure": false
   }
 }

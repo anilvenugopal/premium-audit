@@ -2142,6 +2142,62 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-04-01",
+          "to": "2026-03-31",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-04-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 4
+      },
+      "explanation": "Statistical report first: 4 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -2183,8 +2239,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0016",
-    "content_hash": "sha256:9d7b1fd05948b1b4d0e56ef4164ea424df752b9d5a0793eaa77a4c3f1f5c0604"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -2233,5 +2289,41 @@
     ],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2026-10-01",
+    "due_date": "2026-12-01",
+    "exposure_records": [
+      {
+        "state": "VA",
+        "class_code": "8742",
+        "exposure": 231000.12,
+        "rate": 0.29,
+        "premium": 669.9
+      },
+      {
+        "state": "VA",
+        "class_code": "8803",
+        "exposure": 182000.0,
+        "rate": 0.06,
+        "premium": 109.2
+      },
+      {
+        "state": "VA",
+        "class_code": "8810",
+        "exposure": 897598.78,
+        "rate": 0.12,
+        "premium": 1077.12
+      },
+      {
+        "state": "VA",
+        "class_code": "99010",
+        "exposure": 44000.06,
+        "rate": 1.06,
+        "premium": 466.4
+      }
+    ],
+    "no_exposure": false
   }
 }

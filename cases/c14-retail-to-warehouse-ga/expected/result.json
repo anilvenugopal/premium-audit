@@ -3251,6 +3251,62 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-03-01",
+          "to": "2026-02-28",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 4
+      },
+      "explanation": "Statistical report first: 4 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -3292,8 +3348,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-UNPUBLISHED",
-    "content_hash": "sha256:9112c683d5d87fe5828c4b571c322a79c1dbc0680cff220fd2115f6673755439"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -3356,5 +3412,41 @@
     ],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2026-09-01",
+    "due_date": "2026-11-01",
+    "exposure_records": [
+      {
+        "state": "GA",
+        "class_code": "5403",
+        "exposure": 4960.0,
+        "rate": 5.68,
+        "premium": 281.73
+      },
+      {
+        "state": "GA",
+        "class_code": "8017",
+        "exposure": 143190.47,
+        "rate": 1.28,
+        "premium": 1832.84
+      },
+      {
+        "state": "GA",
+        "class_code": "8292",
+        "exposure": 197808.05,
+        "rate": 3.12,
+        "premium": 6171.61
+      },
+      {
+        "state": "GA",
+        "class_code": "8810",
+        "exposure": 44000.06,
+        "rate": 0.14,
+        "premium": 61.6
+      }
+    ],
+    "no_exposure": false
   }
 }

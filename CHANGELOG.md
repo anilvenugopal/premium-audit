@@ -774,3 +774,20 @@ Cases rebuilt: all 23. W3 and W16 change only in the trace of their results and 
 - Only California had a deadline in the audit clock table. The Pennsylvania and North Carolina deadlines (30 and 45 business days) are test values, marked `design_decision`. Searches found no statute or bureau rule that sets either. This is a dataset need.
 - Holidays are not excluded, because no holiday table is loaded.
 - The result does not hold the deadline in a field yet. It is in the trace only, and the result schema has no place for it (the flag list allows three kinds of flag). The case also has no record of the day the carrier paid the return premium, so "paid within the deadline" is not tested, only the deadline.
+
+### 2026-12-03, work package 6, a first unit statistical report in the results
+
+Cases rebuilt: all 23. Every result of a completed workers compensation audit gains a `statistical_report` block, and the trace gains one entry. The rule set is RS-R2-0018. Nothing else changes: I compared every rebuilt result with the committed one and found no difference apart from `trace`, `ruleset` and `statistical_report`. Premiums, outcomes, findings and review items are unchanged in all 23 cases. Tests: 675. Checks: schema, cross case, catalogue and matching report no errors. The quality check was run on W19. The documents and labels of the other cases did not change, so I did not run the slow quality and payload against document checks on them.
+
+**What the report holds.** The audited exposure by state and class, with the manual rate and the manual premium of each class, the valuation date and the due date. The dates come from the table `statistical_reporting`: valued 18 months after the month the policy takes effect and due 2 months later. W3 (policy from 1 April 2025) is valued on 1 October 2026 and due on 1 December 2026.
+
+| Case | Report |
+| --- | --- |
+| 20 workers compensation cases that completed an audit | First report, with one record for each state and class of the audited exposure |
+| W19, revised audit | Correction report, correction type `revised_audit`. The first audit of W19 has the ordinary first report |
+| W8, no response | No report. The audit was not completed, so there is no audited exposure |
+| W5, W7 and W16 (general liability) | No report. The rule is for workers compensation |
+
+- The no-exposure report and the report for a three-year fixed-rate policy are covered by unit tests only. No case has no exposure or a fixed-rate policy. W26 is the case planned for no exposure.
+- The statistical code of a record is not given, because the case files hold no statistical codes.
+- The report is built from the audited exposure of the result, not from the payload. This follows the rest of the answer key, which is built from the case truth.

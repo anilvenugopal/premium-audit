@@ -2349,6 +2349,62 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 3
+      },
+      "explanation": "Statistical report first: 3 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -2390,8 +2446,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0015",
-    "content_hash": "sha256:444b450f174aa6734af532eac39a766b162cbd12cb729c522ad947ad0d98183e"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -2409,5 +2465,34 @@
     "split": [],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2026-07-01",
+    "due_date": "2026-09-01",
+    "exposure_records": [
+      {
+        "state": "MN",
+        "class_code": "5191",
+        "exposure": 133650.0,
+        "rate": 1.45,
+        "premium": 1937.93
+      },
+      {
+        "state": "MN",
+        "class_code": "8742",
+        "exposure": 220307.64,
+        "rate": 0.41,
+        "premium": 903.26
+      },
+      {
+        "state": "MN",
+        "class_code": "8810",
+        "exposure": 1786015.16,
+        "rate": 0.16,
+        "premium": 2857.62
+      }
+    ],
+    "no_exposure": false
   }
 }

@@ -2600,6 +2600,62 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-03-01",
+          "to": "2026-02-28",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 4
+      },
+      "explanation": "Statistical report first: 4 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -2641,8 +2697,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0015",
-    "content_hash": "sha256:444b450f174aa6734af532eac39a766b162cbd12cb729c522ad947ad0d98183e"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -2761,5 +2817,41 @@
     ],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2026-09-01",
+    "due_date": "2026-11-01",
+    "exposure_records": [
+      {
+        "state": "AL",
+        "class_code": "7229",
+        "exposure": 245299.2,
+        "rate": 6.35,
+        "premium": 15576.5
+      },
+      {
+        "state": "MS",
+        "class_code": "7228",
+        "exposure": 86320.0,
+        "rate": 4.65,
+        "premium": 4013.88
+      },
+      {
+        "state": "MS",
+        "class_code": "7229",
+        "exposure": 155051.74,
+        "rate": 5.89,
+        "premium": 9132.55
+      },
+      {
+        "state": "MS",
+        "class_code": "8810",
+        "exposure": 219759.8,
+        "rate": 0.16,
+        "premium": 351.62
+      }
+    ],
+    "no_exposure": false
   }
 }

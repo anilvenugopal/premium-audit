@@ -53,3 +53,23 @@ def test_version_boundary():
 def test_nothing_to_do():
     ev = make(**KW); ctx, entry = run(RULE, ev)
     assert entry is None and not ctx.acc['review_items'] and not any(ctx.acc.get(k) for k in ('adjustments', 'collectability', 'noncompliance', 'audit_period', 'statistical_report'))
+
+
+def _given(aud, noncompliant=False):
+    ev = make(state='GA'); ev.spec['policy'].update(effective='2025-03-01'); ctx = E.Ctx(ev, aud, {}, work()); ctx.vars.update(noncompliant=noncompliant)
+    return ev, ctx, ev.statistical_given(ctx)
+
+
+def test_case_facts_hold_the_audited_exposure_with_its_rate_and_premium():
+    ev, ctx, given = _given({('GA', '5551'): D('50000.00')}); rec = given['report']['classes'][0]
+    assert rec['exposure'] == 50000.0 and rec['rate'] == float(ev.rate('GA', '5551')) and rec['premium'] == float(D('50000.00') / 100 * ev.rate('GA', '5551')) and 'correction_type' not in given['report']
+
+
+def test_case_facts_for_no_exposure_and_for_a_revised_audit():
+    assert _given({})[2]['report']['no_exposure'] is True
+    ev = make(state='GA'); ev.spec['revision'] = {'_running': 'revised'}; ctx = E.Ctx(ev, {}, {}, work()); ctx.vars['noncompliant'] = False
+    assert ev.statistical_given(ctx)['report']['correction_type'] == 'revised_audit'
+
+
+def test_case_facts_are_empty_for_an_audit_that_was_not_completed():
+    assert _given({('GA', '5551'): D('50000.00')}, noncompliant=True)[2] == {}

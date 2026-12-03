@@ -36,7 +36,7 @@ depends_on: []
 sequence: 25
 
 # What the rule does, written for an auditor.
-explanation: 'Produces the first unit statistical report from the audited result: the exposure records by state and class, the valuation and due dates, and a no-exposure report where there is no exposure. A three-year fixed-rate policy is first reported later. The dates count months from the month the policy takes effect.'
+explanation: 'Produces the first unit statistical report from the audited result: the exposure records by state and class, the valuation and due dates, and a no-exposure report where there is no exposure. A three-year fixed-rate policy is first reported later. The dates count months from the month the policy takes effect. Every completed workers compensation audit in the case files runs it, and its report is in the result. A revised audit gives a correction report. General liability audits have no unit statistical report.'
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Statistical report {level}: {records} records'
@@ -122,6 +122,9 @@ versions:
     - tests/rules/test_STATISTICAL-REPORT.py::timing_comes_from_the_table
     - tests/rules/test_STATISTICAL-REPORT.py::version_boundary
     - tests/rules/test_STATISTICAL-REPORT.py::nothing_to_do
+    - tests/rules/test_STATISTICAL-REPORT.py::case_facts_hold_the_audited_exposure_with_its_rate_and_premium
+    - tests/rules/test_STATISTICAL-REPORT.py::case_facts_for_no_exposure_and_for_a_revised_audit
+    - tests/rules/test_STATISTICAL-REPORT.py::case_facts_are_empty_for_an_audit_that_was_not_completed
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -131,4 +134,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: Every completed workers compensation audit runs the rule and its report is in the result
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: a first unit statistical report in every case'
   ticket: null

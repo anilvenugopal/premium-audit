@@ -1984,6 +1984,62 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-07-01",
+          "to": "2026-06-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 2
+      },
+      "explanation": "Statistical report first: 2 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -2025,8 +2081,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0016",
-    "content_hash": "sha256:9d7b1fd05948b1b4d0e56ef4164ea424df752b9d5a0793eaa77a4c3f1f5c0604"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -2056,6 +2112,29 @@
     ],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2027-01-01",
+    "due_date": "2027-03-01",
+    "exposure_records": [
+      {
+        "state": "MA",
+        "class_code": "5537",
+        "exposure": 529299.0,
+        "rate": 2.99,
+        "premium": 15826.04
+      },
+      {
+        "state": "MA",
+        "class_code": "8810",
+        "exposure": 266000.02,
+        "rate": 0.15,
+        "premium": 399.0
+      }
+    ],
+    "no_exposure": false,
+    "correction_type": "revised_audit"
   },
   "lifecycle": {
     "billed_date": "2026-10-08",

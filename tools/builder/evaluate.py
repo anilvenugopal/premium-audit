@@ -493,9 +493,20 @@ class Evaluation:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
-        self.run_stage('outcome', ctx)
+        self.run_stage('outcome', ctx, **self.statistical_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx))
         return self.assemble(ctx)
+
+    def statistical_given(self, ctx):
+        """The facts for STATISTICAL-REPORT: the audited exposure by state and class with the manual rate and premium of each, and the policy start. An audit that was not completed has no audited exposure to report.
+        A revised audit gives a correction report. A policy with no exposure gives a no-exposure report."""
+        if ctx.vars.get('noncompliant'): return {}
+        pol = self.spec['policy']
+        classes = [{'state': s, 'class_code': c, 'exposure': float(val), 'rate': float(self.rate(s, c)), 'premium': float(m(val / 100 * self.rate(s, c)))} for (s, c), val in sorted(ctx.aud.items())]
+        rep = {'state': pol['primary_state'], 'policy_start': pol['effective'], 'classes': classes}
+        if not classes: rep['no_exposure'] = True
+        if (self.spec.get('revision') or {}).get('_running') == 'revised': rep['correction_type'] = 'revised_audit'
+        return {'report': rep}
 
     def refund_given(self, ctx):
         """The facts for RETURN-PREMIUM-TIMING: the state and the day the audit was completed, for a case that asks for the check and whose audit returns premium."""
@@ -542,7 +553,7 @@ class Evaluation:
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
          'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(aud.items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 

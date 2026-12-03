@@ -2477,6 +2477,62 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2024-10-01",
+          "to": "2025-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2024-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 3
+      },
+      "explanation": "Statistical report first: 3 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -2518,8 +2574,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0015",
-    "content_hash": "sha256:444b450f174aa6734af532eac39a766b162cbd12cb729c522ad947ad0d98183e"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -2564,5 +2620,34 @@
         ]
       }
     ]
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2026-04-01",
+    "due_date": "2026-06-01",
+    "exposure_records": [
+      {
+        "state": "WI",
+        "class_code": "3632",
+        "exposure": 629212.0,
+        "rate": 2.58,
+        "premium": 16233.67
+      },
+      {
+        "state": "WI",
+        "class_code": "8742",
+        "exposure": 100800.0,
+        "rate": 0.4,
+        "premium": 403.2
+      },
+      {
+        "state": "WI",
+        "class_code": "8810",
+        "exposure": 309461.63,
+        "rate": 0.16,
+        "premium": 495.14
+      }
+    ],
+    "no_exposure": false
   }
 }

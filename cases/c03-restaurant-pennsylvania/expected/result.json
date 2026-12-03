@@ -2280,6 +2280,70 @@
       "explanation": "Records requested: 0"
     },
     {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-04-01",
+          "to": "2026-03-31",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "PA",
+            "report": "no_exposure_class_code",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-04-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 3
+      },
+      "explanation": "Statistical report first: 3 records"
+    },
+    {
       "rule_id": "OUT-NONCOMPLIANT",
       "version": "1.0",
       "inputs": [
@@ -2350,8 +2414,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0017",
-    "content_hash": "sha256:2f9aebaef637fc136e700259232ce5b8166263d39e4535e5c09ab01095c20fdb"
+    "id": "RS-R2-0018",
+    "content_hash": "sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a"
   },
   "date_check": {
     "audit_period": {
@@ -2421,5 +2485,34 @@
     ],
     "unknown_period": [],
     "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2026-10-01",
+    "due_date": "2026-12-01",
+    "exposure_records": [
+      {
+        "state": "PA",
+        "class_code": "0897",
+        "exposure": 165800.5,
+        "rate": 1.57,
+        "premium": 2603.07
+      },
+      {
+        "state": "PA",
+        "class_code": "0899",
+        "exposure": 591042.58,
+        "rate": 1.86,
+        "premium": 10993.39
+      },
+      {
+        "state": "PA",
+        "class_code": "0953",
+        "exposure": 52000.0,
+        "rate": 0.21,
+        "premium": 109.2
+      }
+    ],
+    "no_exposure": false
   }
 }
