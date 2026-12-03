@@ -8,7 +8,7 @@ Fenway Comfort Systems installs and services heating and cooling systems (5537),
 
 ## The two audits
 
-The first audit, completed on 20 August 2026, finds no certificate for Bay State and charges half its price as payroll under Rule 2-H (F5). The bill goes out on 25 August. On 10 September the insured disputes the charge and encloses Bay State's certificate, issued in June 2025 and covering the whole policy period. The revised audit, completed on 6 October 2026, accepts the certificate and removes the charge.
+The first audit, completed on 20 August 2026, finds no certificate for Bay State and charges half its price as payroll under Rule 2-H (F5). The bill goes out on 25 August. On 10 September the insured disputes the charge and encloses Bay State's certificate, issued in June 2025 and covering the whole policy period. The rule for audit windows checks the dispute against the limit for a revised audit, three years after the policy ends (the NCCI rule, the only one loaded), so the dispute of 10 September 2026 is inside the window. The revised audit, completed on 6 October 2026, accepts the certificate and removes the charge.
 
 expected/first holds the first audit. expected holds the revision, whose lifecycle points to the first audit's run.
 
