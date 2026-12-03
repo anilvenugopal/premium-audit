@@ -898,7 +898,7 @@ Cases rebuilt: all 23. W15 changes in its payload, result, billing and policy re
 
 ### 2026-12-03, work package 6, case W20 (automatic gratuities)
 
-Cases rebuilt: all 23. W20 changes in its payload, result, documents, labels and narrative. The other 22 cases are unchanged apart from nothing: no rule record changed, so the rule set stays RS-R2-0024 and no result moves. Tests: 690. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W20 report no errors.
+Cases rebuilt: all 23. W20 changes in its payload, result, documents, labels and narrative. The other 22 cases do not change at all: no rule record changed, so the rule set stays RS-R2-0024 and no result moves. Tests: 690. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W20 report no errors.
 
 **W20, automatic gratuities.** The restaurants add a 20 percent service charge to parties of eight or more and pay it to the server on the party. Two new documents show it: a menu notice, and the automatic gratuity report for 2025 (166 parties, 9,924.00 paid to five servers). The payroll register leaves the charge out. The rule PAYROLL-COMPONENT-TREATMENT includes automatic gratuities in payroll for policies from 1 January 2024 (NCCI Item B-1449), so the audit adds them. The cover email mentions both documents. A new finding, F8-AUTOMATIC_GRATUITIES, reports the amount.
 
@@ -934,7 +934,7 @@ Cases rebuilt: all 23. W10 changes in its payload, result, documents and narrati
 
 ### 2026-12-03, work package 6, cases W5, W7 and W16 (general liability payroll, minimums and coverage parts)
 
-Cases rebuilt: all 23. W5 changes in its payload, result, documents, labels, billing and policy records and narrative. W7 and W16 change only in their trace (the new subline test). The other 20 cases are unchanged apart from nothing: no rule record changed, so the rule set stays RS-R2-0024. Tests: 694. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W5 report no errors.
+Cases rebuilt: all 23. W5 changes in its payload, result, documents, labels, billing and policy records and narrative. W7 and W16 change only in their trace (the new subline test). The other 20 cases do not change at all: no rule record changed, so the rule set stays RS-R2-0024. Tests: 694. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W5 report no errors.
 
 **General liability premium chain.** The chain was class premium, then the carrier minimum. It is now class premium, then the coverage parts the policy holds (GL-COVERAGE-PARTS), then the minimum. The minimum is tested twice: each subline (premises and operations, products and completed operations) against the carrier minimum of 500 (GL-PAYROLL-DEFINITION), and then the total. A subline below the minimum is raised to it. No case has a subline below 500, so the test changes no premium in W5, W7 or W16. Because the class premium rounds the combined rate once and each subline rounds its own, a raised policy can differ by one cent from twice the minimum.
 
@@ -958,3 +958,15 @@ Cases rebuilt: all 23. W5 changes in its payload, result, documents, labels, bil
 - Test values: the flat amount for an officer (50,000.00), the charge for an additional insured (75.00 each) and the carrier minimum of 500.00 for each subline are values the project set. They need replacing with the carrier filing.
 - The change type of the payload endorsement is `other`, because the payload schema has no value for an additional insured endorsement. This is a schema gap.
 - The result has no finding for the officer flat amount. The effect is in F1.
+
+### 2026-12-03, work package 6, what is left
+
+Planted in work package 6: every row of the first table of the specification, and every fact of the second table except the three below. Not planted:
+
+- W15's Texas short job through Item 3C. A short job in a fourth state needs that state's class and loss cost rows for the driver class, a wage report for the state and the carrier's rating values. The class table and loss costs hold class 7380 only for Georgia, Louisiana, Oklahoma and Texas, and the carrier (Prairie Shield) has no rows for Georgia. The rule for additions at audit is already tested by W6, which holds an unlisted state. This is a dataset need.
+- W10's abrasive blasting with its disease loading. No class or loading could be confirmed, and the premium chain has no place for a disease loading yet.
+- W12's construction operation without separate records. The highest rated class at the job is the class the framers already carry, so planting it changes nothing.
+
+Planted but with a reading to confirm: the schedule credit on W15, a retrospectively rated policy, where the plan normally replaces schedule rating.
+
+The method page and examples viewer build (`python site/build.py`). I did not open them in a browser, because none is available here, and I changed no part of the page.
