@@ -8,6 +8,8 @@ Copper Kettle Hospitality, Inc. runs a full-service restaurant and bar on Divisi
 
 In April 2025 the owner started a catering company, Copper Kettle Catering LLC, under its own employer number. The policy does not name it. Its event chef and staff appear in the payroll service's 941s, and one of its staff filed a claim in October.
 
+A maintenance technician, hired in May 2025, repairs equipment and the building at the restaurant and at the catering kitchen. The insured reports him in the clerical class. He is a miscellaneous employee, and Tennessee gives him the governing class of the location where he works, which is the restaurant class. The kitchen staff eat a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, and the audit adds it.
+
 ## Defects in the records
 
 | Issue | What the records show |
@@ -22,4 +24,4 @@ In April 2025 the owner started a catering company, Copper Kettle Catering LLC, 
 
 ## Expected results
 
-Findings are F1 by class, F8 for the overtime premium excluded, F7 for the President limited to the Tennessee weekly maximum, and F11 for the catering company, held with a coverage flag. The outcome is complete, auditor review needed. The figures are in expected/result.json.
+Findings are F1 by class, F8 for the overtime premium excluded, F7 for the President limited to the Tennessee weekly maximum, F3 for the maintenance technician, moved from the clerical class to the restaurant class, F8 for the staff meals, which the audit adds to payroll, and F11 for the catering company, held with a coverage flag. The outcome is complete, auditor review needed. The figures are in expected/result.json.

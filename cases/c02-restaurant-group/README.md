@@ -8,9 +8,9 @@ A restaurant group in Nashville, Tennessee, whose owner started a catering compa
 | Policy | WC-TN-883104, 2025-04-01 to 2026-04-01, states TN |
 | Carrier and agent | Peachstate Mutual Insurance Company, through Volunteer State Insurance Agency |
 | Outcome | Complete, auditor review needed |
-| Final premium | 7,328.64, against a deposit of 8,454.07 |
-| Adjustment | -1,125.43 |
-| Files received | 18 files holding 31 documents |
+| Final premium | 7,837.10, against a deposit of 8,454.07 |
+| Adjustment | -616.97 |
+| Files received | 19 files holding 32 documents |
 | Planted data quality issues | 8 |
 
 ## The scenario
@@ -120,8 +120,9 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D028 | [RE Catering company question.eml](documents/RE%20Catering%20company%20question.eml) | State annual registration | attachment Copper Kettle Catering annual report.pdf inside the email | The catering company's Tennessee annual report, attached to the email |
 | D029 | [RE Catering company question.eml](documents/RE%20Catering%20company%20question.eml) | Service or facility use agreement | attachment Kitchen use agreement.docx inside the email | The kitchen use agreement between the two companies, a Word file attached to the email. Delaney signs for both |
 | D030 | [First report of injury Pratt.pdf](documents/First%20report%20of%20injury%20Pratt.pdf) | First report of injury | scanned PDF, 2 pages | The first report of injury for Owen Pratt. Planted: the employer is named only as Copper Kettle, beside the catering company's employer number. Scanned |
-| D031 | [IMG_4471.jpg](documents/IMG_4471.jpg) | Form 941 | phone photograph | The second-quarter 941 again, photographed on a phone. Planted duplicate |
-| D032 | [941X Q3 2025 Copper Kettle.pdf](documents/941X%20Q3%202025%20Copper%20Kettle.pdf) | Form 941-X adjusted quarterly return | PDF, 1 page | The 941-X correcting the third-quarter Medicare wages |
+| D031 | [Kitchen staff meal log.pdf](documents/Kitchen%20staff%20meal%20log.pdf) | Other | PDF, 1 page |  |
+| D032 | [IMG_4471.jpg](documents/IMG_4471.jpg) | Form 941 | phone photograph | The second-quarter 941 again, photographed on a phone. Planted duplicate |
+| D033 | [941X Q3 2025 Copper Kettle.pdf](documents/941X%20Q3%202025%20Copper%20Kettle.pdf) | Form 941-X adjusted quarterly return | PDF, 1 page | The 941-X correcting the third-quarter Medicare wages |
 
 ## The planted data quality issues
 
@@ -131,7 +132,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | DQ5 | 18 | quality | The second quarter total in the 2025 register is 1,000.00 higher than its check date totals | D016 | corrected value, affects premium |
 | DQ6 | 9 | quality | Three gross pay cells in the register are stored as text | D016 | corrected value |
 | DQ4 | 18 | quality | The catering summary for the third quarter is headed Quarter 2. The check dates show the third quarter | D019 | corrected value |
-| DQ1 | 16 | duplicated | The second quarter 941 arrived twice: in the scanned set and as a phone photo | D003, D031 | counted once |
+| DQ1 | 16 | duplicated | The second quarter 941 arrived twice: in the scanned set and as a phone photo | D003, D032 | counted once |
 | DQ3 | 1 | missing | The fourth quarter 2025 Tennessee wage report is missing from the set. The 941 and the register cover the quarter | D014 | used independent source |
 | DQ7 | 13 | conflicting | The payroll report includes reported tips and full overtime pay in class 9082, reports the President at full salary, and leaves out the catering company | D024 | used independent source, affects premium |
 | DQ8 | 5 | conflicting | The first report of injury names the employer only as Copper Kettle, a name both companies use. The employer number on the report is Copper Kettle Catering LLC's, so the claim belongs to the catering company | D030 | no effect |
@@ -140,23 +141,25 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-TN-9082 | confirmed | -70,211.72 | -721.92 |
+| F1 Exposure differs from estimate | F1-TN-9082 | confirmed | -21,471.72 | -220.77 |
 | F1 Exposure differs from estimate | F1-TN-9083 | confirmed | -46,812.00 | -385.96 |
 | F8 Pay component error | F8-OT | confirmed | -4,714.50 | -45.26 |
+| F8 Pay component error | F8-STORE_CERTIFICATE | confirmed | 6,500.00 | 67.81 |
 | F7 Officer or owner error | F7-101 | confirmed | -33,642.94 | -350.96 |
 | F11 Unlisted entity | F11-E2 | indeterminate | 99,274.00 | within class totals |
+| F3 Wrong classification | F3-190 | confirmed | 42,240.00 | 389.24 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | TN |  |  | 7,272.05 |
-| experience mod | TN |  | 0.97 | 7,053.89 |
-| standard premium | TN |  |  | 7,053.89 |
-| premium discount | TN |  |  | 7,053.89 |
-| expense constant | TN |  |  | 7,213.89 |
-| terrorism | TN |  |  | 7,328.64 |
-| minimum premium | TN |  |  | 7,328.64 |
+| manual premium | TN |  |  | 7,788.70 |
+| experience mod | TN |  | 0.97 | 7,555.04 |
+| standard premium | TN |  |  | 7,555.04 |
+| premium discount | TN |  |  | 7,555.04 |
+| expense constant | TN |  |  | 7,715.04 |
+| terrorism | TN |  |  | 7,837.10 |
+| minimum premium | TN |  |  | 7,837.10 |
 
 ## Human review
 
@@ -174,10 +177,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 358 |
-| Derived, with formula and every input verified | 280 |
-| Carrier system record | 103 |
-| Date printed where its validity says, and matching | 106 |
+| Exact location, printed text verified | 369 |
+| Derived, with formula and every input verified | 284 |
+| Carrier system record | 104 |
+| Date printed where its validity says, and matching | 114 |
 | Unverified | 0 |
 
 Three values from the expected payload show the forms a source takes.
@@ -287,7 +290,7 @@ A server's reported tips for a quarter, added from each register cell. Tennessee
 
 ## The quality check
 
-tools/quality_check.py checked 18 files and 5653 labelled values.
+tools/quality_check.py checked 19 files and 5815 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -299,12 +302,14 @@ tools/quality_check.py checked 18 files and 5653 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2099 of 2101 confirmed (2056 exactly, 35 by OCR of the page, 8 by OCR of the value's region) | 0 | 2 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2125 of 2129 confirmed (2084 exactly, 35 by OCR of the page, 6 by OCR of the value's region) | 0 | 4 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
 - D024 p1 class_rows[0].payroll: OCR reads '7¥Z,.00C', label says '982,000'
 - D007 page 7: OCR does not find '20,078.00'
+- D004 page 10: OCR does not find '829,994.43'
+- D005 page 16: OCR does not find '244,261.26'
 - D009 page 19: OCR does not find '24,584.00'
 
 ## The expected files

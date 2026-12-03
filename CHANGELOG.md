@@ -491,3 +491,26 @@ Not planted: automatic gratuities, employee discounts and uniform allowances. W2
 Mechanism: a case lists pay the payroll records leave out under `off_payroll`, with the person, the component, the amount, the date, and the document and cell that show it. The answer key runs the pay component rule over each item as not in payroll, and the payload cites the cell. The staff meal log needs a printed period line, because the date check otherwise treats the record as undated and sends the case to review.
 
 W20 is not complete for the specification's row: its automatic gratuities, employee discounts and uniform allowances are not planted.
+
+### 2026-12-02, work package 6, case W2
+
+Cases rebuilt: all 23, for the new handling of a worker's governing class. W2 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0011`). All 661 tests pass. The quality check (its one warning is an OCR note on the self-audit form that was there before), the payload against document check, and the schema, cross-case and matching checks pass for W2.
+
+Facts planted in W2:
+
+- A maintenance technician (Darnell Whitfield, class 8810 as the insured reports him) was hired on 5 May 2025. He repairs equipment and the building at the restaurant and at the catering kitchen. He is a miscellaneous employee, so the audit gives him the governing class of the restaurant location, 9082. The rule GOVERNING-CLASS-ASSIGNMENT finds the class from the payroll of the location's other workers. He is added as a new worker on his own random stream, so no other worker's pay moves. The cover email has a new item that mentions him.
+- The kitchen staff (five workers) eat a free meal on every shift, valued at 5.00. A new document, the kitchen staff meal log, lists 1,300.00 for each and 6,500.00 in all. It is added at the end of the document plan. The value is in no payroll record. Tennessee counts it as payroll, so the audit adds it.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 7,328.64 | 7,837.10 |
+| Adjustment against the deposit (8,454.07) | -1,125.43 | -616.97 |
+| Outcome | complete_auditor_review | complete_auditor_review |
+| F1-TN-9082 premium effect | -721.92 | -220.77 |
+| New findings | | F3-190 (technician moved from 8810 to 9082, payroll 42,240, +389.24) and F8-STORE_CERTIFICATE (payroll up 6,500, +67.81) |
+
+The premium rises by 508.46. The technician's pay and the meals raise the audited payroll, and the technician's class moves to the restaurant class. The other findings keep their figures, apart from F1 for the restaurant class, which now includes the technician and the meals.
+
+Code change: a worker whose audited class is the word `governing` takes the class the rule finds. The class is set before any amount is split by class, and the rule runs again, with its trace, in the classification stage.

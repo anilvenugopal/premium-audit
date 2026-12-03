@@ -933,6 +933,7 @@
     "2. The third quarter 941 for Hospitality had a typing error in the Medicare wages box. Our accountant filed a 941-X in December, attached.",
     "3. The 2025 register is the spreadsheet. The first quarter of this year and the catering company are on the quarterly summaries.",
     "4. Tips are what the servers and bartenders report to us. They are not paid through payroll.",
+    "5. Our maintenance technician, Darnell Whitfield, started in May. He repairs equipment and the building at the restaurant and at the catering kitchen, and we report him with the office staff.",
     "Thank you,",
     "{{PER-0005:legal_name}}",
     "Bookkeeper"
@@ -1403,6 +1404,80 @@
     "prepared_by": "Lena Ortiz",
     "prepared_date": "10/06/2025"
    }
+  },
+  {
+   "key": "meals",
+   "type": "table_document",
+   "file": "Kitchen staff meal log.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0015:legal_name}}",
+     "Staff meal log, kitchen",
+     "Free meals served to kitchen staff on shift. Period 04/01/2025 to 03/31/2026"
+    ],
+    "cols": [
+     "Employee",
+     "Position",
+     "Meals",
+     ">Value per meal",
+     ">Value of meals"
+    ],
+    "rows": [
+     [
+      "Dante Reyes",
+      "Kitchen",
+      "260",
+      "$5.00",
+      "1,300.00"
+     ],
+     [
+      "Cole Whitfield",
+      "Kitchen",
+      "260",
+      "$5.00",
+      "1,300.00"
+     ],
+     [
+      "Priya Nand",
+      "Kitchen",
+      "260",
+      "$5.00",
+      "1,300.00"
+     ],
+     [
+      "Tomas Ibarra",
+      "Kitchen",
+      "260",
+      "$5.00",
+      "1,300.00"
+     ],
+     [
+      "Rosa Mejia",
+      "Kitchen",
+      "260",
+      "$5.00",
+      "1,300.00"
+     ],
+     [
+      "**Total",
+      "",
+      "1,300",
+      "",
+      "6,500.00"
+     ]
+    ],
+    "widths": [
+     150,
+     90,
+     70,
+     90,
+     100
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -1516,7 +1591,7 @@
  "expected": {
   "reason_code": "unlisted_entity_and_officer_limit"
  },
- "narrative": "# Case W2: Copper Kettle Hospitality, Nashville, Tennessee\n\nWorkers' compensation final audit, field audit. Policy WC-TN-883104, 1 April 2025 to 1 April 2026, written by {{ORG-0012:legal_name}}. Tennessee only (NCCI). Rating plan: guaranteed cost.\n\n## The insured's year\n\n{{ORG-0015:legal_name}} runs a full-service restaurant and bar on Division Street in Nashville and a counter-service restaurant. Servers and bartenders are paid the tipped wage and report their tips. Large parties carry an automatic service charge, which the restaurant pays out to the servers through payroll. Cooks work overtime in November and December. The President, {{PER-0004:legal_name}}, draws a salary of 310,000, above the Tennessee maximum for executive officers.\n\nIn April 2025 the owner started a catering company, {{ORG-0016:legal_name}}, under its own employer number. The policy does not name it. Its event chef and staff appear in the payroll service's 941s, and one of its staff filed a claim in October.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The second quarter 941 arrives twice, once as a phone photo |\n| DQ2 | The third quarter 941 has two digits transposed in Medicare wages. A 941-X corrects it |\n| DQ3 | The fourth quarter Tennessee wage report is missing |\n| DQ4 | The catering summary for the third quarter is headed Quarter 2 |\n| DQ5 | The register's second quarter total is 1,000.00 too high |\n| DQ6 | Three register cells hold numbers as text |\n| DQ7 | The insured's payroll report includes tips and full overtime, and leaves out catering |\n\n## Expected results\n\nFindings are F1 by class, F8 for the overtime premium excluded, F7 for the President limited to the Tennessee weekly maximum, and F11 for the catering company, held with a coverage flag. The outcome is complete, auditor review needed. The figures are in expected/result.json.\n",
+ "narrative": "# Case W2: Copper Kettle Hospitality, Nashville, Tennessee\n\nWorkers' compensation final audit, field audit. Policy WC-TN-883104, 1 April 2025 to 1 April 2026, written by {{ORG-0012:legal_name}}. Tennessee only (NCCI). Rating plan: guaranteed cost.\n\n## The insured's year\n\n{{ORG-0015:legal_name}} runs a full-service restaurant and bar on Division Street in Nashville and a counter-service restaurant. Servers and bartenders are paid the tipped wage and report their tips. Large parties carry an automatic service charge, which the restaurant pays out to the servers through payroll. Cooks work overtime in November and December. The President, {{PER-0004:legal_name}}, draws a salary of 310,000, above the Tennessee maximum for executive officers.\n\nIn April 2025 the owner started a catering company, {{ORG-0016:legal_name}}, under its own employer number. The policy does not name it. Its event chef and staff appear in the payroll service's 941s, and one of its staff filed a claim in October.\n\nA maintenance technician, hired in May 2025, repairs equipment and the building at the restaurant and at the catering kitchen. The insured reports him in the clerical class. He is a miscellaneous employee, and Tennessee gives him the governing class of the location where he works, which is the restaurant class. The kitchen staff eat a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, and the audit adds it.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The second quarter 941 arrives twice, once as a phone photo |\n| DQ2 | The third quarter 941 has two digits transposed in Medicare wages. A 941-X corrects it |\n| DQ3 | The fourth quarter Tennessee wage report is missing |\n| DQ4 | The catering summary for the third quarter is headed Quarter 2 |\n| DQ5 | The register's second quarter total is 1,000.00 too high |\n| DQ6 | Three register cells hold numbers as text |\n| DQ7 | The insured's payroll report includes tips and full overtime, and leaves out catering |\n\n## Expected results\n\nFindings are F1 by class, F8 for the overtime premium excluded, F7 for the President limited to the Tennessee weekly maximum, F3 for the maintenance technician, moved from the clerical class to the restaurant class, F8 for the staff meals, which the audit adds to payroll, and F11 for the catering company, held with a coverage flag. The outcome is complete, auditor review needed. The figures are in expected/result.json.\n",
  "operations_evidence": [
   [
    "cover",
@@ -1599,5 +1674,104 @@
    "",
    "```json\n{\n  \"status\": \"stated\",\n  \"raw\": null,\n  \"value\": 6552.0,\n  \"confidence\": 0.99,\n  \"source\": {\n    \"source_class\": \"document\",\n    \"document_id\": \"D016\",\n    \"parts\": [\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"840.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L15\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L40\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L65\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"840.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L90\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L115\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"1,008.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L140\"\n      },\n      {\n        \"document_id\": \"D016\",\n        \"raw\": \"924.00\",\n        \"sheet\": \"Payroll Register\",\n        \"cell\": \"L165\"\n      }\n    ]\n  }\n}\n```"
   ]
- }
+ },
+ "added_people": [
+  {
+   "id": "190",
+   "name": "Darnell Whitfield",
+   "entity": "E1",
+   "dept": "MAINT",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Maintenance Technician",
+   "class": {
+    "insured": "8810",
+    "audited": "governing",
+    "finding": "F3",
+    "rule": "Classification of a miscellaneous employee by the governing class of the location",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Repairs equipment and the building at the restaurant and the catering kitchen"
+     },
+     {
+      "check": "clerical exception",
+      "result": "failed",
+      "note": "Work is not clerical"
+     }
+    ]
+   },
+   "fed": 0.1,
+   "k401": 0,
+   "state_rate": 0,
+   "hire": "2025-05-05",
+   "term": null,
+   "ssn": "412-55-9031"
+  }
+ ],
+ "off_payroll": [
+  {
+   "person": "110",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1300,
+   "date": "2026-03-31",
+   "doc": "meals",
+   "cell": [
+    0,
+    4
+   ]
+  },
+  {
+   "person": "111",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1300,
+   "date": "2026-03-31",
+   "doc": "meals",
+   "cell": [
+    1,
+    4
+   ]
+  },
+  {
+   "person": "112",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1300,
+   "date": "2026-03-31",
+   "doc": "meals",
+   "cell": [
+    2,
+    4
+   ]
+  },
+  {
+   "person": "113",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1300,
+   "date": "2026-03-31",
+   "doc": "meals",
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "person": "120",
+   "component": "store_certificate",
+   "detail": null,
+   "amount": 1300,
+   "date": "2026-03-31",
+   "doc": "meals",
+   "cell": [
+    4,
+    4
+   ]
+  }
+ ]
 }

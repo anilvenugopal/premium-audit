@@ -90,6 +90,7 @@ class Evaluation:
     def exposure(self):
         """Returns audited exposure by (state, class), held exposure by entity, and the working figures behind each finding."""
         aud, held, work = {}, {}, {'ot_premium': D(0), 'officer_cap': [], 'reclass_periods': [], 'components': [], 'component_adjust': []}
+        self.resolve_governing(work)
         for p in self.truth.people:
             all_rows = self.truth.rows_for(person=p['id'], policy_only=True)
             if not all_rows: continue
@@ -128,6 +129,29 @@ class Evaluation:
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
         return {k: m(v) for k, v in aud.items()}, held, work
+
+    def resolve_governing(self, work):
+        """A worker whose audited class is the word governing takes the governing class of the worker's location. The class is found by the rule GOVERNING-CLASS-ASSIGNMENT, run quietly over the
+        payroll of the location's other workers, and it replaces the word before any amount is split by class. The rule runs again, with its trace, in the classification stage of the result."""
+        if not hasattr(self, '_governing'):
+            self._governing = []; pend = [p for p in self.truth.people if p['class'].get('audited') == 'governing']
+            groups = {}
+            for p in pend: groups.setdefault((p['state'], p.get('location')), []).append(p)
+            for (st, loc), ps in groups.items():
+                pay = {}
+                for q in self.truth.people:
+                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') == 'governing': continue
+                    amt = sum((r['gross'] for r in self.truth.rows_for(person=q['id'], policy_only=True)), D(0))
+                    for c, sh in shares(q['class']['audited']).items(): pay[c] = pay.get(c, D(0)) + m(amt * sh)
+                misc = [{'reported_class': sorted(shares(p['class']['insured']))[0], 'amount': m(sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True)), D(0)))} for p in ps]
+                item = {'state': st, 'location': loc, 'classes': [{'class_code': c, 'payroll': v} for c, v in sorted(pay.items())], 'miscellaneous': misc}
+                one = Ctx(self, {}, {}, {})
+                with self.engine.quiet(): self.engine.run('GOVERNING-CLASS-ASSIGNMENT', one, locations=[item])
+                gov = next((a['class_code'] for a in one.acc['adjustments'] if a['amount'] > 0), None)
+                if not gov: raise R.RuleError(f'no governing class could be found for location {loc}')
+                for p in ps: p['class']['audited'] = gov
+                self._governing.append(item)
+        work['governing'] = self._governing
 
     def off_payroll(self, aud, work):
         """Pay the payroll records leave out, which another document shows (staff meals, for example). The case lists each item under off_payroll. The pay component rule is run,
@@ -366,7 +390,7 @@ class Evaluation:
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx)
-        self.run_stage('classification', ctx)
+        self.run_stage('classification', ctx, locations=work.get('governing') or None)
         self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
