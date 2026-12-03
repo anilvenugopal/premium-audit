@@ -13,7 +13,7 @@ title: Deadline to return premium
 kind: collectability
 
 # The line of business the rule applies to: WC for workers compensation, GL for general liability, or both.
-line: WC
+line: both
 
 # The function that runs this rule, as <file>::<name>. It is the only code that implements the rule.
 # tools/rule_catalogue_check.py checks that the function exists and is bound to this id.
@@ -36,7 +36,7 @@ depends_on: []
 sequence: 20
 
 # What the rule does, written for an auditor.
-explanation: Sets the deadline to return unearned premium from the state table, in business days after the audit is completed. Holidays are not excluded, because no holiday table is loaded.
+explanation: Sets the deadline to return unearned premium from the state table, in business days after the audit is completed. Holidays are not excluded, because no holiday table is loaded. It applies to workers compensation and general liability audits alike. A case runs it when its audit returns premium and the case asks for the check. The deadline is shown in the trace. A state with no deadline in the table goes to review.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: Return premium by {refund_deadline}
@@ -116,6 +116,9 @@ versions:
     - tests/rules/test_RETURN-PREMIUM-TIMING.py::deadline_comes_from_the_table
     - tests/rules/test_RETURN-PREMIUM-TIMING.py::version_boundary
     - tests/rules/test_RETURN-PREMIUM-TIMING.py::nothing_to_do
+    - tests/rules/test_RETURN-PREMIUM-TIMING.py::pennsylvania_row
+    - tests/rules/test_RETURN-PREMIUM-TIMING.py::runs_for_a_general_liability_audit
+    - tests/rules/test_RETURN-PREMIUM-TIMING.py::only_for_a_return_premium_when_the_case_asks
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -125,4 +128,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: The rule now applies to general liability as well as workers compensation, and cases W3 and W16 run it
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W3 and W16 raise the rule'
   ticket: null

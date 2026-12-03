@@ -47,14 +47,14 @@ Code that names it: tools/builder/rules_charges.py, tools/builder/rules_class.py
 
 ## What it holds now
 
-5 rows. States: CA, GA, LA, NH, NY.
+7 rows. States: CA, GA, LA, NC, NH, NY, PA.
 Effective dates run from 2024-01-01 to 2025-07-01.
-Verified: needs_licensed_confirmation 5.
+Verified: design_decision 2, needs_licensed_confirmation 5.
 Most common sources: 11 NYCRR 161.10 (1 rows); RSA 412:35 (1 rows); Georgia assigned risk rules, as cited in the release 2 specification (1 rows).
 
 ## Known gaps
 
-None recorded.
+Loaded: New York, New Hampshire, Georgia assigned risk, Louisiana and the California deadline to return premium. The Pennsylvania and North Carolina deadlines to return premium were not found, so those two rows are test values (design_decision) that cases W3 and W16 use. Other states hold no deadline to return premium, so a case in one of them goes to review.
 
 ## Sample rows
 

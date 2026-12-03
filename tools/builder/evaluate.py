@@ -494,8 +494,13 @@ class Evaluation:
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
         self.run_stage('outcome', ctx)
-        self.run_stage('collectability', ctx)
+        self.run_stage('collectability', ctx, **self.refund_given(ctx))
         return self.assemble(ctx)
+
+    def refund_given(self, ctx):
+        """The facts for RETURN-PREMIUM-TIMING: the state and the day the audit was completed, for a case that asks for the check and whose audit returns premium."""
+        if not self.spec.get('return_premium_deadline') or ctx.vars.get('code') != 'complete_return_premium': return {}
+        return {'refund': {'state': self.spec['policy']['primary_state'], 'audit_completed_on': self.spec['audit']['completed_at'][:10]}}
 
     def overrides(self):
         """The auditor decisions recorded for this case, as overrides of rule outputs. They never change a record or a parameter table."""
@@ -600,7 +605,7 @@ class GLEvaluation(Evaluation):
         self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx)
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx))
         return self.assemble(ctx)
 
     def assemble(self, ctx):

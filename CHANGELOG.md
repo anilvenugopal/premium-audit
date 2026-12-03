@@ -757,3 +757,20 @@ Cases rebuilt: all 23. W9 changes in payload, result and documents. W19 changes 
 I first set the salaries at 28,000 and 26,000. The adjustment came to 545.93, above the tolerance of 500, and the outcome changed to additional premium. The case exists to show that the system raises nothing beyond the records and stays within tolerance, so I lowered the pay until the adjustment was 443.73.
 
 **W19, the appeal window.** The spec for the revised audit now holds the date of the insured's dispute, 10 September 2026. The revised audit runs the rule APPEAL-AND-REAUDIT-WINDOWS, which allows a revised audit until three years after the policy ends (1 July 2029). The dispute is inside the window, so the trace shows "Windows: 0 requests refused". The first audit does not run the rule. Premium (15,228.62 revised, 17,439.92 first), outcome and findings are unchanged. A refused request, outside the window, is not planted. The three year limit is the NCCI rule, loaded for every state. Massachusetts is a WCRIBMA state and its own limit, if it differs, was not found. This is a dataset need.
+
+### 2026-12-03, work package 6, cases W3 and W16
+
+Cases rebuilt: all 23. W3 and W16 change only in the trace of their results and in the rule set id (RS-R2-0017), and their spec files gain one line. The other 21 are unchanged apart from `trace` and `ruleset`. Tests: 672. Checks on W3 and W16: quality, payload against document, schema, cross case, catalogue and matching report no errors. The one warning in W3 (an OCR misreading of a total on page 20) was already there.
+
+**Return premium deadline, W3 (Pennsylvania) and W16 (North Carolina general liability).** Both audits return premium. The rule RETURN-PREMIUM-TIMING now runs for each, from the day the audit was completed, and the trace says when the return premium is due: 10 July 2026 for W3 (30 business days from 29 May 2026) and 8 July 2026 for W16 (45 business days from 6 May 2026). A case asks for the check with `return_premium_deadline` in its spec, because a state with no deadline in the table sends the case to review, and the other cases are not meant to change.
+
+| | Before | After |
+| --- | --- | --- |
+| W3 final premium | unchanged | unchanged |
+| W16 final premium | unchanged | unchanged |
+| Outcome, findings, review items | unchanged | unchanged |
+
+- The rule record now says the rule applies to general liability as well as workers compensation, because W16 is a general liability audit.
+- Only California had a deadline in the audit clock table. The Pennsylvania and North Carolina deadlines (30 and 45 business days) are test values, marked `design_decision`. Searches found no statute or bureau rule that sets either. This is a dataset need.
+- Holidays are not excluded, because no holiday table is loaded.
+- The result does not hold the deadline in a field yet. It is in the trace only, and the result schema has no place for it (the flag list allows three kinds of flag). The case also has no record of the day the carrier paid the return premium, so "paid within the deadline" is not tested, only the deadline.

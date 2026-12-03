@@ -22,6 +22,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0014 | sha256:c78ef354681339b0be8b0f8138f2fe983b013bf5c1bf6ff837ff2be111797543 | 2026-12-02 | none yet | draft |
 | RS-R2-0015 | sha256:444b450f174aa6734af532eac39a766b162cbd12cb729c522ad947ad0d98183e | 2026-12-02 | none yet | draft |
 | RS-R2-0016 | sha256:9d7b1fd05948b1b4d0e56ef4164ea424df752b9d5a0793eaa77a4c3f1f5c0604 | 2026-12-02 | none yet | draft |
+| RS-R2-0017 | sha256:2f9aebaef637fc136e700259232ce5b8166263d39e4535e5c09ab01095c20fdb | 2026-12-03 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -52,3 +53,5 @@ RS-R2-0014 adds class 5437, carpentry for cabinet work and interior trim, to the
 RS-R2-0015 puts the rule ADD-CLASS-OR-STATE-AT-AUDIT behind the finding F10-STATE: the finding reports the states the rule held. The record of F10-STATE now depends on the rule. No result changes. Case W6 is the first to run it.
 
 RS-R2-0016 adds a test class, 99010 (a day care an employer runs for its employees), to the Virginia class table and rates. The values are design decisions of the project, because the bureau class could not be confirmed. Case W9 is the first to use it.
+
+RS-R2-0017 lets the rule RETURN-PREMIUM-TIMING apply to general liability audits as well as workers compensation, and adds two test rows to the audit clock table, for Pennsylvania and North Carolina, because the deadlines of those states were not found. Cases W3 and W16 are the first to run the rule.

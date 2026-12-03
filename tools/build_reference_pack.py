@@ -23,6 +23,7 @@ COVERAGE_START = '2024-01-01'
 KNOWN_GAPS = {
  'el_increased_limits': 'Loaded: the national Table 1 of NCCI Item B-1425 for three limit combinations in 28 states, from the 2011 filing. Not loaded: other combinations of limits, the 2011 table for the states that keep an exception (Alabama, Florida, Illinois, Nebraska, Oklahoma, Tennessee, West Virginia), and any later revision. Louisiana and Oregon have a state exception that was not found, so their rows are test values (design_decision) that copy the national table. W15 and W21 use them.',
  'waiver_of_subrogation': 'Loaded: the uniform North Carolina charge (Circular C-06-13). The Florida rows for W12 are test values (design_decision) that copy it, because the Florida charge was not found. The circulars of Louisiana, New York and Tennessee were not read.',
+ 'audit_clock': 'Loaded: New York, New Hampshire, Georgia assigned risk, Louisiana and the California deadline to return premium. The Pennsylvania and North Carolina deadlines to return premium were not found, so those two rows are test values (design_decision) that cases W3 and W16 use. Other states hold no deadline to return premium, so a case in one of them goes to review.',
  'gl_class_versions': 'No rows yet. The dates on which each state adopts the ISO classification revision are not stated.',
  'construction_wage_credit': 'Loaded: the Pennsylvania credit bands for policies from 1 October 2026 (PCRB Filing 347, as filed, approval not read) and the qualifying wages of Pennsylvania and New Jersey. The New Jersey 2026 bands (W29) and the New York bands (W27) are test values (design_decision), because the NJCRIB table and the NYCIRB wage and credit table by class code were not found. The Pennsylvania bands for 2025, the Delaware DCCPAP table and the NCCI CCPAP states are not loaded.',
  'expense_allowance': 'Texas, Mississippi, Massachusetts and Michigan are marked open, because the state treatment is not yet confirmed.',
@@ -458,6 +459,8 @@ R2('audit_clock', 'RSA 412:35', actual=True, state='NH', audit_deadline_days='12
 R2('audit_clock', 'Georgia assigned risk rules, as cited in the release 2 specification', state='GA', condition='assigned_risk', audit_deadline_days='90', note='Extendable if the audit is applied for within 95 days')
 R2('audit_clock', 'Act 490 of 2025, R.S. 23:1172.3', actual=True, state='LA', notice_deadline_days='90', lookback_years='3', effective_date='2025-07-01')
 R2('audit_clock', 'California Insurance Code 481.5', state='CA', refund_deadline_business_days='80')
+R2('audit_clock', 'Test value set by the project. The Pennsylvania deadline to return premium was not found', design=True, state='PA', refund_deadline_business_days='30', note='Test value for case W3')
+R2('audit_clock', 'Test value set by the project. The North Carolina deadline to return premium was not found', design=True, state='NC', refund_deadline_business_days='45', note='Test value for case W16')
 # audit type
 R2('audit_type_rules', 'Fla. Admin. Code 69O-189.003', state='FL', physical_threshold='10000', class_rule='All new construction business')
 R2('audit_type_rules', 'WCIRB USRP Part 3 Section VI Rule 4', state='CA', physical_threshold='10500', class_rule='C-39 roofing contractors')

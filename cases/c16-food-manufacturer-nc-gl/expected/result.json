@@ -1156,11 +1156,40 @@
         "raised": 1
       },
       "explanation": "Check results set, 1 checks raised findings"
+    },
+    {
+      "rule_id": "RETURN-PREMIUM-TIMING",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "billing.interim_adjustments",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "audit_clock",
+          "key": {
+            "state": "NC",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-04-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "refund_deadline": "2026-07-08",
+        "business_days": 45
+      },
+      "explanation": "Return premium by 2026-07-08"
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-R2-0017",
+    "content_hash": "sha256:2f9aebaef637fc136e700259232ce5b8166263d39e4535e5c09ab01095c20fdb"
   },
   "date_check": {
     "audit_period": {

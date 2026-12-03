@@ -4,7 +4,7 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 
 | Table | Rows | What a row is | Rules that read it |
 | --- | --- | --- | --- |
-| [audit_clock](audit_clock.md) | 5 | One row per state, condition and effective period | APPEAL-AND-REAUDIT-WINDOWS, ASSIGNED-RISK, AUDIT-CLOCK, RETURN-PREMIUM-TIMING |
+| [audit_clock](audit_clock.md) | 7 | One row per state, condition and effective period | APPEAL-AND-REAUDIT-WINDOWS, ASSIGNED-RISK, AUDIT-CLOCK, RETURN-PREMIUM-TIMING |
 | [audit_requirements](audit_requirements.md) | 2 | One row per state, requirement and effective period | none yet |
 | [audit_type_rules](audit_type_rules.md) | 3 | One row per state and effective period | AUDIT-TYPE-CHECK |
 | [cancellation_rules](cancellation_rules.md) | 8 | One row per state, reason and effective period | CANCELLATION-METHOD |
