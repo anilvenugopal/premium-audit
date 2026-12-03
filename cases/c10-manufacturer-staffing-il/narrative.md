@@ -22,4 +22,4 @@ The plant has two maintenance workers who keep its own machines and building run
 
 The labor portion of the July, August and September invoices is held under F9 for the auditor to decide. The outcome is complete, auditor review needed. The other findings are F1 by class.
 
-Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the premium half of the double time pay. F3 moves the two maintenance workers from 8810 to 3632 and the draftsman from 3632 to 8810.
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the premium half of the double time pay. The register also holds piece rate pay for five machinists (12,220.00) and hand tool allowances for thirteen (4,225.00). Both are payroll, so the audit keeps them and they raise the audited payroll. The rule for class wording reads Machine Shop NOC for grinding: the class has no wording that names or excludes grinding, and no more specific class exists, so grinding stays in 3632. F3 moves the two maintenance workers from 8810 to 3632 and the draftsman from 3632 to 8810.

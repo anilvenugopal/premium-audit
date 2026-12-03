@@ -169,7 +169,7 @@ Premium billed on the monthly reports against the final premium:
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 5966 labelled values.
+tools/quality_check.py checked 12 files and 6007 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ tools/quality_check.py checked 10 files and 5966 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2008 of 2008 confirmed (1987 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2015 of 2015 confirmed (1994 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

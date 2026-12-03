@@ -912,3 +912,22 @@ Cases rebuilt: all 23. W20 changes in its payload, result, documents, labels and
 
 - The payload schema 0.4 lists the pay components a payload may hold. I added `automatic_gratuities` to it. The component was already in the payroll rules table and the rule.
 - Tips the guest chooses to leave stay out of payroll as before. Only the automatic charge is added.
+
+### 2026-12-03, work package 6, case W10 (piecework, tool allowances and class wording)
+
+Cases rebuilt: all 23. W10 changes in its payload, result, documents and narrative. No rule record changed, so the rule set stays RS-R2-0024 and the other 22 cases do not move. The README of W20 was regenerated after its quality check, which it had missed in the W20 commit. Tests: 691. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W10 report no errors.
+
+**W10, piecework and tool allowances in the register.** Five machinists (105 to 109) are paid piece rates on the defense order on 20 June and 5 December 2025 (12,220.00 in all), and thirteen machinists get a hand tool allowance of 325.00 on 17 January 2025 (4,225.00). Both are on the register as pay components. The rule PAYROLL-COMPONENT-TREATMENT includes both in payroll (Basic Manual Rule 2-B-1-g and 2-B-1-h), so the audit keeps 16,445.00 and the audited payroll rises. The cover email mentions both.
+
+**W10, a class wording test.** The rule CLASSIFICATION-WORDING reads Machine Shop NOC (3632) for grinding. The wording names no grinding, and no more specific class exists, so grinding stays in 3632. The answer is in the trace.
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 36,824.27 | 37,349.73 |
+| Deposit | 29,949.64 | 29,949.64 |
+| Outcome | complete_auditor_review | complete_auditor_review |
+| F1-IL-3632 | +7,369.10 | +7,944.44 |
+| F8-DOUBLE_TIME | -63.27 | -63.26 |
+
+- Abrasive blasting and its disease loading are not planted. The class table has no abrasive blasting class, and the disease loading table holds two test rows for other classes. I could not confirm a class or a loading, so I did not invent them. This is a gap and a dataset need: the bureau class for abrasive blasting and the disease loading by class.
+- The disease loading rule also adds to a class rate, and the premium chain has no place for it yet. That is a second gap.

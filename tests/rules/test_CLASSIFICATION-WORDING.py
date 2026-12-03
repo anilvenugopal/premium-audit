@@ -66,3 +66,9 @@ def test_version_boundary():
 def test_nothing_to_do():
     ev = make(**KW); ctx, entry = run(RULE, ev)
     assert entry is None and not ctx.acc.get('adjustments') and not ctx.acc['review_items']
+
+
+def test_machine_shop_noc_keeps_grinding_in_the_class():
+    """Case W10: the wording of 3632 names no grinding and no more specific class exists, so NOC applies."""
+    ev = make(state='IL', on=dt.date(2025, 1, 1)); ctx, entry = run(RULE, ev, assignments=[{'state': 'IL', 'class_code': '3632', 'activity': 'grinding', 'more_specific_class': False}])
+    assert ctx.acc['wording'][0]['verdict'] == 'in_class' and not ctx.acc['review_items']

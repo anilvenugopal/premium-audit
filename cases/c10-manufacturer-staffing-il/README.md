@@ -8,8 +8,8 @@ A precision machining shop in Rockford, Illinois, that took six temporary machin
 | Policy | WC-IL-7731406, 2025-01-01 to 2026-01-01, states IL |
 | Carrier and agent | Prairie Shield Casualty Company, through Northern Illinois Insurance Agency |
 | Outcome | Complete, auditor review needed |
-| Final premium | 36,824.27, against a deposit of 29,949.64 |
-| Adjustment | 6,874.63 |
+| Final premium | 37,349.73, against a deposit of 29,949.64 |
+| Adjustment | 7,400.09 |
 | Files received | 14 files holding 21 documents |
 | Planted data quality issues | 4 |
 
@@ -121,10 +121,10 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-IL-3632 | confirmed | 210,629.90 | 7,369.10 |
+| F1 Exposure differs from estimate | F1-IL-3632 | confirmed | 227,074.90 | 7,944.44 |
 | F1 Exposure differs from estimate | F1-IL-8810 | confirmed | 66,000.20 | 148.10 |
 | F8 Pay component error | F8-OT | confirmed | -26,103.00 | -834.05 |
-| F8 Pay component error | F8-DOUBLE_TIME | confirmed | -1,980.00 | -63.27 |
+| F8 Pay component error | F8-DOUBLE_TIME | confirmed | -1,980.00 | -63.26 |
 | F9 Leased or temporary labor | F9-L01 | indeterminate | 55,245.52 | within class totals |
 | F3 Wrong classification | F3-190 | confirmed | 54,080.00 | 1,609.56 |
 | F3 Wrong classification | F3-191 | confirmed | 45,760.00 | 1,361.94 |
@@ -134,13 +134,13 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | IL |  |  | 38,337.41 |
-| experience mod | IL |  | 1.02 | 39,104.16 |
-| standard premium | IL |  |  | 39,104.16 |
-| premium discount | IL |  |  | 36,455.68 |
-| expense constant | IL |  |  | 36,615.68 |
-| terrorism | IL |  |  | 36,824.27 |
-| minimum premium | IL |  |  | 36,824.27 |
+| manual premium | IL |  |  | 38,901.47 |
+| experience mod | IL |  | 1.02 | 39,679.50 |
+| standard premium | IL |  |  | 39,679.50 |
+| premium discount | IL |  |  | 36,978.67 |
+| expense constant | IL |  |  | 37,138.67 |
+| terrorism | IL |  |  | 37,349.73 |
+| minimum premium | IL |  |  | 37,349.73 |
 
 ## Human review
 
@@ -158,10 +158,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 255 |
+| Exact location, printed text verified | 278 |
 | Derived, with formula and every input verified | 353 |
 | Carrier system record | 79 |
-| Date printed where its validity says, and matching | 151 |
+| Date printed where its validity says, and matching | 174 |
 | Unverified | 0 |
 
 The July invoice from the leased labor section shows how a staffing invoice is traced.
@@ -344,7 +344,7 @@ Its period and amount are read from the statement row, the firm's address from i
 
 ## The quality check
 
-tools/quality_check.py checked 14 files and 4638 labelled values.
+tools/quality_check.py checked 14 files and 4801 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -356,7 +356,7 @@ tools/quality_check.py checked 14 files and 4638 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2157 of 2157 confirmed (2134 exactly, 18 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2283 of 2283 confirmed (2260 exactly, 18 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 
