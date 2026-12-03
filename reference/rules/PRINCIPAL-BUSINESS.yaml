@@ -36,7 +36,7 @@ depends_on: []
 sequence: 60
 
 # What the rule does, written for an auditor.
-explanation: The principal business is the basic class with the largest payroll across all operations. A standard exception never counts. A tie goes to an auditor.
+explanation: The principal business is the basic class with the largest payroll across all operations. A standard exception never counts. A tie goes to an auditor. A case runs it when its spec asks for it (principal_business). It reads the audited payroll and the payroll held for an entity the policy does not name, and the answer is in the trace.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Principal business: class {principal_class}'
@@ -118,6 +118,7 @@ versions:
     - tests/rules/test_PRINCIPAL-BUSINESS.py::payroll_adds_up_by_class
     - tests/rules/test_PRINCIPAL-BUSINESS.py::version_boundary
     - tests/rules/test_PRINCIPAL-BUSINESS.py::nothing_to_do
+    - tests/rules/test_PRINCIPAL-BUSINESS.py::case_facts_add_the_payroll_held_for_an_unnamed_entity
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -127,4 +128,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: Case W2 runs the rule
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W2 tests the principal business'
   ticket: null

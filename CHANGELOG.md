@@ -815,3 +815,13 @@ Cases rebuilt: all 23. W18 changes in its result, its spec text, its guide and i
 - The F3 finding stays, because the class is wrong. Its premium effect is zero.
 - The correction timing check runs in W18 only. Other cases with a reclassification that raises premium, found at audit, are not subject to it (for example W1, W2 and W10). The rule would defer those too if the same reading applied everywhere, and their premiums would fall. The specification lists W18 only, so I did not change them. This is an open question for you.
 - Only the rows of the correction table that match the policy dates are tested. The NCCI timing rule is `needs_licensed_confirmation`, as before.
+
+### 2026-12-03, work package 6, case W2 (principal business)
+
+Cases rebuilt: all 23. No result changes in any case apart from `trace` and `ruleset` (RS-R2-0020). W2 gains one trace entry and a line in its spec (`principal_business`). Final premium of W2 is unchanged at 7,837.10. Tests: 682. Checks: schema, cross case, catalogue and matching report no errors. No document, label or payload changed, so I did not run the slow quality and payload against document checks.
+
+**W2, the principal business.** The rule PRINCIPAL-BUSINESS runs on the payroll of every operation of the insured: the audited payroll of the restaurant and the payroll held for Copper Kettle Catering, which the policy does not name. The answer is class 9082, restaurant NOC, with 697,802.28 of payroll (598,528.28 audited and 99,274.00 held for the catering company). The clerical class 8810 never counts, because it is a standard exception.
+
+- The answer has no effect on the result. The restaurant's own classes decide the same way, so the case does not show a principal business that differs from the governing class.
+- The determination is in the trace only. The result schema has no field for it.
+- The rule becomes an input to MULTIPLE-BASIC-CLASSES in the next step, for W1 and W12.

@@ -42,3 +42,10 @@ def test_version_boundary():
 def test_nothing_to_do():
     ev = make(**KW); ctx, entry = run(RULE, ev)
     assert entry is None and not ctx.acc.get('adjustments') and not ctx.acc['review_items']
+
+
+def test_case_facts_add_the_payroll_held_for_an_unnamed_entity():
+    ev = make(state='GA'); ctx = E.Ctx(ev, {('GA', '5551'): D('100.00'), ('GA', '8810'): D('50.00')}, {'E2': {('GA', '5551'): D('25.00'), ('GA', '5403'): D('5.00')}}, work())
+    got = {(c['state'], c['class_code']): c['payroll'] for c in ev.principal_classes(ctx)}
+    assert got == {('GA', '5551'): D('125.00'), ('GA', '8810'): D('50.00'), ('GA', '5403'): D('5.00')}
+    ev.engine.trace = []; ev.engine.run(RULE, ctx, classes=ev.principal_classes(ctx)); assert ev.engine.trace[-1]['output']['principal_class'] == '5551'

@@ -1928,6 +1928,52 @@
       "explanation": "Governing class: 42240.00 of miscellaneous payroll moved"
     },
     {
+      "rule_id": "PRINCIPAL-BUSINESS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "TN",
+            "class_code": "8810",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "TN",
+            "class_code": "9082",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "TN",
+            "class_code": "9083",
+            "effective_from": "2025-03-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-04-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "principal_class": "9082",
+        "payroll": "697802.28"
+      },
+      "explanation": "Principal business: class 9082"
+    },
+    {
       "rule_id": "PAYROLL-COMPONENT-TREATMENT",
       "version": "1.0",
       "inputs": [
@@ -2885,8 +2931,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0019",
-    "content_hash": "sha256:b383991cace1eee536bf4eef5f3e42267c8b975b5cd35945b16add54be37eb06"
+    "id": "RS-R2-0020",
+    "content_hash": "sha256:c0da524d3aaca83142e801cd637217aaa102df1870920dc0bc776bcd2acdd44a"
   },
   "date_check": {
     "audit_period": {

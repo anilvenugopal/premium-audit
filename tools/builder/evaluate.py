@@ -483,6 +483,7 @@ class Evaluation:
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
+        if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
         if spec.get('classification_timing') is not None: self.engine.run('CLASSIFICATION-CORRECTION-TIMING', ctx, corrections=self.timing_items(spec['classification_timing']))
         # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.
         rv = spec.get('revision') or {}
@@ -502,6 +503,13 @@ class Evaluation:
         self.run_stage('outcome', ctx, **self.statistical_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx))
         return self.assemble(ctx)
+
+    def principal_classes(self, ctx):
+        """The payroll of every operation of the insured, by state and class, for PRINCIPAL-BUSINESS: the audited payroll and the payroll held for an entity the policy does not name."""
+        pay = dict(ctx.aud)
+        for rows in ctx.held.values():
+            for k, v in rows.items(): pay[k] = pay.get(k, D(0)) + v
+        return [{'state': s, 'class_code': c, 'payroll': v} for (s, c), v in sorted(pay.items())]
 
     def deferred_corrections(self):
         """The reclassifications that apply only to the renewal policy, by finding instance. Only a case that asks for the timing check (classification_timing in its spec) has any.
