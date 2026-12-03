@@ -445,7 +445,7 @@ def build_payload(case, figs):
                 'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
                 'rating_plan': S(pol['rating_plan']),
                 'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
-                'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
+                'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
                 'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])],
                 **({'employers_liability_limits': {k: S(float(v)) for k, v in pol['employers_liability_limits'].items()}} if pol.get('employers_liability_limits') else {})},
      'billing': {'deposit_premium': E(float(figs['deposit']), None, sysref('billing.json', 'INV-1')),

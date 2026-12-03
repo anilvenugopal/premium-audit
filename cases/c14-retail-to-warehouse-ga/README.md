@@ -196,7 +196,7 @@ Daniel Kessler as the matching request sends him, with his address from the Geor
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 2821 labelled values.
+tools/quality_check.py checked 11 files and 2837 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ tools/quality_check.py checked 10 files and 2821 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 740 of 742 confirmed (695 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 742 of 744 confirmed (697 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

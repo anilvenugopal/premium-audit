@@ -41,3 +41,18 @@ def test_a_quiet_recomputation_gives_the_same_premium():
     ev = make(); ev.spec['policy']['employers_liability_limits'] = LIMITS; exp = {('GA', '8292'): D(100000)}
     primary = ev.premium(exp, []); quiet = ev.premium(exp)
     assert primary == quiet
+
+
+def test_schedule_credit_set_at_inception_enters_the_standard_premium_after_the_experience_modification():
+    exp = {('GA', '8292'): D(100000)}; base, _, _ = priced(make(), exp)
+    ev = make(); ev.spec['policy']['schedule_rating'] = {'inception_percent': -5}
+    std, _, steps = priced(ev, exp); modified = next(s['output'] for s in steps if s['step'] == 'experience_mod')
+    assert std == base + m(D(str(modified)) * D(-5) / 100)
+    names = [s['step'] for s in steps]; assert names.index('experience_mod') < names.index('schedule_rating') < names.index('standard_premium')
+
+
+def test_vehicle_without_coverage_adds_a_third_of_the_price_and_the_fuel_as_payroll():
+    ev = make(state='TX', on=dt.date(2025, 7, 1)); v = {'id': 'V1', 'name': 'A Hauler', 'state': 'TX', 'class_code': '7380', 'contract_price': 48000, 'fuel_maintenance': 7200}
+    ctx, entry = run('VEHICLES-UNDER-CONTRACT', ev, vehicles=[ev.vehicle_item(v)])
+    div = D(PACK.one('rule_parameters', dt.date(2025, 7, 1), rule_id='vehicle_contract_payroll_divisor')['value'])
+    assert ctx.acc['adjustments'][0]['amount'] == m(D(55200) / div) and entry['output']['added'] == f"{m(D(55200) / div):.2f}"

@@ -29,6 +29,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0021 | sha256:be4f3fd92bf3432980087b3bf4ee6f9065ab3054dec223f50e0f97ba15c4cf1f | 2026-12-03 | none yet | draft |
 | RS-R2-0022 | sha256:b08c6b69aef16d4475ec21bd876550f68e657c806f3af615fbe8fa3179d63d94 | 2026-12-03 | none yet | draft |
 | RS-R2-0023 | sha256:38851b4293a0f9a0c2dd426ecd4f150ebb29a85a333759b01a9d839cf5019fa8 | 2026-12-03 | none yet | draft |
+| RS-R2-0024 | sha256:fb35e6099565ab94c69f82133fba85b3d677c60d73f8d65d7c091df31614c437 | 2026-12-03 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -73,3 +74,5 @@ RS-R2-0021 lets a case run the rule MULTIPLE-BASIC-CLASSES for its insured subco
 RS-R2-0022 makes a policy that lists several states carry the highest expense constant of its states (the rule EXPENSE-CONSTANT-POLICY, which now runs before PS-EXPENSE-CONSTANT). It adds a test expense constant of 175 for Oklahoma. Case W15 changes by 15.00. Case W6 changes only in the state shown on its expense constant step.
 
 RS-R2-0023 lets the rule MERCANTILE-CLASSIFICATION classify a store with no majority merchandise as a store not otherwise classified. Case W14 is the first to run it. No result changes except the trace.
+
+RS-R2-0024 puts the schedule credit set at inception in the premium chain, after the experience modification, and lets a case run the rule VEHICLES-UNDER-CONTRACT. Case W15 has a schedule credit of 5 percent and an outside hauler with no coverage shown. W15 final premium 28,429.92 to 27,386.47.

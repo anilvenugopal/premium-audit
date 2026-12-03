@@ -33,10 +33,10 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 160
+sequence: 21
 
 # What the rule does, written for an auditor.
-explanation: Keeps the schedule credit or debit set at inception and applies it to the audited premium. The carrier filing can say that the schedule may change at audit, and then the percent set at audit applies. A state whose rating algorithm has no schedule rating step goes to an auditor.
+explanation: Keeps the schedule credit or debit set at inception and applies it to the audited premium. The carrier filing can say that the schedule may change at audit, and then the percent set at audit applies. A state whose rating algorithm has no schedule rating step goes to an auditor. The premium chain runs it right after the experience modification, on the modified premium, so the credit or debit is in the standard premium. A policy with a schedule rating fact (policy.schedule_rating) has the step.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Schedule rating: {schedule} at {percent} percent'
@@ -133,4 +133,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: Sequence 160 to 21. The premium chain runs the rule after the experience modification. Case W15 carries a schedule credit
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W15 plants a schedule credit set at inception'
   ticket: null

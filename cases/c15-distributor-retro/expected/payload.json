@@ -982,6 +982,23 @@
             "to": "2026-06-30"
           }
         },
+        "schedule_rating": {
+          "status": "stated",
+          "raw": "-5",
+          "value": -5.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-07-01",
+            "to": "2026-06-30"
+          }
+        },
         "premium_discount_ref": {
           "status": "stated",
           "raw": "reference pack premium_discount, type_a",
@@ -1171,8 +1188,8 @@
   "billing": {
     "deposit_premium": {
       "status": "stated",
-      "raw": "26690.46",
-      "value": 26690.46,
+      "raw": "25387.93",
+      "value": 25387.93,
       "confidence": null,
       "source": {
         "source_class": "billing_system",
@@ -1351,9 +1368,9 @@
                 "page": 1,
                 "box": [
                   54,
-                  273.5,
+                  300.5,
                   546.9,
-                  285.5
+                  312.5
                 ]
               }
             ]
@@ -1375,9 +1392,9 @@
                 "page": 1,
                 "box": [
                   54,
-                  273.5,
+                  300.5,
                   546.9,
-                  285.5
+                  312.5
                 ]
               }
             ]
@@ -3098,6 +3115,39 @@
       },
       {
         "document_id": "D024",
+        "record_type": "other",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-08-12",
+          "value": "2026-08-12",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-08-12"
+          }
+        },
+        "date_basis": "received_date"
+      },
+      {
+        "document_id": "D025",
         "record_type": "state_ui_wage_report",
         "legibility": {
           "status": "stated",
@@ -3133,7 +3183,7 @@
             "document_id": "D011",
             "source": {
               "source_class": "document",
-              "document_id": "D024"
+              "document_id": "D025"
             }
           }
         ],
@@ -3147,7 +3197,7 @@
             "formula": "The first day of the period the record covers",
             "parts": [
               {
-                "document_id": "D024",
+                "document_id": "D025",
                 "raw": "12/31/2025",
                 "page": 1,
                 "box": [
@@ -3171,7 +3221,7 @@
             "formula": "The last day of the period the record covers",
             "parts": [
               {
-                "document_id": "D024",
+                "document_id": "D025",
                 "raw": "12/31/2025",
                 "page": 1,
                 "box": [
@@ -4625,7 +4675,7 @@
             "formula": "State of the agency that issued the wage report",
             "parts": [
               {
-                "document_id": "D024",
+                "document_id": "D025",
                 "raw": "Gulf Plains Distribution, Inc.",
                 "page": 1,
                 "box": [
@@ -4643,7 +4693,7 @@
             "from": "2025-10-01",
             "to": "2025-12-31",
             "source": {
-              "document_id": "D024",
+              "document_id": "D025",
               "raw": "12/31/2025",
               "page": 1,
               "box": [
@@ -4663,7 +4713,7 @@
           "confidence": 0.97,
           "source": {
             "source_class": "document",
-            "document_id": "D024",
+            "document_id": "D025",
             "page": 1,
             "box": [
               511.5,
@@ -4678,7 +4728,7 @@
             "from": "2025-10-01",
             "to": "2025-12-31",
             "source": {
-              "document_id": "D024",
+              "document_id": "D025",
               "raw": "12/31/2025",
               "page": 1,
               "box": [

@@ -869,3 +869,29 @@ Cases rebuilt: all 23. W14 changes in its payload (one new document), documents,
 - I changed the rule. Where no merchandise gives more than half of receipts, it used to send the store to review. It now takes the class for stores not otherwise classified, wholesale or retail, and goes to review only where the state has no such class. This follows Rule 1-D-3-g as the specification describes it, and the old behavior would have added a review item to W14. Two unit tests changed to match, and the record notes it.
 - The trace carries the answer. The receipts are not in the payload, because the payload has no field for receipts by merchandise.
 - The specification's case, a store classed by one merchandise that gives more than half of receipts, is covered by unit tests only. Georgia has a single store class (8017), so no merchandise class exists to match in the case.
+
+### 2026-12-03, work package 6, case W15 (schedule credit and contract hauler)
+
+Cases rebuilt: all 23. W15 changes in its payload, result, billing and policy records, documents and guide. The other 22 cases are unchanged apart from `trace` and `ruleset` (RS-R2-0024). Tests: 690. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W15 report no errors.
+
+**W15, a schedule credit and a contract hauler.**
+
+- The policy carries a schedule rating credit of 5 percent, set at inception. The rule SCHEDULE-RATING-AT-AUDIT keeps it at audit, because the carrier filing does not let it change. The premium chain runs it after the experience modification, on the modified premium, so the credit is in the standard premium. I gave the rule sequence 21 (it was 160) so it runs first among the charges. The credit is in the policy record and in the payload under the rating factors (policy.rating_factors schedule_rating). The deposit takes the same credit.
+- The insured pays an outside hauler, Cypress Bend Hauling, 48,000.00 for the year plus 7,200.00 of fuel and maintenance. It has no certificate of insurance and no payroll records for the hauler. A new document, the hauler's monthly summary, and a line in the cover email show this. The rule VEHICLES-UNDER-CONTRACT adds one third of the price and the fuel and maintenance, 18,400.00, to Texas driver payroll (class 7380), and a new F5 finding, F5-V1, reports it (+344.42). The hauler is a new party in the party master (ORG-0091, not sent to matching).
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 28,429.92 | 27,386.47 |
+| Deposit | 26,690.46 | 25,387.93 |
+| Adjustment | 1,739.46 | 1,998.54 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| Schedule credit step | none | -1,405.68 |
+| F5-V1 | none | +344.42 |
+| F1-TX-7380 | +15.17 | +371.40 |
+| F8-OT | -535.66 | -509.30 |
+| F8-GROUP_INSURANCE | -85.72 | -81.53 |
+
+- The info page prints the deposit, so I updated that text.
+- The other findings move because each is sized against the whole premium, which now holds the credit and the hauler's payroll.
+- A schedule credit on a retrospectively rated policy is odd, because the retrospective plan replaces schedule rating. I planted it because the specification asks for it. The note in the guide does not call this out. This is a point to confirm.
+- The Texas short job through Item 3C is not planted. W15 would need a fourth state, wage reports for it and a worker who splits pay across states, and the carrier has no rates for a state outside its list. This is a gap.

@@ -30,7 +30,7 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-CHARGES = ('INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+CHARGES = ('SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
 CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'PS-GL-MINIMUM']}
 
 class Ctx:
@@ -116,6 +116,14 @@ class Evaluation:
                 if self.truth.period_start <= dt.date.fromisoformat(pmt['date']) <= self.truth.period_end: charged += m(D(str(pmt['amount'])) * share)
             if charged:
                 key = (s['state'], s['class_code']); aud[key] = aud.get(key, D(0)) + charged; work['uninsured'].append((s, charged, share))
+        work['vehicles'] = []
+        for v in self.spec.get('vehicles_under_contract', []):
+            # Drivers' payroll of a contract vehicle with no coverage shown (VEHICLES-UNDER-CONTRACT, run quietly here and again with its trace in the exposure adjustment stage).
+            item = self.vehicle_item(v); one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('VEHICLES-UNDER-CONTRACT', one, vehicles=[item])
+            amt = sum((a['amount'] for a in one.acc['adjustments']), D(0))
+            if not amt: continue
+            key = (v['state'], v['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['vehicles'].append((v, amt))
         work['leased'] = []
         for l in self.spec.get('leased_labor', []):
             end = dt.date.fromisoformat(l['covered_through']) if l.get('covered_through') else None
@@ -395,6 +403,9 @@ class Evaluation:
     def charge_inputs(self, rid, ctx, exp):
         """The facts a charge rule reads, from the policy record and the manual premium the chain has reached. None when the policy holds no such fact, and then no charge is made."""
         pol = self.spec['policy']; st = pol['primary_state']; man = ctx.vars['man']
+        if rid == 'SCHEDULE-RATING-AT-AUDIT':
+            sch = pol.get('schedule_rating')
+            return {'schedule': {'state': st, 'premium': ctx.vars['std'], 'inception_percent': sch['inception_percent'], **({'filing_allows_change': True, 'audit_percent': sch['audit_percent']} if sch.get('audit_percent') is not None else {})}} if sch else None
         if rid == 'INCREASED-LIMITS-CHARGE':
             lim = pol.get('employers_liability_limits')
             return {'limits': {'state': st, **lim, 'manual_premium': man}} if lim else None
@@ -412,7 +423,7 @@ class Evaluation:
         seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
         for c in new:
             ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
-            _step(ctx, c['step'], state=c['state'], input=float(c['input']), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, c['reason'] if c['step'] == 'waiver_of_subrogation' else 'Employers liability increased limits'))
+            _step(ctx, c['step'], state=c['state'], input=float(c['input']), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, c['reason'] if c['step'] == 'waiver_of_subrogation' else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'))
 
     def monthly_interim(self):
         """Premium billed on the monthly reports, at the carrier rate and experience modification."""
@@ -498,7 +509,7 @@ class Evaluation:
         if adds:
             scratch = Ctx(self, {}, {}, {}); self.engine.run('ADD-CLASS-OR-STATE-AT-AUDIT', scratch, additions=adds)
             ctx.vars['held_states'] = {h['state'] for h in scratch.acc.get('held_additions', [])}
-        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None)
+        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None, vehicles=[self.vehicle_item(v) for v, _ in work.get('vehicles', [])] or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
@@ -511,6 +522,10 @@ class Evaluation:
         """The work of each subcontractor whose payments were all covered by its own workers compensation. Such a subcontractor is classed by its own work, so the rule MULTIPLE-BASIC-CLASSES moves nothing for it."""
         return [{'state': s['state'], 'class_code': s['class_code'], 'amount': m(sum((D(str(x['amount'])) for x in s['payments']), D(0))), 'insured_subcontractor': True}
                 for s in self.spec.get('subcontractors', []) if s['payments'] and all(x.get('covered', s.get('insured', True)) for x in s['payments'])]
+
+    def vehicle_item(self, v):
+        return {'vendor': v['name'], 'state': v['state'], 'class_code': v['class_code'], 'contract_price': D(str(v['contract_price'])), 'fuel_maintenance': D(str(v.get('fuel_maintenance', 0))),
+                'coverage_evidence': v.get('coverage_evidence', False), 'payroll_available': v.get('payroll_available', False)}
 
     def principal_classes(self, ctx):
         """The payroll of every operation of the insured, by state and class, for PRINCIPAL-BUSINESS: the audited payroll and the payroll held for an entity the policy does not name."""
@@ -955,6 +970,11 @@ def f5_uninsured(ctx, inputs, params):
                              'premium_change': ev.delta(ctx.aud, [((s_['state'], s_['class_code']), -charged)]), 'rule': ctx.rr('2-H Uninsured subcontractors'), 'cited_facts': [],
                              'checks_before_raising': s_.get('checks', []), 'missing_signals': [{'field': f"subcontractors[{s_['id']}].coverage", 'who_supplies': 'insured'}]})
             ctx.acc['wwc'].append({'target': f"F5-{s_['id']}", 'field': f"subcontractors[{s_['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate naming {s_['name']} with workers compensation in force for the work dates", 'effect': f"F5-{s_['id']} excluded"})
+        for v, amt in ctx.work.get('vehicles', []):
+            ctx.acc['findings'].append({'instance_id': f"F5-{v['id']}", 'finding_id': 'F5', 'status': 'confirmed', 'direction': 'up', 'state': v['state'], 'class_code': v['class_code'], 'exposure_change': float(amt),
+                             'premium_change': ev.delta(ctx.aud, [((v['state'], v['class_code']), -amt)]), 'rule': ctx.rr('2-H-3 Vehicles under contract'), 'cited_facts': [],
+                             'checks_before_raising': v.get('checks', []), 'missing_signals': [{'field': f"vehicles_under_contract[{v['id']}].coverage", 'who_supplies': 'insured'}]})
+            ctx.acc['wwc'].append({'target': f"F5-{v['id']}", 'field': f"vehicles_under_contract[{v['id']}].coverage", 'current_status': 'stated', 'change': f"A certificate naming {v['name']} with workers compensation in force for the contract period, or its payroll records", 'effect': f"F5-{v['id']} excluded"})
     else:
         for s_, amt, _ in ctx.work['uninsured']:
             key = (s_['state'], s_['gl_trade_class'])

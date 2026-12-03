@@ -82,7 +82,7 @@
     {
       "check_id": "workers",
       "order": 5,
-      "result": "passed",
+      "result": "raised_findings",
       "fields_read": [
         {
           "field": "officers",
@@ -344,8 +344,8 @@
       "direction": "up",
       "state": "TX",
       "class_code": "7380",
-      "exposure_change": 783.66,
-      "premium_change": 15.17,
+      "exposure_change": 19183.66,
+      "premium_change": 371.4,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -413,7 +413,7 @@
       "status": "confirmed",
       "direction": "down",
       "exposure_change": -25746.91,
-      "premium_change": -535.66,
+      "premium_change": -509.3,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, overtime premium",
@@ -566,7 +566,7 @@
       "state": "TX",
       "class_code": "8018",
       "exposure_change": -7560.0,
-      "premium_change": -85.72,
+      "premium_change": -81.53,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, pay components",
@@ -626,6 +626,41 @@
         }
       ],
       "missing_signals": []
+    },
+    {
+      "instance_id": "F5-V1",
+      "finding_id": "F5",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "TX",
+      "class_code": "7380",
+      "exposure_change": 18400.0,
+      "premium_change": 344.42,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "2-H-3 Vehicles under contract",
+        "state": "LA",
+        "edition_effective_date": "2025-05-01"
+      },
+      "cited_facts": [],
+      "checks_before_raising": [
+        {
+          "check": "certificate of workers compensation insurance on file",
+          "result": "failed",
+          "note": "The hauler sent no certificate"
+        },
+        {
+          "check": "hauler payroll records",
+          "result": "failed",
+          "note": "Requested from the insured and not provided"
+        }
+      ],
+      "missing_signals": [
+        {
+          "field": "vehicles_under_contract[V1].coverage",
+          "who_supplies": "insured"
+        }
+      ]
     }
   ],
   "exposure_by_state_class": [
@@ -689,8 +724,8 @@
       "class_code": "7380",
       "basis": "payroll",
       "estimated": 150000.0,
-      "audited": 150783.66,
-      "difference": 783.66,
+      "audited": 169183.66,
+      "difference": 19183.66,
       "computed_from": [
         "workers of named insureds in TX class 7380, check dates 2025-07-01 to 2026-06-30"
       ]
@@ -714,8 +749,8 @@
         "order": 1,
         "step": "manual_premium",
         "state": "LA",
-        "input": 1634693.8,
-        "output": 31542.48,
+        "input": 1653093.8,
+        "output": 31947.28,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -727,9 +762,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "LA",
-        "input": 31542.48,
+        "input": 31947.28,
         "factor": 0.88,
-        "output": 27757.38,
+        "output": 28113.61,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -739,11 +774,25 @@
       },
       {
         "order": 3,
+        "step": "schedule_rating",
+        "state": "LA",
+        "input": 28113.61,
+        "factor": -5.0,
+        "output": 26707.93,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Schedule rating",
+          "state": "LA",
+          "edition_effective_date": "2025-05-01"
+        }
+      },
+      {
+        "order": 4,
         "step": "increased_limits",
         "state": "LA",
-        "input": 31542.48,
+        "input": 31947.28,
         "factor": 0.008,
-        "output": 28009.72,
+        "output": 26963.51,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Employers liability increased limits",
@@ -752,17 +801,17 @@
         }
       },
       {
-        "order": 4,
+        "order": 5,
         "step": "standard_premium",
         "state": "LA",
-        "output": 28009.72
+        "output": 26963.51
       },
       {
-        "order": 5,
+        "order": 6,
         "step": "expense_constant",
         "state": "OK",
-        "input": 28009.72,
-        "output": 28184.72,
+        "input": 26963.51,
+        "output": 27138.51,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -771,11 +820,11 @@
         }
       },
       {
-        "order": 6,
+        "order": 7,
         "step": "terrorism",
         "state": "LA",
-        "input": 28184.72,
-        "output": 28429.92,
+        "input": 27138.51,
+        "output": 27386.47,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -784,11 +833,11 @@
         }
       },
       {
-        "order": 7,
+        "order": 8,
         "step": "minimum_premium",
         "state": "LA",
-        "input": 28429.92,
-        "output": 28429.92,
+        "input": 27386.47,
+        "output": 27386.47,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -797,40 +846,48 @@
         }
       }
     ],
-    "standard_premium": 28009.72,
-    "final_premium": 28429.92,
-    "deposit": 26690.46,
+    "standard_premium": 26963.51,
+    "final_premium": 27386.47,
+    "deposit": 25387.93,
     "interim_billed": 0.0,
-    "adjustment": 1739.46,
+    "adjustment": 1998.54,
     "reconciliation": {
-      "estimated_premium": 26690.46,
+      "estimated_premium": 25387.93,
       "steps": [
         {
           "order": 1,
           "kind": "finding",
           "ref": "F8-OT",
           "description": "Payroll rule, overtime premium",
-          "amount": -535.65,
-          "running_total": 26154.81
+          "amount": -509.3,
+          "running_total": 24878.63
         },
         {
           "order": 2,
           "kind": "finding",
           "ref": "F8-GROUP_INSURANCE",
           "description": "Payroll rule, pay components",
-          "amount": -85.72,
-          "running_total": 26069.09
+          "amount": -81.53,
+          "running_total": 24797.1
         },
         {
           "order": 3,
           "kind": "finding",
+          "ref": "F5-V1",
+          "description": "2-H-3 Vehicles under contract",
+          "amount": 344.42,
+          "running_total": 25141.52
+        },
+        {
+          "order": 4,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 2360.83,
-          "running_total": 28429.92
+          "amount": 2244.95,
+          "running_total": 27386.47
         }
       ],
-      "final_premium": 28429.92,
+      "final_premium": 27386.47,
       "residual": 0.0
     }
   },
@@ -1005,7 +1062,7 @@
       },
       {
         "state": "TX",
-        "amount": 609936.66,
+        "amount": 628336.66,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -1061,7 +1118,7 @@
       "kind": "duplicated",
       "documents": [
         "D011",
-        "D024"
+        "D025"
       ],
       "fields": [
         "sources.payroll"
@@ -1072,7 +1129,15 @@
     }
   ],
   "records_requests": [],
-  "what_would_change": [],
+  "what_would_change": [
+    {
+      "target": "F5-V1",
+      "field": "vehicles_under_contract[V1].coverage",
+      "current_status": "stated",
+      "change": "A certificate naming Cypress Bend Hauling, LLC with workers compensation in force for the contract period, or its payroll records",
+      "effect": "F5-V1 excluded"
+    }
+  ],
   "ledger": {
     "by_check": [
       {
@@ -1315,6 +1380,10 @@
             "decisive": true
           }
         ]
+      },
+      {
+        "instance_id": "F5-V1",
+        "fields": []
       }
     ]
   },
@@ -1361,7 +1430,7 @@
       "state": "TX",
       "class_code": "7380",
       "basis": "payroll",
-      "amount": 150783.66
+      "amount": 169183.66
     },
     {
       "state": "TX",
@@ -1412,7 +1481,7 @@
             "D016",
             "D017",
             "D018",
-            "D024"
+            "D025"
           ]
         }
       ],
@@ -1560,7 +1629,7 @@
             "D016",
             "D017",
             "D018",
-            "D024"
+            "D025"
           ]
         }
       ],
@@ -1777,6 +1846,35 @@
         "held": 0
       },
       "explanation": "Pay components: 7560.00 excluded from payroll, 0.00 added, 0.00 kept, 0 held for review"
+    },
+    {
+      "rule_id": "VEHICLES-UNDER-CONTRACT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "contract_vehicles[*].contract_price",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "vehicle_contract_payroll_divisor",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 1,
+        "added": "18400.00"
+      },
+      "explanation": "Contract vehicles: 18400.00 of drivers payroll"
     },
     {
       "rule_id": "F1",
@@ -2057,7 +2155,10 @@
         "date": "2025-07-01",
         "basis": "policy_effective_date"
       },
-      "output": {},
+      "output": {
+        "findings": 1,
+        "wwc": 1
+      },
       "explanation": "F5: uninsured subcontractor payments charged"
     },
     {
@@ -2087,7 +2188,7 @@
             "D016",
             "D017",
             "D018",
-            "D024"
+            "D025"
           ]
         }
       ],
@@ -2246,10 +2347,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "31542.48",
-        "payroll": "1634693.80"
+        "manual": "31947.28",
+        "payroll": "1653093.80"
       },
-      "explanation": "Manual premium of 31542.48 on 1634693.80 of payroll"
+      "explanation": "Manual premium of 31947.28 on 1653093.80 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -2273,6 +2374,37 @@
         "factor": "0.88"
       },
       "explanation": "Experience modification 0.88 applied"
+    },
+    {
+      "rule_id": "SCHEDULE-RATING-AT-AUDIT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.schedule_rating",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "premium_algorithm",
+          "key": {
+            "state": "LA",
+            "step_order": "3",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "charges": 1,
+        "schedule": "-1405.68",
+        "percent": "-5"
+      },
+      "explanation": "Schedule rating: -1405.68 at -5 percent"
     },
     {
       "rule_id": "INCREASED-LIMITS-CHARGE",
@@ -2302,10 +2434,10 @@
       },
       "output": {
         "charges": 1,
-        "charge": "252.34",
+        "charge": "255.58",
         "limits": "500000/500000/500000"
       },
-      "explanation": "Increased limits 500000/500000/500000: 252.34"
+      "explanation": "Increased limits 500000/500000/500000: 255.58"
     },
     {
       "rule_id": "PS-STANDARD",
@@ -2326,9 +2458,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "28009.72"
+        "standard": "26963.51"
       },
-      "explanation": "Standard premium 28009.72"
+      "explanation": "Standard premium 26963.51"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2566,9 +2698,9 @@
       },
       "output": {
         "steps": 1,
-        "charges": "245.20"
+        "charges": "247.96"
       },
-      "explanation": "Terrorism and catastrophe charges of 245.20"
+      "explanation": "Terrorism and catastrophe charges of 247.96"
     },
     {
       "rule_id": "PS-MINIMUM",
@@ -2611,9 +2743,9 @@
       "output": {
         "steps": 1,
         "minimum": "1129.00",
-        "final": "28429.92"
+        "final": "27386.47"
       },
-      "explanation": "Minimum premium test gave final premium 28429.92"
+      "explanation": "Minimum premium test gave final premium 27386.47"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2633,10 +2765,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 3,
+        "steps": 4,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 3 steps, residual 0.0"
+      "explanation": "Reconciliation in 4 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2686,10 +2818,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "1739.46",
+        "due": "1998.54",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 1739.46 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 1998.54 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2803,14 +2935,14 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "raised": 2
+        "raised": 3
       },
-      "explanation": "Check results set, 2 checks raised findings"
+      "explanation": "Check results set, 3 checks raised findings"
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0023",
-    "content_hash": "sha256:38851b4293a0f9a0c2dd426ecd4f150ebb29a85a333759b01a9d839cf5019fa8"
+    "id": "RS-R2-0024",
+    "content_hash": "sha256:fb35e6099565ab94c69f82133fba85b3d677c60d73f8d65d7c091df31614c437"
   },
   "date_check": {
     "audit_period": {
@@ -2872,9 +3004,9 @@
       {
         "state": "TX",
         "class_code": "7380",
-        "exposure": 150783.66,
+        "exposure": 169183.66,
         "rate": 2.2,
-        "premium": 3317.24
+        "premium": 3722.04
       },
       {
         "state": "TX",

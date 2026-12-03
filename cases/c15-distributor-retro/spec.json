@@ -74,6 +74,9 @@
    "each_accident": 500000,
    "policy_limit": 500000,
    "each_employee": 500000
+  },
+  "schedule_rating": {
+   "inception_percent": -5
   }
  },
  "entities": [
@@ -1018,6 +1021,7 @@
     "",
     "Attached is the audit package for July 2025 to June 2026: 941s, state wage reports for Louisiana, Texas and Oklahoma, the payroll register and our payroll report.",
     "Our Texarkana warehouse added a second shift last fall.",
+    "We also hire an outside hauler, {{ORG-0091:legal_name}}, for the Texarkana deliveries. Its monthly summary is attached. We do not have its payroll or a certificate of insurance.",
     "{{PER-0053:legal_name}}",
     "Payroll Manager"
    ]
@@ -1300,7 +1304,7 @@
     "states_3c": "None",
     "el_limits": "$500,000 each accident / $500,000 policy limit / $500,000 each employee",
     "rows": [],
-    "deposit": "26,690.46",
+    "deposit": "25,387.93",
     "forms": [
      [
       "WC 00 00 00 C",
@@ -1445,6 +1449,115 @@
      ]
     ]
    }
+  },
+  {
+   "key": "haul",
+   "type": "table_document",
+   "file": "Contract hauling summary Cypress Bend.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0068:legal_name}}",
+     "Contract hauling, Texarkana to Dallas and Shreveport",
+     "Hauler: {{ORG-0091:legal_name}}. Line haul charge by month. Fuel and truck maintenance are paid by the insured and billed apart",
+     "No certificate of insurance has been received from the hauler"
+    ],
+    "cols": [
+     "Month",
+     ">Loads",
+     ">Line haul charge",
+     ">Fuel and maintenance"
+    ],
+    "rows": [
+     [
+      "Jul 2025",
+      "22",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Aug 2025",
+      "24",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Sep 2025",
+      "23",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Oct 2025",
+      "26",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Nov 2025",
+      "25",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Dec 2025",
+      "27",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Jan 2026",
+      "21",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Feb 2026",
+      "22",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Mar 2026",
+      "24",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Apr 2026",
+      "25",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "May 2026",
+      "26",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "Jun 2026",
+      "24",
+      "4,000.00",
+      "600.00"
+     ],
+     [
+      "**Total",
+      "289",
+      "48,000.00",
+      "7,200.00"
+     ]
+    ],
+    "widths": [
+     110,
+     70,
+     120,
+     130
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -1487,7 +1600,7 @@
  "expected": {
   "reason_code": "audited_standard_premium_to_retrospective_plan"
  },
- "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\nThe policy carries employers liability limits of 500,000 for each accident, each employee and the policy. The carrier charges a percentage of the manual premium for them, and not less than a minimum. The employer pays group term life cover for its employees. For six Texas warehouse employees the cover is above the tax free amount, so the register shows the value of it as imputed income on the check of 12 December 2025.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class, and F8 for the group insurance removed from payroll. The increased limits charge is added to the standard premium. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\nThe policy carries employers liability limits of 500,000 for each accident, each employee and the policy. The carrier charges a percentage of the manual premium for them, and not less than a minimum. The policy carries a schedule rating credit of 5 percent, set at inception. The audit keeps it, because the carrier filing does not let it change at audit. The insured also pays an outside hauler, {{ORG-0091:legal_name}}, 48,000.00 for the year and 7,200.00 of fuel and maintenance. The hauler sent no certificate of insurance and the insured has no payroll records for it. The employer pays group term life cover for its employees. For six Texas warehouse employees the cover is above the tax free amount, so the register shows the value of it as imputed income on the check of 12 December 2025.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class, F8 for the group insurance removed from payroll, and F5 for the hauler, whose drivers' payroll the audit estimates as one third of the contract price and the fuel and maintenance. The increased limits charge is added to the standard premium. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "sos-la",
  "operations_evidence": [
   [
@@ -1509,7 +1622,7 @@
  ],
  "guide": {
   "summary": "A building products distributor with warehouses in Louisiana, Texas and Oklahoma, on a retrospective rating plan. The audit splits payroll by state and class, applies no premium discount because the plan replaces it, and passes the audited standard premium to the plan.",
-  "scenario": "Gulf Plains Distribution, Inc. runs three warehouses, rated in 8018, with company delivery drivers based at each in 7380 and an office in Shreveport in 8810. Its policy with Prairie Shield ran from 1 July 2025 to 1 July 2026, with Louisiana, Texas and Oklahoma in Item 3A, on a one-year retrospective rating plan.\n\n| Location | State | Warehouse staff | Drivers | Office |\n| --- | --- | --- | --- | --- |\n| Shreveport | Louisiana | 6 | 2 | 3 |\n| Texarkana | Texas | 11, two shifts from October 2025 | 3 | |\n| Ardmore | Oklahoma | 6 | 2 | |\n\nThe state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects.\n\nUnder a retrospective plan, the final premium depends on the insured's own losses, calculated after the rating period. The audit's part is to fix the audited standard premium, with no premium discount, which the plan replaces. The plan then computes the retrospective premium later.",
+  "scenario": "Gulf Plains Distribution, Inc. runs three warehouses, rated in 8018, with company delivery drivers based at each in 7380 and an office in Shreveport in 8810. Its policy with Prairie Shield ran from 1 July 2025 to 1 July 2026, with Louisiana, Texas and Oklahoma in Item 3A, on a one-year retrospective rating plan.\n\n| Location | State | Warehouse staff | Drivers | Office |\n| --- | --- | --- | --- | --- |\n| Shreveport | Louisiana | 6 | 2 | 3 |\n| Texarkana | Texas | 11, two shifts from October 2025 | 3 | |\n| Ardmore | Oklahoma | 6 | 2 | |\n\nThe state wage reports and the location list put each worker in his state. The insured's own payroll report places the Ardmore warehouse in Texas and every driver in Louisiana, which the audit corrects. The insured also pays an outside hauler, Cypress Bend Hauling, 48,000.00 for the year plus 7,200.00 of fuel and maintenance, and has no certificate of insurance or payroll records for it. The rule for vehicles under contract adds one third of the price and the fuel and maintenance, 18,400.00, to Texas driver payroll (class 7380) in finding F5. The policy also carries a schedule credit of 5 percent set at inception, which the audit keeps.\n\nUnder a retrospective plan, the final premium depends on the insured's own losses, calculated after the rating period. The audit's part is to fix the audited standard premium, with no premium discount, which the plan replaces. The plan then computes the retrospective premium later.",
   "files": {
    "cover": "The payroll manager's email with the audit package",
    "reg": "The payroll register for the policy year. Planted: one quarter total 1,800.00 low",
@@ -1517,7 +1630,8 @@
    "selfaudit": "The insured's payroll report. Planted: Ardmore in Texas and all drivers in Louisiana",
    "pip": "The policy information page: three states and the retrospective endorsement",
    "sos-la": "The Louisiana annual report, naming Paul Doucet as president",
-   "locs": "The location list: each warehouse's address, state, staff and drivers"
+   "locs": "The location list: each warehouse's address, state, staff and drivers",
+   "haul": "The monthly summary of the outside hauler's trucks for the Texarkana deliveries. No certificate of insurance"
   },
   "provenance_examples": [
    "Two values show W15's evidence and pricing.",
@@ -1530,5 +1644,29 @@
    "",
    "```json\n[\n  {\n    \"order\": 1,\n    \"step\": \"manual_premium\",\n    \"state\": \"LA\",\n    \"output\": 31542.48\n  },\n  {\n    \"order\": 2,\n    \"step\": \"experience_mod\",\n    \"state\": \"LA\",\n    \"output\": 27757.38\n  },\n  {\n    \"order\": 3,\n    \"step\": \"standard_premium\",\n    \"state\": \"LA\",\n    \"output\": 27757.38\n  },\n  {\n    \"order\": 4,\n    \"step\": \"expense_constant\",\n    \"state\": \"LA\",\n    \"output\": 27917.38\n  },\n  {\n    \"order\": 5,\n    \"step\": \"terrorism\",\n    \"state\": \"LA\",\n    \"output\": 28162.58\n  },\n  {\n    \"order\": 6,\n    \"step\": \"minimum_premium\",\n    \"state\": \"LA\",\n    \"output\": 28162.58\n  }\n]\n```"
   ]
- }
+ },
+ "vehicles_under_contract": [
+  {
+   "id": "V1",
+   "name": "{{ORG-0091:legal_name}}",
+   "state": "TX",
+   "class_code": "7380",
+   "contract_price": 48000,
+   "fuel_maintenance": 7200,
+   "coverage_evidence": false,
+   "payroll_available": false,
+   "checks": [
+    {
+     "check": "certificate of workers compensation insurance on file",
+     "result": "failed",
+     "note": "The hauler sent no certificate"
+    },
+    {
+     "check": "hauler payroll records",
+     "result": "failed",
+     "note": "Requested from the insured and not provided"
+    }
+   ]
+  }
+ ]
 }
