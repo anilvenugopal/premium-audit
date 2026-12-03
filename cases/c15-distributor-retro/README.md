@@ -8,7 +8,7 @@ A building products distributor with warehouses in Louisiana, Texas and Oklahoma
 | Policy | WC-LA-8810452, 2025-07-01 to 2026-07-01, states LA, TX, OK |
 | Carrier and agent | Prairie Shield Casualty Company, through Ark-La-Tex Commercial Insurance |
 | Outcome | Complete, additional premium |
-| Final premium | 28,414.92, against a deposit of 26,675.46 |
+| Final premium | 28,429.92, against a deposit of 26,690.46 |
 | Adjustment | 1,739.46 |
 | Files received | 12 files holding 24 documents |
 | Planted data quality issues | 3 |
@@ -123,9 +123,9 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | experience mod | LA |  | 0.88 | 27,757.38 |
 | increased limits | LA |  | 0.008 | 28,009.72 |
 | standard premium | LA |  |  | 28,009.72 |
-| expense constant | LA |  |  | 28,169.72 |
-| terrorism | LA |  |  | 28,414.92 |
-| minimum premium | LA |  |  | 28,414.92 |
+| expense constant | OK |  |  | 28,184.72 |
+| terrorism | LA |  |  | 28,429.92 |
+| minimum premium | LA |  |  | 28,429.92 |
 
 ## How the extracted data is traced
 

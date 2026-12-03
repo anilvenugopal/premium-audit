@@ -780,7 +780,7 @@
       {
         "order": 5,
         "step": "expense_constant",
-        "state": "MS",
+        "state": "AL",
         "input": 29453.05,
         "output": 29613.05,
         "rule": {
@@ -2361,6 +2361,55 @@
       "explanation": "Premium discount of 1947.45"
     },
     {
+      "rule_id": "EXPENSE-CONSTANT-POLICY",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.states_3a",
+          "values": 2,
+          "from": "2025-03-01",
+          "to": "2026-02-28",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Peachstate Mutual Insurance Company",
+            "state": "AL",
+            "item": "expense_constant",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Peachstate Mutual Insurance Company",
+            "state": "MS",
+            "item": "expense_constant",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "expense_constant_rules",
+          "key": {
+            "rule_id": "short_term_exceptions",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "expense_constant": "160.00",
+        "state": "AL"
+      },
+      "explanation": "Expense constant: 160.00 from AL"
+    },
+    {
       "rule_id": "PS-EXPENSE-CONSTANT",
       "version": "1.0",
       "inputs": [
@@ -2387,9 +2436,9 @@
       },
       "output": {
         "steps": 1,
-        "constant": "160"
+        "constant": "160.00"
       },
-      "explanation": "Expense constant of 160 added"
+      "explanation": "Expense constant of 160.00 added"
     },
     {
       "rule_id": "PS-TERRORISM",
@@ -2697,8 +2746,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0021",
-    "content_hash": "sha256:be4f3fd92bf3432980087b3bf4ee6f9065ab3054dec223f50e0f97ba15c4cf1f"
+    "id": "RS-R2-0022",
+    "content_hash": "sha256:b08c6b69aef16d4475ec21bd876550f68e657c806f3af615fbe8fa3179d63d94"
   },
   "date_check": {
     "audit_period": {

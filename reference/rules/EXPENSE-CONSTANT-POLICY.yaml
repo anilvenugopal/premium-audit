@@ -33,7 +33,7 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 150
+sequence: 45
 
 # What the rule does, written for an auditor.
 explanation: 'A policy carries one expense constant: the highest of the states on the policy at inception. The state with the largest standard premium decides a tie. A state added or deleted later changes nothing. A short-term policy carries the full constant, except for a binder replacement or aligned policy dates, which carry it for the days of the term.'
@@ -148,4 +148,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: Sequence 150 to 45, so the rule runs before PS-EXPENSE-CONSTANT, which now depends on it
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W6 and W15 run the rule'
   ticket: null

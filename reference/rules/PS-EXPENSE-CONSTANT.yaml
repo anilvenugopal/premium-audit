@@ -29,14 +29,15 @@ jurisdiction:
 layer: carrier_filing
 
 # The ids of rules whose output this rule reads. The engine runs them first. The list must not form a cycle.
-depends_on: []
+depends_on:
+- EXPENSE-CONSTANT-POLICY
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
 sequence: 50
 
 # What the rule does, written for an auditor.
-explanation: Adds the carrier's expense constant for the state after the premium discount. The expense constant is not discounted or modified.
+explanation: Adds the carrier's expense constant for the state after the premium discount. The expense constant is not discounted or modified. A policy that lists several states at inception carries the highest of their constants, set by the rule EXPENSE-CONSTANT-POLICY. The state with the larger standard premium decides a tie.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: Expense constant of {constant} added
@@ -115,6 +116,9 @@ versions:
     - tests/rules/test_PS-EXPENSE-CONSTANT.py::normal
     - tests/rules/test_PS-EXPENSE-CONSTANT.py::version_boundary
     - tests/rules/test_PS-EXPENSE-CONSTANT.py::missing_input_holds
+    - tests/rules/test_PS-EXPENSE-CONSTANT.py::several_states_carry_the_highest_constant
+    - tests/rules/test_PS-EXPENSE-CONSTANT.py::one_state_carries_its_own_constant
+    - tests/rules/test_PS-EXPENSE-CONSTANT.py::equal_constants_go_to_the_state_with_the_larger_standard_premium
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -124,4 +128,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 2: every rule has a catalogue record'
+  ticket: null
+- date: '2026-12-03'
+  change: A policy with several states carries the highest constant, through EXPENSE-CONSTANT-POLICY
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W6 and W15 test the expense constant across states'
   ticket: null

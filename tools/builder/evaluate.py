@@ -1057,6 +1057,12 @@ def ps_discount(ctx, inputs, params):
 @rule('PS-EXPENSE-CONSTANT')
 def ps_expense(ctx, inputs, params):
     ev = ctx.ev; st = ctx.spec['policy']['primary_state']; ec = params.value('carrier_rating_values', carrier=ev.carrier, state=st, item='expense_constant')
+    states = ctx.spec['policy']['states_3a']
+    if len(states) > 1:
+        # A policy with several states carries one constant, the highest of the states it lists at inception (EXPENSE-CONSTANT-POLICY). The state with the most standard premium decides a tie.
+        exp = inputs['exp']; manual = {s: sum((v / 100 * ev.rate(s, c) for (s2, c), v in exp.items() if s2 == s), D(0)) for s in states}; total = sum(manual.values(), D(0)) or D(1)
+        got = ev.engine.run('EXPENSE-CONSTANT-POLICY', ctx, policy={'states': [{'state': s, 'standard_premium': m(ctx.vars['std'] * manual[s] / total)} for s in states]})
+        if got and got.get('expense_constant') is not None: ec, st = D(str(got['expense_constant'])), got['state']
     ctx.vars['ec'] = ec; base = ctx.vars['std'] - ctx.vars['disc']
     _step(ctx, 'expense_constant', state=st, input=float(base), output=float(base + ec), rule=_ref(ctx, 'Expense constant'))
     return {'constant': ec}

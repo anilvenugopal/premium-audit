@@ -147,7 +147,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | experience mod | MS |  | 1.08 | 31,400.50 |
 | standard premium | MS |  |  | 31,400.50 |
 | premium discount | MS |  |  | 29,453.05 |
-| expense constant | MS |  |  | 29,613.05 |
+| expense constant | AL |  |  | 29,613.05 |
 | terrorism | MS |  |  | 29,719.01 |
 | minimum premium | MS |  |  | 29,719.01 |
 

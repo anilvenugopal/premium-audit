@@ -836,3 +836,26 @@ Cases rebuilt: all 23. No result changes in any case apart from `trace` and `rul
 
 - The determination of the three conditions for a second basic class has no case. The rule's three conditions are my reading of Rule 1-D-3 and need the licensed text, as before.
 - The class of the insured subcontractor's own work is not tested against a table, because the rule does not move anything for it.
+
+### 2026-12-03, work package 6, cases W6 and W15 (expense constant across states), and W11 unit tests
+
+Cases rebuilt: all 23. W15 changes in its payload, result, billing record, info page and guide. W6 changes in one value of its result (the state shown on the expense constant step). The other 21 cases are unchanged apart from `trace` and `ruleset` (RS-R2-0022). Tests: 687. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W15 report no errors. I ran the slow checks on W15 only.
+
+**The expense constant across states.** A policy that lists several states at inception now carries the highest expense constant of those states, set by the rule EXPENSE-CONSTANT-POLICY. The state with the larger standard premium decides a tie. Until now the chain used the constant of the primary state. The rule runs before PS-EXPENSE-CONSTANT, which depends on it, so I gave it sequence 45 (it was 150). The standard premium of a state is the policy's standard premium shared by the state's manual premium.
+
+| | Before | After |
+| --- | --- | --- |
+| W15 final premium | 28,414.92 | 28,429.92 |
+| W15 deposit | 26,675.46 | 26,690.46 |
+| W15 expense constant | 160.00 (Louisiana) | 175.00 (Oklahoma) |
+| W15 outcome | unchanged | unchanged |
+| W6 final premium | 29,719.01 | 29,719.01 |
+| W6 expense constant step | state MS, 160.00 | state AL, 160.00 |
+
+- Every carrier expense constant in the table was 160 (a design decision of the project). For W15 I set the Oklahoma constant of Prairie Shield to 175, a test value marked `design_decision` (rows for 2025 and 2026), so the highest constant differs from the primary state. Replace the values with the carrier filings. This is a dataset need.
+- W6 has the same constant, 160, in Mississippi and Alabama, so the amount does not change. The tie goes to Alabama, which has the larger standard premium, so the step names Alabama. This is an unlisted change to W6's result and follows from the tie rule.
+- The info page of W15 prints the deposit, so I updated that text.
+- The short-term policy exceptions are covered by unit tests only. No case has a short term.
+- The 175 is the only value that makes this rule act. A case with equal constants cannot show it.
+
+**W11, unit test only.** A new unit test of USLH-LOADING uses W11's facts. The five dock workers (178,477.50 of payroll, 26 percent of the 687,041.00 in class 5403) would carry a loading of 7,853.01 on a manual premium of 60,459.61 at the voluntary plan percentage of 50. W11 stays held: its outcome is complete_auditor_review and its premium has no loading. The test checks that. The New Jersey percentage is `needs_licensed_confirmation`, as before.

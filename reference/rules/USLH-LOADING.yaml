@@ -131,6 +131,7 @@ versions:
     - tests/rules/test_USLH-LOADING.py::loading_comes_from_the_table
     - tests/rules/test_USLH-LOADING.py::version_boundary
     - tests/rules/test_USLH-LOADING.py::nothing_to_do
+    - tests/rules/test_USLH-LOADING.py::case_w11_would_load_the_federal_share_if_the_exposure_were_confirmed
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -140,4 +141,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: A unit test uses the facts of case W11
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W11 tests the loading in unit tests only'
   ticket: null

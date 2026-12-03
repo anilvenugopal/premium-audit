@@ -760,9 +760,9 @@
       {
         "order": 5,
         "step": "expense_constant",
-        "state": "LA",
+        "state": "OK",
         "input": 28009.72,
-        "output": 28169.72,
+        "output": 28184.72,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -774,8 +774,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "LA",
-        "input": 28169.72,
-        "output": 28414.92,
+        "input": 28184.72,
+        "output": 28429.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -787,8 +787,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "LA",
-        "input": 28414.92,
-        "output": 28414.92,
+        "input": 28429.92,
+        "output": 28429.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -798,12 +798,12 @@
       }
     ],
     "standard_premium": 28009.72,
-    "final_premium": 28414.92,
-    "deposit": 26675.46,
+    "final_premium": 28429.92,
+    "deposit": 26690.46,
     "interim_billed": 0.0,
     "adjustment": 1739.46,
     "reconciliation": {
-      "estimated_premium": 26675.46,
+      "estimated_premium": 26690.46,
       "steps": [
         {
           "order": 1,
@@ -811,7 +811,7 @@
           "ref": "F8-OT",
           "description": "Payroll rule, overtime premium",
           "amount": -535.65,
-          "running_total": 26139.81
+          "running_total": 26154.81
         },
         {
           "order": 2,
@@ -819,7 +819,7 @@
           "ref": "F8-GROUP_INSURANCE",
           "description": "Payroll rule, pay components",
           "amount": -85.72,
-          "running_total": 26054.09
+          "running_total": 26069.09
         },
         {
           "order": 3,
@@ -827,10 +827,10 @@
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
           "amount": 2360.83,
-          "running_total": 28414.92
+          "running_total": 28429.92
         }
       ],
-      "final_premium": 28414.92,
+      "final_premium": 28429.92,
       "residual": 0.0
     }
   },
@@ -2394,6 +2394,64 @@
       "explanation": "Premium discount of 0.00"
     },
     {
+      "rule_id": "EXPENSE-CONSTANT-POLICY",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.states_3a",
+          "values": 3,
+          "from": "2025-07-01",
+          "to": "2026-06-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "OK",
+            "item": "expense_constant",
+            "effective_from": "2025-01-01"
+          }
+        },
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "LA",
+            "item": "expense_constant",
+            "effective_from": "2025-05-01"
+          }
+        },
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "TX",
+            "item": "expense_constant",
+            "effective_from": "2025-07-01"
+          }
+        },
+        {
+          "table": "expense_constant_rules",
+          "key": {
+            "rule_id": "short_term_exceptions",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "expense_constant": "175.00",
+        "state": "OK"
+      },
+      "explanation": "Expense constant: 175.00 from OK"
+    },
+    {
       "rule_id": "PS-EXPENSE-CONSTANT",
       "version": "1.0",
       "inputs": [
@@ -2420,9 +2478,9 @@
       },
       "output": {
         "steps": 1,
-        "constant": "160"
+        "constant": "175.00"
       },
-      "explanation": "Expense constant of 160 added"
+      "explanation": "Expense constant of 175.00 added"
     },
     {
       "rule_id": "PS-TERRORISM",
@@ -2552,10 +2610,10 @@
       },
       "output": {
         "steps": 1,
-        "minimum": "1114.00",
-        "final": "28414.92"
+        "minimum": "1129.00",
+        "final": "28429.92"
       },
-      "explanation": "Minimum premium test gave final premium 28414.92"
+      "explanation": "Minimum premium test gave final premium 28429.92"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2751,8 +2809,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0021",
-    "content_hash": "sha256:be4f3fd92bf3432980087b3bf4ee6f9065ab3054dec223f50e0f97ba15c4cf1f"
+    "id": "RS-R2-0022",
+    "content_hash": "sha256:b08c6b69aef16d4475ec21bd876550f68e657c806f3af615fbe8fa3179d63d94"
   },
   "date_check": {
     "audit_period": {

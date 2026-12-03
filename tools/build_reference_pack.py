@@ -24,6 +24,7 @@ KNOWN_GAPS = {
  'el_increased_limits': 'Loaded: the national Table 1 of NCCI Item B-1425 for three limit combinations in 28 states, from the 2011 filing. Not loaded: other combinations of limits, the 2011 table for the states that keep an exception (Alabama, Florida, Illinois, Nebraska, Oklahoma, Tennessee, West Virginia), and any later revision. Louisiana and Oregon have a state exception that was not found, so their rows are test values (design_decision) that copy the national table. W15 and W21 use them.',
  'waiver_of_subrogation': 'Loaded: the uniform North Carolina charge (Circular C-06-13). The Florida rows for W12 are test values (design_decision) that copy it, because the Florida charge was not found. The circulars of Louisiana, New York and Tennessee were not read.',
  'audit_clock': 'Loaded: New York, New Hampshire, Georgia assigned risk, Louisiana and the California deadline to return premium. The Pennsylvania and North Carolina deadlines to return premium were not found, so those two rows are test values (design_decision) that cases W3 and W16 use. Other states hold no deadline to return premium, so a case in one of them goes to review.',
+ 'carrier_rating_values': 'Every carrier expense constant is 160 US dollars per policy, a design decision, except California (0). The Oklahoma constant of Prairie Shield is 175, a test value for case W15, so the highest constant across states differs from the primary state. Replace them with the carrier filings.',
  'gl_class_versions': 'No rows yet. The dates on which each state adopts the ISO classification revision are not stated.',
  'construction_wage_credit': 'Loaded: the Pennsylvania credit bands for policies from 1 October 2026 (PCRB Filing 347, as filed, approval not read) and the qualifying wages of Pennsylvania and New Jersey. The New Jersey 2026 bands (W29) and the New York bands (W27) are test values (design_decision), because the NJCRIB table and the NYCIRB wage and credit table by class code were not found. The Pennsylvania bands for 2025, the Delaware DCCPAP table and the NCCI CCPAP states are not loaded.',
  'expense_allowance': 'Texas, Mississippi, Massachusetts and Michigan are marked open, because the state treatment is not yet confirmed.',
@@ -335,7 +336,10 @@ for carrier, sts in CARRIERS.items():
             items = [('stop_gap_rate', '0.120', 'per 100 of payroll')] if s == 'WA' else ([('rate_deviation', '0.000', 'fraction')] if pt == 'rate' else [('loss_cost_multiplier', q(1.40 + (H(carrier + s) % 21) / 100, 3), 'factor')]) + \
                     [('rate_rounding_places', '3' if three_decimals(s, e) else '2', 'decimal places'), ('expense_constant', '160' if s != 'CA' else '0', 'USD per policy'), ('minimum_premium_multiplier', '200', 'times the highest rate'), ('minimum_premium_maximum', '1500', 'USD')]
             if s in ('NY', 'NC', 'MO'): items += [('gl_loss_cost_multiplier', '1.450', 'factor'), ('gl_minimum_premium', '500', 'USD')]
-            for it, v, u in items: add('carrier_rating_values', **b, item=it, value=v, unit=u)
+            for it, v, u in items:
+                if (carrier, s, it) == ('Prairie Shield Casualty Company', 'OK', 'expense_constant'): v, b2 = '175', dict(b, design=True, source_ref='Test value set by the project for case W15: a higher expense constant in Oklahoma')
+                else: b2 = b
+                add('carrier_rating_values', **b2, item=it, value=v, unit=u)
             if s == 'WA': continue
             for tt, bands in [('type_a', [('0', '10000', '0'), ('10000', '200000', '0.091'), ('200000', '1750000', '0.113'), ('1750000', '', '0.123')]), ('type_b', [('0', '5000', '0'), ('5000', '100000', '0.020'), ('100000', '500000', '0.040'), ('500000', '', '0.060')])]:
                 for a, bt, dsc in bands: add('premium_discount', **b, table_type=tt, band_from=a, band_to=bt, discount=dsc)

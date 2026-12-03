@@ -51,11 +51,11 @@ Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builde
 250 rows. States: 24 states.
 Effective dates run from 2024-01-01 to 2026-10-01.
 Verified: design_decision 250.
-Most common sources: Case carrier filing (250 rows).
+Most common sources: Case carrier filing (248 rows); Test value set by the project for case W15: a higher expense constant in Oklahoma (2 rows).
 
 ## Known gaps
 
-None recorded.
+Every carrier expense constant is 160 US dollars per policy, a design decision, except California (0). The Oklahoma constant of Prairie Shield is 175, a test value for case W15, so the highest constant across states differs from the primary state. Replace them with the carrier filings.
 
 ## Sample rows
 
