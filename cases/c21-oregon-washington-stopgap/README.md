@@ -8,8 +8,8 @@ An Oregon builder whose carpenters spent a quarter to two fifths of their hours 
 | Policy | WC-OR-1180462, 2025-01-01 to 2026-01-01, states OR |
 | Carrier and agent | Pacific Crest Indemnity Company, through Columbia Gorge Insurance |
 | Outcome | Complete, additional premium |
-| Final premium | 21,660.36, against a deposit of 20,794.57 |
-| Adjustment | 865.79 |
+| Final premium | 21,890.97, against a deposit of 21,016.06 |
+| Adjustment | 874.91 |
 | Files received | 11 files holding 16 documents |
 | Planted data quality issues | 3 |
 
@@ -97,7 +97,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
 | F1 Exposure differs from estimate | F1-OR-5403 | confirmed | 15,820.95 | 883.95 |
-| F8 Pay component error | F8-OT | confirmed | -10,815.50 | -406.33 |
+| F8 Pay component error | F8-OT | confirmed | -10,815.50 | -410.91 |
 
 ## The expected premium
 
@@ -105,11 +105,12 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- |
 | manual premium | OR |  |  | 23,062.49 |
 | experience mod | OR |  | 0.97 | 22,370.62 |
-| standard premium | OR |  |  | 22,370.62 |
-| premium discount | OR |  |  | 21,244.89 |
-| expense constant | OR |  |  | 21,404.89 |
-| terrorism | OR |  |  | 21,492.46 |
-| minimum premium | OR |  |  | 21,492.46 |
+| increased limits | OR |  | 0.011 | 22,624.31 |
+| standard premium | OR |  |  | 22,624.31 |
+| premium discount | OR |  |  | 21,475.50 |
+| expense constant | OR |  |  | 21,635.50 |
+| terrorism | OR |  |  | 21,723.07 |
+| minimum premium | OR |  |  | 21,723.07 |
 | stop gap | WA |  | 0.12 | 167.90 |
 
 ## How the extracted data is traced
@@ -120,7 +121,7 @@ Every stated value in the expected payload names where it was read. The provenan
 | --- | --- |
 | Exact location, printed text verified | 111 |
 | Derived, with formula and every input verified | 186 |
-| Carrier system record | 59 |
+| Carrier system record | 62 |
 | Date printed where its validity says, and matching | 49 |
 | Unverified | 0 |
 

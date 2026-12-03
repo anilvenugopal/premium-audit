@@ -48,7 +48,12 @@
     "change_type": "other",
     "detail": "Stop gap employers liability for Washington. Estimated Washington payroll 90,000"
    }
-  ]
+  ],
+  "employers_liability_limits": {
+   "each_accident": 1000000,
+   "policy_limit": 1000000,
+   "each_employee": 1000000
+  }
  },
  "entities": [
   {
@@ -642,7 +647,7 @@
     "states_3c": "None",
     "el_limits": "$1,000,000 each accident / $1,000,000 policy limit / $1,000,000 each employee",
     "rows": [],
-    "deposit": "20,794.57",
+    "deposit": "21,016.06",
     "forms": [
      [
       "WC 00 00 00 C",
@@ -777,7 +782,7 @@
  "expected": {
   "reason_code": "washington_payroll_at_stop_gap_rate"
  },
- "narrative": "# Case W21: {{ORG-0070:names.1}}, Portland, Oregon\n\nWorkers' compensation final audit, field audit. Policy WC-OR-1180462, 1 January 2025 to 1 January 2026, written by {{ORG-0057:legal_name}}. Item 3A lists Oregon. The policy carries the Employers Liability Coverage Endorsement (WC 00 03 03 C) for Washington, which provides stop gap employers liability where only the state fund writes workers' compensation.\n\n## The insured's year\n\n{{ORG-0070:names.1}} frames and finishes residential and light commercial buildings (5403), with an office (8810). Six of its eight carpenters spent between 25 and 40 percent of their hours on an apartment project in Vancouver, Washington. The insured reports those hours to the Washington state fund.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places all crew hours in Oregon |\n| DQ2 | The third quarter Oregon report is missing |\n| DQ3 | One 941 arrives twice |\n\n## Expected results\n\nWashington payroll is left out of workers' compensation premium and charged at the carrier's stop gap rate for Washington. Oregon payroll is rated as usual, with F1 by class. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W21: {{ORG-0070:names.1}}, Portland, Oregon\n\nWorkers' compensation final audit, field audit. Policy WC-OR-1180462, 1 January 2025 to 1 January 2026, written by {{ORG-0057:legal_name}}. Item 3A lists Oregon. The policy carries the Employers Liability Coverage Endorsement (WC 00 03 03 C) for Washington, which provides stop gap employers liability where only the state fund writes workers' compensation.\n\nThe policy carries employers liability limits of 1,000,000 for each accident, each employee and the policy, above the standard 100,000, 500,000 and 100,000. The carrier charges a percentage of the manual premium for the higher limits, and not less than a minimum. The information page prints the limits.\n\n## The insured's year\n\n{{ORG-0070:names.1}} frames and finishes residential and light commercial buildings (5403), with an office (8810). Six of its eight carpenters spent between 25 and 40 percent of their hours on an apartment project in Vancouver, Washington. The insured reports those hours to the Washington state fund.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places all crew hours in Oregon |\n| DQ2 | The third quarter Oregon report is missing |\n| DQ3 | One 941 arrives twice |\n\n## Expected results\n\nWashington payroll is left out of workers' compensation premium and charged at the carrier's stop gap rate for Washington. Oregon payroll is rated as usual, with the increased limits charge on the audited manual premium, and F1 by class. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "sos-or",
  "operations_evidence": [
   [

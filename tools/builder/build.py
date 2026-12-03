@@ -177,6 +177,7 @@ class Case:
                                       'states_3a': pol['states_3a'], 'states_3c': pol['states_3c'], 'locations': s.get('locations', []),
                                       'classes': [{'state': e['state'], 'class_code': e['class_code'], 'basis': e.get('basis', 'payroll'), 'estimated_exposure': e['amount'], 'rate': str(ev.rate(e['state'], e['class_code']))} for e in pol['estimates']],
                                       'rating_factors': [{'state': pol['primary_state'], 'experience_mod': pol.get('experience_mod', '1.00'), 'premium_discount_table': 'type_a'}],
+                                      **({'employers_liability_limits': pol['employers_liability_limits']} if pol.get('employers_liability_limits') else {}),
                                       'endorsements': pol.get('endorsements', [])}]}}, os.path.join(self.dir, 'systems', 'policy.json'))
         dep = ev.deposit() if hasattr(ev, 'deposit') else ev.premium(ev.estimates)[1]
         dump({'invoices': [{'invoice_id': 'INV-1', 'date': pol['effective'], 'type': 'deposit', 'amount': str(dep)}] +

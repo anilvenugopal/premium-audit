@@ -588,13 +588,66 @@
           }
         }
       }
-    ]
+    ],
+    "employers_liability_limits": {
+      "each_accident": {
+        "status": "stated",
+        "raw": "1000000",
+        "value": 1000000.0,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        }
+      },
+      "policy_limit": {
+        "status": "stated",
+        "raw": "1000000",
+        "value": 1000000.0,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        }
+      },
+      "each_employee": {
+        "status": "stated",
+        "raw": "1000000",
+        "value": 1000000.0,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-01-01",
+          "to": "2025-12-31"
+        }
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
       "status": "stated",
-      "raw": "20794.57",
-      "value": 20794.57,
+      "raw": "21016.06",
+      "value": 21016.06,
       "confidence": null,
       "source": {
         "source_class": "billing_system",

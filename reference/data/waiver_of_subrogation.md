@@ -37,7 +37,7 @@ Rules that declare it as a parameter table:
 
 - WAIVER-OF-SUBROGATION-CHARGE, reading carrier, minimum, percent, state, type
 
-Code that names it: tools/builder/rules_charges.py, tools/schema_gen.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_charges.py, tools/schema_gen.py.
 
 ## What it holds now
 

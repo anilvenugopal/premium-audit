@@ -30,7 +30,8 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'PS-GL-MINIMUM']}
+CHARGES = ('INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'PS-GL-MINIMUM']}
 
 class Ctx:
     """What the rules of one run share: the evaluation, the facts it computed, and what the rules have produced so far."""
@@ -365,9 +366,34 @@ class Evaluation:
         list and the trace. Without one it is a recomputation, to size a finding, and runs quietly."""
         ctx = Ctx(self); ctx.vars['steps_on'] = steps is not None
         with (contextlib.nullcontext() if steps is not None else self.engine.quiet()):
-            for rid in [r for r in self.engine.cat.order('premium_step') if r in CHAIN[self.line]]: self.engine.run(rid, ctx, exp=exp)
+            for rid in [r for r in self.engine.cat.order('premium_step') if r in CHAIN[self.line]]:
+                if rid not in CHARGES: self.engine.run(rid, ctx, exp=exp); continue
+                given = self.charge_inputs(rid, ctx, exp)
+                if given: self.engine.run(rid, ctx, **given); self.apply_charges(ctx)
         if steps is not None: steps += ctx.acc['steps']
         return ctx.vars['std'], ctx.vars['fin']
+
+    def charge_inputs(self, rid, ctx, exp):
+        """The facts a charge rule reads, from the policy record and the manual premium the chain has reached. None when the policy holds no such fact, and then no charge is made."""
+        pol = self.spec['policy']; st = pol['primary_state']; man = ctx.vars['man']
+        if rid == 'INCREASED-LIMITS-CHARGE':
+            lim = pol.get('employers_liability_limits')
+            return {'limits': {'state': st, **lim, 'manual_premium': man}} if lim else None
+        waivers = [e for e in pol.get('endorsements', []) if e['change_type'] == 'waiver_of_subrogation']
+        if not waivers: return None
+        out = []
+        for e in waivers:
+            if e['waiver_type'] == 'blanket': base = man
+            else: base = m(sum((v / 100 * self.rate(s, c) for (s, c), v in exp.items() if c in e['classes']), D(0)))   # a specific waiver is charged on the premium of its work
+            out.append({'state': e.get('state', st), 'type': e['waiver_type'], 'premium': base})
+        return {'waivers': out}
+
+    def apply_charges(self, ctx):
+        """Adds what a charge rule wrote to the standard premium, and records it as a step. Each charge is part of the premium subject to discount (a reading the project lists for confirmation)."""
+        seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
+        for c in new:
+            ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
+            _step(ctx, c['step'], state=c['state'], input=float(c['input']), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, c['reason'] if c['step'] == 'waiver_of_subrogation' else 'Employers liability increased limits'))
 
     def monthly_interim(self):
         """Premium billed on the monthly reports, at the carrier rate and experience modification."""

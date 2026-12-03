@@ -203,7 +203,7 @@
       "status": "confirmed",
       "direction": "down",
       "exposure_change": -10815.5,
-      "premium_change": -406.33,
+      "premium_change": -410.91,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, overtime premium",
@@ -399,16 +399,30 @@
       },
       {
         "order": 3,
-        "step": "standard_premium",
+        "step": "increased_limits",
         "state": "OR",
-        "output": 22370.62
+        "input": 23062.49,
+        "factor": 0.011,
+        "output": 22624.31,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Employers liability increased limits",
+          "state": "OR",
+          "edition_effective_date": "2025-01-01"
+        }
       },
       {
         "order": 4,
+        "step": "standard_premium",
+        "state": "OR",
+        "output": 22624.31
+      },
+      {
+        "order": 5,
         "step": "premium_discount",
         "state": "OR",
-        "input": 22370.62,
-        "output": 21244.89,
+        "input": 22624.31,
+        "output": 21475.5,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -417,11 +431,11 @@
         }
       },
       {
-        "order": 5,
+        "order": 6,
         "step": "expense_constant",
         "state": "OR",
-        "input": 21244.89,
-        "output": 21404.89,
+        "input": 21475.5,
+        "output": 21635.5,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -430,11 +444,11 @@
         }
       },
       {
-        "order": 6,
+        "order": 7,
         "step": "terrorism",
         "state": "OR",
-        "input": 21404.89,
-        "output": 21492.46,
+        "input": 21635.5,
+        "output": 21723.07,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -443,11 +457,11 @@
         }
       },
       {
-        "order": 7,
+        "order": 8,
         "step": "minimum_premium",
         "state": "OR",
-        "input": 21492.46,
-        "output": 21492.46,
+        "input": 21723.07,
+        "output": 21723.07,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -456,7 +470,7 @@
         }
       },
       {
-        "order": 8,
+        "order": 9,
         "step": "stop_gap",
         "state": "WA",
         "input": 139914.05,
@@ -470,29 +484,29 @@
         }
       }
     ],
-    "standard_premium": 22370.62,
-    "final_premium": 21660.36,
-    "deposit": 20794.57,
+    "standard_premium": 22624.31,
+    "final_premium": 21890.97,
+    "deposit": 21016.06,
     "interim_billed": 0.0,
-    "adjustment": 865.79,
+    "adjustment": 874.91,
     "reconciliation": {
-      "estimated_premium": 20686.57,
+      "estimated_premium": 20908.06,
       "steps": [
         {
           "order": 1,
           "kind": "finding",
           "ref": "F8-OT",
           "description": "Payroll rule, overtime premium",
-          "amount": -406.32,
-          "running_total": 20280.25
+          "amount": -410.91,
+          "running_total": 20497.15
         },
         {
           "order": 2,
           "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 1212.21,
-          "running_total": 21492.46
+          "amount": 1225.92,
+          "running_total": 21723.07
         },
         {
           "order": 3,
@@ -500,10 +514,10 @@
           "ref": "outside_class_premium",
           "description": "Charges outside the class premium, such as stop gap",
           "amount": 167.9,
-          "running_total": 21660.36
+          "running_total": 21890.97
         }
       ],
-      "final_premium": 21660.36,
+      "final_premium": 21890.97,
       "residual": 0.0
     }
   },
@@ -1681,6 +1695,39 @@
       "explanation": "Experience modification 0.97 applied"
     },
     {
+      "rule_id": "INCREASED-LIMITS-CHARGE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.employers_liability_limits",
+          "values": 3,
+          "from": "2025-01-01",
+          "to": "2025-12-31",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "el_increased_limits",
+          "key": {
+            "state": "OR",
+            "limits": "1000000/1000000/1000000",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "charges": 1,
+        "charge": "253.69",
+        "limits": "1000000/1000000/1000000"
+      },
+      "explanation": "Increased limits 1000000/1000000/1000000: 253.69"
+    },
+    {
       "rule_id": "PS-STANDARD",
       "version": "1.0",
       "inputs": [
@@ -1699,9 +1746,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "22370.62"
+        "standard": "22624.31"
       },
-      "explanation": "Standard premium 22370.62"
+      "explanation": "Standard premium 22624.31"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -1763,9 +1810,9 @@
       },
       "output": {
         "steps": 1,
-        "discount": "1125.73"
+        "discount": "1148.81"
       },
-      "explanation": "Premium discount of 1125.73"
+      "explanation": "Premium discount of 1148.81"
     },
     {
       "rule_id": "PS-EXPENSE-CONSTANT",
@@ -1883,9 +1930,9 @@
       "output": {
         "steps": 1,
         "minimum": "1312.00",
-        "final": "21492.46"
+        "final": "21723.07"
       },
-      "explanation": "Minimum premium test gave final premium 21492.46"
+      "explanation": "Minimum premium test gave final premium 21723.07"
     },
     {
       "rule_id": "PS-STOP-GAP",
@@ -1993,10 +2040,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "865.79",
+        "due": "874.91",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 865.79 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 874.91 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2060,8 +2107,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-UNPUBLISHED",
+    "content_hash": "sha256:1d95719e6a22481b613e233494cc9dcb151d6a042e2c4cfd217e36190781f9db"
   },
   "date_check": {
     "audit_period": {

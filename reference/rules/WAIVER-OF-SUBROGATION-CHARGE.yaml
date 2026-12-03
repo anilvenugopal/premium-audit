@@ -33,10 +33,10 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 130
+sequence: 24
 
 # What the rule does, written for an auditor.
-explanation: Charges the filed percent of the premium for each waiver of subrogation, and not less than the filed minimum. A blanket waiver is charged once on the total manual premium and a specific waiver on the premium of its work. The charge is the one the carrier of the case files for the state.
+explanation: Charges the filed percent of the premium for each waiver of subrogation, and not less than the filed minimum. A blanket waiver is charged once on the total manual premium and a specific waiver on the premium of its work. The charge is the one the carrier of the case files for the state. It runs in the premium chain after the increased limits charge and before the standard premium. The policy record must hold the waiver endorsement.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Waivers of subrogation: {charge}'

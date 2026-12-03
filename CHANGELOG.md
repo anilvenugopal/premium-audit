@@ -604,3 +604,30 @@ Result change:
 Table change: class 5403 (carpentry NOC) is added to the Georgia class table and to the Georgia loss costs, 4.00 and 3.648 per 100 of payroll for the two editions. The loss costs are an approximation, marked `needs_licensed_confirmation`. This is a dataset need: replace them with the bureau filing.
 
 Deviations from the specification: the job log is the only record of the work. The register is unchanged, because the pay of the 29 August check is whole hours. The specification names a register as a second source, and the register already prints the check.
+
+### 2026-12-02, work package 6, premium chain charges and case W21
+
+Cases rebuilt: all 23, for a change in the premium chain. W21 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is now `RS-R2-0013`. Four new unit tests cover the chain (the total is 665). The quality, payload against document, schema, cross-case and matching checks pass for W21.
+
+Code change: the rules INCREASED-LIMITS-CHARGE and WAIVER-OF-SUBROGATION-CHARGE now sit in the premium chain, in sequence 22 and 24, between the experience modification and the standard premium.
+
+- A policy gets a charge only when its policy record holds the fact: `employers_liability_limits` for the limits charge, and an endorsement with change type `waiver_of_subrogation` (with `waiver_type`) for the waiver. A policy with neither is priced as before.
+- The charge is added to the standard premium, so it is subject to the premium discount. This is my reading. The specification gives no place in the chain, and the premium algorithm table lists no step for these charges. It is marked for licensed confirmation.
+- The deposit, the quiet recomputations that size each finding, and the noncompliance charge all price the charge, because they use the same chain. Every finding's premium effect therefore carries a share of the charge.
+- The policy system extract and the payload now carry `employers_liability_limits`, cited to the policy record.
+
+Facts planted in W21: the policy record holds employers liability limits of 1,000,000 for each accident, each employee and the policy, which the information page already printed. The charge table row for Oregon (0.011 of manual premium, minimum 120) is a test value, copied from the national table. This is a dataset need: replace it with the Oregon filing.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 21,660.36 | 21,890.97 |
+| Deposit | 20,794.57 | 21,016.06 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New step | | increased_limits, 253.69 on a manual premium of 23,062.49 |
+| F8-OT premium effect | -406.33 | -410.91 |
+
+The information page of W21 prints the new deposit. The Oregon audit reaches the charge through the chain, not through a finding, because the limits are on the policy and no record the auditor reads shows them.
+
+Not changed, and a gap: W4 (California, 1,000,000 limits) and W10 (Illinois, 500,000 limits) print higher limits on their information pages but their policy records hold none, so they carry no charge. The table has no row for California or Illinois. California files its own charge. Both are dataset needs, and neither case's premium changes in this step.
