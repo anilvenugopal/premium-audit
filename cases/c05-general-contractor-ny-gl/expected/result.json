@@ -159,8 +159,8 @@
       "direction": "up",
       "state": "NY",
       "class_code": "91342",
-      "exposure_change": 15440.0,
-      "premium_change": 527.46,
+      "exposure_change": 20860.0,
+      "premium_change": 712.62,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis: payroll",
@@ -191,11 +191,11 @@
       "instance_id": "F1-NY-91580",
       "finding_id": "F1",
       "status": "confirmed",
-      "direction": "up",
+      "direction": "down",
       "state": "NY",
       "class_code": "91580",
-      "exposure_change": 6999.86,
-      "premium_change": 79.57,
+      "exposure_change": -108000.04,
+      "premium_change": -1227.74,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis: payroll",
@@ -718,8 +718,8 @@
       "class_code": "91342",
       "basis": "payroll",
       "estimated": 360000.0,
-      "audited": 375440.0,
-      "difference": 15440.0,
+      "audited": 380860.0,
+      "difference": 20860.0,
       "computed_from": [
         "payroll in class 91342, 2025-06-01 to 2026-05-31"
       ]
@@ -729,8 +729,8 @@
       "class_code": "91580",
       "basis": "payroll",
       "estimated": 380000.0,
-      "audited": 386999.86,
-      "difference": 6999.86,
+      "audited": 271999.96,
+      "difference": -108000.04,
       "computed_from": [
         "payroll in class 91580, 2025-06-01 to 2026-05-31"
       ]
@@ -777,9 +777,9 @@
         "step": "gl_class_premium",
         "state": "NY",
         "class_code": "91342",
-        "input": 375440.0,
+        "input": 380860.0,
         "factor": 34.162,
-        "output": 12825.78,
+        "output": 13010.94,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "General liability class premium",
@@ -792,9 +792,9 @@
         "step": "gl_class_premium",
         "state": "NY",
         "class_code": "91580",
-        "input": 386999.86,
+        "input": 271999.96,
         "factor": 11.368,
-        "output": 4399.41,
+        "output": 3092.1,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "General liability class premium",
@@ -849,10 +849,23 @@
       },
       {
         "order": 6,
+        "step": "gl_factors",
+        "state": "NY",
+        "factor": 75.0,
+        "output": 36563.65,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Additional insured",
+          "state": "NY",
+          "edition_effective_date": "2024-01-01"
+        }
+      },
+      {
+        "order": 7,
         "step": "minimum_premium",
         "state": "NY",
-        "input": 37460.81,
-        "output": 37460.81,
+        "input": 36563.65,
+        "output": 36563.65,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Carrier general liability minimum premium",
@@ -861,13 +874,13 @@
         }
       }
     ],
-    "standard_premium": 37460.81,
-    "final_premium": 37460.81,
-    "deposit": 20710.36,
+    "standard_premium": 36563.65,
+    "final_premium": 36563.65,
+    "deposit": 20935.36,
     "interim_billed": 0.0,
-    "adjustment": 16750.45,
+    "adjustment": 15628.29,
     "reconciliation": {
-      "estimated_premium": 20710.36,
+      "estimated_premium": 20935.36,
       "steps": [
         {
           "order": 1,
@@ -875,7 +888,7 @@
           "ref": "F5-S04",
           "description": "Carrier rule: cost of uninsured work rated under the class of the work performed",
           "amount": 12357.29,
-          "running_total": 33067.65
+          "running_total": 33292.65
         },
         {
           "order": 2,
@@ -883,18 +896,18 @@
           "ref": "F5-S05",
           "description": "Carrier rule: cost of uninsured work rated under the class of the work performed",
           "amount": 3313.04,
-          "running_total": 36380.69
+          "running_total": 36605.69
         },
         {
           "order": 3,
           "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 1080.12,
-          "running_total": 37460.81
+          "amount": -42.04,
+          "running_total": 36563.65
         }
       ],
-      "final_premium": 37460.81,
+      "final_premium": 36563.65,
       "residual": 0.0
     }
   },
@@ -936,8 +949,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 206483.04,
-        "amount_b": 206483.04,
+        "amount_a": 211903.04,
+        "amount_b": 211903.04,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -947,9 +960,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 198223.68,
-        "amount_b": 206483.04,
-        "difference": -8259.36,
+        "amount_a": 203426.88,
+        "amount_b": 211903.04,
+        "difference": -8476.16,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -958,8 +971,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 240896.88,
-        "amount_b": 240896.88,
+        "amount_a": 246316.88,
+        "amount_b": 246316.88,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -969,9 +982,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 231260.96,
-        "amount_b": 240896.88,
-        "difference": -9635.92,
+        "amount_a": 236464.16,
+        "amount_b": 246316.88,
+        "difference": -9852.72,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -1023,7 +1036,7 @@
     "payroll_by_state": [
       {
         "state": "NY",
-        "amount": 1223439.86,
+        "amount": 1113859.96,
         "computed_from": [
           "exposure_by_state_class, payroll classes"
         ]
@@ -1398,13 +1411,13 @@
       "state": "NY",
       "class_code": "91342",
       "basis": "payroll",
-      "amount": 375440.0
+      "amount": 380860.0
     },
     {
       "state": "NY",
       "class_code": "91580",
       "basis": "payroll",
-      "amount": 386999.86
+      "amount": 271999.96
     },
     {
       "state": "NY",
@@ -1432,7 +1445,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 63,
+          "values": 79,
           "from": "2025-04-04",
           "to": "2026-06-26",
           "documents": [
@@ -1489,13 +1502,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 89,
+        "used": 113,
         "out_of_period": 19,
         "split": 6,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 89 facts used, 19 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 113 facts used, 19 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1656,7 +1669,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 63,
+          "values": 79,
           "from": "2025-04-04",
           "to": "2026-06-26",
           "documents": [
@@ -1665,8 +1678,12 @@
         },
         {
           "path": "workers[*].overtime[*].overtime_total",
-          "values": 0,
-          "documents": []
+          "values": 8,
+          "from": "2025-08-08",
+          "to": "2025-11-28",
+          "documents": [
+            "D004"
+          ]
         }
       ],
       "parameters": [],
@@ -1779,6 +1796,52 @@
         "check": "outcome"
       },
       "explanation": "Outcome check read its fields and raised outcome"
+    },
+    {
+      "rule_id": "GL-PAYROLL-DEFINITION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "gl.basis_amounts",
+          "values": 12,
+          "from": "2025-06-01",
+          "to": "2026-05-31",
+          "documents": [
+            "D002"
+          ]
+        },
+        {
+          "path": "gl.subline_exposures[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "gl_flat_amount_executive_officer",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "weeks_per_year",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-06-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "gl_payroll": 1,
+        "payroll": "652859.96",
+        "minimum_added": "0.00"
+      },
+      "explanation": "General liability payroll: 652859.96, minimum premium added 0.00"
     },
     {
       "rule_id": "F12",
@@ -1912,9 +1975,87 @@
       },
       "output": {
         "steps": 5,
-        "premium": "37460.81"
+        "premium": "36338.65"
       },
-      "explanation": "General liability class premium of 37460.81"
+      "explanation": "General liability class premium of 36338.65"
+    },
+    {
+      "rule_id": "GL-COVERAGE-PARTS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "gl.subline_exposures[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "gl_coverage_charges",
+          "key": {
+            "state": "ALL",
+            "coverage": "additional_insured",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-06-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "charges": 1,
+        "charge": "225.00"
+      },
+      "explanation": "Coverage parts: 225.00"
+    },
+    {
+      "rule_id": "GL-PAYROLL-DEFINITION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "gl.basis_amounts",
+          "values": 12,
+          "from": "2025-06-01",
+          "to": "2026-05-31",
+          "documents": [
+            "D002"
+          ]
+        },
+        {
+          "path": "gl.subline_exposures[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "item": "gl_minimum_premium",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "weeks_per_year",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-06-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "gl_payroll": 1,
+        "payroll": "0.00",
+        "minimum_added": "0.00"
+      },
+      "explanation": "General liability payroll: 0.00, minimum premium added 0.00"
     },
     {
       "rule_id": "PS-GL-MINIMUM",
@@ -1947,10 +2088,11 @@
       },
       "output": {
         "steps": 1,
+        "gl_payroll": 1,
         "minimum": "500",
-        "final": "37460.81"
+        "final": "36563.65"
       },
-      "explanation": "General liability minimum test gave final premium 37460.81"
+      "explanation": "General liability minimum test gave final premium 36563.65"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2023,10 +2165,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "16750.45",
+        "due": "15628.29",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 16750.45 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 15628.29 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2079,7 +2221,7 @@
       "to": "2026-05-31"
     },
     "counts": {
-      "used": 89,
+      "used": 113,
       "out_of_period": 19,
       "split": 6,
       "unknown_period": 0,
@@ -2102,7 +2244,7 @@
       {
         "document_id": "D004",
         "record_type": "payroll_register",
-        "inside": 50,
+        "inside": 74,
         "outside": 18,
         "period": {
           "from": "2025-04-01",

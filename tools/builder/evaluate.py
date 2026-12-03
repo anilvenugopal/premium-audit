@@ -30,8 +30,9 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-CHARGES = ('SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
-CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'PS-GL-MINIMUM']}
+WC_CHARGES = ('SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+CHARGES = WC_CHARGES + ('GL-COVERAGE-PARTS',)                                                          # a general liability policy adds its coverage parts between the class premium and the minimum
+CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *WC_CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'GL-COVERAGE-PARTS', 'PS-GL-MINIMUM']}
 
 class Ctx:
     """What the rules of one run share: the evaluation, the facts it computed, and what the rules have produced so far."""
@@ -402,7 +403,10 @@ class Evaluation:
 
     def charge_inputs(self, rid, ctx, exp):
         """The facts a charge rule reads, from the policy record and the manual premium the chain has reached. None when the policy holds no such fact, and then no charge is made."""
-        pol = self.spec['policy']; st = pol['primary_state']; man = ctx.vars['man']
+        pol = self.spec['policy']; st = pol['primary_state']; man = ctx.vars.get('man')
+        if rid == 'GL-COVERAGE-PARTS':
+            n = pol.get('additional_insureds')
+            return {'parts': [{'coverage': 'additional_insured', 'state': st, 'count': n}]} if n else None
         if rid == 'SCHEDULE-RATING-AT-AUDIT':
             sch = pol.get('schedule_rating')
             return {'schedule': {'state': st, 'premium': ctx.vars['std'], 'inception_percent': sch['inception_percent'], **({'filing_allows_change': True, 'audit_percent': sch['audit_percent']} if sch.get('audit_percent') is not None else {})}} if sch else None
@@ -423,7 +427,8 @@ class Evaluation:
         seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
         for c in new:
             ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
-            _step(ctx, c['step'], state=c['state'], input=float(c['input']), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, c['reason'] if c['step'] == 'waiver_of_subrogation' else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'))
+            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
+            _step(ctx, c['step'], state=c['state'], **({'input': float(c['input'])} if c['input'] is not None else {}), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, ref))
 
     def monthly_interim(self):
         """Premium billed on the monthly reports, at the carrier rate and experience modification."""
@@ -660,7 +665,8 @@ class GLEvaluation(Evaluation):
         for p in self.truth.people:
             cls = p['class']['audited']
             if p['entity'] not in self.named or (cls is None and not rated_clerical): continue
-            amt = sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True)), D(0))
+            rows = self.truth.rows_for(person=p['id'], policy_only=True); amt = sum((r['gross'] for r in rows), D(0))
+            if self.spec.get('gl_payroll') and cls is not None and self.basis(cls) == 'payroll': amt = self.gl_payroll_amount(p, rows)
             if amt: aud[(p['state'], cls)] = aud.get((p['state'], cls), D(0)) + amt
         excl_affiliate = self.pack.one('gl_carrier_rules', self.as_of, carrier=self.carrier, rule_id='intercompany_sales_between_named_insureds')['value'] == 'exclude'
         for g in self.spec.get('gl_sales', []):
@@ -679,6 +685,35 @@ class GLEvaluation(Evaluation):
                 key = (s['state'], s['gl_trade_class']); aud[key] = aud.get(key, D(0)) + unins; work['uninsured'].append((s, unins, None))
         return {k: m(v) for k, v in aud.items()}, {}, work
 
+    def gl_sublines(self, exp):
+        """The premium of each subline (premises and operations, products and completed operations) by state, at the carrier multiplier, for the carrier minimum of each subline."""
+        out = {}
+        for (s, c), v in exp.items():
+            lc = self.pack.one('gl_loss_costs', self.as_of, state=s, class_code=c); lcm = self.pack.carrier_value(self.carrier, s, 'gl_loss_cost_multiplier', self.as_of)
+            for sub, cost in (('premises_operations', lc['premises_operations']), ('products_completed_operations', lc['products_completed_operations'])):
+                if cost: out[(s, sub)] = out.get((s, sub), D(0)) + v / 1000 * cost * lcm
+        return [{'state': s, 'subline': sub, 'premium': m(v)} for (s, sub), v in sorted(out.items())]
+
+    def gl_payroll_item(self, p, rows):
+        """A worker as GL-PAYROLL-DEFINITION reads him: the gross pay and the premium part of overtime, or the kind of officer whose pay counts at a flat amount."""
+        gross = sum((r['gross'] for r in rows), D(0)); ot = sum((r['ot_pay'] for r in rows), D(0)); dbl = sum((r['bonus'] for r in rows if r.get('component') == 'double_time'), D(0))
+        dd = D(str(self.pack.one('overtime_rules', self.as_of, state='ALL', rule_id='double_time_divisor')['value']))
+        return {'kind': p.get('gl_kind', 'employee'), 'gross': gross, 'overtime_premium': m(ot / self.rp('overtime_premium_divisor') + dbl / dd)}
+
+    def gl_payroll_amount(self, p, rows):
+        one = Ctx(self, {}, {}, {})
+        with self.engine.quiet(): self.engine.run('GL-PAYROLL-DEFINITION', one, payroll=[self.gl_payroll_item(p, rows)])
+        return one.acc['gl_payroll'][-1]['payroll']
+
+    def gl_payroll_items(self):
+        items = []
+        for p in self.truth.people:
+            cls = p['class']['audited']
+            if p['entity'] not in self.named or cls is None or self.basis(cls) != 'payroll': continue
+            rows = self.truth.rows_for(person=p['id'], policy_only=True)
+            if rows: items.append(self.gl_payroll_item(p, rows))
+        return items
+
     def edition(self, st):
         r = self.pack.lookup('gl_loss_costs', self.as_of, state=st); return r[0]['effective_from'] if r else self.as_of
 
@@ -688,7 +723,7 @@ class GLEvaluation(Evaluation):
         spec = self.spec; ex = spec['expected']; self.engine.trace = []
         aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
         ctx.vars.update(ex=ex, noncompliant=False, dep=self.premium(self.estimates)[1], interim=D(0), date_check=date_check)
-        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx); self.run_stage('finding', ctx)
+        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx, payroll=(self.gl_payroll_items() or None) if spec.get('gl_payroll') else None); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx))
@@ -1115,7 +1150,7 @@ def ps_minimum(ctx, inputs, params):
 def ps_gl_class(ctx, inputs, params):
     ev, exp = ctx.ev, inputs['exp']
     for (s, c) in exp: params.touch('gl_loss_costs', state=s, class_code=c)
-    prem = m(sum((v / 1000 * ev.rate(s, c) for (s, c), v in exp.items()), D(0))); ctx.vars['std'] = prem
+    prem = m(sum((v / 1000 * ev.rate(s, c) for (s, c), v in exp.items()), D(0))); ctx.vars['std'] = prem; ctx.vars['gl_sublines'] = ev.gl_sublines(exp)
     for (s, c), v in sorted(exp.items()):
         _step(ctx, 'gl_class_premium', state=s, class_code=c, input=float(v), factor=float(ev.rate(s, c)), output=float(m(v / 1000 * ev.rate(s, c))), rule=_ref(ctx, 'General liability class premium'))
     return {'premium': prem}
@@ -1123,6 +1158,9 @@ def ps_gl_class(ctx, inputs, params):
 @rule('PS-GL-MINIMUM')
 def ps_gl_minimum(ctx, inputs, params):
     ev = ctx.ev; st = ctx.spec['policy']['primary_state']; prem = ctx.vars['std']
+    # A subline below the carrier minimum is brought up to it (GL-PAYROLL-DEFINITION). The sum of the sublines is then tested against the minimum of the policy.
+    got = ev.engine.run('GL-PAYROLL-DEFINITION', ctx, payroll=[], sublines=ctx.vars.get('gl_sublines') or None)
+    if got and got.get('minimum_added'): prem += D(str(got['minimum_added'])); ctx.vars['std'] = prem
     minp = params.value('carrier_rating_values', carrier=ev.carrier, state=st, item='gl_minimum_premium'); ctx.vars['fin'] = max(prem, minp)
     _step(ctx, 'minimum_premium', state=st, input=float(prem), output=float(ctx.vars['fin']), rule=dict(_ref(ctx, 'General liability class premium'), rule='Carrier general liability minimum premium'))
     return {'minimum': minp, 'final': ctx.vars['fin']}

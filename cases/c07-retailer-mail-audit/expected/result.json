@@ -898,6 +898,54 @@
       "explanation": "General liability class premium of 2746.43"
     },
     {
+      "rule_id": "GL-PAYROLL-DEFINITION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "gl.basis_amounts",
+          "values": 4,
+          "from": "2025-02-01",
+          "to": "2026-01-31",
+          "documents": [
+            "D002"
+          ]
+        },
+        {
+          "path": "gl.subline_exposures[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Prairie Shield Casualty Company",
+            "state": "MO",
+            "item": "gl_minimum_premium",
+            "effective_from": "2025-01-01"
+          }
+        },
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "weeks_per_year",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-02-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "gl_payroll": 1,
+        "payroll": "0.00",
+        "minimum_added": "0.00"
+      },
+      "explanation": "General liability payroll: 0.00, minimum premium added 0.00"
+    },
+    {
       "rule_id": "PS-GL-MINIMUM",
       "version": "1.0",
       "inputs": [
@@ -928,6 +976,7 @@
       },
       "output": {
         "steps": 1,
+        "gl_payroll": 1,
         "minimum": "500",
         "final": "2746.43"
       },

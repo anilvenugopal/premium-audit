@@ -41,7 +41,16 @@
     "amount": "1400000"
    }
   ],
-  "endorsements": []
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "CG 20 26 07 04",
+    "effective_date": "2025-06-01",
+    "change_type": "other",
+    "detail": "Additional insured, designated person or organization: three project owners"
+   }
+  ],
+  "additional_insureds": 3
  },
  "entities": [
   {
@@ -96,7 +105,8 @@
     "insured": "91580",
     "audited": "91580"
    },
-   "ssn": "998-48-9989"
+   "ssn": "998-48-9989",
+   "gl_kind": "executive_officer"
   },
   {
    "id": "102",
@@ -274,7 +284,152 @@
  "overtime_hours": {
   "default": 0
  },
- "extras": [],
+ "extras": [
+  {
+   "date": "2025-08-08",
+   "person": "200",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 720,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-08",
+   "person": "201",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 700,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-08",
+   "person": "202",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 660,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-08",
+   "person": "203",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 630,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-22",
+   "person": "200",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 720,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-22",
+   "person": "201",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 700,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-22",
+   "person": "202",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 660,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-08-22",
+   "person": "203",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 630,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-14",
+   "person": "200",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 720,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-14",
+   "person": "201",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 700,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-14",
+   "person": "202",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 660,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-14",
+   "person": "203",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 630,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-28",
+   "person": "200",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 720,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-28",
+   "person": "201",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 700,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-28",
+   "person": "202",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 660,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-11-28",
+   "person": "203",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 630,
+   "memo": "Double time, weekend work"
+  }
+ ],
  "subcontractors": [
   {
    "id": "S01",
@@ -944,6 +1099,7 @@
     "1. The audit worksheet lists our subcontractors and costs. The job cost export from our accounting system has every payment.",
     "2. We are still waiting on a certificate from Westchester Drywall. I have asked them twice.",
     "3. Our office staff are not on the jobs.",
+    "4. Our carpenters worked weekend jobs on four checks, paid at double time. It is on the register.",
     "{{PER-0011:legal_name}}",
     "Office Manager"
    ]
@@ -1481,7 +1637,7 @@
  "expected": {
   "reason_code": "subcontract_cost_and_uninsured_subcontractors"
  },
- "narrative": "# Case W5: {{ORG-0027:names.1}}, White Plains, New York\n\nGeneral liability final audit, field audit. Policy GL-NY-7718203, 1 June 2025 to 1 June 2026, written by {{ORG-0023:legal_name}}. New York.\n\n## The insured's year\n\n{{ORG-0027:names.1}} is a general contractor for commercial interiors and small buildings. Its President and two superintendents supervise the jobs (class 91580, payroll). Four carpenters form its own crew (91342, payroll). Six subcontractors do the other trades. Work by subcontractors with general liability in force goes to 91585 on total cost.\n\nTwo subcontractors have no valid general liability certificate. Westchester Drywall sent none. The painting certificate names a different company. Under the carrier's rule their cost is rated under the class of the work they performed: 92338 for drywall and 98305 for painting.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The painting certificate names a different company from the payee |\n| DQ2 | No certificate for the drywall subcontractor |\n| DQ3 | The audit worksheet leaves out one mechanical subcontractor |\n| DQ4 | One certificate arrives twice, once as a phone photo |\n| DQ5 | The job cost export includes a payment from before the policy period |\n\n## Expected results\n\nFindings are F12 for subcontracted cost above the estimate, F1 for the payroll classes, and F5 for each uninsured subcontractor. The outcome is complete with additional premium. The figures are in expected/result.json.\n",
+ "narrative": "# Case W5: {{ORG-0027:names.1}}, White Plains, New York\n\nGeneral liability final audit, field audit. Policy GL-NY-7718203, 1 June 2025 to 1 June 2026, written by {{ORG-0023:legal_name}}. New York.\n\n## The insured's year\n\n{{ORG-0027:names.1}} is a general contractor for commercial interiors and small buildings. Its President and two superintendents supervise the jobs (class 91580, payroll). Four carpenters form its own crew (91342, payroll). Six subcontractors do the other trades. Work by subcontractors with general liability in force goes to 91585 on total cost. General liability payroll differs from workers compensation payroll. The premium part of overtime is excluded, which here is half of the double time pay the carpenters received on four checks (10,840.00 paid, 5,420.00 excluded). The President counts at the carrier's flat amount for an executive officer, not at his pay. The policy also carries an additional insured endorsement for three project owners, which the carrier charges per item.\n\nTwo subcontractors have no valid general liability certificate. Westchester Drywall sent none. The painting certificate names a different company. Under the carrier's rule their cost is rated under the class of the work they performed: 92338 for drywall and 98305 for painting.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The painting certificate names a different company from the payee |\n| DQ2 | No certificate for the drywall subcontractor |\n| DQ3 | The audit worksheet leaves out one mechanical subcontractor |\n| DQ4 | One certificate arrives twice, once as a phone photo |\n| DQ5 | The job cost export includes a payment from before the policy period |\n\n## Expected results\n\nFindings are F12 for subcontracted cost above the estimate, F1 for the payroll classes, and F5 for each uninsured subcontractor. The F1 finding for 91580 is negative, because the President's pay is replaced by the flat amount. The outcome is complete with additional premium. The figures are in expected/result.json.\n",
  "operations_evidence": [
   [
    "cover",
@@ -1530,7 +1686,7 @@
  ],
  "guide": {
   "summary": "A general contractor in White Plains, New York, audited for general liability. Six subcontractors did most of the work. Two were uninsured for liability, and one is quietly owned by the contractor's president, which only the public registry shows.",
-  "scenario": "Hudson Ridge Builders, Inc. builds commercial interiors and small buildings in Westchester County. Its general liability policy with Allegheny Atlantic ran from 1 June 2025 to 1 June 2026, rated on three bases: the payroll of executive supervisors (91580), the payroll of its own carpentry crew (91342), and the total cost of work let to insured subcontractors (91585). Work let to uninsured subcontractors is charged at the rate of the work they did.\n\n| Subcontractor | Work | Liability insurance | Treatment |\n| --- | --- | --- | --- |\n| Lakeview Electric Corp | Electrical | Certificate in force | Cost in 91585. One payment fell before the policy |\n| Pinnacle Mechanical LLC | HVAC and plumbing | Certificate in force | Cost in 91585. The insured's worksheet left it out |\n| Concord Masonry Inc | Masonry | Certificate in force | Cost in 91585 |\n| Westchester Drywall Systems LLC | Drywall | None. Its policy was cancelled for non-payment on 12 September 2025, before its first job | Charged as uninsured (F5) |\n| Northside Painting & Decorating LLC | Painting | The only certificate names a different company, Northside Painting Corp. | Charged as uninsured (F5) |\n| Rye Glass & Door Co | Storefront and doors | Certificate in force | Cost in 91585 |\n\nThe insured's own worksheet omits Pinnacle from subcontracted cost and lists no uninsured subcontractors. The audit rebuilds both from the job cost export, the certificates and Westchester Drywall's own email, which encloses its insurer's cancellation notice.\n\nThe party matching service has one serious finding to make here. Gregory Haines, Hudson Ridge's president, is the managing member of Pinnacle Mechanical in the public registry. Nothing in the audit records says so. Pinnacle is simply a subcontractor in the same town, insured through the same agency. The service should report a hidden subsidiary, which holds the audit for an auditor without changing the premium. It should also find no link between Northside Painting & Decorating LLC and Northside Painting Corp., which share a street but have different owners.",
+  "scenario": "Hudson Ridge Builders, Inc. builds commercial interiors and small buildings in Westchester County. Its general liability policy with Allegheny Atlantic ran from 1 June 2025 to 1 June 2026, rated on three bases: the payroll of executive supervisors (91580), the payroll of its own carpentry crew (91342), and the total cost of work let to insured subcontractors (91585). Work let to uninsured subcontractors is charged at the rate of the work they did. General liability payroll excludes the premium part of overtime and counts an executive officer at a flat amount, so the President's 165,000 counts as 50,000 (a test value of the project). The carpenters' double time pay of 10,840.00 counts as 5,420.00. An additional insured endorsement for three project owners adds 75.00 each (a test value).\n\n| Subcontractor | Work | Liability insurance | Treatment |\n| --- | --- | --- | --- |\n| Lakeview Electric Corp | Electrical | Certificate in force | Cost in 91585. One payment fell before the policy |\n| Pinnacle Mechanical LLC | HVAC and plumbing | Certificate in force | Cost in 91585. The insured's worksheet left it out |\n| Concord Masonry Inc | Masonry | Certificate in force | Cost in 91585 |\n| Westchester Drywall Systems LLC | Drywall | None. Its policy was cancelled for non-payment on 12 September 2025, before its first job | Charged as uninsured (F5) |\n| Northside Painting & Decorating LLC | Painting | The only certificate names a different company, Northside Painting Corp. | Charged as uninsured (F5) |\n| Rye Glass & Door Co | Storefront and doors | Certificate in force | Cost in 91585 |\n\nThe insured's own worksheet omits Pinnacle from subcontracted cost and lists no uninsured subcontractors. The audit rebuilds both from the job cost export, the certificates and Westchester Drywall's own email, which encloses its insurer's cancellation notice.\n\nThe party matching service has one serious finding to make here. Gregory Haines, Hudson Ridge's president, is the managing member of Pinnacle Mechanical in the public registry. Nothing in the audit records says so. Pinnacle is simply a subcontractor in the same town, insured through the same agency. The service should report a hidden subsidiary, which holds the audit for an auditor without changing the premium. It should also find no link between Northside Painting & Decorating LLC and Northside Painting Corp., which share a street but have different owners.",
   "files": {
    "cover": "The office manager's email with the records. Westchester Drywall's certificate has been asked for twice",
    "worksheet": "The carrier's general liability worksheet, completed by the insured. Planted: Pinnacle left out of subcontracted cost. Scanned",
@@ -1592,5 +1748,6 @@
     "signature[1]"
    ]
   }
- ]
+ ],
+ "gl_payroll": true
 }

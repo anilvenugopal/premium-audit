@@ -170,7 +170,79 @@
         }
       }
     },
-    "endorsements": [],
+    "endorsements": [
+      {
+        "endorsement_id": "END-1",
+        "form_number": {
+          "status": "stated",
+          "raw": "CG 20 26 07 04",
+          "value": "CG 20 26 07 04",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-06-01",
+            "to": "2026-05-31"
+          }
+        },
+        "effective_date": {
+          "status": "stated",
+          "raw": "2025-06-01",
+          "value": "2025-06-01",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-06-01",
+            "to": "2026-05-31"
+          }
+        },
+        "change_type": {
+          "status": "stated",
+          "raw": "other",
+          "value": "other",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-06-01",
+            "to": "2026-05-31"
+          }
+        },
+        "detail": {
+          "status": "stated",
+          "raw": "Additional insured, designated person or organization: three project owners",
+          "value": "Additional insured, designated person or organization: three project owners",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-06-01",
+            "to": "2026-05-31"
+          }
+        }
+      }
+    ],
     "states_3a": [
       {
         "status": "stated",
@@ -590,8 +662,8 @@
   "billing": {
     "deposit_premium": {
       "status": "stated",
-      "raw": "20710.36",
-      "value": 20710.36,
+      "raw": "20935.36",
+      "value": 20935.36,
       "confidence": null,
       "source": {
         "source_class": "billing_system",
@@ -3139,14 +3211,14 @@
         "period": "2025-Q3",
         "amount": {
           "status": "stated",
-          "raw": "206,483.04",
-          "value": 206483.04,
+          "raw": "211,903.04",
+          "value": 211903.04,
           "confidence": 0.99,
           "source": {
             "source_class": "document",
             "document_id": "D004",
             "sheet": "Payroll Register",
-            "cell": "K137"
+            "cell": "K145"
           },
           "valid": {
             "kind": "period",
@@ -3163,14 +3235,14 @@
         "period": "2025-Q4",
         "amount": {
           "status": "stated",
-          "raw": "240,896.88",
-          "value": 240896.88,
+          "raw": "246,316.88",
+          "value": 246316.88,
           "confidence": 0.99,
           "source": {
             "source_class": "document",
             "document_id": "D004",
             "sheet": "Payroll Register",
-            "cell": "K208"
+            "cell": "K224"
           },
           "valid": {
             "kind": "period",
@@ -3194,7 +3266,7 @@
             "source_class": "document",
             "document_id": "D004",
             "sheet": "Payroll Register",
-            "cell": "K269"
+            "cell": "K285"
           },
           "valid": {
             "kind": "period",
@@ -3218,7 +3290,7 @@
             "source_class": "document",
             "document_id": "D004",
             "sheet": "Payroll Register",
-            "cell": "K340"
+            "cell": "K356"
           },
           "valid": {
             "kind": "period",
@@ -3274,8 +3346,8 @@
         "period": "2025-Q3",
         "amount": {
           "status": "stated",
-          "raw": "206,483.04",
-          "value": 206483.04,
+          "raw": "211,903.04",
+          "value": 211903.04,
           "confidence": 0.97,
           "source": {
             "source_class": "document",
@@ -3313,8 +3385,8 @@
         "period": "2025-Q4",
         "amount": {
           "status": "stated",
-          "raw": "240,896.88",
-          "value": 240896.88,
+          "raw": "246,316.88",
+          "value": 246316.88,
           "confidence": 0.97,
           "source": {
             "source_class": "document",
@@ -3549,8 +3621,8 @@
         "period": "2025-Q3",
         "amount": {
           "status": "stated",
-          "raw": "206,483.04",
-          "value": 206483.04,
+          "raw": "211,903.04",
+          "value": 211903.04,
           "confidence": 0.97,
           "source": {
             "source_class": "document",
@@ -3628,8 +3700,8 @@
         "period": "2025-Q4",
         "amount": {
           "status": "stated",
-          "raw": "240,896.88",
-          "value": 240896.88,
+          "raw": "246,316.88",
+          "value": 246316.88,
           "confidence": 0.97,
           "source": {
             "source_class": "document",
@@ -4057,19 +4129,19 @@
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G107"
+                  "cell": "G111"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G117"
+                  "cell": "G125"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G127"
+                  "cell": "G135"
                 }
               ]
             },
@@ -4102,43 +4174,43 @@
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G138"
+                  "cell": "G146"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G148"
+                  "cell": "G156"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G158"
+                  "cell": "G166"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G168"
+                  "cell": "G176"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G178"
+                  "cell": "G190"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G188"
+                  "cell": "G204"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G198"
+                  "cell": "G214"
                 }
               ]
             },
@@ -4171,37 +4243,37 @@
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G209"
+                  "cell": "G225"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G219"
+                  "cell": "G235"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G229"
+                  "cell": "G245"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G239"
+                  "cell": "G255"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G249"
+                  "cell": "G265"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G259"
+                  "cell": "G275"
                 }
               ]
             },
@@ -4234,31 +4306,31 @@
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G270"
+                  "cell": "G286"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G280"
+                  "cell": "G296"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G290"
+                  "cell": "G306"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G300"
+                  "cell": "G316"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G310"
+                  "cell": "G326"
                 }
               ]
             },
@@ -4291,13 +4363,13 @@
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G320"
+                  "cell": "G336"
                 },
                 {
                   "document_id": "D004",
                   "raw": "6,346.15",
                   "sheet": "Payroll Register",
-                  "cell": "G330"
+                  "cell": "G346"
                 }
               ]
             },
@@ -4565,19 +4637,19 @@
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G108"
+                  "cell": "G112"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G118"
+                  "cell": "G126"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G128"
+                  "cell": "G136"
                 }
               ]
             },
@@ -4610,43 +4682,43 @@
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G139"
+                  "cell": "G147"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G149"
+                  "cell": "G157"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G159"
+                  "cell": "G167"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G169"
+                  "cell": "G177"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G179"
+                  "cell": "G191"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G189"
+                  "cell": "G205"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G199"
+                  "cell": "G215"
                 }
               ]
             },
@@ -4679,37 +4751,37 @@
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G210"
+                  "cell": "G226"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G220"
+                  "cell": "G236"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G230"
+                  "cell": "G246"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G240"
+                  "cell": "G256"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G250"
+                  "cell": "G266"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G260"
+                  "cell": "G276"
                 }
               ]
             },
@@ -4742,31 +4814,31 @@
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G271"
+                  "cell": "G287"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G281"
+                  "cell": "G297"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G291"
+                  "cell": "G307"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G301"
+                  "cell": "G317"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G311"
+                  "cell": "G327"
                 }
               ]
             },
@@ -4799,13 +4871,13 @@
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G321"
+                  "cell": "G337"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,538.46",
                   "sheet": "Payroll Register",
-                  "cell": "G331"
+                  "cell": "G347"
                 }
               ]
             },
@@ -5073,19 +5145,19 @@
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G109"
+                  "cell": "G113"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G119"
+                  "cell": "G127"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G129"
+                  "cell": "G137"
                 }
               ]
             },
@@ -5118,43 +5190,43 @@
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G140"
+                  "cell": "G148"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G150"
+                  "cell": "G158"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G160"
+                  "cell": "G168"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G170"
+                  "cell": "G178"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G180"
+                  "cell": "G192"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G190"
+                  "cell": "G206"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G200"
+                  "cell": "G216"
                 }
               ]
             },
@@ -5187,37 +5259,37 @@
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G211"
+                  "cell": "G227"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G221"
+                  "cell": "G237"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G231"
+                  "cell": "G247"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G241"
+                  "cell": "G257"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G251"
+                  "cell": "G267"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G261"
+                  "cell": "G277"
                 }
               ]
             },
@@ -5250,31 +5322,31 @@
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G272"
+                  "cell": "G288"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G282"
+                  "cell": "G298"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G292"
+                  "cell": "G308"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G302"
+                  "cell": "G318"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G312"
+                  "cell": "G328"
                 }
               ]
             },
@@ -5307,13 +5379,13 @@
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G322"
+                  "cell": "G338"
                 },
                 {
                   "document_id": "D004",
                   "raw": "4,000.00",
                   "sheet": "Payroll Register",
-                  "cell": "G332"
+                  "cell": "G348"
                 }
               ]
             },
@@ -5581,19 +5653,31 @@
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G110"
+                  "cell": "G100"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G120"
+                  "cell": "G114"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G130"
+                  "cell": "G114"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,840.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G128"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,840.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G138"
                 }
               ]
             },
@@ -5602,7 +5686,85 @@
               "basis": "inferred",
               "from": "2025-07-11",
               "to": "2025-09-19",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 8 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -5626,43 +5788,55 @@
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G141"
+                  "cell": "G149"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G151"
+                  "cell": "G159"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G161"
+                  "cell": "G169"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G171"
+                  "cell": "G179"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G181"
+                  "cell": "G179"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G191"
+                  "cell": "G193"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G201"
+                  "cell": "G193"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,840.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G207"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,840.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G217"
                 }
               ]
             },
@@ -5671,7 +5845,85 @@
               "basis": "inferred",
               "from": "2025-10-03",
               "to": "2025-12-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 9 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -5695,37 +5947,37 @@
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G212"
+                  "cell": "G228"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G222"
+                  "cell": "G238"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G232"
+                  "cell": "G248"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G242"
+                  "cell": "G258"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G252"
+                  "cell": "G268"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G262"
+                  "cell": "G278"
                 }
               ]
             },
@@ -5758,31 +6010,31 @@
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G273"
+                  "cell": "G289"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G283"
+                  "cell": "G299"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G293"
+                  "cell": "G309"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G303"
+                  "cell": "G319"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G313"
+                  "cell": "G329"
                 }
               ]
             },
@@ -5815,13 +6067,13 @@
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G323"
+                  "cell": "G339"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,840.00",
                   "sheet": "Payroll Register",
-                  "cell": "G333"
+                  "cell": "G349"
                 }
               ]
             },
@@ -5835,7 +6087,390 @@
           }
         }
       ],
-      "overtime": [],
+      "overtime": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1440.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1440.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J106"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J120"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1440.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1440.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J185"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J199"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
+      ],
       "class_assignments": [
         {
           "state": "NY",
@@ -6089,19 +6724,31 @@
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G111"
+                  "cell": "G101"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G121"
+                  "cell": "G115"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G131"
+                  "cell": "G115"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G129"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G139"
                 }
               ]
             },
@@ -6110,7 +6757,85 @@
               "basis": "inferred",
               "from": "2025-07-11",
               "to": "2025-09-19",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 8 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 700.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 700.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -6134,43 +6859,55 @@
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G142"
+                  "cell": "G150"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G152"
+                  "cell": "G160"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G162"
+                  "cell": "G170"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G172"
+                  "cell": "G180"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G182"
+                  "cell": "G180"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G192"
+                  "cell": "G194"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G202"
+                  "cell": "G194"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G208"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,720.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G218"
                 }
               ]
             },
@@ -6179,7 +6916,85 @@
               "basis": "inferred",
               "from": "2025-10-03",
               "to": "2025-12-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 9 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 700.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 700.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -6203,37 +7018,37 @@
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G213"
+                  "cell": "G229"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G223"
+                  "cell": "G239"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G233"
+                  "cell": "G249"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G243"
+                  "cell": "G259"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G253"
+                  "cell": "G269"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G263"
+                  "cell": "G279"
                 }
               ]
             },
@@ -6266,31 +7081,31 @@
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G274"
+                  "cell": "G290"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G284"
+                  "cell": "G300"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G294"
+                  "cell": "G310"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G304"
+                  "cell": "G320"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G314"
+                  "cell": "G330"
                 }
               ]
             },
@@ -6323,13 +7138,13 @@
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G324"
+                  "cell": "G340"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,720.00",
                   "sheet": "Payroll Register",
-                  "cell": "G334"
+                  "cell": "G350"
                 }
               ]
             },
@@ -6343,7 +7158,390 @@
           }
         }
       ],
-      "overtime": [],
+      "overtime": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 700.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J107"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J121"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 700.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J186"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "700.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J200"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
+      ],
       "class_assignments": [
         {
           "state": "NY",
@@ -6597,19 +7795,31 @@
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G112"
+                  "cell": "G102"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G122"
+                  "cell": "G116"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G132"
+                  "cell": "G116"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G130"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G140"
                 }
               ]
             },
@@ -6618,7 +7828,85 @@
               "basis": "inferred",
               "from": "2025-07-11",
               "to": "2025-09-19",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 8 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -6642,43 +7930,55 @@
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G143"
+                  "cell": "G151"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G153"
+                  "cell": "G161"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G163"
+                  "cell": "G171"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G173"
+                  "cell": "G181"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G183"
+                  "cell": "G181"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G193"
+                  "cell": "G195"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G203"
+                  "cell": "G195"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G209"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,520.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G219"
                 }
               ]
             },
@@ -6687,7 +7987,85 @@
               "basis": "inferred",
               "from": "2025-10-03",
               "to": "2025-12-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 9 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -6711,37 +8089,37 @@
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G214"
+                  "cell": "G230"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G224"
+                  "cell": "G240"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G234"
+                  "cell": "G250"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G244"
+                  "cell": "G260"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G254"
+                  "cell": "G270"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G264"
+                  "cell": "G280"
                 }
               ]
             },
@@ -6774,31 +8152,31 @@
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G275"
+                  "cell": "G291"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G285"
+                  "cell": "G301"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G295"
+                  "cell": "G311"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G305"
+                  "cell": "G321"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G315"
+                  "cell": "G331"
                 }
               ]
             },
@@ -6831,13 +8209,13 @@
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G325"
+                  "cell": "G341"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,520.00",
                   "sheet": "Payroll Register",
-                  "cell": "G335"
+                  "cell": "G351"
                 }
               ]
             },
@@ -6851,7 +8229,390 @@
           }
         }
       ],
-      "overtime": [],
+      "overtime": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J108"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J122"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 660.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J187"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "660.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J201"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
+      ],
       "class_assignments": [
         {
           "state": "NY",
@@ -7105,19 +8866,31 @@
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G113"
+                  "cell": "G103"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G123"
+                  "cell": "G117"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G133"
+                  "cell": "G117"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G131"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G141"
                 }
               ]
             },
@@ -7126,7 +8899,85 @@
               "basis": "inferred",
               "from": "2025-07-11",
               "to": "2025-09-19",
-              "note": "The span of the 6 printed values it is built from"
+              "note": "The span of the 8 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 630.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 630.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -7150,43 +9001,55 @@
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G144"
+                  "cell": "G152"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G154"
+                  "cell": "G162"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G164"
+                  "cell": "G172"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G174"
+                  "cell": "G182"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G184"
+                  "cell": "G182"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G194"
+                  "cell": "G196"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G204"
+                  "cell": "G196"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G210"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "3,360.00",
+                  "sheet": "Payroll Register",
+                  "cell": "G220"
                 }
               ]
             },
@@ -7195,7 +9058,85 @@
               "basis": "inferred",
               "from": "2025-10-03",
               "to": "2025-12-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 9 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_straight",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 630.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "component": "overtime_premium",
+          "state": "NY",
+          "class_code": "91342",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 630.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
             }
           }
         },
@@ -7219,37 +9160,37 @@
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G215"
+                  "cell": "G231"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G225"
+                  "cell": "G241"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G235"
+                  "cell": "G251"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G245"
+                  "cell": "G261"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G255"
+                  "cell": "G271"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G265"
+                  "cell": "G281"
                 }
               ]
             },
@@ -7282,31 +9223,31 @@
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G276"
+                  "cell": "G292"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G286"
+                  "cell": "G302"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G296"
+                  "cell": "G312"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G306"
+                  "cell": "G322"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G316"
+                  "cell": "G332"
                 }
               ]
             },
@@ -7339,13 +9280,13 @@
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G326"
+                  "cell": "G342"
                 },
                 {
                   "document_id": "D004",
                   "raw": "3,360.00",
                   "sheet": "Payroll Register",
-                  "cell": "G336"
+                  "cell": "G352"
                 }
               ]
             },
@@ -7359,7 +9300,390 @@
           }
         }
       ],
-      "overtime": [],
+      "overtime": [
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-11",
+          "period_end": "2025-09-19",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1260.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 630.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1260.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J109"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J123"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-08",
+              "to": "2025-08-22",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q4",
+          "period_start": "2025-10-03",
+          "period_end": "2025-12-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1260.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 630.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One half of the double time pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the double time pay on its own line",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "double_time_pay": {
+            "status": "stated",
+            "raw": null,
+            "value": 1260.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D004",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "record_basis": {
+            "status": "stated",
+            "raw": null,
+            "value": "combined_total",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints the total paid, and not the premium part",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "rate_increase": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Double time is paid at twice the regular rate",
+              "parts": [
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J188"
+                },
+                {
+                  "document_id": "D004",
+                  "raw": "630.00",
+                  "sheet": "Payroll Register",
+                  "cell": "J202"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-11-14",
+              "to": "2025-11-28",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
+      ],
       "class_assignments": [
         {
           "state": "NY",
@@ -7613,19 +9937,19 @@
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G114"
+                  "cell": "G118"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G124"
+                  "cell": "G132"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G134"
+                  "cell": "G142"
                 }
               ]
             },
@@ -7658,43 +9982,43 @@
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G145"
+                  "cell": "G153"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G155"
+                  "cell": "G163"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G165"
+                  "cell": "G173"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G175"
+                  "cell": "G183"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G185"
+                  "cell": "G197"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G195"
+                  "cell": "G211"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G205"
+                  "cell": "G221"
                 }
               ]
             },
@@ -7727,37 +10051,37 @@
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G216"
+                  "cell": "G232"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G226"
+                  "cell": "G242"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G236"
+                  "cell": "G252"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G246"
+                  "cell": "G262"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G256"
+                  "cell": "G272"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G266"
+                  "cell": "G282"
                 }
               ]
             },
@@ -7790,31 +10114,31 @@
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G277"
+                  "cell": "G293"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G287"
+                  "cell": "G303"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G297"
+                  "cell": "G313"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G307"
+                  "cell": "G323"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G317"
+                  "cell": "G333"
                 }
               ]
             },
@@ -7847,13 +10171,13 @@
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G327"
+                  "cell": "G343"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,769.23",
                   "sheet": "Payroll Register",
-                  "cell": "G337"
+                  "cell": "G353"
                 }
               ]
             },
@@ -8121,19 +10445,19 @@
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G115"
+                  "cell": "G119"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G125"
+                  "cell": "G133"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G135"
+                  "cell": "G143"
                 }
               ]
             },
@@ -8166,43 +10490,43 @@
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G146"
+                  "cell": "G154"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G156"
+                  "cell": "G164"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G166"
+                  "cell": "G174"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G176"
+                  "cell": "G184"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G186"
+                  "cell": "G198"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G196"
+                  "cell": "G212"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G206"
+                  "cell": "G222"
                 }
               ]
             },
@@ -8235,37 +10559,37 @@
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G217"
+                  "cell": "G233"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G227"
+                  "cell": "G243"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G237"
+                  "cell": "G253"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G247"
+                  "cell": "G263"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G257"
+                  "cell": "G273"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G267"
+                  "cell": "G283"
                 }
               ]
             },
@@ -8298,31 +10622,31 @@
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G278"
+                  "cell": "G294"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G288"
+                  "cell": "G304"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G298"
+                  "cell": "G314"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G308"
+                  "cell": "G324"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G318"
+                  "cell": "G334"
                 }
               ]
             },
@@ -8355,13 +10679,13 @@
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G328"
+                  "cell": "G344"
                 },
                 {
                   "document_id": "D004",
                   "raw": "2,320.00",
                   "sheet": "Payroll Register",
-                  "cell": "G338"
+                  "cell": "G354"
                 }
               ]
             },

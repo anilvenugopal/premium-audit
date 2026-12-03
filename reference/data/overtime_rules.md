@@ -36,7 +36,7 @@ Rules that declare it as a parameter table:
 
 - OVERTIME-EXCLUSION, reading rule_id, state, value
 
-Code that names it: tools/builder/rules_payroll.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/rules_payroll.py.
 
 ## What it holds now
 

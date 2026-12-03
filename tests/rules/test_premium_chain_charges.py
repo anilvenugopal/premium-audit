@@ -56,3 +56,34 @@ def test_vehicle_without_coverage_adds_a_third_of_the_price_and_the_fuel_as_payr
     ctx, entry = run('VEHICLES-UNDER-CONTRACT', ev, vehicles=[ev.vehicle_item(v)])
     div = D(PACK.one('rule_parameters', dt.date(2025, 7, 1), rule_id='vehicle_contract_payroll_divisor')['value'])
     assert ctx.acc['adjustments'][0]['amount'] == m(D(55200) / div) and entry['output']['added'] == f"{m(D(55200) / div):.2f}"
+
+
+GL_CARRIER = 'Allegheny Atlantic Insurance Company'
+
+
+def _gl(**policy):
+    ev = make(cls=E.GLEvaluation, state='NY', carrier=GL_CARRIER, on=dt.date(2025, 6, 1)); ev.spec['policy'].update(policy); return ev
+
+
+def test_additional_insureds_add_the_table_charge_after_the_class_premium():
+    exp = {('NY', '91342'): D(500000)}; base, _, _ = priced(_gl(), exp)
+    ev = _gl(additional_insureds=3); std, _, steps = priced(ev, exp)
+    row = PACK.one('gl_coverage_charges', dt.date(2025, 6, 1), state='ALL', coverage='additional_insured')
+    assert std == base + m(row['value'] * 3)
+    names = [s['step'] for s in steps]; assert names.index('gl_class_premium') < names.index('gl_factors') < names.index('minimum_premium')
+
+
+def test_a_subline_below_the_carrier_minimum_is_brought_up_to_it():
+    ev = _gl(); std, fin, steps = priced(ev, {('NY', '91585'): D(1000)})
+    minimum = PACK.one('carrier_rating_values', dt.date(2025, 6, 1), carrier=GL_CARRIER, state='NY', item='gl_minimum_premium')['value']
+    assert abs(fin - 2 * minimum) <= D('0.01') and fin == std      # the class premium rounds its rate once, the sublines round each, so the sum can differ by a cent
+
+
+def test_gl_payroll_excludes_the_premium_part_of_double_time_and_counts_an_officer_at_the_flat_amount():
+    ev = _gl(); p = {'id': '1', 'gl_kind': 'executive_officer'}
+    rows = [{'gross': D('9000.00'), 'ot_pay': D('0.00'), 'bonus': D('0.00')}]
+    flat = PACK.one('rule_parameters', dt.date(2025, 6, 1), rule_id='gl_flat_amount_executive_officer')['value']
+    assert ev.gl_payroll_amount(p, rows) == m(D(str(flat)))
+    emp = {'id': '2'}; rows = [{'gross': D('1000.00'), 'ot_pay': D('300.00'), 'bonus': D('0.00')}, {'gross': D('600.00'), 'ot_pay': D('0.00'), 'bonus': D('600.00'), 'component': 'double_time'}]
+    divisor = D(str(PACK.one('rule_parameters', dt.date(2025, 6, 1), rule_id='overtime_premium_divisor')['value'])); dd = D(str(PACK.one('overtime_rules', dt.date(2025, 6, 1), state='ALL', rule_id='double_time_divisor')['value']))
+    assert ev.gl_payroll_amount(emp, rows) == m(D('1600.00') - m(D('300.00') / divisor + D('600.00') / dd))

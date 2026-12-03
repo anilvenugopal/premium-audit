@@ -60,7 +60,7 @@ def gl_payroll_definition(ctx, inputs, params):
         else: amt = _d(params.one('rule_parameters', rule_id=f"gl_flat_amount_{p['kind']}")['value']) * _d(p.get('weeks_served', weeks_year)) / weeks_year
         counted += m(amt)
     ctx.acc.setdefault('gl_payroll', []).append({'payroll': m(counted)}); topped = D(0)
-    for sl in inputs.get('sublines', []):
+    for sl in (inputs.get('sublines') or []):
         rows = params.lookup('carrier_rating_values', carrier=ctx.ev.carrier, state=sl['state'], item='gl_minimum_premium')
         if not rows: _review(ctx, 'GL-PAYROLL-DEFINITION', f"{sl['state']}-{sl['subline']}", f"{ctx.ev.carrier} has no general liability minimum premium for {sl['state']}"); continue
         short = m(rows[0]['value'] - _d(sl['premium']))

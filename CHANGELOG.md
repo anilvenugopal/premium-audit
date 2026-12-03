@@ -931,3 +931,30 @@ Cases rebuilt: all 23. W10 changes in its payload, result, documents and narrati
 
 - Abrasive blasting and its disease loading are not planted. The class table has no abrasive blasting class, and the disease loading table holds two test rows for other classes. I could not confirm a class or a loading, so I did not invent them. This is a gap and a dataset need: the bureau class for abrasive blasting and the disease loading by class.
 - The disease loading rule also adds to a class rate, and the premium chain has no place for it yet. That is a second gap.
+
+### 2026-12-03, work package 6, cases W5, W7 and W16 (general liability payroll, minimums and coverage parts)
+
+Cases rebuilt: all 23. W5 changes in its payload, result, documents, labels, billing and policy records and narrative. W7 and W16 change only in their trace (the new subline test). The other 20 cases are unchanged apart from nothing: no rule record changed, so the rule set stays RS-R2-0024. Tests: 694. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W5 report no errors.
+
+**General liability premium chain.** The chain was class premium, then the carrier minimum. It is now class premium, then the coverage parts the policy holds (GL-COVERAGE-PARTS), then the minimum. The minimum is tested twice: each subline (premises and operations, products and completed operations) against the carrier minimum of 500 (GL-PAYROLL-DEFINITION), and then the total. A subline below the minimum is raised to it. No case has a subline below 500, so the test changes no premium in W5, W7 or W16. Because the class premium rounds the combined rate once and each subline rounds its own, a raised policy can differ by one cent from twice the minimum.
+
+**W5, general liability payroll and an additional insured charge.**
+
+- General liability payroll excludes the premium part of overtime in every state. The four carpenters were paid double time on four checks (10,840.00, shown on the register and in the bookkeeper's email). The audit excludes half of it, 5,420.00, so class 91342 rises from 375,440.00 to 380,860.00.
+- An executive officer counts at a flat amount, not at his pay. The President's 164,999.90 counts as 50,000.00, a test value in the rule parameters (`gl_flat_amount_executive_officer`). Class 91580 falls from 386,999.86 to 271,999.96. The President carries a new `gl_kind` in the case file, because the case records no officer election for general liability.
+- The policy carries an additional insured endorsement for three project owners (form CG 20 26 07 04, change type `other` in the payload). The carrier charges 75.00 for each item, a test value in the table of coverage charges. The charge is 225.00, shown as a `gl_factors` step, and it is also in the deposit.
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 37,460.81 | 36,563.65 |
+| Deposit | 20,710.36 | 20,935.36 |
+| Adjustment | 16,750.45 | 15,628.29 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| F1-NY-91342 | +527.46 | +712.62 |
+| F1-NY-91580 | +79.57 | -1,227.74 |
+
+**W7 and W16.** Both run the subline minimum test, and no subline is short. The trace shows it. Officer flat amounts do not apply, because the payroll of both is not a rating basis (both are rated on sales).
+
+- Test values: the flat amount for an officer (50,000.00), the charge for an additional insured (75.00 each) and the carrier minimum of 500.00 for each subline are values the project set. They need replacing with the carrier filing.
+- The change type of the payload endorsement is `other`, because the payload schema has no value for an additional insured endorsement. This is a schema gap.
+- The result has no finding for the officer flat amount. The effect is in F1.

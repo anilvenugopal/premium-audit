@@ -8,14 +8,14 @@ A general contractor in White Plains, New York, audited for general liability. S
 | Policy | GL-NY-7718203, 2025-06-01 to 2026-06-01, states NY |
 | Carrier and agent | Allegheny Atlantic Insurance Company, through Tarrytown Brokerage Group |
 | Outcome | Complete, additional premium |
-| Final premium | 37,460.81, against a deposit of 20,710.36 |
-| Adjustment | 16,750.45 |
+| Final premium | 36,563.65, against a deposit of 20,935.36 |
+| Adjustment | 15,628.29 |
 | Files received | 17 files holding 27 documents |
 | Planted data quality issues | 5 |
 
 ## The scenario
 
-Hudson Ridge Builders, Inc. builds commercial interiors and small buildings in Westchester County. Its general liability policy with Allegheny Atlantic ran from 1 June 2025 to 1 June 2026, rated on three bases: the payroll of executive supervisors (91580), the payroll of its own carpentry crew (91342), and the total cost of work let to insured subcontractors (91585). Work let to uninsured subcontractors is charged at the rate of the work they did.
+Hudson Ridge Builders, Inc. builds commercial interiors and small buildings in Westchester County. Its general liability policy with Allegheny Atlantic ran from 1 June 2025 to 1 June 2026, rated on three bases: the payroll of executive supervisors (91580), the payroll of its own carpentry crew (91342), and the total cost of work let to insured subcontractors (91585). Work let to uninsured subcontractors is charged at the rate of the work they did. General liability payroll excludes the premium part of overtime and counts an executive officer at a flat amount, so the President's 165,000 counts as 50,000 (a test value of the project). The carpenters' double time pay of 10,840.00 counts as 5,420.00. An additional insured endorsement for three project owners adds 75.00 each (a test value).
 
 | Subcontractor | Work | Liability insurance | Treatment |
 | --- | --- | --- | --- |
@@ -198,8 +198,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-NY-91342 | confirmed | 15,440.00 | 527.46 |
-| F1 Exposure differs from estimate | F1-NY-91580 | confirmed | 6,999.86 | 79.57 |
+| F1 Exposure differs from estimate | F1-NY-91342 | confirmed | 20,860.00 | 712.62 |
+| F1 Exposure differs from estimate | F1-NY-91580 | confirmed | -108,000.04 | -1,227.74 |
 | F12 General liability basis error | F12-NY-91585 | confirmed | 161,850.00 | 473.09 |
 | F5 Uninsured subcontractor | F5-S04 | confirmed | 312,400.00 | 12,357.29 |
 | F5 Uninsured subcontractor | F5-S05 | confirmed | 148,600.00 | 3,313.03 |
@@ -208,12 +208,13 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| gl class premium | NY | 91342 | 34.162 | 12,825.78 |
-| gl class premium | NY | 91580 | 11.368 | 4,399.41 |
+| gl class premium | NY | 91342 | 34.162 | 13,010.94 |
+| gl class premium | NY | 91580 | 11.368 | 3,092.10 |
 | gl class premium | NY | 91585 | 2.923 | 4,565.29 |
 | gl class premium | NY | 92338 | 39.556 | 12,357.29 |
 | gl class premium | NY | 98305 | 22.295 | 3,313.04 |
-| minimum premium | NY |  |  | 37,460.81 |
+| gl factors | NY |  | 75.0 | 36,563.65 |
+| minimum premium | NY |  |  | 36,563.65 |
 
 ## How the extracted data is traced
 
@@ -221,9 +222,9 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 280 |
-| Derived, with formula and every input verified | 98 |
-| Carrier system record | 87 |
+| Exact location, printed text verified | 296 |
+| Derived, with formula and every input verified | 146 |
+| Carrier system record | 91 |
 | Date printed where its validity says, and matching | 200 |
 | Unverified | 0 |
 
@@ -347,7 +348,7 @@ A project from the project list, each fact read from its cell:
 
 ## The quality check
 
-tools/quality_check.py checked 17 files and 2498 labelled values.
+tools/quality_check.py checked 17 files and 2611 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -359,7 +360,7 @@ tools/quality_check.py checked 17 files and 2498 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 628 of 628 confirmed (598 exactly, 29 by OCR of the page, 1 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 772 of 772 confirmed (742 exactly, 29 by OCR of the page, 1 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 
