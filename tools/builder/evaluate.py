@@ -485,6 +485,7 @@ class Evaluation:
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
         ops = self.insured_subcontractor_operations() if spec.get('multiple_basic_classes') else []
         if ops: self.engine.run('MULTIPLE-BASIC-CLASSES', ctx, operations=ops)
+        if spec.get('mercantile'): self.engine.run('MERCANTILE-CLASSIFICATION', ctx, mercantile={'state': spec['mercantile']['state'], 'receipts': [{'merchandise_type': r['merchandise_type'], 'wholesale': r['wholesale'], 'amount': D(str(r['amount']))} for r in spec['mercantile']['receipts']]})
         if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
         if spec.get('classification_timing') is not None: self.engine.run('CLASSIFICATION-CORRECTION-TIMING', ctx, corrections=self.timing_items(spec['classification_timing']))
         # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.

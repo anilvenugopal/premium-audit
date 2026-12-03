@@ -2486,6 +2486,85 @@
       "explanation": "General inclusions: 4960.00 of payroll placed in the right class"
     },
     {
+      "rule_id": "MERCANTILE-CLASSIFICATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "operations.mercantile_receipts[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "5403",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "5551",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "7380",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "8017",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "8292",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "8742",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "8810",
+            "effective_from": "2025-03-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "merchandise": "none over half of receipts",
+        "channel": "retail",
+        "class_code": "8017"
+      },
+      "explanation": "Mercantile classification: none over half of receipts, retail"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
@@ -3348,8 +3427,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0022",
-    "content_hash": "sha256:b08c6b69aef16d4475ec21bd876550f68e657c806f3af615fbe8fa3179d63d94"
+    "id": "RS-R2-0023",
+    "content_hash": "sha256:38851b4293a0f9a0c2dd426ecd4f150ebb29a85a333759b01a9d839cf5019fa8"
   },
   "date_check": {
     "audit_period": {

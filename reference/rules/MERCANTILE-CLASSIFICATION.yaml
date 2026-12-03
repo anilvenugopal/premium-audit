@@ -36,7 +36,7 @@ depends_on: []
 sequence: 110
 
 # What the rule does, written for an auditor.
-explanation: Classes a store by the merchandise that gives more than 50 percent of receipts, and as wholesale or retail by the larger share of receipts. The class is found by the merchandise and the channel in the class wording. No majority, or no single matching class, goes to an auditor.
+explanation: Classes a store by the merchandise that gives more than 50 percent of receipts, and as wholesale or retail by the larger share of receipts. The class is found by the merchandise and the channel in the class wording. No majority, or no single matching class, goes to an auditor. Where no merchandise gives more than half of receipts, the store takes the class for stores not otherwise classified, wholesale or retail, and goes to review only when the state has no such class. A case runs the rule when its spec holds receipts by merchandise (mercantile). The answer is in the trace.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Mercantile classification: {merchandise}, {channel}'
@@ -113,11 +113,12 @@ versions:
     tests:
     - tests/rules/test_MERCANTILE-CLASSIFICATION.py::normal
     - tests/rules/test_MERCANTILE-CLASSIFICATION.py::wholesale_by_majority_of_receipts
-    - tests/rules/test_MERCANTILE-CLASSIFICATION.py::no_majority_goes_to_review
     - tests/rules/test_MERCANTILE-CLASSIFICATION.py::two_matching_classes_go_to_review
     - tests/rules/test_MERCANTILE-CLASSIFICATION.py::no_matching_class_goes_to_review
     - tests/rules/test_MERCANTILE-CLASSIFICATION.py::version_boundary
     - tests/rules/test_MERCANTILE-CLASSIFICATION.py::nothing_to_do
+    - tests/rules/test_MERCANTILE-CLASSIFICATION.py::no_majority_takes_the_class_for_stores_not_otherwise_classified
+    - tests/rules/test_MERCANTILE-CLASSIFICATION.py::no_majority_goes_to_review_without_a_class_for_stores_not_otherwise_classified
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -127,4 +128,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: No majority of receipts takes the class for stores not otherwise classified. Case W14 runs the rule
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W14 plants receipts by merchandise'
   ticket: null

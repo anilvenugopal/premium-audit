@@ -842,9 +842,9 @@
                 "page": 1,
                 "box": [
                   54,
-                  300.5,
+                  314.0,
                   549.0,
-                  312.5
+                  326.0
                 ]
               }
             ]
@@ -866,9 +866,9 @@
                 "page": 1,
                 "box": [
                   54,
-                  300.5,
+                  314.0,
                   549.0,
-                  312.5
+                  326.0
                 ]
               }
             ]
@@ -2020,6 +2020,87 @@
                   36,
                   58.0,
                   213.5,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
+      },
+      {
+        "document_id": "D018",
+        "record_type": "other",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-09",
+          "value": "2026-04-09",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-04-09"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-03-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  268.6,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-07-31",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  268.6,
                   68.0
                 ]
               }

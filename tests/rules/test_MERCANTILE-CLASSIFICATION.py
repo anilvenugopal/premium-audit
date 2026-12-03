@@ -33,8 +33,17 @@ def test_wholesale_by_majority_of_receipts():
     assert entry['output']['class_code'] == '8002'
 
 
-def test_no_majority_goes_to_review():
+def test_no_majority_takes_the_class_for_stores_not_otherwise_classified():
     ev = make(**KW); ctx, entry = run(RULE, ev, mercantile=R(('hardware', False, '50000'), ('paint', False, '50000')))
+    noc = [c['class_code'] for c in PACK.rows['class_codes'] if c['state'] == 'GA' and c['phraseology'].lower().startswith('store') and 'noc' in c['phraseology'].lower() and 'retail' in c['phraseology'].lower()]
+    assert len(noc) == 1 and entry['output']['class_code'] == noc[0] and entry['output']['channel'] == 'retail' and not ctx.acc['review_items']
+
+
+def test_no_majority_goes_to_review_without_a_class_for_stores_not_otherwise_classified():
+    rows = PACK.rows['class_codes']; gone = [r for r in rows if r['state'] == 'GA' and r['phraseology'].lower().startswith('store')]
+    for r in gone: rows.remove(r)
+    try: ev = make(**KW); ctx, entry = run(RULE, ev, mercantile=R(('hardware', False, '50000'), ('paint', False, '50000')))
+    finally: rows.extend(gone)
     assert ctx.acc['review_items'][0]['item_id'] == 'RV-MERCANTILE-CLASSIFICATION-GA-no-majority' and 'class_code' not in entry['output']
 
 

@@ -859,3 +859,13 @@ Cases rebuilt: all 23. W15 changes in its payload, result, billing record, info 
 - The 175 is the only value that makes this rule act. A case with equal constants cannot show it.
 
 **W11, unit test only.** A new unit test of USLH-LOADING uses W11's facts. The five dock workers (178,477.50 of payroll, 26 percent of the 687,041.00 in class 5403) would carry a loading of 7,853.01 on a manual premium of 60,459.61 at the voluntary plan percentage of 50. W11 stays held: its outcome is complete_auditor_review and its premium has no loading. The test checks that. The New Jersey percentage is `needs_licensed_confirmation`, as before.
+
+### 2026-12-03, work package 6, case W14 (retail receipts by merchandise)
+
+Cases rebuilt: all 23. W14 changes in its payload (one new document), documents, labels, result trace and guide. The other 22 cases are unchanged apart from `trace` and `ruleset` (RS-R2-0023). W14's final premium is unchanged at 8,566.28, and so are its outcome and findings. Tests: 688. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W14 report no errors.
+
+**W14, receipts by merchandise before the change.** A new document, the retail sales by department for March to July 2025, shows furniture 148,200.00, housewares 126,500.00, decor and gifts 94,800.00 and seasonal 36,500.00, a total of 406,000.00. No department gives more than half of sales. The bookkeeper's email mentions the attachment. The rule MERCANTILE-CLASSIFICATION classes the store as a retail store not otherwise classified, which is 8017, the class the insured had. A case asks for the check with `mercantile` in its spec.
+
+- I changed the rule. Where no merchandise gives more than half of receipts, it used to send the store to review. It now takes the class for stores not otherwise classified, wholesale or retail, and goes to review only where the state has no such class. This follows Rule 1-D-3-g as the specification describes it, and the old behavior would have added a review item to W14. Two unit tests changed to match, and the record notes it.
+- The trace carries the answer. The receipts are not in the payload, because the payload has no field for receipts by merchandise.
+- The specification's case, a store classed by one merchandise that gives more than half of receipts, is covered by unit tests only. Georgia has a single store class (8017), so no merchandise class exists to match in the case.

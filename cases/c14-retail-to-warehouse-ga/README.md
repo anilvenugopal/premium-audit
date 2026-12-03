@@ -10,7 +10,7 @@ A home goods store in Augusta, Georgia, that closed its retail floor in July 202
 | Outcome | Complete, additional premium |
 | Final premium | 8,566.28, against a deposit of 7,861.45 |
 | Adjustment | 704.83 |
-| Files received | 10 files holding 17 documents |
+| Files received | 11 files holding 18 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -23,7 +23,7 @@ Peach Belt Supply Co. ran a retail home goods store, rated in Georgia class 8017
 | End of July 2025 | The retail floor closes | The bookkeeper's email |
 | 4 August 2025 | The building reopens as a distribution warehouse with the same staff. An endorsement moves the staff from 8017 to 8292 | The endorsement and the information page |
 
-Payroll is cut by check date. The check of 1 August pays for work before the change and stays in 8017. From the check of 15 August, each worker's pay is in 8292, and the audit raises F3 for each worker who moved. The insured's own payroll report keeps everyone in 8017 all year, and the prior audit and the underwriting submission describe retail only.
+Payroll is cut by check date. The check of 1 August pays for work before the change and stays in 8017. From the check of 15 August, each worker's pay is in 8292, and the audit raises F3 for each worker who moved. The insured's own payroll report keeps everyone in 8017 all year, and the prior audit and the underwriting submission describe retail only. The retail sales by department for March to July show no merchandise above half of sales (furniture is the largest at 36.5 percent), so the mercantile classification rule puts the retail store in the class for stores not otherwise classified, 8017, which is the class the insured had.
 
 For the party matching service, W14 carries a shared executive. Daniel Kessler is Peach Belt's president, and in W1 he is the managing member of Summit Roofing LLC. Both companies are insured by the same carrier and both are properly insured, so the service should note the link and hold neither audit.
 
@@ -92,6 +92,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D015 | [GA annual registration Peach Belt 2025.pdf](documents/GA%20annual%20registration%20Peach%20Belt%202025.pdf) | State annual registration | PDF, 1 page | The Georgia annual registration, naming Daniel Kessler as president and secretary |
 | D016 | [Warehouse services agreement - Carolina Home Centers.pdf](documents/Warehouse%20services%20agreement%20-%20Carolina%20Home%20Centers.pdf) | Service or facility use agreement | PDF, 1 page | The warehouse services agreement with Carolina Home Centers, from 4 August 2025 |
 | D017 | [Mezzanine job log August 2025.pdf](documents/Mezzanine%20job%20log%20August%202025.pdf) | Other | PDF, 1 page |  |
+| D018 | [Retail sales by department Mar-Jul 2025.pdf](documents/Retail%20sales%20by%20department%20Mar-Jul%202025.pdf) | Other | PDF, 1 page | The store's retail sales by department for March to July 2025. No department gives more than half of sales |
 
 ## The planted data quality issues
 
@@ -143,8 +144,8 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 139 |
-| Derived, with formula and every input verified | 135 |
-| Carrier system record | 70 |
+| Derived, with formula and every input verified | 138 |
+| Carrier system record | 71 |
 | Date printed where its validity says, and matching | 71 |
 | Unverified | 0 |
 

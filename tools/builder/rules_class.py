@@ -216,14 +216,18 @@ def farm_operations(ctx, inputs, params):
 
 @rule('MERCANTILE-CLASSIFICATION')
 def mercantile_classification(ctx, inputs, params):
-    """Classes a store by the merchandise that gives more than 50 percent of receipts, and as wholesale or retail by the larger share of receipts."""
+    """Classes a store by the merchandise that gives more than 50 percent of receipts, and as wholesale or retail by the larger share of receipts. Where no merchandise gives more than half, the store takes the class for stores not otherwise classified."""
     r = inputs['mercantile']; st = r['state']; items = r['receipts']; total = sum(_d(i['amount']) for i in items)
     by = {}
     for i in items: by[i['merchandise_type']] = by.get(i['merchandise_type'], D(0)) + _d(i['amount'])
     top = [k for k, v in by.items() if v * 2 > total]
-    if not top: _review(ctx, 'MERCANTILE-CLASSIFICATION', f'{st}-no-majority', 'No merchandise gives more than 50 percent of receipts, so the store is classified as not otherwise classified'); return {}
     wholesale = sum(_d(i['amount']) for i in items if i.get('wholesale')) * 2 > total
     channel = 'wholesale' if wholesale else 'retail'
+    if not top:
+        # No merchandise gives more than half of receipts, so the store takes the class for stores not otherwise classified, wholesale or retail.
+        noc = [c for c in params.lookup('class_codes', state=st) if re.search(r'\bnoc\b', c['phraseology'].lower()) and channel in c['phraseology'].lower() and c['phraseology'].lower().startswith('store')]
+        if len(noc) != 1: _review(ctx, 'MERCANTILE-CLASSIFICATION', f'{st}-no-majority', f'No merchandise gives more than 50 percent of receipts, and {st} has {len(noc)} classes for {channel} stores not otherwise classified, so the class needs a decision'); return {}
+        return {'merchandise': 'none over half of receipts', 'channel': channel, 'class_code': noc[0]['class_code']}
     matches = [c for c in params.lookup('class_codes', state=st) if top[0].lower() in c['phraseology'].lower() and channel in c['phraseology'].lower()]
     if len(matches) != 1: _review(ctx, 'MERCANTILE-CLASSIFICATION', f'{st}-{top[0]}-{channel}', f'{top[0]} {channel} in {st} matches {len(matches)} classes, so the class needs a decision'); return {'merchandise': top[0], 'channel': channel}
     return {'merchandise': top[0], 'channel': channel, 'class_code': matches[0]['class_code']}
