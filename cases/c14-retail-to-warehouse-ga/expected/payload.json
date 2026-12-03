@@ -657,7 +657,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Peachstate Mutual Insurance Company",
+      "value": "Peachstate Mutual Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-03-01",
+        "to": "2026-02-28"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -792,7 +809,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-04-24",
+      "value": "2026-04-24",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-04-24"
+      }
+    }
   },
   "records": {
     "received": [
@@ -3173,14 +3206,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8556.0,
+            "value": 3720.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -3203,19 +3236,98 @@
                   "raw": "1,240.00",
                   "sheet": "Payroll Register",
                   "cell": "G188"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,116.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G200"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,240.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G212"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,116.00",
+            "value": 1116.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G200"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A200"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,240.00",
+            "value": 1240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G212"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A212"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,240.00",
@@ -3233,15 +3345,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -3280,7 +3392,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -3641,7 +3753,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -4151,14 +4263,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8400.0,
+            "value": 3600.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -4181,19 +4293,98 @@
                   "raw": "1,200.00",
                   "sheet": "Payroll Register",
                   "cell": "G189"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,200.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G201"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,200.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G213"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,200.00",
+            "value": 1200.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G201"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A201"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,200.00",
+            "value": 1200.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G213"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A213"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,200.00",
@@ -4211,15 +4402,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -4258,7 +4449,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -4619,7 +4810,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -5129,14 +5320,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8704.0,
+            "value": 3584.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -5159,19 +5350,98 @@
                   "raw": "1,280.00",
                   "sheet": "Payroll Register",
                   "cell": "G190"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,280.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G202"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,280.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G214"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,280.00",
+            "value": 1280.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G202"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A202"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,280.00",
+            "value": 1280.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G214"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A214"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2560.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,280.00",
@@ -5189,15 +5459,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -5235,7 +5505,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -5595,7 +5865,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -6097,14 +6367,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8160.0,
+            "value": 3600.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -6127,19 +6397,98 @@
                   "raw": "1,200.00",
                   "sheet": "Payroll Register",
                   "cell": "G191"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,200.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G203"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "960.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G215"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,200.00",
+            "value": 1200.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G203"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A203"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "960.00",
+            "value": 960.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G215"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A215"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,200.00",
@@ -6157,15 +6506,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -6204,7 +6553,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -6565,7 +6914,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -7075,14 +7424,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 7888.0,
+            "value": 3248.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -7105,19 +7454,98 @@
                   "raw": "1,160.00",
                   "sheet": "Payroll Register",
                   "cell": "G192"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,160.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G204"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,160.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G216"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,160.00",
+            "value": 1160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G204"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A204"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,160.00",
+            "value": 1160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G216"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A216"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,160.00",
@@ -7135,15 +7563,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -7182,7 +7610,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -7543,7 +7971,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -8053,14 +8481,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8432.0,
+            "value": 3472.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -8083,19 +8511,98 @@
                   "raw": "1,240.00",
                   "sheet": "Payroll Register",
                   "cell": "G193"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,240.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G205"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,240.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G217"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,240.00",
+            "value": 1240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G205"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A205"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,240.00",
+            "value": 1240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G217"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A217"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,240.00",
@@ -8113,15 +8620,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -8159,7 +8666,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -8519,7 +9026,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -8814,6 +9321,166 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": "Frame, deck and rail the mezzanine",
+            "value": "Frame, deck and rail the mezzanine",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                156,
+                82.5,
+                278.2,
+                93.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "new_construction",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    82.5,
+                    278.2,
+                    93.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "8292",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    82.5,
+                    278.2,
+                    93.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "construction_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "5403",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the construction work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    82.5,
+                    278.2,
+                    93.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     {
@@ -9078,14 +9745,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8024.0,
+            "value": 3540.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -9108,19 +9775,98 @@
                   "raw": "1,180.00",
                   "sheet": "Payroll Register",
                   "cell": "G194"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "944.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G206"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,180.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G218"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "944.00",
+            "value": 944.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G206"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A206"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,180.00",
+            "value": 1180.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G218"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A218"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2360.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,180.00",
@@ -9138,15 +9884,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -9184,7 +9930,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -9544,7 +10290,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -9839,6 +10585,166 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": "Frame, deck and rail the mezzanine",
+            "value": "Frame, deck and rail the mezzanine",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                156,
+                97.5,
+                278.2,
+                108.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "new_construction",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    97.5,
+                    278.2,
+                    108.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "8292",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    97.5,
+                    278.2,
+                    108.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "construction_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "5403",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the construction work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    97.5,
+                    278.2,
+                    108.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     {
@@ -10103,14 +11009,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 9108.0,
+            "value": 3828.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -10133,19 +11039,98 @@
                   "raw": "1,320.00",
                   "sheet": "Payroll Register",
                   "cell": "G195"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,320.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G207"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,320.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G219"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,320.00",
+            "value": 1320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G207"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A207"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,320.00",
+            "value": 1320.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G219"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A219"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2640.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,320.00",
@@ -10163,15 +11148,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -10209,7 +11194,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -10569,7 +11554,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -10864,6 +11849,166 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": "Frame, deck and rail the mezzanine",
+            "value": "Frame, deck and rail the mezzanine",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                156,
+                112.5,
+                278.2,
+                123.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "new_construction",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    112.5,
+                    278.2,
+                    123.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "8292",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    112.5,
+                    278.2,
+                    123.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "construction_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "5403",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the construction work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    112.5,
+                    278.2,
+                    123.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     {
@@ -11128,14 +12273,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 8540.0,
+            "value": 3660.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -11158,19 +12303,98 @@
                   "raw": "1,220.00",
                   "sheet": "Payroll Register",
                   "cell": "G196"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,220.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G208"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,220.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G220"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,220.00",
+            "value": 1220.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G208"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A208"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "1,220.00",
+            "value": 1220.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G220"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A220"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 2440.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,220.00",
@@ -11188,15 +12412,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "GA",
@@ -11235,7 +12459,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "GA",
@@ -11596,7 +12820,7 @@
       "overtime": [
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-09-12",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -11899,6 +13123,166 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": "Frame, deck and rail the mezzanine",
+            "value": "Frame, deck and rail the mezzanine",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                156,
+                127.5,
+                278.2,
+                138.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "new_construction",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    127.5,
+                    278.2,
+                    138.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "8292",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    127.5,
+                    278.2,
+                    138.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "construction_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "5403",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the construction work the job log records",
+              "parts": [
+                {
+                  "document_id": "D017",
+                  "raw": "Frame, deck and rail the mezzanine",
+                  "page": 1,
+                  "box": [
+                    156,
+                    127.5,
+                    278.2,
+                    138.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     {
@@ -12163,14 +13547,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8017",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 15615.39,
+            "value": 6692.31,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -12193,19 +13577,98 @@
                   "raw": "2,230.77",
                   "sheet": "Payroll Register",
                   "cell": "G197"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "2,230.77",
-                  "sheet": "Payroll Register",
-                  "cell": "G209"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "2,230.77",
-                  "sheet": "Payroll Register",
-                  "cell": "G221"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "2,230.77",
+            "value": 2230.77,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G209"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A209"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": "2,230.77",
+            "value": 2230.77,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G221"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A221"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8017",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 4461.54,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "2,230.77",
@@ -12223,9 +13686,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -12706,14 +14169,14 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-08-01",
           "component": "regular",
           "state": "GA",
           "class_code": "8810",
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 11846.17,
+            "value": 5076.93,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
@@ -12736,19 +14199,98 @@
                   "raw": "1,692.31",
                   "sheet": "Payroll Register",
                   "cell": "G198"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,692.31",
-                  "sheet": "Payroll Register",
-                  "cell": "G210"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "1,692.31",
-                  "sheet": "Payroll Register",
-                  "cell": "G222"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-15",
+          "period_end": "2025-08-15",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": "1,692.31",
+            "value": 1692.31,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G210"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A210"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-08-29",
+          "period_end": "2025-08-29",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": "1,692.31",
+            "value": 1692.31,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G222"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A222"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-09-12",
+          "period_end": "2025-09-26",
+          "component": "regular",
+          "state": "GA",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 3384.62,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "1,692.31",
@@ -12766,9 +14308,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-09-12",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -13286,6 +14828,450 @@
     "findings": []
   },
   "claims": [],
+  "operations": {
+    "mercantile_receipts": [
+      {
+        "merchandise_type": {
+          "status": "stated",
+          "raw": "Furniture",
+          "value": "Furniture",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              36,
+              82.5,
+              68.3,
+              93.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "wholesale": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The report is of retail sales",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "Retail sales by department",
+                "page": 1,
+                "box": [
+                  36,
+                  48.0,
+                  122.6,
+                  58.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "148,200.00",
+          "value": 148200.0,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              293.3,
+              82.5,
+              332.0,
+              93.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "merchandise_type": {
+          "status": "stated",
+          "raw": "Housewares",
+          "value": "Housewares",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              36,
+              97.5,
+              78.5,
+              108.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "wholesale": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The report is of retail sales",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "Retail sales by department",
+                "page": 1,
+                "box": [
+                  36,
+                  48.0,
+                  122.6,
+                  58.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "126,500.00",
+          "value": 126500.0,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              293.3,
+              97.5,
+              332.0,
+              108.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "merchandise_type": {
+          "status": "stated",
+          "raw": "Decor and gifts",
+          "value": "Decor and gifts",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              36,
+              112.5,
+              88.1,
+              123.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "wholesale": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The report is of retail sales",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "Retail sales by department",
+                "page": 1,
+                "box": [
+                  36,
+                  48.0,
+                  122.6,
+                  58.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "94,800.00",
+          "value": 94800.0,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              297.6,
+              112.5,
+              332.0,
+              123.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        }
+      },
+      {
+        "merchandise_type": {
+          "status": "stated",
+          "raw": "Seasonal",
+          "value": "Seasonal",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              36,
+              127.5,
+              66.5,
+              138.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "wholesale": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The report is of retail sales",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "Retail sales by department",
+                "page": 1,
+                "box": [
+                  36,
+                  48.0,
+                  122.6,
+                  58.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "36,500.00",
+          "value": 36500.0,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "page": 1,
+            "box": [
+              297.6,
+              127.5,
+              332.0,
+              138.0
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "printed",
+            "from": "2025-03-01",
+            "to": "2025-07-31",
+            "source": {
+              "document_id": "D018",
+              "raw": "Period 03/01/2025 to 07/31/2025. Store closed to retail on 07/31/2025",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                268.6,
+                68.0
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
   "timelines": [
     {
       "subject": "E1",

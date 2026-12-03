@@ -209,7 +209,9 @@ def build_payload(case, figs):
         return {'firm_id': l['id'], 'firm_name': inv[0]['firm_name'], 'fein': E(None), 'firm_addresses': inv[0]['firm_addresses'],
                 'alternate_employer_endorsement': inv[0]['alternate_employer_endorsement'],
                 'invoices': [{'invoice_ref': cited(i['invoice'], [loc(k, f"row[{i['invoice']}].invoice")], 0.98) if loc(k, f"row[{i['invoice']}].invoice") else E(i['invoice'], source={'source_class': 'document', 'document_id': case.doc_ids[k]}),
-                              **{x: e[x] for x in ('period_start', 'period_end', 'amount', 'firm_covers_workers')}} for i, e in zip(l['invoices'], inv)]}
+                              **{x: e[x] for x in ('period_start', 'period_end', 'amount', 'firm_covers_workers')},
+                              **{f_: cited(float(D(loc(k, f"row[{i['invoice']}].{c_}")['raw'].replace(',', ''))), [loc(k, f"row[{i['invoice']}].{c_}")]) for f_, c_ in (('hours', 'hours'), ('bill_rate', 'rate'), ('wages', 'wages')) if loc(k, f"row[{i['invoice']}].{c_}")}} for i, e in zip(l['invoices'], inv)],
+                **{f_: derived(float(re.search(r'\$([0-9.]+)', loc(l['agreement_doc'], a_)['raw'])[1]), 'The hourly amount the agreement states', [loc(l['agreement_doc'], a_)]) for f_, a_ in (('pay_rate', 'pay_rate'), ('bill_rate', 'bill_rate')) if l.get('agreement_doc') and loc(l['agreement_doc'], a_)}}
     def claim_last4(c):
         """The claimant's last four digits as the claims extract holds them: taken from the person named, as the extract is built."""
         from build import claimant_last4
@@ -245,6 +247,21 @@ def build_payload(case, figs):
         for f in l['fields']:
             if f['field'].startswith('employee_ssn['):
                 ui_rows.setdefault(f['raw'][-4:], []).append((l['document_key'], f['field']))
+    # Pay rows are cut at every date the payload itself names as a boundary: the date an endorsement takes effect, the weeks a job log covers, the day after an officer's exclusion
+    # ends, and the first day of each month a monthly report covers. A rule that treats pay before and after such a date differently can then read each side from its own row.
+    bounds = set()
+    for e_ in pol.get('endorsements', []): bounds.add(e_['effective_date'])
+    for it_ in spec.get('job_log', []): bounds.update((it_['from'], str(dt.date.fromisoformat(it_['to']) + dt.timedelta(days=1))))
+    for p_ in truth.people:
+        if (p_.get('officer') or {}).get('excluded_until'): bounds.add(str(dt.date.fromisoformat(p_['officer']['excluded_until']) + dt.timedelta(days=1)))
+    for mr_ in spec.get('monthly_reports') or []: bounds.add(mr_['month'] + '-01')
+    bounds = sorted(b_ for b_ in bounds if str(truth.period_start) < b_ <= str(truth.period_end))
+    def cut(xr, k):
+        """A run of checks split at the boundary dates. A quarterly summary prints no check dates, so it is not split."""
+        if not bounds or plan[k]['type'] == 'payroll_summary_pdf': return [xr]
+        groups = {}
+        for r_ in xr: groups.setdefault(sum(1 for b_ in bounds if str(r_['pay_date']) >= b_), []).append(r_)
+        return [groups[g_] for g_ in sorted(groups)]
     workers = []
     for p in truth.people:
         rows = truth.rows_for(person=p['id']); comps, ots = [], []
@@ -256,7 +273,7 @@ def build_payload(case, figs):
             if not k: continue
             qr = [r for r in rows if r['quarter'] == q]
             spans = [[r for r in qr if r['pay_date'] < truth.period_start], [r for r in qr if truth.period_start <= r['pay_date'] <= truth.period_end], [r for r in qr if r['pay_date'] > truth.period_end]]
-            for xr in [x for x in spans if x]:
+            for xr in [g_ for x in spans if x for g_ in cut(x, k)]:
                 ps, pe = min(r['pay_date'] for r in xr), max(r['pay_date'] for r in xr)
                 first_cell = first_cell or next((c_ for c_ in cells(k, q, p['id'], xr, 'name') if c_), None)
                 tot = lambda k_: m(sum((r[k_] for r in xr), D(0)))
@@ -304,7 +321,7 @@ def build_payload(case, figs):
             for code, share in ([(ins_, None)] if not isinstance(ins_, dict) else list(ins_.items())):
                 amt_ = D(str(it['amount'])) if share is None else m(D(str(it['amount'])) * D(str(share)))
                 comps.append({'period': f'{d_.year}-Q{(d_.month - 1) // 3 + 1}', 'period_start': str(d_), 'period_end': str(d_), 'component': it['component'], 'state': p['state'], 'class_code': code,
-                              'amount': cited(float(amt_), [part]) if share is None else cited(float(amt_), [part], formula=f'{share} of the amount, by the share of payroll the insured reports in class {code}'), **({'detail': derived(it['detail'], 'The kind of pay the record describes', [part])} if it.get('detail') else {})})
+                              'in_payroll_records': derived(False, 'The payroll register does not show this pay. Another record does', [part]), 'amount': cited(float(amt_), [part]) if share is None else cited(float(amt_), [part], formula=f'{share} of the amount, by the share of payroll the insured reports in class {code}'), **({'detail': derived(it['detail'], 'The kind of pay the record describes', [part])} if it.get('detail') else {})})
         ssn = ui_rows.get(p['ssn'][-4:], [])
         ssn_part = loc(*ssn[0]) if ssn else None
         if ssn_part: ssn_part = dict(ssn_part, raw=ssn_part['raw'][-4:])   # the full number is masked at extraction
@@ -324,6 +341,36 @@ def build_payload(case, figs):
             ins_ = p['class']['insured']
             w['class_assignments'].append({'state': p['state'], 'class_code': ins_ if isinstance(ins_, str) else sorted(ins_)[0], 'period_start': it['from'], 'period_end': it['to'], 'hours': cited(float(it['hours']), [part]),
                                            'source': {'source_class': 'derived', 'formula': 'The class the insured reports for the worker, with the hours the job log records for these weeks', 'parts': [part]}})
+        # Where the worker works: the location the worker's department belongs to. A policy with several locations needs it, for the rule that gives a worker the governing class of his location.
+        if len(spec.get('locations', [])) > 1 and dept_part and p.get('location'):
+            w['location_id'] = derived(p['location'], "The location whose staff the worker's department belongs to, from the location list and the department on the register", [dept_part])
+        # What the worker does: a position description, or the work a job log records. The description is cited, and so is the department that links it to the worker.
+        de_ = p.get('duties_evidence')
+        if de_ and loc(de_['doc'], de_['field']):
+            part_ = loc(de_['doc'], de_['field']); lk_ = [part_, dept_part]
+            more_ = [loc(de_['doc'], f"{de_['field']}+{i_}") for i_ in range(1, 6)]; more_ = [x_ for x_ in more_ if x_]      # a printed paragraph that wraps onto more lines
+            duty_ = {'description': cited(' '.join([part_['raw']] + [x_['raw'] for x_ in more_]), [part_] + more_, formula='The lines of the paragraph, joined') if more_ else cited(part_['raw'], [part_])}
+            for f_, why_ in (('activity', 'The kind of work the description names'), ('role', 'The position the description is for'), ('basic_class', 'The class of the insured\'s basic business that the work belongs to'), ('separate_class', 'The separate class the work would take')):
+                if p.get(f_): duty_[f_] = derived(p[f_], why_, lk_)
+            w.setdefault('duties', []).append(duty_)
+        for it in spec.get('job_log', []):
+            if it['person'] != p['id'] or not it.get('work_cell'): continue
+            part_ = loc(it['doc'], f"cell[{it['cell'][0]}][{it['work_cell']}]"); per_ = next((x for x in p['class'].get('audited_periods', []) if x.get('activity')), {})
+            if part_:
+                duty_ = {'description': cited(part_['raw'], [part_]), 'period_start': it['from'], 'period_end': it['to']}
+                if per_.get('activity'): duty_['activity'] = derived(per_['activity'], 'The kind of work the job log records', [part_])
+                if per_.get('basic_class'): duty_['basic_class'] = derived(per_['basic_class'], "The class of the insured's basic business that the work belongs to", [part_])
+                if per_.get('construction_class'): duty_['construction_class'] = derived(per_['construction_class'], 'The class of the construction work the job log records', [part_])
+                w.setdefault('duties', []).append(duty_)
+        # A worker whose hours a record splits by state (a delivery log, say): one assignment for each state, with its hours cited cell by cell.
+        se_ = p.get('state_evidence')
+        if se_:
+            ins_ = p['class']['insured']; cc_ = ins_ if isinstance(ins_, str) else sorted(ins_)[0]; assigned = []
+            for st_, col_ in se_['cols'].items():
+                part_ = loc(se_['doc'], f"cell[{se_['row']}][{col_}]")
+                if part_: assigned.append({'state': st_, 'class_code': cc_, 'hours': cited(float(D(part_['raw'].replace(',', ''))), [part_]),
+                                           'source': {'source_class': 'derived', 'formula': 'The class the insured reports for the worker, with the hours the record shows in this state', 'parts': [part_]}})
+            if assigned: w['class_assignments'] = assigned
         workers.append(w)
 
     iso = lambda t: f'{t[6:10]}-{t[0:2]}-{t[3:5]}'
@@ -420,6 +467,13 @@ def build_payload(case, figs):
                         'amount': cited(float(tot), [loc(k, 'officer_compensation'), loc(k, 'salaries_wages')])})
 
     ent_by_name = {e['name']: eid for eid, e in truth.entities.items()}
+    def acquired_on(eid):
+        """The day the insured bought an entity, as the purchase agreement prints it."""
+        raw_ = (spec.get('acquisition') or {}).get(eid)
+        if not raw_: return {}
+        part_ = next((loc(k_, 'acquisition_date') for k_ in by_key if loc(k_, 'acquisition_date')), None)
+        iso_ = f'{raw_[6:10]}-{raw_[0:2]}-{raw_[3:5]}'
+        return {'acquired_on': derived(iso_, 'The closing date in the purchase agreement', [part_])} if part_ else {}
     ent_seen = []
     for eid, e in truth.entities.items():
         k = next((k for k, d in plan.items() if d['type'] == 'irs_941' and d.get('entity') == eid and k in by_key), None)
@@ -427,7 +481,8 @@ def build_payload(case, figs):
         fn, sn = src(k, 'employer_name'); fe, se = src(k, 'employer_ein')
         page_src = {'source_class': 'document', 'document_id': sn['document_id'], 'page': sn.get('page', 1)}
         ent_seen.append({'entity_id': eid, 'name': E(fn['raw'], source=sn, conf=0.99), 'other_names': other_names_for(eid), 'fein': E(fe['raw'], fe['raw'], se, 0.97),
-                         'addresses': [addr_entry(e['address'], e['city'], page_src, 0.95, [loc(k, 'employer_address'), loc(k, 'employer_city')])], 'first_period': plan[k]['quarter']})
+                         'addresses': [addr_entry(e['address'], e['city'], page_src, 0.95, [loc(k, 'employer_address'), loc(k, 'employer_city')])], 'first_period': plan[k]['quarter'],
+                         **acquired_on(eid)})
     rel = lambda l: [dict(r, source={'source_class': 'document', 'document_id': l['document_id']}) for r in l.get('relations', [])]
     received = []
     for l in case.labels:
@@ -441,13 +496,14 @@ def build_payload(case, figs):
      'policy': {'named_insureds': [{'entity_id': e, 'name': S(truth.entities[e]['name']), 'other_names': other_names_for(e), 'fein': S(truth.entities[e]['ein']),
                                     'addresses': [addr_entry(truth.entities[e]['address'], truth.entities[e]['city'], sysref('policy.json', 'PP-1'))]} for e, _ in case.named],
                 'period': {'effective_date': S(pol['effective']), 'expiration_date': S(pol['expiration'])}, 'cancellation': ({'is_cancelled': S(True), 'date': S(pol['cancellation']['date']), 'initiated_by': S(pol['cancellation']['initiated_by'])} if pol.get('cancellation') else {'is_cancelled': S(False)}),
-                'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail'])} for x in pol.get('endorsements', [])],
+                'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail']), **({'waiver_type': S(x['waiver_type'])} if x.get('waiver_type') else {}), **({'classes': [S(c_) for c_ in x['classes']]} if x.get('classes') else {}), **({'count': S(float(x['count']))} if x.get('count') else {})} for x in pol.get('endorsements', [])],
                 'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
                 'rating_plan': S(pol['rating_plan']),
                 'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
                 'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
                 'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])],
-                **({'employers_liability_limits': {k: S(float(v)) for k, v in pol['employers_liability_limits'].items()}} if pol.get('employers_liability_limits') else {})},
+                **({'employers_liability_limits': {k: S(float(v)) for k, v in pol['employers_liability_limits'].items()}} if pol.get('employers_liability_limits') else {}),
+                'carrier': S(ev.carrier)},
      'billing': {'deposit_premium': E(float(figs['deposit']), None, sysref('billing.json', 'INV-1')),
                  'interim_adjustments': [{'period_start': E(r_['month'] + '-01', source=sysref('billing.json', f"MR-{r_['month']}")), 'period_end': E(r_['period_end'], source=sysref('billing.json', f"MR-{r_['month']}")),
                                           'amount': E(float(r_['billed']), source=sysref('billing.json', f"MR-{r_['month']}"))} for r_ in spec.get('monthly_reports', [])]
@@ -455,7 +511,8 @@ def build_payload(case, figs):
                                             'amount': E(float(x['amount']), x['amount'], sysref('billing.json', x['adjustment_id']))}
                                            for x in json.load(open(os.path.join(case.dir, 'systems', 'billing.json'))).get('interim_adjustments', [])]},
      'audit_workflow': {'records_requested': [{'record_type': canonical(t), 'requested_date': E(spec['audit']['requested_date'], source=sysref('audit_workflow.json', 'RQ'))} for t in spec['audit']['records_requested']],
-                        'attempts': [{'attempt_date': E(a['attempt_date'], source=sysref('audit_workflow.json', f'AT{i}')), 'method': E(a['method'], source=sysref('audit_workflow.json', f'AT{i}'))} for i, a in enumerate(spec['audit']['attempts'])]},
+                        'attempts': [{'attempt_date': E(a['attempt_date'], source=sysref('audit_workflow.json', f'AT{i}')), 'method': E(a['method'], source=sysref('audit_workflow.json', f'AT{i}'))} for i, a in enumerate(spec['audit']['attempts'])],
+                        **({'dispute_date': E(spec['revision']['dispute_date'], source=sysref('audit_workflow.json', 'DSP'))} if (spec.get('revision') or {}).get('_running') == 'revised' and spec['revision'].get('dispute_date') else {})},
      'records': {'received': received, 'entities_in_records': ent_seen, 'other_parties': other_parties(), 'operations_description': (cited(spec['operations_description'], para_parts(spec['operations_source'], spec['operations_description']), 0.9) if para_parts(spec['operations_source'], spec['operations_description'])
                                    # a description written from several printed clues is derived, and cites each clue
                                    else derived(spec['operations_description'], 'A summary of the operations the records show', [loc(k_, f_) for k_, f_ in spec['operations_evidence']]) if spec.get('operations_evidence')
@@ -480,6 +537,63 @@ def build_payload(case, figs):
      'claims': [{'claim_id': c['claim_id'], 'date_of_loss': E(c['date_of_loss'], source=sysref('claims.csv', c['claim_id'])), 'claimant_name': E(c['claimant_name'], source=sysref('claims.csv', c['claim_id'])),
                  'claimant_last4': claim_last4(c),
                  'employer_entity_id': c['employer_entity_id'], 'occupation': E(c['occupation'], source=sysref('claims.csv', c['claim_id'])), 'accident_state': E(c['accident_state'], source=sysref('claims.csv', c['claim_id']))} for c in truth.claims]}
+    # ---- records that split a worker's time or miles: hours by class (task time report), hours by work location, miles by state (dispatch summary)
+    QROW = re.compile(r'^row\[(.+?)\]\[(\d{4}) Q(\d)\]\.(hours|miles)\[(.+)\]$')
+    state_by_name = {r_['name']: r_['state'] for r_ in case.pack.rows['jurisdictions']}
+    def qbounds(y_, q_):
+        return f'{y_}-{(int(q_) - 1) * 3 + 1:02d}-01', str(dt.date(int(y_) + (int(q_) == 4), (int(q_) * 3) % 12 + 1, 1) - dt.timedelta(days=1))
+    for k_, d_ in plan.items():
+        if k_ not in by_key or d_['type'] not in ('task_time_report', 'hours_by_location', 'dispatch_summary'): continue
+        rows_ = {}
+        for f_ in by_key[k_]['fields']:
+            mo_ = QROW.match(f_['field'])
+            if mo_: rows_.setdefault((mo_[1], mo_[2], mo_[3]), {})[(mo_[4], mo_[5])] = f_['field']
+        for (id_, y_, q_), cols_ in rows_.items():
+            ps_, pe_ = qbounds(y_, q_); w_ = next((x for x in workers if x['worker_id'] == id_), None); py_ = next((x for x in payees if x['payee_id'] == id_), None)
+            tot_ = {c_: loc(k_, f"row[{id_}][{y_} Q{q_}].total_{c_}") for c_ in ('hours', 'miles')}
+            for (kind_, label_), fld_ in sorted(cols_.items()):
+                part_ = loc(k_, fld_); total_ = tot_[kind_]
+                if not part_ or not total_: continue
+                amt_ = float(D(part_['raw'].replace(',', ''))); share_ = round(amt_ / float(D(total_['raw'].replace(',', ''))), 2) if float(D(total_['raw'].replace(',', ''))) else 0.0
+                if d_['type'] == 'task_time_report' and w_:
+                    code_ = label_.split()[-1]; p_ = truth.person(id_)
+                    w_['class_assignments'].append({'state': p_['state'], 'class_code': code_, 'period_start': ps_, 'period_end': pe_, 'hours': cited(amt_, [part_]),
+                                                    'source': {'source_class': 'derived', 'formula': 'The class code named in the heading of the task time report, with the hours it prints for the worker', 'parts': [part_]}})
+                elif d_['type'] == 'hours_by_location' and w_:
+                    st_ = next((s_ for n_, s_ in state_by_name.items() if label_.startswith(n_)), None); p_ = truth.person(id_)
+                    if st_:
+                        ins_ = p_['class']['insured']; cc_ = ins_ if isinstance(ins_, str) else sorted(ins_)[0]
+                        w_['class_assignments'].append({'state': st_, 'class_code': cc_, 'period_start': ps_, 'period_end': pe_, 'hours': cited(amt_, [part_]), 'share': derived(share_, 'The hours in the state over the total hours the record prints, to two decimals', [part_, total_]),
+                                                        'source': {'source_class': 'derived', 'formula': 'The class the insured reports for the worker, with the hours the record shows in this state', 'parts': [part_]}})
+                    else:
+                        w_.setdefault('work_locations', []).append({'kind': derived('piers_and_vessels' if 'pier' in label_.lower() or 'vessel' in label_.lower() else 'land', 'The kind of work location named in the column heading', [part_]),
+                                                                   'hours': cited(amt_, [part_]), 'period_start': ps_, 'period_end': pe_})
+                elif d_['type'] == 'dispatch_summary':
+                    st_ = label_; p_ = truth.person(id_) if w_ else None
+                    if w_:
+                        ins_ = p_['class']['insured']; cc_ = ins_ if isinstance(ins_, str) else sorted(ins_)[0]
+                        w_['class_assignments'].append({'state': st_, 'class_code': cc_, 'period_start': ps_, 'period_end': pe_, 'miles': cited(amt_, [part_]), 'share': derived(share_, 'The miles in the state over the total miles the record prints, to two decimals', [part_, total_]),
+                                                        'source': {'source_class': 'derived', 'formula': 'The class the insured reports for the worker, with the miles the dispatch record shows in this state', 'parts': [part_]}})
+                    elif py_:
+                        py_.setdefault('state_split', []).append({'state': derived(st_, 'The state named in the column heading of the mileage record', [part_]), 'miles': cited(amt_, [part_]), 'share': derived(share_, 'The miles in the state over the total miles the record prints, to two decimals', [part_, total_]),
+                                                                  'period': f'{y_}-Q{q_}'})
+
+    mc_ = spec.get('mercantile') or {}
+    if mc_.get('evidence'):
+        ev_ = mc_['evidence']
+        out['operations'] = {'mercantile_receipts': [{'merchandise_type': cited(loc(ev_['doc'], f'cell[{i_}][0]')['raw'], [loc(ev_['doc'], f'cell[{i_}][0]')]),
+                                                       'wholesale': derived(False, 'The report is of retail sales', [loc(ev_['doc'], ev_['heading'])]),
+                                                       'amount': cited(float(D(loc(ev_['doc'], f'cell[{i_}][1]')['raw'].replace(',', ''))), [loc(ev_['doc'], f'cell[{i_}][1]')])} for i_ in ev_['rows']]}
+    vc_ = [v_ for v_ in spec.get('vehicles_under_contract', []) if v_.get('evidence')]
+    if vc_:
+        out['contract_vehicles'] = []
+        for v_ in vc_:
+            e_ = v_['evidence']; at_ = lambda f_: loc(e_['doc'], f_); num_ = lambda f_: cited(float(D(at_(f_)['raw'].replace(',', ''))), [at_(f_)])
+            out['contract_vehicles'].append({'vendor': derived(v_['name'], 'The hauler named in the heading of the contract hauling summary', [at_(e_['name'])]),
+                                             'state': derived(v_['state'], 'The state of the deliveries the summary describes', [at_(e_['route'])]),
+                                             'class_code': derived(v_['class_code'], 'The class the insured reports for its own delivery drivers in the state', [at_(e_['route'])]),
+                                             'contract_price': num_(e_['price']), 'fuel_maintenance': num_(e_['fuel']),
+                                             'coverage_shown': derived(False, 'The summary states that no certificate of insurance has been received', [at_(e_['no_certificate'])]), 'coverage_evidence': []})
     if line == 'GL':
         g = spec['gl_payload']; rows = []
         for r_ in g['basis_amounts']:
@@ -497,10 +611,27 @@ def build_payload(case, figs):
             pay_parts = [loc(spec['ledger_doc'], f"payment[{p_['check']}]") for p_ in in_period]
             k_ = s__.get('certificate_doc') if s__.get('certificate_doc') in by_key else None
             gl_parts = [loc(k_, f'coverage[{i}].{x}') for i, ln in enumerate((s__.get('certificate') or {}).get('lines', [])) if ln.get('ctype') == 'general_liability' for x in ('effective_date', 'expiration_date')] if k_ else []
-            cost.append({'sub_id': s__['id'], 'amount': cited(float(tot), pay_parts) if all(pay_parts) and pay_parts else E(float(tot), source={'source_class': 'document', 'document_id': case.doc_ids[spec['ledger_doc']], 'note': 'Sum of payments in the policy period'}),
+            memo_parts = [loc(spec['ledger_doc'], f"payment[{p_['check']}].memo") for p_ in in_period]; memo_parts = [x_ for x_ in memo_parts if x_]
+            cost.append({'sub_id': s__['id'], **({'work_performed': derived(memo_parts[0]['raw'], 'The memo the ledger prints with the payments', memo_parts)} if memo_parts else {}), 'amount': cited(float(tot), pay_parts) if all(pay_parts) and pay_parts else E(float(tot), source={'source_class': 'document', 'document_id': case.doc_ids[spec['ledger_doc']], 'note': 'Sum of payments in the policy period'}),
                          'insured_for_gl': (derived(covered, f"The certificate names a different company, {(s__.get('certificate') or {}).get('insured')}", [loc(k_, 'insured_name')] + gl_parts)
                                             if k_ and not same((s__.get('certificate') or {}).get('insured'), s__['legal_name']) else
                                             derived(covered, 'Every payment falls within the general liability dates on the certificate' if covered else 'Some work falls outside the general liability dates on the certificate', gl_parts) if k_
                                             else derived(covered, 'No certificate among the records received'))})
         out['gl'] = {'basis_amounts': rows, 'subcontract_cost': cost}
+        # The sales journal, month by month: each line is cited to its cell. The Rule 24 table, and not this record, says how each line counts.
+        led = []
+        for g_ in spec.get('gl_sales', []):
+            ev_ = g_.get('evidence')
+            if not ev_: continue
+            months_ = [mo_ for mo_ in sorted(g_['months']) if truth.period_start <= dt.date.fromisoformat(mo_ + '-01') <= truth.period_end]
+            for i_, mo_ in enumerate(months_):
+                at_ = lambda col_: loc(ev_['doc'], f"cell[{i_}][{ev_['cols'][col_]}]"); num_ = lambda p_: float(D(p_['raw'].replace(',', '')))
+                w_, f_, t_, ic_, r_ = at_('wholesale'), at_('store'), at_('tax'), at_('intercompany'), at_('returns')
+                if not all((w_, f_, t_, ic_, r_)): continue
+                led += [{'item': E('Total charged for goods, operations performed, product rentals', source={'source_class': 'derived', 'formula': 'Wholesale and factory store sales for the month', 'parts': [w_, f_]}),
+                         'amount': cited(round(num_(w_) + num_(f_), 2), [w_, f_], formula='Wholesale sales plus factory store sales'), 'include': derived(True, 'The journal total of receipts counts it', [w_, f_]), 'month': mo_},
+                        {'item': derived('Sales and excise taxes collected and remitted', 'The journal column of sales tax', [t_]), 'amount': cited(num_(t_), [t_]), 'include': derived(True, 'The journal total of receipts counts it', [t_]), 'month': mo_},
+                        {'item': derived('Intercompany sales between named insureds', 'The journal column of intercompany sales', [ic_]), 'amount': cited(num_(ic_), [ic_]), 'include': derived(True, 'The journal total of receipts counts it', [ic_]), 'month': mo_},
+                        {'item': derived('Credits for returns and repossessions, and allowances for damaged goods', 'The journal column of returns', [r_]), 'amount': cited(num_(r_), [r_]), 'include': derived(False, 'The journal total of receipts does not count it', [r_]), 'month': mo_}]
+        if led: out['gl']['sales_ledger'] = led
     return out

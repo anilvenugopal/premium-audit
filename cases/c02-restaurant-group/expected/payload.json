@@ -622,7 +622,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Peachstate Mutual Insurance Company",
+      "value": "Peachstate Mutual Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-04-01",
+        "to": "2026-03-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -829,7 +846,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-05-29",
+      "value": "2026-05-29",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-05-29"
+      }
+    }
   },
   "records": {
     "received": [
@@ -5002,7 +5035,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "ADMIN",
+              "sheet": "Payroll Register",
+              "cell": "D6"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A6"
+          }
+        }
+      }
     },
     {
       "worker_id": "102",
@@ -5418,7 +5481,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "ADMIN",
+              "sheet": "Payroll Register",
+              "cell": "D7"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A7"
+          }
+        }
+      }
     },
     {
       "worker_id": "103",
@@ -5951,7 +6044,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D8"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A8"
+          }
+        }
+      }
     },
     {
       "worker_id": "110",
@@ -7050,6 +7173,46 @@
           "component": "store_certificate",
           "state": "TN",
           "class_code": "9082",
+          "in_payroll_records": {
+            "status": "stated",
+            "raw": null,
+            "value": false,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The payroll register does not show this pay. Another record does",
+              "parts": [
+                {
+                  "document_id": "D031",
+                  "raw": "1,300.00",
+                  "page": 1,
+                  "box": [
+                    501.9,
+                    82.5,
+                    532.0,
+                    93.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2026-03-31",
+              "source": {
+                "document_id": "D031",
+                "raw": "Free meals served to kitchen staff on shift. Period 04/01/2025 to 03/31/2026",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  284.4,
+                  68.0
+                ]
+              }
+            }
+          },
           "amount": {
             "status": "stated",
             "raw": "1,300.00",
@@ -7711,7 +7874,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D9"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A9"
+          }
+        }
+      }
     },
     {
       "worker_id": "111",
@@ -8804,6 +8997,46 @@
           "component": "store_certificate",
           "state": "TN",
           "class_code": "9082",
+          "in_payroll_records": {
+            "status": "stated",
+            "raw": null,
+            "value": false,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The payroll register does not show this pay. Another record does",
+              "parts": [
+                {
+                  "document_id": "D031",
+                  "raw": "1,300.00",
+                  "page": 1,
+                  "box": [
+                    501.9,
+                    97.5,
+                    532.0,
+                    108.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2026-03-31",
+              "source": {
+                "document_id": "D031",
+                "raw": "Free meals served to kitchen staff on shift. Period 04/01/2025 to 03/31/2026",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  284.4,
+                  68.0
+                ]
+              }
+            }
+          },
           "amount": {
             "status": "stated",
             "raw": "1,300.00",
@@ -9453,7 +9686,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D10"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A10"
+          }
+        }
+      }
     },
     {
       "worker_id": "112",
@@ -10528,6 +10791,46 @@
           "component": "store_certificate",
           "state": "TN",
           "class_code": "9082",
+          "in_payroll_records": {
+            "status": "stated",
+            "raw": null,
+            "value": false,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The payroll register does not show this pay. Another record does",
+              "parts": [
+                {
+                  "document_id": "D031",
+                  "raw": "1,300.00",
+                  "page": 1,
+                  "box": [
+                    501.9,
+                    112.5,
+                    532.0,
+                    123.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2026-03-31",
+              "source": {
+                "document_id": "D031",
+                "raw": "Free meals served to kitchen staff on shift. Period 04/01/2025 to 03/31/2026",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  284.4,
+                  68.0
+                ]
+              }
+            }
+          },
           "amount": {
             "status": "stated",
             "raw": "1,300.00",
@@ -11165,7 +11468,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D11"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A11"
+          }
+        }
+      }
     },
     {
       "worker_id": "113",
@@ -11793,6 +12126,46 @@
           "component": "store_certificate",
           "state": "TN",
           "class_code": "9082",
+          "in_payroll_records": {
+            "status": "stated",
+            "raw": null,
+            "value": false,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The payroll register does not show this pay. Another record does",
+              "parts": [
+                {
+                  "document_id": "D031",
+                  "raw": "1,300.00",
+                  "page": 1,
+                  "box": [
+                    501.9,
+                    127.5,
+                    532.0,
+                    138.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2026-03-31",
+              "source": {
+                "document_id": "D031",
+                "raw": "Free meals served to kitchen staff on shift. Period 04/01/2025 to 03/31/2026",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  284.4,
+                  68.0
+                ]
+              }
+            }
+          },
           "amount": {
             "status": "stated",
             "raw": "1,300.00",
@@ -12205,7 +12578,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D12"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A12"
+          }
+        }
+      }
     },
     {
       "worker_id": "120",
@@ -12609,6 +13012,46 @@
           "component": "store_certificate",
           "state": "TN",
           "class_code": "9082",
+          "in_payroll_records": {
+            "status": "stated",
+            "raw": null,
+            "value": false,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The payroll register does not show this pay. Another record does",
+              "parts": [
+                {
+                  "document_id": "D031",
+                  "raw": "1,300.00",
+                  "page": 1,
+                  "box": [
+                    501.9,
+                    142.5,
+                    532.0,
+                    153.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2026-03-31",
+              "source": {
+                "document_id": "D031",
+                "raw": "Free meals served to kitchen staff on shift. Period 04/01/2025 to 03/31/2026",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  284.4,
+                  68.0
+                ]
+              }
+            }
+          },
           "amount": {
             "status": "stated",
             "raw": "1,300.00",
@@ -12663,7 +13106,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D13"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A13"
+          }
+        }
+      }
     },
     {
       "worker_id": "121",
@@ -13079,7 +13552,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "BOH",
+              "sheet": "Payroll Register",
+              "cell": "D14"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A14"
+          }
+        }
+      }
     },
     {
       "worker_id": "130",
@@ -14085,7 +14588,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D15"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A15"
+          }
+        }
+      }
     },
     {
       "worker_id": "131",
@@ -15091,7 +15624,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D16"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A16"
+          }
+        }
+      }
     },
     {
       "worker_id": "132",
@@ -16097,7 +16660,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D17"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A17"
+          }
+        }
+      }
     },
     {
       "worker_id": "133",
@@ -17103,7 +17696,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D18"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A18"
+          }
+        }
+      }
     },
     {
       "worker_id": "134",
@@ -18109,7 +18732,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D19"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A19"
+          }
+        }
+      }
     },
     {
       "worker_id": "135",
@@ -19115,7 +19768,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D20"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A20"
+          }
+        }
+      }
     },
     {
       "worker_id": "140",
@@ -19826,7 +20509,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D21"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A21"
+          }
+        }
+      }
     },
     {
       "worker_id": "141",
@@ -20537,7 +21250,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D22"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A22"
+          }
+        }
+      }
     },
     {
       "worker_id": "150",
@@ -21048,7 +21791,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "FOH",
+              "sheet": "Payroll Register",
+              "cell": "D327"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-06-20",
+          "to": "2025-06-20",
+          "source": {
+            "document_id": "D016",
+            "raw": "06/20/2025",
+            "sheet": "Payroll Register",
+            "cell": "A327"
+          }
+        }
+      }
     },
     {
       "worker_id": "160",
@@ -22796,7 +23569,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D23"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A23"
+          }
+        }
+      }
     },
     {
       "worker_id": "161",
@@ -23507,7 +24310,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D24"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A24"
+          }
+        }
+      }
     },
     {
       "worker_id": "162",
@@ -24218,7 +25051,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D25"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A25"
+          }
+        }
+      }
     },
     {
       "worker_id": "163",
@@ -24929,7 +25792,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D26"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A26"
+          }
+        }
+      }
     },
     {
       "worker_id": "164",
@@ -25640,7 +26533,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D27"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A27"
+          }
+        }
+      }
     },
     {
       "worker_id": "170",
@@ -27268,7 +28191,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D28"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A28"
+          }
+        }
+      }
     },
     {
       "worker_id": "171",
@@ -28992,7 +29945,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L2",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "COUNTER",
+              "sheet": "Payroll Register",
+              "cell": "D29"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-01-03",
+          "to": "2025-01-03",
+          "source": {
+            "document_id": "D016",
+            "raw": "01/03/2025",
+            "sheet": "Payroll Register",
+            "cell": "A29"
+          }
+        }
+      }
     },
     {
       "worker_id": "180",
@@ -30806,6 +31789,91 @@
                 "cell": "D256"
               }
             ]
+          }
+        }
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "L1",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D016",
+              "raw": "MAINT",
+              "sheet": "Payroll Register",
+              "cell": "D256"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-05-09",
+          "to": "2025-05-09",
+          "source": {
+            "document_id": "D016",
+            "raw": "05/09/2025",
+            "sheet": "Payroll Register",
+            "cell": "A256"
+          }
+        }
+      },
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "5. Our maintenance technician, Darnell Whitfield, started in May. He repairs equipment and the building at the restaurant and at the catering kitchen, and we report him with the office staff.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D001",
+                  "raw": "5. Our maintenance technician, Darnell Whitfield, started in May. He repairs equipment and the building at the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    223.5,
+                    526.9,
+                    236.0
+                  ]
+                },
+                {
+                  "document_id": "D001",
+                  "raw": "restaurant and at the catering kitchen, and we report him with the office staff.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    237.0,
+                    388.4,
+                    249.5
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2026-03-31",
+              "source": {
+                "document_id": "D001",
+                "raw": "Good morning. Your policy WC-TN-883104 is due for its premium audit for the period 04/01/2025 to 04/01/2026. Please",
+                "page": 1,
+                "box": [
+                  54,
+                  381.5,
+                  543.1,
+                  393.5
+                ]
+              }
+            }
           }
         }
       ]

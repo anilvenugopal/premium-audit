@@ -161,9 +161,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 328 |
-| Derived, with formula and every input verified | 234 |
-| Carrier system record | 84 |
-| Date printed where its validity says, and matching | 101 |
+| Derived, with formula and every input verified | 259 |
+| Carrier system record | 86 |
+| Date printed where its validity says, and matching | 126 |
 | Unverified | 0 |
 
 Three values from the expected payload show the forms a source takes.

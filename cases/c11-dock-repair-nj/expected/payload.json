@@ -498,7 +498,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Allegheny Atlantic Insurance Company",
+      "value": "Allegheny Atlantic Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -652,7 +669,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-02-24",
+      "value": "2026-02-24",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-02-24"
+      }
+    }
   },
   "records": {
     "received": [
@@ -1392,7 +1425,31 @@
             "as_of": "2026-02-10"
           }
         },
-        "date_basis": "received_date"
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-12-31",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "date_basis": "inferred"
       },
       {
         "document_id": "D012",
@@ -3890,6 +3947,472 @@
             ]
           }
         }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "301.40",
+                  "page": 1,
+                  "box": [
+                    359.4,
+                    94.3,
+                    384.8,
+                    104.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "301.40",
+            "value": 301.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                359.4,
+                94.3,
+                384.8,
+                104.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "246.60",
+                  "page": 1,
+                  "box": [
+                    494.3,
+                    97.8,
+                    519.8,
+                    108.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "246.60",
+            "value": 246.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                494.3,
+                97.8,
+                519.8,
+                108.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "268.40",
+                  "page": 1,
+                  "box": [
+                    359.0,
+                    107.3,
+                    384.5,
+                    117.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "268.40",
+            "value": 268.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                359.0,
+                107.3,
+                384.5,
+                117.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "219.60",
+                  "page": 1,
+                  "box": [
+                    494.0,
+                    110.8,
+                    519.4,
+                    121.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "219.60",
+            "value": 219.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                494.0,
+                110.8,
+                519.4,
+                121.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "317.90",
+                  "page": 1,
+                  "box": [
+                    358.7,
+                    120.3,
+                    384.2,
+                    130.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "317.90",
+            "value": 317.9,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                358.7,
+                120.3,
+                384.2,
+                130.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "260.10",
+                  "page": 1,
+                  "box": [
+                    493.7,
+                    123.8,
+                    519.1,
+                    134.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "260.10",
+            "value": 260.1,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                493.7,
+                123.8,
+                519.1,
+                134.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "267.30",
+                  "page": 1,
+                  "box": [
+                    358.4,
+                    133.3,
+                    383.8,
+                    143.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "267.30",
+            "value": 267.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                358.4,
+                133.3,
+                383.8,
+                143.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "218.70",
+                  "page": 1,
+                  "box": [
+                    493.3,
+                    136.8,
+                    518.8,
+                    147.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "218.70",
+            "value": 218.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                493.3,
+                136.8,
+                518.8,
+                147.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        }
       ]
     },
     {
@@ -5349,6 +5872,472 @@
               }
             ]
           }
+        }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "275.00",
+                  "page": 1,
+                  "box": [
+                    358.0,
+                    146.3,
+                    383.5,
+                    156.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "275.00",
+            "value": 275.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                358.0,
+                146.3,
+                383.5,
+                156.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "275.00",
+                  "page": 1,
+                  "box": [
+                    493.0,
+                    149.8,
+                    518.4,
+                    160.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "275.00",
+            "value": 275.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                493.0,
+                149.8,
+                518.4,
+                160.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "252.00",
+                  "page": 1,
+                  "box": [
+                    357.7,
+                    159.3,
+                    383.1,
+                    169.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "252.00",
+            "value": 252.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                357.7,
+                159.3,
+                383.1,
+                169.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "252.00",
+                  "page": 1,
+                  "box": [
+                    492.6,
+                    162.8,
+                    518.1,
+                    173.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "252.00",
+            "value": 252.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                492.6,
+                162.8,
+                518.1,
+                173.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "287.00",
+                  "page": 1,
+                  "box": [
+                    357.4,
+                    172.3,
+                    382.8,
+                    182.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "287.00",
+            "value": 287.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                357.4,
+                172.3,
+                382.8,
+                182.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "287.00",
+                  "page": 1,
+                  "box": [
+                    492.3,
+                    175.8,
+                    517.8,
+                    186.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "287.00",
+            "value": 287.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                492.3,
+                175.8,
+                517.8,
+                186.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "240.00",
+                  "page": 1,
+                  "box": [
+                    357.0,
+                    185.3,
+                    382.5,
+                    195.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "240.00",
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                357.0,
+                185.3,
+                382.5,
+                195.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "240.00",
+                  "page": 1,
+                  "box": [
+                    492.0,
+                    188.8,
+                    517.4,
+                    199.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "240.00",
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                492.0,
+                188.8,
+                517.4,
+                199.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
         }
       ]
     },
@@ -6858,6 +7847,472 @@
             ]
           }
         }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "348.40",
+                  "page": 1,
+                  "box": [
+                    356.7,
+                    198.3,
+                    382.1,
+                    208.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "348.40",
+            "value": 348.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                356.7,
+                198.3,
+                382.1,
+                208.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "187.60",
+                  "page": 1,
+                  "box": [
+                    491.6,
+                    201.8,
+                    517.1,
+                    212.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "187.60",
+            "value": 187.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                491.6,
+                201.8,
+                517.1,
+                212.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "325.00",
+                  "page": 1,
+                  "box": [
+                    356.3,
+                    211.2,
+                    381.8,
+                    221.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "325.00",
+            "value": 325.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                356.3,
+                211.2,
+                381.8,
+                221.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "175.00",
+                  "page": 1,
+                  "box": [
+                    491.3,
+                    214.7,
+                    516.7,
+                    225.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "175.00",
+            "value": 175.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                491.3,
+                214.7,
+                516.7,
+                225.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "387.40",
+                  "page": 1,
+                  "box": [
+                    356.0,
+                    224.2,
+                    381.5,
+                    234.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "387.40",
+            "value": 387.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                356.0,
+                224.2,
+                381.5,
+                234.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "208.60",
+                  "page": 1,
+                  "box": [
+                    491.0,
+                    227.7,
+                    516.4,
+                    238.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "208.60",
+            "value": 208.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                491.0,
+                227.7,
+                516.4,
+                238.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "317.20",
+                  "page": 1,
+                  "box": [
+                    355.7,
+                    237.2,
+                    381.1,
+                    247.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "317.20",
+            "value": 317.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                355.7,
+                237.2,
+                381.1,
+                247.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "170.80",
+                  "page": 1,
+                  "box": [
+                    490.6,
+                    240.7,
+                    516.1,
+                    251.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "170.80",
+            "value": 170.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                490.6,
+                240.7,
+                516.1,
+                251.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        }
       ]
     },
     {
@@ -8245,6 +9700,472 @@
               }
             ]
           }
+        }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "337.20",
+                  "page": 1,
+                  "box": [
+                    355.3,
+                    250.2,
+                    380.8,
+                    260.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "337.20",
+            "value": 337.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                355.3,
+                250.2,
+                380.8,
+                260.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "224.80",
+                  "page": 1,
+                  "box": [
+                    490.3,
+                    253.7,
+                    515.7,
+                    264.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "224.80",
+            "value": 224.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                490.3,
+                253.7,
+                515.7,
+                264.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "297.60",
+                  "page": 1,
+                  "box": [
+                    355.0,
+                    263.2,
+                    380.4,
+                    273.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "297.60",
+            "value": 297.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                355.0,
+                263.2,
+                380.4,
+                273.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "198.40",
+                  "page": 1,
+                  "box": [
+                    490.0,
+                    266.7,
+                    515.4,
+                    277.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "198.40",
+            "value": 198.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                490.0,
+                266.7,
+                515.4,
+                277.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "354.00",
+                  "page": 1,
+                  "box": [
+                    354.7,
+                    276.2,
+                    380.1,
+                    286.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "354.00",
+            "value": 354.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                354.7,
+                276.2,
+                380.1,
+                286.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "236.00",
+                  "page": 1,
+                  "box": [
+                    489.6,
+                    279.7,
+                    515.1,
+                    290.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "236.00",
+            "value": 236.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                489.6,
+                279.7,
+                515.1,
+                290.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "291.60",
+                  "page": 1,
+                  "box": [
+                    354.3,
+                    289.2,
+                    379.8,
+                    299.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "291.60",
+            "value": 291.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                354.3,
+                289.2,
+                379.8,
+                299.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "194.40",
+                  "page": 1,
+                  "box": [
+                    489.3,
+                    292.7,
+                    514.7,
+                    303.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "194.40",
+            "value": 194.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                489.3,
+                292.7,
+                514.7,
+                303.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
         }
       ]
     },
@@ -9682,6 +11603,472 @@
             ]
           }
         }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "366.80",
+                  "page": 1,
+                  "box": [
+                    354.0,
+                    302.2,
+                    379.4,
+                    312.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "366.80",
+            "value": 366.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                354.0,
+                302.2,
+                379.4,
+                312.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "157.20",
+                  "page": 1,
+                  "box": [
+                    488.9,
+                    305.7,
+                    514.4,
+                    316.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "157.20",
+            "value": 157.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                488.9,
+                305.7,
+                514.4,
+                316.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "355.60",
+                  "page": 1,
+                  "box": [
+                    353.6,
+                    315.2,
+                    379.1,
+                    325.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "355.60",
+            "value": 355.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                353.6,
+                315.2,
+                379.1,
+                325.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "152.40",
+                  "page": 1,
+                  "box": [
+                    488.6,
+                    318.7,
+                    514.1,
+                    329.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "152.40",
+            "value": 152.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                488.6,
+                318.7,
+                514.1,
+                329.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "421.40",
+                  "page": 1,
+                  "box": [
+                    353.3,
+                    328.2,
+                    378.8,
+                    338.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "421.40",
+            "value": 421.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                353.3,
+                328.2,
+                378.8,
+                338.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "180.60",
+                  "page": 1,
+                  "box": [
+                    488.3,
+                    331.7,
+                    513.7,
+                    342.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "180.60",
+            "value": 180.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                488.3,
+                331.7,
+                513.7,
+                342.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "344.40",
+                  "page": 1,
+                  "box": [
+                    353.0,
+                    341.2,
+                    378.4,
+                    351.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "344.40",
+            "value": 344.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                353.0,
+                341.2,
+                378.4,
+                351.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "147.60",
+                  "page": 1,
+                  "box": [
+                    487.9,
+                    344.7,
+                    513.4,
+                    355.4
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "147.60",
+            "value": 147.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.9,
+                344.7,
+                513.4,
+                355.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        }
       ]
     },
     {
@@ -11104,6 +13491,472 @@
             ]
           }
         }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "578.00",
+                  "page": 1,
+                  "box": [
+                    352.6,
+                    354.2,
+                    378.1,
+                    364.9
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "578.00",
+            "value": 578.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.6,
+                354.2,
+                378.1,
+                364.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.8,
+                    357.9,
+                    513.0,
+                    368.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.8,
+                357.9,
+                513.0,
+                368.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "484.00",
+                  "page": 1,
+                  "box": [
+                    352.3,
+                    367.2,
+                    377.8,
+                    377.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "484.00",
+            "value": 484.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.3,
+                367.2,
+                377.8,
+                377.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.5,
+                    370.9,
+                    512.7,
+                    381.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.5,
+                370.9,
+                512.7,
+                381.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "556.00",
+                  "page": 1,
+                  "box": [
+                    352.0,
+                    380.2,
+                    377.4,
+                    390.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "556.00",
+            "value": 556.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.0,
+                380.2,
+                377.4,
+                390.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.1,
+                    383.9,
+                    512.4,
+                    394.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.1,
+                383.9,
+                512.4,
+                394.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "494.00",
+                  "page": 1,
+                  "box": [
+                    351.6,
+                    393.2,
+                    377.1,
+                    403.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "494.00",
+            "value": 494.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                351.6,
+                393.2,
+                377.1,
+                403.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    495.8,
+                    396.9,
+                    512.0,
+                    407.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                495.8,
+                396.9,
+                512.0,
+                407.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        }
       ]
     },
     {
@@ -12502,6 +15355,472 @@
             ]
           }
         }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "544.00",
+                  "page": 1,
+                  "box": [
+                    351.3,
+                    406.2,
+                    376.7,
+                    416.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "544.00",
+            "value": 544.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                351.3,
+                406.2,
+                376.7,
+                416.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    495.4,
+                    409.9,
+                    511.7,
+                    420.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                495.4,
+                409.9,
+                511.7,
+                420.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "464.00",
+                  "page": 1,
+                  "box": [
+                    351.0,
+                    419.2,
+                    376.4,
+                    429.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "464.00",
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                351.0,
+                419.2,
+                376.4,
+                429.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    495.1,
+                    422.9,
+                    511.4,
+                    433.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                495.1,
+                422.9,
+                511.4,
+                433.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "582.00",
+                  "page": 1,
+                  "box": [
+                    350.6,
+                    432.2,
+                    376.1,
+                    442.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "582.00",
+            "value": 582.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                350.6,
+                432.2,
+                376.1,
+                442.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    494.8,
+                    435.9,
+                    511.0,
+                    446.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                494.8,
+                435.9,
+                511.0,
+                446.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "482.00",
+                  "page": 1,
+                  "box": [
+                    350.3,
+                    445.2,
+                    375.7,
+                    455.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "482.00",
+            "value": 482.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                350.3,
+                445.2,
+                375.7,
+                455.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    494.4,
+                    448.9,
+                    510.7,
+                    459.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                494.4,
+                448.9,
+                510.7,
+                459.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        }
       ]
     },
     {
@@ -13851,6 +17170,472 @@
               }
             ]
           }
+        }
+      ],
+      "work_locations": [
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "566.00",
+                  "page": 1,
+                  "box": [
+                    349.9,
+                    458.2,
+                    375.4,
+                    468.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "566.00",
+            "value": 566.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                349.9,
+                458.2,
+                375.4,
+                468.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    494.1,
+                    461.9,
+                    510.4,
+                    472.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                494.1,
+                461.9,
+                510.4,
+                472.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    349.6,
+                    471.2,
+                    375.1,
+                    481.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "478.00",
+            "value": 478.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                349.6,
+                471.2,
+                375.1,
+                481.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    493.8,
+                    474.9,
+                    510.0,
+                    485.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                493.8,
+                474.9,
+                510.0,
+                485.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "588.00",
+                  "page": 1,
+                  "box": [
+                    349.3,
+                    484.2,
+                    374.7,
+                    494.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "588.00",
+            "value": 588.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                349.3,
+                484.2,
+                374.7,
+                494.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    493.4,
+                    487.9,
+                    509.7,
+                    498.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                493.4,
+                487.9,
+                509.7,
+                498.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "land",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "480.00",
+                  "page": 1,
+                  "box": [
+                    348.9,
+                    497.2,
+                    374.4,
+                    507.8
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "480.00",
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                348.9,
+                497.2,
+                374.4,
+                507.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
+        },
+        {
+          "kind": {
+            "status": "stated",
+            "raw": null,
+            "value": "piers_and_vessels",
+            "confidence": 0.95,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work location named in the column heading",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    493.1,
+                    500.9,
+                    509.3,
+                    511.3
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                493.1,
+                500.9,
+                509.3,
+                511.3
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31"
         }
       ]
     },

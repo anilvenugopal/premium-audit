@@ -498,7 +498,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Allegheny Atlantic Insurance Company",
+      "value": "Allegheny Atlantic Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-07-01",
+        "to": "2026-06-30"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -690,7 +707,39 @@
           }
         }
       }
-    ]
+    ],
+    "dispute_date": {
+      "status": "stated",
+      "raw": "2026-09-10",
+      "value": "2026-09-10",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "DSP"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-09-10"
+      }
+    },
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-10-06",
+      "value": "2026-10-06",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-10-06"
+      }
+    }
   },
   "records": {
     "received": [

@@ -2111,7 +2111,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 113,
+          "values": 146,
           "from": "2025-01-03",
           "to": "2026-03-27",
           "documents": [
@@ -2163,13 +2163,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 118,
+        "used": 151,
         "out_of_period": 22,
         "split": 3,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 118 facts used, 22 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 151 facts used, 22 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -2328,7 +2328,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 113,
+          "values": 146,
           "from": "2025-01-03",
           "to": "2026-03-27",
           "documents": [
@@ -2491,8 +2491,12 @@
       "inputs": [
         {
           "path": "operations.mercantile_receipts[*].amount",
-          "values": 0,
-          "documents": []
+          "values": 4,
+          "from": "2025-03-01",
+          "to": "2025-07-31",
+          "documents": [
+            "D018"
+          ]
         }
       ],
       "parameters": [
@@ -2570,7 +2574,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 113,
+          "values": 146,
           "from": "2025-01-03",
           "to": "2026-03-27",
           "documents": [
@@ -2604,7 +2608,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 113,
+          "values": 146,
           "from": "2025-01-03",
           "to": "2026-03-27",
           "documents": [
@@ -2939,7 +2943,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 113,
+          "values": 146,
           "from": "2025-01-03",
           "to": "2026-03-27",
           "documents": [
@@ -3193,7 +3197,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 113,
+          "values": 146,
           "from": "2025-01-03",
           "to": "2026-03-27",
           "documents": [
@@ -3436,7 +3440,7 @@
       "to": "2026-02-28"
     },
     "counts": {
-      "used": 118,
+      "used": 151,
       "out_of_period": 22,
       "split": 3,
       "unknown_period": 0,
@@ -3469,7 +3473,7 @@
       {
         "document_id": "D010",
         "record_type": "payroll_register",
-        "inside": 102,
+        "inside": 135,
         "outside": 11,
         "period": {
           "from": "2025-01-01",

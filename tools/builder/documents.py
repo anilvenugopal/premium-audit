@@ -570,7 +570,9 @@ def m_dispatch(case, doc):
 @renderer('dispatch_summary')
 def r_dispatch(c, rec, v, case, doc):
     cols = ['Driver', 'Name', 'Quarter'] + [f'>{s} miles' for s in v['states']] + ['>Total miles']
-    F.table_doc(c, rec, 'jobsite_records', v['header'], cols, v['rows'], [56, 128, 60] + [int(240 / len(v['states']))] * len(v['states']) + [62], font=8, row_h=13)
+    names_ = {0: 'id', 1: 'name', 2: 'quarter', **{3 + i: f'miles[{s}]' for i, s in enumerate(v['states'])}, 3 + len(v['states']): 'total_miles'}
+    fp = lambda ri, ci: f"row[{v['rows'][ri][0]}][{v['rows'][ri][2]}].{names_[ci]}" if ci in names_ else None
+    F.table_doc(c, rec, 'jobsite_records', v['header'], cols, v['rows'], [56, 128, 60] + [int(240 / len(v['states']))] * len(v['states']) + [62], field_prefix=fp, font=8, row_h=13)
 
 
 @model('hours_by_location')
@@ -587,7 +589,9 @@ def m_location(case, doc):
 @renderer('hours_by_location')
 def r_location(c, rec, v, case, doc):
     cols = ['Emp', 'Employee', 'Quarter'] + [f'>{l}' for l in v['locations']] + ['>Total Hrs']
-    F.table_doc(c, rec, 'jobsite_records', v['header'], cols, v['rows'], [36, 118, 56] + [int(270 / len(v['locations']))] * len(v['locations']) + [60], font=8, row_h=13)
+    names_ = {0: 'emp', 1: 'name', 2: 'quarter', **{3 + i: f'hours[{l}]' for i, l in enumerate(v['locations'])}, 3 + len(v['locations']): 'total_hours'}
+    fp = lambda ri, ci: f"row[{v['rows'][ri][0]}][{v['rows'][ri][2]}].{names_[ci]}" if ci in names_ else None
+    F.table_doc(c, rec, 'jobsite_records', v['header'], cols, v['rows'], [36, 118, 56] + [int(270 / len(v['locations']))] * len(v['locations']) + [60], field_prefix=fp, font=8, row_h=13)
 
 
 @model('monthly_reports_statement')

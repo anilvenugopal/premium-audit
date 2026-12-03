@@ -624,6 +624,14 @@
    "state_shares": {
     "OK": 0.94,
     "MO": 0.06
+   },
+   "state_evidence": {
+    "doc": "mo",
+    "row": 0,
+    "cols": {
+     "MO": 2,
+     "OK": 3
+    }
    }
   },
   {
@@ -651,6 +659,14 @@
    "state_shares": {
     "OK": 0.94,
     "MO": 0.06
+   },
+   "state_evidence": {
+    "doc": "mo",
+    "row": 1,
+    "cols": {
+     "MO": 2,
+     "OK": 3
+    }
    }
   },
   {
@@ -1728,7 +1744,15 @@
      "result": "failed",
      "note": "Requested from the insured and not provided"
     }
-   ]
+   ],
+   "evidence": {
+    "doc": "haul",
+    "name": "header[2]",
+    "route": "header[1]",
+    "price": "cell[12][2]",
+    "fuel": "cell[12][3]",
+    "no_certificate": "header[3]"
+   }
   }
  ]
 }

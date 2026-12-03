@@ -178,9 +178,9 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 369 |
-| Derived, with formula and every input verified | 284 |
-| Carrier system record | 104 |
-| Date printed where its validity says, and matching | 114 |
+| Derived, with formula and every input verified | 316 |
+| Carrier system record | 106 |
+| Date printed where its validity says, and matching | 146 |
 | Unverified | 0 |
 
 Three values from the expected payload show the forms a source takes.
@@ -302,7 +302,7 @@ tools/quality_check.py checked 19 files and 5815 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2125 of 2129 confirmed (2084 exactly, 35 by OCR of the page, 6 by OCR of the value's region) | 0 | 4 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2158 of 2162 confirmed (2117 exactly, 35 by OCR of the page, 6 by OCR of the value's region) | 0 | 4 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

@@ -167,9 +167,9 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 134 |
-| Derived, with formula and every input verified | 115 |
-| Carrier system record | 103 |
+| Exact location, printed text verified | 299 |
+| Derived, with formula and every input verified | 325 |
+| Carrier system record | 105 |
 | Date printed where its validity says, and matching | 63 |
 | Unverified | 0 |
 
@@ -238,7 +238,7 @@ The net pay on the settlement statement, which equals the ledger payment of 22 A
 
 ## The quality check
 
-tools/quality_check.py checked 18 files and 3226 labelled values.
+tools/quality_check.py checked 18 files and 3611 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ tools/quality_check.py checked 18 files and 3226 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 483 of 483 confirmed (440 exactly, 39 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1023 of 1023 confirmed (440 exactly, 579 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

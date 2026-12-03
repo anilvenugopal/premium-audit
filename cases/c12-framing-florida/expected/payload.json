@@ -240,6 +240,23 @@
             "from": "2025-01-01",
             "to": "2025-12-31"
           }
+        },
+        "waiver_type": {
+          "status": "stated",
+          "raw": "blanket",
+          "value": "blanket",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          }
         }
       }
     ],
@@ -570,7 +587,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Peachstate Mutual Insurance Company",
+      "value": "Peachstate Mutual Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -743,7 +777,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-02-27",
+      "value": "2026-02-27",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-02-27"
+      }
+    }
   },
   "records": {
     "received": [
@@ -3419,6 +3469,114 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "2,080.00",
+            "value": 2080.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G164"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A164"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_straight",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 156.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "234.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H164"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A164"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_premium",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 78.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "234.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H164"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A164"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -3426,18 +3584,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 14144.0,
+            "value": 12064.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "2,080.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G164"
-                },
                 {
                   "document_id": "D010",
                   "raw": "2,080.00",
@@ -3479,15 +3631,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -3495,7 +3647,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 676.0,
+            "value": 520.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -3503,12 +3655,6 @@
               "parts": [
                 {
                   "document_id": "D010",
-                  "raw": "234.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H164"
-                },
-                {
-                  "document_id": "D010",
                   "raw": "156.00",
                   "sheet": "Payroll Register",
                   "cell": "H188"
@@ -3542,15 +3688,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-08-01",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -3558,18 +3704,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 338.0,
+            "value": 260.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
               "formula": "One third of the overtime pay printed for the worker",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "234.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H164"
-                },
                 {
                   "document_id": "D010",
                   "raw": "156.00",
@@ -3605,9 +3745,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-08-01",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
@@ -4059,66 +4199,35 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-07-04",
           "overtime_total": {
             "status": "stated",
-            "raw": null,
-            "value": 1014.0,
+            "raw": "234.00",
+            "value": 234.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
-              "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "234.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H164"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "156.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H188"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "156.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H200"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "156.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H212"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "156.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H224"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "156.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H236"
-                }
-              ]
+              "sheet": "Payroll Register",
+              "cell": "H164"
             },
             "valid": {
               "kind": "period",
-              "basis": "inferred",
+              "basis": "printed",
               "from": "2025-07-04",
-              "to": "2025-09-26",
-              "note": "The span of the 6 printed values it is built from"
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A164"
+              }
             }
           },
           "premium_portion": {
             "status": "stated",
             "raw": null,
-            "value": 338.0,
+            "value": 78.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -4129,7 +4238,60 @@
                   "raw": "234.00",
                   "sheet": "Payroll Register",
                   "cell": "H164"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A164"
+              }
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "document_period",
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
+          "period_end": "2025-09-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 780.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "156.00",
@@ -4165,9 +4327,58 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-08-01",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 260.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "156.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H188"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "156.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H200"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "156.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H212"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "156.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H224"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "156.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H236"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-08-01",
+              "to": "2025-09-26",
+              "note": "The span of the 5 values it is derived from"
             }
           },
           "shown_separately": {
@@ -4829,6 +5040,38 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,920.00",
+            "value": 1920.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G165"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A165"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -4836,18 +5079,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 13440.0,
+            "value": 11520.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,920.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G165"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,920.00",
@@ -4889,15 +5126,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -4954,7 +5191,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -5444,7 +5681,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -6179,6 +6416,114 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,880.00",
+            "value": 1880.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G166"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A166"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_straight",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 94.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "141.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H166"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A166"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_premium",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 47.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "141.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H166"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A166"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -6186,18 +6531,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 12972.0,
+            "value": 11092.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,880.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G166"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,880.00",
@@ -6239,15 +6578,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -6255,7 +6594,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 846.0,
+            "value": 752.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -6263,12 +6602,6 @@
               "parts": [
                 {
                   "document_id": "D010",
-                  "raw": "141.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H166"
-                },
-                {
-                  "document_id": "D010",
                   "raw": "211.50",
                   "sheet": "Payroll Register",
                   "cell": "H178"
@@ -6308,15 +6641,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -6324,18 +6657,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 423.0,
+            "value": 376.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
               "formula": "One third of the overtime pay printed for the worker",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "141.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H166"
-                },
                 {
                   "document_id": "D010",
                   "raw": "211.50",
@@ -6377,9 +6704,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           }
         },
@@ -6843,72 +7170,35 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-07-04",
           "overtime_total": {
             "status": "stated",
-            "raw": null,
-            "value": 1269.0,
+            "raw": "141.00",
+            "value": 141.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
-              "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "141.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H166"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "211.50",
-                  "sheet": "Payroll Register",
-                  "cell": "H178"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "141.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H190"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "141.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H202"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "211.50",
-                  "sheet": "Payroll Register",
-                  "cell": "H214"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "211.50",
-                  "sheet": "Payroll Register",
-                  "cell": "H226"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "211.50",
-                  "sheet": "Payroll Register",
-                  "cell": "H238"
-                }
-              ]
+              "sheet": "Payroll Register",
+              "cell": "H166"
             },
             "valid": {
               "kind": "period",
-              "basis": "inferred",
+              "basis": "printed",
               "from": "2025-07-04",
-              "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A166"
+              }
             }
           },
           "premium_portion": {
             "status": "stated",
             "raw": null,
-            "value": 423.0,
+            "value": 47.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -6919,7 +7209,60 @@
                   "raw": "141.00",
                   "sheet": "Payroll Register",
                   "cell": "H166"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A166"
+              }
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "document_period",
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
+          "period_end": "2025-09-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1128.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "211.50",
@@ -6961,9 +7304,64 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 values it is derived from"
+              "note": "The span of the 6 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 376.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "211.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H178"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "141.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H190"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "141.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H202"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "211.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H214"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "211.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H226"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "211.50",
+                  "sheet": "Payroll Register",
+                  "cell": "H238"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-18",
+              "to": "2025-09-26",
+              "note": "The span of the 6 values it is derived from"
             }
           },
           "shown_separately": {
@@ -7637,6 +8035,114 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,760.00",
+            "value": 1760.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G167"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A167"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_straight",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 88.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H167"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A167"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_premium",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 44.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H167"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A167"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -7644,18 +8150,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 11968.0,
+            "value": 10208.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,760.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G167"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,760.00",
@@ -7697,15 +8197,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -7713,7 +8213,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 660.0,
+            "value": 572.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -7723,12 +8223,6 @@
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H167"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
                   "cell": "H179"
                 },
                 {
@@ -7766,15 +8260,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -7782,7 +8276,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 330.0,
+            "value": 286.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -7792,12 +8286,6 @@
                   "document_id": "D010",
                   "raw": "132.00",
                   "sheet": "Payroll Register",
-                  "cell": "H167"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
                   "cell": "H179"
                 },
                 {
@@ -7835,9 +8323,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 values it is derived from"
+              "note": "The span of the 6 values it is derived from"
             }
           }
         },
@@ -8301,72 +8789,35 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-07-04",
           "overtime_total": {
             "status": "stated",
-            "raw": null,
-            "value": 990.0,
+            "raw": "132.00",
+            "value": 132.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
-              "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H167"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H179"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "264.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H191"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "66.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H203"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H215"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H227"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H239"
-                }
-              ]
+              "sheet": "Payroll Register",
+              "cell": "H167"
             },
             "valid": {
               "kind": "period",
-              "basis": "inferred",
+              "basis": "printed",
               "from": "2025-07-04",
-              "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A167"
+              }
             }
           },
           "premium_portion": {
             "status": "stated",
             "raw": null,
-            "value": 330.0,
+            "value": 44.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -8377,7 +8828,60 @@
                   "raw": "132.00",
                   "sheet": "Payroll Register",
                   "cell": "H167"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A167"
+              }
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "document_period",
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
+          "period_end": "2025-09-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 858.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "132.00",
@@ -8419,9 +8923,64 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 values it is derived from"
+              "note": "The span of the 6 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 286.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H179"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "264.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H191"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "66.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H203"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H215"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H227"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H239"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-18",
+              "to": "2025-09-26",
+              "note": "The span of the 6 values it is derived from"
             }
           },
           "shown_separately": {
@@ -9071,6 +9630,114 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,760.00",
+            "value": 1760.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G168"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A168"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_straight",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 88.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H168"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A168"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_premium",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 44.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H168"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A168"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -9078,18 +9745,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 12144.0,
+            "value": 10384.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,760.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G168"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,760.00",
@@ -9131,15 +9792,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -9147,7 +9808,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 836.0,
+            "value": 748.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -9155,12 +9816,6 @@
               "parts": [
                 {
                   "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H168"
-                },
-                {
-                  "document_id": "D010",
                   "raw": "264.00",
                   "sheet": "Payroll Register",
                   "cell": "H180"
@@ -9194,15 +9849,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -9210,18 +9865,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 418.0,
+            "value": 374.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
               "formula": "One third of the overtime pay printed for the worker",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H168"
-                },
                 {
                   "document_id": "D010",
                   "raw": "264.00",
@@ -9257,9 +9906,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
@@ -9723,66 +10372,35 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-07-04",
           "overtime_total": {
             "status": "stated",
-            "raw": null,
-            "value": 1254.0,
+            "raw": "132.00",
+            "value": 132.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
-              "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H168"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "264.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H180"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "198.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H192"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "264.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H216"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "264.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H228"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "132.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H240"
-                }
-              ]
+              "sheet": "Payroll Register",
+              "cell": "H168"
             },
             "valid": {
               "kind": "period",
-              "basis": "inferred",
+              "basis": "printed",
               "from": "2025-07-04",
-              "to": "2025-09-26",
-              "note": "The span of the 6 printed values it is built from"
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A168"
+              }
             }
           },
           "premium_portion": {
             "status": "stated",
             "raw": null,
-            "value": 418.0,
+            "value": 44.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -9793,7 +10411,60 @@
                   "raw": "132.00",
                   "sheet": "Payroll Register",
                   "cell": "H168"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A168"
+              }
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "document_period",
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
+          "period_end": "2025-09-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 1122.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "264.00",
@@ -9829,9 +10500,58 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 374.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "264.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H180"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "198.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H192"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "264.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H216"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "264.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H228"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "132.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H240"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-18",
+              "to": "2025-09-26",
+              "note": "The span of the 5 values it is derived from"
             }
           },
           "shown_separately": {
@@ -10481,6 +11201,114 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,512.00",
+            "value": 1512.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G169"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A169"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_straight",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 168.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "252.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H169"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A169"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_premium",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 84.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "252.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H169"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A169"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -10488,18 +11316,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 11592.0,
+            "value": 10080.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,512.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G169"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,680.00",
@@ -10541,15 +11363,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -10557,7 +11379,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 546.0,
+            "value": 378.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -10565,12 +11387,6 @@
               "parts": [
                 {
                   "document_id": "D010",
-                  "raw": "252.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H169"
-                },
-                {
-                  "document_id": "D010",
                   "raw": "63.00",
                   "sheet": "Payroll Register",
                   "cell": "H181"
@@ -10604,15 +11420,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -10620,18 +11436,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 273.0,
+            "value": 189.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
               "formula": "One third of the overtime pay printed for the worker",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "252.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H169"
-                },
                 {
                   "document_id": "D010",
                   "raw": "63.00",
@@ -10667,9 +11477,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
@@ -11121,66 +11931,35 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-07-04",
           "overtime_total": {
             "status": "stated",
-            "raw": null,
-            "value": 819.0,
+            "raw": "252.00",
+            "value": 252.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
-              "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "252.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H169"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "63.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H181"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "63.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H193"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "63.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H205"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "252.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H229"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "126.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H241"
-                }
-              ]
+              "sheet": "Payroll Register",
+              "cell": "H169"
             },
             "valid": {
               "kind": "period",
-              "basis": "inferred",
+              "basis": "printed",
               "from": "2025-07-04",
-              "to": "2025-09-26",
-              "note": "The span of the 6 printed values it is built from"
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A169"
+              }
             }
           },
           "premium_portion": {
             "status": "stated",
             "raw": null,
-            "value": 273.0,
+            "value": 84.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -11191,7 +11970,60 @@
                   "raw": "252.00",
                   "sheet": "Payroll Register",
                   "cell": "H169"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A169"
+              }
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "document_period",
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
+          "period_end": "2025-09-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 567.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "63.00",
@@ -11227,9 +12059,58 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 189.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "63.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H181"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "63.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H193"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "63.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H205"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "252.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H229"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "126.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H241"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-18",
+              "to": "2025-09-26",
+              "note": "The span of the 5 values it is derived from"
             }
           },
           "shown_separately": {
@@ -11398,6 +12279,382 @@
                 "raw": "FRAMING",
                 "sheet": "Payroll Register",
                 "cell": "D11"
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "35.40",
+            "value": 35.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                93.0,
+                512.0,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "35.40",
+                "page": 1,
+                "box": [
+                  493.8,
+                  93.0,
+                  512.0,
+                  103.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "554.60",
+            "value": 554.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                93.0,
+                377.0,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "554.60",
+                "page": 1,
+                "box": [
+                  354.7,
+                  93.0,
+                  377.0,
+                  103.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "29.52",
+            "value": 29.52,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                106.0,
+                512.0,
+                116.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "29.52",
+                "page": 1,
+                "box": [
+                  493.8,
+                  106.0,
+                  512.0,
+                  116.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "462.48",
+            "value": 462.48,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                106.0,
+                377.0,
+                116.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "462.48",
+                "page": 1,
+                "box": [
+                  354.7,
+                  106.0,
+                  377.0,
+                  116.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "34.68",
+            "value": 34.68,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                119.0,
+                512.0,
+                129.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "34.68",
+                "page": 1,
+                "box": [
+                  493.8,
+                  119.0,
+                  512.0,
+                  129.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "543.32",
+            "value": 543.32,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                119.0,
+                377.0,
+                129.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "543.32",
+                "page": 1,
+                "box": [
+                  354.7,
+                  119.0,
+                  377.0,
+                  129.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "29.52",
+            "value": 29.52,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                132.0,
+                512.0,
+                142.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "29.52",
+                "page": 1,
+                "box": [
+                  493.8,
+                  132.0,
+                  512.0,
+                  142.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "462.48",
+            "value": 462.48,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                132.0,
+                377.0,
+                142.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "462.48",
+                "page": 1,
+                "box": [
+                  354.7,
+                  132.0,
+                  377.0,
+                  142.0
+                ]
               }
             ]
           }
@@ -12012,6 +13269,38 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,640.00",
+            "value": 1640.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G170"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A170"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -12019,18 +13308,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 11152.0,
+            "value": 9512.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,640.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G170"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,640.00",
@@ -12072,15 +13355,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -12137,7 +13420,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -12663,7 +13946,7 @@
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "overtime_total": {
             "status": "stated",
@@ -12929,6 +14212,382 @@
                 "raw": "FRAMING",
                 "sheet": "Payroll Register",
                 "cell": "D12"
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "18.18",
+            "value": 18.18,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                145.0,
+                512.0,
+                155.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "18.18",
+                "page": 1,
+                "box": [
+                  493.8,
+                  145.0,
+                  512.0,
+                  155.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "587.82",
+            "value": 587.82,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                145.0,
+                377.0,
+                155.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "587.82",
+                "page": 1,
+                "box": [
+                  354.7,
+                  145.0,
+                  377.0,
+                  155.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "15.48",
+            "value": 15.48,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                158.0,
+                512.0,
+                168.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "15.48",
+                "page": 1,
+                "box": [
+                  493.8,
+                  158.0,
+                  512.0,
+                  168.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "500.52",
+            "value": 500.52,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                158.0,
+                377.0,
+                168.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "500.52",
+                "page": 1,
+                "box": [
+                  354.7,
+                  158.0,
+                  377.0,
+                  168.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "17.04",
+            "value": 17.04,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                171.0,
+                512.0,
+                181.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "17.04",
+                "page": 1,
+                "box": [
+                  493.8,
+                  171.0,
+                  512.0,
+                  181.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "550.96",
+            "value": 550.96,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                171.0,
+                377.0,
+                181.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "550.96",
+                "page": 1,
+                "box": [
+                  354.7,
+                  171.0,
+                  377.0,
+                  181.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "14.22",
+            "value": 14.22,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                184.0,
+                512.0,
+                194.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "14.22",
+                "page": 1,
+                "box": [
+                  493.8,
+                  184.0,
+                  512.0,
+                  194.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "459.78",
+            "value": 459.78,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                184.0,
+                377.0,
+                194.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "459.78",
+                "page": 1,
+                "box": [
+                  354.7,
+                  184.0,
+                  377.0,
+                  194.0
+                ]
               }
             ]
           }
@@ -13543,6 +15202,114 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "1,280.00",
+            "value": 1280.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G171"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A171"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_straight",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "Two thirds of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "240.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H171"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A171"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "overtime_premium",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": null,
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "240.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H171"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A171"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -13550,18 +15317,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 10400.0,
+            "value": 9120.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "1,280.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G171"
-                },
                 {
                   "document_id": "D010",
                   "raw": "1,600.00",
@@ -13603,15 +15364,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_straight",
           "state": "FL",
@@ -13619,7 +15380,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 640.0,
+            "value": 480.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -13629,12 +15390,6 @@
                   "document_id": "D010",
                   "raw": "240.00",
                   "sheet": "Payroll Register",
-                  "cell": "H171"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "240.00",
-                  "sheet": "Payroll Register",
                   "cell": "H183"
                 },
                 {
@@ -13666,15 +15421,15 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
         {
           "period": "2025-Q3",
-          "period_start": "2025-07-04",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "overtime_premium",
           "state": "FL",
@@ -13682,7 +15437,7 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 320.0,
+            "value": 240.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -13692,12 +15447,6 @@
                   "document_id": "D010",
                   "raw": "240.00",
                   "sheet": "Payroll Register",
-                  "cell": "H171"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "240.00",
-                  "sheet": "Payroll Register",
                   "cell": "H183"
                 },
                 {
@@ -13729,9 +15478,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 values it is derived from"
             }
           }
         },
@@ -14195,66 +15944,35 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
-          "period_end": "2025-09-26",
+          "period_end": "2025-07-04",
           "overtime_total": {
             "status": "stated",
-            "raw": null,
-            "value": 960.0,
+            "raw": "240.00",
+            "value": 240.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
-              "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "240.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H171"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "240.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H183"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "60.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H195"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "180.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H207"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "180.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H219"
-                },
-                {
-                  "document_id": "D010",
-                  "raw": "60.00",
-                  "sheet": "Payroll Register",
-                  "cell": "H243"
-                }
-              ]
+              "sheet": "Payroll Register",
+              "cell": "H171"
             },
             "valid": {
               "kind": "period",
-              "basis": "inferred",
+              "basis": "printed",
               "from": "2025-07-04",
-              "to": "2025-09-26",
-              "note": "The span of the 6 printed values it is built from"
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A171"
+              }
             }
           },
           "premium_portion": {
             "status": "stated",
             "raw": null,
-            "value": 320.0,
+            "value": 80.0,
             "confidence": 0.99,
             "source": {
               "source_class": "derived",
@@ -14265,7 +15983,60 @@
                   "raw": "240.00",
                   "sheet": "Payroll Register",
                   "cell": "H171"
-                },
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A171"
+              }
+            }
+          },
+          "shown_separately": {
+            "status": "stated",
+            "raw": null,
+            "value": true,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The record prints overtime pay in its own column for each worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "Overtime",
+                  "sheet": "Payroll Register",
+                  "cell": "H5"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "document_period",
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
+          "period_end": "2025-09-26",
+          "overtime_total": {
+            "status": "stated",
+            "raw": null,
+            "value": 720.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
                 {
                   "document_id": "D010",
                   "raw": "240.00",
@@ -14301,9 +16072,58 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 6 values it is derived from"
+              "note": "The span of the 5 printed values it is built from"
+            }
+          },
+          "premium_portion": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "One third of the overtime pay printed for the worker",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "240.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H183"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "60.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H195"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "180.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H207"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "180.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H219"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "60.00",
+                  "sheet": "Payroll Register",
+                  "cell": "H243"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-18",
+              "to": "2025-09-26",
+              "note": "The span of the 5 values it is derived from"
             }
           },
           "shown_separately": {
@@ -14460,6 +16280,382 @@
                 "raw": "FRAMING",
                 "sheet": "Payroll Register",
                 "cell": "D13"
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "36.36",
+            "value": 36.36,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                197.0,
+                512.0,
+                207.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "36.36",
+                "page": 1,
+                "box": [
+                  493.8,
+                  197.0,
+                  512.0,
+                  207.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "569.64",
+            "value": 569.64,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                197.0,
+                377.0,
+                207.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "569.64",
+                "page": 1,
+                "box": [
+                  354.7,
+                  197.0,
+                  377.0,
+                  207.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "30.96",
+            "value": 30.96,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                210.0,
+                512.0,
+                220.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "30.96",
+                "page": 1,
+                "box": [
+                  493.8,
+                  210.0,
+                  512.0,
+                  220.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "485.04",
+            "value": 485.04,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                210.0,
+                377.0,
+                220.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "485.04",
+                "page": 1,
+                "box": [
+                  354.7,
+                  210.0,
+                  377.0,
+                  220.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "33.12",
+            "value": 33.12,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                223.0,
+                512.0,
+                233.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "33.12",
+                "page": 1,
+                "box": [
+                  493.8,
+                  223.0,
+                  512.0,
+                  233.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "518.88",
+            "value": 518.88,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                223.0,
+                377.0,
+                233.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "518.88",
+                "page": 1,
+                "box": [
+                  354.7,
+                  223.0,
+                  377.0,
+                  233.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5437",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "29.64",
+            "value": 29.64,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                493.8,
+                236.0,
+                512.0,
+                246.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "29.64",
+                "page": 1,
+                "box": [
+                  493.8,
+                  236.0,
+                  512.0,
+                  246.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "FL",
+          "class_code": "5645",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "464.36",
+            "value": 464.36,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D018",
+              "page": 1,
+              "box": [
+                354.7,
+                236.0,
+                377.0,
+                246.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "464.36",
+                "page": 1,
+                "box": [
+                  354.7,
+                  236.0,
+                  377.0,
+                  246.0
+                ]
               }
             ]
           }
@@ -14810,6 +17006,38 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "8810",
+          "amount": {
+            "status": "stated",
+            "raw": "2,000.00",
+            "value": 2000.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G172"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A172"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -14817,18 +17045,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 14000.0,
+            "value": 12000.0,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "2,000.00",
-                  "sheet": "Payroll Register",
-                  "cell": "G172"
-                },
                 {
                   "document_id": "D010",
                   "raw": "2,000.00",
@@ -14870,9 +17092,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -15195,6 +17417,38 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "4,230.77",
+            "value": 4230.77,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G173"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A173"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -15202,18 +17456,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 29615.39,
+            "value": 25384.62,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "4,230.77",
-                  "sheet": "Payroll Register",
-                  "cell": "G173"
-                },
                 {
                   "document_id": "D010",
                   "raw": "4,230.77",
@@ -15255,9 +17503,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -15580,6 +17828,38 @@
         {
           "period": "2025-Q3",
           "period_start": "2025-07-04",
+          "period_end": "2025-07-04",
+          "component": "regular",
+          "state": "FL",
+          "class_code": "5645",
+          "amount": {
+            "status": "stated",
+            "raw": "3,692.31",
+            "value": 3692.31,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "G174"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-04",
+              "to": "2025-07-04",
+              "source": {
+                "document_id": "D010",
+                "raw": "07/04/2025",
+                "sheet": "Payroll Register",
+                "cell": "A174"
+              }
+            }
+          }
+        },
+        {
+          "period": "2025-Q3",
+          "period_start": "2025-07-18",
           "period_end": "2025-09-26",
           "component": "regular",
           "state": "FL",
@@ -15587,18 +17867,12 @@
           "amount": {
             "status": "stated",
             "raw": null,
-            "value": 25846.17,
+            "value": 22153.86,
             "confidence": 0.99,
             "source": {
               "source_class": "document",
               "document_id": "D010",
               "parts": [
-                {
-                  "document_id": "D010",
-                  "raw": "3,692.31",
-                  "sheet": "Payroll Register",
-                  "cell": "G174"
-                },
                 {
                   "document_id": "D010",
                   "raw": "3,692.31",
@@ -15640,9 +17914,9 @@
             "valid": {
               "kind": "period",
               "basis": "inferred",
-              "from": "2025-07-04",
+              "from": "2025-07-18",
               "to": "2025-09-26",
-              "note": "The span of the 7 printed values it is built from"
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },

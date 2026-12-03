@@ -498,7 +498,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Prairie Shield Casualty Company",
+      "value": "Prairie Shield Casualty Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -633,7 +650,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-02-12",
+      "value": "2026-02-12",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-02-12"
+      }
+    }
   },
   "records": {
     "received": [
@@ -12135,6 +12168,48 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running cable.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running",
+                  "page": 1,
+                  "box": [
+                    54,
+                    172,
+                    534.2,
+                    184
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "cable.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    185,
+                    77.3,
+                    197
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          }
+        }
       ]
     },
     {
@@ -13583,6 +13658,48 @@
                 "cell": "D35"
               }
             ]
+          }
+        }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running cable.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running",
+                  "page": 1,
+                  "box": [
+                    54,
+                    172,
+                    534.2,
+                    184
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "cable.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    185,
+                    77.3,
+                    197
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
           }
         }
       ]

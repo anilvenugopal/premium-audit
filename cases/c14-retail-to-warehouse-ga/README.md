@@ -143,10 +143,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 139 |
-| Derived, with formula and every input verified | 138 |
-| Carrier system record | 71 |
-| Date printed where its validity says, and matching | 71 |
+| Exact location, printed text verified | 184 |
+| Derived, with formula and every input verified | 154 |
+| Carrier system record | 73 |
+| Date printed where its validity says, and matching | 121 |
 | Unverified | 0 |
 
 Two values show W14's evidence.
@@ -208,7 +208,7 @@ tools/quality_check.py checked 11 files and 2837 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 742 of 744 confirmed (697 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 770 of 772 confirmed (725 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

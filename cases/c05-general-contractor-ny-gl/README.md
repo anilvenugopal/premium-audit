@@ -223,8 +223,8 @@ Every stated value in the expected payload names where it was read. The provenan
 | Provenance | Values |
 | --- | --- |
 | Exact location, printed text verified | 296 |
-| Derived, with formula and every input verified | 146 |
-| Carrier system record | 91 |
+| Derived, with formula and every input verified | 152 |
+| Carrier system record | 94 |
 | Date printed where its validity says, and matching | 200 |
 | Unverified | 0 |
 
@@ -360,7 +360,7 @@ tools/quality_check.py checked 17 files and 2611 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 772 of 772 confirmed (742 exactly, 29 by OCR of the page, 1 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 798 of 798 confirmed (768 exactly, 29 by OCR of the page, 1 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

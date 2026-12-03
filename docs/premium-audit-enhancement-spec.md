@@ -636,32 +636,31 @@ Added on 3 December 2026. The goal is an engine that produces the audit result f
 
 ### E1. Payload additions
 
-Each addition is optional in the schema, carries a source and a validity, and is cited to a document box or cell, a system record, or the parts it is derived from. The key and the payload are built from the same case, and no value is added to the payload that only the key can know.
+Each addition is optional in the schema, carries a source and a validity, and is cited to a document box or cell, a system record, or the parts it is derived from. Most of the fields already existed in payload 0.4 from work package 3 and were never filled. Done on 3 December 2026, except where the table says otherwise.
 
-| Fact | Payload field | Cited to |
-| --- | --- | --- |
-| Carrier name | `policy.carrier` | policy system record |
-| Audit completion date | `audit_workflow.completed_on` | audit workflow record |
-| Dispute date of a revised audit | `audit_workflow.dispute_date` | audit workflow record |
-| Worker location | `workers[].location_id` | the document that places the worker |
-| Hire and termination dates | `workers[].hire_date`, `termination_date` (already in the schema, not filled) | register or wage report |
-| Activity, role and basic class of a worker | `workers[].duties` | job description or job log |
-| Pay by check date | `workers[].pay_components[]` one row for each check, with the check date | register cell |
-| Hours by class from time records | `workers[].class_assignments[].hours` | time record cell |
-| Owner type of an officer | `officers[].owner_type` | registry or resolution |
-| A worker's split by state | `workers[].state_pay[]` | mileage or job record |
-| Work on piers or vessels | `workers[].federal_work` | job description |
-| Pay a register leaves out | `pay_components[].in_payroll_records` | the document that shows it |
-| Leased labor pay-to-bill ratio and coverage dates | `leased_labor[].labor_ratio`, `covered_through` | invoice and certificate |
-| A 1099 payee's class of work and dated payments | `payees_1099[].class_of_work`, `payments[]` | 1099 and ledger |
-| A vehicle under contract | `vehicles_under_contract[]` | contract summary |
-| Sales ledger lines | `gl.ledger[]` (item, amount) | ledger cell |
-| Class of work of a subcontractor | `gl.subcontract_cost[].class_of_work` | agreement or invoice |
-| Waiver of subrogation type and classes | `policy.endorsements[].waiver_type`, `classes` | endorsement text |
-| Additional insured count | `policy.endorsements[].count` | endorsement or certificate list |
-| Receipts by merchandise | `gl.receipts_by_merchandise[]` or `sources.sales` | sales report cell |
-| Acquisition date of an entity | `records.entities_in_records[].acquired_on` | agreement or registry |
-| Tolerance for the outcome | not a payload field. A carrier value in `carrier_rating_values` | reference pack |
+| Fact | Payload field | Cited to | Status |
+| --- | --- | --- | --- |
+| Carrier name | `policy.carrier` | policy system record | Done |
+| Audit completion date | `audit_workflow.completed_on` | audit workflow record | Done |
+| Dispute date of a revised audit | `audit_workflow.dispute_date` | audit workflow record | Done |
+| Worker location | `workers[].location_id`, for a policy with more than one location | the worker's department cell on the register | Done |
+| Activity, role, basic class, separate class, construction class | `workers[].duties[]` | position description paragraph, or job log cell, and the department cell | Done |
+| Pay split at a date | pay rows are cut at every date the payload names: an endorsement effective date, the weeks of a job log, the day after an officer's exclusion ends, the first day of each month a monthly report covers | register cells | Done. A quarterly summary register prints no check dates, so it cannot be cut |
+| Hours by class | `workers[].class_assignments[].hours`, one entry for each class and quarter | task time report cell | Done |
+| A worker's or payee's split by state | `workers[].class_assignments[]` with `state`, `hours` or `miles`, and `share` (to two decimals); `payees_1099[].state_split[]` | mileage, hours or delivery record cell | Done |
+| Hours at each kind of work location | `workers[].work_locations[]` | hours by location record cell | Done |
+| Pay a register leaves out | `pay_components[].in_payroll_records` | the document that shows it | Done |
+| Leased labor rates and invoice detail | `leased_labor[].pay_rate`, `bill_rate`; `invoices[].hours`, `bill_rate`, `wages` | agreement paragraph and statement cells | Done |
+| A vehicle under contract | `contract_vehicles[]` (vendor, state, class, price, fuel and maintenance, coverage shown) | contract summary cells | Done |
+| Sales ledger lines | `gl.sales_ledger[]` (item, amount, include, month) | sales journal cell | Done for W16. W7 cannot be done: its records give only quarterly totals |
+| Work a subcontractor did | `gl.subcontract_cost[].work_performed` | ledger memo cell | Done |
+| Waiver type, classes, additional insured count | `policy.endorsements[].waiver_type`, `classes`, `count` | policy system record | Done |
+| Receipts by merchandise | `operations.mercantile_receipts[]` | sales report cells | Done |
+| Acquisition date of an entity | `records.entities_in_records[].acquired_on` | purchase agreement paragraph | Done |
+| Hire and termination dates | none | | Not added. No rule reads them. An officer's term comes from `officers[].valid` |
+| Owner type of an officer | none | | Not added. It is derived from `officers[].entity_type` (llc, corporation, partnership, sole proprietorship) |
+| Class of work and dated payments of a 1099 payee | none | | Open |
+| Tolerance for the outcome | none | | Not a payload field. Every case uses the default of 500.00 in the reference table |
 
 ### E2. The engine
 

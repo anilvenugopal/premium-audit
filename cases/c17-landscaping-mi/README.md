@@ -141,7 +141,7 @@ Every stated value in the expected payload names where it was read. The provenan
 | --- | --- |
 | Exact location, printed text verified | 111 |
 | Derived, with formula and every input verified | 127 |
-| Carrier system record | 65 |
+| Carrier system record | 67 |
 | Date printed where its validity says, and matching | 70 |
 | Unverified | 0 |
 

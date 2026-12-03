@@ -641,6 +641,23 @@
           "to": "2025-12-31"
         }
       }
+    },
+    "carrier": {
+      "status": "stated",
+      "raw": "Pacific Crest Indemnity Company",
+      "value": "Pacific Crest Indemnity Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      }
     }
   },
   "billing": {
@@ -795,7 +812,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-02-17",
+      "value": "2026-02-17",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-02-17"
+      }
+    }
   },
   "records": {
     "received": [
@@ -1535,7 +1568,31 @@
             "as_of": "2026-02-02"
           }
         },
-        "date_basis": "received_date"
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-12-31",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "date_basis": "inferred"
       },
       {
         "document_id": "D012",
@@ -4094,6 +4151,710 @@
               }
             ]
           }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "374.40",
+            "value": 374.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                93.0,
+                377.0,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "374.40",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    93.0,
+                    377.0,
+                    103.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "576.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    93.0,
+                    572.0,
+                    103.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "374.40",
+                "page": 1,
+                "box": [
+                  352.8,
+                  93.0,
+                  377.0,
+                  103.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "201.60",
+            "value": 201.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                93.0,
+                512.0,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "201.60",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    93.0,
+                    512.0,
+                    103.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "576.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    93.0,
+                    572.0,
+                    103.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "201.60",
+                "page": 1,
+                "box": [
+                  487.8,
+                  93.0,
+                  512.0,
+                  103.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "310.70",
+            "value": 310.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                106.0,
+                377.0,
+                116.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "310.70",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    106.0,
+                    377.0,
+                    116.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    106.0,
+                    572.0,
+                    116.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "310.70",
+                "page": 1,
+                "box": [
+                  352.8,
+                  106.0,
+                  377.0,
+                  116.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "167.30",
+            "value": 167.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                106.0,
+                512.0,
+                116.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "167.30",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    106.0,
+                    512.0,
+                    116.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    106.0,
+                    572.0,
+                    116.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "167.30",
+                "page": 1,
+                "box": [
+                  487.8,
+                  106.0,
+                  512.0,
+                  116.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "392.60",
+            "value": 392.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                119.0,
+                377.0,
+                129.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "392.60",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    119.0,
+                    377.0,
+                    129.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "604.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    119.0,
+                    572.0,
+                    129.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "392.60",
+                "page": 1,
+                "box": [
+                  352.8,
+                  119.0,
+                  377.0,
+                  129.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "211.40",
+            "value": 211.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                119.0,
+                512.0,
+                129.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "211.40",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    119.0,
+                    512.0,
+                    129.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "604.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    119.0,
+                    572.0,
+                    129.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "211.40",
+                "page": 1,
+                "box": [
+                  487.8,
+                  119.0,
+                  512.0,
+                  129.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "312.00",
+            "value": 312.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                132.0,
+                377.0,
+                142.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "312.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    132.0,
+                    377.0,
+                    142.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "480.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    132.0,
+                    572.0,
+                    142.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "312.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  132.0,
+                  377.0,
+                  142.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "168.00",
+            "value": 168.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                132.0,
+                512.0,
+                142.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "168.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    132.0,
+                    512.0,
+                    142.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "480.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    132.0,
+                    572.0,
+                    142.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "168.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  132.0,
+                  512.0,
+                  142.0
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -5417,6 +6178,710 @@
                 "raw": "CREW",
                 "sheet": "Payroll Register",
                 "cell": "D7"
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "348.00",
+            "value": 348.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                145.0,
+                377.0,
+                155.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "348.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    145.0,
+                    377.0,
+                    155.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "580.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    145.0,
+                    572.0,
+                    155.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "348.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  145.0,
+                  377.0,
+                  155.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "232.00",
+            "value": 232.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                145.0,
+                512.0,
+                155.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "232.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    145.0,
+                    512.0,
+                    155.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "580.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    145.0,
+                    572.0,
+                    155.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "232.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  145.0,
+                  512.0,
+                  155.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "288.00",
+            "value": 288.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                158.0,
+                377.0,
+                168.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "288.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    158.0,
+                    377.0,
+                    168.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "480.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    158.0,
+                    572.0,
+                    168.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "288.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  158.0,
+                  377.0,
+                  168.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "192.00",
+            "value": 192.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                158.0,
+                512.0,
+                168.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "192.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    158.0,
+                    512.0,
+                    168.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "480.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    158.0,
+                    572.0,
+                    168.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "192.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  158.0,
+                  512.0,
+                  168.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "346.80",
+            "value": 346.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                171.0,
+                377.0,
+                181.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "346.80",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    171.0,
+                    377.0,
+                    181.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "578.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    171.0,
+                    572.0,
+                    181.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "346.80",
+                "page": 1,
+                "box": [
+                  352.8,
+                  171.0,
+                  377.0,
+                  181.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "231.20",
+            "value": 231.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                171.0,
+                512.0,
+                181.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "231.20",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    171.0,
+                    512.0,
+                    181.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "578.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    171.0,
+                    572.0,
+                    181.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "231.20",
+                "page": 1,
+                "box": [
+                  487.8,
+                  171.0,
+                  512.0,
+                  181.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "285.60",
+            "value": 285.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                184.0,
+                377.0,
+                194.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "285.60",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    184.0,
+                    377.0,
+                    194.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "476.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    184.0,
+                    572.0,
+                    194.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "285.60",
+                "page": 1,
+                "box": [
+                  352.8,
+                  184.0,
+                  377.0,
+                  194.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "190.40",
+            "value": 190.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                184.0,
+                512.0,
+                194.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "190.40",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    184.0,
+                    512.0,
+                    194.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "476.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    184.0,
+                    572.0,
+                    194.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "190.40",
+                "page": 1,
+                "box": [
+                  487.8,
+                  184.0,
+                  512.0,
+                  194.0
+                ]
               }
             ]
           }
@@ -6794,6 +8259,710 @@
               }
             ]
           }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "379.40",
+            "value": 379.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                197.0,
+                377.0,
+                207.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "379.40",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    197.0,
+                    377.0,
+                    207.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "542.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    197.0,
+                    572.0,
+                    207.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "379.40",
+                "page": 1,
+                "box": [
+                  352.8,
+                  197.0,
+                  377.0,
+                  207.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "162.60",
+            "value": 162.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                197.0,
+                512.0,
+                207.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "162.60",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    197.0,
+                    512.0,
+                    207.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "542.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    197.0,
+                    572.0,
+                    207.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "162.60",
+                "page": 1,
+                "box": [
+                  487.8,
+                  197.0,
+                  512.0,
+                  207.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "334.60",
+            "value": 334.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                210.0,
+                377.0,
+                220.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "334.60",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    210.0,
+                    377.0,
+                    220.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    210.0,
+                    572.0,
+                    220.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "334.60",
+                "page": 1,
+                "box": [
+                  352.8,
+                  210.0,
+                  377.0,
+                  220.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "143.40",
+            "value": 143.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                210.0,
+                512.0,
+                220.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "143.40",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    210.0,
+                    512.0,
+                    220.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    210.0,
+                    572.0,
+                    220.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "143.40",
+                "page": 1,
+                "box": [
+                  487.8,
+                  210.0,
+                  512.0,
+                  220.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "393.40",
+            "value": 393.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                223.0,
+                377.0,
+                233.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "393.40",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    223.0,
+                    377.0,
+                    233.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "562.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    223.0,
+                    572.0,
+                    233.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "393.40",
+                "page": 1,
+                "box": [
+                  352.8,
+                  223.0,
+                  377.0,
+                  233.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "168.60",
+            "value": 168.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                223.0,
+                512.0,
+                233.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "168.60",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    223.0,
+                    512.0,
+                    233.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "562.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    223.0,
+                    572.0,
+                    233.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "168.60",
+                "page": 1,
+                "box": [
+                  487.8,
+                  223.0,
+                  512.0,
+                  233.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "337.40",
+            "value": 337.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                236.0,
+                377.0,
+                246.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "337.40",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    236.0,
+                    377.0,
+                    246.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "482.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    236.0,
+                    572.0,
+                    246.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "337.40",
+                "page": 1,
+                "box": [
+                  352.8,
+                  236.0,
+                  377.0,
+                  246.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "144.60",
+            "value": 144.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                236.0,
+                512.0,
+                246.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "144.60",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    236.0,
+                    512.0,
+                    246.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "482.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    236.0,
+                    572.0,
+                    246.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "144.60",
+                "page": 1,
+                "box": [
+                  487.8,
+                  236.0,
+                  512.0,
+                  246.0
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -8117,6 +10286,710 @@
                 "raw": "CREW",
                 "sheet": "Payroll Register",
                 "cell": "D9"
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "375.70",
+            "value": 375.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                249.0,
+                377.0,
+                259.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "375.70",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    249.0,
+                    377.0,
+                    259.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "578.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    249.0,
+                    572.0,
+                    259.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "375.70",
+                "page": 1,
+                "box": [
+                  352.8,
+                  249.0,
+                  377.0,
+                  259.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "202.30",
+            "value": 202.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                249.0,
+                512.0,
+                259.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "202.30",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    249.0,
+                    512.0,
+                    259.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "578.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    249.0,
+                    572.0,
+                    259.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "202.30",
+                "page": 1,
+                "box": [
+                  487.8,
+                  249.0,
+                  512.0,
+                  259.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "318.50",
+            "value": 318.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                262.0,
+                377.0,
+                272.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "318.50",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    262.0,
+                    377.0,
+                    272.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "490.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    262.0,
+                    572.0,
+                    272.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "318.50",
+                "page": 1,
+                "box": [
+                  352.8,
+                  262.0,
+                  377.0,
+                  272.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "171.50",
+            "value": 171.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                262.0,
+                512.0,
+                272.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "171.50",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    262.0,
+                    512.0,
+                    272.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "490.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    262.0,
+                    572.0,
+                    272.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "171.50",
+                "page": 1,
+                "box": [
+                  487.8,
+                  262.0,
+                  512.0,
+                  272.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "374.40",
+            "value": 374.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                275.0,
+                377.0,
+                285.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "374.40",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    275.0,
+                    377.0,
+                    285.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "576.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    275.0,
+                    572.0,
+                    285.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "374.40",
+                "page": 1,
+                "box": [
+                  352.8,
+                  275.0,
+                  377.0,
+                  285.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "201.60",
+            "value": 201.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                275.0,
+                512.0,
+                285.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "201.60",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    275.0,
+                    512.0,
+                    285.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "576.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    275.0,
+                    572.0,
+                    285.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "201.60",
+                "page": 1,
+                "box": [
+                  487.8,
+                  275.0,
+                  512.0,
+                  285.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "299.00",
+            "value": 299.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                288.0,
+                377.0,
+                298.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "299.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    288.0,
+                    377.0,
+                    298.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "460.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    288.0,
+                    572.0,
+                    298.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "299.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  288.0,
+                  377.0,
+                  298.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "161.00",
+            "value": 161.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                288.0,
+                512.0,
+                298.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "161.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    288.0,
+                    512.0,
+                    298.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "460.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    288.0,
+                    572.0,
+                    298.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "161.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  288.0,
+                  512.0,
+                  298.0
+                ]
               }
             ]
           }
@@ -9491,6 +12364,710 @@
                 "raw": "CREW",
                 "sheet": "Payroll Register",
                 "cell": "D10"
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "406.00",
+            "value": 406.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                301.0,
+                377.0,
+                311.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "406.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    301.0,
+                    377.0,
+                    311.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "580.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    301.0,
+                    572.0,
+                    311.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "406.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  301.0,
+                  377.0,
+                  311.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "174.00",
+            "value": 174.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                301.0,
+                512.0,
+                311.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "174.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    301.0,
+                    512.0,
+                    311.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "580.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    301.0,
+                    572.0,
+                    311.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "174.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  301.0,
+                  512.0,
+                  311.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "337.40",
+            "value": 337.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                314.0,
+                377.0,
+                324.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "337.40",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    314.0,
+                    377.0,
+                    324.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "482.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    314.0,
+                    572.0,
+                    324.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "337.40",
+                "page": 1,
+                "box": [
+                  352.8,
+                  314.0,
+                  377.0,
+                  324.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "144.60",
+            "value": 144.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                314.0,
+                512.0,
+                324.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "144.60",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    314.0,
+                    512.0,
+                    324.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "482.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    314.0,
+                    572.0,
+                    324.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "144.60",
+                "page": 1,
+                "box": [
+                  487.8,
+                  314.0,
+                  512.0,
+                  324.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "417.20",
+            "value": 417.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                327.0,
+                377.0,
+                337.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "417.20",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    327.0,
+                    377.0,
+                    337.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "596.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    327.0,
+                    572.0,
+                    337.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "417.20",
+                "page": 1,
+                "box": [
+                  352.8,
+                  327.0,
+                  377.0,
+                  337.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "178.80",
+            "value": 178.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                327.0,
+                512.0,
+                337.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "178.80",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    327.0,
+                    512.0,
+                    337.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "596.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    327.0,
+                    572.0,
+                    337.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "178.80",
+                "page": 1,
+                "box": [
+                  487.8,
+                  327.0,
+                  512.0,
+                  337.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "326.20",
+            "value": 326.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                340.0,
+                377.0,
+                350.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "326.20",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    340.0,
+                    377.0,
+                    350.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "466.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    340.0,
+                    572.0,
+                    350.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "326.20",
+                "page": 1,
+                "box": [
+                  352.8,
+                  340.0,
+                  377.0,
+                  350.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "139.80",
+            "value": 139.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                340.0,
+                512.0,
+                350.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "139.80",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    340.0,
+                    512.0,
+                    350.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "466.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    340.0,
+                    572.0,
+                    350.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "139.80",
+                "page": 1,
+                "box": [
+                  487.8,
+                  340.0,
+                  512.0,
+                  350.0
+                ]
               }
             ]
           }
@@ -10892,6 +14469,710 @@
               }
             ]
           }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "429.00",
+            "value": 429.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                353.0,
+                377.0,
+                363.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.75,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "429.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    353.0,
+                    377.0,
+                    363.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "572.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    353.0,
+                    572.0,
+                    363.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "429.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  353.0,
+                  377.0,
+                  363.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "143.00",
+            "value": 143.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                353.0,
+                512.0,
+                363.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.25,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "143.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    353.0,
+                    512.0,
+                    363.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "572.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    353.0,
+                    572.0,
+                    363.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "143.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  353.0,
+                  512.0,
+                  363.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "373.50",
+            "value": 373.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                366.0,
+                377.0,
+                376.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.75,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "373.50",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    366.0,
+                    377.0,
+                    376.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "498.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    366.0,
+                    572.0,
+                    376.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "373.50",
+                "page": 1,
+                "box": [
+                  352.8,
+                  366.0,
+                  377.0,
+                  376.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "124.50",
+            "value": 124.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                366.0,
+                512.0,
+                376.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.25,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "124.50",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    366.0,
+                    512.0,
+                    376.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "498.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    366.0,
+                    572.0,
+                    376.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "124.50",
+                "page": 1,
+                "box": [
+                  487.8,
+                  366.0,
+                  512.0,
+                  376.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "429.00",
+            "value": 429.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                379.0,
+                377.0,
+                389.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.75,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "429.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    379.0,
+                    377.0,
+                    389.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "572.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    379.0,
+                    572.0,
+                    389.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "429.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  379.0,
+                  377.0,
+                  389.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "143.00",
+            "value": 143.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                379.0,
+                512.0,
+                389.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.25,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "143.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    379.0,
+                    512.0,
+                    389.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "572.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    379.0,
+                    572.0,
+                    389.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "143.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  379.0,
+                  512.0,
+                  389.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "357.00",
+            "value": 357.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                392.0,
+                377.0,
+                402.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.75,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "357.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    392.0,
+                    377.0,
+                    402.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "476.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    392.0,
+                    572.0,
+                    402.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "357.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  392.0,
+                  377.0,
+                  402.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "119.00",
+            "value": 119.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                487.8,
+                392.0,
+                512.0,
+                402.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.25,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "119.00",
+                  "page": 1,
+                  "box": [
+                    487.8,
+                    392.0,
+                    512.0,
+                    402.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "476.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    392.0,
+                    572.0,
+                    402.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "119.00",
+                "page": 1,
+                "box": [
+                  487.8,
+                  392.0,
+                  512.0,
+                  402.0
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -12266,6 +16547,710 @@
               }
             ]
           }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "548.00",
+            "value": 548.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                405.0,
+                377.0,
+                415.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "548.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    405.0,
+                    377.0,
+                    415.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "548.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    405.0,
+                    572.0,
+                    415.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "548.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  405.0,
+                  377.0,
+                  415.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                405.0,
+                512.0,
+                415.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    405.0,
+                    512.0,
+                    415.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "548.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    405.0,
+                    572.0,
+                    415.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  405.0,
+                  512.0,
+                  415.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "478.00",
+            "value": 478.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                418.0,
+                377.0,
+                428.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    418.0,
+                    377.0,
+                    428.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    418.0,
+                    572.0,
+                    428.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "478.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  418.0,
+                  377.0,
+                  428.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                418.0,
+                512.0,
+                428.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    418.0,
+                    512.0,
+                    428.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "478.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    418.0,
+                    572.0,
+                    428.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  418.0,
+                  512.0,
+                  428.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "568.00",
+            "value": 568.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                431.0,
+                377.0,
+                441.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "568.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    431.0,
+                    377.0,
+                    441.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "568.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    431.0,
+                    572.0,
+                    441.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "568.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  431.0,
+                  377.0,
+                  441.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                431.0,
+                512.0,
+                441.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    431.0,
+                    512.0,
+                    441.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "568.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    431.0,
+                    572.0,
+                    441.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  431.0,
+                  512.0,
+                  441.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "492.00",
+            "value": 492.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                444.0,
+                377.0,
+                454.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "492.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    444.0,
+                    377.0,
+                    454.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "492.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    444.0,
+                    572.0,
+                    454.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "492.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  444.0,
+                  377.0,
+                  454.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                444.0,
+                512.0,
+                454.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    444.0,
+                    512.0,
+                    454.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "492.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    444.0,
+                    572.0,
+                    454.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  444.0,
+                  512.0,
+                  454.0
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -13589,6 +18574,710 @@
                 "raw": "CREW",
                 "sheet": "Payroll Register",
                 "cell": "D13"
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "564.00",
+            "value": 564.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                457.0,
+                377.0,
+                467.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "564.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    457.0,
+                    377.0,
+                    467.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "564.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    457.0,
+                    572.0,
+                    467.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "564.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  457.0,
+                  377.0,
+                  467.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-01-01",
+          "period_end": "2025-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                457.0,
+                512.0,
+                467.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    457.0,
+                    512.0,
+                    467.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "564.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    457.0,
+                    572.0,
+                    467.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  457.0,
+                  512.0,
+                  467.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "494.00",
+            "value": 494.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                470.0,
+                377.0,
+                480.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "494.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    470.0,
+                    377.0,
+                    480.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "494.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    470.0,
+                    572.0,
+                    480.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "494.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  470.0,
+                  377.0,
+                  480.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-04-01",
+          "period_end": "2025-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                470.0,
+                512.0,
+                480.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    470.0,
+                    512.0,
+                    480.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "494.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    470.0,
+                    572.0,
+                    480.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  470.0,
+                  512.0,
+                  480.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "570.00",
+            "value": 570.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                483.0,
+                377.0,
+                493.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "570.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    483.0,
+                    377.0,
+                    493.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "570.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    483.0,
+                    572.0,
+                    493.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "570.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  483.0,
+                  377.0,
+                  493.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                483.0,
+                512.0,
+                493.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    483.0,
+                    512.0,
+                    493.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "570.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    483.0,
+                    572.0,
+                    493.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  483.0,
+                  512.0,
+                  493.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OR",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "496.00",
+            "value": 496.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                352.8,
+                496.0,
+                377.0,
+                506.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 1.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "496.00",
+                  "page": 1,
+                  "box": [
+                    352.8,
+                    496.0,
+                    377.0,
+                    506.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "496.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    496.0,
+                    572.0,
+                    506.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "496.00",
+                "page": 1,
+                "box": [
+                  352.8,
+                  496.0,
+                  377.0,
+                  506.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "WA",
+          "class_code": "5403",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D011",
+              "page": 1,
+              "box": [
+                496.7,
+                496.0,
+                512.0,
+                506.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "share": {
+            "status": "stated",
+            "raw": null,
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The hours in the state over the total hours the record prints, to two decimals",
+              "parts": [
+                {
+                  "document_id": "D011",
+                  "raw": "0.00",
+                  "page": 1,
+                  "box": [
+                    496.7,
+                    496.0,
+                    512.0,
+                    506.0
+                  ]
+                },
+                {
+                  "document_id": "D011",
+                  "raw": "496.00",
+                  "page": 1,
+                  "box": [
+                    547.8,
+                    496.0,
+                    572.0,
+                    506.0
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-01",
+              "to": "2025-12-31",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D011",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  496.7,
+                  496.0,
+                  512.0,
+                  506.0
+                ]
               }
             ]
           }

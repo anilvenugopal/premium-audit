@@ -585,7 +585,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Prairie Shield Casualty Company",
+      "value": "Prairie Shield Casualty Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -773,7 +790,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-03-27",
+      "value": "2026-03-27",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-03-27"
+      }
+    }
   },
   "records": {
     "received": [
@@ -28231,6 +28264,116 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the plant. Does no machining of parts for sale.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D019",
+                  "raw": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    536.9,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "plant. Does no machining of parts for sale.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    134,
+                    270.1,
+                    146
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "own_maintenance",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the description names",
+              "parts": [
+                {
+                  "document_id": "D019",
+                  "raw": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    536.9,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "PLANT",
+                  "sheet": "Payroll Register",
+                  "cell": "D25"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "3632",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D019",
+                  "raw": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    536.9,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "PLANT",
+                  "sheet": "Payroll Register",
+                  "cell": "D25"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
       ]
     },
     {
@@ -28616,6 +28759,116 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the plant. Does no machining of parts for sale.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D019",
+                  "raw": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    536.9,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "plant. Does no machining of parts for sale.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    134,
+                    270.1,
+                    146
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "own_maintenance",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the description names",
+              "parts": [
+                {
+                  "document_id": "D019",
+                  "raw": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    536.9,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "PLANT",
+                  "sheet": "Payroll Register",
+                  "cell": "D26"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "3632",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D019",
+                  "raw": "Maintains the plant's own CNC machines, compressors and building systems. Works inside the",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    536.9,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "PLANT",
+                  "sheet": "Payroll Register",
+                  "cell": "D26"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
       ]
     },
     {
@@ -28999,6 +29252,82 @@
                 "cell": "D27"
               }
             ]
+          }
+        }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "Prepares part prints and drawings for the shop in the drafting room. Does not work on the shop floor.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Prepares part prints and drawings for the shop in the drafting room. Does not work on the shop",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    541.6,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D020",
+                  "raw": "floor.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    134,
+                    80.9,
+                    146
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "role": {
+            "status": "stated",
+            "raw": null,
+            "value": "draftsman",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The position the description is for",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Prepares part prints and drawings for the shop in the drafting room. Does not work on the shop",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    541.6,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "ENGINEERING",
+                  "sheet": "Payroll Register",
+                  "cell": "D27"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
           }
         }
       ]
@@ -29448,6 +29777,74 @@
                 ]
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "1,004.68",
+            "value": 1004.68,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                330.1,
+                92.0,
+                362.0,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-02-01",
+              "to": "2025-02-28",
+              "source": {
+                "document_id": "D012",
+                "raw": "02/01/2025 - 02/28/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  92.0,
+                  209.7,
+                  103.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                92.0,
+                422.0,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-02-01",
+              "to": "2025-02-28",
+              "source": {
+                "document_id": "D012",
+                "raw": "02/01/2025 - 02/28/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  92.0,
+                  209.7,
+                  103.0
+                ]
+              }
+            }
           }
         },
         {
@@ -29633,6 +30030,74 @@
                   43,
                   576.0,
                   54
+                ]
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "1,033.62",
+            "value": 1033.62,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                330.1,
+                108.0,
+                362.0,
+                119.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-03-01",
+              "to": "2025-03-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "03/01/2025 - 03/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  108.0,
+                  209.7,
+                  119.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                108.0,
+                422.0,
+                119.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-03-01",
+              "to": "2025-03-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "03/01/2025 - 03/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  108.0,
+                  209.7,
+                  119.0
                 ]
               }
             }
@@ -29824,6 +30289,74 @@
                 ]
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "938.53",
+            "value": 938.53,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                336.9,
+                124.0,
+                362.0,
+                135.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2025-04-30",
+              "source": {
+                "document_id": "D012",
+                "raw": "04/01/2025 - 04/30/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  124.0,
+                  209.7,
+                  135.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                124.0,
+                422.0,
+                135.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-04-01",
+              "to": "2025-04-30",
+              "source": {
+                "document_id": "D012",
+                "raw": "04/01/2025 - 04/30/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  124.0,
+                  209.7,
+                  135.0
+                ]
+              }
+            }
           }
         },
         {
@@ -30009,6 +30542,74 @@
                   43,
                   576.0,
                   54
+                ]
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "912.98",
+            "value": 912.98,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                336.9,
+                140.0,
+                362.0,
+                151.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-05-01",
+              "to": "2025-05-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "05/01/2025 - 05/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  140.0,
+                  209.7,
+                  151.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                140.0,
+                422.0,
+                151.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-05-01",
+              "to": "2025-05-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "05/01/2025 - 05/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  140.0,
+                  209.7,
+                  151.0
                 ]
               }
             }
@@ -30200,6 +30801,74 @@
                 ]
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "967.74",
+            "value": 967.74,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                336.9,
+                156.0,
+                362.0,
+                167.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-01",
+              "to": "2025-06-30",
+              "source": {
+                "document_id": "D012",
+                "raw": "06/01/2025 - 06/30/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  156.0,
+                  209.7,
+                  167.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                156.0,
+                422.0,
+                167.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-06-01",
+              "to": "2025-06-30",
+              "source": {
+                "document_id": "D012",
+                "raw": "06/01/2025 - 06/30/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  156.0,
+                  209.7,
+                  167.0
+                ]
+              }
+            }
           }
         },
         {
@@ -30385,6 +31054,74 @@
                   43,
                   576.0,
                   54
+                ]
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "925.64",
+            "value": 925.64,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                336.9,
+                172.0,
+                362.0,
+                183.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-01",
+              "to": "2025-07-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "07/01/2025 - 07/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  172.0,
+                  209.7,
+                  183.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                172.0,
+                422.0,
+                183.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-07-01",
+              "to": "2025-07-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "07/01/2025 - 07/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  172.0,
+                  209.7,
+                  183.0
                 ]
               }
             }
@@ -30576,6 +31313,74 @@
                 ]
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "968.13",
+            "value": 968.13,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                336.9,
+                188.0,
+                362.0,
+                199.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-01",
+              "to": "2025-08-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "08/01/2025 - 08/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  188.0,
+                  209.7,
+                  199.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                188.0,
+                422.0,
+                199.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-01",
+              "to": "2025-08-31",
+              "source": {
+                "document_id": "D012",
+                "raw": "08/01/2025 - 08/31/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  188.0,
+                  209.7,
+                  199.0
+                ]
+              }
+            }
           }
         },
         {
@@ -30764,9 +31569,131 @@
                 ]
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "1,013.70",
+            "value": 1013.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                330.1,
+                204.0,
+                362.0,
+                215.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-09-01",
+              "to": "2025-09-30",
+              "source": {
+                "document_id": "D012",
+                "raw": "09/01/2025 - 09/30/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  204.0,
+                  209.7,
+                  215.0
+                ]
+              }
+            }
+          },
+          "bill_rate": {
+            "status": "stated",
+            "raw": "27.55",
+            "value": 27.55,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                204.0,
+                422.0,
+                215.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-09-01",
+              "to": "2025-09-30",
+              "source": {
+                "document_id": "D012",
+                "raw": "09/01/2025 - 09/30/2025",
+                "page": 1,
+                "box": [
+                  116,
+                  204.0,
+                  209.7,
+                  215.0
+                ]
+              }
+            }
           }
         }
-      ]
+      ],
+      "pay_rate": {
+        "status": "stated",
+        "raw": null,
+        "value": 19.0,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The hourly amount the agreement states",
+          "parts": [
+            {
+              "document_id": "D011",
+              "raw": "Lakefront pays assigned machinists $19.00 per hour.",
+              "page": 1,
+              "box": [
+                54,
+                191,
+                267.1,
+                203
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "bill_rate": {
+        "status": "stated",
+        "raw": null,
+        "value": 27.55,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The hourly amount the agreement states",
+          "parts": [
+            {
+              "document_id": "D011",
+              "raw": "Client pays Lakefront $27.55 per hour worked, invoiced monthly.",
+              "page": 1,
+              "box": [
+                54,
+                210,
+                317.8,
+                222
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      }
     }
   ],
   "jobsites": [],

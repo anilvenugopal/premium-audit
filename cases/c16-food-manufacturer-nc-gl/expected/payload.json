@@ -438,7 +438,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Allegheny Atlantic Insurance Company",
+      "value": "Allegheny Atlantic Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-04-01",
+        "to": "2026-03-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -573,7 +590,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-05-06",
+      "value": "2026-05-06",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-05-06"
+      }
+    }
   },
   "records": {
     "received": [
@@ -1888,7 +1921,4221 @@
         "exclusions_applied": []
       }
     ],
-    "subcontract_cost": []
+    "subcontract_cost": [],
+    "sales_ledger": [
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "345,045.05",
+                "page": 1,
+                "box": [
+                  131.5,
+                  83.0,
+                  168.0,
+                  93.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "36,265.60",
+                "page": 1,
+                "box": [
+                  213.6,
+                  83.0,
+                  246.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 381310.65,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "345,045.05",
+                "page": 1,
+                "box": [
+                  131.5,
+                  83.0,
+                  168.0,
+                  93.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "36,265.60",
+                "page": 1,
+                "box": [
+                  213.6,
+                  83.0,
+                  246.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "345,045.05",
+                "page": 1,
+                "box": [
+                  131.5,
+                  83.0,
+                  168.0,
+                  93.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "36,265.60",
+                "page": 1,
+                "box": [
+                  213.6,
+                  83.0,
+                  246.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-04"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,629.26",
+                "page": 1,
+                "box": [
+                  281.7,
+                  83.0,
+                  310.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,629.26",
+          "value": 2629.26,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              83.0,
+              310.0,
+              93.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,629.26",
+                "page": 1,
+                "box": [
+                  281.7,
+                  83.0,
+                  310.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-04"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "58,970.98",
+                "page": 1,
+                "box": [
+                  355.6,
+                  83.0,
+                  388.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "58,970.98",
+          "value": 58970.98,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              83.0,
+              388.0,
+              93.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "58,970.98",
+                "page": 1,
+                "box": [
+                  355.6,
+                  83.0,
+                  388.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-04"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,070.27",
+                "page": 1,
+                "box": [
+                  419.7,
+                  83.0,
+                  448.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,070.27",
+          "value": 2070.27,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              83.0,
+              448.0,
+              93.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,070.27",
+                "page": 1,
+                "box": [
+                  419.7,
+                  83.0,
+                  448.0,
+                  93.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-04"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "367,645.43",
+                "page": 1,
+                "box": [
+                  131.5,
+                  96.0,
+                  168.0,
+                  106.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "38,446.21",
+                "page": 1,
+                "box": [
+                  213.6,
+                  96.0,
+                  246.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 406091.64,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "367,645.43",
+                "page": 1,
+                "box": [
+                  131.5,
+                  96.0,
+                  168.0,
+                  106.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "38,446.21",
+                "page": 1,
+                "box": [
+                  213.6,
+                  96.0,
+                  246.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "367,645.43",
+                "page": 1,
+                "box": [
+                  131.5,
+                  96.0,
+                  168.0,
+                  106.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "38,446.21",
+                "page": 1,
+                "box": [
+                  213.6,
+                  96.0,
+                  246.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-05"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,787.35",
+                "page": 1,
+                "box": [
+                  281.7,
+                  96.0,
+                  310.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,787.35",
+          "value": 2787.35,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              96.0,
+              310.0,
+              106.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,787.35",
+                "page": 1,
+                "box": [
+                  281.7,
+                  96.0,
+                  310.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-05"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "61,995.12",
+                "page": 1,
+                "box": [
+                  355.6,
+                  96.0,
+                  388.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "61,995.12",
+          "value": 61995.12,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              96.0,
+              388.0,
+              106.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "61,995.12",
+                "page": 1,
+                "box": [
+                  355.6,
+                  96.0,
+                  388.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-05"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,205.87",
+                "page": 1,
+                "box": [
+                  419.7,
+                  96.0,
+                  448.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,205.87",
+          "value": 2205.87,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              96.0,
+              448.0,
+              106.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,205.87",
+                "page": 1,
+                "box": [
+                  419.7,
+                  96.0,
+                  448.0,
+                  106.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-05"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "384,811.84",
+                "page": 1,
+                "box": [
+                  131.5,
+                  109.0,
+                  168.0,
+                  119.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "45,564.31",
+                "page": 1,
+                "box": [
+                  213.6,
+                  109.0,
+                  246.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 430376.15,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "384,811.84",
+                "page": 1,
+                "box": [
+                  131.5,
+                  109.0,
+                  168.0,
+                  119.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "45,564.31",
+                "page": 1,
+                "box": [
+                  213.6,
+                  109.0,
+                  246.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "384,811.84",
+                "page": 1,
+                "box": [
+                  131.5,
+                  109.0,
+                  168.0,
+                  119.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "45,564.31",
+                "page": 1,
+                "box": [
+                  213.6,
+                  109.0,
+                  246.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-06"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "3,303.41",
+                "page": 1,
+                "box": [
+                  281.7,
+                  109.0,
+                  310.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "3,303.41",
+          "value": 3303.41,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              109.0,
+              310.0,
+              119.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "3,303.41",
+                "page": 1,
+                "box": [
+                  281.7,
+                  109.0,
+                  310.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-06"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "62,628.34",
+                "page": 1,
+                "box": [
+                  355.6,
+                  109.0,
+                  388.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "62,628.34",
+          "value": 62628.34,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              109.0,
+              388.0,
+              119.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "62,628.34",
+                "page": 1,
+                "box": [
+                  355.6,
+                  109.0,
+                  388.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-06"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,308.87",
+                "page": 1,
+                "box": [
+                  419.7,
+                  109.0,
+                  448.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,308.87",
+          "value": 2308.87,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              109.0,
+              448.0,
+              119.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,308.87",
+                "page": 1,
+                "box": [
+                  419.7,
+                  109.0,
+                  448.0,
+                  119.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-06"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "348,135.93",
+                "page": 1,
+                "box": [
+                  131.5,
+                  122.0,
+                  168.0,
+                  132.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "40,776.34",
+                "page": 1,
+                "box": [
+                  213.6,
+                  122.0,
+                  246.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 388912.27,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "348,135.93",
+                "page": 1,
+                "box": [
+                  131.5,
+                  122.0,
+                  168.0,
+                  132.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "40,776.34",
+                "page": 1,
+                "box": [
+                  213.6,
+                  122.0,
+                  246.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "348,135.93",
+                "page": 1,
+                "box": [
+                  131.5,
+                  122.0,
+                  168.0,
+                  132.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "40,776.34",
+                "page": 1,
+                "box": [
+                  213.6,
+                  122.0,
+                  246.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-07"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,956.28",
+                "page": 1,
+                "box": [
+                  281.7,
+                  122.0,
+                  310.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,956.28",
+          "value": 2956.28,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              122.0,
+              310.0,
+              132.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,956.28",
+                "page": 1,
+                "box": [
+                  281.7,
+                  122.0,
+                  310.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-07"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "57,607.05",
+                "page": 1,
+                "box": [
+                  355.6,
+                  122.0,
+                  388.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "57,607.05",
+          "value": 57607.05,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              122.0,
+              388.0,
+              132.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "57,607.05",
+                "page": 1,
+                "box": [
+                  355.6,
+                  122.0,
+                  388.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-07"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,088.82",
+                "page": 1,
+                "box": [
+                  419.7,
+                  122.0,
+                  448.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,088.82",
+          "value": 2088.82,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              122.0,
+              448.0,
+              132.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,088.82",
+                "page": 1,
+                "box": [
+                  419.7,
+                  122.0,
+                  448.0,
+                  132.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-07"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "363,298.22",
+                "page": 1,
+                "box": [
+                  131.5,
+                  135.0,
+                  168.0,
+                  145.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "41,728.89",
+                "page": 1,
+                "box": [
+                  213.6,
+                  135.0,
+                  246.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 405027.11,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "363,298.22",
+                "page": 1,
+                "box": [
+                  131.5,
+                  135.0,
+                  168.0,
+                  145.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "41,728.89",
+                "page": 1,
+                "box": [
+                  213.6,
+                  135.0,
+                  246.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "363,298.22",
+                "page": 1,
+                "box": [
+                  131.5,
+                  135.0,
+                  168.0,
+                  145.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "41,728.89",
+                "page": 1,
+                "box": [
+                  213.6,
+                  135.0,
+                  246.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-08"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "3,025.34",
+                "page": 1,
+                "box": [
+                  281.7,
+                  135.0,
+                  310.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "3,025.34",
+          "value": 3025.34,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              135.0,
+              310.0,
+              145.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "3,025.34",
+                "page": 1,
+                "box": [
+                  281.7,
+                  135.0,
+                  310.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-08"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "61,081.93",
+                "page": 1,
+                "box": [
+                  355.6,
+                  135.0,
+                  388.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "61,081.93",
+          "value": 61081.93,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              135.0,
+              388.0,
+              145.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "61,081.93",
+                "page": 1,
+                "box": [
+                  355.6,
+                  135.0,
+                  388.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-08"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,179.79",
+                "page": 1,
+                "box": [
+                  419.7,
+                  135.0,
+                  448.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,179.79",
+          "value": 2179.79,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              135.0,
+              448.0,
+              145.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,179.79",
+                "page": 1,
+                "box": [
+                  419.7,
+                  135.0,
+                  448.0,
+                  145.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-08"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "340,425.70",
+                "page": 1,
+                "box": [
+                  131.5,
+                  148.0,
+                  168.0,
+                  158.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "32,174.17",
+                "page": 1,
+                "box": [
+                  213.6,
+                  148.0,
+                  246.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 372599.87,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "340,425.70",
+                "page": 1,
+                "box": [
+                  131.5,
+                  148.0,
+                  168.0,
+                  158.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "32,174.17",
+                "page": 1,
+                "box": [
+                  213.6,
+                  148.0,
+                  246.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "340,425.70",
+                "page": 1,
+                "box": [
+                  131.5,
+                  148.0,
+                  168.0,
+                  158.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "32,174.17",
+                "page": 1,
+                "box": [
+                  213.6,
+                  148.0,
+                  246.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-09"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,332.63",
+                "page": 1,
+                "box": [
+                  281.7,
+                  148.0,
+                  310.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,332.63",
+          "value": 2332.63,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              148.0,
+              310.0,
+              158.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,332.63",
+                "page": 1,
+                "box": [
+                  281.7,
+                  148.0,
+                  310.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-09"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "57,553.73",
+                "page": 1,
+                "box": [
+                  355.6,
+                  148.0,
+                  388.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "57,553.73",
+          "value": 57553.73,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              148.0,
+              388.0,
+              158.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "57,553.73",
+                "page": 1,
+                "box": [
+                  355.6,
+                  148.0,
+                  388.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-09"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,042.55",
+                "page": 1,
+                "box": [
+                  419.7,
+                  148.0,
+                  448.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,042.55",
+          "value": 2042.55,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              148.0,
+              448.0,
+              158.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,042.55",
+                "page": 1,
+                "box": [
+                  419.7,
+                  148.0,
+                  448.0,
+                  158.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-09"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "362,668.38",
+                "page": 1,
+                "box": [
+                  131.5,
+                  161.0,
+                  168.0,
+                  171.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "28,597.76",
+                "page": 1,
+                "box": [
+                  213.6,
+                  161.0,
+                  246.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 391266.14,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "362,668.38",
+                "page": 1,
+                "box": [
+                  131.5,
+                  161.0,
+                  168.0,
+                  171.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "28,597.76",
+                "page": 1,
+                "box": [
+                  213.6,
+                  161.0,
+                  246.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "362,668.38",
+                "page": 1,
+                "box": [
+                  131.5,
+                  161.0,
+                  168.0,
+                  171.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "28,597.76",
+                "page": 1,
+                "box": [
+                  213.6,
+                  161.0,
+                  246.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-10"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,073.34",
+                "page": 1,
+                "box": [
+                  281.7,
+                  161.0,
+                  310.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,073.34",
+          "value": 2073.34,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              161.0,
+              310.0,
+              171.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,073.34",
+                "page": 1,
+                "box": [
+                  281.7,
+                  161.0,
+                  310.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-10"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "52,736.93",
+                "page": 1,
+                "box": [
+                  355.6,
+                  161.0,
+                  388.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "52,736.93",
+          "value": 52736.93,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              161.0,
+              388.0,
+              171.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "52,736.93",
+                "page": 1,
+                "box": [
+                  355.6,
+                  161.0,
+                  388.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-10"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,176.01",
+                "page": 1,
+                "box": [
+                  419.7,
+                  161.0,
+                  448.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,176.01",
+          "value": 2176.01,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              161.0,
+              448.0,
+              171.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,176.01",
+                "page": 1,
+                "box": [
+                  419.7,
+                  161.0,
+                  448.0,
+                  171.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-10"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "335,060.65",
+                "page": 1,
+                "box": [
+                  131.5,
+                  174.0,
+                  168.0,
+                  184.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "34,807.29",
+                "page": 1,
+                "box": [
+                  213.6,
+                  174.0,
+                  246.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 369867.94,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "335,060.65",
+                "page": 1,
+                "box": [
+                  131.5,
+                  174.0,
+                  168.0,
+                  184.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "34,807.29",
+                "page": 1,
+                "box": [
+                  213.6,
+                  174.0,
+                  246.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "335,060.65",
+                "page": 1,
+                "box": [
+                  131.5,
+                  174.0,
+                  168.0,
+                  184.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "34,807.29",
+                "page": 1,
+                "box": [
+                  213.6,
+                  174.0,
+                  246.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-11"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,523.53",
+                "page": 1,
+                "box": [
+                  281.7,
+                  174.0,
+                  310.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,523.53",
+          "value": 2523.53,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              174.0,
+              310.0,
+              184.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,523.53",
+                "page": 1,
+                "box": [
+                  281.7,
+                  174.0,
+                  310.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-11"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "52,111.05",
+                "page": 1,
+                "box": [
+                  355.6,
+                  174.0,
+                  388.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "52,111.05",
+          "value": 52111.05,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              174.0,
+              388.0,
+              184.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "52,111.05",
+                "page": 1,
+                "box": [
+                  355.6,
+                  174.0,
+                  388.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-11"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,010.36",
+                "page": 1,
+                "box": [
+                  419.7,
+                  174.0,
+                  448.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,010.36",
+          "value": 2010.36,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              174.0,
+              448.0,
+              184.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,010.36",
+                "page": 1,
+                "box": [
+                  419.7,
+                  174.0,
+                  448.0,
+                  184.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-11"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "371,049.78",
+                "page": 1,
+                "box": [
+                  131.5,
+                  187.0,
+                  168.0,
+                  197.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "33,958.12",
+                "page": 1,
+                "box": [
+                  213.6,
+                  187.0,
+                  246.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 405007.9,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "371,049.78",
+                "page": 1,
+                "box": [
+                  131.5,
+                  187.0,
+                  168.0,
+                  197.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "33,958.12",
+                "page": 1,
+                "box": [
+                  213.6,
+                  187.0,
+                  246.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "371,049.78",
+                "page": 1,
+                "box": [
+                  131.5,
+                  187.0,
+                  168.0,
+                  197.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "33,958.12",
+                "page": 1,
+                "box": [
+                  213.6,
+                  187.0,
+                  246.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-12"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,461.96",
+                "page": 1,
+                "box": [
+                  281.7,
+                  187.0,
+                  310.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,461.96",
+          "value": 2461.96,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              187.0,
+              310.0,
+              197.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,461.96",
+                "page": 1,
+                "box": [
+                  281.7,
+                  187.0,
+                  310.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-12"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "53,512.98",
+                "page": 1,
+                "box": [
+                  355.6,
+                  187.0,
+                  388.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "53,512.98",
+          "value": 53512.98,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              187.0,
+              388.0,
+              197.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "53,512.98",
+                "page": 1,
+                "box": [
+                  355.6,
+                  187.0,
+                  388.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-12"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,226.30",
+                "page": 1,
+                "box": [
+                  419.7,
+                  187.0,
+                  448.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,226.30",
+          "value": 2226.3,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              187.0,
+              448.0,
+              197.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,226.30",
+                "page": 1,
+                "box": [
+                  419.7,
+                  187.0,
+                  448.0,
+                  197.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2025-12"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "364,391.41",
+                "page": 1,
+                "box": [
+                  131.5,
+                  200.0,
+                  168.0,
+                  210.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "31,155.00",
+                "page": 1,
+                "box": [
+                  213.6,
+                  200.0,
+                  246.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 395546.41,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "364,391.41",
+                "page": 1,
+                "box": [
+                  131.5,
+                  200.0,
+                  168.0,
+                  210.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "31,155.00",
+                "page": 1,
+                "box": [
+                  213.6,
+                  200.0,
+                  246.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "364,391.41",
+                "page": 1,
+                "box": [
+                  131.5,
+                  200.0,
+                  168.0,
+                  210.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "31,155.00",
+                "page": 1,
+                "box": [
+                  213.6,
+                  200.0,
+                  246.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-01"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,258.74",
+                "page": 1,
+                "box": [
+                  281.7,
+                  200.0,
+                  310.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,258.74",
+          "value": 2258.74,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              200.0,
+              310.0,
+              210.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,258.74",
+                "page": 1,
+                "box": [
+                  281.7,
+                  200.0,
+                  310.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-01"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "59,846.96",
+                "page": 1,
+                "box": [
+                  355.6,
+                  200.0,
+                  388.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "59,846.96",
+          "value": 59846.96,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              200.0,
+              388.0,
+              210.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "59,846.96",
+                "page": 1,
+                "box": [
+                  355.6,
+                  200.0,
+                  388.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-01"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,186.35",
+                "page": 1,
+                "box": [
+                  419.7,
+                  200.0,
+                  448.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,186.35",
+          "value": 2186.35,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              200.0,
+              448.0,
+              210.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,186.35",
+                "page": 1,
+                "box": [
+                  419.7,
+                  200.0,
+                  448.0,
+                  210.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-01"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "393,004.22",
+                "page": 1,
+                "box": [
+                  131.5,
+                  213.0,
+                  168.0,
+                  223.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "32,991.62",
+                "page": 1,
+                "box": [
+                  213.6,
+                  213.0,
+                  246.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 425995.84,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "393,004.22",
+                "page": 1,
+                "box": [
+                  131.5,
+                  213.0,
+                  168.0,
+                  223.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "32,991.62",
+                "page": 1,
+                "box": [
+                  213.6,
+                  213.0,
+                  246.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "393,004.22",
+                "page": 1,
+                "box": [
+                  131.5,
+                  213.0,
+                  168.0,
+                  223.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "32,991.62",
+                "page": 1,
+                "box": [
+                  213.6,
+                  213.0,
+                  246.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-02"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,391.89",
+                "page": 1,
+                "box": [
+                  281.7,
+                  213.0,
+                  310.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,391.89",
+          "value": 2391.89,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              213.0,
+              310.0,
+              223.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,391.89",
+                "page": 1,
+                "box": [
+                  281.7,
+                  213.0,
+                  310.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-02"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "64,781.40",
+                "page": 1,
+                "box": [
+                  355.6,
+                  213.0,
+                  388.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "64,781.40",
+          "value": 64781.4,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              213.0,
+              388.0,
+              223.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "64,781.40",
+                "page": 1,
+                "box": [
+                  355.6,
+                  213.0,
+                  388.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-02"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,358.03",
+                "page": 1,
+                "box": [
+                  419.7,
+                  213.0,
+                  448.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,358.03",
+          "value": 2358.03,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              213.0,
+              448.0,
+              223.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,358.03",
+                "page": 1,
+                "box": [
+                  419.7,
+                  213.0,
+                  448.0,
+                  223.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-02"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": "Total charged for goods, operations performed, product rentals",
+          "value": "Total charged for goods, operations performed, product rentals",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale and factory store sales for the month",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "347,639.19",
+                "page": 1,
+                "box": [
+                  131.5,
+                  226.0,
+                  168.0,
+                  236.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "35,435.49",
+                "page": 1,
+                "box": [
+                  213.6,
+                  226.0,
+                  246.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": null,
+          "value": 383074.68,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "Wholesale sales plus factory store sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "347,639.19",
+                "page": 1,
+                "box": [
+                  131.5,
+                  226.0,
+                  168.0,
+                  236.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "35,435.49",
+                "page": 1,
+                "box": [
+                  213.6,
+                  226.0,
+                  246.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "347,639.19",
+                "page": 1,
+                "box": [
+                  131.5,
+                  226.0,
+                  168.0,
+                  236.0
+                ]
+              },
+              {
+                "document_id": "D003",
+                "raw": "35,435.49",
+                "page": 1,
+                "box": [
+                  213.6,
+                  226.0,
+                  246.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-03"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Sales and excise taxes collected and remitted",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of sales tax",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,569.07",
+                "page": 1,
+                "box": [
+                  281.7,
+                  226.0,
+                  310.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,569.07",
+          "value": 2569.07,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              281.7,
+              226.0,
+              310.0,
+              236.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,569.07",
+                "page": 1,
+                "box": [
+                  281.7,
+                  226.0,
+                  310.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-03"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Intercompany sales between named insureds",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of intercompany sales",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "58,230.74",
+                "page": 1,
+                "box": [
+                  355.6,
+                  226.0,
+                  388.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "58,230.74",
+          "value": 58230.74,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              355.6,
+              226.0,
+              388.0,
+              236.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts counts it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "58,230.74",
+                "page": 1,
+                "box": [
+                  355.6,
+                  226.0,
+                  388.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-03"
+      },
+      {
+        "item": {
+          "status": "stated",
+          "raw": null,
+          "value": "Credits for returns and repossessions, and allowances for damaged goods",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal column of returns",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,085.84",
+                "page": 1,
+                "box": [
+                  419.7,
+                  226.0,
+                  448.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "2,085.84",
+          "value": 2085.84,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "document",
+            "document_id": "D003",
+            "page": 1,
+            "box": [
+              419.7,
+              226.0,
+              448.0,
+              236.0
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "include": {
+          "status": "stated",
+          "raw": null,
+          "value": false,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The journal total of receipts does not count it",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "2,085.84",
+                "page": 1,
+                "box": [
+                  419.7,
+                  226.0,
+                  448.0,
+                  236.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "month": "2026-03"
+      }
+    ]
   },
   "timelines": [
     {

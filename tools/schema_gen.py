@@ -122,6 +122,7 @@ policy_r2 = {
  "deductible":obj({"amount":env(M),"percent":env(N),"evidence":EVIDENCE},desc="A deductible, as an amount or a percent"),
  "schedule_rating":obj({"percent":env(N),"evidence":EVIDENCE},desc="Schedule rating set at inception, a credit or a debit"),
  "assigned_risk":obj({"is_assigned_risk":env(B),"plan_name":env(S)},desc="Whether the policy is in the assigned risk plan, and the plan"),
+ "carrier":env(S,desc="The insurer that wrote the policy, as the policy system holds it. The engine reads its rates and constants by carrier"),
 }
 del policy_r2["cancellation_detail"]
 
@@ -129,7 +130,7 @@ policy = obj({
  "named_insureds":arr(obj({"entity_id":ID,"name":env(S),"other_names":OTHER_NAMES(),"fein":FEIN(),"addresses":ADDRS()},required=["entity_id","name"])),
  "period":obj({"effective_date":env(D),"expiration_date":env(D)},required=["effective_date","expiration_date"]),
  "cancellation":obj({"is_cancelled":env(B),"date":env(D),"initiated_by":env(S,["insured","carrier"]),"reason":env(S),"pro_rata_endorsement":env(B)},required=["is_cancelled"]),
- "endorsements":arr(obj({"endorsement_id":ID,"form_number":env(S),"effective_date":env(D),"change_type":env(S,["named_insured","class","state","rate","rating_plan","other","waiver_of_subrogation","wrap_up_exclusion","noncompliance_charge"]),"detail":env(S)},required=["endorsement_id","effective_date","change_type"])),
+ "endorsements":arr(obj({"endorsement_id":ID,"form_number":env(S),"effective_date":env(D),"change_type":env(S,["named_insured","class","state","rate","rating_plan","other","waiver_of_subrogation","wrap_up_exclusion","noncompliance_charge"]),"detail":env(S),"waiver_type":env(S,["blanket","specific"]),"classes":arr(env(S)),"count":env(N,desc="The number of items the endorsement names, for example the additional insureds")},required=["endorsement_id","effective_date","change_type"])),
  "states_3a":arr(env(ST)),
  "states_3c":obj({"rule":env(S,["all_except_3a_and_monopolistic","listed","none"]),"states":arr(env(ST))},required=["rule"]),
  "stop_gap_states":arr(env(ST)),
@@ -148,6 +149,8 @@ billing = obj({"deposit_premium":env(M),"interim_adjustments":arr(obj({"period_s
 
 workflow = obj({
  "notice":obj({"sent_at":env(D),"method":env(S,["certified_mail","courier","electronic"])},desc="The notice of additional premium"),
+ "completed_on":env(D,desc="The day this audit was completed, as the audit workflow system holds it"),
+ "dispute_date":env(D,desc="The day the insured disputed the first audit, on a revised audit"),
  "records_requested":arr(obj({"record_type":RT,"period_start":env(D),"period_end":env(D),"requested_date":env(D)},required=["record_type"])),
  "attempts":arr(obj({"attempt_date":env(D),"method":env(S,["mail","email","phone","portal","visit"]),"recipient":env(S),"request_type":env(S,["initial","follow_up","final_notice"])},required=["attempt_date","method"]))
 },required=["records_requested","attempts"])
@@ -157,7 +160,7 @@ records = obj({
    "relations":arr(obj({"relation":{"enum":["corrects","duplicates","replaces","part_of"],"description":"How this record relates to the other: corrects (an amended or corrected record), duplicates (the same record received again), replaces (a newer version of the same record), part_of (a page or attachment of the other)"},
      "document_id":ID,"source":ref("source_ref")},required=["relation","document_id"]),"Links from this record to other records received")},required=["document_id","record_type"])),
  "other_parties":arr(obj({"party_ref":ID,"role":{"enum":["payee_1099","landlord","guarantor","parent_company","subcontractor_officer","registered_agent","program_sponsor","other"]},"related_to":{"type":"string","description":"The entity, subcontractor or other party this party is tied to in the records."},"name":env(S),"title":env(S),"fein":FEIN(),"ssn_last4":SSN4(),"addresses":ADDRS()},required=["party_ref","role","name"]),"Other companies and people the records name: 1099 recipients outside the subcontractor and contractor sections, landlords, guarantors, subcontractor officers and registered agents. The matching request draws on them."),
- "entities_in_records":arr(obj({"entity_id":ID,"name":env(S),"other_names":OTHER_NAMES(),"fein":FEIN(),"addresses":ADDRS(),"first_period":{"$ref":"#/$defs/quarter"}},required=["entity_id","name"])),
+ "entities_in_records":arr(obj({"entity_id":ID,"name":env(S),"other_names":OTHER_NAMES(),"fein":FEIN(),"addresses":ADDRS(),"first_period":{"$ref":"#/$defs/quarter"},"acquired_on":env(D,desc="The day the insured acquired the entity, from the purchase agreement")},required=["entity_id","name"])),
  "operations_description":env(S),
  "locations_in_records":arr(obj({"location_id":ID,"state":env(ST),"city":env(S)},required=["location_id","state"])),
  "next_term_plans":env(S)
@@ -169,7 +172,7 @@ sources = obj({
  "sales":arr(src_amount(["tax_return","sales_tax_return","general_ledger","sales_journal","voluntary_form"]))
 },required=["payroll","sales"])
 
-pay_comp = obj({"detail":env(S,["company_auto","incentive_vacation","education","relocation","overnight_documented","overnight_undocumented","time_worked","accrued_vacation","release_payment"],desc="The sub-type that decides the treatment of a perquisite, a per diem or severance"),"period":{"$ref":"#/$defs/quarter"},"period_start":DATE,"period_end":DATE,"component":{"enum":["regular","overtime_straight","overtime_premium","bonus","commission","holiday_vacation_sick","tips","service_charge","salary_deferral","employer_contribution","allowance","expense_reimbursement","severance","board_lodging","other"]+PAY_COMPONENTS_R2},"state":{"type":"string","pattern":STATES},"class_code":{"type":["string","null"],"description":"The class, or null where the payroll falls in no rated class, as office payroll does in general liability."},"amount":env(M,desc="The amount. A sum of printed values lists each printed value among its source parts. A computed amount, such as the overtime premium, is derived and gives its formula.")},required=["period","period_start","period_end","component","state","class_code","amount"],desc="Pay of one kind for one worker over part of a quarter. Period, dates, kind of pay, state and class describe the entry. The dates are the first and last check dates of the rows it adds. Only the amount is read from the records.")
+pay_comp = obj({"in_payroll_records":env(B,desc="False when the payroll register does not show this pay and another record does"),"detail":env(S,["company_auto","incentive_vacation","education","relocation","overnight_documented","overnight_undocumented","time_worked","accrued_vacation","release_payment"],desc="The sub-type that decides the treatment of a perquisite, a per diem or severance"),"period":{"$ref":"#/$defs/quarter"},"period_start":DATE,"period_end":DATE,"component":{"enum":["regular","overtime_straight","overtime_premium","bonus","commission","holiday_vacation_sick","tips","service_charge","salary_deferral","employer_contribution","allowance","expense_reimbursement","severance","board_lodging","other"]+PAY_COMPONENTS_R2},"state":{"type":"string","pattern":STATES},"class_code":{"type":["string","null"],"description":"The class, or null where the payroll falls in no rated class, as office payroll does in general liability."},"amount":env(M,desc="The amount. A sum of printed values lists each printed value among its source parts. A computed amount, such as the overtime premium, is derived and gives its formula.")},required=["period","period_start","period_end","component","state","class_code","amount"],desc="Pay of one kind for one worker over part of a quarter. Period, dates, kind of pay, state and class describe the entry. The dates are the first and last check dates of the rows it adds. Only the amount is read from the records.")
 worker = obj({
  "worker_id":ID,"name":env(S),"ssn_last4":env(S),"entity_id":{"type":"string"},"title":env(S),"hire_date":env(D),"termination_date":env(D),
  "worker_type":env(S,["employee","officer","partner","member","sole_proprietor","casual"]),
@@ -177,10 +180,13 @@ worker = obj({
  "overtime":arr(obj({"period":{"$ref":"#/$defs/quarter"},"period_start":DATE,"period_end":DATE,"overtime_total":env(M),"premium_portion":env(M),"shown_separately":env(B),"double_time_hours":env(N),"double_time_pay":env(M),"record_basis":env(S,["extra_pay_separate","combined_total"]),"rate_increase":env(B)},required=["period","period_start","period_end","overtime_total","premium_portion","shown_separately"])),
  "expense_allowances":arr(obj({"period":{"$ref":"#/$defs/quarter"},"amount":env(M),"records_support":env(B)},required=["amount","records_support"])),
  "weekly_pay":arr(obj({"week_ending":env(D),"class_code":env(S),"amount":env(M),"hours":env(N)},required=["week_ending","amount"]),"Weekly pay, for the New York payroll cap"),
- "class_assignments":arr(obj({"state":{"type":"string","pattern":STATES},"class_code":{"type":["string","null"]},"period_start":DATE,"period_end":DATE,"share":{"type":"number"},"hours":env(N),"source":ref("source_ref")},required=["state","class_code","source"],desc="The class the insured assigns to the worker, with the source of that assignment.")),
+ "class_assignments":arr(obj({"state":{"type":"string","pattern":STATES},"class_code":{"type":["string","null"]},"period_start":DATE,"period_end":DATE,"share":env(N),"hours":env(N),"miles":env(N),"source":ref("source_ref")},required=["state","class_code","source"],desc="The class the insured assigns to the worker, with the source of that assignment.")),
  "exception_support":obj({"class_code":env(S),"separated_work_area":env(B),"field_duties":env(B)}),
  "division_support":obj({"records_by_class":env(B)}),
- "federal_indicators":arr(env(S,["dock","vessel","pier","railroad"]))
+ "federal_indicators":arr(env(S,["dock","vessel","pier","railroad"])),
+ "location_id":env(S,desc="The location the worker's department works at, from the carrier's location list"),
+ "duties":arr(obj({"description":env(S,desc="What the position description says the worker does"),"activity":env(S),"role":env(S),"basic_class":env(S),"separate_class":env(S),"construction_class":env(S),"period_start":DATE,"period_end":DATE},required=["description"]),"The work a position description or job log records for the worker, and its kind, for the rules that read duties"),
+ "work_locations":arr(obj({"kind":env(S,["land","piers_and_vessels"]),"hours":env(N),"period_start":DATE,"period_end":DATE},required=["kind","hours"]),"Hours a time record shows at each kind of work location, for the rules on work over water and on vessels")
 },required=["worker_id","name","worker_type","pay_components","class_assignments"])
 
 officer = {**obj({"worker_id":ID,"name":env(S),"addresses":ADDRS(),"entity_id":{"type":"string","description":"The entity the officer serves. Officers on the payroll serve the entity of their worker record."},"title":env(S),"ownership_pct":env(N),"entity_type":env(S,["corporation","llc","partnership","sole_proprietorship"]),"state":env(ST),"election":env(S,["included","excluded","none"]),"election_effective":env(D),"valid":ref("validity"),"weeks_served":env(N),"unpaid":env(B),"other_corporations":arr({"type":"string"},"Other corporations that pay the same officer, as entity ids")},required=["election"]),"anyOf":[{"required":["worker_id"]},{"required":["name"]}],"description":"An officer or owner. Officers on the payroll carry worker_id. Owners and officers who draw no payroll carry name, usually from the underwriting submission."}
@@ -191,14 +197,14 @@ sub = obj({"sub_id":ID,"legal_name":env(S),"fein":FEIN(),"ssn_last4":SSN4(),"add
  "labor_amount":env(M),"coverage":arr(cov),
  "exemption":obj({"state":env(ST),"exemption_type":env(S),"effective_date":env(D),"expiration_date":env(D)})
 },required=["sub_id","legal_name","payments","subcontract_type","coverage"])
-payee = obj({"payee_id":ID,"name":env(S),"fein":FEIN(),"ssn_last4":SSN4(),"addresses":ADDRS(),"amount":env(M),"own_business_registration":env(B),"own_coverage":env(B),"written_contract":env(B),"works_like_employee":env(B)},required=["payee_id","name","amount"])
-leased_invoice = obj({"invoice_ref":env(S),"period_start":env(D),"period_end":env(D),"amount":env(M),"firm_covers_workers":env(B)},required=["amount"])
-leased = obj({"policy_model":env(S,["master","multiple_coordinated","multiple_peo"]),"firm_id":ID,"firm_name":env(S),"fein":FEIN(),"firm_addresses":ADDRS(),"alternate_employer_endorsement":env(B),"invoices":arr(leased_invoice,"Each invoice from the firm, with its period, amount and whether the firm covered its workers for that period")},required=["firm_id","firm_name","invoices"])
-gl = obj({"sales_ledger":arr(obj({"item":env(S,desc="An item of gross sales, as the Rule 24 list of the reference pack names it"),"amount":env(M),"include":env(B),"evidence":EVIDENCE},required=["item","amount","include"]),"Gross sales built item by item"),
+payee = obj({"payee_id":ID,"name":env(S),"fein":FEIN(),"ssn_last4":SSN4(),"addresses":ADDRS(),"amount":env(M),"own_business_registration":env(B),"own_coverage":env(B),"written_contract":env(B),"works_like_employee":env(B),"state_split":arr(obj({"state":env(ST),"miles":env(N),"share":env(N),"period":{"$ref":"#/$defs/quarter"}},required=["state","share"]),"The share of the payee's work in each state, from a mileage record")},required=["payee_id","name","amount"])
+leased_invoice = obj({"invoice_ref":env(S),"period_start":env(D),"period_end":env(D),"amount":env(M),"hours":env(N),"bill_rate":env(M),"wages":env(M),"firm_covers_workers":env(B)},required=["amount"])
+leased = obj({"policy_model":env(S,["master","multiple_coordinated","multiple_peo"]),"firm_id":ID,"firm_name":env(S),"fein":FEIN(),"firm_addresses":ADDRS(),"alternate_employer_endorsement":env(B),"pay_rate":env(M,desc="The hourly pay the agreement says the firm pays the assigned workers"),"bill_rate":env(M,desc="The hourly rate the agreement says the client pays the firm"),"invoices":arr(leased_invoice,"Each invoice from the firm, with its period, amount and whether the firm covered its workers for that period")},required=["firm_id","firm_name","invoices"])
+gl = obj({"sales_ledger":arr(obj({"item":env(S,desc="An item of gross sales, as the Rule 24 list of the reference pack names it"),"amount":env(M),"include":env(B),"month":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}$"},"evidence":EVIDENCE},required=["item","amount","include"]),"Gross sales built item by item"),
  "area":env(N,desc="Area, in square feet"),"admissions":env(N,desc="Admissions, in persons"),
  "subline_exposures":arr(obj({"subline":env(S,["premises_operations","products_completed_operations"]),"class_code":env(S),"basis":env(S,["payroll","gross_sales","total_cost","area","units","admissions","each","total_operating_expenditures","per_capita"]),"amount":env(N)},required=["subline","class_code","basis","amount"]),"Exposure by subline, for minimum premiums"),
  "basis_amounts":arr(obj({"state":env(ST),"class_code":env(S),"basis":env(S,["payroll","gross_sales","total_cost","area","units","admissions","each","total_operating_expenditures"]),"amount":env(N),"exclusions_applied":arr({"type":"string"})},required=["state","class_code","basis","amount"])),
- "subcontract_cost":arr(obj({"sub_id":ID,"amount":env(M),"insured_for_gl":env(B)},required=["sub_id","amount"]))},required=["basis_amounts","subcontract_cost"])
+ "subcontract_cost":arr(obj({"sub_id":ID,"amount":env(M),"insured_for_gl":env(B),"work_performed":env(S,desc="The work the ledger memo describes for the payments, in the ledger's words")},required=["sub_id","amount"]))},required=["basis_amounts","subcontract_cost"])
 claim = obj({"claim_id":ID,"date_of_loss":env(D),"claimant_name":env(S),"claimant_last4":env(S),"employer_entity_id":{"type":"string"},"occupation":env(S),"accident_state":env(ST)},required=["claim_id","date_of_loss"])
 prior = obj({"period_start":env(D),"period_end":env(D),"exposure":arr(exposure_item),"findings":arr({"type":"string","pattern":"^F([1-9]|1[0-2])$"})})
 
@@ -227,7 +233,7 @@ payload = {
   "operations":obj({"mercantile_receipts":arr(obj({"merchandise_type":env(S),"wholesale":env(B),"amount":env(M)},required=["amount"]),"Receipts by type of merchandise, for the mercantile classification"),
                     "farm_acreage":arr(obj({"operation":env(S),"acres":env(N)},required=["operation","acres"]),"Acres by farm operation")},desc="Facts about operations that decide a classification"),
   "exposure_units":arr(obj({"state":env(ST),"class_code":env(S),"unit":env(S,["vehicle","passenger_seat","per_capita","volunteer","athlete_week"]),"count":env(N),"evidence":EVIDENCE},required=["unit","count"]),"Exposure in units other than payroll"),
-  "contract_vehicles":arr(obj({"vendor":env(S),"contract_price":env(M),"fuel_maintenance":env(M),"coverage_evidence":EVIDENCE},required=["contract_price"]),"Vehicles under contract"),
+  "contract_vehicles":arr(obj({"vendor":env(S),"state":env(ST),"class_code":env(S),"coverage_shown":env(B,desc="Whether the records show the owner has workers compensation for the drivers"),"contract_price":env(M),"fuel_maintenance":env(M),"coverage_evidence":EVIDENCE},required=["contract_price"]),"Vehicles under contract"),
   "claims":arr(claim),"prior_audit":prior,"timelines":arr(timeline,"Dated statements about facts that change over time, and the intervals and conflicts derived from them")
  },
  "if":{"properties":{"header":{"properties":{"line":{"const":"GL"}}}}},"then":{"required":["gl"]},

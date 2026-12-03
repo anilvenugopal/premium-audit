@@ -1184,6 +1184,23 @@
           "to": "2026-06-30"
         }
       }
+    },
+    "carrier": {
+      "status": "stated",
+      "raw": "Prairie Shield Casualty Company",
+      "value": "Prairie Shield Casualty Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-07-01",
+        "to": "2026-06-30"
+      }
     }
   },
   "billing": {
@@ -1319,7 +1336,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-08-28",
+      "value": "2026-08-28",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-08-28"
+      }
+    }
   },
   "records": {
     "received": [
@@ -6213,7 +6246,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D6"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A6"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX02",
@@ -7577,7 +7640,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D7"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A7"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX03",
@@ -8907,7 +9000,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D8"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A8"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX04",
@@ -10295,7 +10418,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D9"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A9"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX05",
@@ -11683,7 +11836,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D10"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A10"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX06",
@@ -13143,7 +13326,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D11"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A11"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX07",
@@ -14493,7 +14706,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D12"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A12"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX08",
@@ -15819,7 +16062,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D13"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A13"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX09",
@@ -17193,7 +17466,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D14"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A14"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX10",
@@ -18615,7 +18918,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D15"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A15"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX11",
@@ -19917,7 +20250,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D16"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A16"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX12",
@@ -21195,7 +21558,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D17"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A17"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX13",
@@ -22425,7 +22818,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D18"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A18"
+          }
+        }
+      }
     },
     {
       "worker_id": "TX14",
@@ -23775,7 +24198,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D19"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A19"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK01",
@@ -25053,7 +25506,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D20"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A20"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK02",
@@ -26451,7 +26934,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D21"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A21"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK03",
@@ -27849,7 +28362,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D22"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A22"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK04",
@@ -29151,7 +29694,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D23"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A23"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK05",
@@ -30477,7 +31050,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D24"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A24"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK06",
@@ -31803,7 +32406,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D25"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A25"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK07",
@@ -33090,22 +33723,120 @@
       ],
       "class_assignments": [
         {
-          "state": "OK",
+          "state": "MO",
           "class_code": "7380",
+          "hours": {
+            "status": "stated",
+            "raw": "120",
+            "value": 120.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D025",
+              "page": 1,
+              "box": [
+                379.1,
+                82.5,
+                392.0,
+                93.0
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
           "source": {
             "source_class": "derived",
-            "formula": "The class the insured reports for department DRIVERS",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
             "parts": [
               {
-                "document_id": "D018",
-                "raw": "DRIVERS",
-                "sheet": "Payroll Register",
-                "cell": "D26"
+                "document_id": "D025",
+                "raw": "120",
+                "page": 1,
+                "box": [
+                  379.1,
+                  82.5,
+                  392.0,
+                  93.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OK",
+          "class_code": "7380",
+          "hours": {
+            "status": "stated",
+            "raw": "1,880",
+            "value": 1880.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D025",
+              "page": 1,
+              "box": [
+                462.6,
+                82.5,
+                482.0,
+                93.0
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D025",
+                "raw": "1,880",
+                "page": 1,
+                "box": [
+                  462.6,
+                  82.5,
+                  482.0,
+                  93.0
+                ]
               }
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D26"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A26"
+          }
+        }
+      }
     },
     {
       "worker_id": "OK08",
@@ -34464,22 +35195,120 @@
       ],
       "class_assignments": [
         {
-          "state": "OK",
+          "state": "MO",
           "class_code": "7380",
+          "hours": {
+            "status": "stated",
+            "raw": "120",
+            "value": 120.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D025",
+              "page": 1,
+              "box": [
+                379.1,
+                97.5,
+                392.0,
+                108.0
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
           "source": {
             "source_class": "derived",
-            "formula": "The class the insured reports for department DRIVERS",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
             "parts": [
               {
-                "document_id": "D018",
-                "raw": "DRIVERS",
-                "sheet": "Payroll Register",
-                "cell": "D27"
+                "document_id": "D025",
+                "raw": "120",
+                "page": 1,
+                "box": [
+                  379.1,
+                  97.5,
+                  392.0,
+                  108.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "OK",
+          "class_code": "7380",
+          "hours": {
+            "status": "stated",
+            "raw": "1,880",
+            "value": 1880.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D025",
+              "page": 1,
+              "box": [
+                462.6,
+                97.5,
+                482.0,
+                108.0
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the record shows in this state",
+            "parts": [
+              {
+                "document_id": "D025",
+                "raw": "1,880",
+                "page": 1,
+                "box": [
+                  462.6,
+                  97.5,
+                  482.0,
+                  108.0
+                ]
               }
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "OK",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D27"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A27"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA01",
@@ -35781,7 +36610,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D28"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A28"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA02",
@@ -36987,7 +37846,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D29"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A29"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA03",
@@ -38241,7 +39130,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D30"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A30"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA04",
@@ -39519,7 +40438,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D31"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A31"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA05",
@@ -40835,7 +41784,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D32"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A32"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA06",
@@ -42185,7 +43164,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "WAREHOUSE",
+              "sheet": "Payroll Register",
+              "cell": "D33"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A33"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA07",
@@ -43559,7 +44568,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D34"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A34"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA08",
@@ -44933,7 +45972,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "DRIVERS",
+              "sheet": "Payroll Register",
+              "cell": "D35"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A35"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA09",
@@ -45318,7 +46387,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "OFFICE",
+              "sheet": "Payroll Register",
+              "cell": "D36"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A36"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA10",
@@ -45703,7 +46802,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "OFFICE",
+              "sheet": "Payroll Register",
+              "cell": "D37"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A37"
+          }
+        }
+      }
     },
     {
       "worker_id": "LA11",
@@ -46088,7 +47217,37 @@
             ]
           }
         }
-      ]
+      ],
+      "location_id": {
+        "status": "stated",
+        "raw": null,
+        "value": "LA",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The location whose staff the worker's department belongs to, from the location list and the department on the register",
+          "parts": [
+            {
+              "document_id": "D018",
+              "raw": "OFFICE",
+              "sheet": "Payroll Register",
+              "cell": "D38"
+            }
+          ]
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "printed",
+          "from": "2025-07-11",
+          "to": "2025-07-11",
+          "source": {
+            "document_id": "D018",
+            "raw": "07/11/2025",
+            "sheet": "Payroll Register",
+            "cell": "A38"
+          }
+        }
+      }
     }
   ],
   "officers": [
@@ -46292,6 +47451,161 @@
     "findings": []
   },
   "claims": [],
+  "contract_vehicles": [
+    {
+      "vendor": {
+        "status": "stated",
+        "raw": null,
+        "value": "Cypress Bend Hauling, LLC",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The hauler named in the heading of the contract hauling summary",
+          "parts": [
+            {
+              "document_id": "D024",
+              "raw": "Hauler: Cypress Bend Hauling, LLC. Line haul charge by month. Fuel and truck maintenance are paid by the insured and billed apart",
+              "page": 1,
+              "box": [
+                36,
+                58.0,
+                467.1,
+                68.0
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "state": {
+        "status": "stated",
+        "raw": null,
+        "value": "TX",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The state of the deliveries the summary describes",
+          "parts": [
+            {
+              "document_id": "D024",
+              "raw": "Contract hauling, Texarkana to Dallas and Shreveport",
+              "page": 1,
+              "box": [
+                36,
+                48.0,
+                210.8,
+                58.0
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "class_code": {
+        "status": "stated",
+        "raw": null,
+        "value": "7380",
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The class the insured reports for its own delivery drivers in the state",
+          "parts": [
+            {
+              "document_id": "D024",
+              "raw": "Contract hauling, Texarkana to Dallas and Shreveport",
+              "page": 1,
+              "box": [
+                36,
+                48.0,
+                210.8,
+                58.0
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "contract_price": {
+        "status": "stated",
+        "raw": "48,000.00",
+        "value": 48000.0,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D024",
+          "page": 1,
+          "box": [
+            297.4,
+            272.5,
+            332.0,
+            283.0
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "fuel_maintenance": {
+        "status": "stated",
+        "raw": "7,200.00",
+        "value": 7200.0,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "document",
+          "document_id": "D024",
+          "page": 1,
+          "box": [
+            431.7,
+            272.5,
+            462.0,
+            283.0
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "coverage_shown": {
+        "status": "stated",
+        "raw": null,
+        "value": false,
+        "confidence": 0.99,
+        "source": {
+          "source_class": "derived",
+          "formula": "The summary states that no certificate of insurance has been received",
+          "parts": [
+            {
+              "document_id": "D024",
+              "raw": "No certificate of insurance has been received from the hauler",
+              "page": 1,
+              "box": [
+                36,
+                68.0,
+                235.2,
+                78.0
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "received_date"
+        }
+      },
+      "coverage_evidence": []
+    }
+  ],
   "timelines": [
     {
       "subject": "E1",

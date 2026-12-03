@@ -138,10 +138,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 352 |
-| Derived, with formula and every input verified | 599 |
-| Carrier system record | 102 |
-| Date printed where its validity says, and matching | 150 |
+| Exact location, printed text verified | 358 |
+| Derived, with formula and every input verified | 636 |
+| Carrier system record | 104 |
+| Date printed where its validity says, and matching | 183 |
 | Unverified | 0 |
 
 Two values show W15's evidence and pricing.
@@ -258,7 +258,7 @@ tools/quality_check.py checked 14 files and 6734 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 3479 of 3479 confirmed (3451 exactly, 28 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 3522 of 3522 confirmed (3494 exactly, 28 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

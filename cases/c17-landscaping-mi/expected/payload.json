@@ -498,7 +498,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Prairie Shield Casualty Company",
+      "value": "Prairie Shield Casualty Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-04-01",
+        "to": "2026-03-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -652,7 +669,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-05-08",
+      "value": "2026-05-08",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-05-08"
+      }
+    }
   },
   "records": {
     "received": [

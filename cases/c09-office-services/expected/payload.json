@@ -585,7 +585,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Peachstate Mutual Insurance Company",
+      "value": "Peachstate Mutual Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-04-01",
+        "to": "2026-03-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -758,7 +775,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-05-20",
+      "value": "2026-05-20",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-05-20"
+      }
+    }
   },
   "records": {
     "received": [
@@ -15563,6 +15596,150 @@
             ]
           }
         }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7 a.m. to 6 p.m. Does no office work.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D020",
+                  "raw": "a.m. to 6 p.m. Does no office work.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    134,
+                    196.3,
+                    146
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "day_care",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the description names",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "DAYCARE",
+                  "sheet": "Payroll Register",
+                  "cell": "D24"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "8810",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "DAYCARE",
+                  "sheet": "Payroll Register",
+                  "cell": "D24"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "separate_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "99010",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The separate class the work would take",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "DAYCARE",
+                  "sheet": "Payroll Register",
+                  "cell": "D24"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          }
+        }
       ]
     },
     {
@@ -16210,6 +16387,150 @@
                 "cell": "D25"
               }
             ]
+          }
+        }
+      ],
+      "duties": [
+        {
+          "description": {
+            "status": "stated",
+            "raw": null,
+            "value": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7 a.m. to 6 p.m. Does no office work.",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The lines of the paragraph, joined",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D020",
+                  "raw": "a.m. to 6 p.m. Does no office work.",
+                  "page": 1,
+                  "box": [
+                    54,
+                    134,
+                    196.3,
+                    146
+                  ]
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "received_date"
+            }
+          },
+          "activity": {
+            "status": "stated",
+            "raw": null,
+            "value": "day_care",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The kind of work the description names",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "DAYCARE",
+                  "sheet": "Payroll Register",
+                  "cell": "D25"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "basic_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "8810",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The class of the insured's basic business that the work belongs to",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "DAYCARE",
+                  "sheet": "Payroll Register",
+                  "cell": "D25"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "separate_class": {
+            "status": "stated",
+            "raw": null,
+            "value": "99010",
+            "confidence": 0.99,
+            "source": {
+              "source_class": "derived",
+              "formula": "The separate class the work would take",
+              "parts": [
+                {
+                  "document_id": "D020",
+                  "raw": "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7",
+                  "page": 1,
+                  "box": [
+                    54,
+                    121,
+                    535.3,
+                    133
+                  ]
+                },
+                {
+                  "document_id": "D019",
+                  "raw": "DAYCARE",
+                  "sheet": "Payroll Register",
+                  "cell": "D25"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "unknown",
+              "basis": "inferred",
+              "note": "The span of the 2 values it is derived from"
+            }
           }
         }
       ]

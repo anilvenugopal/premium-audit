@@ -1014,3 +1014,35 @@ Two decisions of the project owner.
 ### 2026-12-03, work package 6, closing note
 
 The entry "what is left" above is replaced by this one. Work package 6 is complete except for two items that were not planted: W10's abrasive blasting with its disease loading (no class or loading could be confirmed, and the premium chain has no place for a disease loading), and W12's construction operation without separate records (it would change nothing, because the highest rated class at the job is the class the framers already carry). W15's short job is planted, in Missouri. The correction timing rule is documented as a possible reading shown in W18 only.
+
+### 2026-12-03, Stage 2 of the payload engine: facts the rules read are in the payload
+
+Cases rebuilt: all 23. No premium, outcome, finding id or finding amount changes in any case. What changes is the payload (new fields), the labels of three document types, and the payload paths and counts that results cite. Tests: 755 (61 new, in `tests/contract/test_payload_facts.py`).
+
+Result changes, all in references and counts and none in money:
+
+- `date_check.counts.used` and `date_check.split` change in W4, W12, W13, W14 and W20, because pay rows are now cut at more dates, so more payload values are used.
+- `cited_facts` of findings and `ledger.by_finding[].fields` change in W4, W12, W20 and others, because they point to payload rows that are now smaller or numbered differently. For example a W20 overtime finding cited one quarterly amount of 175.50 and now cites one monthly amount of 58.50.
+- The rule set id is unchanged. No rule record or reference table changed.
+
+**Fields now filled** (the specification's table E1 lists each with its source):
+
+- policy.carrier, audit_workflow.completed_on and dispute_date;
+- pay rows cut at the dates the payload names (endorsement dates, job log weeks, the day after an officer's exclusion ends, the first day of each month a monthly report covers);
+- workers[].location_id, duties[], work_locations[], and class_assignments[] with hours, miles and share by class or by state;
+- payees_1099[].state_split[], pay_components[].in_payroll_records, leased_labor pay and bill rates and invoice hours and wages;
+- contract_vehicles[], operations.mercantile_receipts[], gl.sales_ledger[] and gl.subcontract_cost[].work_performed;
+- policy.endorsements[].waiver_type, classes and count, and records.entities_in_records[].acquired_on.
+
+Most of these fields were already in payload schema 0.4 from work package 3 and had never been filled. The new schema fields are `carrier`, `completed_on`, `dispute_date`, `location_id`, `duties`, `work_locations`, `miles`, `state_split`, `in_payroll_records`, `coverage_shown`, and the leased labor and endorsement detail fields. Three document renderers (the hours by location, dispatch summary and the task time report already had labels) now label their cells, so the payload can cite them.
+
+**Evidence that was already printed in a document.** For each fact I cited a cell or paragraph of a document the case already had. I added no document. A fact whose value is a normalized category (for example the activity `own_maintenance`) is a derived value, cites the paragraph it comes from, and carries the formula.
+
+**Not done, and why**
+
+- W7's sales ledger: its documents give quarterly totals only, so the audited sales cannot be rebuilt from the payload.
+- The class of work and dated payments of a 1099 payee (W1, W6, W22): not added yet.
+- Hire and termination dates and the owner type of an officer: no rule reads the first, and the second is derived from `officers[].entity_type`.
+- The tolerance: every case uses the default of 500.00 in the reference table, so it is not a payload field.
+
+**Rounding by design.** Shares from hours or miles are written to two decimals. A record prints whole miles, so a share calculated from the printed numbers differs from the exact 0.55 by about one part in ten thousand. Two decimals give back the share the case was built with.

@@ -255,6 +255,38 @@
               },
               "detail": {
                 "$ref": "#/$defs/string_env"
+              },
+              "waiver_type": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  },
+                  {
+                    "properties": {
+                      "value": {
+                        "enum": [
+                          "blanket",
+                          "specific",
+                          null
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "classes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/string_env"
+                }
+              },
+              "count": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/number_env"
+                  }
+                ],
+                "description": "The number of items the endorsement names, for example the additional insureds"
               }
             },
             "additionalProperties": false,
@@ -668,6 +700,14 @@
           },
           "additionalProperties": false,
           "description": "Whether the policy is in the assigned risk plan, and the plan"
+        },
+        "carrier": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/string_env"
+            }
+          ],
+          "description": "The insurer that wrote the policy, as the policy system holds it. The engine reads its rates and constants by carrier"
         }
       },
       "additionalProperties": false,
@@ -748,6 +788,22 @@
           },
           "additionalProperties": false,
           "description": "The notice of additional premium"
+        },
+        "completed_on": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/date_env"
+            }
+          ],
+          "description": "The day this audit was completed, as the audit workflow system holds it"
+        },
+        "dispute_date": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/date_env"
+            }
+          ],
+          "description": "The day the insured disputed the first audit, on a revised audit"
         },
         "records_requested": {
           "type": "array",
@@ -1208,6 +1264,14 @@
               },
               "first_period": {
                 "$ref": "#/$defs/quarter"
+              },
+              "acquired_on": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/date_env"
+                  }
+                ],
+                "description": "The day the insured acquired the entity, from the purchase agreement"
               }
             },
             "additionalProperties": false,
@@ -1402,6 +1466,14 @@
             "items": {
               "type": "object",
               "properties": {
+                "in_payroll_records": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/bool_env"
+                    }
+                  ],
+                  "description": "False when the payroll register does not show this pay and another record does"
+                },
                 "detail": {
                   "allOf": [
                     {
@@ -1648,9 +1720,12 @@
                   "format": "date"
                 },
                 "share": {
-                  "type": "number"
+                  "$ref": "#/$defs/number_env"
                 },
                 "hours": {
+                  "$ref": "#/$defs/number_env"
+                },
+                "miles": {
                   "$ref": "#/$defs/number_env"
                 },
                 "source": {
@@ -1712,6 +1787,101 @@
                 }
               ]
             }
+          },
+          "location_id": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/string_env"
+              }
+            ],
+            "description": "The location the worker's department works at, from the carrier's location list"
+          },
+          "duties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/string_env"
+                    }
+                  ],
+                  "description": "What the position description says the worker does"
+                },
+                "activity": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "role": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "basic_class": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "separate_class": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "construction_class": {
+                  "$ref": "#/$defs/string_env"
+                },
+                "period_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "period_end": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "description"
+              ]
+            },
+            "description": "The work a position description or job log records for the worker, and its kind, for the rules that read duties"
+          },
+          "work_locations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    {
+                      "properties": {
+                        "value": {
+                          "enum": [
+                            "land",
+                            "piers_and_vessels",
+                            null
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hours": {
+                  "$ref": "#/$defs/number_env"
+                },
+                "period_start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "period_end": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "hours"
+              ]
+            },
+            "description": "Hours a time record shows at each kind of work location, for the rules on work over water and on vessels"
           }
         },
         "additionalProperties": false,
@@ -2109,6 +2279,32 @@
           },
           "works_like_employee": {
             "$ref": "#/$defs/bool_env"
+          },
+          "state_split": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "$ref": "#/$defs/state_env"
+                },
+                "miles": {
+                  "$ref": "#/$defs/number_env"
+                },
+                "share": {
+                  "$ref": "#/$defs/number_env"
+                },
+                "period": {
+                  "$ref": "#/$defs/quarter"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "share"
+              ]
+            },
+            "description": "The share of the payee's work in each state, from a mileage record"
           }
         },
         "additionalProperties": false,
@@ -2186,6 +2382,22 @@
           "alternate_employer_endorsement": {
             "$ref": "#/$defs/bool_env"
           },
+          "pay_rate": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/money_env"
+              }
+            ],
+            "description": "The hourly pay the agreement says the firm pays the assigned workers"
+          },
+          "bill_rate": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/money_env"
+              }
+            ],
+            "description": "The hourly rate the agreement says the client pays the firm"
+          },
           "invoices": {
             "type": "array",
             "items": {
@@ -2201,6 +2413,15 @@
                   "$ref": "#/$defs/date_env"
                 },
                 "amount": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "hours": {
+                  "$ref": "#/$defs/number_env"
+                },
+                "bill_rate": {
+                  "$ref": "#/$defs/money_env"
+                },
+                "wages": {
                   "$ref": "#/$defs/money_env"
                 },
                 "firm_covers_workers": {
@@ -2262,6 +2483,10 @@
               },
               "include": {
                 "$ref": "#/$defs/bool_env"
+              },
+              "month": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}$"
               },
               "evidence": {
                 "type": "array",
@@ -2429,6 +2654,14 @@
               },
               "insured_for_gl": {
                 "$ref": "#/$defs/bool_env"
+              },
+              "work_performed": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "The work the ledger memo describes for the payments, in the ledger's words"
               }
             },
             "additionalProperties": false,
@@ -2651,6 +2884,20 @@
         "properties": {
           "vendor": {
             "$ref": "#/$defs/string_env"
+          },
+          "state": {
+            "$ref": "#/$defs/state_env"
+          },
+          "class_code": {
+            "$ref": "#/$defs/string_env"
+          },
+          "coverage_shown": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/bool_env"
+              }
+            ],
+            "description": "Whether the records show the owner has workers compensation for the drivers"
           },
           "contract_price": {
             "$ref": "#/$defs/money_env"

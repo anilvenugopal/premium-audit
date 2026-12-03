@@ -40,7 +40,7 @@ Rules that declare it as a parameter table:
 - BUREAU-OVERRIDES, reading bureau, state
 - PS-TERRORISM, reading market, state
 
-Code that names it: tools/builder/evaluate.py, tools/builder/rules_charges.py.
+Code that names it: tools/builder/evaluate.py, tools/builder/payload.py, tools/builder/rules_charges.py.
 
 ## What it holds now
 

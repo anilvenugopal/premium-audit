@@ -759,7 +759,24 @@
           }
         }
       }
-    ]
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Pacific Crest Indemnity Company",
+      "value": "Pacific Crest Indemnity Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-09-01",
+        "to": "2026-08-31"
+      }
+    }
   },
   "billing": {
     "deposit_premium": {
@@ -966,7 +983,23 @@
           }
         }
       }
-    ]
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-10-29",
+      "value": "2026-10-29",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-10-29"
+      }
+    }
   },
   "records": {
     "received": [
@@ -7703,6 +7736,711 @@
                 "raw": "FIELD",
                 "sheet": "Payroll Register",
                 "cell": "D6"
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "42.50",
+            "value": 42.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                486.5,
+                89.7,
+                507.3,
+                100.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "42.50",
+                "page": 1,
+                "box": [
+                  486.5,
+                  89.7,
+                  507.3,
+                  100.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "127.50",
+            "value": 127.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                301.9,
+                92.6,
+                327.3,
+                103.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "127.50",
+                "page": 1,
+                "box": [
+                  301.9,
+                  92.6,
+                  327.3,
+                  103.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.1,
+                91.2,
+                417.3,
+                101.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.1,
+                  91.2,
+                  417.3,
+                  101.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "117.00",
+            "value": 117.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                482.1,
+                102.7,
+                507.5,
+                113.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "117.00",
+                "page": 1,
+                "box": [
+                  482.1,
+                  102.7,
+                  507.5,
+                  113.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "351.00",
+            "value": 351.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                302.1,
+                105.6,
+                327.5,
+                116.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "351.00",
+                "page": 1,
+                "box": [
+                  302.1,
+                  105.6,
+                  327.5,
+                  116.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.3,
+                104.2,
+                417.5,
+                114.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.3,
+                  104.2,
+                  417.5,
+                  114.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "139.50",
+            "value": 139.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                482.3,
+                115.7,
+                507.7,
+                126.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "139.50",
+                "page": 1,
+                "box": [
+                  482.3,
+                  115.7,
+                  507.7,
+                  126.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "418.50",
+            "value": 418.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                302.3,
+                118.6,
+                327.7,
+                129.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "418.50",
+                "page": 1,
+                "box": [
+                  302.3,
+                  118.6,
+                  327.7,
+                  129.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.5,
+                117.2,
+                417.7,
+                127.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.5,
+                  117.2,
+                  417.7,
+                  127.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "122.25",
+            "value": 122.25,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                482.5,
+                128.7,
+                507.9,
+                139.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "122.25",
+                "page": 1,
+                "box": [
+                  482.5,
+                  128.7,
+                  507.9,
+                  139.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "366.75",
+            "value": 366.75,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                302.6,
+                131.6,
+                327.9,
+                142.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "366.75",
+                "page": 1,
+                "box": [
+                  302.6,
+                  131.6,
+                  327.9,
+                  142.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                401.7,
+                130.2,
+                417.9,
+                140.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  401.7,
+                  130.2,
+                  417.9,
+                  140.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "102.50",
+            "value": 102.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                482.7,
+                141.7,
+                508.1,
+                152.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "102.50",
+                "page": 1,
+                "box": [
+                  482.7,
+                  141.7,
+                  508.1,
+                  152.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "307.50",
+            "value": 307.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                302.8,
+                144.6,
+                328.1,
+                155.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "307.50",
+                "page": 1,
+                "box": [
+                  302.8,
+                  144.6,
+                  328.1,
+                  155.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                402.0,
+                143.2,
+                418.1,
+                153.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.0,
+                  143.2,
+                  418.1,
+                  153.4
+                ]
               }
             ]
           }
@@ -16777,6 +17515,711 @@
               }
             ]
           }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "53.20",
+            "value": 53.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                487.5,
+                154.7,
+                508.3,
+                165.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "53.20",
+                "page": 1,
+                "box": [
+                  487.5,
+                  154.7,
+                  508.3,
+                  165.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "98.80",
+            "value": 98.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                307.6,
+                157.6,
+                328.3,
+                167.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "98.80",
+                "page": 1,
+                "box": [
+                  307.6,
+                  157.6,
+                  328.3,
+                  167.9
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                402.2,
+                156.2,
+                418.3,
+                166.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.2,
+                  156.2,
+                  418.3,
+                  166.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "176.40",
+            "value": 176.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                483.2,
+                167.7,
+                508.5,
+                178.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "176.40",
+                "page": 1,
+                "box": [
+                  483.2,
+                  167.7,
+                  508.5,
+                  178.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "327.60",
+            "value": 327.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                303.2,
+                170.6,
+                328.5,
+                181.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "327.60",
+                "page": 1,
+                "box": [
+                  303.2,
+                  170.6,
+                  328.5,
+                  181.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                402.4,
+                169.2,
+                418.5,
+                179.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.4,
+                  169.2,
+                  418.5,
+                  179.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "199.15",
+            "value": 199.15,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                483.4,
+                180.7,
+                508.7,
+                191.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "199.15",
+                "page": 1,
+                "box": [
+                  483.4,
+                  180.7,
+                  508.7,
+                  191.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "369.85",
+            "value": 369.85,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                303.4,
+                183.6,
+                328.7,
+                194.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "369.85",
+                "page": 1,
+                "box": [
+                  303.4,
+                  183.6,
+                  328.7,
+                  194.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                402.6,
+                182.2,
+                418.7,
+                192.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.6,
+                  182.2,
+                  418.7,
+                  192.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "168.35",
+            "value": 168.35,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                483.6,
+                193.7,
+                508.9,
+                204.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "168.35",
+                "page": 1,
+                "box": [
+                  483.6,
+                  193.7,
+                  508.9,
+                  204.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "312.65",
+            "value": 312.65,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                303.6,
+                196.6,
+                329.0,
+                207.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "312.65",
+                "page": 1,
+                "box": [
+                  303.6,
+                  196.6,
+                  329.0,
+                  207.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                402.8,
+                195.2,
+                418.9,
+                205.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  402.8,
+                  195.2,
+                  418.9,
+                  205.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "154.70",
+            "value": 154.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                483.8,
+                206.7,
+                509.1,
+                217.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "154.70",
+                "page": 1,
+                "box": [
+                  483.8,
+                  206.7,
+                  509.1,
+                  217.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "287.30",
+            "value": 287.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                303.8,
+                209.6,
+                329.2,
+                220.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "287.30",
+                "page": 1,
+                "box": [
+                  303.8,
+                  209.6,
+                  329.2,
+                  220.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                403.0,
+                208.2,
+                419.2,
+                218.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  403.0,
+                  208.2,
+                  419.2,
+                  218.4
+                ]
+              }
+            ]
+          }
         }
       ],
       "division_support": {
@@ -20713,6 +22156,711 @@
                 "raw": "FIELD",
                 "sheet": "Payroll Register",
                 "cell": "D9"
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "48.30",
+            "value": 48.3,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                488.6,
+                219.7,
+                509.4,
+                230.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "48.30",
+                "page": 1,
+                "box": [
+                  488.6,
+                  219.7,
+                  509.4,
+                  230.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "112.70",
+            "value": 112.7,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                304.0,
+                222.6,
+                329.4,
+                233.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "112.70",
+                "page": 1,
+                "box": [
+                  304.0,
+                  222.6,
+                  329.4,
+                  233.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                403.2,
+                221.2,
+                419.4,
+                231.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  403.2,
+                  221.2,
+                  419.4,
+                  231.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "147.60",
+            "value": 147.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                484.2,
+                232.7,
+                509.6,
+                243.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "147.60",
+                "page": 1,
+                "box": [
+                  484.2,
+                  232.7,
+                  509.6,
+                  243.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "344.40",
+            "value": 344.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                304.2,
+                235.6,
+                329.6,
+                246.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "344.40",
+                "page": 1,
+                "box": [
+                  304.2,
+                  235.6,
+                  329.6,
+                  246.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                403.4,
+                234.2,
+                419.6,
+                244.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  403.4,
+                  234.2,
+                  419.6,
+                  244.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "174.90",
+            "value": 174.9,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                484.4,
+                245.7,
+                509.8,
+                256.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "174.90",
+                "page": 1,
+                "box": [
+                  484.4,
+                  245.7,
+                  509.8,
+                  256.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "408.10",
+            "value": 408.1,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                304.4,
+                248.6,
+                329.8,
+                259.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "408.10",
+                "page": 1,
+                "box": [
+                  304.4,
+                  248.6,
+                  329.8,
+                  259.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                403.6,
+                247.2,
+                419.8,
+                257.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  403.6,
+                  247.2,
+                  419.8,
+                  257.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "151.50",
+            "value": 151.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                484.6,
+                258.7,
+                510.0,
+                269.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "151.50",
+                "page": 1,
+                "box": [
+                  484.6,
+                  258.7,
+                  510.0,
+                  269.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "353.50",
+            "value": 353.5,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                304.6,
+                261.6,
+                330.0,
+                272.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "353.50",
+                "page": 1,
+                "box": [
+                  304.6,
+                  261.6,
+                  330.0,
+                  272.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                403.8,
+                260.2,
+                420.0,
+                270.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  403.8,
+                  260.2,
+                  420.0,
+                  270.4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "132.60",
+            "value": 132.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                484.8,
+                271.7,
+                510.2,
+                282.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "132.60",
+                "page": 1,
+                "box": [
+                  484.8,
+                  271.7,
+                  510.2,
+                  282.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "309.40",
+            "value": 309.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                304.9,
+                274.6,
+                330.2,
+                285.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "309.40",
+                "page": 1,
+                "box": [
+                  304.9,
+                  274.6,
+                  330.2,
+                  285.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                404.0,
+                273.2,
+                420.2,
+                283.4
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  404.0,
+                  273.2,
+                  420.2,
+                  283.4
+                ]
               }
             ]
           }
@@ -28586,6 +30734,711 @@
                 "raw": "FIELD",
                 "sheet": "Payroll Register",
                 "cell": "D11"
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "33.20",
+            "value": 33.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                489.6,
+                284.7,
+                510.4,
+                295.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "33.20",
+                "page": 1,
+                "box": [
+                  489.6,
+                  284.7,
+                  510.4,
+                  295.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                314.3,
+                287.6,
+                330.4,
+                297.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.3,
+                  287.6,
+                  330.4,
+                  297.9
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-07-01",
+          "period_end": "2025-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "132.80",
+            "value": 132.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                395.1,
+                286.1,
+                420.4,
+                296.6
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "132.80",
+                "page": 1,
+                "box": [
+                  395.1,
+                  286.1,
+                  420.4,
+                  296.6
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "94.20",
+            "value": 94.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                489.8,
+                297.7,
+                510.6,
+                308.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "94.20",
+                "page": 1,
+                "box": [
+                  489.8,
+                  297.7,
+                  510.6,
+                  308.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                314.5,
+                300.6,
+                330.6,
+                310.9
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.5,
+                  300.6,
+                  330.6,
+                  310.9
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2025-10-01",
+          "period_end": "2025-12-31",
+          "hours": {
+            "status": "stated",
+            "raw": "376.80",
+            "value": 376.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                395.3,
+                299.1,
+                420.6,
+                309.6
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "376.80",
+                "page": 1,
+                "box": [
+                  395.3,
+                  299.1,
+                  420.6,
+                  309.6
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "107.40",
+            "value": 107.4,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                485.5,
+                310.7,
+                510.8,
+                321.1
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "107.40",
+                "page": 1,
+                "box": [
+                  485.5,
+                  310.7,
+                  510.8,
+                  321.1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                314.7,
+                313.6,
+                330.8,
+                323.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.7,
+                  313.6,
+                  330.8,
+                  323.8
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-01-01",
+          "period_end": "2026-03-31",
+          "hours": {
+            "status": "stated",
+            "raw": "429.60",
+            "value": 429.6,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                395.5,
+                312.1,
+                420.8,
+                322.5
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "429.60",
+                "page": 1,
+                "box": [
+                  395.5,
+                  312.1,
+                  420.8,
+                  322.5
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "94.20",
+            "value": 94.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                490.3,
+                323.7,
+                511.0,
+                334.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "94.20",
+                "page": 1,
+                "box": [
+                  490.3,
+                  323.7,
+                  511.0,
+                  334.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                314.9,
+                326.6,
+                331.0,
+                336.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  314.9,
+                  326.6,
+                  331.0,
+                  336.8
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "hours": {
+            "status": "stated",
+            "raw": "376.80",
+            "value": 376.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                395.7,
+                325.1,
+                421.0,
+                335.5
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "376.80",
+                "page": 1,
+                "box": [
+                  395.7,
+                  325.1,
+                  421.0,
+                  335.5
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5195",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "82.80",
+            "value": 82.8,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                490.5,
+                336.7,
+                511.2,
+                347.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "82.80",
+                "page": 1,
+                "box": [
+                  490.5,
+                  336.7,
+                  511.2,
+                  347.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5140",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "0.00",
+            "value": 0.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                315.1,
+                339.6,
+                331.3,
+                349.8
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "0.00",
+                "page": 1,
+                "box": [
+                  315.1,
+                  339.6,
+                  331.3,
+                  349.8
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "state": "CA",
+          "class_code": "5190",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "hours": {
+            "status": "stated",
+            "raw": "331.20",
+            "value": 331.2,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D012",
+              "page": 1,
+              "box": [
+                395.9,
+                338.1,
+                421.2,
+                348.5
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-01",
+              "to": "2026-09-30",
+              "note": "The span of the dates printed in its rows"
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "331.20",
+                "page": 1,
+                "box": [
+                  395.9,
+                  338.1,
+                  421.2,
+                  348.5
+                ]
               }
             ]
           }

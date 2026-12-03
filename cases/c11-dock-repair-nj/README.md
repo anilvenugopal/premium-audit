@@ -140,9 +140,9 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 121 |
-| Derived, with formula and every input verified | 187 |
-| Carrier system record | 67 |
+| Exact location, printed text verified | 185 |
+| Derived, with formula and every input verified | 253 |
+| Carrier system record | 69 |
 | Date printed where its validity says, and matching | 55 |
 | Unverified | 0 |
 
@@ -229,7 +229,7 @@ A held federal exposure finding, for one carpenter:
 
 ## The quality check
 
-tools/quality_check.py checked 11 files and 2339 labelled values.
+tools/quality_check.py checked 11 files and 2531 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -241,7 +241,7 @@ tools/quality_check.py checked 11 files and 2339 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1106 of 1106 confirmed (1086 exactly, 16 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1234 of 1234 confirmed (1086 exactly, 144 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 
