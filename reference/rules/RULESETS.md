@@ -26,6 +26,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0018 | sha256:f9c327b95813e2b26c3d16a7068a7d1a214dfaab1d1977e160b758197430259a | 2026-12-03 | none yet | draft |
 | RS-R2-0019 | sha256:b383991cace1eee536bf4eef5f3e42267c8b975b5cd35945b16add54be37eb06 | 2026-12-03 | none yet | draft |
 | RS-R2-0020 | sha256:c0da524d3aaca83142e801cd637217aaa102df1870920dc0bc776bcd2acdd44a | 2026-12-03 | none yet | draft |
+| RS-R2-0021 | sha256:be4f3fd92bf3432980087b3bf4ee6f9065ab3054dec223f50e0f97ba15c4cf1f | 2026-12-03 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -64,3 +65,5 @@ RS-R2-0018 makes every completed workers compensation audit run the rule STATIST
 RS-R2-0019 lets a case run the rule CLASSIFICATION-CORRECTION-TIMING. A reclassification that raises premium and is found in the last 90 days of the term, or after it, applies only to the renewal policy, so the audit keeps this term in the class the insured reported. Case W18 is the first to run it.
 
 RS-R2-0020 lets a case run the rule PRINCIPAL-BUSINESS. It reads the audited payroll and the payroll held for an entity the policy does not name. Case W2 is the first to run it. No result changes except the trace.
+
+RS-R2-0021 lets a case run the rule MULTIPLE-BASIC-CLASSES for its insured subcontractors. An insured subcontractor is classed by its own work, so the rule moves nothing. Case W1 is the first to run it. No result changes except the trace.

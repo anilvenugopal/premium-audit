@@ -483,6 +483,8 @@ class Evaluation:
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
+        ops = self.insured_subcontractor_operations() if spec.get('multiple_basic_classes') else []
+        if ops: self.engine.run('MULTIPLE-BASIC-CLASSES', ctx, operations=ops)
         if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
         if spec.get('classification_timing') is not None: self.engine.run('CLASSIFICATION-CORRECTION-TIMING', ctx, corrections=self.timing_items(spec['classification_timing']))
         # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.
@@ -503,6 +505,11 @@ class Evaluation:
         self.run_stage('outcome', ctx, **self.statistical_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx))
         return self.assemble(ctx)
+
+    def insured_subcontractor_operations(self):
+        """The work of each subcontractor whose payments were all covered by its own workers compensation. Such a subcontractor is classed by its own work, so the rule MULTIPLE-BASIC-CLASSES moves nothing for it."""
+        return [{'state': s['state'], 'class_code': s['class_code'], 'amount': m(sum((D(str(x['amount'])) for x in s['payments']), D(0))), 'insured_subcontractor': True}
+                for s in self.spec.get('subcontractors', []) if s['payments'] and all(x.get('covered', s.get('insured', True)) for x in s['payments'])]
 
     def principal_classes(self, ctx):
         """The payroll of every operation of the insured, by state and class, for PRINCIPAL-BUSINESS: the audited payroll and the payroll held for an entity the policy does not name."""

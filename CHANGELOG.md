@@ -825,3 +825,14 @@ Cases rebuilt: all 23. No result changes in any case apart from `trace` and `rul
 - The answer has no effect on the result. The restaurant's own classes decide the same way, so the case does not show a principal business that differs from the governing class.
 - The determination is in the trace only. The result schema has no field for it.
 - The rule becomes an input to MULTIPLE-BASIC-CLASSES in the next step, for W1 and W12.
+
+### 2026-12-03, work package 6, cases W1 and W12 (multiple basic classes)
+
+Cases rebuilt: all 23. No result changes in any case apart from `trace` and `ruleset` (RS-R2-0021). W1 gains one trace entry and a line in its spec (`multiple_basic_classes`). W1's final premium is unchanged at 65,023.42. Tests: 683. Checks: schema, cross case, catalogue and matching report no errors. No document, label or payload changed, so I did not run the slow quality and payload against document checks.
+
+**W1, an insured subcontractor is classed by its own work.** The rule MULTIPLE-BASIC-CLASSES runs for the subcontractor whose payments were all covered by its own workers compensation (S04, the sheet metal contractor, 57,000.00 paid). The rule moves nothing for such a subcontractor, so the trace says 0.00 of payroll moved.
+
+**W12 is not planted.** The specification asks for construction operations divided by records. W12 already divides the framers' pay between framing and finish carpentry by the time records, through the interchange of labor rule. The other branch of the rule, a construction operation without separate records, sends the pay to the highest rated class at the job. In Florida that class is 5645 (framing, 8.70 per 100 for 2025), which is the class the framers already carry, so a worker without records would stay where he is. Planting it would add a person and documents and change nothing in the result. I did not do it. The branch is covered by unit tests.
+
+- The determination of the three conditions for a second basic class has no case. The rule's three conditions are my reading of Rule 1-D-3 and need the licensed text, as before.
+- The class of the insured subcontractor's own work is not tested against a table, because the rule does not move anything for it.

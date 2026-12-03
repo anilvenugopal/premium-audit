@@ -2341,6 +2341,35 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "MULTIPLE-BASIC-CLASSES",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "classification_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "second_basic_class_conditions",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "moved": "0.00"
+      },
+      "explanation": "Basic classes: 0.00 of payroll moved to the principal class"
+    },
+    {
       "rule_id": "PAYROLL-COMPONENT-TREATMENT",
       "version": "1.0",
       "inputs": [
@@ -3270,8 +3299,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0020",
-    "content_hash": "sha256:c0da524d3aaca83142e801cd637217aaa102df1870920dc0bc776bcd2acdd44a"
+    "id": "RS-R2-0021",
+    "content_hash": "sha256:be4f3fd92bf3432980087b3bf4ee6f9065ab3054dec223f50e0f97ba15c4cf1f"
   },
   "date_check": {
     "audit_period": {

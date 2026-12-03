@@ -47,3 +47,12 @@ def test_version_boundary():
 def test_nothing_to_do():
     ev = make(**KW); ctx, entry = run(RULE, ev)
     assert entry is None and not ctx.acc.get('adjustments') and not ctx.acc['review_items']
+
+
+def test_case_facts_hold_only_the_subcontractors_whose_payments_were_all_covered():
+    ev = make(state='GA'); ev.spec['subcontractors'] = [
+        {'state': 'GA', 'class_code': '5551', 'payments': [{'amount': 100, 'covered': True}, {'amount': 50.5, 'covered': True}]},
+        {'state': 'GA', 'class_code': '5551', 'payments': [{'amount': 10, 'covered': True}, {'amount': 20, 'covered': False}]}]
+    ops = ev.insured_subcontractor_operations()
+    assert len(ops) == 1 and ops[0]['amount'] == D('150.50') and ops[0]['insured_subcontractor'] is True
+    ctx, entry = run(RULE, ev, operations=ops); assert entry['output']['moved'] == '0.00' and not ctx.acc['adjustments']

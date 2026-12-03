@@ -36,7 +36,7 @@ depends_on: []
 sequence: 90
 
 # What the rule does, written for an auditor.
-explanation: 'A second basic class stands only when all three conditions hold: a separate and distinct operation, not incidental to the first, with separate payroll records. Otherwise the operation takes the principal class. A construction operation without separate records takes the highest rated class at the job. An insured subcontractor is classed by its own work. The three conditions are my reading of Rule 1-D-3 and need the licensed text.'
+explanation: 'A second basic class stands only when all three conditions hold: a separate and distinct operation, not incidental to the first, with separate payroll records. Otherwise the operation takes the principal class. A construction operation without separate records takes the highest rated class at the job. An insured subcontractor is classed by its own work. The three conditions are my reading of Rule 1-D-3 and need the licensed text. A case runs it for its insured subcontractors when its spec asks for it (multiple_basic_classes). The answer is in the trace.'
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Basic classes: {moved} of payroll moved to the principal class'
@@ -125,6 +125,7 @@ versions:
     - tests/rules/test_MULTIPLE-BASIC-CLASSES.py::conditions_come_from_the_table
     - tests/rules/test_MULTIPLE-BASIC-CLASSES.py::version_boundary
     - tests/rules/test_MULTIPLE-BASIC-CLASSES.py::nothing_to_do
+    - tests/rules/test_MULTIPLE-BASIC-CLASSES.py::case_facts_hold_only_the_subcontractors_whose_payments_were_all_covered
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -134,4 +135,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: Case W1 runs the rule for its insured subcontractor
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W1 tests the class of an insured subcontractor'
   ticket: null
