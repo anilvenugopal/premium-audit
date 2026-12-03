@@ -8,9 +8,9 @@ An office services company in Richmond, Virginia, with a clean audit and no mate
 | Policy | WC-VA-2208815, 2025-04-01 to 2026-04-01, states VA |
 | Carrier and agent | Peachstate Mutual Insurance Company, through Capital City Insurance Group |
 | Outcome | Complete, no material change |
-| Final premium | 2,120.00, against a deposit of 2,125.95 |
-| Adjustment | -5.95 |
-| Files received | 10 files holding 19 documents |
+| Final premium | 2,569.68, against a deposit of 2,125.95 |
+| Adjustment | 443.73 |
+| Files received | 11 files holding 20 documents |
 | Planted data quality issues | 1 |
 
 ## The scenario
@@ -91,6 +91,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D017 | [RE Where our staff work.eml](documents/RE%20Where%20our%20staff%20work.eml) | Lease | attachment Office lease Suite 1100.docx inside the email | The office lease for Suite 1100, as a Word file attached to the email |
 | D018 | [RE Where our staff work.eml](documents/RE%20Where%20our%20staff%20work.eml) | Mileage or travel log | attachment Mileage log Apr25-Mar26.xlsx inside the email | The mileage log of client visits for the policy year, a spreadsheet attached to the email |
 | D019 | [Payroll register 2024.xlsx](documents/Payroll%20register%202024.xlsx) | Payroll register | XLSX |  |
+| D020 | [Job description - Day Care Teacher.pdf](documents/Job%20description%20-%20Day%20Care%20Teacher.pdf) | Job description | PDF, 1 page |  |
 
 ## The planted data quality issues
 
@@ -105,18 +106,21 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F1 Exposure differs from estimate | F1-VA-8742 | confirmed | 1,000.12 | 2.76 |
 | F1 Exposure differs from estimate | F1-VA-8803 | confirmed | -8,000.00 | -4.56 |
 | F1 Exposure differs from estimate | F1-VA-8810 | confirmed | -2,401.22 | -2.74 |
+| F1 Exposure differs from estimate | F1-VA-99010 | confirmed | 44,000.06 | 443.08 |
+| F3 Wrong classification | F3-120 | confirmed | 23,000.12 | 205.39 |
+| F3 Wrong classification | F3-121 | confirmed | 20,999.94 | 187.53 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | VA |  |  | 1,856.22 |
-| experience mod | VA |  | 0.95 | 1,763.41 |
-| standard premium | VA |  |  | 1,763.41 |
-| premium discount | VA |  |  | 1,763.41 |
-| expense constant | VA |  |  | 1,923.41 |
-| terrorism | VA |  |  | 2,120.00 |
-| minimum premium | VA |  |  | 2,120.00 |
+| manual premium | VA |  |  | 2,322.62 |
+| experience mod | VA |  | 0.95 | 2,206.49 |
+| standard premium | VA |  |  | 2,206.49 |
+| premium discount | VA |  |  | 2,206.49 |
+| expense constant | VA |  |  | 2,366.49 |
+| terrorism | VA |  |  | 2,569.68 |
+| minimum premium | VA |  |  | 2,569.68 |
 
 ## How the extracted data is traced
 
@@ -124,10 +128,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 206 |
-| Derived, with formula and every input verified | 82 |
-| Carrier system record | 75 |
-| Date printed where its validity says, and matching | 73 |
+| Exact location, printed text verified | 226 |
+| Derived, with formula and every input verified | 85 |
+| Carrier system record | 76 |
+| Date printed where its validity says, and matching | 79 |
 | Unverified | 0 |
 
 Two values show the evidence W9 adds.
@@ -205,7 +209,7 @@ The first trip in the mileage log, each cell labelled where it sits in the attac
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 6343 labelled values.
+tools/quality_check.py checked 11 files and 7005 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -217,7 +221,7 @@ tools/quality_check.py checked 10 files and 6343 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1054 of 1054 confirmed (1054 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1164 of 1164 confirmed (1164 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

@@ -128,7 +128,7 @@
     {
       "check_id": "classification",
       "order": 8,
-      "result": "passed",
+      "result": "raised_findings",
       "fields_read": [
         {
           "field": "workers[*].class_assignments",
@@ -266,6 +266,157 @@
         }
       ],
       "missing_signals": []
+    },
+    {
+      "instance_id": "F1-VA-99010",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "VA",
+      "class_code": "99010",
+      "exposure_change": 44000.06,
+      "premium_change": 443.08,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "VA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].class_code",
+          "raw": "8810",
+          "value": "8810",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "policy.estimated_exposure[1].class_code",
+          "raw": "8742",
+          "value": "8742",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "policy.estimated_exposure[2].class_code",
+          "raw": "8803",
+          "value": "8803",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-120",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "VA",
+      "class_code": "99010",
+      "exposure_change": 23000.12,
+      "premium_change": 205.39,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General exclusion: an employer-operated day care is classified separately",
+        "state": "VA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[120].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department DAYCARE",
+            "parts": [
+              {
+                "document_id": "D019",
+                "raw": "DAYCARE",
+                "sheet": "Payroll Register",
+                "cell": "D24"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Cares for the children of the insured's own staff on its premises"
+        },
+        {
+          "check": "wording of the basic class",
+          "result": "passed",
+          "note": "Class 8810 does not include a day care"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-121",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "VA",
+      "class_code": "99010",
+      "exposure_change": 20999.94,
+      "premium_change": 187.53,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General exclusion: an employer-operated day care is classified separately",
+        "state": "VA",
+        "edition_effective_date": "2025-04-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[121].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department DAYCARE",
+            "parts": [
+              {
+                "document_id": "D019",
+                "raw": "DAYCARE",
+                "sheet": "Payroll Register",
+                "cell": "D25"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Assists in the day care for the insured's staff"
+        },
+        {
+          "check": "wording of the basic class",
+          "result": "passed",
+          "note": "Class 8810 does not include a day care"
+        }
+      ],
+      "missing_signals": []
     }
   ],
   "exposure_by_state_class": [
@@ -301,6 +452,17 @@
       "computed_from": [
         "workers of named insureds in VA class 8810, check dates 2025-04-01 to 2026-03-31"
       ]
+    },
+    {
+      "state": "VA",
+      "class_code": "99010",
+      "basis": "payroll",
+      "estimated": 0.0,
+      "audited": 44000.06,
+      "difference": 44000.06,
+      "computed_from": [
+        "workers of named insureds in VA class 99010, check dates 2025-04-01 to 2026-03-31"
+      ]
     }
   ],
   "premium": {
@@ -310,8 +472,8 @@
         "order": 1,
         "step": "manual_premium",
         "state": "VA",
-        "input": 1310598.9,
-        "output": 1856.22,
+        "input": 1354598.96,
+        "output": 2322.62,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -323,9 +485,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "VA",
-        "input": 1856.22,
+        "input": 2322.62,
         "factor": 0.95,
-        "output": 1763.41,
+        "output": 2206.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -337,14 +499,14 @@
         "order": 3,
         "step": "standard_premium",
         "state": "VA",
-        "output": 1763.41
+        "output": 2206.49
       },
       {
         "order": 4,
         "step": "premium_discount",
         "state": "VA",
-        "input": 1763.41,
-        "output": 1763.41,
+        "input": 2206.49,
+        "output": 2206.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -356,8 +518,8 @@
         "order": 5,
         "step": "expense_constant",
         "state": "VA",
-        "input": 1763.41,
-        "output": 1923.41,
+        "input": 2206.49,
+        "output": 2366.49,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -369,8 +531,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "VA",
-        "input": 1923.41,
-        "output": 2120.0,
+        "input": 2366.49,
+        "output": 2569.68,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -382,8 +544,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "VA",
-        "input": 2120.0,
-        "output": 2120.0,
+        "input": 2569.68,
+        "output": 2569.68,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -392,24 +554,40 @@
         }
       }
     ],
-    "standard_premium": 1763.41,
-    "final_premium": 2120.0,
+    "standard_premium": 2206.49,
+    "final_premium": 2569.68,
     "deposit": 2125.95,
     "interim_billed": 0.0,
-    "adjustment": -5.95,
+    "adjustment": 443.73,
     "reconciliation": {
       "estimated_premium": 2125.95,
       "steps": [
         {
           "order": 1,
           "kind": "finding",
+          "ref": "F3-120",
+          "description": "General exclusion: an employer-operated day care is classified separately",
+          "amount": 205.39,
+          "running_total": 2331.34
+        },
+        {
+          "order": 2,
+          "kind": "finding",
+          "ref": "F3-121",
+          "description": "General exclusion: an employer-operated day care is classified separately",
+          "amount": 187.53,
+          "running_total": 2518.87
+        },
+        {
+          "order": 3,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": -5.95,
-          "running_total": 2120.0
+          "amount": 50.81,
+          "running_total": 2569.68
         }
       ],
-      "final_premium": 2120.0,
+      "final_premium": 2569.68,
       "residual": 0.0
     }
   },
@@ -429,8 +607,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 352853.55,
-        "amount_b": 352853.55,
+        "amount_a": 364699.72,
+        "amount_b": 364699.72,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -440,9 +618,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 338739.1,
-        "amount_b": 352853.55,
-        "difference": -14114.45,
+        "amount_a": 350111.44,
+        "amount_b": 364699.72,
+        "difference": -14588.28,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -451,8 +629,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 302445.9,
-        "amount_b": 302445.9,
+        "amount_a": 312599.76,
+        "amount_b": 312599.76,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -462,9 +640,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 290347.8,
-        "amount_b": 302445.9,
-        "difference": -12098.1,
+        "amount_a": 300095.52,
+        "amount_b": 312599.76,
+        "difference": -12504.24,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -473,8 +651,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 352853.55,
-        "amount_b": 352853.55,
+        "amount_a": 364699.72,
+        "amount_b": 364699.72,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -484,9 +662,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 338739.1,
-        "amount_b": 352853.55,
-        "difference": -14114.45,
+        "amount_a": 350111.44,
+        "amount_b": 364699.72,
+        "difference": -14588.28,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -495,8 +673,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 302445.9,
-        "amount_b": 302445.9,
+        "amount_a": 312599.76,
+        "amount_b": 312599.76,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -506,9 +684,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 290347.8,
-        "amount_b": 302445.9,
-        "difference": -12098.1,
+        "amount_a": 300095.52,
+        "amount_b": 312599.76,
+        "difference": -12504.24,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -517,8 +695,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2026-Q1",
-        "amount_a": 352853.55,
-        "amount_b": 352853.55,
+        "amount_a": 364699.72,
+        "amount_b": 364699.72,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -528,9 +706,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2026-Q1",
-        "amount_a": 338739.1,
-        "amount_b": 352853.55,
-        "difference": -14114.45,
+        "amount_a": 350111.44,
+        "amount_b": 364699.72,
+        "difference": -14588.28,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -539,8 +717,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2026-Q2",
-        "amount_a": 100815.3,
-        "amount_b": 100815.3,
+        "amount_a": 104199.92,
+        "amount_b": 104199.92,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -550,9 +728,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2026-Q2",
-        "amount_a": 96782.6,
-        "amount_b": 100815.3,
-        "difference": -4032.7,
+        "amount_a": 100031.84,
+        "amount_b": 104199.92,
+        "difference": -4168.08,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       }
@@ -560,7 +738,7 @@
     "payroll_by_state": [
       {
         "state": "VA",
-        "amount": 1310598.9,
+        "amount": 1354598.96,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -744,6 +922,46 @@
             "decisive": true
           }
         ]
+      },
+      {
+        "instance_id": "F1-VA-99010",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].class_code",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure[1].class_code",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure[2].class_code",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-120",
+        "fields": [
+          {
+            "field": "workers[120].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-121",
+        "fields": [
+          {
+            "field": "workers[121].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
       }
     ]
   },
@@ -773,6 +991,12 @@
       "class_code": "8810",
       "basis": "payroll",
       "amount": 897598.78
+    },
+    {
+      "state": "VA",
+      "class_code": "99010",
+      "basis": "payroll",
+      "amount": 44000.06
     }
   ],
   "trace": [
@@ -782,7 +1006,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 144,
+          "values": 160,
           "from": "2024-01-05",
           "to": "2026-03-27",
           "documents": [
@@ -836,13 +1060,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 84,
-        "out_of_period": 76,
+        "used": 92,
+        "out_of_period": 84,
         "split": 1,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 84 facts used, 76 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 92 facts used, 84 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -973,7 +1197,7 @@
       "inputs": [
         {
           "path": "workers[*].worker_type",
-          "values": 18,
+          "values": 20,
           "from": "2024-01-05",
           "to": "2024-01-05",
           "documents": [
@@ -1007,7 +1231,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 144,
+          "values": 160,
           "from": "2024-01-05",
           "to": "2026-03-27",
           "documents": [
@@ -1131,12 +1355,42 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "GENERAL-EXCLUSIONS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "VA",
+            "class_code": "8810",
+            "effective_from": "2025-04-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-04-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 4,
+        "moved": "44000.06"
+      },
+      "explanation": "General exclusions: 44000.06 of payroll placed in the right class"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 144,
+          "values": 160,
           "from": "2024-01-05",
           "to": "2026-03-27",
           "documents": [
@@ -1159,7 +1413,7 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "findings": 3,
+        "findings": 4,
         "floor": "1.00"
       },
       "explanation": "F1: 1.00 floor applied to exposure by state and class"
@@ -1170,7 +1424,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 144,
+          "values": 160,
           "from": "2024-01-05",
           "to": "2026-03-27",
           "documents": [
@@ -1376,7 +1630,9 @@
         "date": "2025-04-01",
         "basis": "policy_effective_date"
       },
-      "output": {},
+      "output": {
+        "findings": 2
+      },
       "explanation": "F3: payroll reclassified"
     },
     {
@@ -1495,7 +1751,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 144,
+          "values": 160,
           "from": "2024-01-05",
           "to": "2026-03-27",
           "documents": [
@@ -1537,6 +1793,14 @@
             "class_code": "8810",
             "effective_from": "2025-04-01"
           }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "VA",
+            "class_code": "99010",
+            "effective_from": "2025-04-01"
+          }
         }
       ],
       "selected_by": {
@@ -1545,10 +1809,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "1856.22",
-        "payroll": "1310598.90"
+        "manual": "2322.62",
+        "payroll": "1354598.96"
       },
-      "explanation": "Manual premium of 1856.22 on 1310598.90 of payroll"
+      "explanation": "Manual premium of 2322.62 on 1354598.96 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -1592,9 +1856,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "1763.41"
+        "standard": "2206.49"
       },
-      "explanation": "Standard premium 1763.41"
+      "explanation": "Standard premium 2206.49"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -1731,9 +1995,9 @@
       },
       "output": {
         "steps": 1,
-        "charges": "196.59"
+        "charges": "203.19"
       },
-      "explanation": "Terrorism and catastrophe charges of 196.59"
+      "explanation": "Terrorism and catastrophe charges of 203.19"
     },
     {
       "rule_id": "PS-MINIMUM",
@@ -1741,7 +2005,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 144,
+          "values": 160,
           "from": "2024-01-05",
           "to": "2026-03-27",
           "documents": [
@@ -1776,10 +2040,10 @@
       },
       "output": {
         "steps": 1,
-        "minimum": "218.00",
-        "final": "2120.00"
+        "minimum": "372.00",
+        "final": "2569.68"
       },
-      "explanation": "Minimum premium test gave final premium 2120.00"
+      "explanation": "Minimum premium test gave final premium 2569.68"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -1799,10 +2063,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 1,
+        "steps": 3,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 1 steps, residual 0.0"
+      "explanation": "Reconciliation in 3 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -1852,10 +2116,10 @@
       "output": {
         "code": "complete_no_material_change",
         "row": "2",
-        "due": "-5.95",
+        "due": "443.73",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_no_material_change, by decision table row 2, with -5.95 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_no_material_change, by decision table row 2, with 443.73 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -1913,14 +2177,14 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "raised": 1
+        "raised": 2
       },
-      "explanation": "Check results set, 1 checks raised findings"
+      "explanation": "Check results set, 2 checks raised findings"
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-R2-0016",
+    "content_hash": "sha256:9d7b1fd05948b1b4d0e56ef4164ea424df752b9d5a0793eaa77a4c3f1f5c0604"
   },
   "date_check": {
     "audit_period": {
@@ -1928,8 +2192,8 @@
       "to": "2026-03-31"
     },
     "counts": {
-      "used": 84,
-      "out_of_period": 76,
+      "used": 92,
+      "out_of_period": 84,
       "split": 1,
       "unknown_period": 0,
       "conflicts": 0
@@ -1938,7 +2202,7 @@
       {
         "document_id": "D019",
         "record_type": "payroll_register",
-        "count": 76,
+        "count": 84,
         "period": {
           "from": "2024-01-01",
           "to": "2024-12-31"

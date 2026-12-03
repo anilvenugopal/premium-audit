@@ -51,10 +51,10 @@ Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builde
 
 ## What it holds now
 
-158 rows. States: 23 states.
+160 rows. States: 23 states.
 Effective dates run from 2024-07-01 to 2026-10-01.
-Verified: needs_licensed_confirmation 158.
-Most common sources: Near published levels for the class and state (158 rows).
+Verified: design_decision 2, needs_licensed_confirmation 158.
+Most common sources: Near published levels for the class and state (158 rows); Test value set by the project for case W9, with the test class. Replace it with the bureau rate (2 rows).
 
 ## Known gaps
 

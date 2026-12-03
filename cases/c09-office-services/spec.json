@@ -551,6 +551,7 @@
     "Subject: Audit documents",
     "",
     "Attached are the documents for our workers compensation audit. Everyone works from our Byrd Street office except the sales team and our two consultants, who visit client offices.",
+    "We also run a small day care for our staff's children on the second floor of the building. Its two teachers are on our payroll.",
     "We do not use subcontractors or temporary staff.",
     "{{PER-0044:legal_name}}",
     "Team Lead, Finance"
@@ -1123,6 +1124,26 @@
    "from": "2024-01-01",
    "to": "2024-12-31",
    "file": "Payroll register 2024.xlsx"
+  },
+  {
+   "key": "jd-daycare",
+   "type": "text_document",
+   "file": "Job description - Day Care Teacher.pdf",
+   "content": {
+    "doc_type": "job_description",
+    "letterhead": [
+     "{{ORG-0063:legal_name}}",
+     "Position Description"
+    ],
+    "title": "DAY CARE TEACHER",
+    "paragraphs": [
+     [
+      "h",
+      "Summary"
+     ],
+     "Cares for the children of the company's employees in the day care on the second floor of the Byrd Street office, from 7 a.m. to 6 p.m. Does no office work."
+    ]
+   }
   }
  ],
  "defects": [
@@ -1144,7 +1165,7 @@
  "expected": {
   "reason_code": "within_tolerance"
  },
- "narrative": "# Case W9: {{ORG-0063:names.1}}, Richmond, Virginia\n\nWorkers' compensation final audit by telephone. Policy WC-VA-2208815, 1 April 2025 to 1 April 2026, written by {{ORG-0012:legal_name}}. Virginia only (NCCI).\n\n## The insured's year\n\nTwelve office staff and the President work in the Byrd Street office (8810). Three account executives sell outside (8742). Two systems consultants travel to client offices (8803). There are no subcontractors, temporary workers or officers excluded.\n\n## The records\n\nThe 941s, Virginia Employment Commission reports, payroll register and W-3 agree. The officer resolution confirms the President's salary and inclusion. The records carry one defect. The office manager also sent the 2024 payroll register by mistake. It falls before the policy period, so it is set aside, and it changes no premium.\n\n## Expected results\n\nEach class differs slightly from its estimate, so F1 is recorded for each. The premium change is within the carrier tolerance of 500.00, and the outcome is complete with no material change. This case tests that the system raises nothing beyond what the records show, and sets aside a record from the wrong year.\n",
+ "narrative": "# Case W9: {{ORG-0063:names.1}}, Richmond, Virginia\n\nWorkers' compensation final audit by telephone. Policy WC-VA-2208815, 1 April 2025 to 1 April 2026, written by {{ORG-0012:legal_name}}. Virginia only (NCCI).\n\n## The insured's year\n\nTwelve office staff and the President work in the Byrd Street office (8810). Three account executives sell outside (8742). Two systems consultants travel to client offices (8803). The company also runs a day care for its employees' children on the second floor, with a teacher and an assistant on payroll. The insured reports both in 8810. There are no subcontractors, temporary workers or officers excluded.\n\n## The records\n\nThe 941s, Virginia Employment Commission reports, payroll register and W-3 agree. The officer resolution confirms the President's salary and inclusion. The records carry one defect. The office manager also sent the 2024 payroll register by mistake. It falls before the policy period, so it is set aside, and it changes no premium.\n\n## Expected results\n\nEach class differs slightly from its estimate, so F1 is recorded for each. The class wording of 8810 does not include a day care, so the two day care workers are classified separately (F3). The bureau class for such a day care could not be confirmed, so the case uses a test class, 99010. The premium change is within the carrier tolerance of 500.00, and the outcome is complete with no material change. This case tests that the system raises nothing beyond what the records show, and sets aside a record from the wrong year.\n",
  "registration_doc": "sos-va",
  "operations_evidence": [
   [
@@ -1216,5 +1237,83 @@
    "",
    "```json\n[\n  {\n    \"field\": \"row[T-001].trip\",\n    \"raw\": \"T-001\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"A6\"\n  },\n  {\n    \"field\": \"row[T-001].date\",\n    \"raw\": \"04/07/2025\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"B6\"\n  },\n  {\n    \"field\": \"row[T-001].employee\",\n    \"raw\": \"Priya Raman\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"C6\"\n  },\n  {\n    \"field\": \"row[T-001].destination\",\n    \"raw\": \"Roanoke VA\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"D6\"\n  },\n  {\n    \"field\": \"row[T-001].purpose\",\n    \"raw\": \"Client onboarding\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"E6\"\n  },\n  {\n    \"field\": \"row[T-001].miles\",\n    \"raw\": \"382\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"F6\"\n  },\n  {\n    \"field\": \"row[T-001].reimbursed\",\n    \"raw\": \"267.40\",\n    \"sheet\": \"Mileage\",\n    \"cell\": \"G6\"\n  }\n]\n```"
   ]
- }
+ },
+ "added_people": [
+  {
+   "entity": "E1",
+   "dept": "DAYCARE",
+   "state": "VA",
+   "location": "L1",
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "hire": null,
+   "term": null,
+   "id": "120",
+   "name": "Renee Dalton",
+   "kind": "salary",
+   "rate": 23000,
+   "title": "Day Care Teacher",
+   "ssn": "940-45-1810",
+   "activity": "day_care",
+   "basic_class": "8810",
+   "separate_class": "99010",
+   "class": {
+    "insured": "8810",
+    "audited": "rule:general_exclusion",
+    "finding": "F3",
+    "rule": "General exclusion: an employer-operated day care is classified separately",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Cares for the children of the insured's own staff on its premises"
+     },
+     {
+      "check": "wording of the basic class",
+      "result": "passed",
+      "note": "Class 8810 does not include a day care"
+     }
+    ]
+   }
+  },
+  {
+   "entity": "E1",
+   "dept": "DAYCARE",
+   "state": "VA",
+   "location": "L1",
+   "fed": 0.11,
+   "k401": 0.04,
+   "state_rate": 0.0575,
+   "hire": null,
+   "term": null,
+   "id": "121",
+   "name": "Priscilla Mott",
+   "kind": "salary",
+   "rate": 21000,
+   "title": "Day Care Assistant",
+   "ssn": "940-45-1811",
+   "activity": "day_care",
+   "basic_class": "8810",
+   "separate_class": "99010",
+   "class": {
+    "insured": "8810",
+    "audited": "rule:general_exclusion",
+    "finding": "F3",
+    "rule": "General exclusion: an employer-operated day care is classified separately",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Assists in the day care for the insured's staff"
+     },
+     {
+      "check": "wording of the basic class",
+      "result": "passed",
+      "note": "Class 8810 does not include a day care"
+     }
+    ]
+   }
+  }
+ ]
 }

@@ -400,6 +400,82 @@
         "election": "included"
       },
       "ssn": "964-44-9077"
+    },
+    {
+      "entity": "E1",
+      "dept": "DAYCARE",
+      "state": "VA",
+      "location": "L1",
+      "fed": 0.11,
+      "k401": 0.04,
+      "state_rate": 0.0575,
+      "hire": null,
+      "term": null,
+      "id": "120",
+      "name": "Renee Dalton",
+      "kind": "salary",
+      "rate": 23000,
+      "title": "Day Care Teacher",
+      "ssn": "940-45-1810",
+      "activity": "day_care",
+      "basic_class": "8810",
+      "separate_class": "99010",
+      "class": {
+        "insured": "8810",
+        "audited": "rule:general_exclusion",
+        "finding": "F3",
+        "rule": "General exclusion: an employer-operated day care is classified separately",
+        "checks": [
+          {
+            "check": "job duties",
+            "result": "passed",
+            "note": "Cares for the children of the insured's own staff on its premises"
+          },
+          {
+            "check": "wording of the basic class",
+            "result": "passed",
+            "note": "Class 8810 does not include a day care"
+          }
+        ]
+      }
+    },
+    {
+      "entity": "E1",
+      "dept": "DAYCARE",
+      "state": "VA",
+      "location": "L1",
+      "fed": 0.11,
+      "k401": 0.04,
+      "state_rate": 0.0575,
+      "hire": null,
+      "term": null,
+      "id": "121",
+      "name": "Priscilla Mott",
+      "kind": "salary",
+      "rate": 21000,
+      "title": "Day Care Assistant",
+      "ssn": "940-45-1811",
+      "activity": "day_care",
+      "basic_class": "8810",
+      "separate_class": "99010",
+      "class": {
+        "insured": "8810",
+        "audited": "rule:general_exclusion",
+        "finding": "F3",
+        "rule": "General exclusion: an employer-operated day care is classified separately",
+        "checks": [
+          {
+            "check": "job duties",
+            "result": "passed",
+            "note": "Assists in the day care for the insured's staff"
+          },
+          {
+            "check": "wording of the basic class",
+            "result": "passed",
+            "note": "Class 8810 does not include a day care"
+          }
+        ]
+      }
     }
   ],
   "subcontractors": []

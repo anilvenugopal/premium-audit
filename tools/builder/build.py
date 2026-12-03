@@ -283,6 +283,7 @@ def main(folder):
         else: ex_['reason_code'] = revised_reason
         # Revised audit: every record, and only the issues still open or settled by the late records.
         case.labels, case.register, case.truth.subcontractors = labels, [d for d in register if not d.get('first_only')], subs
+        rev['_running'] = 'revised'   # tells the answer key that this is the revised audit, made after the insured's dispute
         evaluate_and_write(case, '', 'revised', rev['revised_run_id'], case.spec['audit']['completed_at'], {'billed_date': rev['revised_billed_date'], 'dispute_status': 'resolved', 'revised_from_run_id': rev['first_run_id'], 'close_reason': rev['close_reason']})
     else:
         evaluate_and_write(case, '', 'final', 'expected', case.spec['audit']['completed_at'], None)

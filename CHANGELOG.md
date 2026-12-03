@@ -736,3 +736,24 @@ Result change:
 Pay that the audit keeps raises the premium, because it adds to payroll. Pay that the audit removes has no effect on the final premium, because the register held it and the audit takes it out again, so only the findings show it. The treatment of commission and of holiday and vacation pay in every state, and of discounts and uniform allowances, rests on test rows marked `needs_licensed_confirmation`. Kansas and South Dakota are marked conditional for holiday and vacation pay and no case uses them.
 
 Not planted from the matrix: W10's piecework, tool allowances, abrasive blasting and class wording test. They need rows or a class that are not loaded yet.
+
+### 2026-12-02, work package 6, cases W9 and W19
+
+Cases rebuilt: all 23. W9 changes in payload, result and documents. W19 changes only in the trace of its two results and its rule set id. The other 21 are unchanged apart from `trace` and `ruleset`. The rule set is now `RS-R2-0016`. All 669 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for W9.
+
+**W9, an employer-operated day care.**
+
+- The insured runs a day care for its employees' children on the second floor. A teacher and an assistant (120 and 121, salaries 23,000 and 21,000) are on payroll and the insured reports both in 8810. A job description for the teacher is added at the end of the document plan, and the cover email mentions the day care.
+- The wording of 8810 does not include a day care, so the rule GENERAL-EXCLUSIONS puts both in a separate class. A worker's audited class in the case file can now be the word `rule:general_exclusion`, with the activity and the separate class named.
+- The bureau class for such a day care could not be confirmed. The case uses a test class, 99010, added to the Virginia class table and rates as design decisions (0.72 and 0.698 per 100 of payroll for the two editions). This is a dataset need: replace it with the bureau class and rate.
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 2,120.00 | 2,569.68 |
+| Deposit | 2,125.95 | 2,125.95 |
+| Outcome | complete_no_material_change | complete_no_material_change |
+| New findings | | F3-120 (+205.39), F3-121 (+187.53), F1-VA-99010 (+443.08) |
+
+I first set the salaries at 28,000 and 26,000. The adjustment came to 545.93, above the tolerance of 500, and the outcome changed to additional premium. The case exists to show that the system raises nothing beyond the records and stays within tolerance, so I lowered the pay until the adjustment was 443.73.
+
+**W19, the appeal window.** The spec for the revised audit now holds the date of the insured's dispute, 10 September 2026. The revised audit runs the rule APPEAL-AND-REAUDIT-WINDOWS, which allows a revised audit until three years after the policy ends (1 July 2029). The dispute is inside the window, so the trace shows "Windows: 0 requests refused". The first audit does not run the rule. Premium (15,228.62 revised, 17,439.92 first), outcome and findings are unchanged. A refused request, outside the window, is not planted. The three year limit is the NCCI rule, loaded for every state. Massachusetts is a WCRIBMA state and its own limit, if it differs, was not found. This is a dataset need.

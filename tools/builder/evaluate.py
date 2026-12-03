@@ -137,7 +137,7 @@ class Evaluation:
         The word rule:standard_exception puts a draftsman in 8810 and an automobile salesperson in 8748 (STANDARD-EXCEPTION-8748-DRAFTING). Each rule runs quietly here, so the class is set before any
         amount is split by class, and runs again, with its trace, in the classification stage of the result."""
         if not hasattr(self, '_class_items'):
-            self._class_items = {'governing': [], 'inclusion': [], 'standard': [], 'interchange': []}
+            self._class_items = {'governing': [], 'inclusion': [], 'exclusion': [], 'standard': [], 'interchange': []}
             def gross(p): return m(sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True)), D(0)))
             def first(cls): return sorted(shares(cls))[0]
             def found(rid, **given):
@@ -159,11 +159,13 @@ class Evaluation:
                     if not code: raise R.RuleError(f"no class could be found for worker {p['id']} for the period from {per['from']}")
                     per['code'] = code; self._class_items['inclusion'].append(item)
                 if a == 'governing': groups.setdefault((p['state'], p.get('location')), []).append(p)
-                elif a == 'rule:general_inclusion':
-                    item = {'state': p['state'], 'operation': p['activity'], 'amount': gross(p), 'current_class': first(p['class']['insured']), 'basic_class': p['basic_class']}
-                    code = found('GENERAL-INCLUSION-EXCLUSION', operations=[item])
-                    if not code: raise R.RuleError(f"no class could be found for worker {p['id']} by the general inclusion rule")
-                    p['class']['audited'] = code; self._class_items['inclusion'].append(item)
+                elif a in ('rule:general_inclusion', 'rule:general_exclusion'):
+                    # inclusions keep own maintenance and similar work in the basic class and put new construction in its own class. Exclusions (day care, alterations and others) take the separate class.
+                    rid, key = ('GENERAL-INCLUSION-EXCLUSION', 'inclusion') if a == 'rule:general_inclusion' else ('GENERAL-EXCLUSIONS', 'exclusion')
+                    item = {'state': p['state'], 'operation': p['activity'], 'amount': gross(p), 'current_class': first(p['class']['insured']), 'basic_class': p['basic_class'], **({'separate_class': p['separate_class']} if p.get('separate_class') else {})}
+                    code = found(rid, operations=[item])
+                    if not code: raise R.RuleError(f"no class could be found for worker {p['id']} by the rule {rid}")
+                    p['class']['audited'] = code; self._class_items[key].append(item)
                 elif 'rule:interchange_of_labor' in (a, p['class'].get('resolved_by')):   # resolved_by lets a second evaluation of the same case find the items again
                     # The worker's pay is split by the hours the time records show in each class. The shares are what the rule moved, as a fraction of the pay.
                     item = {'employee_id': p['id'], 'state': p['state'], 'pay': gross(p), 'hours': p['hours'], 'reported_class': first(p['class']['insured']), 'time_records': p['time_records'], 'business': p['business']}
@@ -184,7 +186,7 @@ class Evaluation:
             for (st, loc), ps in groups.items():
                 pay = {}
                 for q in self.truth.people:
-                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') in ('governing', 'rule:general_inclusion', 'rule:standard_exception', 'rule:interchange_of_labor'): continue
+                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') in ('governing', 'rule:general_inclusion', 'rule:general_exclusion', 'rule:standard_exception', 'rule:interchange_of_labor'): continue
                     amt = gross(q)
                     for c, sh in shares(q['class']['audited']).items(): pay[c] = pay.get(c, D(0)) + m(amt * sh)
                 item = {'state': st, 'location': loc, 'classes': [{'class_code': c, 'payroll': v} for c, v in sorted(pay.items())], 'miscellaneous': [{'reported_class': first(p['class']['insured']), 'amount': gross(p)} for p in ps]}
@@ -474,8 +476,12 @@ class Evaluation:
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx, verifications=self.federal_forms() or None)
         self.run_stage('classification', ctx)
-        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
+        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
+        # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.
+        rv = spec.get('revision') or {}
+        if rv.get('_running') == 'revised' and rv.get('dispute_date'):
+            self.engine.run('APPEAL-AND-REAUDIT-WINDOWS', ctx, requests=[{'state': spec['policy']['primary_state'], 'kind': 'reaudit', 'request_date': rv['dispute_date'], 'policy_end': spec['policy']['expiration']}])
         # A state the payroll shows that is on neither Item 3A nor Item 3C is held by the rule for additions at audit. The finding F10-STATE reports what the rule held, and owns the review item,
         # so the rule runs here with a scratch context: its trace is kept and its own review item is not added a second time.
         adds = [{'kind': 'state', 'state': s_, 'in_item_3c': s_ in (spec['policy']['states_3c'].get('states') or [])} for s_ in sorted({s_ for s_, _ in work.get('unlisted', {})})]
