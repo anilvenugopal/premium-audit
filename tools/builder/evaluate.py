@@ -92,7 +92,12 @@ class Evaluation:
         """Returns audited exposure by (state, class), held exposure by entity, and the working figures behind each finding."""
         aud, held, work = {}, {}, {'ot_premium': D(0), 'officer_cap': [], 'reclass_periods': [], 'components': [], 'component_adjust': [], 'overtime_items': []}
         self.resolve_governing(work)
+        deferred = self.deferred_corrections(); work['deferred'] = []
         for p in self.truth.people:
+            key = f"{p['class'].get('finding', 'F3')}-{p['id']}"
+            if key in deferred:
+                # The correction applies to the renewal, so this term is rated in the class the insured reported.
+                work['deferred'].append((p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), deferred[key])); p = {**p, 'class': {**p['class'], 'audited': p['class']['insured']}}
             all_rows = self.truth.rows_for(person=p['id'], policy_only=True)
             if not all_rows: continue
             if p.get('on_register') is False and p['entity'] in self.named:
@@ -127,7 +132,7 @@ class Evaluation:
                 else: work.setdefault('unlisted', {}); work['unlisted'][key] = work['unlisted'].get(key, D(0)) + sp
             work['contractors'].append((x, amt))
         work['reclass'] = [(p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), None) for p in self.truth.people
-                           if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
+                           if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and f"{p['class'].get('finding', 'F3')}-{p['id']}" not in deferred and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
         return {k: m(v) for k, v in aud.items()}, held, work
 
@@ -478,6 +483,7 @@ class Evaluation:
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
+        if spec.get('classification_timing') is not None: self.engine.run('CLASSIFICATION-CORRECTION-TIMING', ctx, corrections=self.timing_items(spec['classification_timing']))
         # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.
         rv = spec.get('revision') or {}
         if rv.get('_running') == 'revised' and rv.get('dispute_date'):
@@ -496,6 +502,42 @@ class Evaluation:
         self.run_stage('outcome', ctx, **self.statistical_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx))
         return self.assemble(ctx)
+
+    def deferred_corrections(self):
+        """The reclassifications that apply only to the renewal policy, by finding instance. Only a case that asks for the timing check (classification_timing in its spec) has any.
+        The rule CLASSIFICATION-CORRECTION-TIMING decides, from the day the correction was found, and runs quietly here: result() runs it again with a trace."""
+        if '_deferred' in self.__dict__: return self._deferred
+        out = {}; cfg = self.spec.get('classification_timing')
+        if cfg is not None:
+            items = self.timing_items(cfg); scratch = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('CLASSIFICATION-CORRECTION-TIMING', scratch, corrections=items)
+            out = {c['finding_id']: c for c in scratch.acc.get('corrections', []) if c['applies_from'] == 'renewal'}
+        self._deferred = out; return out
+
+    def timing_items(self, cfg):
+        """The corrections to put to the timing rule: each worker whose audited class differs from the reported class. A correction that raises premium is one whose rate is higher."""
+        pol = self.spec['policy']; found = self.spec['audit']['completed_at'][:10]; items = []
+        for p in self.truth.people:
+            c = p['class']; ins, aud = c['insured'], c['audited']
+            if p['entity'] not in self.named or c.get('audited_periods') or not isinstance(ins, str) or not isinstance(aud, str) or ins == aud: continue
+            up = self.rate(p['state'], aud) > self.rate(p['state'], ins)
+            items.append({'finding_id': f"{c.get('finding', 'F3')}-{p['id']}", 'state': p['state'], 'policy_start': pol['effective'], 'policy_end': pol['expiration'], 'discovered_on': found,
+                          'direction': 'raises_premium' if up else 'lowers_premium', 'misrepresentation': bool(cfg.get('misrepresentation')), 'risk_type': cfg.get('risk_type')})
+        return items
+
+    def correction_records(self, ctx):
+        """The timing of each reclassification as the result schema holds it. A correction that applies to the renewal takes effect on the day the policy ends."""
+        pol = self.spec['policy']; date = {'renewal': pol['expiration']}
+        return [{'finding_id': c['finding_id'].split('-')[0], 'instance_id': c['finding_id'], 'direction': 'up' if c['direction'] == 'raises_premium' else 'down', 'discovered_on': c['discovered_on'], 'applies_from': date.get(c['applies_from'], c['applies_from']),
+                 'window': c['window'], 'reason': c['reason']} for c in ctx.acc['corrections']]
+
+    def next_term(self, aud, work):
+        """The exposure to estimate for the next term. A correction that waits for the renewal is rated in the corrected class from then on."""
+        out = dict(aud)
+        for p, amt, ins_sh, aud_sh, _ in work.get('deferred', []):
+            for c, v in split(amt, ins_sh).items(): out[(p['state'], c)] = out.get((p['state'], c), D(0)) - v
+            for c, v in split(amt, aud_sh).items(): out[(p['state'], c)] = out.get((p['state'], c), D(0)) + v
+        return {k: v for k, v in out.items() if v}
 
     def statistical_given(self, ctx):
         """The facts for STATISTICAL-REPORT: the audited exposure by state and class with the manual rate and premium of each, and the policy start. An audit that was not completed has no audited exposure to report.
@@ -547,13 +589,13 @@ class Evaluation:
          'derived': {'claims_match': self.claims_match(), 'rule_editions': [{'state': s, 'bureau': self.pack.one('jurisdictions', self.as_of, state=s)['bureau'], 'edition_effective_date': str(self.edition(s))} for s in sorted({s for s, _ in aud})],
                      'period_coverage': [], 'reconciliation': self.reconciliation(), 'payroll_by_state': [{'state': s, 'amount': float(sum((val for (s2, _), val in aud.items() if s2 == s), D(0))), 'computed_from': ['exposure_by_state_class']} for s in sorted({s for s, _ in aud})]
                                          + [{'state': s, 'amount': float(m(val)), 'computed_from': ['payroll for work in a stop gap state, charged at the stop gap rate']} for s, val in sorted((work.get('stop_gap') or {}).items())],
-                     'governing_class': [{'state': s, 'class_code': max(((c, val) for (s2, c), val in aud.items() if s2 == s and c not in ('8810', '8742', '8871')), key=lambda x: x[1])[0]} for s in sorted({s for s, _ in aud})]},
+                     'governing_class': [{'state': s, 'class_code': max([(c, val) for (s2, c), val in aud.items() if s2 == s and c not in ('8810', '8742', '8871')] or [(c, val) for (s2, c), val in aud.items() if s2 == s], key=lambda x: x[1])[0]} for s in sorted({s for s, _ in aud})]},
          'data_quality': [{k: val for k, val in d.items() if k not in ('true_value', 'shown_value', 'record_type', 'first_only')} | ({'resolved_value': d['true_value']} if d.get('true_value') else {}) for d in self.case.register] + ctx.acc.get('dq', []),
          'records_requests': v['requests'], 'what_would_change': ctx.acc['wwc'],
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
-         'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(aud.items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(self.next_term(aud, work).items())],
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 
@@ -879,6 +921,12 @@ def f3_classification(ctx, inputs, params):
         ctx.acc['findings'].append({'instance_id': f"{fid}-{p['id']}" + (f"-{since:%Y%m%d}" if since else ''), 'finding_id': fid, 'status': 'confirmed', 'direction': 'up' if pc > 0 else 'down', 'state': p['state'], 'class_code': to,
                          'exposure_change': float(moved), 'premium_change': pc, 'rule': ctx.rr(note.get('rule') or p['class'].get('rule', 'Classification')), 'cited_facts': [],
                          'checks_before_raising': note.get('checks') or p['class'].get('checks', []), 'missing_signals': p['class'].get('missing_signals', [])})
+    for p, amt, ins_sh, aud_sh, corr in ctx.work.get('deferred', []):
+        # The class is wrong, but the correction applies to the renewal policy. The finding stays, with no effect on this term's premium.
+        fid = p['class'].get('finding', 'F3'); a_, i_ = split(amt, aud_sh), split(amt, ins_sh); diff = {c: a_.get(c, D(0)) - i_.get(c, D(0)) for c in set(a_) | set(i_)}
+        ctx.acc['findings'].append({'instance_id': f"{fid}-{p['id']}", 'finding_id': fid, 'status': 'confirmed', 'direction': 'up', 'state': p['state'], 'class_code': max(diff, key=lambda c: diff[c]),
+                         'exposure_change': 0.0, 'premium_change': ev.delta(ctx.aud, []), 'rule': ctx.rr(p['class'].get('rule', 'Classification')), 'cited_facts': [],
+                         'checks_before_raising': p['class'].get('checks', []), 'missing_signals': p['class'].get('missing_signals', [])})
     return {}
 
 @rule('F5')

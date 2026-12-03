@@ -63,3 +63,39 @@ def test_version_boundary():
 def test_nothing_to_do():
     ev = make(**KW); ctx, entry = run(RULE, ev)
     assert entry is None and not ctx.acc.get('adjustments') and not ctx.acc['review_items']
+
+
+def _case(found_at='2026-04-20T00:00:00Z', insured='8810', audited='5551', cfg=None):
+    """An evaluation with one worker whose audited class differs from the reported class. The policy ran from 1 March 2025 to 1 March 2026."""
+    ev = make(state='GA'); ev.spec['audit'] = {'completed_at': found_at}; ev.spec['policy'].update(effective='2025-03-01', expiration='2026-03-01')
+    ev.spec['classification_timing'] = {} if cfg is None else cfg
+    ev.truth.people = [{'id': '7', 'entity': 'E1', 'state': 'GA', 'class': {'insured': insured, 'audited': audited, 'finding': 'F3'}}]
+    return ev
+
+
+def test_case_defers_a_raising_correction_found_after_the_term():
+    ev = _case(); got = ev.deferred_corrections()
+    assert list(got) == ['F3-7'] and got['F3-7']['applies_from'] == 'renewal' and got['F3-7']['window'] == 'last_90_days'
+
+
+def test_case_does_not_defer_a_correction_that_lowers_premium():
+    assert _case(insured='5551', audited='8810').deferred_corrections() == {}
+
+
+def test_case_does_not_defer_after_a_misrepresentation():
+    assert _case(cfg={'misrepresentation': True}).deferred_corrections() == {}
+
+
+def test_case_without_the_check_defers_nothing():
+    ev = _case(); del ev.spec['classification_timing']; assert ev.deferred_corrections() == {}
+
+
+def test_correction_record_gives_the_renewal_date_and_the_finding_type():
+    ev = _case(); ctx = E.Ctx(ev, {}, {}, work()); ev.engine.run(RULE, ctx, corrections=ev.timing_items({}))
+    rec = ev.correction_records(ctx)[0]
+    assert (rec['finding_id'], rec['instance_id'], rec['direction'], rec['applies_from']) == ('F3', 'F3-7', 'up', '2026-03-01')
+
+
+def test_next_term_rates_a_deferred_correction_in_the_corrected_class():
+    ev = _case(); amt = D('10000.00'); w = work(deferred=[(ev.truth.people[0], amt, {'8810': D(1)}, {'5551': D(1)}, {})])
+    nt = ev.next_term({('GA', '8810'): amt}, w); assert nt == {('GA', '5551'): amt}

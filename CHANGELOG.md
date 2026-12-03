@@ -791,3 +791,27 @@ Cases rebuilt: all 23. Every result of a completed workers compensation audit ga
 - The no-exposure report and the report for a three-year fixed-rate policy are covered by unit tests only. No case has no exposure or a fixed-rate policy. W26 is the case planned for no exposure.
 - The statistical code of a record is not given, because the case files hold no statistical codes.
 - The report is built from the audited exposure of the result, not from the payload. This follows the rest of the answer key, which is built from the case truth.
+
+### 2026-12-03, work package 6, case W18 (correction timing)
+
+Cases rebuilt: all 23. W18 changes in its result, its spec text, its guide and its narrative. The other 22 cases are unchanged apart from `trace` and `ruleset` (RS-R2-0019). Tests: 681. Checks: schema, cross case, catalogue and matching report no errors for all cases. The quality and payload against document checks on W18 report no errors. The documents of W18 did not change in content, and I ran the slow checks on W18 only.
+
+**W18, the technicians' reclassification applies only to the renewal.** This follows decision D6. The two field hardware technicians (300 and 301) belong in 5191, but the audit is completed on 12 February 2026, after the policy ended on 1 January 2026. The rule CLASSIFICATION-CORRECTION-TIMING puts a correction that raises premium, found in the last 90 days or later, on the renewal policy only. The insured's payroll report and the prior audit kept the technicians in 8810, and the case treats that as no misrepresentation, so the exception that takes the correction back to inception does not apply. A case asks for the check with `classification_timing` in its spec.
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 5,345.92 | 3,777.00 |
+| Deposit | 7,110.58 | 7,110.58 |
+| Adjustment | -1,764.66 | -3,333.58 |
+| Outcome | complete_return_premium | complete_return_premium, with reason code payroll_reduction |
+| F1-MN-5191 | +1,763.51 | no longer raised, because no audited payroll is in 5191 |
+| F1-MN-8810 | -2,932.36 | -2,737.77 |
+| F3-300 and F3-301 | +773.29 and +795.62 | still raised, with no change to this term's premium (0.00) |
+| F8-OT | -19.17 | -2.12 |
+
+- The result gains a `classification_corrections` block for each technician: found on 12 February 2026, window last 90 days, applies from 1 January 2026 (the renewal date), reason "Only to the renewal policy". The result schema gives each entry a new optional field, `instance_id`, because the existing field `finding_id` holds only the finding type (F3).
+- The next term estimate puts the technicians' payroll (133,650.00) in 5191.
+- The reason code of the outcome changes from payroll_reduction_and_reclassification to payroll_reduction, because the reclassification no longer changes this term's premium.
+- The F3 finding stays, because the class is wrong. Its premium effect is zero.
+- The correction timing check runs in W18 only. Other cases with a reclassification that raises premium, found at audit, are not subject to it (for example W1, W2 and W10). The rule would defer those too if the same reading applied everywhere, and their premiums would fall. The specification lists W18 only, so I did not change them. This is an open question for you.
+- Only the rows of the correction table that match the policy dates are tested. The NCCI timing rule is `needs_licensed_confirmation`, as before.

@@ -1,6 +1,6 @@
 # W18. Northstar Ledger Software, Inc.
 
-An accounting software developer in Minneapolis that cut sixteen positions in March 2025, so its payroll fell well below the estimate. Its two field hardware technicians install equipment at client sites and belong in an installation class, not the clerical one. The outcome is a return premium.
+An accounting software developer in Minneapolis that cut sixteen positions in March 2025, so its payroll fell well below the estimate. Its two field hardware technicians install equipment at client sites and belong in an installation class, not the clerical one, but that correction applies only to the renewal policy. The outcome is a return premium.
 
 | Item | Value |
 | --- | --- |
@@ -8,8 +8,8 @@ An accounting software developer in Minneapolis that cut sixteen positions in Ma
 | Policy | WC-MN-4410876, 2025-01-01 to 2026-01-01, states MN |
 | Carrier and agent | Prairie Shield Casualty Company, through North Star Business Insurance |
 | Outcome | Complete, return premium |
-| Final premium | 5,345.92, against a deposit of 7,110.58 |
-| Adjustment | -1,764.66 |
+| Final premium | 3,777.00, against a deposit of 7,110.58 |
+| Adjustment | -3,333.58 |
 | Files received | 12 files holding 18 documents |
 | Planted data quality issues | 3 |
 
@@ -19,7 +19,7 @@ Northstar Ledger Software, Inc. develops accounting software. Its policy with Pr
 
 In March 2025 the company closed its hosting business and cut sixteen positions, fourteen in engineering and two in sales. The staff reduction notice records it. Clerical and sales payroll fell well below the estimates, and the audit raises F1 downward for both.
 
-Two field hardware technicians, Lars Nygaard and Tomas Rivera, install and repair point-of-sale terminals, receipt printers and servers at client sites. Their job description says so, and the service tickets show 48 site visits through the year, each with the work done and the hours on site. Work installing equipment at client premises is not clerical. The audit moves both to 5191, raising F3 upward. The insured's payroll report and the prior audit kept them in 8810.
+Two field hardware technicians, Lars Nygaard and Tomas Rivera, install and repair point-of-sale terminals, receipt printers and servers at client sites. Their job description says so, and the service tickets show 48 site visits through the year, each with the work done and the hours on site. Work installing equipment at client premises is not clerical. The audit finds that both belong in 5191 and raises F3 upward. The insured's payroll report and the prior audit kept them in 8810, and the case treats that as no misrepresentation of their duties. The audit is completed on 12 February 2026, after the policy ended, so the correction timing rule applies it only to the renewal policy. F3 changes no premium in this term. The result records the renewal date as the day the correction takes effect, and the next term estimate puts the technicians in 5191.
 
 The net effect is a return premium.
 
@@ -99,25 +99,24 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-MN-5191 | confirmed | 133,650.00 | 1,763.51 |
 | F1 Exposure differs from estimate | F1-MN-8742 | confirmed | -159,692.36 | -595.81 |
-| F1 Exposure differs from estimate | F1-MN-8810 | confirmed | -2,013,984.84 | -2,932.36 |
-| F8 Pay component error | F8-OT | confirmed | -1,453.00 | -19.17 |
+| F1 Exposure differs from estimate | F1-MN-8810 | confirmed | -1,880,334.84 | -2,737.77 |
+| F8 Pay component error | F8-OT | confirmed | -1,453.00 | -2.12 |
 | F8 Pay component error | F8-SEVERANCE-RELEASE_PAYMENT | confirmed | -48,000.00 | -69.89 |
-| F3 Wrong classification | F3-300 | confirmed | 65,874.00 | 773.29 |
-| F3 Wrong classification | F3-301 | confirmed | 67,776.00 | 795.62 |
+| F3 Wrong classification | F3-300 | confirmed | 0.00 | 0.00 |
+| F3 Wrong classification | F3-301 | confirmed | 0.00 | 0.00 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | MN |  |  | 5,698.81 |
-| experience mod | MN |  | 0.91 | 5,185.92 |
-| standard premium | MN |  |  | 5,185.92 |
-| premium discount | MN |  |  | 5,185.92 |
-| expense constant | MN |  |  | 5,345.92 |
-| terrorism | MN |  |  | 5,345.92 |
-| minimum premium | MN |  |  | 5,345.92 |
+| manual premium | MN |  |  | 3,974.73 |
+| experience mod | MN |  | 0.91 | 3,617.00 |
+| standard premium | MN |  |  | 3,617.00 |
+| premium discount | MN |  |  | 3,617.00 |
+| expense constant | MN |  |  | 3,777.00 |
+| terrorism | MN |  |  | 3,777.00 |
+| minimum premium | MN |  |  | 3,777.00 |
 
 ## How the extracted data is traced
 
@@ -133,7 +132,7 @@ Every stated value in the expected payload names where it was read. The provenan
 
 Two values show W18's evidence.
 
-One technician's reclassification, with its premium change computed with and without it:
+One technician's reclassification. It applies only to the renewal policy, so it changes no premium in this term:
 
 ```json
 {
@@ -142,8 +141,8 @@ One technician's reclassification, with its premium change computed with and wit
   "status": "confirmed",
   "state": "MN",
   "class_code": "5191",
-  "exposure_change": 63674.0,
-  "premium_change": 747.46
+  "exposure_change": 0.0,
+  "premium_change": 0.0
 }
 ```
 

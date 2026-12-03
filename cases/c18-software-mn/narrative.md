@@ -22,6 +22,6 @@ The two field hardware technicians are paid for vacation taken on 4 July 2025 an
 
 ## Expected results
 
-F1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.
+F1 is raised downward for the clerical and sales classes. F3 finds that the two technicians belong in 5191, which is upward. The audit is completed after the policy ended, and the insured did not misrepresent their duties, so the correction applies only to the renewal policy. F3 changes no premium in this term, and the result records when the correction takes effect. The next term estimate puts the technicians in 5191. The outcome is complete with return premium.
 
 Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the severance payments, which the audit removes from payroll. The accrued vacation pay and the stock that vested stay in payroll and raise the audited payroll.

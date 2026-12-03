@@ -36,7 +36,7 @@ depends_on: []
 sequence: 120
 
 # What the rule does, written for an auditor.
-explanation: Sets the date a reclassification takes effect. A correction that lowers premium applies from inception. One that raises premium applies from inception in the first 120 days, or where the insured misrepresented its operations, or for construction, oil and gas field, employee leasing and labor contracting risks. From day 121 until the last 90 days it applies from discovery, and in the last 90 days only to the renewal. Florida counts from the endorsement date, and California counts three months. A reallocation between classes already on the policy is not a correction.
+explanation: Sets the date a reclassification takes effect. A correction that lowers premium applies from inception. One that raises premium applies from inception in the first 120 days, or where the insured misrepresented its operations, or for construction, oil and gas field, employee leasing and labor contracting risks. From day 121 until the last 90 days it applies from discovery, and in the last 90 days only to the renewal. Florida counts from the endorsement date, and California counts three months. A reallocation between classes already on the policy is not a correction. A case runs it when its spec asks for the timing check (classification_timing). A correction that applies to the renewal leaves this term rated in the class the insured reported, and the next term estimate uses the corrected class. The result records the day the correction takes effect.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Correction timing: {decided} corrections dated'
@@ -132,6 +132,12 @@ versions:
     - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::timing_comes_from_the_table
     - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::version_boundary
     - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::nothing_to_do
+    - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::case_defers_a_raising_correction_found_after_the_term
+    - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::case_does_not_defer_a_correction_that_lowers_premium
+    - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::case_does_not_defer_after_a_misrepresentation
+    - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::case_without_the_check_defers_nothing
+    - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::correction_record_gives_the_renewal_date_and_the_finding_type
+    - tests/rules/test_CLASSIFICATION-CORRECTION-TIMING.py::next_term_rates_a_deferred_correction_in_the_corrected_class
 
 # Every change to the record, with who made it, who approved it and why.
 # date, change, author, approver, reason and ticket.
@@ -141,4 +147,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-03'
+  change: Case W18 runs the rule, and a correction that applies to the renewal leaves the audited premium unchanged
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 6: W18 tests the timing rule (decision D6)'
   ticket: null
