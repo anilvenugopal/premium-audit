@@ -581,3 +581,26 @@ Result change:
 The premium rises by 3,389.15. The new workers' pay raises the audited payroll, and the maintenance workers move to the higher rated manufacturing class.
 
 Not planted: piecework, tool allowances, abrasive blasting with its disease loading, and the class wording test. They are in the coverage matrix and not in the specification's row for W10, and they need table rows and a class that are not loaded.
+
+### 2026-12-02, work package 6, case W14
+
+Cases rebuilt: all 23, for the new rule-based class periods and the new Georgia class. W14 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is now `RS-R2-0012`, because the Georgia class table and loss costs gained a class. All 661 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for W14 with 0 errors (the payload check keeps two OCR notes on the scanned 941 bundle that were there before).
+
+Facts planted in W14:
+
+- Four store employees (105 to 108) built a new mezzanine floor inside the warehouse for the two weeks to 29 August 2025, 80 hours each. A job log, "Mezzanine job log August 2025", is added at the end of the document plan and prints "Period 08/18/2025 to 08/29/2025". The bookkeeper's cover email mentions the work. The payroll report keeps all four in 8017 for the year.
+- The class of the mezzanine check is not typed into the case. The period in the case file says the activity is new construction, the basic class is 8292 and the construction class is 5403. The rule GENERAL-INCLUSION-EXCLUSION finds the class. A period of a worker's audited class can now be the word `rule:general_inclusion`, as a whole worker could since W10. The checks before and after return to 8292.
+- Each of the four has a second F3 finding for the check of 29 August, with its own rule text and checks. The payload lists the 80 hours of each worker in `class_assignments`, cited to the job log cell.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 8,439.30 | 8,566.28 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New findings | | F3-105, F3-106, F3-107 and F3-108 for 29 August (+54.56, +51.92, +58.08, +53.68), and F1 for class 5403 (+281.73) |
+| Changed findings | | F3 for 8292 of the four workers is lower, because the check of 29 August moved to 5403. F3 of workers 100, 101, 103 and 201 differ by one cent, from the rounding of the running premium |
+
+Table change: class 5403 (carpentry NOC) is added to the Georgia class table and to the Georgia loss costs, 4.00 and 3.648 per 100 of payroll for the two editions. The loss costs are an approximation, marked `needs_licensed_confirmation`. This is a dataset need: replace them with the bureau filing.
+
+Deviations from the specification: the job log is the only record of the work. The register is unchanged, because the pay of the 29 August check is whole hours. The specification names a register as a second source, and the register already prints the check.

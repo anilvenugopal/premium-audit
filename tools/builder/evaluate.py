@@ -146,6 +146,17 @@ class Evaluation:
             groups = {}
             for p in self.truth.people:
                 a = p['class'].get('audited')
+                periods = sorted(p['class'].get('audited_periods', []), key=lambda x: x['from'])
+                for i, per in enumerate(periods):
+                    # A period whose class is a rule takes the class the rule finds, for the checks dated in the period (up to the next period).
+                    if not str(per['code']).startswith('rule:'): continue
+                    end = periods[i + 1]['from'] if i + 1 < len(periods) else '9999-12-31'
+                    amt = m(sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True) if per['from'] <= str(r['pay_date']) < end), D(0)))
+                    item = {'state': p['state'], 'operation': per['activity'], 'amount': amt, 'current_class': first(p['class']['insured']), 'basic_class': per['basic_class'],
+                            **({'construction_class': per['construction_class']} if per.get('construction_class') else {})}
+                    code = found('GENERAL-INCLUSION-EXCLUSION', operations=[item])
+                    if not code: raise R.RuleError(f"no class could be found for worker {p['id']} for the period from {per['from']}")
+                    per['code'] = code; self._class_items['inclusion'].append(item)
                 if a == 'governing': groups.setdefault((p['state'], p.get('location')), []).append(p)
                 elif a == 'rule:general_inclusion':
                     item = {'state': p['state'], 'operation': p['activity'], 'amount': gross(p), 'current_class': first(p['class']['insured']), 'basic_class': p['basic_class']}
@@ -795,9 +806,10 @@ def f3_classification(ctx, inputs, params):
         codes = set(a_) | set(i_); diff = {c: a_.get(c, D(0)) - i_.get(c, D(0)) for c in codes}
         moved = sum((v for v in diff.values() if v > 0), D(0)); pc = ev.delta(ctx.aud, [((p['state'], c), -v) for c, v in diff.items() if v])
         to = max(diff, key=lambda c: diff[c])
+        note = next((x for x in p['class'].get('audited_periods', []) if x.get('rule') and x['code'] == to), {})   # a period may carry its own rule text and checks
         ctx.acc['findings'].append({'instance_id': f"{fid}-{p['id']}" + (f"-{since:%Y%m%d}" if since else ''), 'finding_id': fid, 'status': 'confirmed', 'direction': 'up' if pc > 0 else 'down', 'state': p['state'], 'class_code': to,
-                         'exposure_change': float(moved), 'premium_change': pc, 'rule': ctx.rr(p['class'].get('rule', 'Classification')), 'cited_facts': [],
-                         'checks_before_raising': p['class'].get('checks', []), 'missing_signals': p['class'].get('missing_signals', [])})
+                         'exposure_change': float(moved), 'premium_change': pc, 'rule': ctx.rr(note.get('rule') or p['class'].get('rule', 'Classification')), 'cited_facts': [],
+                         'checks_before_raising': note.get('checks') or p['class'].get('checks', []), 'missing_signals': p['class'].get('missing_signals', [])})
     return {}
 
 @rule('F5')

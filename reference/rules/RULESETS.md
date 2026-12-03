@@ -17,6 +17,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0009 | sha256:0711c7d38b60a0d771de2904f75970ba59a41f6249a29c2d349dadc1e03696bc | 2026-12-02 | none yet | draft |
 | RS-R2-0010 | sha256:2df90d8396804534c0522ec9e8234c9672a5f68244d5a04ed0a2f4b839d02721 | 2026-12-02 | none yet | draft |
 | RS-R2-0011 | sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8 | 2026-12-02 | none yet | draft |
+| RS-R2-0012 | sha256:9112c683d5d87fe5828c4b571c322a79c1dbc0680cff220fd2115f6673755439 | 2026-12-02 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -37,3 +38,5 @@ RS-R2-0009 adds the four general liability rules of work package 5, batch E. It 
 RS-R2-0010 changes one rule, PAYROLL-COMPONENT-TREATMENT: it now adds a pay component that the table includes and the payroll records leave out, as well as removing one the table excludes. No case changes.
 
 RS-R2-0011 adds the finding rule F8-COMPONENT, which reports a pay component the audit removed from payroll or added to it. Case W13 is the first to use it.
+
+RS-R2-0012 adds class 5403, carpentry NOC, to the Georgia class table and the Georgia loss costs (an approximation, to confirm against the bureau filing). Case W14 is the first to use it.

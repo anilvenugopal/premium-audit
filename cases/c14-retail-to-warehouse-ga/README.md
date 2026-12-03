@@ -8,9 +8,9 @@ A home goods store in Augusta, Georgia, that closed its retail floor in July 202
 | Policy | WC-GA-7740158, 2025-03-01 to 2026-03-01, states GA |
 | Carrier and agent | Peachstate Mutual Insurance Company, through Augusta Business Insurance |
 | Outcome | Complete, additional premium |
-| Final premium | 8,439.30, against a deposit of 7,861.45 |
-| Adjustment | 577.85 |
-| Files received | 9 files holding 16 documents |
+| Final premium | 8,566.28, against a deposit of 7,861.45 |
+| Adjustment | 704.83 |
+| Files received | 10 files holding 17 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -91,6 +91,7 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D014 | [Information page WC-GA-7740158.pdf](documents/Information%20page%20WC-GA-7740158.pdf) | Policy information page | PDF, 1 page | The policy information page, with the class change endorsement in its forms schedule |
 | D015 | [GA annual registration Peach Belt 2025.pdf](documents/GA%20annual%20registration%20Peach%20Belt%202025.pdf) | State annual registration | PDF, 1 page | The Georgia annual registration, naming Daniel Kessler as president and secretary |
 | D016 | [Warehouse services agreement - Carolina Home Centers.pdf](documents/Warehouse%20services%20agreement%20-%20Carolina%20Home%20Centers.pdf) | Service or facility use agreement | PDF, 1 page | The warehouse services agreement with Carolina Home Centers, from 4 August 2025 |
+| D017 | [Mezzanine job log August 2025.pdf](documents/Mezzanine%20job%20log%20August%202025.pdf) | Other | PDF, 1 page |  |
 
 ## The planted data quality issues
 
@@ -104,31 +105,36 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
+| F1 Exposure differs from estimate | F1-GA-5403 | confirmed | 4,960.00 | 281.73 |
 | F1 Exposure differs from estimate | F1-GA-8017 | confirmed | -46,809.53 | -599.16 |
-| F1 Exposure differs from estimate | F1-GA-8292 | confirmed | 37,768.05 | 1,178.36 |
+| F1 Exposure differs from estimate | F1-GA-8292 | confirmed | 32,808.05 | 1,023.61 |
 | F8 Pay component error | F8-OT | confirmed | -3,443.25 | -107.94 |
-| F3 Wrong classification | F3-100-20250815 | confirmed | 18,972.00 | 349.08 |
-| F3 Wrong classification | F3-101-20250815 | confirmed | 18,210.00 | 335.06 |
+| F3 Wrong classification | F3-100-20250815 | confirmed | 18,972.00 | 349.09 |
+| F3 Wrong classification | F3-101-20250815 | confirmed | 18,210.00 | 335.07 |
 | F3 Wrong classification | F3-102-20250815 | confirmed | 19,520.00 | 359.17 |
-| F3 Wrong classification | F3-103-20250815 | confirmed | 18,510.00 | 340.58 |
+| F3 Wrong classification | F3-103-20250815 | confirmed | 18,510.00 | 340.59 |
 | F3 Wrong classification | F3-104-20250815 | confirmed | 17,951.00 | 330.30 |
-| F3 Wrong classification | F3-105-20250815 | confirmed | 18,786.00 | 345.66 |
-| F3 Wrong classification | F3-106-20250815 | confirmed | 17,847.50 | 328.39 |
-| F3 Wrong classification | F3-107-20250815 | confirmed | 20,295.00 | 373.43 |
-| F3 Wrong classification | F3-108-20250815 | confirmed | 19,215.00 | 353.55 |
-| F3 Wrong classification | F3-201-20250815 | confirmed | 33,461.55 | 615.69 |
+| F3 Wrong classification | F3-105-20250815 | confirmed | 17,546.00 | 322.85 |
+| F3 Wrong classification | F3-105-20250829 | confirmed | 1,240.00 | 54.56 |
+| F3 Wrong classification | F3-106-20250815 | confirmed | 16,667.50 | 306.68 |
+| F3 Wrong classification | F3-106-20250829 | confirmed | 1,180.00 | 51.92 |
+| F3 Wrong classification | F3-107-20250815 | confirmed | 18,975.00 | 349.14 |
+| F3 Wrong classification | F3-107-20250829 | confirmed | 1,320.00 | 58.08 |
+| F3 Wrong classification | F3-108-20250815 | confirmed | 17,995.00 | 331.11 |
+| F3 Wrong classification | F3-108-20250829 | confirmed | 1,220.00 | 53.68 |
+| F3 Wrong classification | F3-201-20250815 | confirmed | 33,461.55 | 615.70 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | GA |  |  | 8,220.80 |
-| experience mod | GA |  | 1.0 | 8,220.80 |
-| standard premium | GA |  |  | 8,220.80 |
-| premium discount | GA |  |  | 8,220.80 |
-| expense constant | GA |  |  | 8,380.80 |
-| terrorism | GA |  |  | 8,439.30 |
-| minimum premium | GA |  |  | 8,439.30 |
+| manual premium | GA |  |  | 8,347.78 |
+| experience mod | GA |  | 1.0 | 8,347.78 |
+| standard premium | GA |  |  | 8,347.78 |
+| premium discount | GA |  |  | 8,347.78 |
+| expense constant | GA |  |  | 8,507.78 |
+| terrorism | GA |  |  | 8,566.28 |
+| minimum premium | GA |  |  | 8,566.28 |
 
 ## How the extracted data is traced
 
@@ -136,10 +142,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 135 |
-| Derived, with formula and every input verified | 132 |
-| Carrier system record | 69 |
-| Date printed where its validity says, and matching | 67 |
+| Exact location, printed text verified | 139 |
+| Derived, with formula and every input verified | 135 |
+| Carrier system record | 70 |
+| Date printed where its validity says, and matching | 71 |
 | Unverified | 0 |
 
 Two values show W14's evidence.
@@ -189,7 +195,7 @@ Daniel Kessler as the matching request sends him, with his address from the Geor
 
 ## The quality check
 
-tools/quality_check.py checked 9 files and 2786 labelled values.
+tools/quality_check.py checked 10 files and 2821 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -201,7 +207,7 @@ tools/quality_check.py checked 9 files and 2786 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 734 of 736 confirmed (689 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 740 of 742 confirmed (695 exactly, 43 by OCR of the page, 2 by OCR of the value's region) | 0 | 2 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

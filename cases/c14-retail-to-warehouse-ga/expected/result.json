@@ -163,6 +163,61 @@
   ],
   "findings": [
     {
+      "instance_id": "F1-GA-5403",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5403",
+      "exposure_change": 4960.0,
+      "premium_change": 281.73,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].class_code",
+          "raw": "8017",
+          "value": "8017",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "policy.estimated_exposure[1].class_code",
+          "raw": "8292",
+          "value": "8292",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        },
+        {
+          "field": "policy.estimated_exposure[2].class_code",
+          "raw": "8810",
+          "value": "8810",
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F1-GA-8017",
       "finding_id": "F1",
       "status": "confirmed",
@@ -204,8 +259,8 @@
       "direction": "up",
       "state": "GA",
       "class_code": "8292",
-      "exposure_change": 37768.05,
-      "premium_change": 1178.36,
+      "exposure_change": 32808.05,
+      "premium_change": 1023.61,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -343,7 +398,7 @@
       "state": "GA",
       "class_code": "8292",
       "exposure_change": 18972.0,
-      "premium_change": 349.08,
+      "premium_change": 349.09,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -391,7 +446,7 @@
       "state": "GA",
       "class_code": "8292",
       "exposure_change": 18210.0,
-      "premium_change": 335.06,
+      "premium_change": 335.07,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -487,7 +542,7 @@
       "state": "GA",
       "class_code": "8292",
       "exposure_change": 18510.0,
-      "premium_change": 340.58,
+      "premium_change": 340.59,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -582,8 +637,8 @@
       "direction": "up",
       "state": "GA",
       "class_code": "8292",
-      "exposure_change": 18786.0,
-      "premium_change": 345.66,
+      "exposure_change": 17546.0,
+      "premium_change": 322.85,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -607,6 +662,28 @@
               }
             ]
           }
+        },
+        {
+          "field": "workers[105].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  82.5,
+                  532.0,
+                  93.0
+                ]
+              }
+            ]
+          }
         }
       ],
       "checks_before_raising": [
@@ -624,14 +701,84 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F3-105-20250829",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5403",
+      "exposure_change": 1240.0,
+      "premium_change": 54.56,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[105].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D11"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[105].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  82.5,
+                  532.0,
+                  93.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job log hours on construction work",
+          "result": "passed",
+          "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+        },
+        {
+          "check": "work is new construction and not repair",
+          "result": "passed",
+          "note": "A new mezzanine floor built inside the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F3-106-20250815",
       "finding_id": "F3",
       "status": "confirmed",
       "direction": "up",
       "state": "GA",
       "class_code": "8292",
-      "exposure_change": 17847.5,
-      "premium_change": 328.39,
+      "exposure_change": 16667.5,
+      "premium_change": 306.68,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -655,6 +802,28 @@
               }
             ]
           }
+        },
+        {
+          "field": "workers[106].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  97.5,
+                  532.0,
+                  108.0
+                ]
+              }
+            ]
+          }
         }
       ],
       "checks_before_raising": [
@@ -672,14 +841,84 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F3-106-20250829",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5403",
+      "exposure_change": 1180.0,
+      "premium_change": 51.92,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[106].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D12"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[106].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  97.5,
+                  532.0,
+                  108.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job log hours on construction work",
+          "result": "passed",
+          "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+        },
+        {
+          "check": "work is new construction and not repair",
+          "result": "passed",
+          "note": "A new mezzanine floor built inside the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F3-107-20250815",
       "finding_id": "F3",
       "status": "confirmed",
       "direction": "up",
       "state": "GA",
       "class_code": "8292",
-      "exposure_change": 20295.0,
-      "premium_change": 373.43,
+      "exposure_change": 18975.0,
+      "premium_change": 349.14,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -703,6 +942,28 @@
               }
             ]
           }
+        },
+        {
+          "field": "workers[107].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  112.5,
+                  532.0,
+                  123.0
+                ]
+              }
+            ]
+          }
         }
       ],
       "checks_before_raising": [
@@ -720,14 +981,84 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F3-107-20250829",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5403",
+      "exposure_change": 1320.0,
+      "premium_change": 58.08,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[107].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D13"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[107].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  112.5,
+                  532.0,
+                  123.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job log hours on construction work",
+          "result": "passed",
+          "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+        },
+        {
+          "check": "work is new construction and not repair",
+          "result": "passed",
+          "note": "A new mezzanine floor built inside the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F3-108-20250815",
       "finding_id": "F3",
       "status": "confirmed",
       "direction": "up",
       "state": "GA",
       "class_code": "8292",
-      "exposure_change": 19215.0,
-      "premium_change": 353.55,
+      "exposure_change": 17995.0,
+      "premium_change": 331.11,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -751,6 +1082,28 @@
               }
             ]
           }
+        },
+        {
+          "field": "workers[108].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  127.5,
+                  532.0,
+                  138.0
+                ]
+              }
+            ]
+          }
         }
       ],
       "checks_before_raising": [
@@ -768,6 +1121,76 @@
       "missing_signals": []
     },
     {
+      "instance_id": "F3-108-20250829",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "GA",
+      "class_code": "5403",
+      "exposure_change": 1220.0,
+      "premium_change": 53.68,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+        "state": "GA",
+        "edition_effective_date": "2025-03-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[108].class_assignments[0]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department STORE",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "STORE",
+                "sheet": "Payroll Register",
+                "cell": "D14"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[108].class_assignments[1]",
+          "raw": null,
+          "value": "8017",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  127.5,
+                  532.0,
+                  138.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job log hours on construction work",
+          "result": "passed",
+          "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+        },
+        {
+          "check": "work is new construction and not repair",
+          "result": "passed",
+          "note": "A new mezzanine floor built inside the warehouse"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
       "instance_id": "F3-201-20250815",
       "finding_id": "F3",
       "status": "confirmed",
@@ -775,7 +1198,7 @@
       "state": "GA",
       "class_code": "8292",
       "exposure_change": 33461.55,
-      "premium_change": 615.69,
+      "premium_change": 615.7,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification after the change of operations",
@@ -819,6 +1242,17 @@
   "exposure_by_state_class": [
     {
       "state": "GA",
+      "class_code": "5403",
+      "basis": "payroll",
+      "estimated": 0.0,
+      "audited": 4960.0,
+      "difference": 4960.0,
+      "computed_from": [
+        "workers of named insureds in GA class 5403, check dates 2025-03-01 to 2026-02-28"
+      ]
+    },
+    {
+      "state": "GA",
       "class_code": "8017",
       "basis": "payroll",
       "estimated": 190000.0,
@@ -833,8 +1267,8 @@
       "class_code": "8292",
       "basis": "payroll",
       "estimated": 165000.0,
-      "audited": 202768.05,
-      "difference": 37768.05,
+      "audited": 197808.05,
+      "difference": 32808.05,
       "computed_from": [
         "workers of named insureds in GA class 8292, check dates 2025-03-01 to 2026-02-28"
       ]
@@ -859,7 +1293,7 @@
         "step": "manual_premium",
         "state": "GA",
         "input": 389958.58,
-        "output": 8220.8,
+        "output": 8347.78,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -871,9 +1305,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "GA",
-        "input": 8220.8,
+        "input": 8347.78,
         "factor": 1.0,
-        "output": 8220.8,
+        "output": 8347.78,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -885,14 +1319,14 @@
         "order": 3,
         "step": "standard_premium",
         "state": "GA",
-        "output": 8220.8
+        "output": 8347.78
       },
       {
         "order": 4,
         "step": "premium_discount",
         "state": "GA",
-        "input": 8220.8,
-        "output": 8220.8,
+        "input": 8347.78,
+        "output": 8347.78,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -904,8 +1338,8 @@
         "order": 5,
         "step": "expense_constant",
         "state": "GA",
-        "input": 8220.8,
-        "output": 8380.8,
+        "input": 8347.78,
+        "output": 8507.78,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -917,8 +1351,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "GA",
-        "input": 8380.8,
-        "output": 8439.3,
+        "input": 8507.78,
+        "output": 8566.28,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -930,8 +1364,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "GA",
-        "input": 8439.3,
-        "output": 8439.3,
+        "input": 8566.28,
+        "output": 8566.28,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -940,11 +1374,11 @@
         }
       }
     ],
-    "standard_premium": 8220.8,
-    "final_premium": 8439.3,
+    "standard_premium": 8347.78,
+    "final_premium": 8566.28,
     "deposit": 7861.45,
     "interim_billed": 0.0,
-    "adjustment": 577.85,
+    "adjustment": 704.83,
     "reconciliation": {
       "estimated_premium": 7861.45,
       "steps": [
@@ -1001,51 +1435,83 @@
           "kind": "finding",
           "ref": "F3-105-20250815",
           "description": "Classification after the change of operations",
-          "amount": 345.66,
-          "running_total": 9813.37
+          "amount": 322.85,
+          "running_total": 9790.56
         },
         {
           "order": 8,
           "kind": "finding",
-          "ref": "F3-106-20250815",
-          "description": "Classification after the change of operations",
-          "amount": 328.4,
-          "running_total": 10141.77
+          "ref": "F3-105-20250829",
+          "description": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+          "amount": 54.56,
+          "running_total": 9845.12
         },
         {
           "order": 9,
           "kind": "finding",
-          "ref": "F3-107-20250815",
+          "ref": "F3-106-20250815",
           "description": "Classification after the change of operations",
-          "amount": 346.5,
-          "running_total": 10488.27
+          "amount": 306.68,
+          "running_total": 10151.8
         },
         {
           "order": 10,
           "kind": "finding",
-          "ref": "F3-108-20250815",
-          "description": "Classification after the change of operations",
-          "amount": 321.38,
-          "running_total": 10809.65
+          "ref": "F3-106-20250829",
+          "description": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+          "amount": 51.92,
+          "running_total": 10203.72
         },
         {
           "order": 11,
           "kind": "finding",
-          "ref": "F3-201-20250815",
+          "ref": "F3-107-20250815",
           "description": "Classification after the change of operations",
-          "amount": 559.67,
-          "running_total": 11369.32
+          "amount": 318.79,
+          "running_total": 10522.51
         },
         {
           "order": 12,
           "kind": "finding",
+          "ref": "F3-107-20250829",
+          "description": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+          "amount": 52.79,
+          "running_total": 10575.3
+        },
+        {
+          "order": 13,
+          "kind": "finding",
+          "ref": "F3-108-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 300.98,
+          "running_total": 10876.28
+        },
+        {
+          "order": 14,
+          "kind": "finding",
+          "ref": "F3-108-20250829",
+          "description": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+          "amount": 48.8,
+          "running_total": 10925.08
+        },
+        {
+          "order": 15,
+          "kind": "finding",
+          "ref": "F3-201-20250815",
+          "description": "Classification after the change of operations",
+          "amount": 559.66,
+          "running_total": 11484.74
+        },
+        {
+          "order": 16,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": -2930.02,
-          "running_total": 8439.3
+          "amount": -2918.46,
+          "running_total": 8566.28
         }
       ],
-      "final_premium": 8439.3,
+      "final_premium": 8566.28,
       "residual": 0.0
     }
   },
@@ -1358,6 +1824,26 @@
     ],
     "by_finding": [
       {
+        "instance_id": "F1-GA-5403",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].class_code",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure[1].class_code",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure[2].class_code",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F1-GA-8017",
         "fields": [
           {
@@ -1459,6 +1945,26 @@
             "field": "workers[105].class_assignments[0]",
             "status": "stated",
             "decisive": true
+          },
+          {
+            "field": "workers[105].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-105-20250829",
+        "fields": [
+          {
+            "field": "workers[105].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[105].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
           }
         ]
       },
@@ -1467,6 +1973,26 @@
         "fields": [
           {
             "field": "workers[106].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[106].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-106-20250829",
+        "fields": [
+          {
+            "field": "workers[106].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[106].class_assignments[1]",
             "status": "stated",
             "decisive": true
           }
@@ -1479,6 +2005,26 @@
             "field": "workers[107].class_assignments[0]",
             "status": "stated",
             "decisive": true
+          },
+          {
+            "field": "workers[107].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-107-20250829",
+        "fields": [
+          {
+            "field": "workers[107].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[107].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
           }
         ]
       },
@@ -1487,6 +2033,26 @@
         "fields": [
           {
             "field": "workers[108].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[108].class_assignments[1]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-108-20250829",
+        "fields": [
+          {
+            "field": "workers[108].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[108].class_assignments[1]",
             "status": "stated",
             "decisive": true
           }
@@ -1515,6 +2081,12 @@
   "next_term_estimate": [
     {
       "state": "GA",
+      "class_code": "5403",
+      "basis": "payroll",
+      "amount": 4960.0
+    },
+    {
+      "state": "GA",
       "class_code": "8017",
       "basis": "payroll",
       "amount": 143190.47
@@ -1523,7 +2095,7 @@
       "state": "GA",
       "class_code": "8292",
       "basis": "payroll",
-      "amount": 202768.05
+      "amount": 197808.05
     },
     {
       "state": "GA",
@@ -1884,6 +2456,36 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "GENERAL-INCLUSION-EXCLUSION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "GA",
+            "class_code": "5403",
+            "effective_from": "2025-03-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-03-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 8,
+        "moved": "4960.00"
+      },
+      "explanation": "General inclusions: 4960.00 of payroll placed in the right class"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
@@ -1912,7 +2514,7 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "findings": 2,
+        "findings": 3,
         "floor": "1.00"
       },
       "explanation": "F1: 1.00 floor applied to exposure by state and class"
@@ -2140,7 +2742,7 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "findings": 10
+        "findings": 14
       },
       "explanation": "F3: payroll reclassified"
     },
@@ -2281,6 +2883,14 @@
           "table": "loss_costs",
           "key": {
             "state": "GA",
+            "class_code": "5403",
+            "effective_from": "2025-03-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "GA",
             "class_code": "8017",
             "effective_from": "2025-03-01"
           }
@@ -2308,10 +2918,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "8220.80",
+        "manual": "8347.78",
         "payroll": "389958.58"
       },
-      "explanation": "Manual premium of 8220.80 on 389958.58 of payroll"
+      "explanation": "Manual premium of 8347.78 on 389958.58 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -2355,9 +2965,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "8220.80"
+        "standard": "8347.78"
       },
-      "explanation": "Standard premium 8220.80"
+      "explanation": "Standard premium 8347.78"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2539,10 +3149,10 @@
       },
       "output": {
         "steps": 1,
-        "minimum": "784.00",
-        "final": "8439.30"
+        "minimum": "1296.00",
+        "final": "8566.28"
       },
-      "explanation": "Minimum premium test gave final premium 8439.30"
+      "explanation": "Minimum premium test gave final premium 8566.28"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2562,10 +3172,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 12,
+        "steps": 16,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 12 steps, residual 0.0"
+      "explanation": "Reconciliation in 16 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2615,10 +3225,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "577.85",
+        "due": "704.83",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 577.85 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 704.83 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2682,8 +3292,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-UNPUBLISHED",
+    "content_hash": "sha256:9112c683d5d87fe5828c4b571c322a79c1dbc0680cff220fd2115f6673755439"
   },
   "date_check": {
     "audit_period": {

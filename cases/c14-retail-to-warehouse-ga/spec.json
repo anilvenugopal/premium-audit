@@ -309,6 +309,30 @@
      {
       "from": "2025-08-09",
       "code": "8292"
+     },
+     {
+      "from": "2025-08-22",
+      "code": "rule:general_inclusion",
+      "activity": "new_construction",
+      "basic_class": "8292",
+      "construction_class": "5403",
+      "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+      "checks": [
+       {
+        "check": "job log hours on construction work",
+        "result": "passed",
+        "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+       },
+       {
+        "check": "work is new construction and not repair",
+        "result": "passed",
+        "note": "A new mezzanine floor built inside the warehouse"
+       }
+      ]
+     },
+     {
+      "from": "2025-09-05",
+      "code": "8292"
      }
     ],
     "finding": "F3",
@@ -349,6 +373,30 @@
     "audited_periods": [
      {
       "from": "2025-08-09",
+      "code": "8292"
+     },
+     {
+      "from": "2025-08-22",
+      "code": "rule:general_inclusion",
+      "activity": "new_construction",
+      "basic_class": "8292",
+      "construction_class": "5403",
+      "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+      "checks": [
+       {
+        "check": "job log hours on construction work",
+        "result": "passed",
+        "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+       },
+       {
+        "check": "work is new construction and not repair",
+        "result": "passed",
+        "note": "A new mezzanine floor built inside the warehouse"
+       }
+      ]
+     },
+     {
+      "from": "2025-09-05",
       "code": "8292"
      }
     ],
@@ -391,6 +439,30 @@
      {
       "from": "2025-08-09",
       "code": "8292"
+     },
+     {
+      "from": "2025-08-22",
+      "code": "rule:general_inclusion",
+      "activity": "new_construction",
+      "basic_class": "8292",
+      "construction_class": "5403",
+      "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+      "checks": [
+       {
+        "check": "job log hours on construction work",
+        "result": "passed",
+        "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+       },
+       {
+        "check": "work is new construction and not repair",
+        "result": "passed",
+        "note": "A new mezzanine floor built inside the warehouse"
+       }
+      ]
+     },
+     {
+      "from": "2025-09-05",
+      "code": "8292"
      }
     ],
     "finding": "F3",
@@ -431,6 +503,30 @@
     "audited_periods": [
      {
       "from": "2025-08-09",
+      "code": "8292"
+     },
+     {
+      "from": "2025-08-22",
+      "code": "rule:general_inclusion",
+      "activity": "new_construction",
+      "basic_class": "8292",
+      "construction_class": "5403",
+      "rule": "General inclusion and new construction: own staff building new construction are classified in the class of the work",
+      "checks": [
+       {
+        "check": "job log hours on construction work",
+        "result": "passed",
+        "note": "Four employees, 80 hours each, 08/18/2025 to 08/29/2025"
+       },
+       {
+        "check": "work is new construction and not repair",
+        "result": "passed",
+        "note": "A new mezzanine floor built inside the warehouse"
+       }
+      ]
+     },
+     {
+      "from": "2025-09-05",
       "code": "8292"
      }
     ],
@@ -598,6 +694,7 @@
     "Subject: Audit records",
     "",
     "Attached are our payroll records. We closed the retail floor at the end of July and reopened as a distribution warehouse for Carolina Home Centers on August 4. The same staff moved over.",
+    "Four of the crew also built a new mezzanine in the warehouse over two weeks in August. Their hours are on the job log.",
     "I printed the check journal for January to March since the first quarter 941 is not due yet.",
     "{{PER-0059:legal_name}}",
     "Bookkeeper"
@@ -879,6 +976,73 @@
      ]
     ]
    }
+  },
+  {
+   "key": "mezz",
+   "type": "table_document",
+   "file": "Mezzanine job log August 2025.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0067:legal_name}}",
+     "Warehouse mezzanine build, own crew",
+     "Hours by employee. Period 08/18/2025 to 08/29/2025"
+    ],
+    "cols": [
+     "Employee",
+     "Work",
+     ">Week of 08/18",
+     ">Week of 08/25",
+     ">Total hours"
+    ],
+    "rows": [
+     [
+      "Cole Hutto",
+      "Frame, deck and rail the mezzanine",
+      "40",
+      "40",
+      "80"
+     ],
+     [
+      "Brianna Shaw",
+      "Frame, deck and rail the mezzanine",
+      "40",
+      "40",
+      "80"
+     ],
+     [
+      "Luis Mendez",
+      "Frame, deck and rail the mezzanine",
+      "40",
+      "40",
+      "80"
+     ],
+     [
+      "Terrell Watts",
+      "Frame, deck and rail the mezzanine",
+      "40",
+      "40",
+      "80"
+     ],
+     [
+      "**Total",
+      "",
+      "160",
+      "160",
+      "320"
+     ]
+    ],
+    "widths": [
+     120,
+     170,
+     70,
+     70,
+     70
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
   }
  ],
  "defects": [
@@ -929,7 +1093,7 @@
  "expected": {
   "reason_code": "mid_term_class_change"
  },
- "narrative": "# Case W14: {{ORG-0067:names.1}}, Augusta, Georgia\n\nWorkers' compensation final audit, field audit. Policy WC-GA-7740158, 1 March 2025 to 1 March 2026, written by {{ORG-0012:legal_name}}. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0067:names.1}} ran a retail home goods store (8017). It closed the sales floor at the end of July 2025 and reopened on 4 August as a distribution warehouse (8292), with the same staff. An endorsement changed the class from 8017 to 8292 from 4 August and revised the estimates. The underwriting submission describes retail only.\n\nPayroll is cut by check date. The check of 1 August covers work before the change and stays in 8017. The check of 15 August is the first to carry warehouse work.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report keeps everyone in 8017 for the year |\n| DQ2 | The prior audit and the submission describe retail only |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nFindings are F3 for each worker from the change, with payroll split at the endorsement date, and F1 by class. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W14: {{ORG-0067:names.1}}, Augusta, Georgia\n\nWorkers' compensation final audit, field audit. Policy WC-GA-7740158, 1 March 2025 to 1 March 2026, written by {{ORG-0012:legal_name}}. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0067:names.1}} ran a retail home goods store (8017). It closed the sales floor at the end of July 2025 and reopened on 4 August as a distribution warehouse (8292), with the same staff. An endorsement changed the class from 8017 to 8292 from 4 August and revised the estimates. The underwriting submission describes retail only.\n\nPayroll is cut by check date. The check of 1 August covers work before the change and stays in 8017. The check of 15 August is the first to carry warehouse work.\n\nFor the two weeks to 29 August, four of the staff (105 to 108) did not work the warehouse. They built a new mezzanine floor, and a job log shows 80 hours each. New construction by the insured's own staff is classified in the class of the construction work, here 5403 carpentry, for the check of 29 August. Checks before and after return to 8292.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report keeps everyone in 8017 for the year |\n| DQ2 | The prior audit and the submission describe retail only |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nFindings are F3 for each worker from the change, with payroll split at the endorsement date, an F3 for each of the four mezzanine workers for the check of 29 August, and F1 by class. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "sos-ga",
  "operations_evidence": [
   [
@@ -969,5 +1133,51 @@
    "",
    "```json\n{\n  \"party_id\": \"P2\",\n  \"kind\": \"person\",\n  \"names\": [\n    {\n      \"name\": \"Daniel Kessler\",\n      \"type\": \"as_printed\",\n      \"evidence\": \"officers[0].name\"\n    }\n  ],\n  \"roles\": [\n    \"officer\"\n  ],\n  \"addresses\": [\n    {\n      \"street\": \"3110 Washington Road\",\n      \"city\": \"Augusta\",\n      \"state\": \"GA\",\n      \"zip\": \"30907\",\n      \"use\": \"street\",\n      \"evidence\": \"officers[0].addresses[0].address\"\n    }\n  ]\n}\n```"
   ]
- }
+ },
+ "job_log": [
+  {
+   "person": "105",
+   "from": "2025-08-18",
+   "to": "2025-08-29",
+   "hours": 80,
+   "doc": "mezz",
+   "cell": [
+    0,
+    4
+   ]
+  },
+  {
+   "person": "106",
+   "from": "2025-08-18",
+   "to": "2025-08-29",
+   "hours": 80,
+   "doc": "mezz",
+   "cell": [
+    1,
+    4
+   ]
+  },
+  {
+   "person": "107",
+   "from": "2025-08-18",
+   "to": "2025-08-29",
+   "hours": 80,
+   "doc": "mezz",
+   "cell": [
+    2,
+    4
+   ]
+  },
+  {
+   "person": "108",
+   "from": "2025-08-18",
+   "to": "2025-08-29",
+   "hours": 80,
+   "doc": "mezz",
+   "cell": [
+    3,
+    4
+   ]
+  }
+ ]
 }

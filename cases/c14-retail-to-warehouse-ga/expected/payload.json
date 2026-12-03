@@ -842,9 +842,9 @@
                 "page": 1,
                 "box": [
                   54,
-                  273.5,
+                  300.5,
                   549.0,
-                  285.5
+                  312.5
                 ]
               }
             ]
@@ -866,9 +866,9 @@
                 "page": 1,
                 "box": [
                   54,
-                  273.5,
+                  300.5,
                   549.0,
-                  285.5
+                  312.5
                 ]
               }
             ]
@@ -1947,6 +1947,87 @@
           }
         },
         "date_basis": "received_date"
+      },
+      {
+        "document_id": "D017",
+        "record_type": "other",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-09",
+          "value": "2026-04-09",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-04-09"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-08-18",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-08-29",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
       }
     ],
     "entities_in_records": [
@@ -8594,6 +8675,63 @@
               }
             ]
           }
+        },
+        {
+          "state": "GA",
+          "class_code": "8017",
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                523.4,
+                82.5,
+                532.0,
+                93.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  82.5,
+                  532.0,
+                  93.0
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -9562,6 +9700,63 @@
               }
             ]
           }
+        },
+        {
+          "state": "GA",
+          "class_code": "8017",
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                523.4,
+                97.5,
+                532.0,
+                108.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  97.5,
+                  532.0,
+                  108.0
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -10527,6 +10722,63 @@
                 "raw": "STORE",
                 "sheet": "Payroll Register",
                 "cell": "D13"
+              }
+            ]
+          }
+        },
+        {
+          "state": "GA",
+          "class_code": "8017",
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                523.4,
+                112.5,
+                532.0,
+                123.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  112.5,
+                  532.0,
+                  123.0
+                ]
               }
             ]
           }
@@ -11505,6 +11757,63 @@
                 "raw": "STORE",
                 "sheet": "Payroll Register",
                 "cell": "D14"
+              }
+            ]
+          }
+        },
+        {
+          "state": "GA",
+          "class_code": "8017",
+          "period_start": "2025-08-18",
+          "period_end": "2025-08-29",
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D017",
+              "page": 1,
+              "box": [
+                523.4,
+                127.5,
+                532.0,
+                138.0
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-18",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D017",
+                "raw": "Hours by employee. Period 08/18/2025 to 08/29/2025",
+                "page": 1,
+                "box": [
+                  36,
+                  58.0,
+                  213.5,
+                  68.0
+                ]
+              }
+            }
+          },
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for the worker, with the hours the job log records for these weeks",
+            "parts": [
+              {
+                "document_id": "D017",
+                "raw": "80",
+                "page": 1,
+                "box": [
+                  523.4,
+                  127.5,
+                  532.0,
+                  138.0
+                ]
               }
             ]
           }

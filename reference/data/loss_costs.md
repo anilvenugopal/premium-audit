@@ -51,10 +51,10 @@ Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builde
 
 ## What it holds now
 
-154 rows. States: 23 states.
+156 rows. States: 23 states.
 Effective dates run from 2024-07-01 to 2026-10-01.
-Verified: needs_licensed_confirmation 154.
-Most common sources: Near published levels for the class and state (154 rows).
+Verified: needs_licensed_confirmation 156.
+Most common sources: Near published levels for the class and state (156 rows).
 
 ## Known gaps
 

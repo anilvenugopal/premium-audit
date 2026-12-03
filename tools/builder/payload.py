@@ -316,6 +316,14 @@ def build_payload(case, figs):
              'worker_type': derived('officer' if p.get('officer') else 'employee', 'Listed on the officer record' if p.get('officer') else 'Paid through payroll and not listed as an officer', [first_cell]),
              'pay_components': comps, 'overtime': ots,
              'class_assignments': [{'state': p['state'], 'class_code': c_, 'source': cls_src} for c_ in ([p['class']['insured']] if not isinstance(p['class']['insured'], dict) else p['class']['insured'])]}
+        # Hours a job log records on a kind of work, with the class the insured reports for the worker. The job log is cited cell by cell.
+        for it in spec.get('job_log', []):
+            if it['person'] != p['id']: continue
+            part = loc(it['doc'], f"cell[{it['cell'][0]}][{it['cell'][1]}]")
+            if not part: continue
+            ins_ = p['class']['insured']
+            w['class_assignments'].append({'state': p['state'], 'class_code': ins_ if isinstance(ins_, str) else sorted(ins_)[0], 'period_start': it['from'], 'period_end': it['to'], 'hours': cited(float(it['hours']), [part]),
+                                           'source': {'source_class': 'derived', 'formula': 'The class the insured reports for the worker, with the hours the job log records for these weeks', 'parts': [part]}})
         workers.append(w)
 
     iso = lambda t: f'{t[6:10]}-{t[0:2]}-{t[3:5]}'
