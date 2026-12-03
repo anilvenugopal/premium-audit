@@ -58,7 +58,8 @@ def add_class_or_state_at_audit(ctx, inputs, params):
         label = a.get('class_code') if a['kind'] == 'class' else a['state']
         if ok: allowed += 1; ctx.acc.setdefault('additions', []).append({'kind': a['kind'], 'state': a['state'], 'class_code': a.get('class_code')})
         else:
-            held += 1; _review(ctx, 'ADD-CLASS-OR-STATE-AT-AUDIT', f"{a['kind']}-{a['state']}-{label}", f"The {a['kind']} {label} was found at audit and is " + ('not supported by the operations' if a['kind'] == 'class' else 'not in Item 3C') + ', so the finding is held')
+            held += 1; ctx.acc.setdefault('held_additions', []).append({'kind': a['kind'], 'state': a['state'], 'class_code': a.get('class_code')})
+            _review(ctx, 'ADD-CLASS-OR-STATE-AT-AUDIT', f"{a['kind']}-{a['state']}-{label}", f"The {a['kind']} {label} was found at audit and is " + ('not supported by the operations' if a['kind'] == 'class' else 'not in Item 3C') + ', so the finding is held')
     return {'allowed': allowed, 'held': held}
 
 

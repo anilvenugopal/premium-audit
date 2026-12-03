@@ -42,3 +42,8 @@ def test_version_boundary():
 def test_nothing_to_do():
     ev = make(**KW); ctx, entry = run(RULE, ev)
     assert entry is None and not ctx.acc['review_items'] and not any(ctx.acc.get(k) for k in ('adjustments', 'collectability', 'noncompliance', 'audit_period', 'statistical_report'))
+
+
+def test_a_held_state_is_listed_for_the_finding_that_reports_it():
+    ev = make(**KW); ctx, _ = run(RULE, ev, additions=[AD('state', state='TN', class_code=None, in_item_3c=False)])
+    assert ctx.acc['held_additions'] == [{'kind': 'state', 'state': 'TN', 'class_code': None}]

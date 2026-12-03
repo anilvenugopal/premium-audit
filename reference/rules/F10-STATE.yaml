@@ -29,14 +29,15 @@ jurisdiction:
 layer: bureau_rule
 
 # The ids of rules whose output this rule reads. The engine runs them first. The list must not form a cycle.
-depends_on: []
+depends_on:
+- ADD-CLASS-OR-STATE-AT-AUDIT
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
 sequence: 90
 
 # What the rule does, written for an auditor.
-explanation: Payroll for work in a state that is on neither Item 3A nor Item 3C is held, and raises an indeterminate F10 finding with a coverage gap flag and an underwriting review item.
+explanation: Payroll for work in a state that is on neither Item 3A nor Item 3C is held, and raises an indeterminate F10 finding with a coverage gap flag and an underwriting review item. It reports the states that the rule ADD-CLASS-OR-STATE-AT-AUDIT held, and owns the review item.
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'F10: payroll in {states} held for review'

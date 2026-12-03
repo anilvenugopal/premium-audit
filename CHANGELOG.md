@@ -687,3 +687,13 @@ The information page prints the new deposit. The share of each framer's time in 
 Table change: class 5437 (carpentry for cabinet work or interior trim) is added to the Florida class table and the Florida loss costs, 5.08 and 4.923 per 100 of payroll for the two editions, with hazard group D. The phraseology, hazard group and rates are marked `needs_licensed_confirmation`. This is a dataset need.
 
 Deviations from the specification: the time records are one summary by task, and not daily job time sheets. The insured's officer job logs are unchanged.
+
+### 2026-12-02, work package 6, case W6
+
+Cases rebuilt: all 23. No payload, document or result value changes in any case. W6's result gains one trace entry, and its result names rule set `RS-R2-0015`. The other 22 are unchanged apart from `trace` and `ruleset`, and their committed files are not rewritten. All 666 tests pass (one new). The schema, cross-case and matching checks pass.
+
+Code change: the rule ADD-CLASS-OR-STATE-AT-AUDIT now runs in the classification stage of a result, for each state the payroll shows that is on neither Item 3A nor Item 3C. It holds the state, because the state is not on Item 3C. The finding F10-STATE reports the states the rule held, and its record now depends on the rule. The rule runs with a scratch context, so the review item RV-F10 stays the only one, as the answer sheet of W6 expects.
+
+Result change for W6: none in premium (29,719.01), outcome (complete_auditor_review), findings or review items. The trace shows "Additions at audit: 0 allowed, 1 held" for Tennessee.
+
+Not done: a class found at audit, which the rule also covers, has no case that plants it.

@@ -476,6 +476,12 @@ class Evaluation:
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
+        # A state the payroll shows that is on neither Item 3A nor Item 3C is held by the rule for additions at audit. The finding F10-STATE reports what the rule held, and owns the review item,
+        # so the rule runs here with a scratch context: its trace is kept and its own review item is not added a second time.
+        adds = [{'kind': 'state', 'state': s_, 'in_item_3c': s_ in (spec['policy']['states_3c'].get('states') or [])} for s_ in sorted({s_ for s_, _ in work.get('unlisted', {})})]
+        if adds:
+            scratch = Ctx(self, {}, {}, {}); self.engine.run('ADD-CLASS-OR-STATE-AT-AUDIT', scratch, additions=adds)
+            ctx.vars['held_states'] = {h['state'] for h in scratch.acc.get('held_additions', [])}
         self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
@@ -801,7 +807,10 @@ def f6_contractor(ctx, inputs, params):
 @rule('F10-STATE')
 def f10_unlisted_state(ctx, inputs, params):
     work = ctx.work
-    if not work.get('unlisted'): return {}
+    held = ctx.vars.get('held_states')
+    unlisted = {k: v for k, v in work.get('unlisted', {}).items() if held is None or k[0] in held}   # the states the rule for additions at audit held
+    if not unlisted: return {}
+    work = dict(work, unlisted=unlisted)
     for (s_, c_), v in sorted(work['unlisted'].items()):
         ctx.acc['findings'].append({'instance_id': f'F10-{s_}-{c_}', 'finding_id': 'F10', 'status': 'indeterminate', 'direction': 'up', 'state': s_, 'class_code': c_, 'exposure_change': float(m(v)), 'rule': ctx.rr('Item 3A and 3C states'),
                          'cited_facts': [], 'checks_before_raising': [{'check': 'state on Item 3A or 3C', 'result': 'failed', 'note': f'{s_} is on neither'}, {'check': 'work in the state beyond incidental travel', 'result': 'passed'}],
