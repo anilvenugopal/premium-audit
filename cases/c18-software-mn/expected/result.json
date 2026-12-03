@@ -169,8 +169,8 @@
       "direction": "up",
       "state": "MN",
       "class_code": "5191",
-      "exposure_change": 129146.0,
-      "premium_change": 1704.08,
+      "exposure_change": 133650.0,
+      "premium_change": 1763.51,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -418,7 +418,7 @@
       "state": "MN",
       "class_code": "8810",
       "exposure_change": -48000.0,
-      "premium_change": -69.88,
+      "premium_change": -69.89,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, pay components",
@@ -486,8 +486,8 @@
       "direction": "up",
       "state": "MN",
       "class_code": "5191",
-      "exposure_change": 63674.0,
-      "premium_change": 747.47,
+      "exposure_change": 65874.0,
+      "premium_change": 773.29,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification by duties",
@@ -534,8 +534,8 @@
       "direction": "up",
       "state": "MN",
       "class_code": "5191",
-      "exposure_change": 65472.0,
-      "premium_change": 768.58,
+      "exposure_change": 67776.0,
+      "premium_change": 795.62,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Classification by duties",
@@ -582,8 +582,8 @@
       "class_code": "5191",
       "basis": "payroll",
       "estimated": 0.0,
-      "audited": 129146.0,
-      "difference": 129146.0,
+      "audited": 133650.0,
+      "difference": 133650.0,
       "computed_from": [
         "workers of named insureds in MN class 5191, check dates 2025-01-01 to 2025-12-31"
       ]
@@ -618,8 +618,8 @@
         "order": 1,
         "step": "manual_premium",
         "state": "MN",
-        "input": 2135468.8,
-        "output": 5633.5,
+        "input": 2139972.8,
+        "output": 5698.81,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -631,9 +631,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "MN",
-        "input": 5633.5,
+        "input": 5698.81,
         "factor": 0.91,
-        "output": 5126.49,
+        "output": 5185.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -645,14 +645,14 @@
         "order": 3,
         "step": "standard_premium",
         "state": "MN",
-        "output": 5126.49
+        "output": 5185.92
       },
       {
         "order": 4,
         "step": "premium_discount",
         "state": "MN",
-        "input": 5126.49,
-        "output": 5126.49,
+        "input": 5185.92,
+        "output": 5185.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -664,8 +664,8 @@
         "order": 5,
         "step": "expense_constant",
         "state": "MN",
-        "input": 5126.49,
-        "output": 5286.49,
+        "input": 5185.92,
+        "output": 5345.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -677,8 +677,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "MN",
-        "input": 5286.49,
-        "output": 5286.49,
+        "input": 5345.92,
+        "output": 5345.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -690,8 +690,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "MN",
-        "input": 5286.49,
-        "output": 5286.49,
+        "input": 5345.92,
+        "output": 5345.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -700,11 +700,11 @@
         }
       }
     ],
-    "standard_premium": 5126.49,
-    "final_premium": 5286.49,
+    "standard_premium": 5185.92,
+    "final_premium": 5345.92,
     "deposit": 7110.58,
     "interim_billed": 0.0,
-    "adjustment": -1824.09,
+    "adjustment": -1764.66,
     "reconciliation": {
       "estimated_premium": 7110.58,
       "steps": [
@@ -729,27 +729,27 @@
           "kind": "finding",
           "ref": "F3-300",
           "description": "Classification by duties",
-          "amount": 747.47,
-          "running_total": 7768.99
+          "amount": 773.3,
+          "running_total": 7794.82
         },
         {
           "order": 4,
           "kind": "finding",
           "ref": "F3-301",
           "description": "Classification by duties",
-          "amount": 768.57,
-          "running_total": 8537.56
+          "amount": 795.62,
+          "running_total": 8590.44
         },
         {
           "order": 5,
           "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": -3251.07,
-          "running_total": 5286.49
+          "amount": -3244.52,
+          "running_total": 5345.92
         }
       ],
-      "final_premium": 5286.49,
+      "final_premium": 5345.92,
       "residual": 0.0
     }
   },
@@ -813,8 +813,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 448493.49,
-        "amount_b": 448493.49,
+        "amount_a": 451013.49,
+        "amount_b": 451013.49,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -824,9 +824,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 426068.89,
-        "amount_b": 448493.49,
-        "difference": -22424.6,
+        "amount_a": 428462.89,
+        "amount_b": 451013.49,
+        "difference": -22550.6,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -835,8 +835,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 383894.42,
-        "amount_b": 383894.42,
+        "amount_a": 385878.42,
+        "amount_b": 385878.42,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -846,9 +846,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 364699.76,
-        "amount_b": 383894.42,
-        "difference": -19194.66,
+        "amount_a": 366584.56,
+        "amount_b": 385878.42,
+        "difference": -19293.86,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -878,7 +878,7 @@
     "payroll_by_state": [
       {
         "state": "MN",
-        "amount": 2135468.8,
+        "amount": 2139972.8,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -1181,7 +1181,7 @@
       "state": "MN",
       "class_code": "5191",
       "basis": "payroll",
-      "amount": 129146.0
+      "amount": 133650.0
     },
     {
       "state": "MN",
@@ -1203,7 +1203,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1254,13 +1254,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 120,
+        "used": 124,
         "out_of_period": 0,
         "split": 0,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 120 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 124 facts used, 0 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1424,7 +1424,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1556,7 +1556,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1577,6 +1577,14 @@
           "table": "payroll_rules",
           "key": {
             "state": "ALL",
+            "rule_id": "holiday_vacation_sick_included",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
             "rule_id": "severance_included",
             "effective_from": "2024-01-01"
           }
@@ -1590,10 +1598,10 @@
         "adjustments": 4,
         "excluded": "48000.00",
         "added": "0.00",
-        "kept": "50400.00",
+        "kept": "54904.00",
         "held": 0
       },
-      "explanation": "Pay components: 48000.00 excluded from payroll, 0.00 added, 50400.00 kept, 0 held for review"
+      "explanation": "Pay components: 48000.00 excluded from payroll, 0.00 added, 54904.00 kept, 0 held for review"
     },
     {
       "rule_id": "F1",
@@ -1601,7 +1609,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1634,7 +1642,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1976,7 +1984,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -2025,10 +2033,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "5633.50",
-        "payroll": "2135468.80"
+        "manual": "5698.81",
+        "payroll": "2139972.80"
       },
-      "explanation": "Manual premium of 5633.50 on 2135468.80 of payroll"
+      "explanation": "Manual premium of 5698.81 on 2139972.80 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -2072,9 +2080,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "5126.49"
+        "standard": "5185.92"
       },
-      "explanation": "Standard premium 5126.49"
+      "explanation": "Standard premium 5185.92"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2205,7 +2213,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 100,
+          "values": 104,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -2240,9 +2248,9 @@
       "output": {
         "steps": 1,
         "minimum": "450.00",
-        "final": "5286.49"
+        "final": "5345.92"
       },
-      "explanation": "Minimum premium test gave final premium 5286.49"
+      "explanation": "Minimum premium test gave final premium 5345.92"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2315,10 +2323,10 @@
       "output": {
         "code": "complete_return_premium",
         "row": "4",
-        "due": "-1824.09",
+        "due": "-1764.66",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_return_premium, by decision table row 4, with -1824.09 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_return_premium, by decision table row 4, with -1764.66 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2382,8 +2390,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-R2-0015",
+    "content_hash": "sha256:444b450f174aa6734af532eac39a766b162cbd12cb729c522ad947ad0d98183e"
   },
   "date_check": {
     "audit_period": {
@@ -2391,7 +2399,7 @@
       "to": "2025-12-31"
     },
     "counts": {
-      "used": 120,
+      "used": 124,
       "out_of_period": 0,
       "split": 0,
       "unknown_period": 0,

@@ -8,8 +8,8 @@ An accounting software developer in Minneapolis that cut sixteen positions in Ma
 | Policy | WC-MN-4410876, 2025-01-01 to 2026-01-01, states MN |
 | Carrier and agent | Prairie Shield Casualty Company, through North Star Business Insurance |
 | Outcome | Complete, return premium |
-| Final premium | 5,286.49, against a deposit of 7,110.58 |
-| Adjustment | -1,824.09 |
+| Final premium | 5,345.92, against a deposit of 7,110.58 |
+| Adjustment | -1,764.66 |
 | Files received | 12 files holding 18 documents |
 | Planted data quality issues | 3 |
 
@@ -99,25 +99,25 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-MN-5191 | confirmed | 129,146.00 | 1,704.08 |
+| F1 Exposure differs from estimate | F1-MN-5191 | confirmed | 133,650.00 | 1,763.51 |
 | F1 Exposure differs from estimate | F1-MN-8742 | confirmed | -159,692.36 | -595.81 |
 | F1 Exposure differs from estimate | F1-MN-8810 | confirmed | -2,013,984.84 | -2,932.36 |
 | F8 Pay component error | F8-OT | confirmed | -1,453.00 | -19.17 |
-| F8 Pay component error | F8-SEVERANCE-RELEASE_PAYMENT | confirmed | -48,000.00 | -69.88 |
-| F3 Wrong classification | F3-300 | confirmed | 63,674.00 | 747.47 |
-| F3 Wrong classification | F3-301 | confirmed | 65,472.00 | 768.58 |
+| F8 Pay component error | F8-SEVERANCE-RELEASE_PAYMENT | confirmed | -48,000.00 | -69.89 |
+| F3 Wrong classification | F3-300 | confirmed | 65,874.00 | 773.29 |
+| F3 Wrong classification | F3-301 | confirmed | 67,776.00 | 795.62 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | MN |  |  | 5,633.50 |
-| experience mod | MN |  | 0.91 | 5,126.49 |
-| standard premium | MN |  |  | 5,126.49 |
-| premium discount | MN |  |  | 5,126.49 |
-| expense constant | MN |  |  | 5,286.49 |
-| terrorism | MN |  |  | 5,286.49 |
-| minimum premium | MN |  |  | 5,286.49 |
+| manual premium | MN |  |  | 5,698.81 |
+| experience mod | MN |  | 0.91 | 5,185.92 |
+| standard premium | MN |  |  | 5,185.92 |
+| premium discount | MN |  |  | 5,185.92 |
+| expense constant | MN |  |  | 5,345.92 |
+| terrorism | MN |  |  | 5,345.92 |
+| minimum premium | MN |  |  | 5,345.92 |
 
 ## How the extracted data is traced
 
@@ -125,10 +125,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 177 |
+| Exact location, printed text verified | 181 |
 | Derived, with formula and every input verified | 127 |
 | Carrier system record | 66 |
-| Date printed where its validity says, and matching | 131 |
+| Date printed where its validity says, and matching | 135 |
 | Unverified | 0 |
 
 Two values show W18's evidence.
@@ -198,7 +198,7 @@ The first service ticket, each cell labelled where it sits:
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 3874 labelled values.
+tools/quality_check.py checked 12 files and 3902 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ tools/quality_check.py checked 12 files and 3874 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 801 of 801 confirmed (801 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 821 of 821 confirmed (821 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

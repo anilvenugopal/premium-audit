@@ -10,6 +10,8 @@ Four of the laid-off engineers received a severance payment of 12,000 each under
 
 In June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A successor took office on 1 July at the same salary, as a board resolution and an amended annual renewal show. The office has two terms, each limited by the weeks served. The payroll for the year is the same as before, so no premium changes.
 
+The two field hardware technicians are paid for vacation taken on 4 July 2025 and for holidays on 19 December 2025. The register shows each on its own line. Holiday and vacation pay is payroll, so the audit keeps it.
+
 ## Defects in the records
 
 | Issue | What the records show |

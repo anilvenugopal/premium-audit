@@ -836,6 +836,38 @@
    "detail": null,
    "amount": 22000,
    "memo": "Restricted stock vesting, taxable value"
+  },
+  {
+   "date": "2025-07-04",
+   "person": "300",
+   "kind": "component",
+   "component": "holiday_vacation_sick",
+   "amount": 1240,
+   "memo": "Vacation payout"
+  },
+  {
+   "date": "2025-07-04",
+   "person": "301",
+   "kind": "component",
+   "component": "holiday_vacation_sick",
+   "amount": 1280,
+   "memo": "Vacation payout"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "300",
+   "kind": "component",
+   "component": "holiday_vacation_sick",
+   "amount": 960,
+   "memo": "Holiday pay"
+  },
+  {
+   "date": "2025-12-19",
+   "person": "301",
+   "kind": "component",
+   "component": "holiday_vacation_sick",
+   "amount": 1024,
+   "memo": "Holiday pay"
   }
  ],
  "claims": [],
@@ -1745,7 +1777,7 @@
  "expected": {
   "reason_code": "payroll_reduction_and_reclassification"
  },
- "narrative": "# Case W18: {{ORG-0069:names.1}} Software, Minneapolis, Minnesota\n\nWorkers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Minnesota only (MWCIA).\n\n## The insured's year\n\n{{ORG-0069:names.1}} develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.\n\nFour of the laid-off engineers received a severance payment of 12,000 each under a separation agreement, and two received 3,200 each for accrued vacation. The payroll service paid them on 28 March 2025 and shows each on its own line with a memo. Two engineers also had restricted stock vest in June 2025, and the register shows the taxable value of 22,000 for each. In Minnesota the severance is not payroll, pay for accrued vacation is, and stock that vests is payroll for policies from 1 January 2024.\n\nIn June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A successor took office on 1 July at the same salary, as a board resolution and an amended annual renewal show. The office has two terms, each limited by the weeks served. The payroll for the year is the same as before, so no premium changes.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places the technicians in 8810 |\n| DQ2 | The prior audit placed them in 8810 too |\n| DQ3 | One quarter total in the register is 900.00 too high |\n\n## Expected results\n\nF1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the severance payments, which the audit removes from payroll. The accrued vacation pay and the stock that vested stay in payroll and raise the audited payroll.\n",
+ "narrative": "# Case W18: {{ORG-0069:names.1}} Software, Minneapolis, Minnesota\n\nWorkers' compensation final audit by telephone. Policy WC-MN-4410876, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Minnesota only (MWCIA).\n\n## The insured's year\n\n{{ORG-0069:names.1}} develops accounting software. In March 2025 it ended its hosting business and cut sixteen positions, fourteen in engineering and two in sales. Payroll fell well below the policy estimate. Two field hardware technicians install and repair equipment at client sites, but the insured reports them in the clerical class.\n\nFour of the laid-off engineers received a severance payment of 12,000 each under a separation agreement, and two received 3,200 each for accrued vacation. The payroll service paid them on 28 March 2025 and shows each on its own line with a memo. Two engineers also had restricted stock vest in June 2025, and the register shows the taxable value of 22,000 for each. In Minnesota the severance is not payroll, pay for accrued vacation is, and stock that vests is payroll for policies from 1 January 2024.\n\nIn June 2025 the chief executive, Ingrid Solberg, resigned effective 30 June. A successor took office on 1 July at the same salary, as a board resolution and an amended annual renewal show. The office has two terms, each limited by the weeks served. The payroll for the year is the same as before, so no premium changes.\n\nThe two field hardware technicians are paid for vacation taken on 4 July 2025 and for holidays on 19 December 2025. The register shows each on its own line. Holiday and vacation pay is payroll, so the audit keeps it.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report places the technicians in 8810 |\n| DQ2 | The prior audit placed them in 8810 too |\n| DQ3 | One quarter total in the register is 900.00 too high |\n\n## Expected results\n\nF1 is raised downward for the clerical and sales classes. F3 moves the two technicians to 5191 and is upward. The outcome is complete with return premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the severance payments, which the audit removes from payroll. The accrued vacation pay and the stock that vested stay in payroll and raise the audited payroll.\n",
  "registration_doc": [
   "sos-mn",
   "sos-mn-amend"
