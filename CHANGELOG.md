@@ -697,3 +697,20 @@ Code change: the rule ADD-CLASS-OR-STATE-AT-AUDIT now runs in the classification
 Result change for W6: none in premium (29,719.01), outcome (complete_auditor_review), findings or review items. The trace shows "Additions at audit: 0 allowed, 1 held" for Tennessee.
 
 Not done: a class found at audit, which the rule also covers, has no case that plants it.
+
+### 2026-12-02, work package 6, case W5
+
+Cases rebuilt: none for documents, payload or audit result. The MDM requests, MDM responses and party intelligence results of the whole suite were rebuilt (`matching_request.py --suite`). Only the MDM response of W5 changes. All 669 tests pass (three new). The schema, cross-case and matching checks pass. The audit result, the payload and the documents of W5 are untouched, and its premium does not move.
+
+Fact planted: the public registry prints Pinnacle Mechanical's managing member as "Greg Haines". Hudson Ridge's president is Gregory Haines. The party master (`reference/parties.json`) records the registry's form of the name on the link between the two (`registry_name`).
+
+MDM response change for W5:
+
+- The officer overlap between Hudson Ridge and Pinnacle still stands. Its evidence for Pinnacle now reads officer "Greg Haines", `matched_to` "Gregory Haines", `matched_by` "nickname".
+- Its confidence is 0.88, not 0.93, because a nickname is a weaker match than the same printed name.
+- The Pinnacle party carries the signal `nickname_match`.
+- The party intelligence result is unchanged: it still reports the hidden subsidiary, still holds the audit for an auditor, and does not change the premium.
+
+The simulation matches a short first name to the full name when the family name is the same, from a short list of common pairs (Greg, Bill, Bob, Jim, Mike, Tom and others). The list is a design decision of the project, and a dataset need if MDM is to be tested on more names. A name with a different family name is not matched.
+
+The specification names a registry record document. The registry is a source MDM searches and not a record the auditor holds, so no document is added to W5.

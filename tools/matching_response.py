@@ -40,6 +40,16 @@ def master_id(names, fein=None):
     return hits[0] if hits else None
 
 
+# First names and the forms they are shortened to. A short form matches the full name when the family name is the same.
+NICKNAMES = {'gregory': {'greg'}, 'william': {'bill', 'will', 'billy'}, 'robert': {'bob', 'rob', 'bobby'}, 'james': {'jim', 'jimmy'}, 'michael': {'mike'}, 'thomas': {'tom', 'tommy'},
+             'richard': {'rick', 'dick', 'rich'}, 'charles': {'chuck', 'charlie'}, 'edward': {'ed', 'eddie', 'ted'}, 'joseph': {'joe'}, 'daniel': {'dan', 'danny'}, 'anthony': {'tony'}, 'katherine': {'kathy', 'kate'}}
+def nickname_of(printed, full):
+    """True when the two names have the same family name and one first name is a nickname of the other."""
+    words = lambda s: re.sub(r'[^a-z0-9 ]', '', (s or '').lower()).split()
+    a, b = words(printed), words(full)
+    if len(a) < 2 or len(b) < 2 or a[-1] != b[-1]: return False
+    return a[0] in NICKNAMES.get(b[0], set()) or b[0] in NICKNAMES.get(a[0], set())
+
 def mdm(pid): return 'MDM-' + pid[0] + pid.split('-', 1)[1] if pid else None   # the kind's initial keeps companies, people and registry entries apart
 
 
@@ -127,8 +137,19 @@ def build(req, prior_flags=None):
                                ({o for o in (a, b) if PARTIES.get(o, {}).get('officer') == PARTIES[per]['name']})
                     if {a, b} <= links_to:
                         declared = per in officers_in and {a, b} <= officers_in[per]
-                        cross.append({'party_a': ref(a), 'party_b': ref(b), 'signal': 'officer_overlap', 'declared': declared, 'confidence': 0.93,
-                                      'evidence': [{'officer': PARTIES[per]['name'], 'source': f"{(PARTIES.get(x, {}).get('state') or req['states'][0])}_SOS", 'entity': PARTIES[x].get('legal_name')} for x in (a, b) if x in PARTIES]})
+                        # The registry may print the officer under another form of the name. A nickname of the name MDM holds is matched, and the match is said so in the evidence.
+                        ev_ = []
+                        for x in (a, b):
+                            if x not in PARTIES: continue
+                            printed = next((l['registry_name'] for l in M['links'] if l['from'] == per and l['to'] == x and l.get('registry_name')), PARTIES[per]['name'])
+                            e_ = {'officer': printed, 'source': f"{(PARTIES.get(x, {}).get('state') or req['states'][0])}_SOS", 'entity': PARTIES[x].get('legal_name')}
+                            if norm(printed) != norm(PARTIES[per]['name']):
+                                if not nickname_of(printed, PARTIES[per]['name']): continue   # a different name is not the same officer
+                                e_.update(matched_to=PARTIES[per]['name'], matched_by='nickname')
+                                if 'nickname_match' not in pp[ref(x)]['signals']: pp[ref(x)]['signals'].append('nickname_match')
+                            ev_.append(e_)
+                        nick = any(e_.get('matched_by') == 'nickname' for e_ in ev_)
+                        cross.append({'party_a': ref(a), 'party_b': ref(b), 'signal': 'officer_overlap', 'declared': declared, 'confidence': 0.88 if nick else 0.93, 'evidence': ev_})
                 if street_of(a) and street_of(a) == street_of(b):
                     cross.append({'party_a': ref(a), 'party_b': ref(b), 'signal': 'address_continuity', 'declared': False, 'confidence': 0.9,
                                   'evidence': [{'fact': 'Same street address', 'street': street_of(a), 'source': 'secretary_of_state'}]})

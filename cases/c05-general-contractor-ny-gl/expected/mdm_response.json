@@ -44,7 +44,9 @@
    "matched_by": "fein",
    "confidence": 0.99,
    "reused": false,
-   "signals": []
+   "signals": [
+    "nickname_match"
+   ]
   },
   {
    "party_id": "P4",
@@ -106,7 +108,7 @@
    "party_b": "P3",
    "signal": "officer_overlap",
    "declared": false,
-   "confidence": 0.93,
+   "confidence": 0.88,
    "evidence": [
     {
      "officer": "Gregory Haines",
@@ -114,9 +116,11 @@
      "entity": "Hudson Ridge Builders, Inc."
     },
     {
-     "officer": "Gregory Haines",
+     "officer": "Greg Haines",
      "source": "NY_SOS",
-     "entity": "Pinnacle Mechanical LLC"
+     "entity": "Pinnacle Mechanical LLC",
+     "matched_to": "Gregory Haines",
+     "matched_by": "nickname"
     }
    ]
   }
