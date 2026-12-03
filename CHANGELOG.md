@@ -1010,3 +1010,7 @@ Two decisions of the project owner.
 - The expense constant is not changed by Missouri. The constant counts the states in Item 3A at inception only.
 - The wage reports are unchanged. Wages are reported to the state where the work is localized, which is Oklahoma, so a short job elsewhere does not create a Missouri wage report.
 - Both the schedule credit and the Texas short job from the first plan are settled: the credit is removed, and the short job is planted in Missouri instead of Texas, because Texas is already in Item 3A.
+
+### 2026-12-03, work package 6, closing note
+
+The entry "what is left" above is replaced by this one. Work package 6 is complete except for two items that were not planted: W10's abrasive blasting with its disease loading (no class or loading could be confirmed, and the premium chain has no place for a disease loading), and W12's construction operation without separate records (it would change nothing, because the highest rated class at the job is the class the framers already carry). W15's short job is planted, in Missouri. The correction timing rule is documented as a possible reading shown in W18 only.
