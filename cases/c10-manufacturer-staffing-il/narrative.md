@@ -8,6 +8,8 @@ Prairie Ridge Precision machines parts on CNC equipment (3632). From February to
 
 Lakefront's certificate of insurance expires on 30 June 2025 and shows no alternate employer endorsement naming the insured.
 
+The plant has two maintenance workers who keep its own machines and building running, and a draftsman who prepares part prints. The insured reports the maintenance workers in the clerical class and the draftsman in the manufacturing class. Own maintenance stays in the basic class, so the audit moves the maintenance workers to 3632. A draftsman is a standard exception in 8810, so the audit moves him there. Three machinists worked weekend days at double time in March and April 2025. The payroll service paid the double time on its own line of the register, with a memo.
+
 ## Defects in the records
 
 | Issue | What the records show |
@@ -20,4 +22,4 @@ Lakefront's certificate of insurance expires on 30 June 2025 and shows no altern
 
 The labor portion of the July, August and September invoices is held under F9 for the auditor to decide. The outcome is complete, auditor review needed. The other findings are F1 by class.
 
-Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee.
+Routine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the premium half of the double time pay. F3 moves the two maintenance workers from 8810 to 3632 and the draftsman from 3632 to 8810.

@@ -136,7 +136,7 @@
     {
       "check_id": "classification",
       "order": 8,
-      "result": "passed",
+      "result": "raised_findings",
       "fields_read": [
         {
           "field": "workers[*].class_assignments",
@@ -177,8 +177,8 @@
       "direction": "up",
       "state": "IL",
       "class_code": "3632",
-      "exposure_change": 108809.9,
-      "premium_change": 3806.82,
+      "exposure_change": 210629.9,
+      "premium_change": 7369.1,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -212,8 +212,8 @@
       "direction": "up",
       "state": "IL",
       "class_code": "8810",
-      "exposure_change": 4000.08,
-      "premium_change": 8.98,
+      "exposure_change": 66000.2,
+      "premium_change": 148.1,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Premium basis",
@@ -272,31 +272,31 @@
                 "document_id": "D010",
                 "raw": "288.00",
                 "sheet": "Payroll Register",
-                "cell": "H26"
+                "cell": "H29"
               },
               {
                 "document_id": "D010",
                 "raw": "144.00",
                 "sheet": "Payroll Register",
-                "cell": "H46"
+                "cell": "H52"
               },
               {
                 "document_id": "D010",
                 "raw": "72.00",
                 "sheet": "Payroll Register",
-                "cell": "H86"
+                "cell": "H98"
               },
               {
                 "document_id": "D010",
                 "raw": "216.00",
                 "sheet": "Payroll Register",
-                "cell": "H106"
+                "cell": "H121"
               },
               {
                 "document_id": "D010",
                 "raw": "360.00",
                 "sheet": "Payroll Register",
-                "cell": "H126"
+                "cell": "H147"
               }
             ]
           }
@@ -321,52 +321,22 @@
         {
           "field": "workers[101].overtime[0].premium_portion",
           "raw": null,
-          "value": 489.25,
+          "value": 412.0,
           "source": {
             "source_class": "derived",
-            "formula": "One third of the overtime pay printed for the worker",
+            "formula": "One half of the double time pay printed for the worker",
             "parts": [
               {
                 "document_id": "D010",
-                "raw": "231.75",
+                "raw": "412.00",
                 "sheet": "Payroll Register",
-                "cell": "H7"
+                "cell": "J140"
               },
               {
                 "document_id": "D010",
-                "raw": "231.75",
+                "raw": "412.00",
                 "sheet": "Payroll Register",
-                "cell": "H27"
-              },
-              {
-                "document_id": "D010",
-                "raw": "154.50",
-                "sheet": "Payroll Register",
-                "cell": "H47"
-              },
-              {
-                "document_id": "D010",
-                "raw": "77.25",
-                "sheet": "Payroll Register",
-                "cell": "H67"
-              },
-              {
-                "document_id": "D010",
-                "raw": "309.00",
-                "sheet": "Payroll Register",
-                "cell": "H87"
-              },
-              {
-                "document_id": "D010",
-                "raw": "309.00",
-                "sheet": "Payroll Register",
-                "cell": "H107"
-              },
-              {
-                "document_id": "D010",
-                "raw": "154.50",
-                "sheet": "Payroll Register",
-                "cell": "H127"
+                "cell": "J166"
               }
             ]
           }
@@ -377,13 +347,19 @@
           "value": true,
           "source": {
             "source_class": "derived",
-            "formula": "The record prints overtime pay in its own column for each worker",
+            "formula": "The record prints the double time pay on its own line",
             "parts": [
               {
                 "document_id": "D010",
-                "raw": "Overtime",
+                "raw": "412.00",
                 "sheet": "Payroll Register",
-                "cell": "H5"
+                "cell": "J140"
+              },
+              {
+                "document_id": "D010",
+                "raw": "412.00",
+                "sheet": "Payroll Register",
+                "cell": "J166"
               }
             ]
           }
@@ -392,6 +368,99 @@
       "checks_before_raising": [
         {
           "check": "overtime shown separately by employee",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F8-DOUBLE_TIME",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "IL",
+      "class_code": "3632",
+      "exposure_change": -1980.0,
+      "premium_change": -63.27,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[101].overtime[0].double_time_pay",
+          "raw": null,
+          "value": 824.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "412.00",
+                "sheet": "Payroll Register",
+                "cell": "J140"
+              },
+              {
+                "document_id": "D010",
+                "raw": "412.00",
+                "sheet": "Payroll Register",
+                "cell": "J166"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[101].overtime[2].double_time_pay",
+          "raw": "412.00",
+          "value": 412.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J193"
+          }
+        },
+        {
+          "field": "workers[102].overtime[0].double_time_pay",
+          "raw": null,
+          "value": 880.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "440.00",
+                "sheet": "Payroll Register",
+                "cell": "J141"
+              },
+              {
+                "document_id": "D010",
+                "raw": "440.00",
+                "sheet": "Payroll Register",
+                "cell": "J167"
+              }
+            ]
+          }
+        },
+        {
+          "field": "workers[102].overtime[2].double_time_pay",
+          "raw": "440.00",
+          "value": 440.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D010",
+            "sheet": "Payroll Register",
+            "cell": "J194"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
           "result": "passed"
         }
       ],
@@ -532,6 +601,135 @@
           "who_supplies": "insured"
         }
       ]
+    },
+    {
+      "instance_id": "F3-190",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "IL",
+      "class_code": "3632",
+      "exposure_change": 54080.0,
+      "premium_change": 1609.56,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General inclusion: own maintenance stays in the basic class",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[190].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department PLANT",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "PLANT",
+                "sheet": "Payroll Register",
+                "cell": "D25"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Maintains the plant's own machines and building"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-191",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "IL",
+      "class_code": "3632",
+      "exposure_change": 45760.0,
+      "premium_change": 1361.94,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "General inclusion: own maintenance stays in the basic class",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[191].class_assignments[0]",
+          "raw": null,
+          "value": "8810",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department PLANT",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "PLANT",
+                "sheet": "Payroll Register",
+                "cell": "D26"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Helps maintain the plant's own machines and building"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F3-192",
+      "finding_id": "F3",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "IL",
+      "class_code": "8810",
+      "exposure_change": 62000.12,
+      "premium_change": -1845.27,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Standard exception: draftsmen are in 8810",
+        "state": "IL",
+        "edition_effective_date": "2025-01-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[192].class_assignments[0]",
+          "raw": null,
+          "value": "3632",
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the insured reports for department ENGINEERING",
+            "parts": [
+              {
+                "document_id": "D010",
+                "raw": "ENGINEERING",
+                "sheet": "Payroll Register",
+                "cell": "D27"
+              }
+            ]
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "job duties",
+          "result": "passed",
+          "note": "Draws part prints in the drafting room, away from the shop floor"
+        }
+      ],
+      "missing_signals": []
     }
   ],
   "exposure_by_state_class": [
@@ -540,8 +738,8 @@
       "class_code": "3632",
       "basis": "payroll",
       "estimated": 880000.0,
-      "audited": 988809.9,
-      "difference": 108809.9,
+      "audited": 1090629.9,
+      "difference": 210629.9,
       "computed_from": [
         "workers of named insureds in IL class 3632, check dates 2025-01-01 to 2025-12-31"
       ]
@@ -562,8 +760,8 @@
       "class_code": "8810",
       "basis": "payroll",
       "estimated": 150000.0,
-      "audited": 154000.08,
-      "difference": 4000.08,
+      "audited": 216000.2,
+      "difference": 66000.2,
       "computed_from": [
         "workers of named insureds in IL class 8810, check dates 2025-01-01 to 2025-12-31"
       ]
@@ -576,8 +774,8 @@
         "order": 1,
         "step": "manual_premium",
         "state": "IL",
-        "input": 1226810.0,
-        "output": 34708.58,
+        "input": 1390630.12,
+        "output": 38337.41,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Manual premium",
@@ -589,9 +787,9 @@
         "order": 2,
         "step": "experience_mod",
         "state": "IL",
-        "input": 34708.58,
+        "input": 38337.41,
         "factor": 1.02,
-        "output": 35402.75,
+        "output": 39104.16,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Experience modification",
@@ -603,14 +801,14 @@
         "order": 3,
         "step": "standard_premium",
         "state": "IL",
-        "output": 35402.75
+        "output": 39104.16
       },
       {
         "order": 4,
         "step": "premium_discount",
         "state": "IL",
-        "input": 35402.75,
-        "output": 33091.1,
+        "input": 39104.16,
+        "output": 36455.68,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Premium discount, Type A",
@@ -622,8 +820,8 @@
         "order": 5,
         "step": "expense_constant",
         "state": "IL",
-        "input": 33091.1,
-        "output": 33251.1,
+        "input": 36455.68,
+        "output": 36615.68,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -635,8 +833,8 @@
         "order": 6,
         "step": "terrorism",
         "state": "IL",
-        "input": 33251.1,
-        "output": 33435.12,
+        "input": 36615.68,
+        "output": 36824.27,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -648,8 +846,8 @@
         "order": 7,
         "step": "minimum_premium",
         "state": "IL",
-        "input": 33435.12,
-        "output": 33435.12,
+        "input": 36824.27,
+        "output": 36824.27,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -658,11 +856,11 @@
         }
       }
     ],
-    "standard_premium": 35402.75,
-    "final_premium": 33435.12,
+    "standard_premium": 39104.16,
+    "final_premium": 36824.27,
     "deposit": 29949.64,
     "interim_billed": 0.0,
-    "adjustment": 3485.48,
+    "adjustment": 6874.63,
     "reconciliation": {
       "estimated_premium": 29949.64,
       "steps": [
@@ -677,13 +875,45 @@
         {
           "order": 2,
           "kind": "finding",
+          "ref": "F8-DOUBLE_TIME",
+          "description": "Payroll rule, pay components",
+          "amount": -63.26,
+          "running_total": 29052.33
+        },
+        {
+          "order": 3,
+          "kind": "finding",
+          "ref": "F3-190",
+          "description": "General inclusion: own maintenance stays in the basic class",
+          "amount": 1609.55,
+          "running_total": 30661.88
+        },
+        {
+          "order": 4,
+          "kind": "finding",
+          "ref": "F3-191",
+          "description": "General inclusion: own maintenance stays in the basic class",
+          "amount": 1361.93,
+          "running_total": 32023.81
+        },
+        {
+          "order": 5,
+          "kind": "finding",
+          "ref": "F3-192",
+          "description": "Standard exception: draftsmen are in 8810",
+          "amount": -1845.28,
+          "running_total": 30178.53
+        },
+        {
+          "order": 6,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 4319.53,
-          "running_total": 33435.12
+          "amount": 6645.74,
+          "running_total": 36824.27
         }
       ],
-      "final_premium": 33435.12,
+      "final_premium": 36824.27,
       "residual": 0.0
     }
   },
@@ -703,8 +933,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 337281.25,
-        "amount_b": 337281.25,
+        "amount_a": 383493.59,
+        "amount_b": 383493.59,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -714,9 +944,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q1",
-        "amount_a": 323790.0,
-        "amount_b": 337281.25,
-        "difference": -13491.25,
+        "amount_a": 368153.88,
+        "amount_b": 383493.59,
+        "difference": -15339.71,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -725,8 +955,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 301769.25,
-        "amount_b": 301769.25,
+        "amount_a": 340436.97,
+        "amount_b": 340436.97,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -736,9 +966,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q2",
-        "amount_a": 289698.48,
-        "amount_b": 301769.25,
-        "difference": -12070.77,
+        "amount_a": 326819.52,
+        "amount_b": 340436.97,
+        "difference": -13617.45,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -747,8 +977,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 328673.0,
-        "amount_b": 328673.0,
+        "amount_a": 372245.34,
+        "amount_b": 372245.34,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -758,9 +988,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q3",
-        "amount_a": 315526.08,
-        "amount_b": 328673.0,
-        "difference": -13146.92,
+        "amount_a": 357355.56,
+        "amount_b": 372245.34,
+        "difference": -14889.78,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -769,8 +999,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 285189.5,
-        "amount_b": 285189.5,
+        "amount_a": 322537.22,
+        "amount_b": 322537.22,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -780,9 +1010,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 273781.92,
-        "amount_b": 285189.5,
-        "difference": -11407.58,
+        "amount_a": 309635.76,
+        "amount_b": 322537.22,
+        "difference": -12901.46,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -791,8 +1021,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2026-Q1",
-        "amount_a": 46664.75,
-        "amount_b": 46664.75,
+        "amount_a": 52889.37,
+        "amount_b": 52889.37,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -802,9 +1032,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2026-Q1",
-        "amount_a": 44798.16,
-        "amount_b": 46664.75,
-        "difference": -1866.59,
+        "amount_a": 50773.8,
+        "amount_b": 52889.37,
+        "difference": -2115.57,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       }
@@ -812,7 +1042,7 @@
     "payroll_by_state": [
       {
         "state": "IL",
-        "amount": 1226810.0,
+        "amount": 1390630.12,
         "computed_from": [
           "exposure_by_state_class"
         ]
@@ -860,7 +1090,7 @@
       "kind": "duplicated",
       "documents": [
         "D003",
-        "D019"
+        "D021"
       ],
       "fields": [
         "sources.payroll"
@@ -1063,6 +1293,31 @@
         ]
       },
       {
+        "instance_id": "F8-DOUBLE_TIME",
+        "fields": [
+          {
+            "field": "workers[101].overtime[0].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[101].overtime[2].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[102].overtime[0].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[102].overtime[2].double_time_pay",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
         "instance_id": "F9-L01",
         "fields": [
           {
@@ -1096,6 +1351,36 @@
             "decisive": true
           }
         ]
+      },
+      {
+        "instance_id": "F3-190",
+        "fields": [
+          {
+            "field": "workers[190].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-191",
+        "fields": [
+          {
+            "field": "workers[191].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F3-192",
+        "fields": [
+          {
+            "field": "workers[192].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
       }
     ]
   },
@@ -1112,7 +1397,7 @@
       "state": "IL",
       "class_code": "3632",
       "basis": "payroll",
-      "amount": 988809.9
+      "amount": 1090629.9
     },
     {
       "state": "IL",
@@ -1124,7 +1409,7 @@
       "state": "IL",
       "class_code": "8810",
       "basis": "payroll",
-      "amount": 154000.08
+      "amount": 216000.2
     }
   ],
   "trace": [
@@ -1134,7 +1419,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 188,
+          "values": 212,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1161,7 +1446,7 @@
             "D008",
             "D009",
             "D010",
-            "D019"
+            "D021"
           ]
         }
       ],
@@ -1186,13 +1471,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 265,
+        "used": 295,
         "out_of_period": 0,
         "split": 0,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 265 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 295 facts used, 0 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1301,7 +1586,7 @@
             "D008",
             "D009",
             "D010",
-            "D019"
+            "D021"
           ]
         }
       ],
@@ -1322,7 +1607,7 @@
       "inputs": [
         {
           "path": "workers[*].worker_type",
-          "values": 19,
+          "values": 22,
           "from": "2025-01-03",
           "to": "2025-01-03",
           "documents": [
@@ -1352,7 +1637,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 188,
+          "values": 212,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1361,7 +1646,7 @@
         },
         {
           "path": "workers[*].overtime[*].overtime_total",
-          "values": 56,
+          "values": 62,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1479,12 +1764,138 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "GENERAL-INCLUSION-EXCLUSION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "IL",
+            "class_code": "3632",
+            "effective_from": "2025-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 4,
+        "moved": "99840.00"
+      },
+      "explanation": "General inclusions: 99840.00 of payroll placed in the right class"
+    },
+    {
+      "rule_id": "STANDARD-EXCEPTION-8748-DRAFTING",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].exception_support.class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "IL",
+            "class_code": "8810",
+            "effective_from": "2025-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 2,
+        "moved": "62000.12"
+      },
+      "explanation": "Standard exceptions: 62000.12 moved to 8748 or 8810"
+    },
+    {
+      "rule_id": "OVERTIME-EXCLUSION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].overtime[*].overtime_total",
+          "values": 62,
+          "from": "2025-01-03",
+          "to": "2025-12-19",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "IL",
+            "class_code": "3632",
+            "effective_from": "2025-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "double_time_divisor",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "exclusion_allowed_for_f_classes",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "exclusion_requires_rate_increase",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "overtime_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "time_and_a_half_divisor",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-01-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 9,
+        "excluded": "1980.00"
+      },
+      "explanation": "Overtime: 1980.00 excluded from payroll"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 188,
+          "values": 212,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1517,7 +1928,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 188,
+          "values": 212,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1539,7 +1950,7 @@
       "inputs": [
         {
           "path": "workers[*].overtime[*].premium_portion",
-          "values": 56,
+          "values": 62,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1583,9 +1994,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "components": 0
+        "findings": 1,
+        "components": 1
       },
-      "explanation": "F8: 0 pay components changed payroll"
+      "explanation": "F8: 1 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -1742,7 +2154,9 @@
         "date": "2025-01-01",
         "basis": "policy_effective_date"
       },
-      "output": {},
+      "output": {
+        "findings": 3
+      },
       "explanation": "F3: payroll reclassified"
     },
     {
@@ -1782,7 +2196,7 @@
             "D008",
             "D009",
             "D010",
-            "D019"
+            "D021"
           ]
         }
       ],
@@ -1860,7 +2274,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 188,
+          "values": 212,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -1909,10 +2323,10 @@
       },
       "output": {
         "steps": 1,
-        "manual": "34708.58",
-        "payroll": "1226810.00"
+        "manual": "38337.41",
+        "payroll": "1390630.12"
       },
-      "explanation": "Manual premium of 34708.58 on 1226810.00 of payroll"
+      "explanation": "Manual premium of 38337.41 on 1390630.12 of payroll"
     },
     {
       "rule_id": "PS-EXPERIENCE-MOD",
@@ -1956,9 +2370,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "35402.75"
+        "standard": "39104.16"
       },
-      "explanation": "Standard premium 35402.75"
+      "explanation": "Standard premium 39104.16"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2020,9 +2434,9 @@
       },
       "output": {
         "steps": 1,
-        "discount": "2311.65"
+        "discount": "2648.48"
       },
-      "explanation": "Premium discount of 2311.65"
+      "explanation": "Premium discount of 2648.48"
     },
     {
       "rule_id": "PS-EXPENSE-CONSTANT",
@@ -2095,9 +2509,9 @@
       },
       "output": {
         "steps": 1,
-        "charges": "184.02"
+        "charges": "208.59"
       },
-      "explanation": "Terrorism and catastrophe charges of 184.02"
+      "explanation": "Terrorism and catastrophe charges of 208.59"
     },
     {
       "rule_id": "PS-MINIMUM",
@@ -2105,7 +2519,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 188,
+          "values": 212,
           "from": "2025-01-03",
           "to": "2025-12-19",
           "documents": [
@@ -2140,9 +2554,9 @@
       "output": {
         "steps": 1,
         "minimum": "846.00",
-        "final": "33435.12"
+        "final": "36824.27"
       },
-      "explanation": "Minimum premium test gave final premium 33435.12"
+      "explanation": "Minimum premium test gave final premium 36824.27"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2162,10 +2576,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 2,
+        "steps": 6,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 2 steps, residual 0.0"
+      "explanation": "Reconciliation in 6 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2215,10 +2629,10 @@
       "output": {
         "code": "complete_auditor_review",
         "row": "1",
-        "due": "3485.48",
+        "due": "6874.63",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_auditor_review, by decision table row 1, with 3485.48 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_auditor_review, by decision table row 1, with 6874.63 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2276,9 +2690,9 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "raised": 3
+        "raised": 4
       },
-      "explanation": "Check results set, 3 checks raised findings"
+      "explanation": "Check results set, 4 checks raised findings"
     }
   ],
   "ruleset": {
@@ -2291,7 +2705,7 @@
       "to": "2025-12-31"
     },
     "counts": {
-      "used": 265,
+      "used": 295,
       "out_of_period": 0,
       "split": 0,
       "unknown_period": 0,

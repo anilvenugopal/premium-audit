@@ -8,9 +8,9 @@ A precision machining shop in Rockford, Illinois, that took six temporary machin
 | Policy | WC-IL-7731406, 2025-01-01 to 2026-01-01, states IL |
 | Carrier and agent | Prairie Shield Casualty Company, through Northern Illinois Insurance Agency |
 | Outcome | Complete, auditor review needed |
-| Final premium | 33,435.12, against a deposit of 29,949.64 |
-| Adjustment | 3,485.48 |
-| Files received | 12 files holding 19 documents |
+| Final premium | 36,824.27, against a deposit of 29,949.64 |
+| Adjustment | 6,874.63 |
+| Files received | 14 files holding 21 documents |
 | Planted data quality issues | 4 |
 
 ## The scenario
@@ -104,7 +104,9 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D016 | [IL SOS annual report Prairie Ridge Precision 2025.pdf](documents/IL%20SOS%20annual%20report%20Prairie%20Ridge%20Precision%202025.pdf) | State annual registration | PDF, 1 page | The Illinois annual report, naming Victor Sandoval as manager |
 | D017 | [RE Lakefront certificate and July hours.eml](documents/RE%20Lakefront%20certificate%20and%20July%20hours.eml) | Email | EML | Lakefront's account manager on the missing renewal certificate, with the July time summary attached |
 | D018 | [RE Lakefront certificate and July hours.eml](documents/RE%20Lakefront%20certificate%20and%20July%20hours.eml) | Time record | attachment Prairie Ridge time summary July 2025.xlsx inside the email | The July time summary for the six machinists. Planted: 7.89 hours fewer than the invoice |
-| D019 | [IMG_7710.jpg](documents/IMG_7710.jpg) | Form 941 | phone photograph | The second-quarter 941 again, photographed on a phone. Planted duplicate |
+| D019 | [Job description - Maintenance Mechanic.pdf](documents/Job%20description%20-%20Maintenance%20Mechanic.pdf) | Job description | PDF, 1 page |  |
+| D020 | [Job description - Draftsman.pdf](documents/Job%20description%20-%20Draftsman.pdf) | Job description | PDF, 1 page |  |
+| D021 | [IMG_7710.jpg](documents/IMG_7710.jpg) | Form 941 | phone photograph | The second-quarter 941 again, photographed on a phone. Planted duplicate |
 
 ## The planted data quality issues
 
@@ -112,29 +114,33 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- | --- |
 | DQ1 | 8 | conflicting | The staffing firm certificate expires 06/30/2025. Invoices for temporary machinists run to 09/30/2025, and no alternate employer endorsement is shown | D013 | sent for review, affects premium |
 | DQ2 | 13 | conflicting | The payroll report lists the staffing firm as insured for all its work | D014 | used independent source, affects premium |
-| DQ3 | 16 | duplicated | The second quarter 941 arrived twice, once as a phone photo | D003, D019 | counted once |
+| DQ3 | 16 | duplicated | The second quarter 941 arrived twice, once as a phone photo | D003, D021 | counted once |
 | DQ4 | 18 | quality | The July time summary totals 917.75 hours, 7.89 fewer than the 925.64 hours on the July invoice. The invoice is the record the charge rests on | D018 | used independent source |
 
 ## The expected findings
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-IL-3632 | confirmed | 108,809.90 | 3,806.82 |
-| F1 Exposure differs from estimate | F1-IL-8810 | confirmed | 4,000.08 | 8.98 |
+| F1 Exposure differs from estimate | F1-IL-3632 | confirmed | 210,629.90 | 7,369.10 |
+| F1 Exposure differs from estimate | F1-IL-8810 | confirmed | 66,000.20 | 148.10 |
 | F8 Pay component error | F8-OT | confirmed | -26,103.00 | -834.05 |
+| F8 Pay component error | F8-DOUBLE_TIME | confirmed | -1,980.00 | -63.27 |
 | F9 Leased or temporary labor | F9-L01 | indeterminate | 55,245.52 | within class totals |
+| F3 Wrong classification | F3-190 | confirmed | 54,080.00 | 1,609.56 |
+| F3 Wrong classification | F3-191 | confirmed | 45,760.00 | 1,361.94 |
+| F3 Wrong classification | F3-192 | confirmed | 62,000.12 | -1,845.27 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | IL |  |  | 34,708.58 |
-| experience mod | IL |  | 1.02 | 35,402.75 |
-| standard premium | IL |  |  | 35,402.75 |
-| premium discount | IL |  |  | 33,091.10 |
-| expense constant | IL |  |  | 33,251.10 |
-| terrorism | IL |  |  | 33,435.12 |
-| minimum premium | IL |  |  | 33,435.12 |
+| manual premium | IL |  |  | 38,337.41 |
+| experience mod | IL |  | 1.02 | 39,104.16 |
+| standard premium | IL |  |  | 39,104.16 |
+| premium discount | IL |  |  | 36,455.68 |
+| expense constant | IL |  |  | 36,615.68 |
+| terrorism | IL |  |  | 36,824.27 |
+| minimum premium | IL |  |  | 36,824.27 |
 
 ## Human review
 
@@ -152,10 +158,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 225 |
-| Derived, with formula and every input verified | 312 |
-| Carrier system record | 77 |
-| Date printed where its validity says, and matching | 118 |
+| Exact location, printed text verified | 255 |
+| Derived, with formula and every input verified | 353 |
+| Carrier system record | 79 |
+| Date printed where its validity says, and matching | 151 |
 | Unverified | 0 |
 
 The July invoice from the leased labor section shows how a staffing invoice is traced.
@@ -338,7 +344,7 @@ Its period and amount are read from the statement row, the firm's address from i
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 4051 labelled values.
+tools/quality_check.py checked 14 files and 4638 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -350,7 +356,7 @@ tools/quality_check.py checked 12 files and 4051 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1953 of 1953 confirmed (1930 exactly, 18 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2157 of 2157 confirmed (2134 exactly, 18 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

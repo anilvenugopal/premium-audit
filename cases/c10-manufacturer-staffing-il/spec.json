@@ -504,7 +504,89 @@
   "5": 10,
   "6": 8
  },
- "extras": [],
+ "extras": [
+  {
+   "date": "2025-03-14",
+   "person": "101",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 412,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-03-28",
+   "person": "101",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 412,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-04-11",
+   "person": "101",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 412,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-03-14",
+   "person": "102",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 440,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-03-28",
+   "person": "102",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 440,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-04-11",
+   "person": "102",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 440,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-03-14",
+   "person": "103",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 468,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-03-28",
+   "person": "103",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 468,
+   "memo": "Double time, weekend work"
+  },
+  {
+   "date": "2025-04-11",
+   "person": "103",
+   "kind": "component",
+   "component": "double_time",
+   "detail": null,
+   "amount": 468,
+   "memo": "Double time, weekend work"
+  }
+ ],
  "leased_labor": [
   {
    "id": "L01",
@@ -1398,6 +1480,46 @@
      ]
     ]
    }
+  },
+  {
+   "key": "jd-maint",
+   "type": "text_document",
+   "file": "Job description - Maintenance Mechanic.pdf",
+   "content": {
+    "doc_type": "job_description",
+    "letterhead": [
+     "{{ORG-0064:legal_name}}",
+     "Position Description"
+    ],
+    "title": "MAINTENANCE MECHANIC",
+    "paragraphs": [
+     [
+      "h",
+      "Summary"
+     ],
+     "Maintains the plant's own CNC machines, compressors and building systems. Works inside the plant. Does no machining of parts for sale."
+    ]
+   }
+  },
+  {
+   "key": "jd-draft",
+   "type": "text_document",
+   "file": "Job description - Draftsman.pdf",
+   "content": {
+    "doc_type": "job_description",
+    "letterhead": [
+     "{{ORG-0064:legal_name}}",
+     "Position Description"
+    ],
+    "title": "DRAFTSMAN",
+    "paragraphs": [
+     [
+      "h",
+      "Summary"
+     ],
+     "Prepares part prints and drawings for the shop in the drafting room. Does not work on the shop floor."
+    ]
+   }
   }
  ],
  "defects": [
@@ -1455,7 +1577,7 @@
  "expected": {
   "reason_code": "leased_labor_coverage_unproven"
  },
- "narrative": "# Case W10: {{ORG-0064:names.1}}, Rockford, Illinois\n\nWorkers' compensation final audit, field audit. Policy WC-IL-7731406, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Illinois only (NCCI).\n\n## The insured's year\n\n{{ORG-0064:names.1}} machines parts on CNC equipment (3632). From February to September 2025 Lakefront Staffing supplied six temporary machinists for a large order. The staffing agreement sets pay at 19.00 and the bill rate at 27.55 an hour, so the labor portion of each invoice is 0.6897 of the amount.\n\nLakefront's certificate of insurance expires on 30 June 2025 and shows no alternate employer endorsement naming the insured.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The staffing certificate ends before the temporary workers do |\n| DQ2 | The insured's payroll report treats the staffing firm as insured throughout |\n| DQ3 | One 941 arrives twice, once as a phone photo |\n\n## Expected results\n\nThe labor portion of the July, August and September invoices is held under F9 for the auditor to decide. The outcome is complete, auditor review needed. The other findings are F1 by class.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W10: {{ORG-0064:names.1}}, Rockford, Illinois\n\nWorkers' compensation final audit, field audit. Policy WC-IL-7731406, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Illinois only (NCCI).\n\n## The insured's year\n\n{{ORG-0064:names.1}} machines parts on CNC equipment (3632). From February to September 2025 Lakefront Staffing supplied six temporary machinists for a large order. The staffing agreement sets pay at 19.00 and the bill rate at 27.55 an hour, so the labor portion of each invoice is 0.6897 of the amount.\n\nLakefront's certificate of insurance expires on 30 June 2025 and shows no alternate employer endorsement naming the insured.\n\nThe plant has two maintenance workers who keep its own machines and building running, and a draftsman who prepares part prints. The insured reports the maintenance workers in the clerical class and the draftsman in the manufacturing class. Own maintenance stays in the basic class, so the audit moves the maintenance workers to 3632. A draftsman is a standard exception in 8810, so the audit moves him there. Three machinists worked weekend days at double time in March and April 2025. The payroll service paid the double time on its own line of the register, with a memo.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The staffing certificate ends before the temporary workers do |\n| DQ2 | The insured's payroll report treats the staffing firm as insured throughout |\n| DQ3 | One 941 arrives twice, once as a phone photo |\n\n## Expected results\n\nThe labor portion of the July, August and September invoices is held under F9 for the auditor to decide. The outcome is complete, auditor review needed. The other findings are F1 by class.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the premium half of the double time pay. F3 moves the two maintenance workers from 8810 to 3632 and the draftsman from 3632 to 8810.\n",
  "registration_doc": "sos-il",
  "operations_evidence": [
   [
@@ -1515,5 +1637,102 @@
    "",
    "```json\n{\n  \"firm_name\": {\n    \"status\": \"stated\",\n    \"raw\": \"Lakefront Staffing Solutions, Inc.\",\n    \"value\": \"Lakefront Staffing Solutions, Inc.\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        66,\n        29.0,\n        226.8,\n        42.0\n      ]\n    }\n  },\n  \"firm_addresses\": [\n    {\n      \"use\": \"street\",\n      \"address\": {\n        \"status\": \"stated\",\n        \"raw\": \"1 North Wacker Drive, Suite 900, Chicago IL 60606\",\n        \"value\": {\n          \"street\": \"1 North Wacker Drive, Suite 900\",\n          \"city\": \"Chicago\",\n          \"state\": \"IL\",\n          \"zip\": \"60606\"\n        },\n        \"confidence\": 0.95,\n        \"source\": {\n          \"source_class\": \"document\",\n          \"document_id\": \"D013\",\n          \"parts\": [\n            {\n              \"document_id\": \"D013\",\n              \"raw\": \"1 North Wacker Drive, Suite 900\",\n              \"page\": 1,\n              \"box\": [\n                44,\n                207,\n                190.0,\n                218\n              ]\n            },\n            {\n              \"document_id\": \"D013\",\n              \"raw\": \"Chicago IL 60606\",\n              \"page\": 1,\n              \"box\": [\n                44,\n                219,\n                122.2,\n                230\n              ]\n            }\n          ]\n        }\n      }\n    }\n  ],\n  \"period_start\": {\n    \"status\": \"stated\",\n    \"raw\": \"07/01/2025 - 07/31/2025\",\n    \"value\": \"2025-07-01\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        116,\n        172.0,\n        209.7,\n        183.0\n      ]\n    }\n  },\n  \"period_end\": {\n    \"status\": \"stated\",\n    \"raw\": \"07/01/2025 - 07/31/2025\",\n    \"value\": \"2025-07-31\",\n    \"confidence\": 0.99,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        116,\n        172.0,\n        209.7,\n        183.0\n      ]\n    }\n  },\n  \"amount\": {\n    \"status\": \"stated\",\n    \"raw\": \"25,501.38\",\n    \"value\": 25501.38,\n    \"confidence\": 0.98,\n    \"source\": {\n      \"source_class\": \"document\",\n      \"document_id\": \"D012\",\n      \"page\": 1,\n      \"box\": [\n        485.6,\n        172.0,\n        522.0,\n        183.0\n      ]\n    }\n  },\n  \"firm_covers_workers\": {\n    \"status\": \"stated\",\n    \"raw\": null,\n    \"value\": false,\n    \"confidence\": null,\n    \"source\": {\n      \"source_class\": \"derived\",\n      \"formula\": \"The invoice period starts after the workers compensation on the firm's certificate expired\",\n      \"parts\": [\n        {\n          \"document_id\": \"D013\",\n          \"raw\": \"07/01/2024\",\n          \"page\": 1,\n          \"box\": [\n            338,\n            281.5,\n            389.2,\n            292\n          ]\n        },\n        {\n          \"document_id\": \"D013\",\n          \"raw\": \"06/30/2025\",\n          \"page\": 1,\n          \"box\": [\n            398,\n            281.5,\n            449.2,\n            292\n          ]\n        }\n      ]\n    }\n  },\n  \"alternate_employer_endorsement\": {\n    \"status\": \"stated\",\n    \"raw\": null,\n    \"value\": false,\n    \"confidence\": null,\n    \"source\": {\n      \"source_class\": \"derived\",\n      \"formula\": \"The firm's certificate shows no alternate employer endorsement naming the insured\",\n      \"parts\": [\n        {\n          \"document_id\": \"D013\",\n          \"raw\": \"06/30/2025\",\n          \"page\": 1,\n          \"box\": [\n            398,\n            281.5,\n            449.2,\n            292\n          ]\n        }\n      ]\n    }\n  }\n}\n```"
   ]
- }
+ },
+ "added_people": [
+  {
+   "entity": "E1",
+   "dept": "PLANT",
+   "state": "IL",
+   "location": "L1",
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "hire": null,
+   "term": null,
+   "id": "190",
+   "name": "Lonnie Garrity",
+   "kind": "hourly",
+   "rate": 26.0,
+   "title": "Maintenance Mechanic",
+   "ssn": "318-62-4470",
+   "activity": "own_maintenance",
+   "basic_class": "3632",
+   "class": {
+    "insured": "8810",
+    "audited": "rule:general_inclusion",
+    "finding": "F3",
+    "rule": "General inclusion: own maintenance stays in the basic class",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Maintains the plant's own machines and building"
+     }
+    ]
+   }
+  },
+  {
+   "entity": "E1",
+   "dept": "PLANT",
+   "state": "IL",
+   "location": "L1",
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "hire": null,
+   "term": null,
+   "id": "191",
+   "name": "Keith Dunmore",
+   "kind": "hourly",
+   "rate": 22.0,
+   "title": "Maintenance Helper",
+   "ssn": "318-62-4471",
+   "activity": "own_maintenance",
+   "basic_class": "3632",
+   "class": {
+    "insured": "8810",
+    "audited": "rule:general_inclusion",
+    "finding": "F3",
+    "rule": "General inclusion: own maintenance stays in the basic class",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Helps maintain the plant's own machines and building"
+     }
+    ]
+   }
+  },
+  {
+   "entity": "E1",
+   "dept": "ENGINEERING",
+   "state": "IL",
+   "location": "L1",
+   "fed": 0.1,
+   "k401": 0.04,
+   "state_rate": 0.0495,
+   "hire": null,
+   "term": null,
+   "id": "192",
+   "name": "Marisol Aguilar",
+   "kind": "salary",
+   "rate": 62000,
+   "title": "Draftsman",
+   "ssn": "318-62-4472",
+   "role": "draftsman",
+   "class": {
+    "insured": "3632",
+    "audited": "rule:standard_exception",
+    "finding": "F3",
+    "rule": "Standard exception: draftsmen are in 8810",
+    "checks": [
+     {
+      "check": "job duties",
+      "result": "passed",
+      "note": "Draws part prints in the drafting room, away from the shop floor"
+     }
+    ]
+   }
+  }
+ ]
 }

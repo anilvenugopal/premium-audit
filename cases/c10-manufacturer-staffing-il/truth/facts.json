@@ -435,6 +435,101 @@
         "election": "included"
       },
       "ssn": "936-41-7758"
+    },
+    {
+      "entity": "E1",
+      "dept": "PLANT",
+      "state": "IL",
+      "location": "L1",
+      "fed": 0.1,
+      "k401": 0.04,
+      "state_rate": 0.0495,
+      "hire": null,
+      "term": null,
+      "id": "190",
+      "name": "Lonnie Garrity",
+      "kind": "hourly",
+      "rate": 26.0,
+      "title": "Maintenance Mechanic",
+      "ssn": "318-62-4470",
+      "activity": "own_maintenance",
+      "basic_class": "3632",
+      "class": {
+        "insured": "8810",
+        "audited": "rule:general_inclusion",
+        "finding": "F3",
+        "rule": "General inclusion: own maintenance stays in the basic class",
+        "checks": [
+          {
+            "check": "job duties",
+            "result": "passed",
+            "note": "Maintains the plant's own machines and building"
+          }
+        ]
+      }
+    },
+    {
+      "entity": "E1",
+      "dept": "PLANT",
+      "state": "IL",
+      "location": "L1",
+      "fed": 0.1,
+      "k401": 0.04,
+      "state_rate": 0.0495,
+      "hire": null,
+      "term": null,
+      "id": "191",
+      "name": "Keith Dunmore",
+      "kind": "hourly",
+      "rate": 22.0,
+      "title": "Maintenance Helper",
+      "ssn": "318-62-4471",
+      "activity": "own_maintenance",
+      "basic_class": "3632",
+      "class": {
+        "insured": "8810",
+        "audited": "rule:general_inclusion",
+        "finding": "F3",
+        "rule": "General inclusion: own maintenance stays in the basic class",
+        "checks": [
+          {
+            "check": "job duties",
+            "result": "passed",
+            "note": "Helps maintain the plant's own machines and building"
+          }
+        ]
+      }
+    },
+    {
+      "entity": "E1",
+      "dept": "ENGINEERING",
+      "state": "IL",
+      "location": "L1",
+      "fed": 0.1,
+      "k401": 0.04,
+      "state_rate": 0.0495,
+      "hire": null,
+      "term": null,
+      "id": "192",
+      "name": "Marisol Aguilar",
+      "kind": "salary",
+      "rate": 62000,
+      "title": "Draftsman",
+      "ssn": "318-62-4472",
+      "role": "draftsman",
+      "class": {
+        "insured": "3632",
+        "audited": "rule:standard_exception",
+        "finding": "F3",
+        "rule": "Standard exception: draftsmen are in 8810",
+        "checks": [
+          {
+            "check": "job duties",
+            "result": "passed",
+            "note": "Draws part prints in the drafting room, away from the shop floor"
+          }
+        ]
+      }
     }
   ],
   "subcontractors": []

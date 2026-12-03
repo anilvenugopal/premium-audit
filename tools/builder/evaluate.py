@@ -131,27 +131,44 @@ class Evaluation:
         return {k: m(v) for k, v in aud.items()}, held, work
 
     def resolve_governing(self, work):
-        """A worker whose audited class is the word governing takes the governing class of the worker's location. The class is found by the rule GOVERNING-CLASS-ASSIGNMENT, run quietly over the
-        payroll of the location's other workers, and it replaces the word before any amount is split by class. The rule runs again, with its trace, in the classification stage of the result."""
-        if not hasattr(self, '_governing'):
-            self._governing = []; pend = [p for p in self.truth.people if p['class'].get('audited') == 'governing']
+        """A worker whose audited class is a word takes the class a rule finds. The word governing takes the governing class of the worker's location (GOVERNING-CLASS-ASSIGNMENT, run over the
+        payroll of the location's other workers). The word rule:general_inclusion keeps own maintenance and similar work in the basic class the worker record names (GENERAL-INCLUSION-EXCLUSION).
+        The word rule:standard_exception puts a draftsman in 8810 and an automobile salesperson in 8748 (STANDARD-EXCEPTION-8748-DRAFTING). Each rule runs quietly here, so the class is set before any
+        amount is split by class, and runs again, with its trace, in the classification stage of the result."""
+        if not hasattr(self, '_class_items'):
+            self._class_items = {'governing': [], 'inclusion': [], 'standard': []}
+            def gross(p): return m(sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True)), D(0)))
+            def first(cls): return sorted(shares(cls))[0]
+            def found(rid, **given):
+                one = Ctx(self, {}, {}, {})
+                with self.engine.quiet(): self.engine.run(rid, one, **given)
+                return next((a['class_code'] for a in one.acc['adjustments'] if a['amount'] > 0), None)
             groups = {}
-            for p in pend: groups.setdefault((p['state'], p.get('location')), []).append(p)
+            for p in self.truth.people:
+                a = p['class'].get('audited')
+                if a == 'governing': groups.setdefault((p['state'], p.get('location')), []).append(p)
+                elif a == 'rule:general_inclusion':
+                    item = {'state': p['state'], 'operation': p['activity'], 'amount': gross(p), 'current_class': first(p['class']['insured']), 'basic_class': p['basic_class']}
+                    code = found('GENERAL-INCLUSION-EXCLUSION', operations=[item])
+                    if not code: raise R.RuleError(f"no class could be found for worker {p['id']} by the general inclusion rule")
+                    p['class']['audited'] = code; self._class_items['inclusion'].append(item)
+                elif a == 'rule:standard_exception':
+                    item = {'employee_id': p['id'], 'state': p['state'], 'role': p['role'], 'amount': gross(p), 'current_class': first(p['class']['insured']), 'records_support': True}
+                    code = found('STANDARD-EXCEPTION-8748-DRAFTING', employees=[item])
+                    if not code: raise R.RuleError(f"no class could be found for worker {p['id']} by the standard exception rule")
+                    p['class']['audited'] = code; self._class_items['standard'].append(item)
             for (st, loc), ps in groups.items():
                 pay = {}
                 for q in self.truth.people:
-                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') == 'governing': continue
-                    amt = sum((r['gross'] for r in self.truth.rows_for(person=q['id'], policy_only=True)), D(0))
+                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') in ('governing', 'rule:general_inclusion', 'rule:standard_exception'): continue
+                    amt = gross(q)
                     for c, sh in shares(q['class']['audited']).items(): pay[c] = pay.get(c, D(0)) + m(amt * sh)
-                misc = [{'reported_class': sorted(shares(p['class']['insured']))[0], 'amount': m(sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True)), D(0)))} for p in ps]
-                item = {'state': st, 'location': loc, 'classes': [{'class_code': c, 'payroll': v} for c, v in sorted(pay.items())], 'miscellaneous': misc}
-                one = Ctx(self, {}, {}, {})
-                with self.engine.quiet(): self.engine.run('GOVERNING-CLASS-ASSIGNMENT', one, locations=[item])
-                gov = next((a['class_code'] for a in one.acc['adjustments'] if a['amount'] > 0), None)
+                item = {'state': st, 'location': loc, 'classes': [{'class_code': c, 'payroll': v} for c, v in sorted(pay.items())], 'miscellaneous': [{'reported_class': first(p['class']['insured']), 'amount': gross(p)} for p in ps]}
+                gov = found('GOVERNING-CLASS-ASSIGNMENT', locations=[item])
                 if not gov: raise R.RuleError(f'no governing class could be found for location {loc}')
                 for p in ps: p['class']['audited'] = gov
-                self._governing.append(item)
-        work['governing'] = self._governing
+                self._class_items['governing'].append(item)
+        work.update(self._class_items)
 
     def off_payroll(self, aud, work):
         """Pay the payroll records leave out, which another document shows (staff meals, for example). The case lists each item under off_payroll. The pay component rule is run,
@@ -407,7 +424,9 @@ class Evaluation:
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx, verifications=self.federal_forms() or None)
-        self.run_stage('classification', ctx, locations=work.get('governing') or None)
+        self.run_stage('classification', ctx)
+        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard')):
+            if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
         self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None)
         if not noncompliant:
             self.run_stage('finding', ctx)

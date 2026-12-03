@@ -558,3 +558,26 @@ Result change:
 The premium rises by 181.49, not falls as the specification says. The double time pay of 7,872 adds to gross pay. The audit removes one half of it, so the audited payroll rises by 3,936.
 
 Code change: a payroll line of the component `double_time` is sent to the rule OVERTIME-EXCLUSION, not to the pay component rule. The finding rule F8-COMPONENT reports it as F8-DOUBLE_TIME. The time records for the double time are not planted. The case's task time report is unchanged.
+
+### 2026-12-02, work package 6, case W10
+
+Cases rebuilt: all 23, for the new rule-based classes. W10 is the only case whose payload, result and documents change. The other 22, including W2, are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0011`). All 661 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for W10 with 0 errors. The answer sheet of W10 still answers exactly its open review item.
+
+Facts planted in W10:
+
+- Two maintenance workers (a mechanic and a helper) and a draftsman join the plant on their own random stream, so no other worker's pay moves. The insured reports the maintenance workers in the clerical class (8810) and the draftsman in 3632. A job description for each of the mechanic and the draftsman is added at the end of the document plan.
+- Own maintenance stays in the basic class, so the rule GENERAL-INCLUSION-EXCLUSION puts the two maintenance workers in 3632. A draftsman is a standard exception, so the rule STANDARD-EXCEPTION-8748-DRAFTING puts him in 8810. A worker's audited class in the case file can now be the word `rule:general_inclusion` or `rule:standard_exception`, and the answer key finds the class by running the rule.
+- Three machinists were paid double time for weekend work on 14 March, 28 March and 11 April 2025: 412, 440 and 468 on each date, 3,960 in all. The memo reads "Double time, weekend work". The rule OVERTIME-EXCLUSION removes one half.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 33,435.12 | 36,824.27 |
+| Outcome | complete_auditor_review | complete_auditor_review |
+| New findings | | F3-190 (+1,609.56) and F3-191 (+1,361.94), the maintenance workers moved from 8810 to 3632, and F3-192 (-1,845.27), the draftsman moved from 3632 to 8810 |
+| F8 | F8-OT | F8-OT and F8-DOUBLE_TIME (payroll down 1,980, premium effect -63.27) |
+
+The premium rises by 3,389.15. The new workers' pay raises the audited payroll, and the maintenance workers move to the higher rated manufacturing class.
+
+Not planted: piecework, tool allowances, abrasive blasting with its disease loading, and the class wording test. They are in the coverage matrix and not in the specification's row for W10, and they need table rows and a class that are not loaded.
