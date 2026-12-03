@@ -23,6 +23,8 @@ Two field hardware technicians, Lars Nygaard and Tomas Rivera, install and repai
 
 The net effect is a return premium.
 
+A possible rule, shown in this case only. The bureau's manual rule on corrections in classification (NCCI Basic Manual Rule 1-F) lets a correction that lowers premium apply from the start of the policy. A correction that raises premium applies from the start only if it is found in the first 120 days. From day 121 until the last 90 days of the term it applies from the date of discovery. In the last 90 days of the term, or after the term, it applies only to the renewal policy. Two exceptions take it back to the start: the insured misrepresented its operations, or the risk is construction, oil and gas field, employee leasing or labor contracting. W18 applies this rule, and it is the only case that does. Two things are not confirmed. The table that holds the rule is marked needs_licensed_confirmation, and it is not confirmed that the rule governs a class error found at a final audit, as opposed to a correction made during the term. Other cases that raise premium by reclassifying workers at audit, for example W2 and W10, are rated from the start of the policy, as they were designed before the rule was added. If the licensed text confirms this reading, those cases would change and their premiums would fall.
+
 ## The parties
 
 Every party below is recorded once in the party master, reference/parties.json. The documents print these facts and no others.

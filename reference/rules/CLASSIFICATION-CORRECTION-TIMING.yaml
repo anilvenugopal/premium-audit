@@ -36,7 +36,7 @@ depends_on: []
 sequence: 120
 
 # What the rule does, written for an auditor.
-explanation: Sets the date a reclassification takes effect. A correction that lowers premium applies from inception. One that raises premium applies from inception in the first 120 days, or where the insured misrepresented its operations, or for construction, oil and gas field, employee leasing and labor contracting risks. From day 121 until the last 90 days it applies from discovery, and in the last 90 days only to the renewal. Florida counts from the endorsement date, and California counts three months. A reallocation between classes already on the policy is not a correction. A case runs it when its spec asks for the timing check (classification_timing). A correction that applies to the renewal leaves this term rated in the class the insured reported, and the next term estimate uses the corrected class. The result records the day the correction takes effect.
+explanation: 'Sets the date a reclassification takes effect. A correction that lowers premium applies from inception. One that raises premium applies from inception in the first 120 days, or where the insured misrepresented its operations, or for construction, oil and gas field, employee leasing and labor contracting risks. From day 121 until the last 90 days it applies from discovery, and in the last 90 days only to the renewal. Florida counts from the endorsement date, and California counts three months. A reallocation between classes already on the policy is not a correction. A case runs it when its spec asks for the timing check (classification_timing). A correction that applies to the renewal leaves this term rated in the class the insured reported, and the next term estimate uses the corrected class. The result records the day the correction takes effect. The rule is a possible reading of Rule 1-F, not a confirmed one: the table is marked needs_licensed_confirmation, and it is not confirmed that the rule governs a class error found at a final audit. Case W18 is the only case that applies it. Other cases that raise premium by reclassifying workers at audit are rated from the start of the policy.'
 
 # The sentence the trace shows after a run. Each {name} is filled from what the rule wrote to its output.
 explanation_template: 'Correction timing: {decided} corrections dated'
@@ -153,4 +153,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 6: W18 tests the timing rule (decision D6)'
+  ticket: null
+- date: '2026-12-03'
+  change: The explanation says the rule is a possible reading and that only W18 applies it
+  author: Claude Code
+  approver: null
+  reason: 'Decision of the project owner: keep the rule in W18 only and document it clearly'
   ticket: null

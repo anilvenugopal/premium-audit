@@ -970,3 +970,15 @@ Planted in work package 6: every row of the first table of the specification, an
 Planted but with a reading to confirm: the schedule credit on W15, a retrospectively rated policy, where the plan normally replaces schedule rating.
 
 The method page and examples viewer build (`python site/build.py`). I did not open them in a browser, because none is available here, and I changed no part of the page.
+
+### 2026-12-03, work package 6, case W18 (documentation of the possible rule)
+
+Cases rebuilt: all 23. Only the rule set id (RS-R2-0025) changes in the results, and W18's narrative and guide gain the text below. No premium, outcome or finding changes. Tests: 694. Checks report no errors.
+
+Decision of the project owner: the correction timing rule stays in W18 only, and W18 documents it clearly. W18's narrative and guide now have a section, "What this case illustrates", that says:
+
+- what the rule is (NCCI Basic Manual Rule 1-F: a correction that lowers premium applies from the start of the policy; one that raises premium applies from the start in the first 120 days, from discovery until the last 90 days, and only to the renewal after that; misrepresentation and construction, oil and gas field, employee leasing and labor contracting risks are exceptions);
+- that it is a possible reading, shown in W18 only: the table is `needs_licensed_confirmation`, and it is not confirmed that the rule governs a class error found at a final audit rather than a correction made during the term;
+- that other cases that raise premium by reclassifying workers at audit (for example W2 and W10) are rated from the start of the policy, and would change, with lower premiums, if the licensed text confirms the reading.
+
+The same statement is in the explanation of the rule record and in the notes of the reference table `classification_correction`.
