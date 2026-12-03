@@ -778,7 +778,80 @@
   "11": 6,
   "12": 6
  },
- "extras": [],
+ "extras": [
+  {
+   "date": "2025-02-14",
+   "person": "100",
+   "kind": "component",
+   "component": "uniform_allowance",
+   "amount": 600,
+   "memo": "Uniform allowance"
+  },
+  {
+   "date": "2025-02-14",
+   "person": "101",
+   "kind": "component",
+   "component": "uniform_allowance",
+   "amount": 600,
+   "memo": "Uniform allowance"
+  },
+  {
+   "date": "2025-02-14",
+   "person": "102",
+   "kind": "component",
+   "component": "uniform_allowance",
+   "amount": 600,
+   "memo": "Uniform allowance"
+  },
+  {
+   "date": "2025-02-14",
+   "person": "103",
+   "kind": "component",
+   "component": "uniform_allowance",
+   "amount": 600,
+   "memo": "Uniform allowance"
+  },
+  {
+   "date": "2025-12-05",
+   "person": "300",
+   "kind": "component",
+   "component": "employee_discount",
+   "amount": 320,
+   "memo": "Employee meal discount, taxable value"
+  },
+  {
+   "date": "2025-12-05",
+   "person": "301",
+   "kind": "component",
+   "component": "employee_discount",
+   "amount": 320,
+   "memo": "Employee meal discount, taxable value"
+  },
+  {
+   "date": "2025-12-05",
+   "person": "302",
+   "kind": "component",
+   "component": "employee_discount",
+   "amount": 320,
+   "memo": "Employee meal discount, taxable value"
+  },
+  {
+   "date": "2025-12-05",
+   "person": "303",
+   "kind": "component",
+   "component": "employee_discount",
+   "amount": 320,
+   "memo": "Employee meal discount, taxable value"
+  },
+  {
+   "date": "2025-12-05",
+   "person": "304",
+   "kind": "component",
+   "component": "employee_discount",
+   "amount": 320,
+   "memo": "Employee meal discount, taxable value"
+  }
+ ],
  "claims": [],
  "underwriting": {
   "submission_id": "SUB-2024-4980",
@@ -1203,7 +1276,7 @@
  "expected": {
   "reason_code": "monthly_report_understated"
  },
- "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe grills give each server a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, so it is in no register or tax form. Indiana counts the value of meals as payroll, so the audit adds 1,560 for each of five servers.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals, which the audit adds to payroll. The final premium is higher for that reason.\n",
+ "narrative": "# Case W20: {{ORG-0052:names.1}} Group, Indianapolis, Indiana\n\nWorkers' compensation final audit, field audit. Policy WC-IN-2209184, 1 January 2025 to 1 January 2026, written by {{ORG-0025:legal_name}}. Indiana only. The policy bills premium monthly on payroll reported through the insured's payroll service. No deposit is held.\n\n## The insured's year\n\n{{ORG-0052:names.1}} runs full-service grills in Indianapolis and Fishers (9082) and a counter-service restaurant in Carmel (9083), with a bookkeeper and an operations manager (8810). Servers earn the tipped wage and report tips, which Indiana does not count as payroll. Each month's report excludes overtime premium and tips.\n\nThe grills give each server a free meal on every shift, valued at 5.00. The insured keeps a log and does not run the value through payroll, so it is in no register or tax form. Indiana counts the value of meals as payroll, so the audit adds 1,560 for each of five servers.\n\nThe August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.\n\nThe four cooks receive a uniform allowance of 600 each on 14 February 2025, and the five counter staff are charged tax on the value of their meal discount, 320 each, on 5 December 2025. The register shows each on its own line. Neither is payroll for premium purposes.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The August monthly report covers one store, about 30 percent of payroll |\n| DQ2 | One 941 arrives twice, once as a phone photo |\n| DQ3 | Two register cells hold numbers as text |\n\n## Expected results\n\nF2 is raised for August. F1 is raised by class against the estimates. Final premium is compared with the premium billed on the monthly reports. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee, and F8 for the staff meals, which the audit adds to payroll. The final premium is higher for that reason.\n",
  "registration_doc": "sos-in",
  "operations_evidence": [
   [

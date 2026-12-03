@@ -714,3 +714,25 @@ MDM response change for W5:
 The simulation matches a short first name to the full name when the family name is the same, from a short list of common pairs (Greg, Bill, Bob, Jim, Mike, Tom and others). The list is a design decision of the project, and a dataset need if MDM is to be tested on more names. A name with a different family name is not matched.
 
 The specification names a registry record document. The registry is a source MDM searches and not a record the auditor holds, so no document is added to W5.
+
+### 2026-12-02, work package 6, matrix plants in W13, W18 and W20
+
+Cases rebuilt: all 23. W13, W18 and W20 change in payload, result and documents. The other 20 are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0015`). All 669 tests pass. The quality, payload against document, schema, cross-case and matching checks pass for the three cases. The payload differences are large because each register has a new line, so boxes on its pages move.
+
+Facts planted, all in the register's other pay column, each with a memo:
+
+- **W13, commissions for the sales manager (the matrix row for G23).** 4,200 on 20 December 2024 and 5,600 on 20 June 2025. Commission is payroll, so the audit keeps it, and no finding is raised. The rule PAYROLL-COMPONENT-TREATMENT shows 9,800 kept in the trace.
+- **W18, holiday and vacation pay.** The two field hardware technicians are paid 1,240 and 1,280 for vacation on 4 July 2025, and 960 and 1,024 for holiday pay on 19 December 2025. It is payroll, so the audit keeps it, and no finding is raised.
+- **W20, employee discounts and uniform allowances.** Four cooks receive a uniform allowance of 600 each on 14 February 2025. Five counter staff show the taxable value of their meal discount, 320 each, on 5 December 2025. Neither is payroll, so the audit removes them.
+
+Result change:
+
+| Case | Final premium before | After | Outcome | Findings that change |
+| --- | --- | --- | --- | --- |
+| W13 | 15,675.12 | 15,708.62 | complete_auditor_review, unchanged | F1-WI-8742 3.76 to 40.61 |
+| W18 | 5,286.49 | 5,345.92 | complete_return_premium, unchanged | F1-MN-5191 1,704.08 to 1,763.51, F3-300 747.47 to 773.29, F3-301 768.58 to 795.62, F8-SEVERANCE-RELEASE_PAYMENT -69.88 to -69.89 |
+| W20 | 4,763.02 | 4,763.02 | complete_additional_premium, unchanged | New F8-UNIFORM_ALLOWANCE (-22.49) and F8-EMPLOYEE_DISCOUNT (-11.86) |
+
+Pay that the audit keeps raises the premium, because it adds to payroll. Pay that the audit removes has no effect on the final premium, because the register held it and the audit takes it out again, so only the findings show it. The treatment of commission and of holiday and vacation pay in every state, and of discounts and uniform allowances, rests on test rows marked `needs_licensed_confirmation`. Kansas and South Dakota are marked conditional for holiday and vacation pay and no case uses them.
+
+Not planted from the matrix: W10's piecework, tool allowances, abrasive blasting and class wording test. They need rows or a class that are not loaded yet.

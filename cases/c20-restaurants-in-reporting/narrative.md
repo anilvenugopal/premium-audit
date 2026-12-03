@@ -10,6 +10,8 @@ The grills give each server a free meal on every shift, valued at 5.00. The insu
 
 The August report understated payroll. The payroll service filed it for the Indianapolis store only, so it shows about 30 percent of the payroll on August checks.
 
+The four cooks receive a uniform allowance of 600 each on 14 February 2025, and the five counter staff are charged tax on the value of their meal discount, 320 each, on 5 December 2025. The register shows each on its own line. Neither is payroll for premium purposes.
+
 ## Defects in the records
 
 | Issue | What the records show |

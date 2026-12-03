@@ -9,7 +9,7 @@ A restaurant group in and around Indianapolis on a monthly payroll reporting pla
 | Carrier and agent | Prairie Shield Casualty Company, through Crossroads Insurance Group |
 | Outcome | Complete, additional premium |
 | Final premium | 4,763.02, against a deposit of 0.00 |
-| Adjustment | 598.77 |
+| Adjustment | 564.41 |
 | Files received | 10 files holding 16 documents |
 | Planted data quality issues | 3 |
 
@@ -99,6 +99,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F1 Exposure differs from estimate | F1-IN-9082 | confirmed | 16,065.12 | 150.58 |
 | F1 Exposure differs from estimate | F1-IN-9083 | confirmed | 1,578.00 | 11.70 |
 | F8 Pay component error | F8-OT | confirmed | -6,426.00 | -60.23 |
+| F8 Pay component error | F8-UNIFORM_ALLOWANCE | confirmed | -2,400.00 | -22.49 |
+| F8 Pay component error | F8-EMPLOYEE_DISCOUNT | confirmed | -1,600.00 | -11.86 |
 | F8 Pay component error | F8-STORE_CERTIFICATE | confirmed | 7,800.00 | 73.11 |
 | F2 Unreconciled payroll or sales | F2-2025-08 | confirmed | 50,121.99 | within class totals |
 
@@ -120,10 +122,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 284 |
+| Exact location, printed text verified | 293 |
 | Derived, with formula and every input verified | 223 |
 | Carrier system record | 101 |
-| Date printed where its validity says, and matching | 114 |
+| Date printed where its validity says, and matching | 123 |
 | Unverified | 0 |
 
 The August finding and the year's reconciliation.
@@ -164,7 +166,7 @@ Premium billed on the monthly reports against the final premium:
 
 ## The quality check
 
-tools/quality_check.py checked 10 files and 5903 labelled values.
+tools/quality_check.py checked 10 files and 5966 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -176,7 +178,7 @@ tools/quality_check.py checked 10 files and 5903 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1974 of 1974 confirmed (1953 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2008 of 2008 confirmed (1987 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 
