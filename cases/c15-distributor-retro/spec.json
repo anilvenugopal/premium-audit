@@ -69,7 +69,12 @@
     "change_type": "other",
     "detail": "One year retrospective rating plan"
    }
-  ]
+  ],
+  "employers_liability_limits": {
+   "each_accident": 500000,
+   "policy_limit": 500000,
+   "each_employee": 500000
+  }
  },
  "entities": [
   {
@@ -904,7 +909,56 @@
   "11": 8,
   "12": 8
  },
- "extras": [],
+ "extras": [
+  {
+   "date": "2025-12-12",
+   "person": "TX01",
+   "kind": "component",
+   "component": "group_insurance",
+   "amount": 1260,
+   "memo": "Group term life, imputed income"
+  },
+  {
+   "date": "2025-12-12",
+   "person": "TX02",
+   "kind": "component",
+   "component": "group_insurance",
+   "amount": 1260,
+   "memo": "Group term life, imputed income"
+  },
+  {
+   "date": "2025-12-12",
+   "person": "TX03",
+   "kind": "component",
+   "component": "group_insurance",
+   "amount": 1260,
+   "memo": "Group term life, imputed income"
+  },
+  {
+   "date": "2025-12-12",
+   "person": "TX04",
+   "kind": "component",
+   "component": "group_insurance",
+   "amount": 1260,
+   "memo": "Group term life, imputed income"
+  },
+  {
+   "date": "2025-12-12",
+   "person": "TX05",
+   "kind": "component",
+   "component": "group_insurance",
+   "amount": 1260,
+   "memo": "Group term life, imputed income"
+  },
+  {
+   "date": "2025-12-12",
+   "person": "TX06",
+   "kind": "component",
+   "component": "group_insurance",
+   "amount": 1260,
+   "memo": "Group term life, imputed income"
+  }
+ ],
  "claims": [],
  "underwriting": {
   "submission_id": "SUB-2025-1880",
@@ -1246,7 +1300,7 @@
     "states_3c": "None",
     "el_limits": "$500,000 each accident / $500,000 policy limit / $500,000 each employee",
     "rows": [],
-    "deposit": "26,438.64",
+    "deposit": "26,675.46",
     "forms": [
      [
       "WC 00 00 00 C",
@@ -1433,7 +1487,7 @@
  "expected": {
   "reason_code": "audited_standard_premium_to_retrospective_plan"
  },
- "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W15: {{ORG-0068:names.1}}, Shreveport, Louisiana\n\nWorkers' compensation final audit of a large account, field audit. Policy WC-LA-8810452, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Item 3A lists Louisiana, Texas and Oklahoma. The policy is rated under a one year retrospective rating plan (WC 00 05 03 D).\n\n## The insured's year\n\n{{ORG-0068:names.1}} runs building product warehouses in Shreveport, Texarkana and Ardmore (8018), with company delivery drivers in each state (7380) and an office in Shreveport (8810). The Texarkana warehouse added a second shift in the autumn.\n\nThe policy carries employers liability limits of 500,000 for each accident, each employee and the policy. The carrier charges a percentage of the manual premium for them, and not less than a minimum. The employer pays group term life cover for its employees. For six Texas warehouse employees the cover is above the tax free amount, so the register shows the value of it as imputed income on the check of 12 December 2025.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The insured's payroll report puts Ardmore in Texas and all drivers in Louisiana |\n| DQ2 | One quarter total in the register is 1,800.00 too low |\n| DQ3 | One Texas wage report arrives twice, once by fax |\n\n## Expected results\n\nFindings are F1 by state and class, and F8 for the group insurance removed from payroll. The increased limits charge is added to the standard premium. Premium discount does not apply under the retrospective plan. The audited standard premium is passed to the plan, which computes the retrospective premium from losses after the rating period. The outcome is complete with additional premium.\n\nRoutine findings: F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "sos-la",
  "operations_evidence": [
   [

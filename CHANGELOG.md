@@ -631,3 +631,31 @@ Result change:
 The information page of W21 prints the new deposit. The Oregon audit reaches the charge through the chain, not through a finding, because the limits are on the policy and no record the auditor reads shows them.
 
 Not changed, and a gap: W4 (California, 1,000,000 limits) and W10 (Illinois, 500,000 limits) print higher limits on their information pages but their policy records hold none, so they carry no charge. The table has no row for California or Illinois. California files its own charge. Both are dataset needs, and neither case's premium changes in this step.
+
+### 2026-12-02, work package 6, case W15
+
+Cases rebuilt: all 23. W15 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is unchanged (`RS-R2-0013`). The quality, payload against document, schema, cross-case and matching checks pass for W15. The payload differences are large because the register has a new column of values, so every box on its pages moves.
+
+Facts planted in W15:
+
+- The policy record holds employers liability limits of 500,000 for each accident, each employee and the policy. The information page already printed them. The premium chain now charges 0.008 of the manual premium for Louisiana. The table row is a test value (copied from the national table), a dataset need.
+- Six Texas warehouse employees (TX01 to TX06) show group term life as imputed income of 1,260 each on the check of 12 December 2025, in the register's other pay column. Group insurance is not payroll (Basic Manual Rule 2-B-2-b), so the audit removes it.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 28,162.58 | 28,414.92 |
+| Deposit | 26,438.64 | 26,675.46 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New step | | increased_limits, 252.34 on a manual premium of 31,542.48 |
+| New finding | | F8-GROUP_INSURANCE, payroll down 7,560, premium effect -85.72 |
+| F8-OT premium effect | -530.87 | -535.66 |
+
+The final premium rises by exactly the charge. The group insurance is in the register and is removed, so the audited payroll is the same as before.
+
+Deviations from the specification:
+
+- The specification adds Texas through Item 3C for a short job. In this case Texas is already on Item 3A with about half a million of estimated payroll, so a short job there would change nothing. I have not planted it. The rule ADD-CLASS-OR-STATE-AT-AUDIT is planted in W6, where a Tennessee finding is held for want of it.
+- The matrix also names the expense constant across states for W15. Every state in the table carries the same constant (160), so the rule would change nothing. It is not planted.
+- The vehicles under contract item is not planted.

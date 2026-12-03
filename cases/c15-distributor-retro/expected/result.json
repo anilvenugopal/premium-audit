@@ -413,7 +413,7 @@
       "status": "confirmed",
       "direction": "down",
       "exposure_change": -25746.91,
-      "premium_change": -530.87,
+      "premium_change": -535.66,
       "rule": {
         "source": "Reference pack 2026.11.2",
         "rule": "Payroll rule, overtime premium",
@@ -557,6 +557,75 @@
         }
       ],
       "missing_signals": []
+    },
+    {
+      "instance_id": "F8-GROUP_INSURANCE",
+      "finding_id": "F8",
+      "status": "confirmed",
+      "direction": "down",
+      "state": "TX",
+      "class_code": "8018",
+      "exposure_change": -7560.0,
+      "premium_change": -85.72,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Payroll rule, pay components",
+        "state": "LA",
+        "edition_effective_date": "2025-05-01"
+      },
+      "cited_facts": [
+        {
+          "field": "workers[TX01].pay_components[6].amount",
+          "raw": "1,260.00",
+          "value": 1260.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "Payroll Register",
+            "cell": "J414"
+          }
+        },
+        {
+          "field": "workers[TX02].pay_components[6].amount",
+          "raw": "1,260.00",
+          "value": 1260.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "Payroll Register",
+            "cell": "J415"
+          }
+        },
+        {
+          "field": "workers[TX03].pay_components[6].amount",
+          "raw": "1,260.00",
+          "value": 1260.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "Payroll Register",
+            "cell": "J416"
+          }
+        },
+        {
+          "field": "workers[TX04].pay_components[6].amount",
+          "raw": "1,260.00",
+          "value": 1260.0,
+          "source": {
+            "source_class": "document",
+            "document_id": "D018",
+            "sheet": "Payroll Register",
+            "cell": "J417"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "component named on the payroll record",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
     }
   ],
   "exposure_by_state_class": [
@@ -670,16 +739,30 @@
       },
       {
         "order": 3,
-        "step": "standard_premium",
+        "step": "increased_limits",
         "state": "LA",
-        "output": 27757.38
+        "input": 31542.48,
+        "factor": 0.008,
+        "output": 28009.72,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Employers liability increased limits",
+          "state": "LA",
+          "edition_effective_date": "2025-05-01"
+        }
       },
       {
         "order": 4,
+        "step": "standard_premium",
+        "state": "LA",
+        "output": 28009.72
+      },
+      {
+        "order": 5,
         "step": "expense_constant",
         "state": "LA",
-        "input": 27757.38,
-        "output": 27917.38,
+        "input": 28009.72,
+        "output": 28169.72,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Expense constant",
@@ -688,11 +771,11 @@
         }
       },
       {
-        "order": 5,
+        "order": 6,
         "step": "terrorism",
         "state": "LA",
-        "input": 27917.38,
-        "output": 28162.58,
+        "input": 28169.72,
+        "output": 28414.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Terrorism and catastrophe charges",
@@ -701,11 +784,11 @@
         }
       },
       {
-        "order": 6,
+        "order": 7,
         "step": "minimum_premium",
         "state": "LA",
-        "input": 28162.58,
-        "output": 28162.58,
+        "input": 28414.92,
+        "output": 28414.92,
         "rule": {
           "source": "Reference pack 2026.11.2",
           "rule": "Minimum premium",
@@ -714,32 +797,40 @@
         }
       }
     ],
-    "standard_premium": 27757.38,
-    "final_premium": 28162.58,
-    "deposit": 26438.64,
+    "standard_premium": 28009.72,
+    "final_premium": 28414.92,
+    "deposit": 26675.46,
     "interim_billed": 0.0,
-    "adjustment": 1723.94,
+    "adjustment": 1739.46,
     "reconciliation": {
-      "estimated_premium": 26438.64,
+      "estimated_premium": 26675.46,
       "steps": [
         {
           "order": 1,
           "kind": "finding",
           "ref": "F8-OT",
           "description": "Payroll rule, overtime premium",
-          "amount": -530.86,
-          "running_total": 25907.78
+          "amount": -535.65,
+          "running_total": 26139.81
         },
         {
           "order": 2,
           "kind": "finding",
+          "ref": "F8-GROUP_INSURANCE",
+          "description": "Payroll rule, pay components",
+          "amount": -85.72,
+          "running_total": 26054.09
+        },
+        {
+          "order": 3,
+          "kind": "finding",
           "ref": "F1",
           "description": "Payroll differences from the estimate not explained by other findings",
-          "amount": 2254.8,
-          "running_total": 28162.58
+          "amount": 2360.83,
+          "running_total": 28414.92
         }
       ],
-      "final_premium": 28162.58,
+      "final_premium": 28414.92,
       "residual": 0.0
     }
   },
@@ -813,8 +904,8 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 459206.24,
-        "amount_b": 459206.24,
+        "amount_a": 466766.24,
+        "amount_b": 466766.24,
         "difference": 0.0,
         "explained": true,
         "explanation": "Agree"
@@ -824,9 +915,9 @@
         "source_b": "payroll_register",
         "entity_id": "E1",
         "period": "2025-Q4",
-        "amount_a": 445430.06,
-        "amount_b": 459206.24,
-        "difference": -13776.18,
+        "amount_a": 452763.26,
+        "amount_b": 466766.24,
+        "difference": -14002.98,
         "explained": true,
         "explanation": "Line 2 excludes pre-tax 401(k) deferrals, which workers compensation payroll includes"
       },
@@ -1199,6 +1290,31 @@
             "decisive": true
           }
         ]
+      },
+      {
+        "instance_id": "F8-GROUP_INSURANCE",
+        "fields": [
+          {
+            "field": "workers[TX01].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[TX02].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[TX03].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[TX04].pay_components[6].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
       }
     ]
   },
@@ -1261,7 +1377,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 372,
+          "values": 378,
           "from": "2025-07-11",
           "to": "2026-06-26",
           "documents": [
@@ -1321,13 +1437,13 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "used": 513,
+        "used": 519,
         "out_of_period": 0,
         "split": 0,
         "unknown_period": 0,
         "conflicts": 0
       },
-      "explanation": "Date check: 513 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+      "explanation": "Date check: 519 facts used, 0 set aside, 0 with no known period, 0 conflicts"
     },
     {
       "rule_id": "CHK-SETUP",
@@ -1499,7 +1615,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 372,
+          "values": 378,
           "from": "2025-07-11",
           "to": "2026-06-26",
           "documents": [
@@ -1626,12 +1742,49 @@
       "explanation": "Outcome check read its fields and raised outcome"
     },
     {
+      "rule_id": "PAYROLL-COMPONENT-TREATMENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 378,
+          "from": "2025-07-11",
+          "to": "2026-06-26",
+          "documents": [
+            "D018"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "payroll_rules",
+          "key": {
+            "state": "ALL",
+            "rule_id": "group_insurance_included",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 6,
+        "excluded": "7560.00",
+        "added": "0.00",
+        "kept": "0.00",
+        "held": 0
+      },
+      "explanation": "Pay components: 7560.00 excluded from payroll, 0.00 added, 0.00 kept, 0 held for review"
+    },
+    {
       "rule_id": "F1",
       "version": "1.0",
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 372,
+          "values": 378,
           "from": "2025-07-11",
           "to": "2026-06-26",
           "documents": [
@@ -1664,7 +1817,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 372,
+          "values": 378,
           "from": "2025-07-11",
           "to": "2026-06-26",
           "documents": [
@@ -1730,9 +1883,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "components": 0
+        "findings": 1,
+        "components": 1
       },
-      "explanation": "F8: 0 pay components changed payroll"
+      "explanation": "F8: 1 pay components changed payroll"
     },
     {
       "rule_id": "F7-LIMIT",
@@ -2011,7 +2165,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 372,
+          "values": 378,
           "from": "2025-07-11",
           "to": "2026-06-26",
           "documents": [
@@ -2121,6 +2275,39 @@
       "explanation": "Experience modification 0.88 applied"
     },
     {
+      "rule_id": "INCREASED-LIMITS-CHARGE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.employers_liability_limits",
+          "values": 3,
+          "from": "2025-07-01",
+          "to": "2026-06-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "el_increased_limits",
+          "key": {
+            "state": "LA",
+            "limits": "500000/500000/500000",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-07-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "charges": 1,
+        "charge": "252.34",
+        "limits": "500000/500000/500000"
+      },
+      "explanation": "Increased limits 500000/500000/500000: 252.34"
+    },
+    {
       "rule_id": "PS-STANDARD",
       "version": "1.0",
       "inputs": [
@@ -2139,9 +2326,9 @@
       },
       "output": {
         "steps": 1,
-        "standard": "27757.38"
+        "standard": "28009.72"
       },
-      "explanation": "Standard premium 27757.38"
+      "explanation": "Standard premium 28009.72"
     },
     {
       "rule_id": "PS-DISCOUNT",
@@ -2331,7 +2518,7 @@
       "inputs": [
         {
           "path": "workers[*].pay_components[*].amount",
-          "values": 372,
+          "values": 378,
           "from": "2025-07-11",
           "to": "2026-06-26",
           "documents": [
@@ -2366,9 +2553,9 @@
       "output": {
         "steps": 1,
         "minimum": "1114.00",
-        "final": "28162.58"
+        "final": "28414.92"
       },
-      "explanation": "Minimum premium test gave final premium 28162.58"
+      "explanation": "Minimum premium test gave final premium 28414.92"
     },
     {
       "rule_id": "PS-RECONCILIATION",
@@ -2388,10 +2575,10 @@
         "basis": "policy_effective_date"
       },
       "output": {
-        "steps": 2,
+        "steps": 3,
         "residual": 0.0
       },
-      "explanation": "Reconciliation in 2 steps, residual 0.0"
+      "explanation": "Reconciliation in 3 steps, residual 0.0"
     },
     {
       "rule_id": "OUT-DATE-HOLDS",
@@ -2441,10 +2628,10 @@
       "output": {
         "code": "complete_additional_premium",
         "row": "3",
-        "due": "1723.94",
+        "due": "1739.46",
         "tolerance": "500.00"
       },
-      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 1723.94 due against a tolerance of 500.00"
+      "explanation": "Outcome complete_additional_premium, by decision table row 3, with 1739.46 due against a tolerance of 500.00"
     },
     {
       "rule_id": "OUT-INCOMPLETE",
@@ -2508,8 +2695,8 @@
     }
   ],
   "ruleset": {
-    "id": "RS-R2-0011",
-    "content_hash": "sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8"
+    "id": "RS-R2-0013",
+    "content_hash": "sha256:1d95719e6a22481b613e233494cc9dcb151d6a042e2c4cfd217e36190781f9db"
   },
   "date_check": {
     "audit_period": {
@@ -2517,7 +2704,7 @@
       "to": "2026-06-30"
     },
     "counts": {
-      "used": 513,
+      "used": 519,
       "out_of_period": 0,
       "split": 0,
       "unknown_period": 0,

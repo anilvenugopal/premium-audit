@@ -8,8 +8,8 @@ A building products distributor with warehouses in Louisiana, Texas and Oklahoma
 | Policy | WC-LA-8810452, 2025-07-01 to 2026-07-01, states LA, TX, OK |
 | Carrier and agent | Prairie Shield Casualty Company, through Ark-La-Tex Commercial Insurance |
 | Outcome | Complete, additional premium |
-| Final premium | 28,162.58, against a deposit of 26,438.64 |
-| Adjustment | 1,723.94 |
+| Final premium | 28,414.92, against a deposit of 26,675.46 |
+| Adjustment | 1,739.46 |
 | Files received | 12 files holding 24 documents |
 | Planted data quality issues | 3 |
 
@@ -112,7 +112,8 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F1 Exposure differs from estimate | F1-OK-8018 | confirmed | 17,085.92 | 348.83 |
 | F1 Exposure differs from estimate | F1-TX-7380 | confirmed | 783.66 | 15.17 |
 | F1 Exposure differs from estimate | F1-TX-8018 | confirmed | 99,153.00 | 1,099.41 |
-| F8 Pay component error | F8-OT | confirmed | -25,746.91 | -530.87 |
+| F8 Pay component error | F8-OT | confirmed | -25,746.91 | -535.66 |
+| F8 Pay component error | F8-GROUP_INSURANCE | confirmed | -7,560.00 | -85.72 |
 
 ## The expected premium
 
@@ -120,10 +121,11 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | --- | --- | --- | --- | --- |
 | manual premium | LA |  |  | 31,542.48 |
 | experience mod | LA |  | 0.88 | 27,757.38 |
-| standard premium | LA |  |  | 27,757.38 |
-| expense constant | LA |  |  | 27,917.38 |
-| terrorism | LA |  |  | 28,162.58 |
-| minimum premium | LA |  |  | 28,162.58 |
+| increased limits | LA |  | 0.008 | 28,009.72 |
+| standard premium | LA |  |  | 28,009.72 |
+| expense constant | LA |  |  | 28,169.72 |
+| terrorism | LA |  |  | 28,414.92 |
+| minimum premium | LA |  |  | 28,414.92 |
 
 ## How the extracted data is traced
 
@@ -131,10 +133,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 346 |
+| Exact location, printed text verified | 352 |
 | Derived, with formula and every input verified | 597 |
-| Carrier system record | 96 |
-| Date printed where its validity says, and matching | 144 |
+| Carrier system record | 99 |
+| Date printed where its validity says, and matching | 150 |
 | Unverified | 0 |
 
 Two values show W15's evidence and pricing.
@@ -239,7 +241,7 @@ The first premium steps, by state, without a premium discount step:
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 6605 labelled values.
+tools/quality_check.py checked 12 files and 6647 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -251,7 +253,7 @@ tools/quality_check.py checked 12 files and 6605 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 3443 of 3443 confirmed (3415 exactly, 28 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 3479 of 3479 confirmed (3451 exactly, 28 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 
