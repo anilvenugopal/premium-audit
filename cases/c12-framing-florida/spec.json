@@ -33,7 +33,17 @@
     "amount": "52000"
    }
   ],
-  "endorsements": []
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "WC 00 03 13",
+    "title": "Waiver of Our Right to Recover From Others Endorsement",
+    "effective_date": "2025-01-01",
+    "change_type": "waiver_of_subrogation",
+    "detail": "Blanket waiver of subrogation where required by written contract",
+    "waiver_type": "blanket"
+   }
+  ]
  },
  "entities": [
   {
@@ -196,10 +206,34 @@
    "state_rate": 0.0,
    "class": {
     "insured": "5645",
-    "audited": "5645"
+    "audited": "rule:interchange_of_labor",
+    "finding": "F3",
+    "rule": "Interchange of labor: pay split by the hours in each class",
+    "checks": [
+     {
+      "check": "time records by task",
+      "result": "passed",
+      "note": "Hours by class for each quarter"
+     },
+     {
+      "check": "state allows interchange of labor for this business",
+      "result": "passed",
+      "note": "Construction"
+     }
+    ]
    },
    "field": true,
-   "ssn": "984-41-2380"
+   "ssn": "984-41-2380",
+   "hours": {
+    "5645": 94,
+    "5437": 6
+   },
+   "time_records": true,
+   "business": "construction",
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   }
   },
   {
    "id": "106",
@@ -218,10 +252,34 @@
    "state_rate": 0.0,
    "class": {
     "insured": "5645",
-    "audited": "5645"
+    "audited": "rule:interchange_of_labor",
+    "finding": "F3",
+    "rule": "Interchange of labor: pay split by the hours in each class",
+    "checks": [
+     {
+      "check": "time records by task",
+      "result": "passed",
+      "note": "Hours by class for each quarter"
+     },
+     {
+      "check": "state allows interchange of labor for this business",
+      "result": "passed",
+      "note": "Construction"
+     }
+    ]
    },
    "field": true,
-   "ssn": "937-44-8887"
+   "ssn": "937-44-8887",
+   "hours": {
+    "5645": 97,
+    "5437": 3
+   },
+   "time_records": true,
+   "business": "construction",
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   }
   },
   {
    "id": "107",
@@ -240,10 +298,34 @@
    "state_rate": 0.0,
    "class": {
     "insured": "5645",
-    "audited": "5645"
+    "audited": "rule:interchange_of_labor",
+    "finding": "F3",
+    "rule": "Interchange of labor: pay split by the hours in each class",
+    "checks": [
+     {
+      "check": "time records by task",
+      "result": "passed",
+      "note": "Hours by class for each quarter"
+     },
+     {
+      "check": "state allows interchange of labor for this business",
+      "result": "passed",
+      "note": "Construction"
+     }
+    ]
    },
    "field": true,
-   "ssn": "945-41-9548"
+   "ssn": "945-41-9548",
+   "hours": {
+    "5645": 94,
+    "5437": 6
+   },
+   "time_records": true,
+   "business": "construction",
+   "division_support": {
+    "records_by_class": true,
+    "doc": "tasks"
+   }
   },
   {
    "id": "201",
@@ -740,7 +822,7 @@
     "states_3c": "None",
     "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
     "rows": [],
-    "deposit": "33,760.85",
+    "deposit": "34,426.56",
     "forms": [
      [
       "WC 00 00 00 C",
@@ -749,6 +831,10 @@
      [
       "WC 09 03 01",
       "Florida Amendatory Endorsement"
+     ],
+     [
+      "WC 00 03 13",
+      "Waiver of Our Right to Recover From Others Endorsement, blanket"
      ]
     ]
    }
@@ -839,6 +925,37 @@
      "status"
     ]
    }
+  },
+  {
+   "key": "tasks",
+   "type": "task_time_report",
+   "file": "Job time by task - framing crew.pdf",
+   "people": [
+    "105",
+    "106",
+    "107"
+   ],
+   "codes": [
+    "5645",
+    "5437"
+   ],
+   "labels": [
+    "Framing 5645",
+    "Finish 5437"
+   ],
+   "header": [
+    "{{ORG-0066:legal_name}}",
+    "Job Time Summary by Task",
+    "Hours from daily job time sheets, by quarter",
+    "Framing = framing of detached dwellings. Finish = installation of cabinet work and interior trim"
+   ]
+  },
+  {
+   "key": "f940",
+   "type": "irs_940",
+   "entity": "E1",
+   "year": "2025",
+   "file": "2025 Form 940 Sawgrass Framing.pdf"
   }
  ],
  "defects": [
@@ -890,7 +1007,7 @@
  "expected": {
   "reason_code": "officer_exemption_expired"
  },
- "narrative": "# Case W12: {{ORG-0066:names.1}}, Fort Myers, Florida\n\nWorkers' compensation final audit, field audit. Policy WC-FL-4471209, 1 January 2025 to 1 January 2026, written by {{ORG-0012:legal_name}}. Florida only (NCCI, administered rates).\n\n## The insured's year\n\n{{ORG-0066:names.1}} frames single family homes (5645). Its two officers hold Florida construction industry exemptions. The President's runs to February 2026. The Vice President's, {{PER-0051:legal_name}}'s, expired on 14 July 2025 and was not renewed. The daily job logs show him leading framing crews on site from August to November.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | {{PER-0051:legal_name}}'s exemption expired in July. The job logs show him on site afterwards |\n| DQ2 | The insured's payroll report lists both officers as exempt for the year |\n| DQ3 | The second quarter 941 has transposed digits, corrected by a 941-X |\n\n## Expected results\n\n{{PER-0051:legal_name}}'s salary on checks after 14 July 2025 counts in 5645, within the Florida officer limits, under F7. The President stays excluded. The outcome is complete with additional premium.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
+ "narrative": "# Case W12: {{ORG-0066:names.1}}, Fort Myers, Florida\n\nWorkers' compensation final audit, field audit. Policy WC-FL-4471209, 1 January 2025 to 1 January 2026, written by {{ORG-0012:legal_name}}. Florida only (NCCI, administered rates).\n\n## The insured's year\n\n{{ORG-0066:names.1}} frames single family homes (5645). Its two officers hold Florida construction industry exemptions. The President's runs to February 2026. The Vice President's, {{PER-0051:legal_name}}'s, expired on 14 July 2025 and was not renewed. The daily job logs show him leading framing crews on site from August to November.\n\nThe policy carries the Waiver of Our Right to Recover From Others Endorsement (WC 00 03 13), blanket, where required by written contract. The carrier charges a percentage of the manual premium for a blanket waiver, and not less than a minimum. Three framers (105, 106 and 107) also install cabinet work and interior trim for the insured's customers. The insured keeps daily job time sheets, and a time summary by task gives each framer's hours in framing (5645) and finish carpentry (5437) for each quarter. The insured reports all three in 5645. A Form 940 for 2025 is among the records.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | {{PER-0051:legal_name}}'s exemption expired in July. The job logs show him on site afterwards |\n| DQ2 | The insured's payroll report lists both officers as exempt for the year |\n| DQ3 | The second quarter 941 has transposed digits, corrected by a 941-X |\n\n## Expected results\n\n{{PER-0051:legal_name}}'s salary on checks after 14 July 2025 counts in 5645, within the Florida officer limits, under F7. The President stays excluded. The outcome is complete with additional premium.\n\nThe three framers' pay is split between 5645 and 5437 by their hours under the interchange of labor rule. The blanket waiver charge is added to the standard premium. The Form 940 agrees with the payroll register.\n\nRoutine findings: F1 by class, where audited payroll differs from the estimates and F8 for the overtime premium excluded, because the records show overtime by employee.\n",
  "registration_doc": "sos-fl",
  "operations_evidence": [
   [

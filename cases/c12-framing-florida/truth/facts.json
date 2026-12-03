@@ -144,10 +144,38 @@
       "state_rate": 0.0,
       "class": {
         "insured": "5645",
-        "audited": "5645"
+        "audited": {
+          "5437": 0.06,
+          "5645": 0.94
+        },
+        "finding": "F3",
+        "rule": "Interchange of labor: pay split by the hours in each class",
+        "checks": [
+          {
+            "check": "time records by task",
+            "result": "passed",
+            "note": "Hours by class for each quarter"
+          },
+          {
+            "check": "state allows interchange of labor for this business",
+            "result": "passed",
+            "note": "Construction"
+          }
+        ],
+        "resolved_by": "rule:interchange_of_labor"
       },
       "field": true,
-      "ssn": "984-41-2380"
+      "ssn": "984-41-2380",
+      "hours": {
+        "5645": 94,
+        "5437": 6
+      },
+      "time_records": true,
+      "business": "construction",
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      }
     },
     {
       "id": "106",
@@ -166,10 +194,38 @@
       "state_rate": 0.0,
       "class": {
         "insured": "5645",
-        "audited": "5645"
+        "audited": {
+          "5437": 0.03,
+          "5645": 0.97
+        },
+        "finding": "F3",
+        "rule": "Interchange of labor: pay split by the hours in each class",
+        "checks": [
+          {
+            "check": "time records by task",
+            "result": "passed",
+            "note": "Hours by class for each quarter"
+          },
+          {
+            "check": "state allows interchange of labor for this business",
+            "result": "passed",
+            "note": "Construction"
+          }
+        ],
+        "resolved_by": "rule:interchange_of_labor"
       },
       "field": true,
-      "ssn": "937-44-8887"
+      "ssn": "937-44-8887",
+      "hours": {
+        "5645": 97,
+        "5437": 3
+      },
+      "time_records": true,
+      "business": "construction",
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      }
     },
     {
       "id": "107",
@@ -188,10 +244,38 @@
       "state_rate": 0.0,
       "class": {
         "insured": "5645",
-        "audited": "5645"
+        "audited": {
+          "5437": 0.06,
+          "5645": 0.94
+        },
+        "finding": "F3",
+        "rule": "Interchange of labor: pay split by the hours in each class",
+        "checks": [
+          {
+            "check": "time records by task",
+            "result": "passed",
+            "note": "Hours by class for each quarter"
+          },
+          {
+            "check": "state allows interchange of labor for this business",
+            "result": "passed",
+            "note": "Construction"
+          }
+        ],
+        "resolved_by": "rule:interchange_of_labor"
       },
       "field": true,
-      "ssn": "945-41-9548"
+      "ssn": "945-41-9548",
+      "hours": {
+        "5645": 94,
+        "5437": 6
+      },
+      "time_records": true,
+      "business": "construction",
+      "division_support": {
+        "records_by_class": true,
+        "doc": "tasks"
+      }
     },
     {
       "id": "201",

@@ -137,7 +137,7 @@ class Evaluation:
         The word rule:standard_exception puts a draftsman in 8810 and an automobile salesperson in 8748 (STANDARD-EXCEPTION-8748-DRAFTING). Each rule runs quietly here, so the class is set before any
         amount is split by class, and runs again, with its trace, in the classification stage of the result."""
         if not hasattr(self, '_class_items'):
-            self._class_items = {'governing': [], 'inclusion': [], 'standard': []}
+            self._class_items = {'governing': [], 'inclusion': [], 'standard': [], 'interchange': []}
             def gross(p): return m(sum((r['gross'] for r in self.truth.rows_for(person=p['id'], policy_only=True)), D(0)))
             def first(cls): return sorted(shares(cls))[0]
             def found(rid, **given):
@@ -164,6 +164,18 @@ class Evaluation:
                     code = found('GENERAL-INCLUSION-EXCLUSION', operations=[item])
                     if not code: raise R.RuleError(f"no class could be found for worker {p['id']} by the general inclusion rule")
                     p['class']['audited'] = code; self._class_items['inclusion'].append(item)
+                elif 'rule:interchange_of_labor' in (a, p['class'].get('resolved_by')):   # resolved_by lets a second evaluation of the same case find the items again
+                    # The worker's pay is split by the hours the time records show in each class. The shares are what the rule moved, as a fraction of the pay.
+                    item = {'employee_id': p['id'], 'state': p['state'], 'pay': gross(p), 'hours': p['hours'], 'reported_class': first(p['class']['insured']), 'time_records': p['time_records'], 'business': p['business']}
+                    one = Ctx(self, {}, {}, {})
+                    with self.engine.quiet(): self.engine.run('INTERCHANGE-OF-LABOR', one, employees=[item])
+                    parts = {}
+                    for adj in one.acc['adjustments']:
+                        if adj['amount'] > 0: parts[adj['class_code']] = parts.get(adj['class_code'], D(0)) + adj['amount']
+                    if not parts: raise R.RuleError(f"no class split could be found for worker {p['id']} by the interchange of labor rule")
+                    rest = item['pay'] - sum(parts.values(), D(0))   # pay the rule leaves where it was, in the class the insured reports
+                    if rest > 0: parts[item['reported_class']] = parts.get(item['reported_class'], D(0)) + rest
+                    p['class']['audited'] = {c: float((v / item['pay']).quantize(D('0.000001'))) for c, v in sorted(parts.items())}; p['class']['resolved_by'] = 'rule:interchange_of_labor'; self._class_items['interchange'].append(item)
                 elif a == 'rule:standard_exception':
                     item = {'employee_id': p['id'], 'state': p['state'], 'role': p['role'], 'amount': gross(p), 'current_class': first(p['class']['insured']), 'records_support': True}
                     code = found('STANDARD-EXCEPTION-8748-DRAFTING', employees=[item])
@@ -172,7 +184,7 @@ class Evaluation:
             for (st, loc), ps in groups.items():
                 pay = {}
                 for q in self.truth.people:
-                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') in ('governing', 'rule:general_inclusion', 'rule:standard_exception'): continue
+                    if q.get('location') != loc or q['entity'] not in self.named or q['class'].get('audited') in ('governing', 'rule:general_inclusion', 'rule:standard_exception', 'rule:interchange_of_labor'): continue
                     amt = gross(q)
                     for c, sh in shares(q['class']['audited']).items(): pay[c] = pay.get(c, D(0)) + m(amt * sh)
                 item = {'state': st, 'location': loc, 'classes': [{'class_code': c, 'payroll': v} for c, v in sorted(pay.items())], 'miscellaneous': [{'reported_class': first(p['class']['insured']), 'amount': gross(p)} for p in ps]}
@@ -462,7 +474,7 @@ class Evaluation:
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx, verifications=self.federal_forms() or None)
         self.run_stage('classification', ctx)
-        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard')):
+        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
         self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None)
         if not noncompliant:

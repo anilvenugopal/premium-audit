@@ -532,6 +532,7 @@ def r_bank(c, rec, v, case, doc):
 def m_task(case, doc):
     """Hours by class for the workers who keep time records by task, by quarter, from the truth and each worker's audited shares."""
     out = []
+    if any(isinstance(case.truth.person(pid)['class']['audited'], str) for pid in doc['people']): case.evaluation().resolve_governing({})   # a class that a rule finds is set first
     for pid in doc['people']:
         p = case.truth.person(pid); sh = p['class']['audited']
         for q in sorted({r['quarter'] for r in case.truth.rows_for(person=pid, policy_only=True)}):

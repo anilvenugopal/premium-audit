@@ -170,7 +170,79 @@
         }
       }
     },
-    "endorsements": [],
+    "endorsements": [
+      {
+        "endorsement_id": "END-1",
+        "form_number": {
+          "status": "stated",
+          "raw": "WC 00 03 13",
+          "value": "WC 00 03 13",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          }
+        },
+        "effective_date": {
+          "status": "stated",
+          "raw": "2025-01-01",
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          }
+        },
+        "change_type": {
+          "status": "stated",
+          "raw": "waiver_of_subrogation",
+          "value": "waiver_of_subrogation",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          }
+        },
+        "detail": {
+          "status": "stated",
+          "raw": "Blanket waiver of subrogation where required by written contract",
+          "value": "Blanket waiver of subrogation where required by written contract",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          }
+        }
+      }
+    ],
     "states_3a": [
       {
         "status": "stated",
@@ -503,8 +575,8 @@
   "billing": {
     "deposit_premium": {
       "status": "stated",
-      "raw": "33760.85",
-      "value": 33760.85,
+      "raw": "34426.56",
+      "value": 34426.56,
       "confidence": null,
       "source": {
         "source_class": "billing_system",
@@ -1838,6 +1910,120 @@
       },
       {
         "document_id": "D018",
+        "record_type": "time_and_overtime_record",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-13",
+          "value": "2026-02-13",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-02-13"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-12-31",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "date_basis": "inferred"
+      },
+      {
+        "document_id": "D019",
+        "record_type": "irs_940",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-02-13",
+          "value": "2026-02-13",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-02-13"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-01-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-12-31",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": []
+          },
+          "valid": null
+        },
+        "date_basis": "document_period"
+      },
+      {
+        "document_id": "D020",
         "record_type": "irs_941x",
         "legibility": {
           "status": "stated",
@@ -1873,7 +2059,7 @@
             "document_id": "D003",
             "source": {
               "source_class": "document",
-              "document_id": "D018"
+              "document_id": "D020"
             }
           }
         ],
@@ -2700,6 +2886,33 @@
         }
       },
       {
+        "source_type": "form_940",
+        "entity_id": "E1",
+        "amount": {
+          "status": "stated",
+          "raw": "655,492.08",
+          "value": 655492.08,
+          "confidence": 0.97,
+          "source": {
+            "source_class": "document",
+            "document_id": "D019",
+            "page": 1,
+            "box": [
+              517.8,
+              191,
+              572.0,
+              202
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "document_period",
+            "from": "2025-01-01",
+            "to": "2025-12-31"
+          }
+        }
+      },
+      {
         "source_type": "form_941",
         "entity_id": "E1",
         "period": "2025-Q2",
@@ -2710,7 +2923,7 @@
           "confidence": 0.97,
           "source": {
             "source_class": "document",
-            "document_id": "D018",
+            "document_id": "D020",
             "page": 1,
             "box": [
               238.7,
@@ -11189,7 +11402,116 @@
             ]
           }
         }
-      ]
+      ],
+      "division_support": {
+        "records_by_class": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The task time report gives the worker's hours by class code for each quarter",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "554.60",
+                "page": 1,
+                "box": [
+                  354.7,
+                  93.0,
+                  377.0,
+                  103.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "35.40",
+                "page": 1,
+                "box": [
+                  493.8,
+                  93.0,
+                  512.0,
+                  103.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "462.48",
+                "page": 1,
+                "box": [
+                  354.7,
+                  106.0,
+                  377.0,
+                  116.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "29.52",
+                "page": 1,
+                "box": [
+                  493.8,
+                  106.0,
+                  512.0,
+                  116.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "543.32",
+                "page": 1,
+                "box": [
+                  354.7,
+                  119.0,
+                  377.0,
+                  129.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "34.68",
+                "page": 1,
+                "box": [
+                  493.8,
+                  119.0,
+                  512.0,
+                  129.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "462.48",
+                "page": 1,
+                "box": [
+                  354.7,
+                  132.0,
+                  377.0,
+                  142.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "29.52",
+                "page": 1,
+                "box": [
+                  493.8,
+                  132.0,
+                  512.0,
+                  142.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "inferred",
+            "from": "2025-01-01",
+            "to": "2025-12-31",
+            "note": "The span of the dates printed in its rows"
+          }
+        }
+      }
     },
     {
       "worker_id": "106",
@@ -12611,7 +12933,116 @@
             ]
           }
         }
-      ]
+      ],
+      "division_support": {
+        "records_by_class": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The task time report gives the worker's hours by class code for each quarter",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "587.82",
+                "page": 1,
+                "box": [
+                  354.7,
+                  145.0,
+                  377.0,
+                  155.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "18.18",
+                "page": 1,
+                "box": [
+                  493.8,
+                  145.0,
+                  512.0,
+                  155.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "500.52",
+                "page": 1,
+                "box": [
+                  354.7,
+                  158.0,
+                  377.0,
+                  168.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "15.48",
+                "page": 1,
+                "box": [
+                  493.8,
+                  158.0,
+                  512.0,
+                  168.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "550.96",
+                "page": 1,
+                "box": [
+                  354.7,
+                  171.0,
+                  377.0,
+                  181.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "17.04",
+                "page": 1,
+                "box": [
+                  493.8,
+                  171.0,
+                  512.0,
+                  181.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "459.78",
+                "page": 1,
+                "box": [
+                  354.7,
+                  184.0,
+                  377.0,
+                  194.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "14.22",
+                "page": 1,
+                "box": [
+                  493.8,
+                  184.0,
+                  512.0,
+                  194.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "inferred",
+            "from": "2025-01-01",
+            "to": "2025-12-31",
+            "note": "The span of the dates printed in its rows"
+          }
+        }
+      }
     },
     {
       "worker_id": "107",
@@ -14033,7 +14464,116 @@
             ]
           }
         }
-      ]
+      ],
+      "division_support": {
+        "records_by_class": {
+          "status": "stated",
+          "raw": null,
+          "value": true,
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The task time report gives the worker's hours by class code for each quarter",
+            "parts": [
+              {
+                "document_id": "D018",
+                "raw": "569.64",
+                "page": 1,
+                "box": [
+                  354.7,
+                  197.0,
+                  377.0,
+                  207.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "36.36",
+                "page": 1,
+                "box": [
+                  493.8,
+                  197.0,
+                  512.0,
+                  207.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "485.04",
+                "page": 1,
+                "box": [
+                  354.7,
+                  210.0,
+                  377.0,
+                  220.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "30.96",
+                "page": 1,
+                "box": [
+                  493.8,
+                  210.0,
+                  512.0,
+                  220.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "518.88",
+                "page": 1,
+                "box": [
+                  354.7,
+                  223.0,
+                  377.0,
+                  233.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "33.12",
+                "page": 1,
+                "box": [
+                  493.8,
+                  223.0,
+                  512.0,
+                  233.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "464.36",
+                "page": 1,
+                "box": [
+                  354.7,
+                  236.0,
+                  377.0,
+                  246.0
+                ]
+              },
+              {
+                "document_id": "D018",
+                "raw": "29.64",
+                "page": 1,
+                "box": [
+                  493.8,
+                  236.0,
+                  512.0,
+                  246.0
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "inferred",
+            "from": "2025-01-01",
+            "to": "2025-12-31",
+            "note": "The span of the dates printed in its rows"
+          }
+        }
+      }
     },
     {
       "worker_id": "201",

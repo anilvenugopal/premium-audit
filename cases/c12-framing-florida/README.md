@@ -8,9 +8,9 @@ A framing contractor in Fort Myers, Florida, whose two officers held constructio
 | Policy | WC-FL-4471209, 2025-01-01 to 2026-01-01, states FL |
 | Carrier and agent | Peachstate Mutual Insurance Company, through Caloosahatchee Insurance Group |
 | Outcome | Complete, additional premium |
-| Final premium | 34,558.14, against a deposit of 33,760.85 |
-| Adjustment | 797.29 |
-| Files received | 12 files holding 18 documents |
+| Final premium | 35,021.48, against a deposit of 34,426.56 |
+| Adjustment | 594.92 |
+| Files received | 14 files holding 20 documents |
 | Planted data quality issues | 3 |
 
 ## The scenario
@@ -90,7 +90,9 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | D015 | [Information page WC-FL-4471209.pdf](documents/Information%20page%20WC-FL-4471209.pdf) | Policy information page | PDF, 1 page | The policy information page with the two Florida classes |
 | D016 | [FL annual report Sawgrass Framing 2025.pdf](documents/FL%20annual%20report%20Sawgrass%20Framing%202025.pdf) | State annual registration | PDF, 1 page | The Florida annual report, naming both officers |
 | D017 | [DWC exemption search Sawgrass Framing.pdf](documents/DWC%20exemption%20search%20Sawgrass%20Framing.pdf) | State coverage exemption certificate | PDF, 1 page | The state's exemption search: Jensen active, Delgado expired |
-| D018 | [941-X Q2 2025.pdf](documents/941-X%20Q2%202025.pdf) | Form 941-X adjusted quarterly return | scanned PDF, 2 pages |  |
+| D018 | [Job time by task - framing crew.pdf](documents/Job%20time%20by%20task%20-%20framing%20crew.pdf) | Time record | PDF, 1 page |  |
+| D019 | [2025 Form 940 Sawgrass Framing.pdf](documents/2025%20Form%20940%20Sawgrass%20Framing.pdf) | Form 940 annual federal unemployment return | PDF, 1 page |  |
+| D020 | [941-X Q2 2025.pdf](documents/941-X%20Q2%202025.pdf) | Form 941-X adjusted quarterly return | scanned PDF, 2 pages |  |
 
 ## The planted data quality issues
 
@@ -104,21 +106,26 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 
 | Finding | Instance | Status | Exposure change | Premium change |
 | --- | --- | --- | --- | --- |
-| F1 Exposure differs from estimate | F1-FL-5645 | confirmed | 10,267.72 | 875.43 |
-| F8 Pay component error | F8-OT | confirmed | -11,532.00 | -895.49 |
-| F7 Officer or owner error | F7-302 | confirmed | 44,307.72 | 3,440.54 |
+| F1 Exposure differs from estimate | F1-FL-5437 | confirmed | 6,643.98 | 330.76 |
+| F1 Exposure differs from estimate | F1-FL-5645 | confirmed | 3,623.74 | 308.96 |
+| F8 Pay component error | F8-OT | confirmed | -11,532.00 | -907.37 |
+| F7 Officer or owner error | F7-302 | confirmed | 44,307.72 | 3,510.63 |
+| F3 Wrong classification | F3-105 | confirmed | 2,711.52 | -89.23 |
+| F3 Wrong classification | F3-106 | confirmed | 1,330.86 | -43.79 |
+| F3 Wrong classification | F3-107 | confirmed | 2,601.60 | -85.61 |
 
 ## The expected premium
 
 | Step | State | Class | Factor | Amount |
 | --- | --- | --- | --- | --- |
-| manual premium | FL |  |  | 37,511.29 |
-| experience mod | FL |  | 0.98 | 36,761.06 |
-| standard premium | FL |  |  | 36,761.06 |
-| premium discount | FL |  |  | 34,325.80 |
-| expense constant | FL |  |  | 34,485.80 |
-| terrorism | FL |  |  | 34,558.14 |
-| minimum premium | FL |  |  | 34,558.14 |
+| manual premium | FL |  |  | 37,270.78 |
+| experience mod | FL |  | 0.98 | 36,525.36 |
+| waiver of subrogation | FL |  | 2.0 | 37,270.78 |
+| standard premium | FL |  |  | 37,270.78 |
+| premium discount | FL |  |  | 34,789.14 |
+| expense constant | FL |  |  | 34,949.14 |
+| terrorism | FL |  |  | 35,021.48 |
+| minimum premium | FL |  |  | 35,021.48 |
 
 ## How the extracted data is traced
 
@@ -126,9 +133,9 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 120 |
-| Derived, with formula and every input verified | 190 |
-| Carrier system record | 68 |
+| Exact location, printed text verified | 121 |
+| Derived, with formula and every input verified | 199 |
+| Carrier system record | 74 |
 | Date printed where its validity says, and matching | 54 |
 | Unverified | 0 |
 
@@ -201,7 +208,7 @@ The expiry date and status of the two exemptions, read from the state's exemptio
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 2360 labelled values.
+tools/quality_check.py checked 14 files and 2453 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -213,7 +220,7 @@ tools/quality_check.py checked 12 files and 2360 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1129 of 1129 confirmed (1105 exactly, 20 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1154 of 1154 confirmed (1130 exactly, 20 by OCR of the page, 4 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

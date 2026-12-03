@@ -19,6 +19,7 @@ The content hash is the SHA-256 of every record, decision table and reference ta
 | RS-R2-0011 | sha256:75edbe2cf573dde9fc01d871ec080f084570ac568becdb4daacf087db33b6fa8 | 2026-12-02 | none yet | draft |
 | RS-R2-0012 | sha256:9112c683d5d87fe5828c4b571c322a79c1dbc0680cff220fd2115f6673755439 | 2026-12-02 | none yet | draft |
 | RS-R2-0013 | sha256:1d95719e6a22481b613e233494cc9dcb151d6a042e2c4cfd217e36190781f9db | 2026-12-02 | none yet | draft |
+| RS-R2-0014 | sha256:c78ef354681339b0be8b0f8138f2fe983b013bf5c1bf6ff837ff2be111797543 | 2026-12-02 | none yet | draft |
 
 RS-R2-0002 adds the reference tables of release 2 work package 4 and changes the noncompliance table. Every record in these releases has the status `draft`: its authority is cited, and the licensed manuals it rests on are not yet confirmed. A rule set moves to published when its records are approved by their owners.
 
@@ -43,3 +44,5 @@ RS-R2-0011 adds the finding rule F8-COMPONENT, which reports a pay component the
 RS-R2-0012 adds class 5403, carpentry NOC, to the Georgia class table and the Georgia loss costs (an approximation, to confirm against the bureau filing). Case W14 is the first to use it.
 
 RS-R2-0013 puts the rules INCREASED-LIMITS-CHARGE and WAIVER-OF-SUBROGATION-CHARGE in the premium chain, between the experience modification and the standard premium. A policy gets a charge only when its record holds the limits or the waiver endorsement. Case W21 is the first to use it.
+
+RS-R2-0014 adds class 5437, carpentry for cabinet work and interior trim, to the Florida class table and the Florida rates (an approximation, to confirm against the bureau filing). Case W12 is the first to use it.

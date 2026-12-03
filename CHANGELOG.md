@@ -659,3 +659,31 @@ Deviations from the specification:
 - The specification adds Texas through Item 3C for a short job. In this case Texas is already on Item 3A with about half a million of estimated payroll, so a short job there would change nothing. I have not planted it. The rule ADD-CLASS-OR-STATE-AT-AUDIT is planted in W6, where a Tennessee finding is held for want of it.
 - The matrix also names the expense constant across states for W15. Every state in the table carries the same constant (160), so the rule would change nothing. It is not planted.
 - The vehicles under contract item is not planted.
+
+### 2026-12-02, work package 6, case W12
+
+Cases rebuilt: all 23, for the new rule-based class split and the new Florida class. W12 is the only case whose payload, result and documents change. The other 22 are unchanged apart from `trace` and `ruleset`. The rule set is now `RS-R2-0014`. The quality, payload against document, schema, cross-case and matching checks pass for W12.
+
+Facts planted in W12:
+
+- The policy has a blanket waiver of subrogation (WC 00 03 13, "where required by written contract"). It is on the policy record and on the forms schedule of the information page. The premium chain charges 2 percent of the manual premium, and not less than 100, as the table gives for the carrier in Florida. The table row is a test value, copied from the North Carolina uniform charge. This is a dataset need: replace it with the Florida filing.
+- Three framers (105, 106 and 107) also install cabinet work and interior trim. The insured reports them in 5645. A time summary by task, "Job time by task - framing crew", gives their hours by class for each quarter. The case file says only that the insured keeps time records, that the business is construction, and the hours in each class. The rule INTERCHANGE-OF-LABOR splits each worker's pay by those hours. A worker's audited class in the case file can now be the word `rule:interchange_of_labor`.
+- A Form 940 for 2025 is added. The Form 940 check passes.
+
+Result change:
+
+| | Before | After |
+| --- | --- | --- |
+| Final premium | 34,558.14 | 35,021.48 |
+| Deposit | 33,760.85 | 34,426.56 |
+| Outcome | complete_additional_premium | complete_additional_premium |
+| New step | | waiver_of_subrogation, 745.42 on a manual premium of 37,270.78 |
+| New findings | | F3-105 (-89.23), F3-106 (-43.79) and F3-107 (-85.61), the split of pay into 5437 |
+| F7-302 | 3,440.54 | 3,510.63 |
+| F8-OT | -895.49 | -907.37 |
+
+The information page prints the new deposit. The share of each framer's time in finish carpentry is 6, 3 and 6 percent. I first set it at 40, 30 and 50 percent, and the outcome changed to a return premium. At 10, 5 and 10 percent it changed to no material change, because the adjustment fell under the 500 tolerance. The specification says the premium rises, so I kept the shares small.
+
+Table change: class 5437 (carpentry for cabinet work or interior trim) is added to the Florida class table and the Florida loss costs, 5.08 and 4.923 per 100 of payroll for the two editions, with hazard group D. The phraseology, hazard group and rates are marked `needs_licensed_confirmation`. This is a dataset need.
+
+Deviations from the specification: the time records are one summary by task, and not daily job time sheets. The insured's officer job logs are unchanged.
