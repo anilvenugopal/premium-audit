@@ -36,7 +36,7 @@ Rules that declare it as a parameter table:
 
 - F5, reading minimum_share, state, subcontract_type
 
-Code that names it: tools/builder/evaluate.py.
+Code that names it: tools/builder/evaluate.py, tools/engine/contractors.py.
 
 ## What it holds now
 

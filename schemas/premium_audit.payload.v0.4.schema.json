@@ -280,6 +280,22 @@
                   "$ref": "#/$defs/string_env"
                 }
               },
+              "class_from": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "The class an endorsement that changes a class replaces"
+              },
+              "class_to": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "The class that takes its place"
+              },
               "count": {
                 "allOf": [
                   {
@@ -538,6 +554,26 @@
             ]
           }
         },
+        "stop_gap_estimates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "$ref": "#/$defs/state_env"
+              },
+              "amount": {
+                "$ref": "#/$defs/number_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "amount"
+            ]
+          },
+          "description": "Estimated payroll in a stop gap state, which the deposit premium includes"
+        },
         "employers_liability_limits": {
           "type": "object",
           "properties": {
@@ -740,6 +776,26 @@
               },
               "amount": {
                 "$ref": "#/$defs/money_env"
+              },
+              "reported_payroll": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "class_code": {
+                      "$ref": "#/$defs/string_env"
+                    },
+                    "amount": {
+                      "$ref": "#/$defs/money_env"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "class_code",
+                    "amount"
+                  ]
+                },
+                "description": "The payroll the insured reported on the monthly report for the month, by class, for a policy billed on monthly reports"
               }
             },
             "additionalProperties": false,
@@ -1466,6 +1522,14 @@
             "items": {
               "type": "object",
               "properties": {
+                "hours": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/number_env"
+                    }
+                  ],
+                  "description": "The hours the record prints for the entry: regular hours on a regular entry, overtime hours on an overtime straight pay entry. Given for a worker in one class"
+                },
                 "in_payroll_records": {
                   "allOf": [
                     {
@@ -1986,6 +2050,14 @@
           "election_effective": {
             "$ref": "#/$defs/date_env"
           },
+          "election_expires": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/date_env"
+              }
+            ],
+            "description": "The day the exemption certificate of an officer who elected not to be covered expires"
+          },
           "valid": {
             "$ref": "#/$defs/validity"
           },
@@ -2305,6 +2377,26 @@
               ]
             },
             "description": "The share of the payee's work in each state, from a mileage record"
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "payment_date": {
+                  "$ref": "#/$defs/date_env"
+                },
+                "amount": {
+                  "$ref": "#/$defs/money_env"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "payment_date",
+                "amount"
+              ]
+            },
+            "description": "The payments to the payee in the vendor ledger, by date"
           }
         },
         "additionalProperties": false,

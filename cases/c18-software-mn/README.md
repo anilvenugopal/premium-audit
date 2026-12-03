@@ -126,10 +126,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 181 |
-| Derived, with formula and every input verified | 129 |
+| Exact location, printed text verified | 269 |
+| Derived, with formula and every input verified | 133 |
 | Carrier system record | 68 |
-| Date printed where its validity says, and matching | 135 |
+| Date printed where its validity says, and matching | 137 |
 | Unverified | 0 |
 
 Two values show W18's evidence.
@@ -199,7 +199,7 @@ The first service ticket, each cell labelled where it sits:
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 3902 labelled values.
+tools/quality_check.py checked 12 files and 4422 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -211,7 +211,7 @@ tools/quality_check.py checked 12 files and 3902 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 825 of 825 confirmed (825 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1351 of 1351 confirmed (1351 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

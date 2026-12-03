@@ -222,7 +222,7 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 296 |
+| Exact location, printed text verified | 359 |
 | Derived, with formula and every input verified | 152 |
 | Carrier system record | 94 |
 | Date printed where its validity says, and matching | 200 |
@@ -348,7 +348,7 @@ A project from the project list, each fact read from its cell:
 
 ## The quality check
 
-tools/quality_check.py checked 17 files and 2611 labelled values.
+tools/quality_check.py checked 17 files and 2908 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -360,7 +360,7 @@ tools/quality_check.py checked 17 files and 2611 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 798 of 798 confirmed (768 exactly, 29 by OCR of the page, 1 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1095 of 1095 confirmed (1065 exactly, 29 by OCR of the page, 1 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

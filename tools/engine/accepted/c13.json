@@ -1,0 +1,26 @@
+[
+ {
+  "path": "/exposure/WI-*",
+  "reason": "The payroll of the acquired company, Badger Precision, comes to the auditor as quarterly summaries that print no check dates. The endorsement naming it took effect on 1 May 2025, in the middle of the second quarter. The answer key splits that quarter at the endorsement date using the check dates of its own payroll record. The engine has only the quarterly total, so it splits the quarter by days (30 of 91 days before the endorsement date), as the user decided. The two splits differ by 346.09 of held payroll."
+ },
+ {
+  "path": "/findings/F1-WI-*",
+  "reason": "The audited payroll of the acquired company's second quarter differs from the key's by the split by days described above, so the difference of each F1 finding from the estimate differs too."
+ },
+ {
+  "path": "/findings/F11-E2-GAP/*",
+  "reason": "The payroll in the coverage gap is the part of the acquired company's second quarter before the endorsement date, split by days as described above: 53,580.83 against the key's 53,926.92."
+ },
+ {
+  "path": "/findings/F8-OT/*",
+  "reason": "The overtime premium of the acquired company in the second quarter is split by days as described above, so the finding's amount and premium effect differ from the key's."
+ },
+ {
+  "path": "/premium/*",
+  "reason": "The final premium differs by 6.82 (15,715.44 against 15,708.62) because the audited exposure differs by the split by days described above."
+ },
+ {
+  "path": "/steps",
+  "reason": "The premium steps differ in their amounts because the audited exposure differs by the split of the acquired company's second quarter by days, described above."
+ }
+]

@@ -1,0 +1,2170 @@
+{
+ "header": {
+  "audit_id": "AUD-2026-000506",
+  "engagement_id": "ENG-2026-000270",
+  "policy_number": "WC-VA-2208815",
+  "line": "WC",
+  "format_version": "0.3",
+  "run": {
+   "run_id": "engine",
+   "completed_at": "2026-05-20T00:00:00Z",
+   "payload_fingerprint": "sha256:dde34e4b4967837659f749258a7cb7d6732142bb51afe3a2745d89d01aca00d2",
+   "ruleset_fingerprint": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc",
+   "engine_version": "payload-engine-0.1",
+   "model_calls": 0
+  },
+  "profile": {
+   "name": "standard",
+   "correction_timing": false,
+   "refund_deadline": false,
+   "principal_business": false,
+   "classification_wording": false
+  }
+ },
+ "outcome": {
+  "code": "complete_no_material_change",
+  "reason_code": "complete_no_material_change",
+  "review_items": []
+ },
+ "flags": [],
+ "checks": [
+  {
+   "check_id": "setup",
+   "order": 1,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "policy.period",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.states_3a",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "scope",
+   "order": 2,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "records.entities_in_records",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.named_insureds",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "completeness",
+   "order": 3,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "records.received",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "reconciliation",
+   "order": 4,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "sources.payroll",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "workers",
+   "order": 5,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "officers",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "workers[*].worker_type",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "exposure_measures",
+   "order": 6,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "workers[*].overtime",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "workers[*].pay_components",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "location",
+   "order": 7,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "workers[*].pay_components.state",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "classification",
+   "order": 8,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "workers[*].class_assignments",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "premium",
+   "order": 9,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "policy.rating_factors",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.estimated_exposure",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "outcome",
+   "order": 10,
+   "result": "passed",
+   "fields_read": []
+  }
+ ],
+ "findings": [
+  {
+   "instance_id": "F1-VA-8742",
+   "finding_id": "F1",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "VA",
+   "class_code": "8742",
+   "exposure_change": 1000.12,
+   "premium_change": 2.76,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis",
+    "state": "VA",
+    "edition_effective_date": "2025-04-01"
+   },
+   "cited_facts": [
+    {
+     "field": "policy.estimated_exposure[1].amount",
+     "raw": "230000",
+     "value": 230000.0,
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "policy period cut by pay date",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F1-VA-8803",
+   "finding_id": "F1",
+   "status": "confirmed",
+   "direction": "down",
+   "state": "VA",
+   "class_code": "8803",
+   "exposure_change": -8000.0,
+   "premium_change": -4.56,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis",
+    "state": "VA",
+    "edition_effective_date": "2025-04-01"
+   },
+   "cited_facts": [
+    {
+     "field": "policy.estimated_exposure[2].amount",
+     "raw": "190000",
+     "value": 190000.0,
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "policy period cut by pay date",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F1-VA-8810",
+   "finding_id": "F1",
+   "status": "confirmed",
+   "direction": "down",
+   "state": "VA",
+   "class_code": "8810",
+   "exposure_change": -2401.22,
+   "premium_change": -2.74,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis",
+    "state": "VA",
+    "edition_effective_date": "2025-04-01"
+   },
+   "cited_facts": [
+    {
+     "field": "policy.estimated_exposure[0].amount",
+     "raw": "900000",
+     "value": 900000.0,
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "policy period cut by pay date",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F1-VA-99010",
+   "finding_id": "F1",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "VA",
+   "class_code": "99010",
+   "exposure_change": 44000.06,
+   "premium_change": 443.08,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis",
+    "state": "VA",
+    "edition_effective_date": "2025-04-01"
+   },
+   "cited_facts": [
+    {
+     "field": "policy.estimated_exposure[0].class_code",
+     "raw": "8810",
+     "value": "8810",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    },
+    {
+     "field": "policy.estimated_exposure[1].class_code",
+     "raw": "8742",
+     "value": "8742",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    },
+    {
+     "field": "policy.estimated_exposure[2].class_code",
+     "raw": "8803",
+     "value": "8803",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "policy period cut by pay date",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F3-120",
+   "finding_id": "F3",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "VA",
+   "class_code": "99010",
+   "exposure_change": 23000.12,
+   "premium_change": 205.39,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "General exclusion",
+    "state": "VA",
+    "edition_effective_date": "2025-04-01"
+   },
+   "cited_facts": [
+    {
+     "field": "workers[120].class_assignments[0]",
+     "raw": null,
+     "value": "8810",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class the insured reports for department DAYCARE",
+      "parts": [
+       {
+        "document_id": "D019",
+        "raw": "DAYCARE",
+        "sheet": "Payroll Register",
+        "cell": "D24"
+       }
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F3-121",
+   "finding_id": "F3",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "VA",
+   "class_code": "99010",
+   "exposure_change": 20999.94,
+   "premium_change": 187.53,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "General exclusion",
+    "state": "VA",
+    "edition_effective_date": "2025-04-01"
+   },
+   "cited_facts": [
+    {
+     "field": "workers[121].class_assignments[0]",
+     "raw": null,
+     "value": "8810",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class the insured reports for department DAYCARE",
+      "parts": [
+       {
+        "document_id": "D019",
+        "raw": "DAYCARE",
+        "sheet": "Payroll Register",
+        "cell": "D25"
+       }
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [],
+   "missing_signals": []
+  }
+ ],
+ "exposure_by_state_class": [
+  {
+   "state": "VA",
+   "class_code": "8742",
+   "basis": "payroll",
+   "estimated": 230000.0,
+   "audited": 231000.12,
+   "difference": 1000.12,
+   "computed_from": [
+    "workers of named insureds in VA class 8742, check dates 2025-04-01 to 2026-03-31"
+   ]
+  },
+  {
+   "state": "VA",
+   "class_code": "8803",
+   "basis": "payroll",
+   "estimated": 190000.0,
+   "audited": 182000.0,
+   "difference": -8000.0,
+   "computed_from": [
+    "workers of named insureds in VA class 8803, check dates 2025-04-01 to 2026-03-31"
+   ]
+  },
+  {
+   "state": "VA",
+   "class_code": "8810",
+   "basis": "payroll",
+   "estimated": 900000.0,
+   "audited": 897598.78,
+   "difference": -2401.22,
+   "computed_from": [
+    "workers of named insureds in VA class 8810, check dates 2025-04-01 to 2026-03-31"
+   ]
+  },
+  {
+   "state": "VA",
+   "class_code": "99010",
+   "basis": "payroll",
+   "estimated": 0.0,
+   "audited": 44000.06,
+   "difference": 44000.06,
+   "computed_from": [
+    "workers of named insureds in VA class 99010, check dates 2025-04-01 to 2026-03-31"
+   ]
+  }
+ ],
+ "premium": {
+  "currency": "USD",
+  "steps": [
+   {
+    "order": 1,
+    "step": "manual_premium",
+    "state": "VA",
+    "input": 1354598.96,
+    "output": 2322.62,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Manual premium",
+     "state": "VA",
+     "edition_effective_date": "2025-04-01"
+    }
+   },
+   {
+    "order": 2,
+    "step": "experience_mod",
+    "state": "VA",
+    "input": 2322.62,
+    "factor": 0.95,
+    "output": 2206.49,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Experience modification",
+     "state": "VA",
+     "edition_effective_date": "2025-04-01"
+    }
+   },
+   {
+    "order": 3,
+    "step": "standard_premium",
+    "state": "VA",
+    "output": 2206.49
+   },
+   {
+    "order": 4,
+    "step": "premium_discount",
+    "state": "VA",
+    "input": 2206.49,
+    "output": 2206.49,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Premium discount, Type A",
+     "state": "VA",
+     "edition_effective_date": "2025-04-01"
+    }
+   },
+   {
+    "order": 5,
+    "step": "expense_constant",
+    "state": "VA",
+    "input": 2206.49,
+    "output": 2366.49,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Expense constant",
+     "state": "VA",
+     "edition_effective_date": "2025-04-01"
+    }
+   },
+   {
+    "order": 6,
+    "step": "terrorism",
+    "state": "VA",
+    "input": 2366.49,
+    "output": 2569.68,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Terrorism and catastrophe charges",
+     "state": "VA",
+     "edition_effective_date": "2025-04-01"
+    }
+   },
+   {
+    "order": 7,
+    "step": "minimum_premium",
+    "state": "VA",
+    "input": 2569.68,
+    "output": 2569.68,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Minimum premium",
+     "state": "VA",
+     "edition_effective_date": "2025-04-01"
+    }
+   }
+  ],
+  "standard_premium": 2206.49,
+  "final_premium": 2569.68,
+  "deposit": 2125.95,
+  "interim_billed": 0.0,
+  "adjustment": 443.73,
+  "reconciliation": {
+   "estimated_premium": 2125.95,
+   "steps": [
+    {
+     "order": 1,
+     "kind": "finding",
+     "ref": "F3-120",
+     "description": "General exclusion",
+     "amount": 205.39,
+     "running_total": 2331.34
+    },
+    {
+     "order": 2,
+     "kind": "finding",
+     "ref": "F3-121",
+     "description": "General exclusion",
+     "amount": 187.53,
+     "running_total": 2518.87
+    },
+    {
+     "order": 3,
+     "kind": "finding",
+     "ref": "F1",
+     "description": "Payroll differences from the estimate not explained by other findings",
+     "amount": 50.81,
+     "running_total": 2569.68
+    }
+   ],
+   "final_premium": 2569.68,
+   "residual": 0.0
+  }
+ },
+ "derived": {
+  "claims_match": [],
+  "rule_editions": [
+   {
+    "state": "VA",
+    "bureau": "NCCI",
+    "edition_effective_date": "2025-04-01"
+   }
+  ],
+  "period_coverage": [],
+  "reconciliation": [],
+  "payroll_by_state": [
+   {
+    "state": "VA",
+    "amount": 1354598.96,
+    "computed_from": [
+     "exposure_by_state_class"
+    ]
+   }
+  ],
+  "governing_class": [
+   {
+    "state": "VA",
+    "class_code": "8803"
+   }
+  ]
+ },
+ "data_quality": [
+  {
+   "issue_id": "DQ1",
+   "rule": 2,
+   "kind": "quality",
+   "documents": [
+    "D019"
+   ],
+   "fields": [
+    "workers[0].pay_components[0].amount",
+    "workers[0].pay_components[1].amount",
+    "workers[0].pay_components[2].amount",
+    "workers[0].pay_components[3].amount",
+    "workers[1].pay_components[0].amount"
+   ],
+   "description": "The record covers 2024-01-01 to 2024-12-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+   "resolution": "no_effect",
+   "affects_premium": false
+  }
+ ],
+ "records_requests": [],
+ "what_would_change": [],
+ "ledger": {
+  "by_check": [
+   {
+    "check_id": "setup",
+    "fields": [
+     {
+      "field": "policy.period",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.states_3a",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "scope",
+    "fields": [
+     {
+      "field": "records.entities_in_records",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.named_insureds",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "completeness",
+    "fields": [
+     {
+      "field": "records.received",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "reconciliation",
+    "fields": [
+     {
+      "field": "sources.payroll",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "workers",
+    "fields": [
+     {
+      "field": "officers",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[*].worker_type",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "exposure_measures",
+    "fields": [
+     {
+      "field": "workers[*].overtime",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[*].pay_components",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "location",
+    "fields": [
+     {
+      "field": "workers[*].pay_components.state",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "classification",
+    "fields": [
+     {
+      "field": "workers[*].class_assignments",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "premium",
+    "fields": [
+     {
+      "field": "policy.rating_factors",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.estimated_exposure",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "outcome",
+    "fields": []
+   }
+  ],
+  "by_finding": [
+   {
+    "instance_id": "F1-VA-8742",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure[1].amount",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F1-VA-8803",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure[2].amount",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F1-VA-8810",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure[0].amount",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F1-VA-99010",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure[0].class_code",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.estimated_exposure[1].class_code",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.estimated_exposure[2].class_code",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F3-120",
+    "fields": [
+     {
+      "field": "workers[120].class_assignments[0]",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F3-121",
+    "fields": [
+     {
+      "field": "workers[121].class_assignments[0]",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   }
+  ]
+ },
+ "model_contributions": [],
+ "review": {
+  "required": false,
+  "reviewer": null,
+  "decision": "not_required",
+  "decided_at": null,
+  "reason": null
+ },
+ "next_term_estimate": [
+  {
+   "state": "VA",
+   "class_code": "8742",
+   "basis": "payroll",
+   "amount": 231000.12
+  },
+  {
+   "state": "VA",
+   "class_code": "8803",
+   "basis": "payroll",
+   "amount": 182000.0
+  },
+  {
+   "state": "VA",
+   "class_code": "8810",
+   "basis": "payroll",
+   "amount": 897598.78
+  },
+  {
+   "state": "VA",
+   "class_code": "99010",
+   "basis": "payroll",
+   "amount": 44000.06
+  }
+ ],
+ "trace": [
+  {
+   "rule_id": "DATE-CHECK",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 160,
+     "from": "2024-01-05",
+     "to": "2026-03-27",
+     "documents": [
+      "D010",
+      "D019"
+     ]
+    },
+    {
+     "path": "subcontractors[*].payments[*].amount",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 17,
+     "from": "2024-01-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "dq": 1,
+    "used": 92,
+    "out_of_period": 84,
+    "split": 1,
+    "unknown_period": 0,
+    "conflicts": 0
+   },
+   "explanation": "Date check: 92 facts used, 84 set aside, 0 with no known period, 0 conflicts"
+  },
+  {
+   "rule_id": "CHK-SETUP",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.period.effective_date",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    },
+    {
+     "path": "policy.states_3a[*]",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "setup"
+   },
+   "explanation": "Setup check read its fields and raised setup"
+  },
+  {
+   "rule_id": "CHK-SCOPE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.entities_in_records[*].fein",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2025-06-30",
+     "documents": [
+      "D002"
+     ]
+    },
+    {
+     "path": "policy.named_insureds[*].fein",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "scope"
+   },
+   "explanation": "Scope check read its fields and raised scope"
+  },
+  {
+   "rule_id": "CHK-COMPLETENESS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.received[*].record_type",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "completeness"
+   },
+   "explanation": "Completeness check read its fields and raised completeness"
+  },
+  {
+   "rule_id": "CHK-RECONCILIATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 17,
+     "from": "2024-01-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "reconciliation"
+   },
+   "explanation": "Reconciliation check read its fields and raised reconciliation"
+  },
+  {
+   "rule_id": "CHK-WORKERS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].worker_type",
+     "values": 20,
+     "from": "2024-01-05",
+     "to": "2024-01-05",
+     "documents": [
+      "D019"
+     ]
+    },
+    {
+     "path": "officers[*].title",
+     "values": 1,
+     "from": "2025-03-31",
+     "to": "2025-03-31",
+     "documents": [
+      "D015"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "workers"
+   },
+   "explanation": "Workers check read its fields and raised workers"
+  },
+  {
+   "rule_id": "CHK-EXPOSURE-MEASURES",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 160,
+     "from": "2024-01-05",
+     "to": "2026-03-27",
+     "documents": [
+      "D010",
+      "D019"
+     ]
+    },
+    {
+     "path": "workers[*].overtime[*].overtime_total",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "exposure_measures"
+   },
+   "explanation": "Exposure measures check read its fields and raised exposure_measures"
+  },
+  {
+   "rule_id": "CHK-LOCATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "jobsites[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "location"
+   },
+   "explanation": "Location check read its fields and raised location"
+  },
+  {
+   "rule_id": "CHK-CLASSIFICATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].class_assignments[*].class_code",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "classification"
+   },
+   "explanation": "Classification check read its fields and raised classification"
+  },
+  {
+   "rule_id": "CHK-PREMIUM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    },
+    {
+     "path": "policy.estimated_exposure[*].amount",
+     "values": 3,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "premium"
+   },
+   "explanation": "Premium check read its fields and raised premium"
+  },
+  {
+   "rule_id": "CHK-OUTCOME",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "outcome"
+   },
+   "explanation": "Outcome check read its fields and raised outcome"
+  },
+  {
+   "rule_id": "GENERAL-EXCLUSIONS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].class_assignments[*].class_code",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "class_codes",
+     "key": {
+      "state": "VA",
+      "class_code": "8810",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "adjustments": 4,
+    "moved": "44000.06"
+   },
+   "explanation": "General exclusions: 44000.06 of payroll placed in the right class"
+  },
+  {
+   "rule_id": "F1",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 160,
+     "from": "2024-01-05",
+     "to": "2026-03-27",
+     "documents": [
+      "D010",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "finding_rounding_floor",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 4,
+    "floor": "1.00"
+   },
+   "explanation": "F1: 1.00 floor applied to exposure by state and class"
+  },
+  {
+   "rule_id": "F8-TIPS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 160,
+     "from": "2024-01-05",
+     "to": "2026-03-27",
+     "documents": [
+      "D010",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F8: tips of 0 counted as payroll at the 0 federal minimum wage"
+  },
+  {
+   "rule_id": "F8-OT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].overtime[*].premium_portion",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F8: overtime premium of 0 excluded, one in 0 of overtime pay"
+  },
+  {
+   "rule_id": "F8-COMPONENT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].component",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "components": 0
+   },
+   "explanation": "F8: 0 pay components changed payroll"
+  },
+  {
+   "rule_id": "F7-LIMIT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "officers[*].title",
+     "values": 1,
+     "from": "2025-03-31",
+     "to": "2025-03-31",
+     "documents": [
+      "D015"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F7: officer payroll limited to the state minimum and maximum"
+  },
+  {
+   "rule_id": "F9",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "leased_labor[*].invoices[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F9: staffing invoices held until coverage is shown"
+  },
+  {
+   "rule_id": "F10-FED",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].federal_indicators[*]",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F10: federal exposure held for review"
+  },
+  {
+   "rule_id": "F7-EXCL",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "officers[*].election",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F7: officer payroll after the exemption ended is counted"
+  },
+  {
+   "rule_id": "F6",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "payees_1099[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F6: contractor payments counted as payroll"
+  },
+  {
+   "rule_id": "F10-STATE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F10: payroll in 0 held for review"
+  },
+  {
+   "rule_id": "F11",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.entities_in_records[*].fein",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2025-06-30",
+     "documents": [
+      "D002"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F11: payroll of an entity not covered is held for review"
+  },
+  {
+   "rule_id": "F3",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].class_assignments[*].class_code",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 2
+   },
+   "explanation": "F3: payroll reclassified"
+  },
+  {
+   "rule_id": "F5",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "subcontractors[*].payments[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F5: uninsured subcontractor payments charged"
+  },
+  {
+   "rule_id": "F2-REG",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 17,
+     "from": "2024-01-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2: 0 on the Forms 941 and not on the register"
+  },
+  {
+   "rule_id": "F2-CASH",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "casual_labor[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2: 0 cash payments of 0 not matched to payroll"
+  },
+  {
+   "rule_id": "F2-REFERRAL",
+   "version": "1.0",
+   "inputs": [],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2 referral raised"
+  },
+  {
+   "rule_id": "F-DECLARED",
+   "version": "1.0",
+   "inputs": [],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "Declared findings passed through"
+  },
+  {
+   "rule_id": "F2-MONTH",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "billing.interim_adjustments[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2: monthly reports checked against a floor of 0 and 0 percent"
+  },
+  {
+   "rule_id": "PS-MANUAL",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 160,
+     "from": "2024-01-05",
+     "to": "2026-03-27",
+     "documents": [
+      "D010",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "item": "rate_rounding_places",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "VA",
+      "class_code": "8742",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "VA",
+      "class_code": "8803",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "VA",
+      "class_code": "8810",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "VA",
+      "class_code": "99010",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "manual": "2322.62",
+    "payroll": "1354598.96"
+   },
+   "explanation": "Manual premium of 2322.62 on 1354598.96 of payroll"
+  },
+  {
+   "rule_id": "PS-EXPERIENCE-MOD",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "factor": "0.95"
+   },
+   "explanation": "Experience modification 0.95 applied"
+  },
+  {
+   "rule_id": "PS-STANDARD",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "standard": "2206.49"
+   },
+   "explanation": "Standard premium 2206.49"
+  },
+  {
+   "rule_id": "PS-DISCOUNT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].premium_discount_ref",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "table_type": "type_a",
+      "band_from": "0",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "table_type": "type_a",
+      "band_from": "10000",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "table_type": "type_a",
+      "band_from": "1750000",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "table_type": "type_a",
+      "band_from": "200000",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "discount": "0.00"
+   },
+   "explanation": "Premium discount of 0.00"
+  },
+  {
+   "rule_id": "PS-EXPENSE-CONSTANT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].expense_constant",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "item": "expense_constant",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "constant": "160"
+   },
+   "explanation": "Expense constant of 160 added"
+  },
+  {
+   "rule_id": "PS-TERRORISM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "jurisdictions",
+     "key": {
+      "state": "VA"
+     }
+    },
+    {
+     "table": "state_misc_values",
+     "key": {
+      "state": "VA",
+      "item": "catastrophe_advisory_loss_cost",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "state_misc_values",
+     "key": {
+      "state": "VA",
+      "item": "terrorism_advisory_loss_cost",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "charges": "203.19"
+   },
+   "explanation": "Terrorism and catastrophe charges of 203.19"
+  },
+  {
+   "rule_id": "PS-MINIMUM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 160,
+     "from": "2024-01-05",
+     "to": "2026-03-27",
+     "documents": [
+      "D010",
+      "D019"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "item": "minimum_premium_maximum",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "VA",
+      "item": "minimum_premium_multiplier",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "minimum": "372.00",
+    "final": "2569.68"
+   },
+   "explanation": "Minimum premium test gave final premium 2569.68"
+  },
+  {
+   "rule_id": "PS-RECONCILIATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.estimated_exposure[*].amount",
+     "values": 3,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 3,
+    "residual": 0.0
+   },
+   "explanation": "Reconciliation in 3 steps, residual 0.0"
+  },
+  {
+   "rule_id": "OUT-DATE-HOLDS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "timelines[*].conflicts[*].reason",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "held": 0
+   },
+   "explanation": "Findings held for a date conflict: 0"
+  },
+  {
+   "rule_id": "OUT-DECISION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "default_tolerance",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "code": "complete_no_material_change",
+    "row": "2",
+    "due": "443.73",
+    "tolerance": "500.00"
+   },
+   "explanation": "Outcome complete_no_material_change, by decision table row 2, with 443.73 due against a tolerance of 500.00"
+  },
+  {
+   "rule_id": "OUT-INCOMPLETE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "requests": 0
+   },
+   "explanation": "Records requested: 0"
+  },
+  {
+   "rule_id": "STATISTICAL-REPORT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.period",
+     "values": 2,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "first",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "fixed_rate_first",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "no_exposure",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "subsequent",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "level": "first",
+    "records": 4
+   },
+   "explanation": "Statistical report first: 4 records"
+  },
+  {
+   "rule_id": "OUT-NONCOMPLIANT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.attempts[*].attempt_date",
+     "values": 1,
+     "from": "2026-04-06",
+     "to": "2026-04-06",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "Outcome non-compliant"
+  },
+  {
+   "rule_id": "OUT-CHECK-RESULTS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.received[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "raised": 2
+   },
+   "explanation": "Check results set, 2 checks raised findings"
+  }
+ ],
+ "ruleset": {
+  "id": "RS-R2-0026",
+  "content_hash": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc"
+ },
+ "date_check": {
+  "audit_period": {
+   "from": "2025-04-01",
+   "to": "2026-03-31"
+  },
+  "counts": {
+   "used": 92,
+   "out_of_period": 84,
+   "split": 1,
+   "unknown_period": 0,
+   "conflicts": 0
+  },
+  "out_of_period": [
+   {
+    "document_id": "D019",
+    "record_type": "payroll_register",
+    "count": 84,
+    "period": {
+     "from": "2024-01-01",
+     "to": "2024-12-31"
+    },
+    "paths": [
+     "workers[0].pay_components[0].amount",
+     "workers[0].pay_components[1].amount",
+     "workers[0].pay_components[2].amount",
+     "workers[0].pay_components[3].amount",
+     "workers[1].pay_components[0].amount"
+    ],
+    "reason": "The record covers 2024-01-01 to 2024-12-31, outside the audit period 2025-04-01 to 2026-03-31. It is set aside",
+    "issue_id": "DQ1"
+   }
+  ],
+  "split": [
+   {
+    "document_id": "D011",
+    "record_type": "irs_w3",
+    "inside": 1,
+    "outside": 0,
+    "period": {
+     "from": "2025-01-01",
+     "to": "2025-12-31"
+    },
+    "treatment": "prorated"
+   }
+  ],
+  "unknown_period": [],
+  "conflicts": []
+ },
+ "statistical_report": {
+  "report_level": "first",
+  "valuation_date": "2026-10-01",
+  "due_date": "2026-12-01",
+  "exposure_records": [
+   {
+    "state": "VA",
+    "class_code": "8742",
+    "exposure": 231000.12,
+    "rate": 0.29,
+    "premium": 669.9
+   },
+   {
+    "state": "VA",
+    "class_code": "8803",
+    "exposure": 182000.0,
+    "rate": 0.06,
+    "premium": 109.2
+   },
+   {
+    "state": "VA",
+    "class_code": "8810",
+    "exposure": 897598.78,
+    "rate": 0.12,
+    "premium": 1077.12
+   },
+   {
+    "state": "VA",
+    "class_code": "99010",
+    "exposure": 44000.06,
+    "rate": 1.06,
+    "premium": 466.4
+   }
+  ],
+  "no_exposure": false
+ }
+}

@@ -664,22 +664,30 @@ Each addition is optional in the schema, carries a source and a validity, and is
 
 ### E2. The engine
 
-`tools/run_engine.py <payload.json> [--decisions hitl.json]` writes `engine/payload.json` (a copy) and `engine/result.json` for each case. The exposure code that the key reads from the builder's record is rewritten to read the payload. The rules are unchanged.
+Built on 3 December 2026. `python tools/run_engine.py cases/<folder> [--decisions cases/<folder>/hitl.json] [--profile file]` reads `cases/<folder>/expected/payload.json` and the reference pack and writes `cases/<folder>/engine/result.json`. It does not copy the payload. The result header carries the payload fingerprint.
+
+The code is in `tools/engine/`. The front end is new: `evaluation.py` (workers, pay components, officers, tips, overtime, held payroll, the facts the rules read), `classification.py` (duties, hours by class, exception and division support, change of operations), `contractors.py` (subcontractors, 1099 payees, leased labor, vehicles, the split by state, federal share), `gl.py` (the general liability route), `guard.py` and `run.py`. The rules, the finding functions, the premium chain and the outcome stage are the answer key's own and are shared: `tools/builder/evaluate.py` and the rule modules. They read a payload-built stand-in for the case, never `truth`. The rule modules no longer import the document tools, so the engine runs without reportlab.
+
+Rule set profile. A few optional rules are chosen when the engine runs, not by a fact of the case: the principal business test, the refund deadline, and the timing of classification corrections. A profile file (`cases/<folder>/profile.json`) turns them on, and the result header records the profile. The default profile turns them all off.
 
 ### E3. Comparison and decisions
 
-`tools/compare_to_key.py` compares the engine's result with the key's. Money must match to the cent. Run ids, fingerprints and trace text are left out. It is added to `tools/run_checks.py`. A HiTL run applies the sheet through `--decisions`, runs again, and compares both the before and after results with the key's.
+`tools/compare_to_key.py` compares the engine result with the key's result on final premium and the steps, outcome, review items, findings (status, direction, exposure and premium change), the ten checks, exposure by state and class, flags and records requests. Money is compared to the cent. Run ids, fingerprints, trace text, reason codes and data quality are left out: a reason code is a label the case author wrote, and the data quality list is the author's record of the defects planted in the documents. A difference listed with a written reason in `tools/engine/accepted/<case>.json` is reported as accepted. The comparison is part of `tools/run_checks.py` and of the tests (`tests/engine/`).
+
+`tools/engine_batch.py --hitl --table` runs every case, writes the engine results, runs each answer sheet through `--decisions` (a first run lists the review items, a second applies each decision to the facts it answers), and prints the table. A guard (`tools/engine/guard.py` and `tests/engine/test_guard.py`) fails the run if an engine module imports `truth` or opens a specification, the truth files, the labels or the answer key, and the engine gives the same result on a copy of a case that holds only its payload.
 
 ### E4. Milestone
 
-All 23 cases reproduce the key's final premium, outcome, finding ids and amounts, checks and review items from the payload. Each unavoidable difference is listed with a reason. A gap in the payload is fixed in the payload unless the project owner approves a review item in its place. The viewer reads `engine/` and can show the key and the engine side by side.
+Met on 3 December 2026. All 23 cases reproduce the key's final premium, outcome, finding ids and amounts, checks and review items from the payload. Nineteen cases have no difference. W4, W7, W13 and W18 have differences that are listed with a reason in `tools/engine/accepted/`. The viewer shows the key and the engine side by side on a new Engine result tab.
+
+Where the engine and the key could not agree, the project owner's decisions were: W13 splits the second quarter of the acquired company by days, W18 raises a review item for the field technicians, and the three optional rules are chosen by a profile. W7 and W4 are explained in the accepted files.
 
 ### Stages
 
 1. Confirm what the key reads and what the payload holds, with no code changes. Done on 3 December 2026.
-2. Add the E1 fields and make every planted fact visible in the payload. Fix W11, W13, W18 and W20 first.
-3. A short run of the payload route for exposure on W17, W13, W18, W11 and W20 only. Sort each difference into an engine bug, a payload gap or a key bug.
-4. The milestone build: E2, E3 and E4.
+2. Add the E1 fields and make every planted fact visible in the payload. Fix W11, W13, W18 and W20 first. Done on 3 December 2026.
+3. A short run of the payload route for exposure on W17, W13, W18, W11 and W20 only. Sort each difference into an engine bug, a payload gap or a key bug. Done on 3 December 2026.
+4. The milestone build: E2, E3 and E4. Done on 3 December 2026, awaiting approval.
 5. Only after the project owner approves the milestone, the new cases of work package 7. Each also tests the engine path.
 
 One commit for each stage, and a stop for approval after each.

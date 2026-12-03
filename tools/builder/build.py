@@ -178,6 +178,7 @@ class Case:
                                       'classes': [{'state': e['state'], 'class_code': e['class_code'], 'basis': e.get('basis', 'payroll'), 'estimated_exposure': e['amount'], 'rate': str(ev.rate(e['state'], e['class_code']))} for e in pol['estimates']],
                                       'rating_factors': [{'state': pol['primary_state'], 'experience_mod': pol.get('experience_mod', '1.00'), 'premium_discount_table': 'type_a', **({'schedule_rating': pol['schedule_rating']['inception_percent']} if pol.get('schedule_rating') else {})}],
                                       **({'employers_liability_limits': pol['employers_liability_limits']} if pol.get('employers_liability_limits') else {}),
+                                      **({'stop_gap_estimates': pol['stop_gap_estimates']} if pol.get('stop_gap_estimates') else {}),
                                       'endorsements': pol.get('endorsements', [])}]}}, os.path.join(self.dir, 'systems', 'policy.json'))
         dep = ev.deposit() if hasattr(ev, 'deposit') else ev.premium(ev.estimates)[1]
         dump({'invoices': [{'invoice_id': 'INV-1', 'date': pol['effective'], 'type': 'deposit', 'amount': str(dep)}] +

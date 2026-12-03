@@ -36,7 +36,7 @@ Rules that declare it as a parameter table:
 
 - GL-GROSS-SALES, reading base, include, item, state
 
-Code that names it: tools/builder/rules_gl.py.
+Code that names it: tools/builder/rules_gl.py, tools/engine/gl.py.
 
 ## What it holds now
 

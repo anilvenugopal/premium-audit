@@ -1046,3 +1046,32 @@ Most of these fields were already in payload schema 0.4 from work package 3 and 
 - The tolerance: every case uses the default of 500.00 in the reference table, so it is not a payload field.
 
 **Rounding by design.** Shares from hours or miles are written to two decimals. A record prints whole miles, so a share calculated from the printed numbers differs from the exact 0.55 by about one part in ten thousand. Two decimals give back the share the case was built with.
+
+### 2026-12-03, Stage 4 of the payload engine: the milestone
+
+Cases rebuilt: all 23 (W1 to W23). No premium, outcome, finding id or finding amount change in any expected result. Old and new final premium are equal in every case, for example W1 65,023.42, W15 28,787.73, W18 3,777.00 and W20 4,856.04. Only the payloads change (new fields, and entries that now add up to the printed pay), the labels of the payroll registers and the monthly reports, and the citations of W18's two findings.
+
+**What was built.** An engine that reads a payload and the reference pack and produces an audit result (`tools/engine/`, `tools/run_engine.py`), a comparison with the answer key (`tools/compare_to_key.py`, part of `tools/run_checks.py`), a batch run with the answer sheets (`tools/engine_batch.py --hitl --table`), a guard that stops the engine from reading anything else in a case, and an Engine result tab on the method page. Each case now has `engine/result.json` (and `engine/hitl_result.json` where it has an answer sheet). The rule modules take `m` from `tools/money.py`, so they no longer need reportlab.
+
+**Result of the comparison.** All 23 cases reproduce the key's final premium, outcome, finding ids and amounts, checks and review items from the payload. Nineteen have no difference. The other four have differences that are listed with a reason in `tools/engine/accepted/`:
+
+| Case | Key and engine final premium | Difference and reason |
+| --- | --- | --- |
+| W4 | 51,364.63 and 51,364.63 | Three reclassification findings differ in amount, because the key sizes them on pay that still holds the double time half that the audit removes in another finding (a key defect, proposed for the next package). The register prints overtime of two apprentices inside regular hours, which the key records as a gap that needs a request. The engine cannot see it from run totals |
+| W7 | 2,543.88 and 2,543.88 | The Q3 and Q4 sales tax returns were never sent. The key audits the full year from its own record, the engine holds the exposure at the estimate |
+| W13 | 15,708.62 and 15,715.44 | The acquired company's second quarter comes as a quarterly summary with no check dates. The engine splits it at the endorsement date by days, as decided. The key splits it by the check dates of its own record |
+| W18 | 3,777.00 and 3,777.00 | The key has the finding F3 for two field technicians in class 5191. No rule maps duties to a class, so the engine raises a review item, as decided. The outcome becomes an auditor review |
+
+**Rule set profile.** The principal business test (W2), the refund deadline (W3, W16) and the timing of classification corrections (W18) are chosen by a profile file in the case folder, and the result header records the profile.
+
+**Payload fields added or changed.**
+
+- `pay_components[].hours`, `hours`-labelled register cells, `billing.interim_adjustments[].reported_payroll[]`, `officers[].election_expires`, `policy.stop_gap_estimates[]`, `payees_1099[].payments[]`, endorsement `class_from` and `class_to`, `duties.activity` for W2's technician, and `exception_support` and `division_support` for W18's technicians.
+- A pay entry split among classes now adds up to the pay the record prints: the last class takes the rounding remainder.
+- A quarterly summary entry now covers the quarter it is printed for, not the span of check dates the case's own record holds.
+
+**Findings about the key.** W4's reclassification amounts include double time pay that another finding removes (see the table). The key's F2-941 note says that line 5c exceeds the register in every quarter, which is wrong for W17's first quarter 2026. Neither is changed here.
+
+**Not done.** W10's classification wording test runs in the key only. The engine does not run the dual wage check. Four rules the engine needs as records (division of payroll, the standard exception for clerical staff with field duties, a failed exception with no governing class, and duties to class) exist only as engine functions and have no rule records yet.
+
+**Tests.** 890 pass (135 new, in `tests/engine/`): the guard, the comparison with the key for every case, the answer sheets through the engine, and the engine routes for contractors, classification and general liability.

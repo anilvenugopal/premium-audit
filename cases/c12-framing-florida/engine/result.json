@@ -1,0 +1,3342 @@
+{
+ "header": {
+  "audit_id": "AUD-2026-000231",
+  "engagement_id": "ENG-2026-000109",
+  "policy_number": "WC-FL-4471209",
+  "line": "WC",
+  "format_version": "0.3",
+  "run": {
+   "run_id": "engine",
+   "completed_at": "2026-02-27T00:00:00Z",
+   "payload_fingerprint": "sha256:2a2dbdf3d7c2cd842686ae102dd62523ccbfb40617d28aa2fe38ab39f60e1d4b",
+   "ruleset_fingerprint": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc",
+   "engine_version": "payload-engine-0.1",
+   "model_calls": 0
+  },
+  "profile": {
+   "name": "standard",
+   "correction_timing": false,
+   "refund_deadline": false,
+   "principal_business": false,
+   "classification_wording": false
+  }
+ },
+ "outcome": {
+  "code": "complete_additional_premium",
+  "reason_code": "complete_additional_premium",
+  "review_items": []
+ },
+ "flags": [],
+ "checks": [
+  {
+   "check_id": "setup",
+   "order": 1,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "policy.period",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.states_3a",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "scope",
+   "order": 2,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "records.entities_in_records",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.named_insureds",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "completeness",
+   "order": 3,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "records.received",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "reconciliation",
+   "order": 4,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "sources.payroll",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "workers",
+   "order": 5,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "officers",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "workers[*].worker_type",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "exposure_measures",
+   "order": 6,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "workers[*].overtime",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "workers[*].pay_components",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "location",
+   "order": 7,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "workers[*].pay_components.state",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "classification",
+   "order": 8,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "workers[*].class_assignments",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "premium",
+   "order": 9,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "policy.rating_factors",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.estimated_exposure",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "outcome",
+   "order": 10,
+   "result": "passed",
+   "fields_read": []
+  }
+ ],
+ "findings": [
+  {
+   "instance_id": "F1-FL-5437",
+   "finding_id": "F1",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "FL",
+   "class_code": "5437",
+   "exposure_change": 6643.98,
+   "premium_change": 330.76,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "policy.estimated_exposure[0].class_code",
+     "raw": "5645",
+     "value": "5645",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    },
+    {
+     "field": "policy.estimated_exposure[1].class_code",
+     "raw": "8810",
+     "value": "8810",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "policy period cut by pay date",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F1-FL-5645",
+   "finding_id": "F1",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "FL",
+   "class_code": "5645",
+   "exposure_change": 3623.74,
+   "premium_change": 308.96,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "policy.estimated_exposure[0].amount",
+     "raw": "420000",
+     "value": 420000.0,
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "policy period cut by pay date",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F8-OT",
+   "finding_id": "F8",
+   "status": "confirmed",
+   "direction": "down",
+   "exposure_change": -11532.0,
+   "premium_change": -907.37,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Payroll rule, overtime premium",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "workers[100].overtime[0].premium_portion",
+     "raw": null,
+     "value": 364.0,
+     "source": {
+      "source_class": "derived",
+      "formula": "One third of the overtime pay printed for the worker",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "78.00",
+        "sheet": "Payroll Register",
+        "cell": "H6"
+       },
+       {
+        "document_id": "D010",
+        "raw": "156.00",
+        "sheet": "Payroll Register",
+        "cell": "H18"
+       },
+       {
+        "document_id": "D010",
+        "raw": "78.00",
+        "sheet": "Payroll Register",
+        "cell": "H30"
+       },
+       {
+        "document_id": "D010",
+        "raw": "234.00",
+        "sheet": "Payroll Register",
+        "cell": "H54"
+       },
+       {
+        "document_id": "D010",
+        "raw": "234.00",
+        "sheet": "Payroll Register",
+        "cell": "H66"
+       },
+       {
+        "document_id": "D010",
+        "raw": "312.00",
+        "sheet": "Payroll Register",
+        "cell": "H78"
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[100].overtime[0].shown_separately",
+     "raw": null,
+     "value": true,
+     "source": {
+      "source_class": "derived",
+      "formula": "The record prints overtime pay in its own column for each worker",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "Overtime",
+        "sheet": "Payroll Register",
+        "cell": "H5"
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[101].overtime[0].premium_portion",
+     "raw": null,
+     "value": 504.0,
+     "source": {
+      "source_class": "derived",
+      "formula": "One third of the overtime pay printed for the worker",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "288.00",
+        "sheet": "Payroll Register",
+        "cell": "H7"
+       },
+       {
+        "document_id": "D010",
+        "raw": "216.00",
+        "sheet": "Payroll Register",
+        "cell": "H31"
+       },
+       {
+        "document_id": "D010",
+        "raw": "144.00",
+        "sheet": "Payroll Register",
+        "cell": "H43"
+       },
+       {
+        "document_id": "D010",
+        "raw": "288.00",
+        "sheet": "Payroll Register",
+        "cell": "H55"
+       },
+       {
+        "document_id": "D010",
+        "raw": "288.00",
+        "sheet": "Payroll Register",
+        "cell": "H67"
+       },
+       {
+        "document_id": "D010",
+        "raw": "288.00",
+        "sheet": "Payroll Register",
+        "cell": "H79"
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[101].overtime[0].shown_separately",
+     "raw": null,
+     "value": true,
+     "source": {
+      "source_class": "derived",
+      "formula": "The record prints overtime pay in its own column for each worker",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "Overtime",
+        "sheet": "Payroll Register",
+        "cell": "H5"
+       }
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "overtime shown separately by employee",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F7-302",
+   "finding_id": "F7",
+   "status": "confirmed",
+   "direction": "up",
+   "state": "FL",
+   "class_code": "5645",
+   "exposure_change": 44307.72,
+   "premium_change": 3510.63,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Officer exemption and executive officer payroll",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "officers[302].title",
+     "raw": "Vice President",
+     "value": "Vice President",
+     "source": {
+      "source_class": "document",
+      "document_id": "D016",
+      "page": 1,
+      "box": [
+       220,
+       251,
+       277.9,
+       262
+      ]
+     }
+    },
+    {
+     "field": "officers[302].election",
+     "raw": "excluded",
+     "value": "excluded",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    },
+    {
+     "field": "officers[302].entity_type",
+     "raw": "corporation",
+     "value": "corporation",
+     "source": {
+      "source_class": "policy_system",
+      "system_file": "systems/policy.json",
+      "record_id": "PP-1"
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "exemption certificate in force",
+     "result": "failed",
+     "note": "Certificate expired 07/14/2025"
+    },
+    {
+     "check": "officer working after expiry",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F3-105",
+   "finding_id": "F3",
+   "status": "confirmed",
+   "direction": "down",
+   "state": "FL",
+   "class_code": "5437",
+   "exposure_change": 2711.52,
+   "premium_change": -89.23,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Interchange of labor: pay split by the hours in each class",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "workers[105].class_assignments[0]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class the insured reports for department FRAMING",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "FRAMING",
+        "sheet": "Payroll Register",
+        "cell": "D11"
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[1]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "35.40",
+        "page": 1,
+        "box": [
+         493.8,
+         93.0,
+         512.0,
+         103.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[2]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "554.60",
+        "page": 1,
+        "box": [
+         354.7,
+         93.0,
+         377.0,
+         103.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[3]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "29.52",
+        "page": 1,
+        "box": [
+         493.8,
+         106.0,
+         512.0,
+         116.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[4]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "462.48",
+        "page": 1,
+        "box": [
+         354.7,
+         106.0,
+         377.0,
+         116.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[5]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "34.68",
+        "page": 1,
+        "box": [
+         493.8,
+         119.0,
+         512.0,
+         129.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[6]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "543.32",
+        "page": 1,
+        "box": [
+         354.7,
+         119.0,
+         377.0,
+         129.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[7]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "29.52",
+        "page": 1,
+        "box": [
+         493.8,
+         132.0,
+         512.0,
+         142.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].class_assignments[8]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "462.48",
+        "page": 1,
+        "box": [
+         354.7,
+         132.0,
+         377.0,
+         142.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[105].division_support.records_by_class",
+     "raw": null,
+     "value": true,
+     "source": {
+      "source_class": "derived",
+      "formula": "The task time report gives the worker's hours by class code for each quarter",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "554.60",
+        "page": 1,
+        "box": [
+         354.7,
+         93.0,
+         377.0,
+         103.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "35.40",
+        "page": 1,
+        "box": [
+         493.8,
+         93.0,
+         512.0,
+         103.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "462.48",
+        "page": 1,
+        "box": [
+         354.7,
+         106.0,
+         377.0,
+         116.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "29.52",
+        "page": 1,
+        "box": [
+         493.8,
+         106.0,
+         512.0,
+         116.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "543.32",
+        "page": 1,
+        "box": [
+         354.7,
+         119.0,
+         377.0,
+         129.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "34.68",
+        "page": 1,
+        "box": [
+         493.8,
+         119.0,
+         512.0,
+         129.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "462.48",
+        "page": 1,
+        "box": [
+         354.7,
+         132.0,
+         377.0,
+         142.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "29.52",
+        "page": 1,
+        "box": [
+         493.8,
+         132.0,
+         512.0,
+         142.0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F3-106",
+   "finding_id": "F3",
+   "status": "confirmed",
+   "direction": "down",
+   "state": "FL",
+   "class_code": "5437",
+   "exposure_change": 1330.86,
+   "premium_change": -43.79,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Interchange of labor: pay split by the hours in each class",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "workers[106].class_assignments[0]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class the insured reports for department FRAMING",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "FRAMING",
+        "sheet": "Payroll Register",
+        "cell": "D12"
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[1]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "18.18",
+        "page": 1,
+        "box": [
+         493.8,
+         145.0,
+         512.0,
+         155.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[2]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "587.82",
+        "page": 1,
+        "box": [
+         354.7,
+         145.0,
+         377.0,
+         155.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[3]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "15.48",
+        "page": 1,
+        "box": [
+         493.8,
+         158.0,
+         512.0,
+         168.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[4]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "500.52",
+        "page": 1,
+        "box": [
+         354.7,
+         158.0,
+         377.0,
+         168.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[5]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "17.04",
+        "page": 1,
+        "box": [
+         493.8,
+         171.0,
+         512.0,
+         181.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[6]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "550.96",
+        "page": 1,
+        "box": [
+         354.7,
+         171.0,
+         377.0,
+         181.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[7]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "14.22",
+        "page": 1,
+        "box": [
+         493.8,
+         184.0,
+         512.0,
+         194.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].class_assignments[8]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "459.78",
+        "page": 1,
+        "box": [
+         354.7,
+         184.0,
+         377.0,
+         194.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[106].division_support.records_by_class",
+     "raw": null,
+     "value": true,
+     "source": {
+      "source_class": "derived",
+      "formula": "The task time report gives the worker's hours by class code for each quarter",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "587.82",
+        "page": 1,
+        "box": [
+         354.7,
+         145.0,
+         377.0,
+         155.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "18.18",
+        "page": 1,
+        "box": [
+         493.8,
+         145.0,
+         512.0,
+         155.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "500.52",
+        "page": 1,
+        "box": [
+         354.7,
+         158.0,
+         377.0,
+         168.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "15.48",
+        "page": 1,
+        "box": [
+         493.8,
+         158.0,
+         512.0,
+         168.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "550.96",
+        "page": 1,
+        "box": [
+         354.7,
+         171.0,
+         377.0,
+         181.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "17.04",
+        "page": 1,
+        "box": [
+         493.8,
+         171.0,
+         512.0,
+         181.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "459.78",
+        "page": 1,
+        "box": [
+         354.7,
+         184.0,
+         377.0,
+         194.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "14.22",
+        "page": 1,
+        "box": [
+         493.8,
+         184.0,
+         512.0,
+         194.0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [],
+   "missing_signals": []
+  },
+  {
+   "instance_id": "F3-107",
+   "finding_id": "F3",
+   "status": "confirmed",
+   "direction": "down",
+   "state": "FL",
+   "class_code": "5437",
+   "exposure_change": 2601.6,
+   "premium_change": -85.61,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Interchange of labor: pay split by the hours in each class",
+    "state": "FL",
+    "edition_effective_date": "2025-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "workers[107].class_assignments[0]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class the insured reports for department FRAMING",
+      "parts": [
+       {
+        "document_id": "D010",
+        "raw": "FRAMING",
+        "sheet": "Payroll Register",
+        "cell": "D13"
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[1]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "36.36",
+        "page": 1,
+        "box": [
+         493.8,
+         197.0,
+         512.0,
+         207.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[2]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "569.64",
+        "page": 1,
+        "box": [
+         354.7,
+         197.0,
+         377.0,
+         207.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[3]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "30.96",
+        "page": 1,
+        "box": [
+         493.8,
+         210.0,
+         512.0,
+         220.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[4]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "485.04",
+        "page": 1,
+        "box": [
+         354.7,
+         210.0,
+         377.0,
+         220.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[5]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "33.12",
+        "page": 1,
+        "box": [
+         493.8,
+         223.0,
+         512.0,
+         233.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[6]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "518.88",
+        "page": 1,
+        "box": [
+         354.7,
+         223.0,
+         377.0,
+         233.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[7]",
+     "raw": null,
+     "value": "5437",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "29.64",
+        "page": 1,
+        "box": [
+         493.8,
+         236.0,
+         512.0,
+         246.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].class_assignments[8]",
+     "raw": null,
+     "value": "5645",
+     "source": {
+      "source_class": "derived",
+      "formula": "The class code named in the heading of the task time report, with the hours it prints for the worker",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "464.36",
+        "page": 1,
+        "box": [
+         354.7,
+         236.0,
+         377.0,
+         246.0
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "field": "workers[107].division_support.records_by_class",
+     "raw": null,
+     "value": true,
+     "source": {
+      "source_class": "derived",
+      "formula": "The task time report gives the worker's hours by class code for each quarter",
+      "parts": [
+       {
+        "document_id": "D018",
+        "raw": "569.64",
+        "page": 1,
+        "box": [
+         354.7,
+         197.0,
+         377.0,
+         207.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "36.36",
+        "page": 1,
+        "box": [
+         493.8,
+         197.0,
+         512.0,
+         207.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "485.04",
+        "page": 1,
+        "box": [
+         354.7,
+         210.0,
+         377.0,
+         220.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "30.96",
+        "page": 1,
+        "box": [
+         493.8,
+         210.0,
+         512.0,
+         220.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "518.88",
+        "page": 1,
+        "box": [
+         354.7,
+         223.0,
+         377.0,
+         233.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "33.12",
+        "page": 1,
+        "box": [
+         493.8,
+         223.0,
+         512.0,
+         233.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "464.36",
+        "page": 1,
+        "box": [
+         354.7,
+         236.0,
+         377.0,
+         246.0
+        ]
+       },
+       {
+        "document_id": "D018",
+        "raw": "29.64",
+        "page": 1,
+        "box": [
+         493.8,
+         236.0,
+         512.0,
+         246.0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [],
+   "missing_signals": []
+  }
+ ],
+ "exposure_by_state_class": [
+  {
+   "state": "FL",
+   "class_code": "5437",
+   "basis": "payroll",
+   "estimated": 0.0,
+   "audited": 6643.98,
+   "difference": 6643.98,
+   "computed_from": [
+    "workers of named insureds in FL class 5437, check dates 2025-01-01 to 2025-12-31"
+   ]
+  },
+  {
+   "state": "FL",
+   "class_code": "5645",
+   "basis": "payroll",
+   "estimated": 420000.0,
+   "audited": 423623.74,
+   "difference": 3623.74,
+   "computed_from": [
+    "workers of named insureds in FL class 5645, check dates 2025-01-01 to 2025-12-31"
+   ]
+  },
+  {
+   "state": "FL",
+   "class_code": "8810",
+   "basis": "payroll",
+   "estimated": 52000.0,
+   "audited": 52000.0,
+   "difference": 0.0,
+   "computed_from": [
+    "workers of named insureds in FL class 8810, check dates 2025-01-01 to 2025-12-31"
+   ]
+  }
+ ],
+ "premium": {
+  "currency": "USD",
+  "steps": [
+   {
+    "order": 1,
+    "step": "manual_premium",
+    "state": "FL",
+    "input": 482267.72,
+    "output": 37270.78,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Manual premium",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   },
+   {
+    "order": 2,
+    "step": "experience_mod",
+    "state": "FL",
+    "input": 37270.78,
+    "factor": 0.98,
+    "output": 36525.36,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Experience modification",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   },
+   {
+    "order": 3,
+    "step": "waiver_of_subrogation",
+    "state": "FL",
+    "input": 37270.78,
+    "factor": 2.0,
+    "output": 37270.78,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "A blanket waiver",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   },
+   {
+    "order": 4,
+    "step": "standard_premium",
+    "state": "FL",
+    "output": 37270.78
+   },
+   {
+    "order": 5,
+    "step": "premium_discount",
+    "state": "FL",
+    "input": 37270.78,
+    "output": 34789.14,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Premium discount, Type A",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   },
+   {
+    "order": 6,
+    "step": "expense_constant",
+    "state": "FL",
+    "input": 34789.14,
+    "output": 34949.14,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Expense constant",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   },
+   {
+    "order": 7,
+    "step": "terrorism",
+    "state": "FL",
+    "input": 34949.14,
+    "output": 35021.48,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Terrorism and catastrophe charges",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   },
+   {
+    "order": 8,
+    "step": "minimum_premium",
+    "state": "FL",
+    "input": 35021.48,
+    "output": 35021.48,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Minimum premium",
+     "state": "FL",
+     "edition_effective_date": "2025-01-01"
+    }
+   }
+  ],
+  "standard_premium": 37270.78,
+  "final_premium": 35021.48,
+  "deposit": 34426.56,
+  "interim_billed": 0.0,
+  "adjustment": 594.92,
+  "reconciliation": {
+   "estimated_premium": 34426.56,
+   "steps": [
+    {
+     "order": 1,
+     "kind": "finding",
+     "ref": "F8-OT",
+     "description": "Payroll rule, overtime premium",
+     "amount": -907.37,
+     "running_total": 33519.19
+    },
+    {
+     "order": 2,
+     "kind": "finding",
+     "ref": "F7-302",
+     "description": "Officer exemption and executive officer payroll",
+     "amount": 3510.64,
+     "running_total": 37029.83
+    },
+    {
+     "order": 3,
+     "kind": "finding",
+     "ref": "F3-105",
+     "description": "Interchange of labor: pay split by the hours in each class",
+     "amount": -89.23,
+     "running_total": 36940.6
+    },
+    {
+     "order": 4,
+     "kind": "finding",
+     "ref": "F3-106",
+     "description": "Interchange of labor: pay split by the hours in each class",
+     "amount": -43.79,
+     "running_total": 36896.81
+    },
+    {
+     "order": 5,
+     "kind": "finding",
+     "ref": "F3-107",
+     "description": "Interchange of labor: pay split by the hours in each class",
+     "amount": -85.61,
+     "running_total": 36811.2
+    },
+    {
+     "order": 6,
+     "kind": "finding",
+     "ref": "F1",
+     "description": "Payroll differences from the estimate not explained by other findings",
+     "amount": -1789.72,
+     "running_total": 35021.48
+    }
+   ],
+   "final_premium": 35021.48,
+   "residual": 0.0
+  }
+ },
+ "derived": {
+  "claims_match": [],
+  "rule_editions": [
+   {
+    "state": "FL",
+    "bureau": "NCCI",
+    "edition_effective_date": "2025-01-01"
+   }
+  ],
+  "period_coverage": [],
+  "reconciliation": [],
+  "payroll_by_state": [
+   {
+    "state": "FL",
+    "amount": 482267.72,
+    "computed_from": [
+     "exposure_by_state_class"
+    ]
+   }
+  ],
+  "governing_class": [
+   {
+    "state": "FL",
+    "class_code": "5645"
+   }
+  ]
+ },
+ "data_quality": [],
+ "records_requests": [],
+ "what_would_change": [],
+ "ledger": {
+  "by_check": [
+   {
+    "check_id": "setup",
+    "fields": [
+     {
+      "field": "policy.period",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.states_3a",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "scope",
+    "fields": [
+     {
+      "field": "records.entities_in_records",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.named_insureds",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "completeness",
+    "fields": [
+     {
+      "field": "records.received",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "reconciliation",
+    "fields": [
+     {
+      "field": "sources.payroll",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "workers",
+    "fields": [
+     {
+      "field": "officers",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[*].worker_type",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "exposure_measures",
+    "fields": [
+     {
+      "field": "workers[*].overtime",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[*].pay_components",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "location",
+    "fields": [
+     {
+      "field": "workers[*].pay_components.state",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "classification",
+    "fields": [
+     {
+      "field": "workers[*].class_assignments",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "premium",
+    "fields": [
+     {
+      "field": "policy.rating_factors",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.estimated_exposure",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "outcome",
+    "fields": []
+   }
+  ],
+  "by_finding": [
+   {
+    "instance_id": "F1-FL-5437",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure[0].class_code",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.estimated_exposure[1].class_code",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F1-FL-5645",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure[0].amount",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F8-OT",
+    "fields": [
+     {
+      "field": "workers[100].overtime[0].premium_portion",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[100].overtime[0].shown_separately",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[101].overtime[0].premium_portion",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[101].overtime[0].shown_separately",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F7-302",
+    "fields": [
+     {
+      "field": "officers[302].title",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "officers[302].election",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "officers[302].entity_type",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F3-105",
+    "fields": [
+     {
+      "field": "workers[105].class_assignments[0]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[1]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[2]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[3]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[4]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[5]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[6]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[7]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].class_assignments[8]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[105].division_support.records_by_class",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F3-106",
+    "fields": [
+     {
+      "field": "workers[106].class_assignments[0]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[1]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[2]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[3]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[4]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[5]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[6]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[7]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].class_assignments[8]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[106].division_support.records_by_class",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "instance_id": "F3-107",
+    "fields": [
+     {
+      "field": "workers[107].class_assignments[0]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[1]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[2]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[3]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[4]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[5]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[6]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[7]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].class_assignments[8]",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "workers[107].division_support.records_by_class",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   }
+  ]
+ },
+ "model_contributions": [],
+ "review": {
+  "required": false,
+  "reviewer": null,
+  "decision": "not_required",
+  "decided_at": null,
+  "reason": null
+ },
+ "next_term_estimate": [
+  {
+   "state": "FL",
+   "class_code": "5437",
+   "basis": "payroll",
+   "amount": 6643.98
+  },
+  {
+   "state": "FL",
+   "class_code": "5645",
+   "basis": "payroll",
+   "amount": 423623.74
+  },
+  {
+   "state": "FL",
+   "class_code": "8810",
+   "basis": "payroll",
+   "amount": 52000.0
+  }
+ ],
+ "trace": [
+  {
+   "rule_id": "DATE-CHECK",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 131,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    },
+    {
+     "path": "subcontractors[*].payments[*].amount",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 14,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": [
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D019",
+      "D020"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "used": 183,
+    "out_of_period": 0,
+    "split": 0,
+    "unknown_period": 0,
+    "conflicts": 0
+   },
+   "explanation": "Date check: 183 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+  },
+  {
+   "rule_id": "CHK-SETUP",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.period.effective_date",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    },
+    {
+     "path": "policy.states_3a[*]",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "setup"
+   },
+   "explanation": "Setup check read its fields and raised setup"
+  },
+  {
+   "rule_id": "CHK-SCOPE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.entities_in_records[*].fein",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-03-31",
+     "documents": [
+      "D002"
+     ]
+    },
+    {
+     "path": "policy.named_insureds[*].fein",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "scope"
+   },
+   "explanation": "Scope check read its fields and raised scope"
+  },
+  {
+   "rule_id": "CHK-COMPLETENESS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.received[*].record_type",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "completeness"
+   },
+   "explanation": "Completeness check read its fields and raised completeness"
+  },
+  {
+   "rule_id": "CHK-RECONCILIATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 14,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": [
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D019",
+      "D020"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "reconciliation"
+   },
+   "explanation": "Reconciliation check read its fields and raised reconciliation"
+  },
+  {
+   "rule_id": "CHK-WORKERS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].worker_type",
+     "values": 11,
+     "from": "2025-01-03",
+     "to": "2025-01-03",
+     "documents": [
+      "D010"
+     ]
+    },
+    {
+     "path": "officers[*].title",
+     "values": 2,
+     "from": "2025-03-11",
+     "to": "2025-03-11",
+     "documents": [
+      "D016"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "workers"
+   },
+   "explanation": "Workers check read its fields and raised workers"
+  },
+  {
+   "rule_id": "CHK-EXPOSURE-MEASURES",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 131,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    },
+    {
+     "path": "workers[*].overtime[*].overtime_total",
+     "values": 38,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "exposure_measures"
+   },
+   "explanation": "Exposure measures check read its fields and raised exposure_measures"
+  },
+  {
+   "rule_id": "CHK-LOCATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "jobsites[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "location"
+   },
+   "explanation": "Location check read its fields and raised location"
+  },
+  {
+   "rule_id": "CHK-CLASSIFICATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].class_assignments[*].class_code",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "classification"
+   },
+   "explanation": "Classification check read its fields and raised classification"
+  },
+  {
+   "rule_id": "CHK-PREMIUM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    },
+    {
+     "path": "policy.estimated_exposure[*].amount",
+     "values": 2,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "premium"
+   },
+   "explanation": "Premium check read its fields and raised premium"
+  },
+  {
+   "rule_id": "CHK-OUTCOME",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "outcome"
+   },
+   "explanation": "Outcome check read its fields and raised outcome"
+  },
+  {
+   "rule_id": "INTERCHANGE-OF-LABOR",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].division_support.records_by_class",
+     "values": 3,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": [
+      "D018"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "classification_rules",
+     "key": {
+      "state": "ALL",
+      "rule_id": "interchange_of_labor_scope",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "adjustments": 6,
+    "moved": "136803.00"
+   },
+   "explanation": "Interchange of labor: 136803.00 of pay divided between classes"
+  },
+  {
+   "rule_id": "F1",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 131,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "finding_rounding_floor",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 2,
+    "floor": "1.00"
+   },
+   "explanation": "F1: 1.00 floor applied to exposure by state and class"
+  },
+  {
+   "rule_id": "F8-TIPS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 131,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F8: tips of 0 counted as payroll at the 0 federal minimum wage"
+  },
+  {
+   "rule_id": "F8-OT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].overtime[*].premium_portion",
+     "values": 38,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "overtime_premium_divisor",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 1,
+    "excluded": "11532.0",
+    "divisor": "3"
+   },
+   "explanation": "F8: overtime premium of 11532.0 excluded, one in 3 of overtime pay"
+  },
+  {
+   "rule_id": "F8-COMPONENT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].component",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "components": 0
+   },
+   "explanation": "F8: 0 pay components changed payroll"
+  },
+  {
+   "rule_id": "F7-LIMIT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "officers[*].title",
+     "values": 2,
+     "from": "2025-03-11",
+     "to": "2025-03-11",
+     "documents": [
+      "D016"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F7: officer payroll limited to the state minimum and maximum"
+  },
+  {
+   "rule_id": "F9",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "leased_labor[*].invoices[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F9: staffing invoices held until coverage is shown"
+  },
+  {
+   "rule_id": "F10-FED",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].federal_indicators[*]",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F10: federal exposure held for review"
+  },
+  {
+   "rule_id": "F7-EXCL",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "officers[*].election",
+     "values": 2,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 1
+   },
+   "explanation": "F7: officer payroll after the exemption ended is counted"
+  },
+  {
+   "rule_id": "F6",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "payees_1099[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F6: contractor payments counted as payroll"
+  },
+  {
+   "rule_id": "F10-STATE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F10: payroll in 0 held for review"
+  },
+  {
+   "rule_id": "F11",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.entities_in_records[*].fein",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-03-31",
+     "documents": [
+      "D002"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F11: payroll of an entity not covered is held for review"
+  },
+  {
+   "rule_id": "F3",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].class_assignments[*].class_code",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 3
+   },
+   "explanation": "F3: payroll reclassified"
+  },
+  {
+   "rule_id": "F5",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "subcontractors[*].payments[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F5: uninsured subcontractor payments charged"
+  },
+  {
+   "rule_id": "F2-REG",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 14,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": [
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D019",
+      "D020"
+     ]
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2: 0 on the Forms 941 and not on the register"
+  },
+  {
+   "rule_id": "F2-CASH",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "casual_labor[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2: 0 cash payments of 0 not matched to payroll"
+  },
+  {
+   "rule_id": "F2-REFERRAL",
+   "version": "1.0",
+   "inputs": [],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2 referral raised"
+  },
+  {
+   "rule_id": "F-DECLARED",
+   "version": "1.0",
+   "inputs": [],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "Declared findings passed through"
+  },
+  {
+   "rule_id": "F2-MONTH",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "billing.interim_adjustments[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F2: monthly reports checked against a floor of 0 and 0 percent"
+  },
+  {
+   "rule_id": "PS-MANUAL",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 131,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "item": "rate_rounding_places",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "FL",
+      "class_code": "5437",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "FL",
+      "class_code": "5645",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "FL",
+      "class_code": "8810",
+      "effective_from": "2025-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "manual": "37270.78",
+    "payroll": "482267.72"
+   },
+   "explanation": "Manual premium of 37270.78 on 482267.72 of payroll"
+  },
+  {
+   "rule_id": "PS-EXPERIENCE-MOD",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "factor": "0.98"
+   },
+   "explanation": "Experience modification 0.98 applied"
+  },
+  {
+   "rule_id": "WAIVER-OF-SUBROGATION-CHARGE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.endorsements[*].change_type",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "waiver_of_subrogation",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "type": "blanket",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "charges": 1,
+    "charge": "745.42"
+   },
+   "explanation": "Waivers of subrogation: 745.42"
+  },
+  {
+   "rule_id": "PS-STANDARD",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "standard": "37270.78"
+   },
+   "explanation": "Standard premium 37270.78"
+  },
+  {
+   "rule_id": "PS-DISCOUNT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].premium_discount_ref",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "table_type": "type_a",
+      "band_from": "0",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "table_type": "type_a",
+      "band_from": "10000",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "table_type": "type_a",
+      "band_from": "1750000",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "premium_discount",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "table_type": "type_a",
+      "band_from": "200000",
+      "effective_from": "2025-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "discount": "2481.64"
+   },
+   "explanation": "Premium discount of 2481.64"
+  },
+  {
+   "rule_id": "PS-EXPENSE-CONSTANT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].expense_constant",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "item": "expense_constant",
+      "effective_from": "2025-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "constant": "160"
+   },
+   "explanation": "Expense constant of 160 added"
+  },
+  {
+   "rule_id": "PS-TERRORISM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "jurisdictions",
+     "key": {
+      "state": "FL"
+     }
+    },
+    {
+     "table": "state_misc_values",
+     "key": {
+      "state": "FL",
+      "item": "catastrophe_advisory_loss_cost",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "state_misc_values",
+     "key": {
+      "state": "FL",
+      "item": "terrorism_advisory_loss_cost",
+      "effective_from": "2025-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "charges": "72.34"
+   },
+   "explanation": "Terrorism and catastrophe charges of 72.34"
+  },
+  {
+   "rule_id": "PS-MINIMUM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 131,
+     "from": "2025-01-03",
+     "to": "2025-12-19",
+     "documents": [
+      "D010"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "item": "minimum_premium_maximum",
+      "effective_from": "2025-01-01"
+     }
+    },
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Peachstate Mutual Insurance Company",
+      "state": "FL",
+      "item": "minimum_premium_multiplier",
+      "effective_from": "2025-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "minimum": "1500.00",
+    "final": "35021.48"
+   },
+   "explanation": "Minimum premium test gave final premium 35021.48"
+  },
+  {
+   "rule_id": "PS-RECONCILIATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.estimated_exposure[*].amount",
+     "values": 2,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 6,
+    "residual": 0.0
+   },
+   "explanation": "Reconciliation in 6 steps, residual 0.0"
+  },
+  {
+   "rule_id": "OUT-DATE-HOLDS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "timelines[*].conflicts[*].reason",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "held": 0
+   },
+   "explanation": "Findings held for a date conflict: 0"
+  },
+  {
+   "rule_id": "OUT-DECISION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "default_tolerance",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "code": "complete_additional_premium",
+    "row": "3",
+    "due": "594.92",
+    "tolerance": "500.00"
+   },
+   "explanation": "Outcome complete_additional_premium, by decision table row 3, with 594.92 due against a tolerance of 500.00"
+  },
+  {
+   "rule_id": "OUT-INCOMPLETE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "requests": 0
+   },
+   "explanation": "Records requested: 0"
+  },
+  {
+   "rule_id": "STATISTICAL-REPORT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.period",
+     "values": 2,
+     "from": "2025-01-01",
+     "to": "2025-12-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "first",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "fixed_rate_first",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "no_exposure",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "statistical_reporting",
+     "key": {
+      "state": "ALL",
+      "report": "subsequent",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "level": "first",
+    "records": 3
+   },
+   "explanation": "Statistical report first: 3 records"
+  },
+  {
+   "rule_id": "OUT-NONCOMPLIANT",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.attempts[*].attempt_date",
+     "values": 1,
+     "from": "2026-01-09",
+     "to": "2026-01-09",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "Outcome non-compliant"
+  },
+  {
+   "rule_id": "OUT-CHECK-RESULTS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.received[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "raised": 4
+   },
+   "explanation": "Check results set, 4 checks raised findings"
+  }
+ ],
+ "ruleset": {
+  "id": "RS-R2-0026",
+  "content_hash": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc"
+ },
+ "date_check": {
+  "audit_period": {
+   "from": "2025-01-01",
+   "to": "2025-12-31"
+  },
+  "counts": {
+   "used": 183,
+   "out_of_period": 0,
+   "split": 0,
+   "unknown_period": 0,
+   "conflicts": 0
+  },
+  "out_of_period": [],
+  "split": [],
+  "unknown_period": [],
+  "conflicts": []
+ },
+ "statistical_report": {
+  "report_level": "first",
+  "valuation_date": "2026-07-01",
+  "due_date": "2026-09-01",
+  "exposure_records": [
+   {
+    "state": "FL",
+    "class_code": "5437",
+    "exposure": 6643.98,
+    "rate": 5.08,
+    "premium": 337.51
+   },
+   {
+    "state": "FL",
+    "class_code": "5645",
+    "exposure": 423623.74,
+    "rate": 8.7,
+    "premium": 36855.27
+   },
+   {
+    "state": "FL",
+    "class_code": "8810",
+    "exposure": 52000.0,
+    "rate": 0.15,
+    "premium": 78.0
+   }
+  ],
+  "no_exposure": false
+ }
+}

@@ -7,9 +7,22 @@ the new business application W24, and the party networks drawn from the party ma
 """
 import glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE = os.path.join(ROOT, 'site'); DIST = os.path.join(ROOT, 'dist')
-sys.path.insert(0, os.path.join(ROOT, 'tools')); import matching_response as MR
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import matching_response as MR; import compare_to_key as CK
 
 FLAG = {k: v[0] for k, v in MR.FLAG.items()}
+
+
+def engine_summary(folder):
+    """The engine result of a case beside the answer key: what the payload route gave, and each difference with the reason when it is accepted."""
+    ep = os.path.join(folder, 'engine', 'result.json')
+    if not os.path.exists(ep): return None
+    key = json.load(open(os.path.join(folder, 'expected', 'result.json'))); eng = json.load(open(ep)); diffs = CK.compare(folder) or []
+    one = lambda r: {'premium': r['premium']['final_premium'], 'standard': r['premium']['standard_premium'], 'outcome': r['outcome']['code'], 'review_items': [i['item_id'] for i in r['outcome']['review_items']],
+                     'findings': [{'id': f['instance_id'], 'status': f['status'], 'exposure': f.get('exposure_change'), 'premium': f.get('premium_change')} for f in r['findings']]}
+    hp = os.path.join(folder, 'engine', 'hitl_result.json'); out = {'key': one(key), 'engine': one(eng), 'profile': eng['header'].get('profile'), 'differences': [{'path': d['path'], 'key': d['key'], 'engine': d['engine'], 'reason': d['accepted']} for d in diffs if d['path'] != '/steps']}
+    if os.path.exists(hp):
+        h = json.load(open(hp)); out['after_decisions'] = {'open_items': len(h['outcome']['review_items']), 'overrides': len(h.get('overrides', [])), 'review': h['review']['decision'], 'premium': h['premium']['final_premium'], 'outcome': h['outcome']['code']}
+    return out
 
 
 def case_entries():
@@ -24,7 +37,8 @@ def case_entries():
         for sub, lab, key in subs:
             p = json.load(open(os.path.join(folder, 'expected', sub, 'payload.json'))); r = json.load(open(os.path.join(folder, 'expected', sub, 'result.json')))
             ni = p['policy']['named_insureds'][0]; a = (ni['addresses'][0]['address']['value'] if ni.get('addresses') else {})
-            out.append({'key': case.lower() + key, 'label': case + lab, 'tests': (spec.get('guide') or {}).get('summary', ''), 'insured': ni['name']['value'], 'city': f"{a.get('city', '')}, {a.get('state', '')} {a.get('zip', '')}".strip(', '),
+            eng = engine_summary(folder) if sub == '' and key in ('', '-revised') else None
+            out.append({'key': case.lower() + key, 'label': case + lab, **({'engine': eng} if eng else {}), 'tests': (spec.get('guide') or {}).get('summary', ''), 'insured': ni['name']['value'], 'city': f"{a.get('city', '')}, {a.get('state', '')} {a.get('zip', '')}".strip(', '),
                         'payload': p, 'result': r, 'docs': docs, **party})
     for folder in sorted(glob.glob(os.path.join(ROOT, 'applications', '*'))):
         if not os.path.exists(os.path.join(folder, 'application.json')): continue

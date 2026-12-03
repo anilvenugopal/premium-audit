@@ -90,6 +90,12 @@ def build_payload(case, figs):
         ps = [x for x in parts if x]
         return unprinted(E(value, None, {'source_class': 'derived', 'formula': formula, 'parts': ps}, parts_conf(ps)))
 
+    def class_change_fields(x):
+        """The two classes an endorsement exchanges, each cited to the line of the endorsement that states the change."""
+        ev_ = x.get('class_evidence'); part_ = loc(ev_['doc'], ev_['field']) if ev_ else None
+        if not (x.get('class_from') and x.get('class_to') and part_): return {}
+        return {'class_from': derived(x['class_from'], 'The class the endorsement replaces', [part_]), 'class_to': derived(x['class_to'], 'The class the endorsement puts in its place', [part_])}
+
     def para_parts(key, text):
         """The printed lines of the paragraph that holds a quoted passage, as source parts."""
         if key not in by_key: return []
@@ -262,6 +268,25 @@ def build_payload(case, figs):
         groups = {}
         for r_ in xr: groups.setdefault(sum(1 for b_ in bounds if str(r_['pay_date']) >= b_), []).append(r_)
         return [groups[g_] for g_ in sorted(groups)]
+    def monthly_payroll(r_):
+        """The payroll by class a monthly report statement prints for a month, cited to its cells."""
+        k_ = next((k2 for k2, d2 in plan.items() if d2['type'] == 'monthly_reports_statement'), None)
+        if not k_: return []
+        out_ = []
+        for code_ in sorted(r_['payroll']):
+            part_ = loc(k_, f"report[{r_['month']}].payroll[{code_}]")
+            if part_: out_.append({'class_code': derived(code_, 'The class named in the heading of the column of the monthly report', [part_]), 'amount': cited(float(D(part_['raw'].replace(',', ''))), [part_])})
+        return out_
+    def exemption_expiry(p_):
+        """The date an officer's exemption certificate expires, from the certificate that names the officer, cited to its expiration line."""
+        for k2_, l_ in by_key.items():
+            holder_ = next((f_ for f_ in l_['fields'] if f_['field'] == 'exemption_holder' and p_['name'] in f_['raw']), None)
+            exp_ = next((f_ for f_ in l_['fields'] if f_['field'] == 'exemption_expiration'), None) if holder_ else None
+            mo_ = re.search(r'(\d{2})/(\d{2})/(\d{4})', exp_['raw']) if exp_ else None
+            if mo_: return cited(f'{mo_[3]}-{mo_[1]}-{mo_[2]}', [loc(k2_, 'exemption_expiration')])
+        return None
+    def qb_(q_):
+        y_, n_ = q_.split('-Q'); return f'{y_}-{(int(n_) - 1) * 3 + 1:02d}-01', str(dt.date(int(y_) + (int(n_) == 4), (int(n_) * 3) % 12 + 1, 1) - dt.timedelta(days=1))
     workers = []
     for p in truth.people:
         rows = truth.rows_for(person=p['id']); comps, ots = [], []
@@ -275,6 +300,10 @@ def build_payload(case, figs):
             spans = [[r for r in qr if r['pay_date'] < truth.period_start], [r for r in qr if truth.period_start <= r['pay_date'] <= truth.period_end], [r for r in qr if r['pay_date'] > truth.period_end]]
             for xr in [g_ for x in spans if x for g_ in cut(x, k)]:
                 ps, pe = min(r['pay_date'] for r in xr), max(r['pay_date'] for r in xr)
+                if plan[k]['type'] == 'payroll_summary_pdf':
+                    # a quarterly summary prints no check dates, so the entry covers the quarter it is printed for, when the whole quarter is in the policy period
+                    qs_, qe_ = dt.date.fromisoformat(qb_(q)[0]), dt.date.fromisoformat(qb_(q)[1])
+                    if truth.period_start <= qs_ and qe_ <= truth.period_end: ps, pe = qs_, qe_
                 first_cell = first_cell or next((c_ for c_ in cells(k, q, p['id'], xr, 'name') if c_), None)
                 tot = lambda k_: m(sum((r[k_] for r in xr), D(0)))
                 ot = tot('ot_pay'); sep = p.get('overtime_shown_separately', True)
@@ -301,13 +330,17 @@ def build_payload(case, figs):
                         continue
                     entries.append((cname, m(sum((r['bonus'] for r in rc), D(0))), cells(k, q, p['id'], rc, 'bonus'), None, det, cells(k, q, p['id'], rc, 'memo')))
                 ins = p['class']['insured']
+                hrs_ = {c_: (tot(k__), cells(k, q, p['id'], [r_ for r_ in xr if r_[k__]], k__)) for c_, k__ in (('regular', 'reg_hours'), ('overtime_straight', 'ot_hours'))}   # a row with no hours prints no cell
                 for comp, amt, cs_, formula, *more in entries:
                     if not amt: continue
-                    for code, share in ([(ins, None)] if not isinstance(ins, dict) else list(ins.items())):
-                        part = amt if share is None else m(D(str(amt)) * D(str(share)))
+                    left_ = D(str(amt))
+                    for i_, (code, share) in enumerate([(ins, None)] if not isinstance(ins, dict) else list(ins.items())):
+                        # the shares of a pay entry add up to the pay the record prints: the last share takes the rounding remainder
+                        part = amt if share is None else (m(D(str(amt)) * D(str(share))) if i_ < len(ins) - 1 else left_); left_ -= D(str(part)) if share is not None else D(0)
                         f_ = formula if share is None else f'{share} of the amount, by the share of payroll the insured reports in class {code}' + (f'. {formula}' if formula else '')
                         comps.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'component': comp, 'state': p['state'], 'class_code': code,
-                                      'amount': cited(float(part), cs_, formula=f_), **({'detail': derived(more[0], 'The kind of pay the record describes on the check', [c_ for c_ in more[1] if c_])} if more and more[0] else {})})
+                                      'amount': cited(float(part), cs_, formula=f_), **({'hours': cited(float(hrs_[comp][0]), hrs_[comp][1])} if share is None and comp in hrs_ and hrs_[comp][0] and all(hrs_[comp][1]) else {}),
+                                      **({'detail': derived(more[0], 'The kind of pay the record describes on the check', [c_ for c_ in more[1] if c_])} if more and more[0] else {})})
                 if ot and sep:
                     ots.append({'period': q, 'period_start': str(ps), 'period_end': str(pe), 'overtime_total': cited(float(ot), ot_c),
                                 'premium_portion': derived(float(m(ot / 3)), 'One third of the overtime pay printed for the worker', ot_c),
@@ -453,7 +486,9 @@ def build_payload(case, figs):
                                           if x.get('w9_doc') in by_key else derived(x['own_business_registration'], f"Judged from {case.doc_ids[x['registration_doc']]}, the registration record received")) if x.get('registration_doc') else E(None),
                        'own_coverage': derived(x.get('own_coverage'), f"Judged from {case.doc_ids[x['coverage_doc']]}, the evidence of coverage received") if x.get('coverage_doc') else E(None),
                        'written_contract': derived(x.get('written_contract'), f"Judged from {case.doc_ids[x['contract_doc']]}, the agreement received") if x.get('contract_doc') else E(None),
-                       'works_like_employee': derived(x['works_like_employee'], f"Judged from {case.doc_ids[x['conduct_doc']]}, the record of how the work was done") if x.get('conduct_doc') else E(None)})
+                       'works_like_employee': derived(x['works_like_employee'], f"Judged from {case.doc_ids[x['conduct_doc']]}, the record of how the work was done") if x.get('conduct_doc') else E(None),
+                       **({'payments': [{'payment_date': cited(pm['date'], [loc(spec['ledger_doc'], f"payment[{pm['check']}].date")]), 'amount': E(float(D(str(pm['amount']))), src(spec['ledger_doc'], f"payment[{pm['check']}]")[0]['raw'] if src(spec['ledger_doc'], f"payment[{pm['check']}]")[0] else None, src(spec['ledger_doc'], f"payment[{pm['check']}]")[1], 0.99)}
+                                         for pm in x['payments'] if src(spec['ledger_doc'], f"payment[{pm['check']}]")[0] and loc(spec['ledger_doc'], f"payment[{pm['check']}].date")]} if x.get('ledger_payments') and spec.get('ledger_doc') in by_key else {})})
     sd = spec.get('source_documents', {})
     if sd.get('w3') in by_key:
         y = plan[sd['w3']]['year']; sources.append({'source_type': 'w3', 'entity_id': plan[sd['w3']]['entity'], 'period_start': derived(f'{y}-01-01', f'Calendar year {y} of the Form W-3'), 'period_end': derived(f'{y}-12-31', f'Calendar year {y} of the Form W-3'), 'amount': doc_value(sd['w3'], 'box5_medicare_wages')})
@@ -496,17 +531,19 @@ def build_payload(case, figs):
      'policy': {'named_insureds': [{'entity_id': e, 'name': S(truth.entities[e]['name']), 'other_names': other_names_for(e), 'fein': S(truth.entities[e]['ein']),
                                     'addresses': [addr_entry(truth.entities[e]['address'], truth.entities[e]['city'], sysref('policy.json', 'PP-1'))]} for e, _ in case.named],
                 'period': {'effective_date': S(pol['effective']), 'expiration_date': S(pol['expiration'])}, 'cancellation': ({'is_cancelled': S(True), 'date': S(pol['cancellation']['date']), 'initiated_by': S(pol['cancellation']['initiated_by'])} if pol.get('cancellation') else {'is_cancelled': S(False)}),
-                'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail']), **({'waiver_type': S(x['waiver_type'])} if x.get('waiver_type') else {}), **({'classes': [S(c_) for c_ in x['classes']]} if x.get('classes') else {}), **({'count': S(float(x['count']))} if x.get('count') else {})} for x in pol.get('endorsements', [])],
+                'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail']), **({'waiver_type': S(x['waiver_type'])} if x.get('waiver_type') else {}), **({'classes': [S(c_) for c_ in x['classes']]} if x.get('classes') else {}), **({'count': S(float(x['count']))} if x.get('count') else {}), **class_change_fields(x)} for x in pol.get('endorsements', [])],
                 'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
                 'rating_plan': S(pol['rating_plan']),
                 'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
                 'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
                 'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])],
                 **({'employers_liability_limits': {k: S(float(v)) for k, v in pol['employers_liability_limits'].items()}} if pol.get('employers_liability_limits') else {}),
+                **({'stop_gap_estimates': [{'state': S(st_), 'amount': S(float(D(str(v_))))} for st_, v_ in pol['stop_gap_estimates'].items()]} if pol.get('stop_gap_estimates') else {}),
                 'carrier': S(ev.carrier)},
      'billing': {'deposit_premium': E(float(figs['deposit']), None, sysref('billing.json', 'INV-1')),
                  'interim_adjustments': [{'period_start': E(r_['month'] + '-01', source=sysref('billing.json', f"MR-{r_['month']}")), 'period_end': E(r_['period_end'], source=sysref('billing.json', f"MR-{r_['month']}")),
-                                          'amount': E(float(r_['billed']), source=sysref('billing.json', f"MR-{r_['month']}"))} for r_ in spec.get('monthly_reports', [])]
+                                          'amount': E(float(r_['billed']), source=sysref('billing.json', f"MR-{r_['month']}")),
+                                          **({'reported_payroll': rp_} if (rp_ := monthly_payroll(r_)) else {})} for r_ in spec.get('monthly_reports', [])]
                                         + [{'period_start': E(x['period_start'], source=sysref('billing.json', x['adjustment_id'])), 'period_end': E(x['period_end'], source=sysref('billing.json', x['adjustment_id'])),
                                             'amount': E(float(x['amount']), x['amount'], sysref('billing.json', x['adjustment_id']))}
                                            for x in json.load(open(os.path.join(case.dir, 'systems', 'billing.json'))).get('interim_adjustments', [])]},
@@ -519,7 +556,8 @@ def build_payload(case, figs):
                                    else E(spec['operations_description'], source={'source_class': 'document', 'document_id': case.doc_ids[spec['operations_source']]}, conf=0.9))},
      'sources': {'payroll': sources, 'sales': []}, 'workers': workers,
      'officers': [{'worker_id': p['id'], 'addresses': officer_addresses(p['name']), 'title': officer_title(p), 'entity_type': E(p['officer']['entity_type'], source=sysref('policy.json', 'PP-1')),
-                   'state': E(p['state'], source=sysref('policy.json', 'PP-1')), 'election': E(p['officer']['election'], source=sysref('policy.json', 'PP-1'))} for p in truth.people if p.get('officer')]
+                   'state': E(p['state'], source=sysref('policy.json', 'PP-1')), 'election': E(p['officer']['election'], source=sysref('policy.json', 'PP-1')),
+                   **({'election_expires': exemption_expiry(p)} if p['officer'].get('excluded_until') and exemption_expiry(p) else {})} for p in truth.people if p.get('officer')]
                  + [{'name': E(o['name'], source=sysref('underwriting.json', 'SUB')), 'addresses': officer_addresses(o['name']), 'entity_id': ent_by_name[o['company']], 'title': E(o['title'], source=sysref('underwriting.json', 'SUB')), 'election': E(None)}
                     for o in spec.get('underwriting', {}).get('officers', [])
                     # An officer already on the payroll for the same entity is not listed twice.

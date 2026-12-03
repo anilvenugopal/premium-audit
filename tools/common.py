@@ -25,8 +25,7 @@ def register_fonts():
         except Exception: pass
 
 D = Decimal
-def m(x):
-    return D(str(x)).quantize(D('0.01'), rounding=ROUND_HALF_UP)
+from money import m
 def fmt(x, dollar=False, paren=False):
     v = m(x); s = f"{abs(v):,.2f}"
     if v < 0: s = f"({s})" if paren else f"-{s}"

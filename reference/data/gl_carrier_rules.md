@@ -34,7 +34,7 @@ The table is not dated. The key alone identifies a row, and effective_from is th
 
 No rule record declares this table yet.
 
-Code that names it: tools/builder/evaluate.py.
+Code that names it: tools/builder/evaluate.py, tools/engine/gl.py.
 
 ## What it holds now
 

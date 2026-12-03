@@ -17,6 +17,9 @@ confirmed_ocr_region (missed by whole-page OCR, found by OCR of its own region, 
 
 Usage: python tools/payload_document_check.py cases/<folder>
 """
+import tempfile
+TMP = tempfile.mkdtemp(prefix='check_')   # a folder for each run, so several runs can go side by side
+import atexit, shutil; atexit.register(shutil.rmtree, TMP, True)
 import json, os, re, sys, csv, subprocess, email, email.policy, collections, difflib
 norm = lambda s: re.sub(r'\s+', ' ', str(s)).strip()
 OCR_SAME = str.maketrans({'O': '0', 'o': '0', 'l': '1', 'I': '1', '|': '1', 'S': '5', 'B': '8', 'Z': '2', ',': '', '.': '', ' ': '', '$': ''})
@@ -54,14 +57,14 @@ def run(folder, sub=''):
             m = email.message_from_bytes(open(os.path.join(docs_dir, file), 'rb').read(), policy=email.policy.default)
             for part in m.walk():
                 if part.get_filename() == name:
-                    path = f'/tmp/pdc_{abs(hash((file, name)))}{os.path.splitext(name)[1]}'; open(path, 'wb').write(part.get_payload(decode=True)); cache[key] = path
+                    path = f'{TMP}/pdc_{abs(hash((file, name)))}{os.path.splitext(name)[1]}'; open(path, 'wb').write(part.get_payload(decode=True)); cache[key] = path
         return cache.get(key)
     def ocr_page(path, page, photo):
         key = ('ocr', path, page)
         if key not in cache:
             if photo: img = path
             else:
-                subprocess.run(['pdftoppm', '-r', '200', '-gray', '-f', str(page), '-l', str(page), '-png', path, '/tmp/pdc_pg']); img = sorted(x for x in os.listdir('/tmp') if x.startswith('pdc_pg'))[-1]; img = '/tmp/' + img
+                subprocess.run(['pdftoppm', '-r', '200', '-gray', '-f', str(page), '-l', str(page), '-png', path, TMP + '/pdc_pg']); img = sorted(x for x in os.listdir(TMP) if x.startswith('pdc_pg'))[-1]; img = TMP + '/' + img
             if (os.path.basename(path), page) in upside:
                 from PIL import Image as _I
                 _I.open(img).rotate(180).save(img)   # read a page scanned upside down the right way up
@@ -77,14 +80,14 @@ def run(folder, sub=''):
         if key not in cache:
             if photo: cache[key] = Image.open(path).convert('L')
             else:
-                subprocess.run(['pdftoppm', '-r', '200', '-gray', '-f', str(part['page']), '-l', str(part['page']), '-png', path, '/tmp/pdc_rg'])
-                f_ = sorted(x for x in os.listdir('/tmp') if x.startswith('pdc_rg'))[-1]; cache[key] = Image.open('/tmp/' + f_).convert('L'); os.remove('/tmp/' + f_)
+                subprocess.run(['pdftoppm', '-r', '200', '-gray', '-f', str(part['page']), '-l', str(part['page']), '-png', path, TMP + '/pdc_rg'])
+                f_ = sorted(x for x in os.listdir(TMP) if x.startswith('pdc_rg'))[-1]; cache[key] = Image.open(TMP + '/' + f_).convert('L'); os.remove(TMP + '/' + f_)
         x0, y0, x1, y1 = [v * scale for v in part['box']]; inset = 2 * scale
         c = cache[key].crop((x0 + inset, y0 + inset, x1 - inset, y1 - inset)); c = c.resize((max(1, c.width * 2), max(1, c.height * 2)))
         if (lab['file'], part.get('page', 1)) in upside: c = c.rotate(180)
-        c.save('/tmp/pdc_crop.png')
+        c.save(TMP + '/pdc_crop.png')
         psm = '6' if (part['box'][3] - part['box'][1]) > (14 if not photo else 30) else '7'   # a box of two or more lines is read as a block
-        return subprocess.run(['tesseract', '/tmp/pdc_crop.png', '-', '--psm', psm], capture_output=True, text=True).stdout
+        return subprocess.run(['tesseract', TMP + '/pdc_crop.png', '-', '--psm', psm], capture_output=True, text=True).stdout
     def read(doc_id, part):
         """Returns (kind, text read) for one place."""
         lab = labels[doc_id]; path = attachment(lab['file'], lab['attachment']) if lab.get('attachment') else os.path.join(docs_dir, lab['file'])

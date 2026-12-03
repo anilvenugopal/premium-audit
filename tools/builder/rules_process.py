@@ -6,7 +6,7 @@ where a table has no row or a fact is missing, an auditor decides. No number or 
 """
 import re, datetime as dt
 from decimal import Decimal as D
-from common import m
+from money import m
 from rules import rule
 from rules_payroll import _row, _adjust, _review, _d
 from rules_class import _add_months

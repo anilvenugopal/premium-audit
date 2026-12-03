@@ -209,8 +209,8 @@
         },
         "change_type": {
           "status": "stated",
-          "raw": "other",
-          "value": "other",
+          "raw": "class",
+          "value": "class",
           "confidence": null,
           "source": {
             "source_class": "policy_system",
@@ -239,6 +239,60 @@
             "basis": "system_record",
             "from": "2025-03-01",
             "to": "2026-02-28"
+          }
+        },
+        "class_from": {
+          "status": "stated",
+          "raw": null,
+          "value": "8017",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the endorsement replaces",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "Item 4 is amended. Code 8017 Store: Retail NOC is replaced by Code 8292 Warehouse NOC for all store employees.",
+                "page": 1,
+                "box": [
+                  54,
+                  140,
+                  511.5,
+                  152
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
+          }
+        },
+        "class_to": {
+          "status": "stated",
+          "raw": null,
+          "value": "8292",
+          "confidence": 0.99,
+          "source": {
+            "source_class": "derived",
+            "formula": "The class the endorsement puts in its place",
+            "parts": [
+              {
+                "document_id": "D012",
+                "raw": "Item 4 is amended. Code 8017 Store: Retail NOC is replaced by Code 8292 Warehouse NOC for all store employees.",
+                "page": 1,
+                "box": [
+                  54,
+                  140,
+                  511.5,
+                  152
+                ]
+              }
+            ]
+          },
+          "valid": {
+            "kind": "unknown",
+            "basis": "received_date"
           }
         }
       }
@@ -3099,6 +3153,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 376.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E6"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E18"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E30"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E42"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E54"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -3128,6 +3231,37 @@
                   "raw": "1,240.00",
                   "sheet": "Payroll Register",
                   "cell": "G78"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E66"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E78"
                 }
               ]
             },
@@ -3201,6 +3335,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E91"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E103"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E115"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E127"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E139"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E151"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -3246,6 +3435,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E164"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E176"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E188"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -3278,6 +3504,30 @@
                 "cell": "A200"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "72",
+            "value": 72.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E200"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A200"
+              }
+            }
           }
         },
         {
@@ -3297,6 +3547,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G212"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A212"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E212"
             },
             "valid": {
               "kind": "period",
@@ -3349,6 +3623,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E224"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E236"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -3387,6 +3692,37 @@
               "from": "2025-09-12",
               "to": "2025-09-26",
               "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 12.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F224"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F236"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -3490,6 +3826,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 472.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E249"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E261"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E273"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E285"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E297"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E309"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -3552,6 +3943,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 36.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2",
+                  "sheet": "Payroll Register",
+                  "cell": "F249"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F261"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F273"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F285"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F297"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F309"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -4156,6 +4602,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 392.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E7"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E19"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E31"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E43"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E55"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -4185,6 +4680,37 @@
                   "raw": "1,200.00",
                   "sheet": "Payroll Register",
                   "cell": "G79"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E67"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E79"
                 }
               ]
             },
@@ -4258,6 +4784,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 456.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E92"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E104"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E116"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E128"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E140"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E152"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -4303,6 +4884,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E165"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E177"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E189"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -4335,6 +4953,30 @@
                 "cell": "A201"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E201"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A201"
+              }
+            }
           }
         },
         {
@@ -4354,6 +4996,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G213"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A213"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E213"
             },
             "valid": {
               "kind": "period",
@@ -4406,6 +5072,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E225"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E237"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -4444,6 +5141,37 @@
               "from": "2025-09-12",
               "to": "2025-09-26",
               "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 10.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F225"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F237"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -4547,6 +5275,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 456.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E250"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E262"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E274"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E286"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E298"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E310"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -4609,6 +5392,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 44.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F250"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F262"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F274"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F286"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F298"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F310"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -5213,6 +6051,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 392.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E8"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E20"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E32"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E44"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E56"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -5242,6 +6129,37 @@
                   "raw": "1,280.00",
                   "sheet": "Payroll Register",
                   "cell": "G80"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E68"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E80"
                 }
               ]
             },
@@ -5315,6 +6233,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E93"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E105"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E117"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E129"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E141"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E153"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -5360,6 +6333,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 224.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E166"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E178"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E190"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -5392,6 +6402,30 @@
                 "cell": "A202"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E202"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A202"
+              }
+            }
           }
         },
         {
@@ -5411,6 +6445,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G214"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A214"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E214"
             },
             "valid": {
               "kind": "period",
@@ -5463,6 +6521,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E226"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E238"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -5488,6 +6577,30 @@
                   "cell": "H238"
                 }
               ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-09-26",
+              "to": "2025-09-26",
+              "source": {
+                "document_id": "D010",
+                "raw": "09/26/2025",
+                "sheet": "Payroll Register",
+                "cell": "A238"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "4",
+            "value": 4.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "F238"
             },
             "valid": {
               "kind": "period",
@@ -5602,6 +6715,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E251"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E263"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E275"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E287"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E299"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E311"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -5664,6 +6832,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 40.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2",
+                  "sheet": "Payroll Register",
+                  "cell": "F251"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "2",
+                  "sheet": "Payroll Register",
+                  "cell": "F263"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "12",
+                  "sheet": "Payroll Register",
+                  "cell": "F275"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F287"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F299"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F311"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -6260,6 +7483,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 384.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E9"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E21"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E33"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E45"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E57"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -6289,6 +7561,37 @@
                   "raw": "1,200.00",
                   "sheet": "Payroll Register",
                   "cell": "G81"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E69"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E81"
                 }
               ]
             },
@@ -6362,6 +7665,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 440.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E94"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E106"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E118"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E130"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E142"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E154"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -6407,6 +7765,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E167"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E179"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E191"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -6439,6 +7834,30 @@
                 "cell": "A203"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E203"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A203"
+              }
+            }
           }
         },
         {
@@ -6458,6 +7877,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G215"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A215"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "64",
+            "value": 64.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E215"
             },
             "valid": {
               "kind": "period",
@@ -6510,6 +7953,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E227"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E239"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -6548,6 +8022,37 @@
               "from": "2025-09-12",
               "to": "2025-09-26",
               "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 6.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2",
+                  "sheet": "Payroll Register",
+                  "cell": "F227"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F239"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -6651,6 +8156,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 472.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E252"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E264"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E276"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E288"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E300"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E312"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -6713,6 +8273,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 52.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F252"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F264"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "12",
+                  "sheet": "Payroll Register",
+                  "cell": "F276"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "12",
+                  "sheet": "Payroll Register",
+                  "cell": "F288"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F300"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F312"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -7317,6 +8932,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 376.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E10"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E22"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E34"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E46"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E58"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -7346,6 +9010,37 @@
                   "raw": "1,160.00",
                   "sheet": "Payroll Register",
                   "cell": "G82"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 144.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E70"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E82"
                 }
               ]
             },
@@ -7419,6 +9114,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E95"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E107"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E119"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E131"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E143"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E155"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -7464,6 +9214,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 224.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E168"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E180"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E192"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -7496,6 +9283,30 @@
                 "cell": "A204"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E204"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A204"
+              }
+            }
           }
         },
         {
@@ -7515,6 +9326,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G216"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A216"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E216"
             },
             "valid": {
               "kind": "period",
@@ -7567,6 +9402,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E228"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E240"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -7605,6 +9471,37 @@
               "from": "2025-09-12",
               "to": "2025-09-26",
               "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 10.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2",
+                  "sheet": "Payroll Register",
+                  "cell": "F228"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F240"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -7708,6 +9605,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E253"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E265"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E277"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E289"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E301"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E313"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -7770,6 +9722,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 44.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F253"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F265"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F277"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "12",
+                  "sheet": "Payroll Register",
+                  "cell": "F289"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F301"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F313"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -8374,6 +10381,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 376.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E11"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E23"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E35"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E47"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E59"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -8403,6 +10459,37 @@
                   "raw": "1,116.00",
                   "sheet": "Payroll Register",
                   "cell": "G83"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 152.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E71"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E83"
                 }
               ]
             },
@@ -8476,6 +10563,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 472.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E96"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E108"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E120"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E132"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E144"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E156"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -8521,6 +10663,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 224.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E169"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E181"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E193"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -8553,6 +10732,30 @@
                 "cell": "A205"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E205"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A205"
+              }
+            }
           }
         },
         {
@@ -8572,6 +10775,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G217"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A217"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E217"
             },
             "valid": {
               "kind": "period",
@@ -8624,6 +10851,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E229"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E241"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -8649,6 +10907,30 @@
                   "cell": "H229"
                 }
               ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-09-12",
+              "to": "2025-09-12",
+              "source": {
+                "document_id": "D010",
+                "raw": "09/12/2025",
+                "sheet": "Payroll Register",
+                "cell": "A229"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "2",
+            "value": 2.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "F229"
             },
             "valid": {
               "kind": "period",
@@ -8763,6 +11045,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E254"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E266"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E278"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E290"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E302"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E314"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -8825,6 +11162,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 42.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "2",
+                  "sheet": "Payroll Register",
+                  "cell": "F254"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F266"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F278"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F290"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F302"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F314"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -9638,6 +12030,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 392.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E12"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E24"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E36"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E48"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E60"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -9667,6 +12108,37 @@
                   "raw": "1,180.00",
                   "sheet": "Payroll Register",
                   "cell": "G84"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E72"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E84"
                 }
               ]
             },
@@ -9740,6 +12212,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E97"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E109"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E121"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E133"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E145"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E157"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -9785,6 +12312,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E170"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E182"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E194"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -9817,6 +12381,30 @@
                 "cell": "A206"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "64",
+            "value": 64.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E206"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A206"
+              }
+            }
           }
         },
         {
@@ -9836,6 +12424,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G218"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A218"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E218"
             },
             "valid": {
               "kind": "period",
@@ -9888,6 +12500,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E230"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E242"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -9913,6 +12556,30 @@
                   "cell": "H230"
                 }
               ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-09-12",
+              "to": "2025-09-12",
+              "source": {
+                "document_id": "D010",
+                "raw": "09/12/2025",
+                "sheet": "Payroll Register",
+                "cell": "A230"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "4",
+            "value": 4.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "F230"
             },
             "valid": {
               "kind": "period",
@@ -10027,6 +12694,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 464.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E255"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E267"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E279"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E291"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E303"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E315"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -10089,6 +12811,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 38.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F255"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F267"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F279"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F291"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F303"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F315"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -10902,6 +13679,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 384.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E13"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E25"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E37"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E49"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E61"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -10931,6 +13757,37 @@
                   "raw": "1,320.00",
                   "sheet": "Payroll Register",
                   "cell": "G85"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E73"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E85"
                 }
               ]
             },
@@ -11004,6 +13861,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E98"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E110"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E122"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E134"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E146"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E158"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -11049,6 +13961,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 232.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E171"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E183"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E195"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -11081,6 +14030,30 @@
                 "cell": "A207"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E207"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A207"
+              }
+            }
           }
         },
         {
@@ -11100,6 +14073,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G219"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A219"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E219"
             },
             "valid": {
               "kind": "period",
@@ -11152,6 +14149,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E231"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E243"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -11177,6 +14205,30 @@
                   "cell": "H243"
                 }
               ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-09-26",
+              "to": "2025-09-26",
+              "source": {
+                "document_id": "D010",
+                "raw": "09/26/2025",
+                "sheet": "Payroll Register",
+                "cell": "A243"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "2",
+            "value": 2.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "F243"
             },
             "valid": {
               "kind": "period",
@@ -11291,6 +14343,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E256"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E268"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E280"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E292"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E304"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E316"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -11353,6 +14460,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 44.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F256"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F268"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F280"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F292"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "12",
+                  "sheet": "Payroll Register",
+                  "cell": "F304"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F316"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -12166,6 +15328,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 376.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E14"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "72",
+                  "sheet": "Payroll Register",
+                  "cell": "E26"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "64",
+                  "sheet": "Payroll Register",
+                  "cell": "E38"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E50"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E62"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -12195,6 +15406,37 @@
                   "raw": "1,220.00",
                   "sheet": "Payroll Register",
                   "cell": "G86"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E74"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E86"
                 }
               ]
             },
@@ -12268,6 +15510,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E99"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E111"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E123"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E135"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E147"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E159"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -12313,6 +15610,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E172"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E184"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E196"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -12345,6 +15679,30 @@
                 "cell": "A208"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E208"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A208"
+              }
+            }
           }
         },
         {
@@ -12364,6 +15722,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G220"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A220"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E220"
             },
             "valid": {
               "kind": "period",
@@ -12416,6 +15798,37 @@
               "to": "2025-09-26",
               "note": "The span of the 2 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E232"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E244"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
           }
         },
         {
@@ -12454,6 +15867,37 @@
               "from": "2025-09-12",
               "to": "2025-09-26",
               "note": "The span of the 2 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 14.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F232"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F244"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
             }
           }
         },
@@ -12557,6 +16001,61 @@
               "to": "2025-12-19",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E257"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E269"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E281"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E293"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E305"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E317"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -12619,6 +16118,61 @@
               "from": "2025-10-10",
               "to": "2025-12-19",
               "note": "The span of the 6 values it is derived from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 46.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "4",
+                  "sheet": "Payroll Register",
+                  "cell": "F257"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F269"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "6",
+                  "sheet": "Payroll Register",
+                  "cell": "F281"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "8",
+                  "sheet": "Payroll Register",
+                  "cell": "F293"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F305"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "10",
+                  "sheet": "Payroll Register",
+                  "cell": "F317"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
             }
           }
         },
@@ -13440,6 +16994,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E15"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E27"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E39"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E51"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E63"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -13469,6 +17072,37 @@
                   "raw": "2,230.77",
                   "sheet": "Payroll Register",
                   "cell": "G87"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E75"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E87"
                 }
               ]
             },
@@ -13542,6 +17176,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E100"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E112"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E124"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E136"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E148"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E160"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -13587,6 +17276,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E173"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E185"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E197"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -13606,6 +17332,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G209"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A209"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E209"
             },
             "valid": {
               "kind": "period",
@@ -13651,6 +17401,30 @@
                 "cell": "A221"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E221"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A221"
+              }
+            }
           }
         },
         {
@@ -13680,6 +17454,37 @@
                   "raw": "2,230.77",
                   "sheet": "Payroll Register",
                   "cell": "G245"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E233"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E245"
                 }
               ]
             },
@@ -13743,6 +17548,61 @@
                   "raw": "2,230.77",
                   "sheet": "Payroll Register",
                   "cell": "G318"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E258"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E270"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E282"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E294"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E306"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E318"
                 }
               ]
             },
@@ -14062,6 +17922,55 @@
               "to": "2025-02-28",
               "note": "The span of the 5 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 400.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E16"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E28"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E40"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E52"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E64"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-01-03",
+              "to": "2025-02-28",
+              "note": "The span of the 5 printed values it is built from"
+            }
           }
         },
         {
@@ -14091,6 +18000,37 @@
                   "raw": "1,692.31",
                   "sheet": "Payroll Register",
                   "cell": "G88"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-03-14",
+              "to": "2025-03-28",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E76"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E88"
                 }
               ]
             },
@@ -14164,6 +18104,61 @@
               "to": "2025-06-20",
               "note": "The span of the 6 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E101"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E113"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E125"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E137"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E149"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E161"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-04-11",
+              "to": "2025-06-20",
+              "note": "The span of the 6 printed values it is built from"
+            }
           }
         },
         {
@@ -14209,6 +18204,43 @@
               "to": "2025-08-01",
               "note": "The span of the 3 printed values it is built from"
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 240.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E174"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E186"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E198"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-07-04",
+              "to": "2025-08-01",
+              "note": "The span of the 3 printed values it is built from"
+            }
           }
         },
         {
@@ -14228,6 +18260,30 @@
               "document_id": "D010",
               "sheet": "Payroll Register",
               "cell": "G210"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-15",
+              "to": "2025-08-15",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/15/2025",
+                "sheet": "Payroll Register",
+                "cell": "A210"
+              }
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E210"
             },
             "valid": {
               "kind": "period",
@@ -14273,6 +18329,30 @@
                 "cell": "A222"
               }
             }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": "80",
+            "value": 80.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "sheet": "Payroll Register",
+              "cell": "E222"
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "printed",
+              "from": "2025-08-29",
+              "to": "2025-08-29",
+              "source": {
+                "document_id": "D010",
+                "raw": "08/29/2025",
+                "sheet": "Payroll Register",
+                "cell": "A222"
+              }
+            }
           }
         },
         {
@@ -14302,6 +18382,37 @@
                   "raw": "1,692.31",
                   "sheet": "Payroll Register",
                   "cell": "G246"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-09-12",
+              "to": "2025-09-26",
+              "note": "The span of the 2 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 160.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E234"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E246"
                 }
               ]
             },
@@ -14365,6 +18476,61 @@
                   "raw": "1,692.31",
                   "sheet": "Payroll Register",
                   "cell": "G319"
+                }
+              ]
+            },
+            "valid": {
+              "kind": "period",
+              "basis": "inferred",
+              "from": "2025-10-10",
+              "to": "2025-12-19",
+              "note": "The span of the 6 printed values it is built from"
+            }
+          },
+          "hours": {
+            "status": "stated",
+            "raw": null,
+            "value": 480.0,
+            "confidence": 0.99,
+            "source": {
+              "source_class": "document",
+              "document_id": "D010",
+              "parts": [
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E259"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E271"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E283"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E295"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E307"
+                },
+                {
+                  "document_id": "D010",
+                  "raw": "80",
+                  "sheet": "Payroll Register",
+                  "cell": "E319"
                 }
               ]
             },

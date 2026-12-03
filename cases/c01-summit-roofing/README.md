@@ -225,7 +225,7 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 283 |
+| Exact location, printed text verified | 352 |
 | Derived, with formula and every input verified | 212 |
 | Carrier system record | 112 |
 | Date printed where its validity says, and matching | 121 |
@@ -321,7 +321,7 @@ Blue Ridge Sheet Metal's employer number, read from its W-9, which arrived attac
 
 ## The quality check
 
-tools/quality_check.py checked 29 files and 2545 labelled values.
+tools/quality_check.py checked 29 files and 2756 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -333,7 +333,7 @@ tools/quality_check.py checked 29 files and 2545 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 847 of 848 confirmed (780 exactly, 61 by OCR of the page, 6 by OCR of the value's region) | 0 | 1 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1052 of 1053 confirmed (985 exactly, 61 by OCR of the page, 6 by OCR of the value's region) | 0 | 1 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

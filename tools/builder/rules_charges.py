@@ -5,7 +5,7 @@ A credit is negative and a charge is positive. Work package 6 places each step i
 """
 import datetime as dt
 from decimal import Decimal as D
-from common import m
+from money import m
 from rules import rule
 from rules_payroll import _row, _review, _d
 

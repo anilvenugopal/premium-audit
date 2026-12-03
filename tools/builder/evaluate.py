@@ -1221,7 +1221,7 @@ def out_date_holds(ctx, inputs, params):
 def out_decision(ctx, inputs, params):
     ev, spec, v = ctx.ev, ctx.spec, ctx.vars
     t = spec.get('tolerance', {}).get('absolute'); default = params.value('rule_parameters', rule_id='default_tolerance'); tol = D(t) if t is not None else default
-    date_review = bool(v.get('date_review'))   # an undated or conflicting fact goes to an auditor
+    date_review = bool(v.get('date_review') or v.get('class_review'))   # an undated or conflicting fact goes to an auditor, and so does a worker whose class no rule could set
     if ev.line == 'WC': review = any(f['status'] == 'indeterminate' for f in ctx.acc['findings']) or bool(ctx.acc['flags']) or date_review; due = v['fin'] - v['dep'] - ev.monthly_interim()
     else: review = date_review; due = v['fin'] - v['dep']
     row, code = R.decision_table(os.path.join(R.RULES_DIR, params.ver['decision_table']), {'review_needed': review, 'due': due, 'tolerance': tol}, ev.as_of)

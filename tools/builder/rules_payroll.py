@@ -10,7 +10,7 @@ No rate, limit or divisor is typed here. Every one is read from a table. These r
 missing skips the rule, so a case that holds none of these facts is unchanged.
 """
 from decimal import Decimal as D
-from common import m
+from money import m
 from rules import rule
 
 

@@ -128,7 +128,7 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 226 |
+| Exact location, printed text verified | 386 |
 | Derived, with formula and every input verified | 93 |
 | Carrier system record | 78 |
 | Date printed where its validity says, and matching | 79 |
@@ -209,7 +209,7 @@ The first trip in the mileage log, each cell labelled where it sits in the attac
 
 ## The quality check
 
-tools/quality_check.py checked 11 files and 7005 labelled values.
+tools/quality_check.py checked 11 files and 8045 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -221,7 +221,7 @@ tools/quality_check.py checked 11 files and 7005 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 1180 of 1180 confirmed (1180 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2220 of 2220 confirmed (2220 exactly, 0 by OCR of the page, 0 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

@@ -1,0 +1,1075 @@
+{
+ "header": {
+  "audit_id": "AUD-2026-000421",
+  "engagement_id": "ENG-2026-000203",
+  "policy_number": "GL-NC-3391842",
+  "line": "GL",
+  "format_version": "0.3",
+  "run": {
+   "run_id": "engine",
+   "completed_at": "2026-05-06T00:00:00Z",
+   "payload_fingerprint": "sha256:68b5f418d5b6c335935a11e655828486404031b912c4d8c65defe4da9f7ac0ab",
+   "ruleset_fingerprint": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc",
+   "engine_version": "payload-engine-0.1",
+   "model_calls": 0
+  },
+  "profile": {
+   "name": "refund deadline check on",
+   "correction_timing": false,
+   "refund_deadline": true,
+   "principal_business": false,
+   "classification_wording": false
+  }
+ },
+ "outcome": {
+  "code": "complete_return_premium",
+  "reason_code": "complete_return_premium",
+  "review_items": []
+ },
+ "flags": [],
+ "checks": [
+  {
+   "check_id": "setup",
+   "order": 1,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "policy.period",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "scope",
+   "order": 2,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "records.entities_in_records",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "policy.named_insureds",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "completeness",
+   "order": 3,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "records.received",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "reconciliation",
+   "order": 4,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "sources.payroll",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "gl.subcontract_cost",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "workers",
+   "order": 5,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "workers[*].worker_type",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "exposure_measures",
+   "order": 6,
+   "result": "raised_findings",
+   "fields_read": [
+    {
+     "field": "gl.basis_amounts",
+     "status": "stated",
+     "decisive": true
+    },
+    {
+     "field": "gl.subcontract_cost",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "location",
+   "order": 7,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "policy.locations",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "classification",
+   "order": 8,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "subcontractors[*].coverage",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "premium",
+   "order": 9,
+   "result": "passed",
+   "fields_read": [
+    {
+     "field": "policy.estimated_exposure",
+     "status": "stated",
+     "decisive": true
+    }
+   ]
+  },
+  {
+   "check_id": "outcome",
+   "order": 10,
+   "result": "passed",
+   "fields_read": []
+  }
+ ],
+ "findings": [
+  {
+   "instance_id": "F12-NC-53374",
+   "finding_id": "F12",
+   "status": "confirmed",
+   "direction": "down",
+   "state": "NC",
+   "class_code": "53374",
+   "exposure_change": -812862.46,
+   "premium_change": -1602.96,
+   "rule": {
+    "source": "Reference pack 2026.11.2",
+    "rule": "Premium basis: gross sales",
+    "state": "NC",
+    "edition_effective_date": "2024-01-01"
+   },
+   "cited_facts": [
+    {
+     "field": "gl.basis_amounts[0].amount",
+     "raw": "5,487,447",
+     "value": 5487447.0,
+     "source": {
+      "source_class": "document",
+      "document_id": "D002",
+      "page": 1,
+      "box": [
+       493.9,
+       93.2,
+       534.0,
+       104.5
+      ]
+     }
+    }
+   ],
+   "checks_before_raising": [
+    {
+     "check": "basis read from the class",
+     "result": "passed"
+    }
+   ],
+   "missing_signals": []
+  }
+ ],
+ "exposure_by_state_class": [
+  {
+   "state": "NC",
+   "class_code": "53374",
+   "basis": "gross_sales",
+   "estimated": 5542000.0,
+   "audited": 4729137.54,
+   "difference": -812862.46,
+   "computed_from": [
+    "gross sales in class 53374, 2025-04-01 to 2026-03-31"
+   ]
+  }
+ ],
+ "premium": {
+  "currency": "USD",
+  "steps": [
+   {
+    "order": 1,
+    "step": "gl_class_premium",
+    "state": "NC",
+    "class_code": "53374",
+    "input": 4729137.54,
+    "factor": 1.972,
+    "output": 9325.86,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "General liability class premium",
+     "state": "NC",
+     "edition_effective_date": "2024-01-01"
+    }
+   },
+   {
+    "order": 2,
+    "step": "minimum_premium",
+    "state": "NC",
+    "input": 9325.86,
+    "output": 9325.86,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "Carrier general liability minimum premium",
+     "state": "NC",
+     "edition_effective_date": "2024-01-01"
+    }
+   }
+  ],
+  "standard_premium": 9325.86,
+  "final_premium": 9325.86,
+  "deposit": 10928.82,
+  "interim_billed": 0.0,
+  "adjustment": -1602.96,
+  "reconciliation": {
+   "estimated_premium": 10928.82,
+   "steps": [
+    {
+     "order": 1,
+     "kind": "finding",
+     "ref": "F1",
+     "description": "Payroll differences from the estimate not explained by other findings",
+     "amount": -1602.96,
+     "running_total": 9325.86
+    }
+   ],
+   "final_premium": 9325.86,
+   "residual": 0.0
+  }
+ },
+ "derived": {
+  "claims_match": [],
+  "rule_editions": [
+   {
+    "state": "NC",
+    "bureau": "ISO",
+    "edition_effective_date": "2024-01-01"
+   }
+  ],
+  "period_coverage": [],
+  "reconciliation": [],
+  "payroll_by_state": [
+   {
+    "state": "NC",
+    "amount": 0.0,
+    "computed_from": [
+     "exposure_by_state_class, payroll classes"
+    ]
+   }
+  ],
+  "governing_class": []
+ },
+ "data_quality": [],
+ "records_requests": [],
+ "what_would_change": [],
+ "ledger": {
+  "by_check": [
+   {
+    "check_id": "setup",
+    "fields": [
+     {
+      "field": "policy.period",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "scope",
+    "fields": [
+     {
+      "field": "records.entities_in_records",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "policy.named_insureds",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "completeness",
+    "fields": [
+     {
+      "field": "records.received",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "reconciliation",
+    "fields": [
+     {
+      "field": "sources.payroll",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "gl.subcontract_cost",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "workers",
+    "fields": [
+     {
+      "field": "workers[*].worker_type",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "exposure_measures",
+    "fields": [
+     {
+      "field": "gl.basis_amounts",
+      "status": "stated",
+      "decisive": true
+     },
+     {
+      "field": "gl.subcontract_cost",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "location",
+    "fields": [
+     {
+      "field": "policy.locations",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "classification",
+    "fields": [
+     {
+      "field": "subcontractors[*].coverage",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "premium",
+    "fields": [
+     {
+      "field": "policy.estimated_exposure",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   },
+   {
+    "check_id": "outcome",
+    "fields": []
+   }
+  ],
+  "by_finding": [
+   {
+    "instance_id": "F12-NC-53374",
+    "fields": [
+     {
+      "field": "gl.basis_amounts[0].amount",
+      "status": "stated",
+      "decisive": true
+     }
+    ]
+   }
+  ]
+ },
+ "model_contributions": [],
+ "review": {
+  "required": false,
+  "reviewer": null,
+  "decision": "not_required",
+  "decided_at": null,
+  "reason": null
+ },
+ "next_term_estimate": [
+  {
+   "state": "NC",
+   "class_code": "53374",
+   "basis": "gross_sales",
+   "amount": 4729137.54
+  }
+ ],
+ "trace": [
+  {
+   "rule_id": "DATE-CHECK",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "subcontractors[*].payments[*].amount",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "used": 1,
+    "out_of_period": 0,
+    "split": 0,
+    "unknown_period": 0,
+    "conflicts": 0
+   },
+   "explanation": "Date check: 1 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+  },
+  {
+   "rule_id": "CHK-SETUP",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.period.effective_date",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    },
+    {
+     "path": "policy.states_3a[*]",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "setup"
+   },
+   "explanation": "Setup check read its fields and raised setup"
+  },
+  {
+   "rule_id": "CHK-SCOPE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.entities_in_records[*].fein",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "policy.named_insureds[*].fein",
+     "values": 2,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "scope"
+   },
+   "explanation": "Scope check read its fields and raised scope"
+  },
+  {
+   "rule_id": "CHK-COMPLETENESS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.received[*].record_type",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "completeness"
+   },
+   "explanation": "Completeness check read its fields and raised completeness"
+  },
+  {
+   "rule_id": "CHK-RECONCILIATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "sources.payroll[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "reconciliation"
+   },
+   "explanation": "Reconciliation check read its fields and raised reconciliation"
+  },
+  {
+   "rule_id": "CHK-WORKERS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].worker_type",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "officers[*].title",
+     "values": 2,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "workers"
+   },
+   "explanation": "Workers check read its fields and raised workers"
+  },
+  {
+   "rule_id": "CHK-EXPOSURE-MEASURES",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].amount",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "workers[*].overtime[*].overtime_total",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "exposure_measures"
+   },
+   "explanation": "Exposure measures check read its fields and raised exposure_measures"
+  },
+  {
+   "rule_id": "CHK-LOCATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].pay_components[*].state",
+     "values": 0,
+     "documents": []
+    },
+    {
+     "path": "jobsites[*].state",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "location"
+   },
+   "explanation": "Location check read its fields and raised location"
+  },
+  {
+   "rule_id": "CHK-CLASSIFICATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].class_assignments[*].class_code",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "classification"
+   },
+   "explanation": "Classification check read its fields and raised classification"
+  },
+  {
+   "rule_id": "CHK-PREMIUM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    },
+    {
+     "path": "policy.estimated_exposure[*].amount",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "premium"
+   },
+   "explanation": "Premium check read its fields and raised premium"
+  },
+  {
+   "rule_id": "CHK-OUTCOME",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "checks": 1,
+    "check": "outcome"
+   },
+   "explanation": "Outcome check read its fields and raised outcome"
+  },
+  {
+   "rule_id": "F12",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "gl.basis_amounts[*].amount",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "finding_rounding_floor",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "findings": 1,
+    "floor": "1.00"
+   },
+   "explanation": "F12: 1.00 floor applied to general liability bases"
+  },
+  {
+   "rule_id": "F5",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "subcontractors[*].payments[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "F5: uninsured subcontractor payments charged"
+  },
+  {
+   "rule_id": "F-DECLARED",
+   "version": "1.0",
+   "inputs": [],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {},
+   "explanation": "Declared findings passed through"
+  },
+  {
+   "rule_id": "PS-GL-CLASS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "gl.basis_amounts[*].amount",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "gl_loss_costs",
+     "key": {
+      "state": "NC",
+      "class_code": "53374",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "premium": "9325.86"
+   },
+   "explanation": "General liability class premium of 9325.86"
+  },
+  {
+   "rule_id": "GL-PAYROLL-DEFINITION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "gl.basis_amounts",
+     "values": 4,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002"
+     ]
+    },
+    {
+     "path": "gl.subline_exposures[*].amount",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Allegheny Atlantic Insurance Company",
+      "state": "NC",
+      "item": "gl_minimum_premium",
+      "effective_from": "2025-04-01"
+     }
+    },
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "weeks_per_year",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "gl_payroll": 1,
+    "payroll": "0.00",
+    "minimum_added": "0.00"
+   },
+   "explanation": "General liability payroll: 0.00, minimum premium added 0.00"
+  },
+  {
+   "rule_id": "PS-GL-MINIMUM",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "gl.basis_amounts[*].amount",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": [
+      "D002"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "carrier_rating_values",
+     "key": {
+      "carrier": "Allegheny Atlantic Insurance Company",
+      "state": "NC",
+      "item": "gl_minimum_premium",
+      "effective_from": "2025-04-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "gl_payroll": 1,
+    "minimum": "500",
+    "final": "9325.86"
+   },
+   "explanation": "General liability minimum test gave final premium 9325.86"
+  },
+  {
+   "rule_id": "PS-RECONCILIATION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.estimated_exposure[*].amount",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "steps": 1,
+    "residual": 0.0
+   },
+   "explanation": "Reconciliation in 1 steps, residual 0.0"
+  },
+  {
+   "rule_id": "OUT-DATE-HOLDS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "timelines[*].conflicts[*].reason",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "held": 0
+   },
+   "explanation": "Findings held for a date conflict: 0"
+  },
+  {
+   "rule_id": "OUT-DECISION",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "policy.rating_factors[*].experience_mod",
+     "values": 1,
+     "from": "2025-04-01",
+     "to": "2026-03-31",
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "default_tolerance",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "code": "complete_return_premium",
+    "row": "4",
+    "due": "-1602.96",
+    "tolerance": "500.00"
+   },
+   "explanation": "Outcome complete_return_premium, by decision table row 4, with -1602.96 due against a tolerance of 500.00"
+  },
+  {
+   "rule_id": "OUT-INCOMPLETE",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.records_requested[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "requests": 0
+   },
+   "explanation": "Records requested: 0"
+  },
+  {
+   "rule_id": "OUT-CHECK-RESULTS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "records.received[*].record_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "raised": 1
+   },
+   "explanation": "Check results set, 1 checks raised findings"
+  },
+  {
+   "rule_id": "RETURN-PREMIUM-TIMING",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "billing.interim_adjustments",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "audit_clock",
+     "key": {
+      "state": "NC",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-04-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "refund_deadline": "2026-07-08",
+    "business_days": 45
+   },
+   "explanation": "Return premium by 2026-07-08"
+  }
+ ],
+ "ruleset": {
+  "id": "RS-R2-0026",
+  "content_hash": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc"
+ },
+ "date_check": {
+  "audit_period": {
+   "from": "2025-04-01",
+   "to": "2026-03-31"
+  },
+  "counts": {
+   "used": 1,
+   "out_of_period": 0,
+   "split": 0,
+   "unknown_period": 0,
+   "conflicts": 0
+  },
+  "out_of_period": [],
+  "split": [],
+  "unknown_period": [],
+  "conflicts": []
+ }
+}

@@ -125,10 +125,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 692 |
-| Derived, with formula and every input verified | 531 |
+| Exact location, printed text verified | 1190 |
+| Derived, with formula and every input verified | 567 |
 | Carrier system record | 105 |
-| Date printed where its validity says, and matching | 288 |
+| Date printed where its validity says, and matching | 318 |
 | Unverified | 0 |
 
 The August finding and the year's reconciliation.
@@ -169,7 +169,7 @@ Premium billed on the monthly reports against the final premium:
 
 ## The quality check
 
-tools/quality_check.py checked 12 files and 6007 labelled values.
+tools/quality_check.py checked 12 files and 7040 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ tools/quality_check.py checked 12 files and 6007 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2121 of 2121 confirmed (2100 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 3154 of 3154 confirmed (3133 exactly, 16 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 ## The expected files
 

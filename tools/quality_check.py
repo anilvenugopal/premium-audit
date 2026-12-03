@@ -13,6 +13,9 @@
 
 Usage: python tools/quality_check.py cases/<folder>
 """
+import tempfile
+TMP = tempfile.mkdtemp(prefix='check_')   # a folder for each run, so several runs can go side by side
+import atexit, shutil; atexit.register(shutil.rmtree, TMP, True)
 import json, os, re, sys, csv, io, subprocess, email, email.policy, datetime as dt, difflib, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'builder')); sys.path.insert(0, HERE)
 from parties import load_spec, index
@@ -51,7 +54,7 @@ def ocr_box(img, box, scale, inset=False, turn=False):
     c = img.crop((max(0, x0 - pad), max(0, y0 - pad), x1 + pad, y1 + pad)); c = c.resize((max(1, c.width * 2), max(1, c.height * 2)))
     if turn: c = c.rotate(180)   # a page scanned upside down is read the right way up
     psm = '6' if (box[3] - box[1]) > 14 else '7'   # a box of two or more lines is read as a block
-    c.save('/tmp/qc_crop.png'); return subprocess.run(['tesseract', '/tmp/qc_crop.png', '-', '--psm', psm], capture_output=True, text=True).stdout
+    c.save(TMP + '/qc_crop.png'); return subprocess.run(['tesseract', TMP + '/qc_crop.png', '-', '--psm', psm], capture_output=True, text=True).stdout
 
 def run(folder):
     R = Report(); docs_dir = f'{folder}/documents'
@@ -73,7 +76,7 @@ def run(folder):
                 texts[f] = m.get_body(preferencelist=('plain',)).get_content()
                 for part in m.walk():
                     if part.get_filename():
-                        ap = f"/tmp/qc_att_{part.get_filename()}"; open(ap, 'wb').write(part.get_payload(decode=True)); attachments[(f, part.get_filename())] = ap
+                        ap = f"{TMP}/qc_att_{part.get_filename()}"; open(ap, 'wb').write(part.get_payload(decode=True)); attachments[(f, part.get_filename())] = ap
                         if ap.endswith('.pdf'): texts[f] += '\n' + subprocess.run(['pdftotext', '-layout', ap, '-'], capture_output=True, text=True).stdout
                         elif ap.endswith('.docx'):
                             import docx; texts[f] += '\n' + '\n'.join(x.text for x in docx.Document(ap).paragraphs)
@@ -133,8 +136,8 @@ def run(folder):
                 else:
                     key = (path, fl['page'])
                     if key not in images:
-                        subprocess.run(['pdftoppm', '-r', '150', '-f', str(fl['page']), '-l', str(fl['page']), '-gray', '-png', path, '/tmp/qc_pg'])
-                        pg = sorted(x for x in os.listdir('/tmp') if x.startswith('qc_pg'))[-1]; images[key] = Image.open('/tmp/' + pg).convert('L'); os.remove('/tmp/' + pg)
+                        subprocess.run(['pdftoppm', '-r', '150', '-f', str(fl['page']), '-l', str(fl['page']), '-gray', '-png', path, TMP + '/qc_pg'])
+                        pg = sorted(x for x in os.listdir(TMP) if x.startswith('qc_pg'))[-1]; images[key] = Image.open(TMP + '/' + pg).convert('L'); os.remove(TMP + '/' + pg)
                     upside = any(pg.get('page') == fl['page'] and pg.get('orientation') == 180 for pg in l['pages'])
                     got = norm(ocr_box(images[key], fl['box'], 150 / 72, turn=upside)); ratio = difflib.SequenceMatcher(None, raw.lower(), digits(raw, got).lower()).ratio()
                     if ratio < 0.6: got = norm(ocr_box(images[key], [fl['box'][0] + 2, fl['box'][1] + 2, fl['box'][2] - 2, fl['box'][3] - 2], 150 / 72, inset=True, turn=upside)); ratio = difflib.SequenceMatcher(None, raw.lower(), digits(raw, got).lower()).ratio()

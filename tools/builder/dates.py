@@ -57,6 +57,8 @@ SPAN_PLAN = {'payroll_register_xlsx', 'dispatch_summary'}
 PERIOD_FIELD = {'policy_information_page': ('policy_period', True), 'voluntary_audit_form': ('policy_period', True), 'gl_declarations': ('policy_period', True), 'business_license': ('license_period', False)}
 DATE_FIELD = {'business_registration': 'filed_date', 'certificate_of_insurance': 'issue_date', 'irs_w9': 'w9_date', 'apprentice_agreement': 'signed_date', 'cancellation_notice': 'notice_date',
               'return_receipt': 'delivery_date', 'first_report_of_injury': 'prepared_date', 'carrier_snapshot': 'mcs150_date', 'license_record': 'license_issued'}
+MONTH_NUMBER = {n.lower(): i for i, n in enumerate(calendar.month_name) if n}
+MONTH_YEAR = re.compile(r'(?i)(' + '|'.join(calendar.month_name[1:]) + r')\s+(\d{4})')
 ROW_FIELDS = re.compile(r'^(row\[\]\.(date|week_ending|period|quarter)|row\[\]\[\]\.(date|quarter)|quarter)$')
 
 def _unbracket(n): return re.sub(r'\[[^\]]*\]', '[]', n)
@@ -98,6 +100,12 @@ def label_dates(doc, lab, plan_by_key, labs_by_key):
             if mo:
                 s0, e0 = parse_dates(mo[1])[0], parse_dates(mo[2])[0]
                 set_period(s0, e0 - dt.timedelta(days=1) if (e0.month, e0.day) == (s0.month, s0.day) and e0 > s0 else e0, 'printed', f); break
+    if 'period_start' not in out and 'document_date' not in out:
+        # a header line that is only a month and a year, such as "January 2026": the period is that month
+        for f in lab['fields']:
+            mo = MONTH_YEAR.fullmatch(f['raw'].strip()) if f['field'].startswith('header') else None
+            if mo:
+                s0 = dt.date(int(mo[2]), MONTH_NUMBER[mo[1].lower()], 1); set_period(s0, dt.date(s0.year, s0.month, calendar.monthrange(s0.year, s0.month)[1]), 'printed', f); break
     if 'period_start' not in out and 'document_date' not in out:
         # any other record with a labelled date of its own
         for name in sorted(set(DATE_FIELD.values()) | {'notice_date', 'issued_date', 'signed_date', 'date'}):

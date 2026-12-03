@@ -25,6 +25,9 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 | Write the MDM and party intelligence schemas | `python tools/matching_schema_gen.py` |
 | Write the payload and result schemas | `python tools/schema_gen.py` |
 | Write a case guide | `python tools/case_readme.py cases/<folder>` |
+| Run the payload engine on one case (reads the payload and the reference pack only) | `python tools/run_engine.py cases/<folder> [--decisions cases/<folder>/hitl.json]` |
+| Run the engine on every case, run the answer sheets, and print the 23-case table | `python tools/engine_batch.py --hitl --table` |
+| Compare an engine result with the answer key | `python tools/compare_to_key.py cases/<folder>` (or `--all`) |
 | Build the method page and examples viewer into dist/ | `python site/build.py` |
 
 ## Working rules
@@ -36,4 +39,5 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 - Three steps, three contracts. The audit sets the premium. MDM answers who is who: the MDM request is built from the payload alone and holds identity only. Party intelligence reads MDM's answer, the audit result and the flags raised before, and decides patterns and actions. Neither MDM nor party intelligence changes the premium.
 - After matching changes, rebuild the suite (`--suite`), then validate against `schemas/mdm.request.v0.3`, `schemas/mdm.response.v0.3` and `schemas/party_intelligence.result.v0.1`.
 - The method page must not name the tools or documents used to make it. After editing `site/site.js`, rebuild and open every section and every example view in a browser to check for script errors.
+- The engine (`tools/engine/`) reads one payload and the reference pack and nothing else of a case. It must not import `truth`, open `spec.json`, the truth files, the labels or the answer key. `tests/engine/test_guard.py` enforces it. A change to the builder, the payload or a rule must keep the engine result equal to the key: run `python tools/engine_batch.py --hitl`, then `python tools/compare_to_key.py --all`. A difference that cannot be removed goes in `tools/engine/accepted/<case>.json` with a written reason.
 - Writing in documents, guides and pages: plain English, no em dashes, no emoji.

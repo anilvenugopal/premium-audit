@@ -6,7 +6,7 @@ where it cannot conclude. A rule never guesses. No rate, limit or window is type
 """
 import re, calendar, datetime as dt
 from decimal import Decimal as D
-from common import m
+from money import m
 from rules import rule
 from rules_payroll import _row, _adjust, _review, _d
 

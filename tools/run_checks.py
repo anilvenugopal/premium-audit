@@ -59,4 +59,18 @@ for c in json.load(open(f'{root}/cases/manifest.json'))['cases']:
     ok &= not (pe or re_ or missing)
 found = wording_and_dates(root)
 print('wording and date problems', len(found)); [print('  ', p) for p in found]
-sys.exit(0 if ok and not found else 1)
+
+def engine_against_key(root):
+    """The engine result of each case, from the payload alone, against the answer key. A difference is open unless tools/engine/accepted lists it with a reason. The engine results are
+    written by tools/engine_batch.py."""
+    sys.path.insert(0, f'{root}/tools'); import compare_to_key as C
+    problems = []
+    for c in json.load(open(f'{root}/cases/manifest.json'))['cases']:
+        if c['status'] != 'built' or not c['case'].startswith('W') or int(c['case'][1:]) > 23: continue
+        rows = C.compare(f"{root}/cases/{c['folder']}")
+        if rows is None: problems.append(f"{c['case']}: no engine result"); continue
+        problems += [f"{c['case']}: {r['path']} key {r['key']} engine {r['engine']}" for r in rows if not r['accepted']]
+    return problems
+found_engine = engine_against_key(root)
+print('engine against key, open differences', len(found_engine)); [print('  ', p) for p in found_engine[:20]]
+sys.exit(0 if ok and not found and not found_engine else 1)

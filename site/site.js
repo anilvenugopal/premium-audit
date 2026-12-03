@@ -523,12 +523,28 @@ function infoPanel(kind, key, el){
     openPanel(human(s.step) + (s.class_code?' '+s.class_code:''), b + '</div>', el); return; }
 }
 
+function renderEngine(){
+  const e = current.engine, k = e.key, g = e.engine, money = v => v==null?'':fmtMoney(v);
+  const ids = [...new Set([...k.findings.map(f=>f.id), ...g.findings.map(f=>f.id)])];
+  const row = id => { const a = k.findings.find(f=>f.id===id), b = g.findings.find(f=>f.id===id); const same = a && b && a.status===b.status && a.exposure===b.exposure && a.premium===b.premium;
+    return `<tr class="${same?'':'diff'}"><td style="font-family:var(--mono)">${esc(id)}</td><td>${a?esc(human(a.status)):'Not raised'}</td><td class="num">${a?money(a.exposure):''}</td><td class="num">${a?money(a.premium):''}</td><td>${b?esc(human(b.status)):'Not raised'}</td><td class="num">${b?money(b.exposure):''}</td><td class="num">${b?money(b.premium):''}</td></tr>`; };
+  const diffs = e.differences.length ? `<h3>Differences</h3><div class="tbl-wrap"><table><thead><tr><th>Where</th><th>Expected result</th><th>Engine result</th><th>Reason</th></tr></thead><tbody>${e.differences.map(d=>`<tr><td style="font-family:var(--mono);font-size:12px">${esc(d.path)}</td><td>${esc(JSON.stringify(d.key))}</td><td>${esc(JSON.stringify(d.engine))}</td><td>${d.reason?esc(d.reason):'Open'}</td></tr>`).join('')}</tbody></table></div>` : '<p>The engine result matches the expected result on premium, outcome, findings, checks and review items.</p>';
+  const after = e.after_decisions ? `<h3>After the auditor's decisions</h3><p>The engine was run again with the answer sheet. Open review items: ${e.after_decisions.open_items}. Overrides recorded: ${e.after_decisions.overrides}. Review: ${esc(human(e.after_decisions.review))}. Final premium ${fmtMoney(e.after_decisions.premium)}, outcome ${esc(human(e.after_decisions.outcome))}.</p>` : '';
+  return `<div class="doc" style="max-width:1100px"><h2>Engine result</h2><p class="lede">The engine read this case's payload and the reference data, and nothing else. Its result is shown beside the expected result, which is computed from the true facts of the case. Rule set profile: ${esc(e.profile?e.profile.name:'standard')}.</p>
+   <div class="tbl-wrap"><table><thead><tr><th></th><th>Expected result</th><th>Engine result</th></tr></thead><tbody>
+   <tr><td>Final premium</td><td class="num">${fmtMoney(k.premium)}</td><td class="num">${fmtMoney(g.premium)}</td></tr>
+   <tr><td>Outcome</td><td>${esc(OUTCOMES[k.outcome]?OUTCOMES[k.outcome][0]:k.outcome)}</td><td>${esc(OUTCOMES[g.outcome]?OUTCOMES[g.outcome][0]:g.outcome)}</td></tr>
+   <tr><td>Review items</td><td>${esc(k.review_items.join(', ')||'None')}</td><td>${esc(g.review_items.join(', ')||'None')}</td></tr></tbody></table></div>
+   <h3>Findings</h3><div class="tbl-wrap"><table><thead><tr><th>Finding</th><th colspan="3">Expected result: status, exposure, premium</th><th colspan="3">Engine result: status, exposure, premium</th></tr></thead><tbody>${ids.map(row).join('')||'<tr><td colspan="7">No findings</td></tr>'}</tbody></table></div>
+   ${diffs}${after}</div>`;
+}
+
 function renderExamples(){
   current = DATA.find(d=>d.key===exState.key) || DATA[0];
   const cases = DATA.map(d=>`<button class="case-btn" data-key="${d.key}" aria-pressed="${d.key===current.key}"><b>${esc(d.label)}</b><span>${esc(d.insured)}</span></button>`).join('');
   return `<div class="ex-head"><h2>Examples</h2></div><nav class="ex-cases" aria-label="Cases">${cases}</nav>
-   <div class="ex-views" role="tablist">${current.payload?`<button class="view-btn" role="tab" data-exview="payload" aria-selected="${exState.view==='payload'}">Payload as a form</button><button class="view-btn" role="tab" data-exview="result" aria-selected="${exState.view==='result'}">Audit result</button>`:''}<button class="view-btn" role="tab" data-exview="party" aria-selected="${exState.view==='party' || !current.payload}">Party intelligence</button></div>
-   ${(exState.view==='party' || !current.payload)?renderParty():(exState.view==='payload'?renderPayload():renderResult())}`;
+   <div class="ex-views" role="tablist">${current.payload?`<button class="view-btn" role="tab" data-exview="payload" aria-selected="${exState.view==='payload'}">Payload as a form</button><button class="view-btn" role="tab" data-exview="result" aria-selected="${exState.view==='result'}">Audit result</button>${current.engine?`<button class="view-btn" role="tab" data-exview="engine" aria-selected="${exState.view==='engine'}">Engine result</button>`:''}`:''}<button class="view-btn" role="tab" data-exview="party" aria-selected="${exState.view==='party' || !current.payload}">Party intelligence</button></div>
+   ${(exState.view==='party' || !current.payload)?renderParty():(exState.view==='payload'?renderPayload():(exState.view==='engine' && current.engine?renderEngine():renderResult()))}`;
 }
 
 

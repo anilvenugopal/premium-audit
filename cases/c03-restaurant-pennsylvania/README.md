@@ -160,10 +160,10 @@ Every stated value in the expected payload names where it was read. The provenan
 
 | Provenance | Values |
 | --- | --- |
-| Exact location, printed text verified | 328 |
+| Exact location, printed text verified | 483 |
 | Derived, with formula and every input verified | 259 |
 | Carrier system record | 86 |
-| Date printed where its validity says, and matching | 126 |
+| Date printed where its validity says, and matching | 127 |
 | Unverified | 0 |
 
 Three values from the expected payload show the forms a source takes.
@@ -273,7 +273,7 @@ A server's tips for a quarter, added from the register cells. Pennsylvania count
 
 ## The quality check
 
-tools/quality_check.py checked 13 files and 5780 labelled values.
+tools/quality_check.py checked 13 files and 6589 labelled values.
 
 | Check | What it confirms | Errors | Warnings |
 | --- | --- | --- | --- |
@@ -285,7 +285,7 @@ tools/quality_check.py checked 13 files and 5780 labelled values.
 | dates | No printed date after the audit | 0 | 0 |
 | wording | No forbidden wording | 0 | 0 |
 | cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
-| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2047 of 2047 confirmed (1975 exactly, 67 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
+| payload against documents | Each value the payload cites is read from the document itself, without the labels: 2863 of 2863 confirmed (2791 exactly, 67 by OCR of the page, 5 by OCR of the value's region) | 0 | 0 |
 
 The warnings are OCR readings of scanned or photographed pages that differ from the label. They show what an extractor faces on those pages:
 

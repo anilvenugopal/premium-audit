@@ -466,6 +466,47 @@
               }
             ]
           }
+        },
+        {
+          "field": "workers[300].exception_support.field_duties",
+          "raw": "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running",
+          "value": true,
+          "source": {
+            "source_class": "document",
+            "document_id": "D011",
+            "page": 1,
+            "box": [
+              54,
+              172,
+              534.2,
+              184
+            ]
+          }
+        },
+        {
+          "field": "workers[300].exception_support.separated_work_area",
+          "raw": "Client sites, about 80 percent of time. Office for staging and repairs.",
+          "value": false,
+          "source": {
+            "source_class": "document",
+            "document_id": "D011",
+            "page": 1,
+            "box": [
+              54,
+              242,
+              326.2,
+              254
+            ]
+          }
+        },
+        {
+          "field": "workers[300].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
+          }
         }
       ],
       "checks_before_raising": [
@@ -513,6 +554,47 @@
                 "cell": "D35"
               }
             ]
+          }
+        },
+        {
+          "field": "workers[301].exception_support.field_duties",
+          "raw": "- Travels to client offices and stores to install, configure and repair hardware, including mounting equipment and running",
+          "value": true,
+          "source": {
+            "source_class": "document",
+            "document_id": "D011",
+            "page": 1,
+            "box": [
+              54,
+              172,
+              534.2,
+              184
+            ]
+          }
+        },
+        {
+          "field": "workers[301].exception_support.separated_work_area",
+          "raw": "Client sites, about 80 percent of time. Office for staging and repairs.",
+          "value": false,
+          "source": {
+            "source_class": "document",
+            "document_id": "D011",
+            "page": 1,
+            "box": [
+              54,
+              242,
+              326.2,
+              254
+            ]
+          }
+        },
+        {
+          "field": "workers[301].division_support.records_by_class",
+          "raw": "No time records by task among records received",
+          "value": false,
+          "source": {
+            "source_class": "derived",
+            "note": "All records received were searched"
           }
         }
       ],
@@ -1066,6 +1148,21 @@
             "field": "workers[300].class_assignments[0]",
             "status": "stated",
             "decisive": true
+          },
+          {
+            "field": "workers[300].exception_support.field_duties",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[300].exception_support.separated_work_area",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[300].division_support.records_by_class",
+            "status": "stated",
+            "decisive": true
           }
         ]
       },
@@ -1074,6 +1171,21 @@
         "fields": [
           {
             "field": "workers[301].class_assignments[0]",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].exception_support.field_duties",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].exception_support.separated_work_area",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[301].division_support.records_by_class",
             "status": "stated",
             "decisive": true
           }

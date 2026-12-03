@@ -5,7 +5,7 @@ ctx.acc['charges'], premium steps in the form of the result. A rule never guesse
 """
 import re
 from decimal import Decimal as D
-from common import m
+from money import m
 from rules import rule
 from rules_payroll import _row, _review, _d
 from rules_charges import _charge

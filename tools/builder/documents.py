@@ -152,7 +152,7 @@ def r_summary(c, rec, v, case, doc):
     g = {k: sum((r[k] for r in v['rows']), D(0)) for k in ('gross', 'ot_pay', 'tips', 'service_charge')}
     out.append(['**Company Total', '', '', '', '', '', fmt(g['ot_pay']), fmt(g['service_charge']), fmt(g['tips']), fmt(g['gross']), '', ''])
     last = len(out) - 1; q = v['quarter']
-    COLS = {0: 'emp', 1: 'name', 2: 'dept', 5: 'regular', 6: 'overtime', 7: 'service_charge', 8: 'tips', 9: 'gross'}
+    COLS = {0: 'emp', 1: 'name', 2: 'dept', 3: 'reg_hours', 4: 'ot_hours', 5: 'regular', 6: 'overtime', 7: 'service_charge', 8: 'tips', 9: 'gross'}
     def fp(ri, ci):
         if ri == last: return {9: f'quarter_total_gross[{q}]', 6: f'quarter_total_overtime[{q}]', 8: f'quarter_total_tips[{q}]'}.get(ci)
         if not str(out[ri][0]).startswith('**') and ci in COLS: return f'emp[{q}][{out[ri][0]}].{COLS[ci]}'
@@ -166,7 +166,7 @@ def combine_ot(case, r):
     if case.truth.person(r['emp_id']).get('overtime_shown_separately', True): return r
     r = dict(r); r['reg_hours'] += r['ot_hours']; r['reg_pay'] += r['ot_pay']; r['ot_hours'] = D(0); r['ot_pay'] = D(0); return r
 
-REG_COLS = {1: 'date', 2: 'emp', 3: 'name', 4: 'dept', 7: 'regular', 8: 'overtime', 9: 'service_charge', 10: 'bonus', 11: 'gross', 12: 'tips', 18: 'memo'}
+REG_COLS = {1: 'date', 2: 'emp', 3: 'name', 4: 'dept', 5: 'reg_hours', 6: 'ot_hours', 7: 'regular', 8: 'overtime', 9: 'service_charge', 10: 'bonus', 11: 'gross', 12: 'tips', 18: 'memo'}
 
 def finish_export(wb, ws, header_row, params, total_rows=None, total_cols=(), label_row='TOTAL'):
     """Gives a workbook the marks of a system export: frozen headings, set column widths, a report parameters tab and,
@@ -222,7 +222,7 @@ def render_register_xlsx(path, v, case, doc, doc_id):
             for col, nm in REG_COLS.items():
                 cv = ws.cell(rn, col).value
                 if cv is None or cv == '' or cv == 0.0: continue
-                raw = cv.strftime('%m/%d/%Y') if hasattr(cv, 'strftime') else (f'{cv:,.2f}' if isinstance(cv, float) else str(cv))
+                raw = cv.strftime('%m/%d/%Y') if hasattr(cv, 'strftime') else ((f'{cv:g}' if nm in ('reg_hours', 'ot_hours') else f'{cv:,.2f}') if isinstance(cv, float) else str(cv))   # hours show as the cell shows them, without a fixed number of decimals
                 lab['fields'].append({'field': f"row[{pd}][{r['emp_id']}].{nm}", 'raw': raw, 'value': str(cv), 'sheet': 'Payroll Register', 'cell': f'{openpyxl.utils.get_column_letter(col)}{rn}'})
             for k in keys: tot[k] += r[k]
         ws.append(['Check Date Total', None, f'{len(blk)} checks', None, None, None] + [float(tot[k]) for k in keys]); [setattr(c_, 'font', Font(bold=True)) for c_ in ws[ws.max_row]]
@@ -604,7 +604,9 @@ def m_monthly(case, doc):
 @renderer('monthly_reports_statement')
 def r_monthly(c, rec, v, case, doc):
     cols = ['Month'] + [f'>Code {x}' for x in v['codes']] + ['>Total reported', '>Filed']
-    F.table_doc(c, rec, 'payroll_report', v['header'], cols, v['rows'], [60] + [int(300 / len(v['codes']))] * len(v['codes']) + [90, 80], font=8.5, row_h=14)
+    names_ = {0: 'month', **{1 + i: f'payroll[{x}]' for i, x in enumerate(v['codes'])}, 1 + len(v['codes']): 'total', 2 + len(v['codes']): 'filed'}
+    fp = lambda ri, ci: f"report[{v['rows'][ri][0][3:]}-{v['rows'][ri][0][:2]}].{names_[ci]}" if ci in names_ else None
+    F.table_doc(c, rec, 'payroll_report', v['header'], cols, v['rows'], [60] + [int(300 / len(v['codes']))] * len(v['codes']) + [90, 80], font=8.5, row_h=14, field_prefix=fp)
 
 
 # ---------------------------------------------------------------- forms added for party evidence
