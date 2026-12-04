@@ -2981,6 +2981,40 @@
    ],
    "send_to_matching": true,
    "phone": "(678) 555-0139"
+  },
+  {
+   "party_id": "ORG-0099",
+   "legal_name": "Granite State Building Supply, Inc.",
+   "entity_type": "corporation",
+   "fein": "69-1936052",
+   "names": [
+    {
+     "name": "Granite State Building Supply, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Granite State Building Supply",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "415 Gold Street",
+     "city": "Manchester",
+     "state": "NH",
+     "zip": "03103"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W31",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(603) 555-0153"
   }
  ],
  "people": [
@@ -4840,6 +4874,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0094",
+   "name": "Russell Bouchard",
+   "names": [
+    {
+     "name": "Russell Bouchard",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W31",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0095",
+   "name": "Linda Pelkey",
+   "names": [
+    {
+     "name": "Linda Pelkey",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W31",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5438,6 +5508,13 @@
   {
    "from": "PER-0092",
    "to": "ORG-0098",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0094",
+   "to": "ORG-0099",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"

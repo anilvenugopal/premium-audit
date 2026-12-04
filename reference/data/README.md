@@ -8,14 +8,14 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [audit_requirements](audit_requirements.md) | 2 | One row per state, requirement and effective period | none yet |
 | [audit_type_rules](audit_type_rules.md) | 3 | One row per state and effective period | AUDIT-TYPE-CHECK |
 | [cancellation_rules](cancellation_rules.md) | 8 | One row per state, reason and effective period | CANCELLATION-METHOD |
-| [carrier_rating_values](carrier_rating_values.md) | 250 | One row per carrier, state, item and effective period | EXPENSE-CONSTANT-POLICY, GL-COVERAGE-PARTS, GL-PAYROLL-DEFINITION, PS-EXPENSE-CONSTANT, PS-GL-MINIMUM, PS-MANUAL, PS-MINIMUM, PS-STOP-GAP |
-| [class_codes](class_codes.md) | 82 | One row per state, class code and effective period | CLASSIFICATION-WORDING, FARM-OPERATIONS, GENERAL-EXCLUSIONS, GENERAL-INCLUSION-EXCLUSION, GOVERNING-CLASS-ASSIGNMENT, MERCANTILE-CLASSIFICATION, NY-PAYROLL-LIMITATION, OVERTIME-EXCLUSION, PRINCIPAL-BUSINESS, STANDARD-EXCEPTION-8748-DRAFTING, STANDARD-EXCEPTION-FIELD-DUTIES, UNCLASSIFIED-BUSINESS, USLH-LOADING |
+| [carrier_rating_values](carrier_rating_values.md) | 260 | One row per carrier, state, item and effective period | EXPENSE-CONSTANT-POLICY, GL-COVERAGE-PARTS, GL-PAYROLL-DEFINITION, PS-EXPENSE-CONSTANT, PS-GL-MINIMUM, PS-MANUAL, PS-MINIMUM, PS-STOP-GAP |
+| [class_codes](class_codes.md) | 85 | One row per state, class code and effective period | CLASSIFICATION-WORDING, FARM-OPERATIONS, GENERAL-EXCLUSIONS, GENERAL-INCLUSION-EXCLUSION, GOVERNING-CLASS-ASSIGNMENT, MERCANTILE-CLASSIFICATION, NY-PAYROLL-LIMITATION, OVERTIME-EXCLUSION, PRINCIPAL-BUSINESS, STANDARD-EXCEPTION-8748-DRAFTING, STANDARD-EXCEPTION-FIELD-DUTIES, UNCLASSIFIED-BUSINESS, USLH-LOADING |
 | [classification_correction](classification_correction.md) | 9 | One row per state, direction, window and condition | CLASSIFICATION-CORRECTION-TIMING |
 | [classification_rules](classification_rules.md) | 7 | One row per state, rule and effective period | APPEAL-AND-REAUDIT-WINDOWS, BUREAU-OVERRIDES, GOVERNING-CLASS-ASSIGNMENT, INTERCHANGE-OF-LABOR, MULTIPLE-BASIC-CLASSES |
 | [code_crosswalk](code_crosswalk.md) | 9 | One row per pair | none yet |
 | [construction_wage_credit](construction_wage_credit.md) | 49 | One row per state, program, class, band and effective period | CONSTRUCTION-WAGE-CREDIT |
 | [date_rules](date_rules.md) | 5 | One row per rule and effective period | AUDIT-PERIOD, DATE-CHECK, LONG-TERM-POLICY-UNITS |
-| [deductible_ler](deductible_ler.md) | 1638 | One row per state, deductible, hazard group and effective period | DEDUCTIBLE-POLICY |
+| [deductible_ler](deductible_ler.md) | 1764 | One row per state, deductible, hazard group and effective period | DEDUCTIBLE-POLICY |
 | [disease_loadings](disease_loadings.md) | 2 | One row per state, class, kind and effective period | DISEASE-LOADING |
 | [el_increased_limits](el_increased_limits.md) | 90 | One row per state, limits and effective period | INCREASED-LIMITS-CHARGE |
 | [expense_allowance](expense_allowance.md) | 14 | One row per state and effective period | EXPENSE-ALLOWANCE |
@@ -28,18 +28,18 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [gl_loss_costs](gl_loss_costs.md) | 10 | One row per state, class and effective period | GL-COVERAGE-PARTS, PS-GL-CLASS |
 | [gl_sales_items](gl_sales_items.md) | 16 | One row per item and effective period | GL-GROSS-SALES |
 | [jurisdictions](jurisdictions.md) | 51 | One row per state | BUREAU-OVERRIDES, PS-TERRORISM |
-| [loss_costs](loss_costs.md) | 173 | One row per state, class code and effective period | DIVISION-OF-PAYROLL, INTERCHANGE-OF-LABOR, MULTIPLE-BASIC-CLASSES, PS-MANUAL, VOLUNTARY-COMPENSATION |
+| [loss_costs](loss_costs.md) | 179 | One row per state, class code and effective period | DIVISION-OF-PAYROLL, INTERCHANGE-OF-LABOR, MULTIPLE-BASIC-CLASSES, PS-MANUAL, VOLUNTARY-COMPENSATION |
 | [noncompliance](noncompliance.md) | 10 | One row per state and effective period | NONCOMPLIANCE-BY-STATE, PS-NONCOMPLIANCE |
 | [ny_payroll_limitation](ny_payroll_limitation.md) | 3 | One row per state and effective period | NY-PAYROLL-LIMITATION |
-| [officer_limits](officer_limits.md) | 90 | One row per state, owner type and effective period | F7-EXCL, F7-LIMIT, OFFICER-EDGE-CASES |
+| [officer_limits](officer_limits.md) | 96 | One row per state, owner type and effective period | F7-EXCL, F7-LIMIT, OFFICER-EDGE-CASES |
 | [overtime_rules](overtime_rules.md) | 6 | One row per state, rule and effective period | OVERTIME-EXCLUSION |
 | [payroll_rules](payroll_rules.md) | 219 | One row per state, rule and effective period | F8-OT, F8-TIPS, PAYROLL-COMPONENT-TREATMENT |
-| [premium_algorithm](premium_algorithm.md) | 207 | One row per state, step and effective period | SCHEDULE-RATING-AT-AUDIT, ZERO-EXPOSURE |
+| [premium_algorithm](premium_algorithm.md) | 216 | One row per state, step and effective period | SCHEDULE-RATING-AT-AUDIT, ZERO-EXPOSURE |
 | [premium_credits](premium_credits.md) | 3 | One row per state, credit type and effective period | PREMIUM-CREDIT-VERIFICATION |
-| [premium_discount](premium_discount.md) | 376 | One row per carrier, state, table type, band and effective period | PS-DISCOUNT |
+| [premium_discount](premium_discount.md) | 392 | One row per carrier, state, table type, band and effective period | PS-DISCOUNT |
 | [retro_tax_multipliers](retro_tax_multipliers.md) | 6 | One row per state and effective period | none yet |
 | [rule_parameters](rule_parameters.md) | 15 | One row per rule parameter and effective period | F1, F12, F2-MONTH, F7-LIMIT, F8-OT, F8-TIPS, GL-AREA-ADMISSIONS-TOTAL-COST, GL-PAYROLL-DEFINITION, OFFICER-EDGE-CASES, OUT-DECISION, PS-GL-CLASS, VEHICLES-UNDER-CONTRACT, VERIFICATION-940-943 |
-| [state_misc_values](state_misc_values.md) | 114 | One row per state, item and effective period | NON-PAYROLL-BASIS, PS-TERRORISM |
+| [state_misc_values](state_misc_values.md) | 122 | One row per state, item and effective period | NON-PAYROLL-BASIS, PS-TERRORISM |
 | [statistical_codes](statistical_codes.md) | 14 | One row per code and scope | none yet |
 | [statistical_reporting](statistical_reporting.md) | 5 | One row per report and effective period | STATISTICAL-REPORT |
 | [subcontractor_minimums](subcontractor_minimums.md) | 3 | One row per state, type and effective period | F5 |

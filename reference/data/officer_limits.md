@@ -45,10 +45,10 @@ Code that names it: tools/builder/evaluate.py, tools/builder/rules_payroll.py, t
 
 ## What it holds now
 
-90 rows. States: 23 states.
+96 rows. States: 24 states.
 Effective dates run from 2024-01-01 to 2026-09-01.
-Verified: needs_licensed_confirmation 89, public_fact 1.
-Most common sources: Near published NCCI-state levels (78 rows); Unit and value to confirm against the bureau table (8 rows); PCRB Filing C-387, designated auditable payrolls memorandum (1 rows).
+Verified: needs_licensed_confirmation 95, public_fact 1.
+Most common sources: Near published NCCI-state levels (84 rows); Unit and value to confirm against the bureau table (8 rows); PCRB Filing C-387, designated auditable payrolls memorandum (1 rows).
 
 ## Known gaps
 

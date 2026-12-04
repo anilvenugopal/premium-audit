@@ -585,7 +585,7 @@ class Evaluation:
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'], **self.noncompliance_given(ctx))
         self.run_stage('outcome', ctx, **self.statistical_given(ctx), **self.zero_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
@@ -691,6 +691,13 @@ class Evaluation:
         pol = self.spec['policy']
         return {'period': {'policy_start': pol['effective'], 'policy_end': (dt.date.fromisoformat((pol.get('cancellation') or {}).get('date') or pol['expiration']) - dt.timedelta(days=1)).isoformat(), 'audit_from': ap['from'], 'audit_to': ap['to']}}
 
+    def noncompliance_given(self, ctx):
+        """The facts for NONCOMPLIANCE-BY-STATE: whether the endorsement was on the policy at inception, how many times the carrier asked for the records, and the estimated premium. Only an audit that was completed, on a policy that carries the endorsement, asks for the check:
+        it prices the charge the carrier was entitled to, and the charge is removed because the records came."""
+        pol = self.spec['policy']; end = [e for e in pol.get('endorsements', []) if e['change_type'] == 'noncompliance_charge']
+        if not end or ctx.vars.get('noncompliant') or not self.spec['audit'].get('attempts'): return {}
+        return {'noncompliance': {'state': pol['primary_state'], 'endorsement_at_inception': all(e['effective_date'] <= pol['effective'] for e in end), 'attempts': len(self.spec['audit']['attempts']), 'estimated_premium': self.deposit()}}
+
     def clock_given(self, ctx):
         """The facts for AUDIT-CLOCK: the state, the end of the policy, the day the audit was completed and the day the notice of additional premium was sent. Only a case whose workflow records a notice asks for the check."""
         n = self.spec['audit'].get('notice'); ar = bool(self.spec['policy'].get('assigned_risk'))
@@ -738,7 +745,7 @@ class Evaluation:
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
          'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(self.next_term(aud, work).items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'noncompliance': dict(ctx.acc['noncompliance'], applied=bool(ctx.vars.get('noncompliant')), reason='The charge is removed because the records came and the audit was completed' if not ctx.vars.get('noncompliant') else 'The records did not come')} if ctx.acc.get('noncompliance') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 

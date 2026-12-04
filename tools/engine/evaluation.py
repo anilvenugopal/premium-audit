@@ -81,7 +81,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         policy = {'primary_state': pl.state, 'states_3a': pl.states_3a, 'states_3c': {'rule': val(c3['rule']) if isinstance(c3['rule'], dict) else c3['rule'], 'states': [val(s) for s in c3['states']]},
                   'rating_plan': val(pol['rating_plan']) if isinstance(pol['rating_plan'], dict) else pol['rating_plan'], 'effective': str(pl.eff), 'expiration': str(pl.exp), 'number': p['header']['policy_number'],
                   'line': pl.line, 'named_insureds': [n['entity_id'] for n in pol['named_insureds']], 'stop_gap_states': [val(s) for s in pol['stop_gap_states']], 'federal_endorsements': [val(f) for f in pol['federal_endorsements']],
-                  'endorsements': [{'change_type': val(e['change_type']), 'waiver_type': val(e.get('waiver_type')), 'classes': [val(c) for c in e.get('classes') or []] or None, 'state': pl.state} for e in pol['endorsements']],
+                  'endorsements': [{'change_type': val(e['change_type']), 'effective_date': str(day(e['effective_date'])) if e.get('effective_date') else None, 'waiver_type': val(e.get('waiver_type')), 'classes': [val(c) for c in e.get('classes') or []] or None, 'state': pl.state} for e in pol['endorsements']],
                   'estimates': [{'state': k[0], 'class_code': k[1], 'amount': str(v)} for k, v in self.estimates.items()]}
         eu = [{'state': val(u.get('state')) or pl.state, 'class_code': val(u.get('class_code')), 'unit': val(u['unit']), 'count': str(val(u['count']))} for u in p.get('exposure_units', []) if val(u.get('unit')) and val(u.get('count')) is not None]
         pcs = [{'type': val(c['type']), 'state': val(c.get('state')) or pl.state, 'from': val(c.get('certified_from')), 'to': val(c.get('certified_to'))} for c in pol.get('premium_credits', []) if val(c.get('type'))]
@@ -103,6 +103,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         if canc and val(canc.get('is_cancelled')): policy['cancellation'] = {'date': val(canc['date']), 'initiated_by': val(canc.get('initiated_by'))}
         spec = {'policy': policy, 'carrier': pl.carrier, 'expected': {}, 'documents': [], 'tolerance': {},
                 'audit': {'audit_id': p['header']['audit_id'], 'engagement_id': p['header']['engagement_id'], 'completed_at': (pl.completed_on or str(pl.eff)) + 'T00:00:00Z', 'records_requested': [r['record_type'] for r in p['audit_workflow']['records_requested']],
+                          'attempts': [{'attempt_date': val(a_['attempt_date']), 'method': val(a_.get('method'))} for a_ in p['audit_workflow']['attempts']],
                           'response': 'none' if self.no_response() else None}}
         cc_ = [{'class_code': val(c_['class_code']), 'score': str(val(c_['score']))} for c_ in (p.get('operations') or {}).get('class_candidates', []) if val(c_.get('class_code')) and val(c_.get('score')) is not None]
         if cc_: spec['unclassified'] = {'candidates': cc_}

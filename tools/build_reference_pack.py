@@ -200,7 +200,7 @@ OTHER_CYCLE = {'CA': ('09-01', True), 'PA': ('04-01', False), 'NJ': ('01-01', Fa
 PRICING = {'NJ': ('rate', False), 'WI': ('rate', False), 'MA': ('rate', False), 'FL': ('rate', True), 'CA': ('pure_premium', False), 'MI': ('pure_premium', True), 'MN': ('pure_premium', True), 'DE': ('rate', True), 'IN': ('loss_cost', True), 'NC': ('loss_cost', True)}
 PHASE = {'CA': '1', 'NY': '2', 'PA': '2', 'DE': '2', 'NJ': '2', 'WI': '2', 'MI': '2', 'NC': '3', 'MN': '3', 'MA': '3', 'IN': '3'}
 CARRIERS = {'Peachstate Mutual Insurance Company': ('GA', 'TN', 'AL', 'MS', 'FL', 'VA'), 'Prairie Shield Casualty Company': ('IL', 'MO', 'WI', 'MI', 'MN', 'IN', 'OK', 'TX', 'LA'),
-            'Allegheny Atlantic Insurance Company': ('PA', 'NJ', 'NY', 'MA', 'NC'), 'Pacific Crest Indemnity Company': ('CA', 'OR', 'AZ', 'WA')}
+            'Allegheny Atlantic Insurance Company': ('PA', 'NJ', 'NY', 'MA', 'NC', 'NH'), 'Pacific Crest Indemnity Company': ('CA', 'OR', 'AZ', 'WA')}
 CL = {'state': sorted(STATES), 'state_or_all': ['ALL'] + sorted(STATES), 'state_or_ncci': ['NCCI'] + sorted(STATES), 'bureau': ['NCCI', 'STATE_FUND'] + sorted(BUREAU.values()), 'market': ['ncci', 'independent', 'monopolistic'],
  'pricing_type': ['loss_cost', 'pure_premium', 'rate', 'none'], 'industry_group': ['Manufacturing', 'Contracting', 'Office and Clerical', 'Goods and Services', 'Miscellaneous'], 'hazard_group': list('ABCDEFG'), 'premium_basis': ['payroll', 'per_capita'],
  'federal_flag': ['F', 'M'], 'dual_wage_side': ['high', 'low'], 'footnote_flag_set': ['F', 'M', 'N', 'P', '*', 'F*', 'M*', 'N*', 'P*'],
@@ -261,7 +261,7 @@ CA = {'5140': ('Electrical Wiring — within buildings — including installatio
 CA_DUAL = {'5140': ('high', '5190'), '5190': ('low', '5140')}
 NEED = {'GA': ['5551', '8810', '8742', '8017', '8292', '7380', '5403'], 'TN': ['9082', '9083', '8810', '7219', '7228', '7229', '99020'], 'AL': ['7219', '7228', '7229', '8810'], 'MS': ['7219', '7228', '7229', '8810'], 'AZ': ['8017', '8292', '8810'],
         'VA': ['8810', '8742', '8803', '99010'], 'IL': ['3632', '8810', '8742'], 'FL': ['5645', '5403', '8810', '5437', '7370'], 'TX': ['8018', '7380', '8810', '9014'], 'OK': ['8018', '7380', '8810'], 'LA': ['8018', '7380', '8810', '5403'], 'OR': ['5403', '8810'],
-        'MO': ['8810', '7380'], 'NJ': ['6005', '5403', '8810', '5190'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810'], 'NC': ['8810']}
+        'MO': ['8810', '7380'], 'NJ': ['6005', '5403', '8810', '5190'], 'NH': ['8018', '7380', '8810'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810'], 'NC': ['8810']}
 SF = {'GA': 1.0, 'TN': 0.7, 'AL': 1.1, 'MS': 1.0, 'MO': 1.0, 'AZ': 0.85, 'VA': 0.8, 'FL': 1.45, 'IL': 1.35, 'TX': 0.55, 'OK': 1.0, 'LA': 1.1, 'OR': 0.9, 'NJ': 2.2, 'WI': 1.4, 'MI': 0.9, 'MN': 1.1, 'MA': 1.3, 'IN': 0.6, 'NY': 1.6, 'NC': 0.9, 'PA': 1.0, 'CA': 1.0}
 CHG26 = {'GA': -0.088, 'TN': -0.02, 'TX': -0.038, 'PA': -0.0122, 'NJ': -0.043, 'WI': -0.0197, 'NY': -0.219, 'AL': -0.045, 'LA': -0.053, 'CA': -0.03}
 def three_decimals(s, eff):  # precision the bureau files for an edition

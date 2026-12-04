@@ -42,10 +42,10 @@ Code that names it: tools/builder/evaluate.py, tools/schema_gen.py.
 
 ## What it holds now
 
-376 rows. States: 23 states.
+392 rows. States: 24 states.
 Effective dates run from 2024-07-01 to 2026-10-01.
-Verified: design_decision 376.
-Most common sources: Case carrier filing (376 rows).
+Verified: design_decision 392.
+Most common sources: Case carrier filing (392 rows).
 
 ## Known gaps
 

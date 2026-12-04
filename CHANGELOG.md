@@ -1405,3 +1405,15 @@ Cases rebuilt: none. Result changes: none.
 - **Example payload.** `docs/examples/upload-payload-minimal.json` is a small audit payload for trying Load a payload file: a Georgia workers' compensation policy for a sole proprietor with no workers. It was trimmed from the smallest library case until the payload schema, the audit and matching all still accepted it, and then given invented names and ids. It validates, runs to the minimum premium (1,296.00, no findings, no review items) and matches with no flags.
 - **Matching an uploaded payload.** A payload without `records.other_parties` passed the schema and the audit, and then matching failed with a server error. The matching step of an uploaded payload now answers 400 with the reason. A library case still raises the error, because for one it is a bug. `tests/demo/test_demo_api.py` uploads the example, runs it and checks the refusal.
 - **README.** It now covers how to start the demonstration, running the server from your own Python, using the screens, the resets, loading a payload, the setup and commands for the builder, the tests, and the layout.
+
+### 2026-12-04, case W31: a New Hampshire distributor that ignored the audit requests
+
+Cases rebuilt: W31 (new). Result changes: none to the other cases. W31: final premium 12,103.80, deposit 9,258.81, additional premium 2,844.99, outcome complete with additional premium, collectability refund only, noncompliance charge of 27,776.43 priced and not applied.
+
+The specification's "10-day waiver window" is not in any rule or table, so it is not in the case. The endorsement text says what happens: if the insured later allows the audit, the carrier computes the final premium on the audited exposure and removes the charge. Granite State Building Supply, Inc. (Manchester, classes 8018, 7380 and 8810) ignored three requests and sent its records on 2 July 2026. The audit was completed on 12 August 2026, after New Hampshire's 120 day deadline of 30 July.
+
+Changes this needed:
+- **Reference pack.** New Hampshire classes 8018, 7380 and 8810, its rates, officer limits, premium algorithm and the Allegheny Atlantic carrier's New Hampshire values, added through the generator.
+- **Result.** The `noncompliance` section (already in schema 0.3) gains `applied` and `reason`.
+- **The answer key and the engine.** The rule `NONCOMPLIANCE-BY-STATE` runs for an audit that was completed on a policy that carries the endorsement (change type `noncompliance_charge`, attached at inception), with the number of documented attempts and the estimated premium. A policy whose insured sent nothing keeps the existing path. The engine's facts now carry the attempts and the endorsement dates.
+- **Audit clock.** W31 sets a notice, so the audit clock runs and marks the additional premium refund only because the audit was late.

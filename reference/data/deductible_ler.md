@@ -40,10 +40,10 @@ Code that names it: tools/builder/rules_charges.py.
 
 ## What it holds now
 
-1638 rows. States: AL, AZ, FL, GA, IL, LA, MO, MS, OK, OR, TN, TX, VA.
+1764 rows. States: AL, AZ, FL, GA, IL, LA, MO, MS, NH, OK, OR, TN, TX, VA.
 Effective dates run from 2025-01-01 to 2026-07-01.
-Verified: needs_licensed_confirmation 1638.
-Most common sources: Shape of the Georgia table (1638 rows).
+Verified: needs_licensed_confirmation 1764.
+Most common sources: Shape of the Georgia table (1764 rows).
 
 ## Known gaps
 
