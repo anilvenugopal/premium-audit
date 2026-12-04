@@ -562,7 +562,7 @@ def build_payload(case, figs):
                                    else derived(spec['operations_description'], 'A summary of the operations the records show', [loc(k_, f_) for k_, f_ in spec['operations_evidence']]) if spec.get('operations_evidence')
                                    else E(spec['operations_description'], source={'source_class': 'document', 'document_id': case.doc_ids[spec['operations_source']]}, conf=0.9))},
      'sources': {'payroll': sources, 'sales': []}, 'workers': workers,
-     'officers': [{'worker_id': p['id'], 'addresses': officer_addresses(p['name']), 'title': officer_title(p), 'entity_type': E(p['officer']['entity_type'], source=sysref('policy.json', 'PP-1')),
+     'officers': [{**({'worker_id': p['id']} if p['id'] in {w_['worker_id'] for w_ in workers} else {'name': E(p['name'], source=sysref('underwriting.json', 'SUB')), 'entity_id': p['entity']}), 'addresses': officer_addresses(p['name']), 'title': officer_title(p), 'entity_type': E(p['officer']['entity_type'], source=sysref('policy.json', 'PP-1')),
                    'state': E(p['state'], source=sysref('policy.json', 'PP-1')), 'election': E(p['officer']['election'], source=sysref('policy.json', 'PP-1')),
                    **({'election_expires': exemption_expiry(p)} if p['officer'].get('excluded_until') and exemption_expiry(p) else {})} for p in truth.people if p.get('officer')]
                  + [{'name': E(o['name'], source=sysref('underwriting.json', 'SUB')), 'addresses': officer_addresses(o['name']), 'entity_id': ent_by_name[o['company']], 'title': E(o['title'], source=sysref('underwriting.json', 'SUB')), 'election': E(None)}

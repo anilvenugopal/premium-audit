@@ -284,7 +284,7 @@ result = {
       "model_calls":{"type":"integer","minimum":0,"description":"Number of model calls in this run. Zero means fully deterministic."}},
       required=["run_id","completed_at","payload_fingerprint","ruleset_fingerprint","engine_version","model_calls"])},
     required=["audit_id","policy_number","line","format_version","run"]),
-  "outcome":obj({"code":{"enum":["complete_no_material_change","complete_additional_premium","complete_return_premium","complete_auditor_review","incomplete_records_requested","non_compliant"]},
+  "outcome":obj({"code":{"enum":["complete_no_material_change","complete_additional_premium","complete_return_premium","complete_auditor_review","incomplete_records_requested","non_compliant","complete_zero_exposure"]},
     "reason_code":{"type":"string"},
     "review_items":arr(obj({"item_id":ID,"text":{"type":"string"},"field":{"type":"string"},"finding_instance":{"type":"string"},"who_confirms":{"enum":["auditor","insured","agent","underwriting","special_investigations"]}},required=["item_id","text","who_confirms"]))},
     required=["code","review_items"]),

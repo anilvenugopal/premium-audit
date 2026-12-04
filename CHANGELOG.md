@@ -1349,3 +1349,17 @@ Changes this needed:
 ### 2026-12-04, the start script without a container uses a virtual environment
 
 `tools/demo/start.sh` installed the requirements into the system Python when no container tool was found, which Debian and Ubuntu refuse (PEP 668). It now makes a virtual environment in `.venv` (ignored by git), installs `requirements-demo.txt` there, and runs `prepare.py` and the server from it. It warns when `pdftoppm` is missing and says to install `python3-venv` when the environment cannot be made. Checked from a fresh environment: 29 cases listed, including W25, W28, W29, W30 and W33.
+
+### 2026-12-04, case W26: a Georgia sole proprietor with no exposure
+
+Cases rebuilt: W26 (new). Result changes: none to the other cases (each older case was rebuilt in a scratch copy and its payload and result are identical). W26: final premium 1,296.00 (the minimum premium), deposit 3,577.00, return premium 2,281.00, outcome `complete_zero_exposure`, no-exposure statistical report.
+
+Dale Whitlock, a finish carpenter in Gainesville, works alone, paid no wages and is excluded from the policy as a sole proprietor. He estimated $60,000 of payroll in case he hired help. Every class has no audited exposure.
+
+Changes this needed:
+- **Result schema.** The outcome code `complete_zero_exposure` is added to schema 0.3, as the rule record for ZERO-EXPOSURE asked for.
+- **The answer key and the engine.** The rule `ZERO-EXPOSURE` runs in the outcome stage with the audited exposure of every class the policy was written for, and it replaces the outcome of the decision table. It leaves a rule-set trace and the statistical report as a no-exposure report. The minimum premium of a policy with no audited exposure is taken from the classes the policy was written for.
+- **The engine reads a reply.** A payroll report form the insured filled in counts as a reply to the audit request, so an insured who sent no payroll records because there was no payroll is not treated as having sent nothing.
+- **The payload.** An officer who is on no payroll is listed with a name and an entity, not a worker id. Nothing else about officers changes.
+- **The builder.** A case can have no payroll rows, and so no 941, wage report or register. W26 has a note from the insured, the payroll report form, the information page and the state employer account statement.
+- **Display.** The outcome has a label in the demonstration and in the method page.

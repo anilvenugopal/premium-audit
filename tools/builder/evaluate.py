@@ -580,7 +580,7 @@ class Evaluation:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
-        self.run_stage('outcome', ctx, **self.statistical_given(ctx))
+        self.run_stage('outcome', ctx, **self.statistical_given(ctx), **self.zero_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
 
@@ -649,6 +649,11 @@ class Evaluation:
             for c, v in split(amt, ins_sh).items(): out[(p['state'], c)] = out.get((p['state'], c), D(0)) - v
             for c, v in split(amt, aud_sh).items(): out[(p['state'], c)] = out.get((p['state'], c), D(0)) + v
         return {k: v for k, v in out.items() if v}
+
+    def zero_given(self, ctx):
+        """The facts for ZERO-EXPOSURE: the audited exposure of every class the policy was written for or the audit found. An audit that was not completed has none."""
+        if ctx.vars.get('noncompliant') or any(ctx.aud.values()): return {}      # the rule is asked for only when the audit found no exposure at all
+        return {'classes': [{'state': s, 'class_code': c, 'exposure': ctx.aud.get((s, c), D(0))} for s, c in sorted(set(ctx.aud) | set(self.estimates))]}
 
     def statistical_given(self, ctx):
         """The facts for STATISTICAL-REPORT: the audited exposure by state and class with the manual rate and premium of each, and the policy start. An audit that was not completed has no audited exposure to report.
@@ -1235,7 +1240,8 @@ def ps_terrorism(ctx, inputs, params):
 def ps_minimum(ctx, inputs, params):
     ev, exp = ctx.ev, inputs['exp']; st = ctx.spec['policy']['primary_state']; v = ctx.vars
     cv = lambda i: params.value('carrier_rating_values', carrier=ev.carrier, state=st, item=i)
-    minp = min(max(ev.rate(s, c) for (s, c) in exp) * cv('minimum_premium_multiplier') + v['ec'], cv('minimum_premium_maximum'))
+    classes = list(exp) or list(ev.estimates)      # a policy with no audited exposure takes the minimum of the classes it was written for
+    minp = min(max(ev.rate(s, c) for (s, c) in classes) * cv('minimum_premium_multiplier') + v['ec'], cv('minimum_premium_maximum'))
     v['fin'] = m(max(minp, v['std'] - v['disc'] + v['ec'] + v['tc']))
     _step(ctx, 'minimum_premium', state=st, input=float(v['std'] - v['disc'] + v['ec'] + v['tc']), output=float(v['fin']), rule=_ref(ctx, 'Minimum premium'))
     return {'minimum': m(minp), 'final': v['fin']}

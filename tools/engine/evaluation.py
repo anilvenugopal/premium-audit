@@ -122,9 +122,9 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         return spec
 
     def no_response(self):
-        """No records came back after the attempts: nothing was received except the policy's own documents."""
+        """No records came back after the attempts: nothing was received except the policy's own documents. A payroll report form the insured filled in is a reply, even where the insured paid no payroll."""
         p = self.pl.p; rec = p['records']['received']
-        return bool(p['audit_workflow']['attempts']) and not any(r['record_type'] in ('payroll_register', 'irs_941', 'general_ledger', 'payroll_summary', 'sales_tax_return') for r in rec)
+        return bool(p['audit_workflow']['attempts']) and not any(r['record_type'] in ('payroll_register', 'irs_941', 'general_ledger', 'payroll_summary', 'sales_tax_return', 'voluntary_audit_form') for r in rec)
 
     def build_truth(self):
         pl, p = self.pl, self.pl.p

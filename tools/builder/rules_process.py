@@ -46,6 +46,7 @@ def zero_exposure(ctx, inputs, params):
     st = cl[0]['state']
     if not params.lookup('premium_algorithm', state=st, step_id='minimum_premium'): _review(ctx, 'ZERO-EXPOSURE', st, f'The rating algorithm of {st} has no minimum premium step'); return {}
     ctx.acc['outcome_override'] = {'code': 'complete_zero_exposure', 'reason': 'Every class has no exposure, so the minimum premium applies'}
+    ctx.vars['code'] = 'complete_zero_exposure'      # the outcome of the audit, in place of the one the decision table gave
     return {'outcome': 'complete_zero_exposure', 'minimum_premium_applies': True}
 
 

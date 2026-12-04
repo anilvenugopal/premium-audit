@@ -1,0 +1,1136 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000402",
+    "engagement_id": "ENG-2026-000203",
+    "policy_number": "WC-GA-3318204",
+    "line": "WC",
+    "audit_type": "mail",
+    "stage": "final",
+    "format_version": "0.4",
+    "profile": "premium_audit"
+  },
+  "policy": {
+    "named_insureds": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Dale Whitlock",
+          "value": "Dale Whitlock",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "other_names": [],
+        "fein": {
+          "status": "stated",
+          "raw": "89-6104772",
+          "value": "89-6104772",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "1417 Dogwood Lane, Gainesville, GA 30501",
+              "value": {
+                "street": "1417 Dogwood Lane",
+                "city": "Gainesville",
+                "state": "GA",
+                "zip": "30501"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              },
+              "valid": {
+                "kind": "period",
+                "basis": "system_record",
+                "from": "2025-03-01",
+                "to": "2026-02-28"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "period": {
+      "effective_date": {
+        "status": "stated",
+        "raw": "2025-03-01",
+        "value": "2025-03-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "expiration_date": {
+        "status": "stated",
+        "raw": "2026-03-01",
+        "value": "2026-03-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      }
+    },
+    "cancellation": {
+      "is_cancelled": {
+        "status": "stated",
+        "raw": "False",
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      }
+    },
+    "endorsements": [],
+    "states_3a": [
+      {
+        "status": "stated",
+        "raw": "GA",
+        "value": "GA",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      }
+    ],
+    "states_3c": {
+      "rule": {
+        "status": "stated",
+        "raw": "none",
+        "value": "none",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "states": []
+    },
+    "stop_gap_states": [],
+    "federal_endorsements": [],
+    "rating_plan": {
+      "status": "stated",
+      "raw": "guaranteed_cost",
+      "value": "guaranteed_cost",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-03-01",
+        "to": "2026-02-28"
+      }
+    },
+    "estimated_exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "GA",
+          "value": "GA",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "5403",
+          "value": "5403",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "60000",
+          "value": 60000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "5.68",
+          "value": 5.68,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        }
+      }
+    ],
+    "rating_factors": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "GA",
+          "value": "GA",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "experience_mod": {
+          "status": "stated",
+          "raw": "1",
+          "value": 1.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "premium_discount_ref": {
+          "status": "stated",
+          "raw": "reference pack premium_discount, type_a",
+          "value": "reference pack premium_discount, type_a",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        }
+      }
+    ],
+    "locations": [
+      {
+        "location_id": "L1",
+        "state": {
+          "status": "stated",
+          "raw": "GA",
+          "value": "GA",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "city": {
+          "status": "stated",
+          "raw": "Gainesville",
+          "value": "Gainesville",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        }
+      }
+    ],
+    "carrier": {
+      "status": "stated",
+      "raw": "Peachstate Mutual Insurance Company",
+      "value": "Peachstate Mutual Insurance Company",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2025-03-01",
+        "to": "2026-02-28"
+      }
+    }
+  },
+  "billing": {
+    "deposit_premium": {
+      "status": "stated",
+      "raw": "3577",
+      "value": 3577.0,
+      "confidence": null,
+      "source": {
+        "source_class": "billing_system",
+        "system_file": "systems/billing.json",
+        "record_id": "INV-1"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2025-03-01"
+      }
+    },
+    "interim_adjustments": []
+  },
+  "audit_workflow": {
+    "records_requested": [
+      {
+        "record_type": "officer_record",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-03-16",
+          "value": "2026-03-16",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-03-16"
+          }
+        }
+      },
+      {
+        "record_type": "voluntary_audit_form",
+        "requested_date": {
+          "status": "stated",
+          "raw": "2026-03-16",
+          "value": "2026-03-16",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RQ"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-03-16"
+          }
+        }
+      }
+    ],
+    "attempts": [
+      {
+        "attempt_date": {
+          "status": "stated",
+          "raw": "2026-03-16",
+          "value": "2026-03-16",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-03-16"
+          }
+        },
+        "method": {
+          "status": "stated",
+          "raw": "email",
+          "value": "email",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "AT0"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-03-16"
+          }
+        }
+      }
+    ],
+    "completed_on": {
+      "status": "stated",
+      "raw": "2026-04-21",
+      "value": "2026-04-21",
+      "confidence": null,
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      },
+      "valid": {
+        "kind": "as_of",
+        "basis": "system_record",
+        "as_of": "2026-04-21"
+      }
+    }
+  },
+  "records": {
+    "received": [
+      {
+        "document_id": "D001",
+        "record_type": "correspondence",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-08",
+          "value": "2026-04-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-04-08"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-03-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D001",
+                "raw": "Good morning. Your policy WC-GA-3318204 is due for its premium audit for the period 03/01/2025 to 03/01/2026. Please",
+                "page": 1,
+                "box": [
+                  54,
+                  273.5,
+                  549.0,
+                  285.5
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2026-02-28",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D001",
+                "raw": "Good morning. Your policy WC-GA-3318204 is due for its premium audit for the period 03/01/2025 to 03/01/2026. Please",
+                "page": 1,
+                "box": [
+                  54,
+                  273.5,
+                  549.0,
+                  285.5
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
+      },
+      {
+        "document_id": "D002",
+        "record_type": "voluntary_audit_form",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "partial",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-08",
+          "value": "2026-04-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-04-08"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-03-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "03/01/2025 - 03/01/2026",
+                "page": 1,
+                "box": [
+                  133.1,
+                  98.6,
+                  246.1,
+                  112.4
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2026-02-28",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D002",
+                "raw": "03/01/2025 - 03/01/2026",
+                "page": 1,
+                "box": [
+                  133.1,
+                  98.6,
+                  246.1,
+                  112.4
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
+      },
+      {
+        "document_id": "D003",
+        "record_type": "wc_information_page",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-08",
+          "value": "2026-04-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-04-08"
+          }
+        },
+        "period_start": {
+          "status": "stated",
+          "raw": null,
+          "value": "2025-03-01",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The first day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "03/01/2025 to 03/01/2026, 12:01 a.m. standard time at the insured's mailing address",
+                "page": 1,
+                "box": [
+                  60,
+                  165,
+                  446.7,
+                  176
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "period_end": {
+          "status": "stated",
+          "raw": null,
+          "value": "2026-02-28",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "The last day of the period the record covers",
+            "parts": [
+              {
+                "document_id": "D003",
+                "raw": "03/01/2025 to 03/01/2026, 12:01 a.m. standard time at the insured's mailing address",
+                "page": 1,
+                "box": [
+                  60,
+                  165,
+                  446.7,
+                  176
+                ]
+              }
+            ]
+          },
+          "valid": null
+        },
+        "date_basis": "printed"
+      },
+      {
+        "document_id": "D004",
+        "record_type": "other",
+        "legibility": {
+          "status": "stated",
+          "raw": null,
+          "value": "clear",
+          "confidence": null,
+          "source": {
+            "source_class": "derived",
+            "formula": "Judged from the page images. Scanned, faxed and photographed pages are partly legible",
+            "parts": []
+          },
+          "valid": null
+        },
+        "received_date": {
+          "status": "stated",
+          "raw": "2026-04-08",
+          "value": "2026-04-08",
+          "confidence": null,
+          "source": {
+            "source_class": "audit_workflow",
+            "system_file": "systems/audit_workflow.json",
+            "record_id": "RCV"
+          },
+          "valid": {
+            "kind": "as_of",
+            "basis": "system_record",
+            "as_of": "2026-04-08"
+          }
+        },
+        "date_basis": "received_date"
+      }
+    ],
+    "entities_in_records": [],
+    "other_parties": [],
+    "operations_description": {
+      "status": "stated",
+      "raw": null,
+      "value": "Finish carpentry, trim and built-in cabinets",
+      "confidence": 0.99,
+      "source": {
+        "source_class": "derived",
+        "formula": "A summary of the operations the records show",
+        "parts": [
+          {
+            "document_id": "D001",
+            "raw": "I am a finish carpenter and I work alone. I do trim, cabinets and built-ins for homeowners in Hall County.",
+            "page": 1,
+            "box": [
+              54,
+              115.5,
+              498.5,
+              128
+            ]
+          }
+        ]
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "printed",
+        "from": "2025-03-01",
+        "to": "2026-02-28",
+        "source": {
+          "document_id": "D001",
+          "raw": "Good morning. Your policy WC-GA-3318204 is due for its premium audit for the period 03/01/2025 to 03/01/2026. Please",
+          "page": 1,
+          "box": [
+            54,
+            273.5,
+            549.0,
+            285.5
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "payroll": [],
+    "sales": []
+  },
+  "workers": [],
+  "officers": [
+    {
+      "name": {
+        "status": "stated",
+        "raw": "Dale Whitlock",
+        "value": "Dale Whitlock",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "system_record",
+          "note": "The system record carries no date"
+        }
+      },
+      "entity_id": "E1",
+      "addresses": [],
+      "title": {
+        "status": "stated",
+        "raw": "Owner",
+        "value": "Owner",
+        "confidence": null,
+        "source": {
+          "source_class": "underwriting_system",
+          "system_file": "systems/underwriting.json",
+          "record_id": "SUB"
+        },
+        "valid": {
+          "kind": "unknown",
+          "basis": "system_record",
+          "note": "The system record carries no date"
+        }
+      },
+      "entity_type": {
+        "status": "stated",
+        "raw": "sole_proprietorship",
+        "value": "sole_proprietorship",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "state": {
+        "status": "stated",
+        "raw": "GA",
+        "value": "GA",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "election": {
+        "status": "stated",
+        "raw": "excluded",
+        "value": "excluded",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "valid": {
+        "kind": "unknown",
+        "basis": "system_record",
+        "note": "The system record carries no date"
+      }
+    }
+  ],
+  "subcontractors": [],
+  "payees_1099": [],
+  "casual_labor": [],
+  "leased_labor": [],
+  "jobsites": [],
+  "underwriting": {
+    "operations_description": {
+      "status": "stated",
+      "raw": "Finish carpentry, trim and built-in cabinets for homeowners in Hall County, Georgia, by the owner working alone.",
+      "value": "Finish carpentry, trim and built-in cabinets for homeowners in Hall County, Georgia, by the owner working alone.",
+      "confidence": null,
+      "source": {
+        "source_class": "underwriting_system",
+        "system_file": "systems/underwriting.json",
+        "record_id": "SUB"
+      },
+      "valid": {
+        "kind": "unknown",
+        "basis": "system_record",
+        "note": "The system record carries no date"
+      }
+    }
+  },
+  "prior_audit": {
+    "period_start": {
+      "status": "stated",
+      "raw": "2024-03-01",
+      "value": "2024-03-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2024-03-01",
+        "to": "2025-02-28"
+      }
+    },
+    "period_end": {
+      "status": "stated",
+      "raw": "2025-03-01",
+      "value": "2025-03-01",
+      "confidence": null,
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/prior_audit.json",
+        "record_id": "PA-1"
+      },
+      "valid": {
+        "kind": "period",
+        "basis": "system_record",
+        "from": "2024-03-01",
+        "to": "2025-02-28"
+      }
+    },
+    "exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "GA",
+          "value": "GA",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/prior_audit.json",
+            "record_id": "PA-1-0"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2024-03-01",
+            "to": "2025-02-28"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "5403",
+          "value": "5403",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/prior_audit.json",
+            "record_id": "PA-1-0"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2024-03-01",
+            "to": "2025-02-28"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/prior_audit.json",
+            "record_id": "PA-1-0"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2024-03-01",
+            "to": "2025-02-28"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "0.00",
+          "value": 0.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/prior_audit.json",
+            "record_id": "PA-1-0"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2024-03-01",
+            "to": "2025-02-28"
+          }
+        }
+      }
+    ],
+    "findings": []
+  },
+  "claims": [],
+  "timelines": [
+    {
+      "subject": "E1",
+      "attribute": "address",
+      "statements": [
+        {
+          "value": {
+            "street": "1417 Dogwood Lane",
+            "city": "Gainesville",
+            "state": "GA",
+            "zip": "30501"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          },
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "value": {
+            "street": "1417 Dogwood Lane",
+            "city": "Gainesville",
+            "state": "GA",
+            "zip": "30501"
+          },
+          "from": "2025-03-01",
+          "to": "2027-02-28",
+          "statements": [
+            0
+          ]
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "subject": "E1",
+      "attribute": "legal_name",
+      "statements": [
+        {
+          "value": "Dale Whitlock",
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          },
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "value": "Dale Whitlock",
+          "from": "2025-03-01",
+          "to": "2027-02-28",
+          "statements": [
+            0
+          ]
+        }
+      ],
+      "conflicts": []
+    }
+  ]
+}

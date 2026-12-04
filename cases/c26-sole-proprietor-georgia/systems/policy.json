@@ -1,0 +1,60 @@
+{
+  "account": {
+    "name": "Dale Whitlock",
+    "producer": "Caloosahatchee Insurance Group"
+  },
+  "policy": {
+    "policy_number": "WC-GA-3318204",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-01",
+        "expiration_date": "2026-03-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Dale Whitlock",
+            "fein": "89-6104772",
+            "address": "1417 Dogwood Lane",
+            "city": "Gainesville, GA 30501"
+          }
+        ],
+        "states_3a": [
+          "GA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "GA",
+            "city": "Gainesville"
+          }
+        ],
+        "classes": [
+          {
+            "state": "GA",
+            "class_code": "5403",
+            "basis": "payroll",
+            "estimated_exposure": "60000",
+            "rate": "5.68"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "GA",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

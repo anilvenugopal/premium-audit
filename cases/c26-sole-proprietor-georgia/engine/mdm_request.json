@@ -1,0 +1,75 @@
+{
+ "request_id": "REQ-AUD-2026-000402",
+ "case_id": "AUD-2026-000402",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-03-01",
+  "to": "2026-03-01"
+ },
+ "states": [
+  "GA"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured"
+   ],
+   "names": [
+    {
+     "name": "Dale Whitlock",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    }
+   ],
+   "fein": "89-6104772",
+   "addresses": [
+    {
+     "street": "1417 Dogwood Lane",
+     "city": "Gainesville",
+     "state": "GA",
+     "zip": "30501",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Dale Whitlock",
+     "title": "Owner",
+     "evidence": "officers[0].name",
+     "known_match": {
+      "mdm_party_id": null,
+      "matched_on": "2025-03-01",
+      "matched_by": "fein",
+      "confidence": 0.99,
+      "attributes_at_match": {
+       "legal_name": "Dale Whitlock",
+       "fein": "89-6104772",
+       "street": "1417 Dogwood Lane"
+      },
+      "source": "prior_audit",
+      "auditor_decision": "confirmed"
+     }
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-03-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Dale Whitlock",
+     "fein": "89-6104772",
+     "street": "1417 Dogwood Lane"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  }
+ ],
+ "links": []
+}

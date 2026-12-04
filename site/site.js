@@ -36,7 +36,8 @@ const OUTCOMES = {
  complete_no_material_change:['No material change','The audit is complete and the difference is within the carrier tolerance, so nothing is billed or refunded.'],
  complete_auditor_review:['Auditor review needed','A finding is held for a decision an auditor must make, or a flag is raised. The adjustment shown is provisional.'],
  incomplete_records_requested:['Records requested','Records the audit depends on are missing. No finding is raised and premium stays at the deposit until they arrive.'],
- non_compliant:['Non-compliant','The insured sent no records after the required attempts. The noncompliance charge applies in place of an audit.']};
+ non_compliant:['Non-compliant','The insured sent no records after the required attempts. The noncompliance charge applies in place of an audit.'],
+ complete_zero_exposure:['No exposure, minimum premium','The audit is complete and every class has no exposure, so the minimum premium applies and the policy gets a no-exposure statistical report.']};
 const FLAGS = {coverage_gap:['Coverage gap','Exposure the policy may not cover, such as an unnamed entity, an unlisted state or federal work without an endorsement.'],
  refer_underwriting:['Refer to underwriting','The account has exposure underwriting did not contemplate.'],
  refer_fraud:['Refer for fraud review','The records show indicators that call for the special investigations unit.']};
