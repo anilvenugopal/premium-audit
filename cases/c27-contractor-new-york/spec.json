@@ -1,0 +1,915 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W27",
+ "folder": "c27-contractor-new-york",
+ "seed": 5227,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0078:legal_name}}",
+ "policy": {
+  "number": "WC-NY-5330941",
+  "effective": "2025-10-01",
+  "expiration": "2026-10-01",
+  "primary_state": "NY",
+  "states_3a": [
+   "NY"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.12",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NY",
+    "class_code": "5403",
+    "amount": "380000"
+   },
+   {
+    "state": "NY",
+    "class_code": "5645",
+    "amount": "110000"
+   },
+   {
+    "state": "NY",
+    "class_code": "8810",
+    "amount": "60000"
+   }
+  ],
+  "endorsements": [],
+  "wage_credit_program": "CPAP",
+  "deductible": {
+   "amount": "10000"
+  },
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0103:legal_name}}",
+   "trade": "{{ORG-0103:names.1}}",
+   "address": "{{ORG-0103:street.street}}",
+   "city": "{{ORG-0103:street.csz}}",
+   "state": "NY",
+   "ui_account": "41-882260-3",
+   "area_code": 718,
+   "signer": "{{PER-0101:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0102:legal_name}}",
+   "ein": "{{ORG-0103:fein}}",
+   "phone": "{{ORG-0103:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NY",
+   "city": "Long Island City"
+  }
+ ],
+ "state_forms": {
+  "NY": {
+   "agency": "NEW YORK STATE DEPARTMENT OF TAXATION AND FINANCE",
+   "title": "QUARTERLY COMBINED WITHHOLDING, WAGE REPORTING AND UNEMPLOYMENT INSURANCE RETURN",
+   "form_id": "NYS-45",
+   "taxable_wage_base": 12800,
+   "rate": 4.1
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-10-03",
+  "last": "2026-10-09"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Anthony Brescia",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 60.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Union Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "950-41-1186",
+   "jobs": [
+    {
+     "jobsite": "J1",
+     "from": "2026-01-09",
+     "to": "2026-05-29"
+    }
+   ],
+   "default_jobsite": "J3"
+  },
+  {
+   "id": "101",
+   "name": "Luis Colon",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 58.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Union Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "957-45-7720",
+   "jobs": [
+    {
+     "jobsite": "J1",
+     "from": "2026-01-09",
+     "to": "2026-05-29"
+    }
+   ],
+   "default_jobsite": "J3"
+  },
+  {
+   "id": "102",
+   "name": "Patrick Dunleavy",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 57.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Union Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "946-40-2259",
+   "jobs": [
+    {
+     "jobsite": "J1",
+     "from": "2026-01-09",
+     "to": "2026-05-29"
+    }
+   ],
+   "default_jobsite": "J3"
+  },
+  {
+   "id": "103",
+   "name": "Wilfredo Pena",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 56.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Union Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "961-47-6013",
+   "default_jobsite": "J3"
+  },
+  {
+   "id": "104",
+   "name": "Gary Sweeney",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 46.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "954-42-8871",
+   "default_jobsite": "J3"
+  },
+  {
+   "id": "105",
+   "name": "Dmitri Volkov",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 47.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "948-44-3392",
+   "default_jobsite": "J3"
+  },
+  {
+   "id": "106",
+   "name": "Terrence Boyle",
+   "entity": "E1",
+   "dept": "HOUSE",
+   "kind": "hourly",
+   "rate": 44.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "House Carpenter",
+   "hire": "2026-03-02",
+   "term": "2026-08-28",
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "959-46-1548",
+   "default_jobsite": "J2"
+  },
+  {
+   "id": "107",
+   "name": "Santos Medina",
+   "entity": "E1",
+   "dept": "HOUSE",
+   "kind": "hourly",
+   "rate": 42.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "House Carpenter",
+   "hire": "2026-03-02",
+   "term": "2026-08-28",
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "943-49-9024",
+   "default_jobsite": "J2"
+  },
+  {
+   "id": "108",
+   "name": "Kyle Brennan",
+   "entity": "E1",
+   "dept": "HOUSE",
+   "kind": "hourly",
+   "rate": 30.0,
+   "state": "NY",
+   "location": "L1",
+   "title": "House Carpenter Apprentice",
+   "hire": "2026-03-02",
+   "term": "2026-08-28",
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5645",
+    "audited": "5645"
+   },
+   "field": true,
+   "ssn": "952-40-7731",
+   "default_jobsite": "J2"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0102:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 62000,
+   "state": "NY",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "945-48-5517"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0101:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 120000,
+   "state": "NY",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.055,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "ssn": "955-47-3349",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "excluded"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-3377",
+  "operations_description": "Commercial carpentry and interior construction in New York City, with one single-family house in Queens.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0101:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0103:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-10-01",
+  "period_end": "2025-10-01",
+  "exposure": [
+   {
+    "state": "NY",
+    "class_code": "5403",
+    "basis": "payroll",
+    "amount": "812400.00"
+   },
+   {
+    "state": "NY",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "84000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000921",
+  "engagement_id": "ENG-2026-000494",
+  "audit_type": "field",
+  "completed_at": "2026-11-20T00:00:00Z",
+  "records_received_date": "2026-10-26",
+  "requested_date": "2026-10-05",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form",
+   "jobsite_records"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-10-05",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Commercial carpentry and interior construction",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "ny_weekly_cap_wrap_up_and_cpap"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Harlow Voss audit records.pdf",
+   "lines": [
+    "From: {{PER-0102:legal_name}} <irene@harlowvoss.com>",
+    "Sent: Monday, October 26, 2026 9:40 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ended October 1. We are commercial carpenters in New York City and we also built one house in Queens this year.",
+    "Four of our union carpenters worked on the Harbor Point tower, which has an owner controlled insurance program. Our payroll register shows the job site for each week. The job list and the enrollment certificate are attached.",
+    "{{PER-0102:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Harlow Voss 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q4",
+    "941-2026-Q1",
+    "941-2026-Q2",
+    "941-2026-Q3"
+   ]
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Harlow Voss 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Harlow Voss 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Harlow Voss 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q3",
+   "bundle": "Harlow Voss 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "NY wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q4",
+    "ui-2026-Q1",
+    "ui-2026-Q2",
+    "ui-2026-Q3"
+   ]
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NY",
+   "quarter": "2025-Q4",
+   "bundle": "NY wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NY",
+   "quarter": "2026-Q1",
+   "bundle": "NY wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NY",
+   "quarter": "2026-Q2",
+   "bundle": "NY wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NY",
+   "quarter": "2026-Q3",
+   "bundle": "NY wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Metro Payroll Solutions",
+   "client_id": "MPS-8841",
+   "from": "2025-10-01",
+   "to": "2026-09-30",
+   "file": "Harlow Voss payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Harlow Voss.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0103:legal_name}}",
+    "policy": "WC-NY-5330941",
+    "period": "10/01/2025 - 10/01/2026",
+    "class_rows": [
+     [
+      "NY",
+      "5403",
+      "Carpentry NOC",
+      "Union and commercial carpenters",
+      "see register"
+     ],
+     [
+      "NY",
+      "5645",
+      "Carpentry - one or two family houses",
+      "Queens house crew",
+      "see register"
+     ],
+     [
+      "NY",
+      "8810",
+      "Clerical",
+      "Office",
+      "62,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0101:legal_name}} - President - included - excluded"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "10/22/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-NY-5330941.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0078:legal_name}}",
+    "policy_number": "WC-NY-5330941",
+    "period_from": "10/01/2025",
+    "period_to": "10/01/2026",
+    "name": "{{ORG-0103:legal_name}}",
+    "fein": "{{ORG-0103:fein}}",
+    "address": "{{ORG-0103:street.street}}",
+    "city": "{{ORG-0103:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "NY"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "55,920.08",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 00 06 01",
+      "Deductible Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "NY biennial statement Harlow and Voss Construction 2026.pdf",
+   "content": {
+    "state_title": "New York Department of State, Division of Corporations",
+    "form_title": "Biennial Statement, Domestic Business Corporation",
+    "control_number": "5518342",
+    "jurisdiction": "New York",
+    "year": "2026",
+    "filed": "11/12/2025",
+    "name": "{{ORG-0103:legal_name}}",
+    "principal_address": "{{ORG-0103:street.street}}",
+    "principal_city": "{{ORG-0103:street.csz}}",
+    "agent_name": "{{PER-0101:legal_name}}",
+    "agent_address": "{{ORG-0103:street.street}}",
+    "agent_city": "{{ORG-0103:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0101:legal_name}}",
+      "President",
+      "{{ORG-0103:street.street}}, {{ORG-0103:street.csz}}"
+     ],
+     [
+      "{{PER-0101:legal_name}}",
+      "Director",
+      "{{ORG-0103:street.street}}, {{ORG-0103:street.csz}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "jobs",
+   "type": "table_document",
+   "file": "Job list October 2025 to September 2026.pdf",
+   "record_type": "jobsite_records",
+   "content": {
+    "doc_type": "jobsite_records",
+    "header": [
+     "{{ORG-0103:legal_name}}",
+     "Job list",
+     "Jobs worked from 10/01/2025 to 09/30/2026"
+    ],
+    "cols": [
+     "Job",
+     "Address",
+     "Type",
+     "Start",
+     "End"
+    ],
+    "rows": [
+     [
+      "Harbor Point Tower",
+      "150 Water Street, New York",
+      "Commercial",
+      "10/06/2025",
+      "11/20/2026"
+     ],
+     [
+      "Maple Street house",
+      "74-20 Maple Street, Queens",
+      "One or two family house",
+      "03/02/2026",
+      "08/28/2026"
+     ],
+     [
+      "Atlantic Avenue fit-out",
+      "412 Atlantic Avenue, Brooklyn",
+      "Commercial",
+      "10/01/2025",
+      "09/30/2026"
+     ]
+    ],
+    "widths": [
+     120,
+     150,
+     110,
+     60,
+     60
+    ],
+    "font": 8.5,
+    "row_h": 16
+   }
+  },
+  {
+   "key": "ocip",
+   "type": "text_document",
+   "file": "OCIP enrollment certificate Harbor Point.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "HARBOR POINT TOWER OWNER LLC",
+     "Owner Controlled Insurance Program",
+     "90 Broad Street, Floor 14, New York, NY 10004"
+    ],
+    "title": "CERTIFICATE OF ENROLLMENT",
+    "paragraphs": [
+     "This certifies that the contractor named below is enrolled in the program for the Harbor Point Tower project at 150 Water Street, New York.",
+     "Contractor: {{ORG-0103:legal_name}}",
+     [
+      "field",
+      "wrap_up_program",
+      "Program: OCIP",
+      "OCIP"
+     ],
+     [
+      "field",
+      "wrap_up_from",
+      "Enrolled from: 12/15/2025",
+      "12/15/2025"
+     ],
+     [
+      "field",
+      "wrap_up_to",
+      "Enrolled through: 06/30/2026",
+      "06/30/2026"
+     ],
+     [
+      "field",
+      "program_sponsor_name",
+      "Sponsor of the program: {{ORG-0104:legal_name}}",
+      "{{ORG-0104:legal_name}}"
+     ],
+     [
+      "field",
+      "owner_name",
+      "Owner of the project: {{ORG-0105:legal_name}}",
+      "{{ORG-0105:legal_name}}"
+     ],
+     [
+      "field",
+      "owner_address",
+      "Address: {{ORG-0105:street.street}}, {{ORG-0105:street.csz}}",
+      "{{ORG-0105:street.street}}, {{ORG-0105:street.csz}}"
+     ],
+     "Workers compensation for the contractor's employees on the project is provided under the program."
+    ]
+   }
+  },
+  {
+   "key": "ded",
+   "type": "text_document",
+   "file": "Deductible endorsement.pdf",
+   "record_type": "endorsement",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY",
+     "Deductible Endorsement"
+    ],
+    "title": "DEDUCTIBLE ENDORSEMENT",
+    "paragraphs": [
+     "Policy WC-NY-5330941     Insured: {{ORG-0103:legal_name}}     Endorsement effective 10/01/2025",
+     "We will pay the benefits and expenses of each claim in full and bill you for the part up to the deductible amount stated below.",
+     "Deductible: $10,000 for each claim."
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2026-Q1",
+   "file": "NYS-45 Q1 2026 copy.pdf",
+   "treatment": "faxed",
+   "description": "The first quarter 2026 New York return arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W27: {{ORG-0103:names.1}}, Long Island City, New York\n\nWorkers' compensation final audit, field audit. Policy WC-NY-5330941, 1 October 2025 to 1 October 2026, written by {{ORG-0023:legal_name}}. New York only (the New York bureau). The policy is experience rated, at a modification of 1.12, and takes part in the construction classification premium adjustment program (CPAP).\n\n## The insured's year\n\n{{ORG-0103:names.1}} is a commercial carpenter in New York City. Its union and commercial carpenters are rated in class 5403, and its office in 8810. In March 2026 it took on one single-family house in Queens, built by three carpenters who were hired for it and are rated in class 5645, Carpentry, Detached One- or Two-Family Dwellings. The policy has a deductible endorsement of $10,000 for each claim.\n\nFour of the carpenters are on weekly pay above the New York limit. Three of them worked from 9 January to 29 May 2026 on the Harbor Point Tower, a project enrolled in an owner controlled insurance program (OCIP), under a certificate that runs from 15 December 2025 to 30 June 2026. The register shows the job site for each week. The program is sponsored by {{ORG-0104:legal_name}}, which owns {{ORG-0105:legal_name}}, the company that holds the project.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first quarter 2026 New York return arrived twice, once by fax |\n\n## Expected results\n\nThe pay of the weeks on the wrap-up project is removed from payroll, because the certificate covers the weeks and the insured has the payroll by project. The weekly pay of the other commercial work is limited to the New York cap of $1,833.63 a week for a policy effective 1 October 2025. The house crew's pay is not limited, because a one or two family house is outside the cap.\n\nThe average hourly wage of the commercial carpenters, after the cap and the wrap-up, is above the qualifying wage of $45.00, so the CPAP credit of its band applies to the manual premium of the class. The credit is a step of the premium.\n\nThe reference tables hold deductibles of $2,500 or less for each claim, not $10,000, and the table is not interpolated, so the rule for a deductible raises a review item for an auditor. The outcome is complete with auditor review.\n\nThe matching service finds that the program sponsor owns the company that holds the project. Party intelligence reads this as a project entity: a developer's single-purpose company for the project, which is ordinary, and notes it with no action.\n",
+ "guide": {
+  "summary": "A New York carpentry contractor with a project in an owner's wrap-up program, weekly pay above the New York cap, a one-family house outside the cap, a construction wage credit and a deductible larger than the table holds, with a project entity between the developer and the project.",
+  "scenario": "Harlow & Voss Construction Corp. is a commercial carpenter in Long Island City. Its policy with Allegheny Atlantic Insurance Company ran from 1 October 2025 to 1 October 2026 and is experience rated.\n\n| Job | Type | Treatment in the audit |\n| --- | --- | --- |\n| Harbor Point Tower | Commercial, enrolled in an OCIP from 15 December 2025 to 30 June 2026 | The pay of the weeks worked on it is removed: $137,880.00 |\n| Atlantic Avenue fit-out | Commercial | The weekly pay is limited to $1,833.63 a week: $60,363.03 comes out of payroll |\n| Maple Street house | One or two family house | Outside the cap, in class 5645 |\n\nThe audit applies the wrap-up first, and then the cap to the pay that remains. The hours of the weeks removed leave the hours of the class, so the average hourly wage of the class is right. The commercial carpenters' average wage is above the qualifying wage of $45.00, and the credit of its band, 2 percent of the manual premium of the class, is a step of the premium: $890.36.\n\nThe policy has a $10,000 deductible. The reference tables hold per-claim deductibles up to $2,500, and a table is not interpolated, so the rule raises a review item and the answer sheet has one decision for it. The result also carries a pattern from the matching steps: the program sponsor owns the single-purpose company that holds the project. The first quarter return arrived twice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2025-Q4": "Form 941, fourth quarter 2025",
+   "941-2026-Q1": "Form 941, first quarter 2026",
+   "941-2026-Q2": "Form 941, second quarter 2026",
+   "941-2026-Q3": "Form 941, third quarter 2026",
+   "ui-2025-Q4": "New York return, fourth quarter 2025",
+   "ui-2026-Q1": "New York return, first quarter 2026. Planted: it arrived twice",
+   "ui-2026-Q2": "New York return, second quarter 2026",
+   "ui-2026-Q3": "New York return, third quarter 2026",
+   "reg": "The payroll register, with the job site of each week",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page",
+   "sos": "The New York biennial statement, naming the President",
+   "jobs": "The job list: three jobs with their type and dates",
+   "ocip": "The OCIP enrollment certificate for Harbor Point Tower, naming the sponsor and the owner of the project",
+   "ded": "The deductible endorsement, $10,000 for each claim"
+  },
+  "provenance_examples": [
+   "Two values show W27's evidence.",
+   "",
+   "The wrap-up and the weekly cap, as the audit read them:",
+   "",
+   "```json\n[\n  {\"rule\": \"WRAP-UP-CARVE-OUT\", \"explanation\": \"Wrap-up projects: 137880.00 removed\"},\n  {\"rule\": \"NY-PAYROLL-LIMITATION\", \"explanation\": \"New York limitation: 60363.03 excluded from payroll at a weekly cap of 1833.63\"}\n]\n```",
+   "",
+   "The project entity pattern:",
+   "",
+   "```json\n{\"type\": \"project_entity\", \"severity\": \"info\", \"recommended_action\": \"none\"}\n```"
+  ]
+ },
+ "ny_weekly": true,
+ "other_parties": [
+  {
+   "ref": "OP-1",
+   "role": "program_sponsor",
+   "related_to": "E1",
+   "name": "{{ORG-0104:legal_name}}",
+   "name_at": [
+    "ocip",
+    "program_sponsor_name"
+   ],
+   "address": {
+    "street": "90 Broad Street, Floor 14",
+    "city": "New York",
+    "state": "NY",
+    "zip": "10004"
+   },
+   "address_at": [
+    "ocip",
+    "owner_address"
+   ]
+  },
+  {
+   "ref": "OP-2",
+   "role": "other",
+   "related_to": "E1",
+   "name": "{{ORG-0105:legal_name}}",
+   "name_at": [
+    "ocip",
+    "owner_name"
+   ],
+   "address": {
+    "street": "90 Broad Street, Floor 14",
+    "city": "New York",
+    "state": "NY",
+    "zip": "10004"
+   },
+   "address_at": [
+    "ocip",
+    "owner_address"
+   ]
+  }
+ ],
+ "job_projects": [
+  {
+   "id": "J1",
+   "name": "Harbor Point Tower",
+   "state": "NY",
+   "project_type": "commercial",
+   "doc": "jobs",
+   "row": 0,
+   "wrap_up": {
+    "program": "ocip",
+    "enrolled_from": "2025-12-15",
+    "enrolled_to": "2026-06-30",
+    "certificate_doc": "ocip",
+    "certificate": true
+   }
+  },
+  {
+   "id": "J2",
+   "name": "Maple Street house",
+   "state": "NY",
+   "project_type": "one_two_family_residential",
+   "doc": "jobs",
+   "row": 1
+  },
+  {
+   "id": "J3",
+   "name": "Atlantic Avenue fit-out",
+   "state": "NY",
+   "project_type": "commercial",
+   "doc": "jobs",
+   "row": 2
+  }
+ ]
+}

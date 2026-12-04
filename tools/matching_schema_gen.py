@@ -16,7 +16,7 @@ KNOWN = obj({'mdm_party_id': {'type': ['string', 'null']}, 'matched_on': D, 'mat
             'What the carrier already knows about this party. The service re-resolves the party only when its attributes have changed since this match')
 OFFICER = obj({'name': S, 'title': S, 'evidence': S, 'addresses': arr(ADDR), 'known_match': KNOWN}, ['name', 'evidence'])
 ROLES = ['named_insured', 'co_insured', 'employer_in_records', 'subcontractor', 'certificate_insured', 'payee_1099', 'leased_labor_provider',
-         'landlord', 'guarantor', 'parent_company', 'registered_agent', 'subcontractor_officer', 'gc_principal', 'other']
+         'landlord', 'guarantor', 'parent_company', 'registered_agent', 'subcontractor_officer', 'gc_principal', 'program_sponsor', 'other']
 LINKS = ['subcontract', 'co_insured', 'leased_from', 'paid_on_1099', 'named_on_certificate_for', 'landlord_of', 'guarantor_for', 'parent_of', 'agent_for', 'gc_principal', 'related_to']
 FLAGS = ['holding_company', 'family_enterprise', 'project_entity', 'successor_evasion', 'undeclared_affiliation', 'officer_network', 'gc_sub_arbitrage']
 request = {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'mdm.request.v0.3', 'title': 'MDM request, version 0.3',

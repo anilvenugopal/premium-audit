@@ -381,6 +381,24 @@ def build_payload(case, figs):
             ins_ = p['class']['insured']
             w['class_assignments'].append({'state': p['state'], 'class_code': ins_ if isinstance(ins_, str) else sorted(ins_)[0], 'period_start': it['from'], 'period_end': it['to'], 'hours': cited(float(it['hours']), [part]),
                                            'source': {'source_class': 'derived', 'formula': 'The class the insured reports for the worker, with the hours the job log records for these weeks', 'parts': [part]}})
+        # Weekly pay, for the New York cap: each check pays two weeks, each half of the pay less the premium part of overtime, at the job site the worker was on that week.
+        if spec.get('ny_weekly') and not p.get('officer'):
+            w['weekly_pay'] = []
+            for r_ in truth.rows_for(person=p['id'], policy_only=True):
+                k_ = reg_key(p['entity'], r_['quarter'])
+                if not k_: continue
+                parts_ = [x_ for x_ in (cells(k_, r_['quarter'], p['id'], [r_], 'regular') + cells(k_, r_['quarter'], p['id'], [r_], 'overtime') if r_['ot_pay'] else cells(k_, r_['quarter'], p['id'], [r_], 'regular')) if x_]
+                hp_ = [x_ for x_ in cells(k_, r_['quarter'], p['id'], [r_], 'reg_hours') + (cells(k_, r_['quarter'], p['id'], [r_], 'ot_hours') if r_['ot_hours'] else []) if x_]
+                pay_ = r_['reg_pay'] + r_['ot_pay'] - m(r_['ot_pay'] / D(str(3))); hrs_ = D(str(r_['reg_hours'])) + D(str(r_['ot_hours']))
+                for back_ in (7, 0):
+                    we_ = r_['pay_date'] - dt.timedelta(days=back_)
+                    site_ = next((j_['jobsite'] for j_ in p.get('jobs', []) if j_['from'] <= str(we_) <= j_['to']), p.get('default_jobsite'))
+                    ent_ = {'week_ending': derived(str(we_), 'The check pays two weeks. The Friday it is dated ends the second, and the Friday before ends the first', parts_[:1]),
+                            'class_code': E(p['class']['audited'] if isinstance(p['class']['audited'], str) else sorted(p['class']['audited'])[0], None, sysref('policy.json', 'PP-1')),
+                            'amount': derived(float(m(pay_ / 2)), 'Half of the pay the register prints for the check, less the premium part of the overtime pay', parts_),
+                            'hours': derived(float(hrs_ / 2), 'Half of the hours the register prints for the check', hp_)}
+                    if site_: ent_['jobsite_id'] = site_
+                    w['weekly_pay'].append(ent_)
         # Where the worker works: the location the worker's department belongs to. A policy with several locations needs it, for the rule that gives a worker the governing class of his location.
         if len(spec.get('locations', [])) > 1 and dept_part and p.get('location'):
             w['location_id'] = derived(p['location'], "The location whose staff the worker's department belongs to, from the location list and the department on the register", [dept_part])
@@ -540,7 +558,7 @@ def build_payload(case, figs):
                 'period': {'effective_date': S(pol['effective']), 'expiration_date': S(pol['expiration'])}, 'cancellation': ({'is_cancelled': S(True), 'date': S(pol['cancellation']['date']), 'initiated_by': S(pol['cancellation']['initiated_by'])} if pol.get('cancellation') else {'is_cancelled': S(False)}),
                 'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail']), **({'waiver_type': S(x['waiver_type'])} if x.get('waiver_type') else {}), **({'classes': [S(c_) for c_ in x['classes']]} if x.get('classes') else {}), **({'count': S(float(x['count']))} if x.get('count') else {}), **class_change_fields(x)} for x in pol.get('endorsements', [])],
                 'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
-                'rating_plan': S(pol['rating_plan']), **({'long_term': {'months': S(pol['long_term']['months']), 'fixed_rate': S(bool(pol['long_term'].get('fixed_rate')))}} if pol.get('long_term') else {}), **({'voluntary_compensation': [{'group': cited(g_['group'], [loc(g_['doc'], g_['group_field'])]), 'state_law': S(g_['state_law']), 'class_code': S(g_['class_code']), 'payroll': cited(float(D(loc(g_['doc'], g_['payroll_field'])['raw'].replace(',', ''))), [loc(g_['doc'], g_['payroll_field'])])} for g_ in pol['voluntary_compensation']]} if pol.get('voluntary_compensation') else {}), **({'assigned_risk': {'is_assigned_risk': S(True), 'plan_name': S(pol['assigned_risk']['plan'])}} if pol.get('assigned_risk') else {}), **({'premium_credits': [credit_entry(c_) for c_ in pol['premium_credits']]} if pol.get('premium_credits') else {}), **({'audit_period': {'from': E(pol['audit_period']['from'], source=sysref('audit_workflow.json', 'AP')), 'to': E(pol['audit_period']['to'], source=sysref('audit_workflow.json', 'AP'))}} if pol.get('audit_period') else {}), **({'wage_credit_program': S(pol['wage_credit_program'])} if pol.get('wage_credit_program') else {}),
+                'rating_plan': S(pol['rating_plan']), **({'deductible': {'amount': S(float(pol['deductible']['amount']))}} if pol.get('deductible') else {}), **({'long_term': {'months': S(pol['long_term']['months']), 'fixed_rate': S(bool(pol['long_term'].get('fixed_rate')))}} if pol.get('long_term') else {}), **({'voluntary_compensation': [{'group': cited(g_['group'], [loc(g_['doc'], g_['group_field'])]), 'state_law': S(g_['state_law']), 'class_code': S(g_['class_code']), 'payroll': cited(float(D(loc(g_['doc'], g_['payroll_field'])['raw'].replace(',', ''))), [loc(g_['doc'], g_['payroll_field'])])} for g_ in pol['voluntary_compensation']]} if pol.get('voluntary_compensation') else {}), **({'assigned_risk': {'is_assigned_risk': S(True), 'plan_name': S(pol['assigned_risk']['plan'])}} if pol.get('assigned_risk') else {}), **({'premium_credits': [credit_entry(c_) for c_ in pol['premium_credits']]} if pol.get('premium_credits') else {}), **({'audit_period': {'from': E(pol['audit_period']['from'], source=sysref('audit_workflow.json', 'AP')), 'to': E(pol['audit_period']['to'], source=sysref('audit_workflow.json', 'AP'))}} if pol.get('audit_period') else {}), **({'wage_credit_program': S(pol['wage_credit_program'])} if pol.get('wage_credit_program') else {}),
                 'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
                 'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a'), **({'assessments': [{'name': S('Assigned risk adjustment program surcharge'), 'rate': S(float(pol['assigned_risk']['surcharge_factor']))}]} if pol.get('assigned_risk') else {})}],
                 'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])],
@@ -630,6 +648,17 @@ def build_payload(case, figs):
         out['operations'] = {'mercantile_receipts': [{'merchandise_type': cited(loc(ev_['doc'], f'cell[{i_}][0]')['raw'], [loc(ev_['doc'], f'cell[{i_}][0]')]),
                                                        'wholesale': derived(False, 'The report is of retail sales', [loc(ev_['doc'], ev_['heading'])]),
                                                        'amount': cited(float(D(loc(ev_['doc'], f'cell[{i_}][1]')['raw'].replace(',', ''))), [loc(ev_['doc'], f'cell[{i_}][1]')])} for i_ in ev_['rows']]}
+    if spec.get('job_projects'):
+        out['jobsites'] = []
+        for j_ in spec['job_projects']:
+            row_ = lambda c_: loc(j_['doc'], f"cell[{j_['row']}][{c_}]")
+            ent_ = {'jobsite_id': j_['id'], 'name': cited(j_['name'], [row_(0)]), 'state': E(j_['state'], None, sysref('policy.json', 'PP-1')),
+                    'project_type': derived(j_['project_type'], 'The type of project the job list prints for the job', [row_(2)])}
+            if j_.get('wrap_up'):
+                w_ = j_['wrap_up']; part_ = lambda f_: loc(w_['certificate_doc'], f_)
+                ent_['wrap_up'] = {'program': cited(w_['program'], [part_('wrap_up_program')]), 'enrolled_from': cited(w_['enrolled_from'], [part_('wrap_up_from')]), 'enrolled_to': cited(w_['enrolled_to'], [part_('wrap_up_to')]),
+                                   'certificate': [{'source_class': 'document', 'document_id': part_('wrap_up_program')['document_id']}]}
+            out['jobsites'].append(ent_)
     if spec.get('farm'):
         fm_ = spec['farm']
         out.setdefault('operations', {})['farm_acreage'] = [{'operation': cited(o_['operation'], [loc(fm_['doc'], f"cell[{i_}][0]")]), 'acres': cited(float(D(o_['acres'])), [loc(fm_['doc'], f"cell[{i_}][1]")])} for i_, o_ in enumerate(fm_['operations'])]

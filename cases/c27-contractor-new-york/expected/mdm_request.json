@@ -1,0 +1,141 @@
+{
+ "request_id": "REQ-AUD-2026-000921",
+ "case_id": "AUD-2026-000921",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-10-01",
+  "to": "2026-10-01"
+ },
+ "states": [
+  "NY"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Harlow & Voss Construction Corp.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Harlow & Voss Construction",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "89-4457106",
+   "addresses": [
+    {
+     "street": "31-18 Northern Boulevard",
+     "city": "Long Island City",
+     "state": "NY",
+     "zip": "11101",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Stefan Voss",
+     "title": "President",
+     "evidence": "workers[10].name",
+     "addresses": [
+      {
+       "street": "31-18 Northern Boulevard",
+       "city": "Long Island City",
+       "state": "NY",
+       "zip": "11101",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-10-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Harlow & Voss Construction Corp.",
+     "fein": "89-4457106",
+     "street": "31-18 Northern Boulevard"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "program_sponsor"
+   ],
+   "names": [
+    {
+     "name": "Meridian Waterfront Development LLC",
+     "type": "legal",
+     "evidence": "records.other_parties[0].name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "90 Broad Street, Floor 14",
+     "city": "New York",
+     "state": "NY",
+     "zip": "10004",
+     "use": "street",
+     "evidence": "records.other_parties[0].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P3",
+   "kind": "organization",
+   "roles": [
+    "other"
+   ],
+   "names": [
+    {
+     "name": "Harbor Point Tower Owner LLC",
+     "type": "legal",
+     "evidence": "records.other_parties[1].name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "90 Broad Street, Floor 14",
+     "city": "New York",
+     "state": "NY",
+     "zip": "10004",
+     "use": "street",
+     "evidence": "records.other_parties[1].addresses[0].address"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "related_to",
+   "declared": true,
+   "evidence": "records.other_parties[0]"
+  },
+  {
+   "from": "P3",
+   "to": "P1",
+   "type": "related_to",
+   "declared": true,
+   "evidence": "records.other_parties[1]"
+  }
+ ]
+}

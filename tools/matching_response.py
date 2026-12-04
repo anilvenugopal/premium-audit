@@ -26,7 +26,8 @@ FLAG = {'family_business': ('family_enterprise', 'info', 'aggregate_exposure_for
         'holding_company': ('holding_company', 'info', 'none'),
         'hidden_subsidiary': ('undeclared_affiliation', 'high', 'hold_for_auditor'),
         'successor_company': ('successor_evasion', 'high', None),
-        'shared_executive': ('officer_network', 'info', 'none')}
+        'shared_executive': ('officer_network', 'info', 'none'),
+        'project_entity': ('project_entity', 'info', 'none')}
 ACTION = {'hold': 'hold_for_auditor', 'refer_underwriting': 'refer_underwriting', 'note': 'none'}
 
 

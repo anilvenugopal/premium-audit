@@ -87,6 +87,9 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         eu = [{'state': val(u.get('state')) or pl.state, 'class_code': val(u.get('class_code')), 'unit': val(u['unit']), 'count': str(val(u['count']))} for u in p.get('exposure_units', []) if val(u.get('unit')) and val(u.get('count')) is not None]
         pcs = [{'type': val(c['type']), 'state': val(c.get('state')) or pl.state, 'from': val(c.get('certified_from')), 'to': val(c.get('certified_to'))} for c in pol.get('premium_credits', []) if val(c.get('type'))]
         if pcs: policy['premium_credits'] = pcs
+        ny_flag = any(w_.get('weekly_pay') for w_ in p['workers'])
+        dd_ = pol.get('deductible')
+        if dd_ and val(dd_.get('amount')) is not None: policy['deductible'] = {'amount': str(int(val(dd_['amount'])) if float(val(dd_['amount'])).is_integer() else val(dd_['amount']))}
         lt_ = pol.get('long_term')
         if lt_ and val(lt_.get('months')) is not None: policy['long_term'] = {'months': int(val(lt_['months'])), 'fixed_rate': bool(val(lt_.get('fixed_rate')))}
         arr_ = pol.get('assigned_risk')
@@ -115,6 +118,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         cc_ = [{'class_code': val(c_['class_code']), 'score': str(val(c_['score']))} for c_ in (p.get('operations') or {}).get('class_candidates', []) if val(c_.get('class_code')) and val(c_.get('score')) is not None]
         if fa: spec['farm'] = {'state': pl.state, 'operations': fa, 'migrant_seasonal': migrant}
         if cc_: spec['unclassified'] = {'candidates': cc_}
+        if ny_flag: spec['ny_weekly'] = True      # weekly pay is on the payload, so the New York cap and the wrap-up programs are asked for
         if eu: spec['exposure_units'] = eu      # counts of vehicles, volunteers or athlete weeks, which the state turns into payroll
         nt = p['audit_workflow'].get('notice')
         if nt and val(nt.get('sent_at')): spec['audit']['notice'] = {'sent_at': val(nt['sent_at']), 'method': val(nt.get('method'))}      # the notice of additional premium is checked against the state's deadline
@@ -158,9 +162,28 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         self.add_contractor_exposure(aud, held, work)
         self.add_units(aud, work)
         self.add_farm(aud, work)
+        self.add_ny_rules(aud, work)
         self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}
         self.unit_pay = self.pay_by_unit()
         return {k: m(v) for k, v in aud.items()}, held, work
+
+    def ny_weeks(self):
+        """Each week of pay of a worker of a named insured, from the weekly pay entries of the payload."""
+        out = []
+        for w in self.pl.p['workers']:
+            if w['entity_id'] not in self.named: continue
+            for x in w.get('weekly_pay') or []:
+                if dec(x['amount']) is None: continue
+                out.append({'worker': w['worker_id'], 'state': self.pl.state, 'class_code': val(x.get('class_code')), 'week_ending': val(x['week_ending']), 'amount': dec(x['amount']), 'hours': dec(x.get('hours')) or D(0), 'jobsite_id': x.get('jobsite_id')})
+        return out
+
+    def jobsite_facts(self):
+        out = {}
+        for j in self.pl.p.get('jobsites') or []:
+            w = j.get('wrap_up')
+            out[j['jobsite_id']] = {'id': j['jobsite_id'], 'name': val(j.get('name')), 'state': val(j.get('state')) or self.pl.state, 'project_type': val(j.get('project_type')),
+                                    **({'wrap_up': {'program': val(w['program']), 'enrolled_from': val(w['enrolled_from']), 'enrolled_to': val(w['enrolled_to']), 'certificate': bool(w.get('certificate'))}} if w else {})}
+        return out
 
     def pay_by_unit(self):
         """The gross pay of each class in each unit of a long policy, from the pay entries of the payload: the measure by which an audited exposure is shared between the units."""

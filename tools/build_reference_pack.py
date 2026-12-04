@@ -263,7 +263,7 @@ CA = {'5140': ('Electrical Wiring — within buildings — including installatio
 CA_DUAL = {'5140': ('high', '5190'), '5190': ('low', '5140')}
 NEED = {'GA': ['5551', '8810', '8742', '8017', '8292', '7380', '5403', '0042'], 'TN': ['9082', '9083', '8810', '7219', '7228', '7229', '99020'], 'AL': ['7219', '7228', '7229', '8810'], 'MS': ['7219', '7228', '7229', '8810'], 'AZ': ['8017', '8292', '8810'],
         'VA': ['8810', '8742', '8803', '99010'], 'IL': ['3632', '8810', '8742'], 'FL': ['5645', '5403', '8810', '5437', '7370'], 'TX': ['8018', '7380', '8810', '9014'], 'OK': ['8018', '7380', '8810'], 'LA': ['8018', '7380', '8810', '5403'], 'OR': ['5403', '8810'],
-        'MO': ['8810', '7380'], 'NJ': ['6005', '5403', '8810', '5190'], 'NH': ['8018', '7380', '8810'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810'], 'NC': ['8810', '99030', '99031']}
+        'MO': ['8810', '7380'], 'NJ': ['6005', '5403', '8810', '5190'], 'NH': ['8018', '7380', '8810'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810', '5403', '5645'], 'NC': ['8810', '99030', '99031']}
 SF = {'GA': 1.0, 'TN': 0.7, 'AL': 1.1, 'MS': 1.0, 'MO': 1.0, 'AZ': 0.85, 'VA': 0.8, 'FL': 1.45, 'IL': 1.35, 'TX': 0.55, 'OK': 1.0, 'LA': 1.1, 'OR': 0.9, 'NJ': 2.2, 'WI': 1.4, 'MI': 0.9, 'MN': 1.1, 'MA': 1.3, 'IN': 0.6, 'NY': 1.6, 'NC': 0.9, 'PA': 1.0, 'CA': 1.0}
 CHG26 = {'GA': -0.088, 'TN': -0.02, 'TX': -0.038, 'PA': -0.0122, 'NJ': -0.043, 'WI': -0.0197, 'NY': -0.219, 'AL': -0.045, 'LA': -0.053, 'CA': -0.03}
 def three_decimals(s, eff):  # precision the bureau files for an edition
@@ -443,6 +443,7 @@ for i, lo in enumerate(['0.00', '38.00', '39.00', '40.00', '41.00', '42.00', '43
 NYT = 'Test value set by the project for case W27. NYCIRB sets the credit by class code in a wage and credit table that was not found in a source that could be read. These bands apply to every eligible class and are not real credits'
 for lo, hi, cr in [('0.00', '44.99', '0'), ('45.00', '47.49', '2'), ('47.50', '49.99', '4'), ('50.00', '52.49', '6'), ('52.50', '54.99', '8'), ('55.00', '', '10')]:
     R2('construction_wage_credit', NYT, design=True, state='NY', program='CPAP', class_code='ALL', wage_band_from=lo, wage_band_to=hi, credit_percent=cr, overtime_in_wage='false', effective_date='2025-10-01')
+R2('construction_wage_credit', NYT, design=True, state='NY', program='CPAP', class_code='ALL', min_hourly_wage='45.00', overtime_in_wage='false', effective_date='2025-10-01')
 # premium credits
 R2('premium_credits', 'Release 2 specification work package 4: Pennsylvania safety committee credit', state='PA', type='safety_committee', percent='5', qualifier='fixed')
 R2('premium_credits', 'Release 2 specification work package 4: Florida drug-free workplace credit', state='FL', type='drug_free_workplace', percent='5', qualifier='fixed')

@@ -3117,6 +3117,104 @@
    ],
    "send_to_matching": true,
    "phone": "(770) 555-0148"
+  },
+  {
+   "party_id": "ORG-0103",
+   "legal_name": "Harlow & Voss Construction Corp.",
+   "entity_type": "corporation",
+   "fein": "89-4457106",
+   "names": [
+    {
+     "name": "Harlow & Voss Construction Corp.",
+     "use": "legal"
+    },
+    {
+     "name": "Harlow & Voss Construction",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "31-18 Northern Boulevard",
+     "city": "Long Island City",
+     "state": "NY",
+     "zip": "11101"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W27",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(718) 555-0185"
+  },
+  {
+   "party_id": "ORG-0104",
+   "legal_name": "Meridian Waterfront Development LLC",
+   "entity_type": "llc",
+   "fein": "28-7714063",
+   "names": [
+    {
+     "name": "Meridian Waterfront Development LLC",
+     "use": "legal"
+    },
+    {
+     "name": "Meridian Waterfront Development",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "90 Broad Street, Floor 14",
+     "city": "New York",
+     "state": "NY",
+     "zip": "10004"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W27",
+     "ref": "OP-1",
+     "role": "program_sponsor"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(212) 555-0172"
+  },
+  {
+   "party_id": "ORG-0105",
+   "legal_name": "Harbor Point Tower Owner LLC",
+   "entity_type": "llc",
+   "fein": "96-1140529",
+   "names": [
+    {
+     "name": "Harbor Point Tower Owner LLC",
+     "use": "legal"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "90 Broad Street, Floor 14",
+     "city": "New York",
+     "state": "NY",
+     "zip": "10004"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W27",
+     "ref": "OP-2",
+     "role": "other"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(212) 555-0172"
   }
  ],
  "people": [
@@ -5102,6 +5200,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0101",
+   "name": "Stefan Voss",
+   "names": [
+    {
+     "name": "Stefan Voss",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W27",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0102",
+   "name": "Irene Kowal",
+   "names": [
+    {
+     "name": "Irene Kowal",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W27",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5724,6 +5858,20 @@
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0101",
+   "to": "ORG-0103",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "ORG-0104",
+   "to": "ORG-0105",
+   "type": "owner_of",
+   "from_date": "2024-06-10",
+   "visible_in": "audit_records_and_public_registry"
   }
  ],
  "clusters": [
@@ -5856,6 +6004,16 @@
    ],
    "effect": "note",
    "why": "The Nashville company owns the West Chester restaurant company. Marcus Delaney is president of both. Each company is insured under its own policy"
+  },
+  {
+   "cluster_id": "CL-0010",
+   "type": "project_entity",
+   "members": [
+    "ORG-0104",
+    "ORG-0105"
+   ],
+   "effect": "note",
+   "why": "The developer owns the single-purpose company that holds the Harbor Point project, and sponsors its wrap-up program"
   }
  ],
  "rebuild_changes": [

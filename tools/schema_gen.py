@@ -123,7 +123,7 @@ policy_r2 = {
  "deductible":obj({"amount":env(M),"percent":env(N),"evidence":EVIDENCE},desc="A deductible, as an amount or a percent"),
  "schedule_rating":obj({"percent":env(N),"evidence":EVIDENCE},desc="Schedule rating set at inception, a credit or a debit"),
  "assigned_risk":obj({"is_assigned_risk":env(B),"plan_name":env(S)},desc="Whether the policy is in the assigned risk plan, and the plan"),
- "wage_credit_program":env(S,["CCPAP","PCCPAP"],desc="The construction classification premium credit program the policy takes part in, as the rating worksheet names it"),
+ "wage_credit_program":env(S,["CCPAP","PCCPAP","CPAP"],desc="The construction classification premium credit program the policy takes part in, as the rating worksheet names it"),
  "carrier":env(S,desc="The insurer that wrote the policy, as the policy system holds it. The engine reads its rates and constants by carrier"),
 }
 del policy_r2["cancellation_detail"]
@@ -181,7 +181,7 @@ worker = obj({
  "pay_components":arr(pay_comp),
  "overtime":arr(obj({"period":{"$ref":"#/$defs/quarter"},"period_start":DATE,"period_end":DATE,"overtime_total":env(M),"premium_portion":env(M),"shown_separately":env(B),"double_time_hours":env(N),"double_time_pay":env(M),"record_basis":env(S,["extra_pay_separate","combined_total"]),"rate_increase":env(B)},required=["period","period_start","period_end","overtime_total","premium_portion","shown_separately"])),
  "expense_allowances":arr(obj({"period":{"$ref":"#/$defs/quarter"},"amount":env(M),"records_support":env(B)},required=["amount","records_support"])),
- "weekly_pay":arr(obj({"week_ending":env(D),"class_code":env(S),"amount":env(M),"hours":env(N)},required=["week_ending","amount"]),"Weekly pay, for the New York payroll cap"),
+ "weekly_pay":arr(obj({"week_ending":env(D),"class_code":env(S),"amount":env(M),"hours":env(N),"jobsite_id":{"type":"string","description":"The job site the week was worked at, where the records name it"}},required=["week_ending","amount"]),"Weekly pay, for the New York payroll cap"),
  "class_assignments":arr(obj({"state":{"type":"string","pattern":STATES},"class_code":{"type":["string","null"]},"period_start":DATE,"period_end":DATE,"share":env(N),"hours":env(N),"miles":env(N),"source":ref("source_ref")},required=["state","class_code","source"],desc="The class the insured assigns to the worker, with the source of that assignment.")),
  "exception_support":obj({"class_code":env(S),"separated_work_area":env(B),"field_duties":env(B)}),
  "division_support":obj({"records_by_class":env(B)}),

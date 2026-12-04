@@ -1,0 +1,2138 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-000921",
+    "engagement_id": "ENG-2026-000494",
+    "policy_number": "WC-NY-5330941",
+    "line": "WC",
+    "format_version": "0.3",
+    "run": {
+      "run_id": "expected",
+      "completed_at": "2026-11-20T00:00:00Z",
+      "payload_fingerprint": "expected",
+      "ruleset_fingerprint": "expected",
+      "engine_version": "expected",
+      "model_calls": 0
+    }
+  },
+  "outcome": {
+    "code": "complete_auditor_review",
+    "reason_code": "ny_weekly_cap_wrap_up_and_cpap",
+    "review_items": [
+      {
+        "item_id": "RV-DEDUCTIBLE-POLICY-NY-10000",
+        "text": "The loss elimination ratio of a 10000 deductible for hazard group F in NY is not in the reference tables",
+        "who_confirms": "auditor"
+      }
+    ]
+  },
+  "flags": [],
+  "checks": [
+    {
+      "check_id": "setup",
+      "order": 1,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "policy.period",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.states_3a",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "scope",
+      "order": 2,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.entities_in_records",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.named_insureds",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "completeness",
+      "order": 3,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "records.received",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "reconciliation",
+      "order": 4,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "sources.payroll",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "workers",
+      "order": 5,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "officers",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].worker_type",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "exposure_measures",
+      "order": 6,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].overtime",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "workers[*].pay_components",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "location",
+      "order": 7,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].pay_components.state",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "classification",
+      "order": 8,
+      "result": "passed",
+      "fields_read": [
+        {
+          "field": "workers[*].class_assignments",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "premium",
+      "order": 9,
+      "result": "raised_findings",
+      "fields_read": [
+        {
+          "field": "policy.rating_factors",
+          "status": "stated",
+          "decisive": true
+        },
+        {
+          "field": "policy.estimated_exposure",
+          "status": "stated",
+          "decisive": true
+        }
+      ]
+    },
+    {
+      "check_id": "outcome",
+      "order": 10,
+      "result": "passed",
+      "fields_read": []
+    }
+  ],
+  "findings": [
+    {
+      "instance_id": "F1-NY-5403",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "5403",
+      "exposure_change": 71500.97,
+      "premium_change": 7896.0,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "NY",
+        "edition_effective_date": "2025-10-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[0].amount",
+          "raw": "380000",
+          "value": 380000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-NY-5645",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "5645",
+      "exposure_change": 12720.0,
+      "premium_change": 2105.62,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "NY",
+        "edition_effective_date": "2025-10-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[1].amount",
+          "raw": "110000",
+          "value": 110000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    },
+    {
+      "instance_id": "F1-NY-8810",
+      "finding_id": "F1",
+      "status": "confirmed",
+      "direction": "up",
+      "state": "NY",
+      "class_code": "8810",
+      "exposure_change": 2000.12,
+      "premium_change": 5.6,
+      "rule": {
+        "source": "Reference pack 2026.11.2",
+        "rule": "Premium basis",
+        "state": "NY",
+        "edition_effective_date": "2025-10-01"
+      },
+      "cited_facts": [
+        {
+          "field": "policy.estimated_exposure[2].amount",
+          "raw": "60000",
+          "value": 60000.0,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          }
+        }
+      ],
+      "checks_before_raising": [
+        {
+          "check": "policy period cut by pay date",
+          "result": "passed"
+        }
+      ],
+      "missing_signals": []
+    }
+  ],
+  "exposure_by_state_class": [
+    {
+      "state": "NY",
+      "class_code": "5403",
+      "basis": "payroll",
+      "estimated": 380000.0,
+      "audited": 451500.97,
+      "difference": 71500.97,
+      "computed_from": [
+        "workers of named insureds in NY class 5403, check dates 2025-10-01 to 2026-09-30"
+      ]
+    },
+    {
+      "state": "NY",
+      "class_code": "5645",
+      "basis": "payroll",
+      "estimated": 110000.0,
+      "audited": 122720.0,
+      "difference": 12720.0,
+      "computed_from": [
+        "workers of named insureds in NY class 5645, check dates 2025-10-01 to 2026-09-30"
+      ]
+    },
+    {
+      "state": "NY",
+      "class_code": "8810",
+      "basis": "payroll",
+      "estimated": 60000.0,
+      "audited": 62000.12,
+      "difference": 2000.12,
+      "computed_from": [
+        "workers of named insureds in NY class 8810, check dates 2025-10-01 to 2026-09-30"
+      ]
+    }
+  ],
+  "premium": {
+    "currency": "USD",
+    "steps": [
+      {
+        "order": 1,
+        "step": "manual_premium",
+        "state": "NY",
+        "input": 636221.09,
+        "output": 62811.01,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Manual premium",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      },
+      {
+        "order": 2,
+        "step": "experience_mod",
+        "state": "NY",
+        "input": 62811.01,
+        "factor": 1.12,
+        "output": 70348.33,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Experience modification",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      },
+      {
+        "order": 3,
+        "step": "construction_wage_credit",
+        "state": "NY",
+        "input": 44518.0,
+        "factor": 2.0,
+        "output": 69457.97,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Average hourly wage 46.66",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      },
+      {
+        "order": 4,
+        "step": "standard_premium",
+        "state": "NY",
+        "output": 69457.97
+      },
+      {
+        "order": 5,
+        "step": "premium_discount",
+        "state": "NY",
+        "input": 69457.97,
+        "output": 64047.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Premium discount, Type A",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      },
+      {
+        "order": 6,
+        "step": "expense_constant",
+        "state": "NY",
+        "input": 64047.29,
+        "output": 64207.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Expense constant",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      },
+      {
+        "order": 7,
+        "step": "terrorism",
+        "state": "NY",
+        "input": 64207.29,
+        "output": 64207.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Terrorism and catastrophe charges",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      },
+      {
+        "order": 8,
+        "step": "minimum_premium",
+        "state": "NY",
+        "input": 64207.29,
+        "output": 64207.29,
+        "rule": {
+          "source": "Reference pack 2026.11.2",
+          "rule": "Minimum premium",
+          "state": "NY",
+          "edition_effective_date": "2025-10-01"
+        }
+      }
+    ],
+    "standard_premium": 69457.97,
+    "final_premium": 64207.29,
+    "deposit": 55920.08,
+    "interim_billed": 0.0,
+    "adjustment": 8287.21,
+    "reconciliation": {
+      "estimated_premium": 55920.08,
+      "steps": [
+        {
+          "order": 1,
+          "kind": "finding",
+          "ref": "F1",
+          "description": "Payroll differences from the estimate not explained by other findings",
+          "amount": 8287.21,
+          "running_total": 64207.29
+        }
+      ],
+      "final_premium": 64207.29,
+      "residual": 0.0
+    }
+  },
+  "derived": {
+    "claims_match": [],
+    "rule_editions": [
+      {
+        "state": "NY",
+        "bureau": "NYCIRB-NY",
+        "edition_effective_date": "2025-10-01"
+      }
+    ],
+    "period_coverage": [],
+    "reconciliation": [
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2025-Q4",
+        "amount_a": 226904.0,
+        "amount_b": 226904.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q1",
+        "amount_a": 207776.0,
+        "amount_b": 207776.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q2",
+        "amount_a": 285336.0,
+        "amount_b": 285336.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q3",
+        "amount_a": 234448.0,
+        "amount_b": 234448.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      },
+      {
+        "source_a": "form_941 line 5c",
+        "source_b": "payroll_register",
+        "entity_id": "E1",
+        "period": "2026-Q4",
+        "amount_a": 31960.0,
+        "amount_b": 31960.0,
+        "difference": 0.0,
+        "explained": true,
+        "explanation": "Agree"
+      }
+    ],
+    "payroll_by_state": [
+      {
+        "state": "NY",
+        "amount": 636221.09,
+        "computed_from": [
+          "exposure_by_state_class"
+        ]
+      }
+    ],
+    "governing_class": [
+      {
+        "state": "NY",
+        "class_code": "5403"
+      }
+    ]
+  },
+  "data_quality": [
+    {
+      "issue_id": "DQ1",
+      "rule": 16,
+      "kind": "duplicated",
+      "documents": [
+        "D007",
+        "D017"
+      ],
+      "fields": [
+        "sources.payroll"
+      ],
+      "description": "The first quarter 2026 New York return arrived twice, once by fax",
+      "resolution": "counted_once",
+      "affects_premium": false
+    }
+  ],
+  "records_requests": [],
+  "what_would_change": [],
+  "ledger": {
+    "by_check": [
+      {
+        "check_id": "setup",
+        "fields": [
+          {
+            "field": "policy.period",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.states_3a",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "scope",
+        "fields": [
+          {
+            "field": "records.entities_in_records",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.named_insureds",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "completeness",
+        "fields": [
+          {
+            "field": "records.received",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "reconciliation",
+        "fields": [
+          {
+            "field": "sources.payroll",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "workers",
+        "fields": [
+          {
+            "field": "officers",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].worker_type",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "exposure_measures",
+        "fields": [
+          {
+            "field": "workers[*].overtime",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "workers[*].pay_components",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "location",
+        "fields": [
+          {
+            "field": "workers[*].pay_components.state",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "classification",
+        "fields": [
+          {
+            "field": "workers[*].class_assignments",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "premium",
+        "fields": [
+          {
+            "field": "policy.rating_factors",
+            "status": "stated",
+            "decisive": true
+          },
+          {
+            "field": "policy.estimated_exposure",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "check_id": "outcome",
+        "fields": []
+      }
+    ],
+    "by_finding": [
+      {
+        "instance_id": "F1-NY-5403",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[0].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-NY-5645",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[1].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      },
+      {
+        "instance_id": "F1-NY-8810",
+        "fields": [
+          {
+            "field": "policy.estimated_exposure[2].amount",
+            "status": "stated",
+            "decisive": true
+          }
+        ]
+      }
+    ]
+  },
+  "model_contributions": [],
+  "review": {
+    "required": true,
+    "reviewer": null,
+    "decision": "pending",
+    "decided_at": null,
+    "reason": null
+  },
+  "next_term_estimate": [
+    {
+      "state": "NY",
+      "class_code": "5403",
+      "basis": "payroll",
+      "amount": 451500.97
+    },
+    {
+      "state": "NY",
+      "class_code": "5645",
+      "basis": "payroll",
+      "amount": 122720.0
+    },
+    {
+      "state": "NY",
+      "class_code": "8810",
+      "basis": "payroll",
+      "amount": 62000.12
+    }
+  ],
+  "trace": [
+    {
+      "rule_id": "DATE-CHECK",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        },
+        {
+          "path": "subcontractors[*].payments[*].amount",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 13,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D009",
+            "D010",
+            "D017"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "date_rules",
+          "key": {
+            "rule_id": "as_of_statement_max_months",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "date_rules",
+          "key": {
+            "rule_id": "statement_conflict_window_days",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "used": 54,
+        "out_of_period": 0,
+        "split": 0,
+        "unknown_period": 0,
+        "conflicts": 0
+      },
+      "explanation": "Date check: 54 facts used, 0 set aside, 0 with no known period, 0 conflicts"
+    },
+    {
+      "rule_id": "CHK-SETUP",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period.effective_date",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        },
+        {
+          "path": "policy.states_3a[*]",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "setup"
+      },
+      "explanation": "Setup check read its fields and raised setup"
+    },
+    {
+      "rule_id": "CHK-SCOPE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.entities_in_records[*].fein",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2025-12-31",
+          "documents": [
+            "D002"
+          ]
+        },
+        {
+          "path": "policy.named_insureds[*].fein",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "scope"
+      },
+      "explanation": "Scope check read its fields and raised scope"
+    },
+    {
+      "rule_id": "CHK-COMPLETENESS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.received[*].record_type",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "completeness"
+      },
+      "explanation": "Completeness check read its fields and raised completeness"
+    },
+    {
+      "rule_id": "CHK-RECONCILIATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 13,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D009",
+            "D010",
+            "D017"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "reconciliation"
+      },
+      "explanation": "Reconciliation check read its fields and raised reconciliation"
+    },
+    {
+      "rule_id": "CHK-WORKERS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].worker_type",
+          "values": 11,
+          "from": "2025-10-03",
+          "to": "2026-03-06",
+          "documents": [
+            "D010"
+          ]
+        },
+        {
+          "path": "officers[*].title",
+          "values": 1,
+          "from": "2025-11-12",
+          "to": "2025-11-12",
+          "documents": [
+            "D013"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "workers"
+      },
+      "explanation": "Workers check read its fields and raised workers"
+    },
+    {
+      "rule_id": "CHK-EXPOSURE-MEASURES",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        },
+        {
+          "path": "workers[*].overtime[*].overtime_total",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "exposure_measures"
+      },
+      "explanation": "Exposure measures check read its fields and raised exposure_measures"
+    },
+    {
+      "rule_id": "CHK-LOCATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        },
+        {
+          "path": "jobsites[*].state",
+          "values": 3,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "location"
+      },
+      "explanation": "Location check read its fields and raised location"
+    },
+    {
+      "rule_id": "CHK-CLASSIFICATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "classification"
+      },
+      "explanation": "Classification check read its fields and raised classification"
+    },
+    {
+      "rule_id": "CHK-PREMIUM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        },
+        {
+          "path": "policy.estimated_exposure[*].amount",
+          "values": 3,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "premium"
+      },
+      "explanation": "Premium check read its fields and raised premium"
+    },
+    {
+      "rule_id": "CHK-OUTCOME",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "checks": 1,
+        "check": "outcome"
+      },
+      "explanation": "Outcome check read its fields and raised outcome"
+    },
+    {
+      "rule_id": "WRAP-UP-CARVE-OUT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "jobsites[*].wrap_up",
+          "values": 3,
+          "documents": [
+            "D015"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 1,
+        "removed": "137880.00"
+      },
+      "explanation": "Wrap-up projects: 137880.00 removed"
+    },
+    {
+      "rule_id": "NY-PAYROLL-LIMITATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].weekly_pay[*].amount",
+          "values": 448,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "NY",
+            "class_code": "5403",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "class_codes",
+          "key": {
+            "state": "NY",
+            "class_code": "8810",
+            "effective_from": "2024-10-01"
+          }
+        },
+        {
+          "table": "ny_payroll_limitation",
+          "key": {
+            "state": "NY",
+            "effective_from": "2025-07-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "adjustments": 219,
+        "excluded": "60363.03",
+        "weekly_cap": "1833.63",
+        "territory_differential": "0"
+      },
+      "explanation": "New York limitation: 60363.03 excluded from payroll at a weekly cap of 1833.63"
+    },
+    {
+      "rule_id": "F1",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "finding_rounding_floor",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "findings": 3,
+        "floor": "1.00"
+      },
+      "explanation": "F1: 1.00 floor applied to exposure by state and class"
+    },
+    {
+      "rule_id": "F8-TIPS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F8: tips of 0 counted as payroll at the 0 federal minimum wage"
+    },
+    {
+      "rule_id": "F8-OT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].overtime[*].premium_portion",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F8: overtime premium of 0 excluded, one in 0 of overtime pay"
+    },
+    {
+      "rule_id": "F8-COMPONENT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].component",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "components": 0
+      },
+      "explanation": "F8: 0 pay components changed payroll"
+    },
+    {
+      "rule_id": "F7-LIMIT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "officers[*].title",
+          "values": 1,
+          "from": "2025-11-12",
+          "to": "2025-11-12",
+          "documents": [
+            "D013"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F7: officer payroll limited to the state minimum and maximum"
+    },
+    {
+      "rule_id": "F9",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "leased_labor[*].invoices[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F9: staffing invoices held until coverage is shown"
+    },
+    {
+      "rule_id": "F10-FED",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].federal_indicators[*]",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F10: federal exposure held for review"
+    },
+    {
+      "rule_id": "F7-EXCL",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "officers[*].election",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F7: officer payroll after the exemption ended is counted"
+    },
+    {
+      "rule_id": "F6",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "payees_1099[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F6: contractor payments counted as payroll"
+    },
+    {
+      "rule_id": "F10-STATE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F10: payroll in 0 held for review"
+    },
+    {
+      "rule_id": "F11",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.entities_in_records[*].fein",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2025-12-31",
+          "documents": [
+            "D002"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F11: payroll of an entity not covered is held for review"
+    },
+    {
+      "rule_id": "F3",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].class_assignments[*].class_code",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F3: payroll reclassified"
+    },
+    {
+      "rule_id": "F5",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "subcontractors[*].payments[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F5: uninsured subcontractor payments charged"
+    },
+    {
+      "rule_id": "F2-REG",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "sources.payroll[*].amount",
+          "values": 13,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": [
+            "D002",
+            "D003",
+            "D004",
+            "D005",
+            "D006",
+            "D007",
+            "D008",
+            "D009",
+            "D010",
+            "D017"
+          ]
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2: 0 on the Forms 941 and not on the register"
+    },
+    {
+      "rule_id": "F2-CASH",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "casual_labor[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2: 0 cash payments of 0 not matched to payroll"
+    },
+    {
+      "rule_id": "F2-REFERRAL",
+      "version": "1.0",
+      "inputs": [],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2 referral raised"
+    },
+    {
+      "rule_id": "F-DECLARED",
+      "version": "1.0",
+      "inputs": [],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "Declared findings passed through"
+    },
+    {
+      "rule_id": "F2-MONTH",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "billing.interim_adjustments[*].amount",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "F2: monthly reports checked against a floor of 0 and 0 percent"
+    },
+    {
+      "rule_id": "PS-MANUAL",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "item": "rate_rounding_places",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "NY",
+            "class_code": "5403",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "NY",
+            "class_code": "5645",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "loss_costs",
+          "key": {
+            "state": "NY",
+            "class_code": "8810",
+            "effective_from": "2025-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "manual": "62811.01",
+        "payroll": "636221.09"
+      },
+      "explanation": "Manual premium of 62811.01 on 636221.09 of payroll"
+    },
+    {
+      "rule_id": "PS-EXPERIENCE-MOD",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "factor": "1.12"
+      },
+      "explanation": "Experience modification 1.12 applied"
+    },
+    {
+      "rule_id": "CONSTRUCTION-WAGE-CREDIT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].hours",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "wage_band_from": "0.00",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "wage_band_from": "45.00",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "wage_band_from": "47.50",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "wage_band_from": "50.00",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "wage_band_from": "52.50",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "wage_band_from": "55.00",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "construction_wage_credit",
+          "key": {
+            "state": "NY",
+            "program": "CPAP",
+            "class_code": "ALL",
+            "effective_from": "2025-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "charges": 1,
+        "credit": "-890.36"
+      },
+      "explanation": "Construction wage credit: -890.36"
+    },
+    {
+      "rule_id": "PS-STANDARD",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "standard": "69457.97"
+      },
+      "explanation": "Standard premium 69457.97"
+    },
+    {
+      "rule_id": "PS-DISCOUNT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].premium_discount_ref",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "table_type": "type_a",
+            "band_from": "0",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "table_type": "type_a",
+            "band_from": "10000",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "table_type": "type_a",
+            "band_from": "1750000",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "premium_discount",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "table_type": "type_a",
+            "band_from": "200000",
+            "effective_from": "2025-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "discount": "5410.68"
+      },
+      "explanation": "Premium discount of 5410.68"
+    },
+    {
+      "rule_id": "PS-EXPENSE-CONSTANT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].expense_constant",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "item": "expense_constant",
+            "effective_from": "2025-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "constant": "160"
+      },
+      "explanation": "Expense constant of 160 added"
+    },
+    {
+      "rule_id": "PS-TERRORISM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].state",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "jurisdictions",
+          "key": {
+            "state": "NY"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "charges": "0"
+      },
+      "explanation": "Terrorism and catastrophe charges of 0"
+    },
+    {
+      "rule_id": "PS-MINIMUM",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "workers[*].pay_components[*].amount",
+          "values": 41,
+          "from": "2025-10-03",
+          "to": "2026-09-18",
+          "documents": [
+            "D010"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "item": "minimum_premium_maximum",
+            "effective_from": "2025-10-01"
+          }
+        },
+        {
+          "table": "carrier_rating_values",
+          "key": {
+            "carrier": "Allegheny Atlantic Insurance Company",
+            "state": "NY",
+            "item": "minimum_premium_multiplier",
+            "effective_from": "2025-10-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "minimum": "1500.00",
+        "final": "64207.29"
+      },
+      "explanation": "Minimum premium test gave final premium 64207.29"
+    },
+    {
+      "rule_id": "PS-RECONCILIATION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.estimated_exposure[*].amount",
+          "values": 3,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "steps": 1,
+        "residual": 0.0
+      },
+      "explanation": "Reconciliation in 1 steps, residual 0.0"
+    },
+    {
+      "rule_id": "DEDUCTIBLE-POLICY",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.deductible",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "review_items": 1
+      },
+      "explanation": "Deductible credit: 0"
+    },
+    {
+      "rule_id": "OUT-DATE-HOLDS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "timelines[*].conflicts[*].reason",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "held": 0
+      },
+      "explanation": "Findings held for a date conflict: 0"
+    },
+    {
+      "rule_id": "OUT-DECISION",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.rating_factors[*].experience_mod",
+          "values": 1,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "rule_parameters",
+          "key": {
+            "rule_id": "default_tolerance",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "code": "complete_auditor_review",
+        "row": "1",
+        "due": "8287.21",
+        "tolerance": "500.00"
+      },
+      "explanation": "Outcome complete_auditor_review, by decision table row 1, with 8287.21 due against a tolerance of 500.00"
+    },
+    {
+      "rule_id": "OUT-INCOMPLETE",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.records_requested[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "requests": 0
+      },
+      "explanation": "Records requested: 0"
+    },
+    {
+      "rule_id": "STATISTICAL-REPORT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "policy.period",
+          "values": 2,
+          "from": "2025-10-01",
+          "to": "2026-09-30",
+          "documents": []
+        }
+      ],
+      "parameters": [
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "fixed_rate_first",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "no_exposure",
+            "effective_from": "2024-01-01"
+          }
+        },
+        {
+          "table": "statistical_reporting",
+          "key": {
+            "state": "ALL",
+            "report": "subsequent",
+            "effective_from": "2024-01-01"
+          }
+        }
+      ],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "level": "first",
+        "records": 3
+      },
+      "explanation": "Statistical report first: 3 records"
+    },
+    {
+      "rule_id": "OUT-NONCOMPLIANT",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "audit_workflow.attempts[*].attempt_date",
+          "values": 1,
+          "from": "2026-10-05",
+          "to": "2026-10-05",
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {},
+      "explanation": "Outcome non-compliant"
+    },
+    {
+      "rule_id": "OUT-CHECK-RESULTS",
+      "version": "1.0",
+      "inputs": [
+        {
+          "path": "records.received[*].record_type",
+          "values": 0,
+          "documents": []
+        }
+      ],
+      "parameters": [],
+      "selected_by": {
+        "date": "2025-10-01",
+        "basis": "policy_effective_date"
+      },
+      "output": {
+        "raised": 1
+      },
+      "explanation": "Check results set, 1 checks raised findings"
+    }
+  ],
+  "ruleset": {
+    "id": "RS-UNPUBLISHED",
+    "content_hash": "sha256:37fe38d85b37d4fd1257366fe42b8b70c1b0957df5afaabd125a36f300949231"
+  },
+  "date_check": {
+    "audit_period": {
+      "from": "2025-10-01",
+      "to": "2026-09-30"
+    },
+    "counts": {
+      "used": 54,
+      "out_of_period": 0,
+      "split": 0,
+      "unknown_period": 0,
+      "conflicts": 0
+    },
+    "out_of_period": [],
+    "split": [],
+    "unknown_period": [],
+    "conflicts": []
+  },
+  "statistical_report": {
+    "report_level": "first",
+    "valuation_date": "2027-04-01",
+    "due_date": "2027-06-01",
+    "exposure_records": [
+      {
+        "state": "NY",
+        "class_code": "5403",
+        "exposure": 451500.97,
+        "rate": 9.86,
+        "premium": 44518.0
+      },
+      {
+        "state": "NY",
+        "class_code": "5645",
+        "exposure": 122720.0,
+        "rate": 14.78,
+        "premium": 18138.02
+      },
+      {
+        "state": "NY",
+        "class_code": "8810",
+        "exposure": 62000.12,
+        "rate": 0.25,
+        "premium": 155.0
+      }
+    ],
+    "no_exposure": false
+  }
+}

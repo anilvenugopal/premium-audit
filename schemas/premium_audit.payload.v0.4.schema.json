@@ -754,6 +754,7 @@
                   "enum": [
                     "CCPAP",
                     "PCCPAP",
+                    "CPAP",
                     null
                   ]
                 }
@@ -1776,6 +1777,10 @@
                 },
                 "hours": {
                   "$ref": "#/$defs/number_env"
+                },
+                "jobsite_id": {
+                  "type": "string",
+                  "description": "The job site the week was worked at, where the records name it"
                 }
               },
               "additionalProperties": false,

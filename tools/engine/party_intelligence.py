@@ -10,6 +10,7 @@ The decisions, one for each pair of related parties, in this order:
 | --- | --- | --- | --- |
 | Same officer and same address, and one party was formed after the other became known to the carrier | successor_evasion | high | refer_underwriting for a new business or renewal request or an audit that is already non compliant, otherwise hold_for_auditor |
 | Same officer, not declared, and one party is a subcontractor of the other | undeclared_affiliation | high | the same as above |
+| One party owns the other, and one of them sponsors the wrap-up program of a project the insured works on | project_entity | info | none |
 | One party owns the other | holding_company | info | none |
 | Same officer, and both parties are insured by the carrier | officer_network | info | none |
 | Same officer, and one party is not insured by the carrier | family_enterprise | info | aggregate_exposure_for_underwriting |
@@ -19,9 +20,9 @@ A flag is previously reported when the same pattern between the same parties was
 import hashlib
 
 INSURED_ROLES = {'named_insured', 'co_insured', 'applicant'}
-SEVERITY = {'successor_evasion': 'high', 'undeclared_affiliation': 'high', 'holding_company': 'info', 'officer_network': 'info', 'family_enterprise': 'info'}
-ACTION = {'holding_company': 'none', 'officer_network': 'none', 'family_enterprise': 'aggregate_exposure_for_underwriting'}
-FLAG_TYPES = ('holding_company', 'family_enterprise', 'successor_evasion', 'undeclared_affiliation', 'officer_network')
+SEVERITY = {'successor_evasion': 'high', 'undeclared_affiliation': 'high', 'holding_company': 'info', 'project_entity': 'info', 'officer_network': 'info', 'family_enterprise': 'info'}
+ACTION = {'holding_company': 'none', 'project_entity': 'none', 'officer_network': 'none', 'family_enterprise': 'aggregate_exposure_for_underwriting'}
+FLAG_TYPES = ('holding_company', 'project_entity', 'family_enterprise', 'successor_evasion', 'undeclared_affiliation', 'officer_network')
 
 
 def flag_id(kind, mdm_ids): return 'FL-' + hashlib.sha1((kind + '|' + ','.join(sorted(mdm_ids))).encode()).hexdigest()[:6].upper()
@@ -90,8 +91,11 @@ def decide(req, resp, audit=None, prior_flags=None):
         elif undeclared and (P.subcontractor(a) or P.subcontractor(b)):
             kind = 'undeclared_affiliation'; why = 'The same officer leads the insured and a subcontractor that the insured pays, and the records do not say so'
         elif 'ownership' in signals:
-            kind = 'holding_company'; own = next(r for _, r in rels if r['signal'] == 'ownership')
-            why = f"{own['evidence'][0]['owner']} owns {own['evidence'][0]['owned']}"
+            own = next(r for _, r in rels if r['signal'] == 'ownership')
+            if 'program_sponsor' in P.roles.get(a, set()) | P.roles.get(b, set()):
+                kind = 'project_entity'; why = f"{own['evidence'][0]['owner']} owns {own['evidence'][0]['owned']}, the company that holds the project the insured works on under a wrap-up program"
+            else:
+                kind = 'holding_company'; why = f"{own['evidence'][0]['owner']} owns {own['evidence'][0]['owned']}"
         elif overlap and P.insured(a) and P.insured(b):
             kind = 'officer_network'; why = 'The same officer leads two insureds of the carrier'
         elif overlap:

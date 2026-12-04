@@ -133,6 +133,7 @@ class Evaluation:
             key = (v['state'], v['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['vehicles'].append((v, amt))
         self.add_units(aud, work)
         self.add_farm(aud, work)
+        self.add_ny_rules(aud, work)
         work['leased'] = []
         for l in self.spec.get('leased_labor', []):
             end = dt.date.fromisoformat(l['covered_through']) if l.get('covered_through') else None
@@ -626,6 +627,8 @@ class Evaluation:
         cw = spec.get('classification_wording')
         if cw: self.engine.run('CLASSIFICATION-WORDING', ctx, assignments=[{'state': cw['state'], **a} for a in cw['assignments']])
         if work.get('farm'): self.engine.run('FARM-OPERATIONS', ctx, farm=work['farm'])
+        if work.get('wrap_up_items'): self.engine.run('WRAP-UP-CARVE-OUT', ctx, jobsites=work['wrap_up_items'])
+        if work.get('ny_weeks'): self.engine.run('NY-PAYROLL-LIMITATION', ctx, weekly_pay=self.cap_items(work['ny_weeks'], self.jobsite_facts(), work['wrap_up_removed']))
         if spec.get('mercantile'): self.engine.run('MERCANTILE-CLASSIFICATION', ctx, mercantile={'state': spec['mercantile']['state'], 'receipts': [{'merchandise_type': r['merchandise_type'], 'wholesale': r['wholesale'], 'amount': D(str(r['amount']))} for r in spec['mercantile']['receipts']]})
         if spec.get('unclassified'): self.engine.run('UNCLASSIFIED-BUSINESS', ctx, business={'state': spec['policy']['primary_state'], 'candidates': spec['unclassified']['candidates']})
         if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
@@ -644,7 +647,7 @@ class Evaluation:
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'], **self.noncompliance_given(ctx))
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'], **self.noncompliance_given(ctx), **self.deductible_given(ctx))
         self.run_stage('outcome', ctx, **self.statistical_given(ctx), **self.zero_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
@@ -673,6 +676,57 @@ class Evaluation:
         with self.engine.quiet(): self.engine.run('FARM-OPERATIONS', one, farm=item)
         for a in one.acc['adjustments']: aud[(item['state'], a['class_code'])] = aud.get((item['state'], a['class_code']), D(0)) + a['amount']
         work['farm'] = item
+
+    def ny_weeks(self):
+        """Each week of pay of a worker of a named insured, as the New York cap reads it: the check pays two weeks, each half of the pay less the premium part of overtime, at the job site the worker was on that week."""
+        out = []; div = self.rp('overtime_premium_divisor')
+        for p in self.truth.people:
+            if p['entity'] not in self.named or p.get('officer'): continue
+            cls = next(iter(shares(p['class']['audited'])))
+            for r in self.truth.rows_for(person=p['id'], policy_only=True):
+                pay = r['reg_pay'] + r['ot_pay'] - m(r['ot_pay'] / div); hrs = D(str(r.get('reg_hours', 0))) + D(str(r.get('ot_hours', 0)))
+                for back in (7, 0):
+                    we = r['pay_date'] - dt.timedelta(days=back)
+                    site = next((j['jobsite'] for j in p.get('jobs', []) if j['from'] <= str(we) <= j['to']), p.get('default_jobsite'))
+                    out.append({'worker': p['id'], 'state': p['state'], 'class_code': cls, 'week_ending': str(we), 'amount': m(pay / 2), 'hours': hrs / 2, 'jobsite_id': site})
+        return out
+
+    def jobsite_facts(self):
+        """The job sites of the audit: id, name, state, project type and the wrap-up the project is enrolled in."""
+        return {j['id']: j for j in self.spec.get('job_projects', [])}
+
+    def add_ny_rules(self, aud, work):
+        """Pay on a project enrolled in a wrap-up program is removed (WRAP-UP-CARVE-OUT), and the weekly pay of the rest is capped at the New York limit (NY-PAYROLL-LIMITATION), except on a one or two family house.
+        Both run quietly here and again with their traces in the result. The hours of the weeks removed leave the hours of the class, so the average hourly wage of the class stays right."""
+        if not self.spec.get('ny_weekly'): return
+        weeks = self.ny_weeks(); sites = self.jobsite_facts(); work['ny_weeks'] = weeks; items = self.wrap_up_items(weeks, sites); removed_sites = set()
+        if items:
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('WRAP-UP-CARVE-OUT', one, jobsites=items)
+            for a in one.acc['adjustments']: aud[(a['state'], a['class_code'])] = aud.get((a['state'], a['class_code']), D(0)) + a['amount']
+            removed_sites = {it['jobsite_id'] for it in items if it['jobsite_id'] not in {x['jobsite_id'] for x in one.acc.get('wrap_up_included', [])}}
+            for w in weeks:
+                if w['jobsite_id'] in removed_sites:
+                    key = (w['state'], w['class_code']); work.setdefault('hours', {}); work['hours'][key] = work['hours'].get(key, D(0)) - w['hours']
+        work['wrap_up_items'] = items; work['wrap_up_removed'] = removed_sites
+        capped = self.cap_items(weeks, sites, removed_sites)
+        one = Ctx(self, {}, {}, {})
+        with self.engine.quiet(): self.engine.run('NY-PAYROLL-LIMITATION', one, weekly_pay=capped)
+        for a in one.acc['adjustments']: aud[(a['state'], a['class_code'])] = aud.get((a['state'], a['class_code']), D(0)) + a['amount']
+
+    def wrap_up_items(self, weeks, sites):
+        out = []
+        for sid, j in sorted(sites.items()):
+            w = j.get('wrap_up')
+            if not w: continue
+            for cls in sorted({x['class_code'] for x in weeks if x['jobsite_id'] == sid}):
+                ws = [x for x in weeks if x['jobsite_id'] == sid and x['class_code'] == cls]
+                out.append({'jobsite_id': sid, 'name': j['name'], 'state': j['state'], 'class_code': cls, 'period_start': min(x['week_ending'] for x in ws), 'period_end': max(x['week_ending'] for x in ws), 'payroll': m(sum((x['amount'] for x in ws), D(0))),
+                            'project_payroll_records': True, 'wrap_up': {'program': w['program'], 'enrolled_from': w['enrolled_from'], 'enrolled_to': w['enrolled_to'], 'certificate': bool(w.get('certificate', True))}})
+        return out
+
+    def cap_items(self, weeks, sites, removed_sites):
+        return [{'class_code': w['class_code'], 'amount': w['amount'], 'project_type': (sites.get(w['jobsite_id']) or {}).get('project_type')} for w in weeks if w['jobsite_id'] not in removed_sites]
 
     def unit_item(self, u):
         """A count of units that is not payroll, as NON-PAYROLL-BASIS reads it. The count of vehicles is the vehicle years: the days each vehicle was in service in the period, over 365."""
@@ -769,6 +823,14 @@ class Evaluation:
         if not ap: return {}
         pol = self.spec['policy']
         return {'period': {'policy_start': pol['effective'], 'policy_end': (dt.date.fromisoformat((pol.get('cancellation') or {}).get('date') or pol['expiration']) - dt.timedelta(days=1)).isoformat(), 'audit_from': ap['from'], 'audit_to': ap['to']}}
+
+    def deductible_given(self, ctx):
+        """The facts for DEDUCTIBLE-POLICY: the state, the amount, the hazard group of the largest class and the standard premium. The table holds the amounts it holds, and the rule sends any other to an auditor."""
+        d = self.spec['policy'].get('deductible')
+        if not d or ctx.vars.get('noncompliant'): return {}
+        st = self.spec['policy']['primary_state']; big = max(ctx.aud, key=lambda k: ctx.aud[k]) if ctx.aud else None
+        row = self.pack.lookup('class_codes', self.as_of, state=st, class_code=big[1]) if big else []
+        return {'deductible': {'state': st, 'amount': D(str(d['amount'])), 'hazard_group': row[0]['hazard_group'] if row else None, 'premium': ctx.vars.get('std', D(0))}}
 
     def noncompliance_given(self, ctx):
         """The facts for NONCOMPLIANCE-BY-STATE: whether the endorsement was on the policy at inception, how many times the carrier asked for the records, and the estimated premium. Only an audit that was completed, on a policy that carries the endorsement, asks for the check:
@@ -1433,7 +1495,7 @@ def out_date_holds(ctx, inputs, params):
 def out_decision(ctx, inputs, params):
     ev, spec, v = ctx.ev, ctx.spec, ctx.vars
     t = spec.get('tolerance', {}).get('absolute'); default = params.value('rule_parameters', rule_id='default_tolerance'); tol = D(t) if t is not None else default
-    date_review = bool(v.get('date_review') or v.get('class_review') or any(i['item_id'].startswith(('RV-CANCELLATION-METHOD-', 'RV-FARM-OPERATIONS-')) for i in ctx.acc['review_items']))   # an undated or conflicting fact goes to an auditor, a worker whose class no rule could set, a cancellation whose return premium cannot be priced, and farm workers the filing prices
+    date_review = bool(v.get('date_review') or v.get('class_review') or any(i['item_id'].startswith(('RV-CANCELLATION-METHOD-', 'RV-FARM-OPERATIONS-', 'RV-DEDUCTIBLE-POLICY-')) for i in ctx.acc['review_items']))   # an undated or conflicting fact goes to an auditor, a worker whose class no rule could set, a cancellation whose return premium cannot be priced, and farm workers the filing prices, and a deductible the table does not hold
     if ev.line == 'WC': review = any(f['status'] == 'indeterminate' for f in ctx.acc['findings']) or bool(ctx.acc['flags']) or date_review; due = v['fin'] - v['dep'] - v.get('interim', ev.monthly_interim())
     else: review = date_review; due = v['fin'] - v['dep']
     row, code = R.decision_table(os.path.join(R.RULES_DIR, params.ver['decision_table']), {'review_needed': review, 'due': due, 'tolerance': tol}, ev.as_of)

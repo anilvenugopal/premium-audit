@@ -1,0 +1,78 @@
+{
+  "account": {
+    "name": "Harlow & Voss Construction Corp.",
+    "producer": "Raritan Bay Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-NY-5330941",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-10-01",
+        "expiration_date": "2026-10-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Harlow & Voss Construction Corp.",
+            "fein": "89-4457106",
+            "address": "31-18 Northern Boulevard",
+            "city": "Long Island City, NY 11101"
+          }
+        ],
+        "states_3a": [
+          "NY"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NY",
+            "city": "Long Island City"
+          }
+        ],
+        "wage_credit_program": "CPAP",
+        "deductible": {
+          "amount": "10000"
+        },
+        "classes": [
+          {
+            "state": "NY",
+            "class_code": "5403",
+            "basis": "payroll",
+            "estimated_exposure": "380000",
+            "rate": "9.86"
+          },
+          {
+            "state": "NY",
+            "class_code": "5645",
+            "basis": "payroll",
+            "estimated_exposure": "110000",
+            "rate": "14.78"
+          },
+          {
+            "state": "NY",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "60000",
+            "rate": "0.25"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NY",
+            "experience_mod": "1.12",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

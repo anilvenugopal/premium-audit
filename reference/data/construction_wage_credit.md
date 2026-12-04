@@ -44,10 +44,10 @@ Code that names it: tools/builder/evaluate.py, tools/builder/rules_charges.py, t
 
 ## What it holds now
 
-49 rows. States: NJ, NY, PA.
+50 rows. States: NJ, NY, PA.
 Effective dates run from 2024-01-01 to 2027-01-01.
-Verified: design_decision 17, needs_licensed_confirmation 32.
-Most common sources: PCRB Filing No. 347, 13 February 2026, Exhibit A, table of premium credits for policies effective on or aft... (27 rows); Test value set by the project for case W29. NJCRIB credit table was not found in a source that could be rea... (11 rows); Test value set by the project for case W27. NYCIRB sets the credit by class code in a wage and credit table... (6 rows).
+Verified: design_decision 18, needs_licensed_confirmation 32.
+Most common sources: PCRB Filing No. 347, 13 February 2026, Exhibit A, table of premium credits for policies effective on or aft... (27 rows); Test value set by the project for case W29. NJCRIB credit table was not found in a source that could be rea... (11 rows); Test value set by the project for case W27. NYCIRB sets the credit by class code in a wage and credit table... (7 rows).
 
 ## Known gaps
 
