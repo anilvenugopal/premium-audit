@@ -1259,3 +1259,7 @@ Cases rebuilt: none. Result changes: none.
 - Checked by building the image and running a full path in it: audit, all decisions from the answer sheet, matching, reveal, and both comparisons with no open difference, plus a document page, the method page and the documentation.
 - `README.md` has a section for running the demonstration, and its schema versions are current. `docs/demonstration.md` has the same instructions.
 - The main page header is now two rows. The second holds View documentation, View method page, Load a payload file and Reset all runs. The examples viewer is no longer linked or served by the demonstration, because each case already shows its payload, result and matching in the explorer. `site/build.py` still builds it as a standalone file.
+
+### 2026-12-04, the repository is renamed
+
+The GitHub repository `premium-audit-cases` is now `premium-audit` and stays public. GitHub redirects the old address. The local remote, the README, the suite name in `cases/manifest.json` and one line of the enhancement specification use the new name. No case or result changed.

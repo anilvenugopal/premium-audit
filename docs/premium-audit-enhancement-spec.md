@@ -1,6 +1,6 @@
 # Premium audit enhancement specification, release 2
 
-This specification extends the premium audit case suite to cover rules found missing in two reviews of 29 November 2026. The first is the workers compensation overview review, with gaps G1 to G13. The second is the research report on premium audit rules, with items R1 to R25. It is written for a Claude Code session working in the `premium-audit-cases` repository. The session reads `CLAUDE.md` first, then this file, and works through the work packages in order.
+This specification extends the premium audit case suite to cover rules found missing in two reviews of 29 November 2026. The first is the workers compensation overview review, with gaps G1 to G13. The second is the research report on premium audit rules, with items R1 to R25. It is written for a Claude Code session working in the `premium-audit` repository. The session reads `CLAUDE.md` first, then this file, and works through the work packages in order.
 
 Release 2 first gives every document and every fact a date and a period, so the engine can tell one year's records from another, and sets the record format every rule will use. It then changes the payload schema to 0.4 and the result schema to 0.3, adds effective-dated reference tables, extends the answer key (`tools/builder/evaluate.py`), plants new facts in existing cases, and adds new cases. The MDM request and response (0.3) and the party intelligence result (0.1) do not change shape.
 

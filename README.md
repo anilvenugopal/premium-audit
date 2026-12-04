@@ -69,10 +69,9 @@ The build needs `pdftoppm` (poppler) for scanning effects and `tesseract` for th
 - Rates and rules come from the shared reference pack, which follows the structure of the licensed rating data. Each value is a public fact, a modelled value or a deliberately edited public fact, as its row records.
 - Every expected payload and result validates against the schemas.
 
-## Pushing to GitHub
+## Getting the code
 
 ```
-cd premium-audit-cases
-git init && git add . && git commit -m "Premium audit cases"
-gh repo create anilvenugopal/premium-audit-cases --private --source=. --push
+git clone https://github.com/anilvenugopal/premium-audit.git
+cd premium-audit
 ```
