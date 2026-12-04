@@ -137,3 +137,23 @@ def test_the_definitions_come_with_their_source_and_the_rules_that_read_a_field(
 def test_the_explorer_modules_are_served(server):
     for path, marker in (('/js/render.js', b'renderPayload'), ('/css/viewer.css', b'--ink'), ('/css/app.css', b'.ladder')):
         status, body = call(server, 'GET', path, raw=True); assert status == 200 and marker in body, path
+
+
+def test_the_payload_after_the_decisions_marks_the_values_an_auditor_decided_and_the_original_is_unchanged(server):
+    decided = lambda p: sum(1 for _ in _walk(p))
+    ok(call(server, 'POST', '/api/runs/w17/audit')); before = ok(call(server, 'GET', '/api/runs/w17/payload/effective'))
+    ok(call(server, 'POST', '/api/runs/w17/hitl')); after = ok(call(server, 'GET', '/api/runs/w17/payload/effective'))
+    assert decided(before) == 0 and decided(after) > 0
+    assert ok(call(server, 'GET', '/api/runs/w17/payload')) == before        # the run's own payload is not changed by a decision
+    ok(call(server, 'POST', '/api/runs/w2/audit')); ok(call(server, 'POST', '/api/runs/w2/hitl'))
+    assert decided(ok(call(server, 'GET', '/api/runs/w2/payload/effective'))) == 0      # a confirmation changes no fact
+
+
+def _walk(o):
+    if isinstance(o, dict):
+        if 'status' in o and 'source' in o and 'value' in o:
+            if (o.get('valid') or {}).get('basis') == 'auditor_decision' or 'auditor' in str((o.get('source') or {}).get('formula', '')).lower(): yield o
+            return
+        for v in o.values(): yield from _walk(v)
+    elif isinstance(o, list):
+        for v in o: yield from _walk(v)

@@ -132,6 +132,12 @@ def run_payload(rid: str):
     return FileResponse(RUNS.payload_path(rid), media_type='application/json')
 
 
+@app.get('/api/runs/{rid}/payload/effective')
+def run_payload_effective(rid: str):
+    if RUNS.state(rid) is None: raise HTTPException(404, 'no such run')
+    return JSONResponse(RUNS.effective_payload(rid))
+
+
 @app.get('/api/runs/{rid}/output/{name}')
 def run_output(rid: str, name: str):
     """result, hitl_result, mdm_request, mdm_response or party_intelligence, as the steps wrote them."""

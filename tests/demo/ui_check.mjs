@@ -44,6 +44,12 @@ await click('#cases', target('id', { id: 'w2' })); await click('#main', target('
 await click('#main', target('act', { act: 'hitl-next' })); expect(main().includes('After decisions') && view().includes('Decisions applied'), 'the answer sheet applies and the decision is shown');
 await click('#main', target('act', { act: 'reset' })); expect(!main().includes('After decisions</button>'), 'a reset removes the run');
 
+await click('#cases', target('id', { id: 'w17' })); await click('#main', target('act', { act: 'audit' })); await click('#main', target('act', { act: 'hitl-all' }));
+await click('#main', target('tab', { tab: 'payload' })); expect(!view().includes('spark hollow') || view().includes('Decided by an auditor after extraction'), 'the payload as received draws');
+await click('#main', target('sub', { sub: 'pv:decided' })); await click('#main', target('sub', { sub: 'payload:form' }));
+expect(view().includes('box ai decided'), 'after the decisions a value an auditor decided shows a hollow sparkle');
+await click('#main', target('act', { act: 'reset' }));
+
 await click('#cases', target('id', { id: 'w24' })); expect(main().includes('Application'), 'W24 loads as an application');
 await click('#main', target('act', { act: 'mdm' })); expect(view().includes('successor_evasion'), 'the application runs the matching steps');
 await click('#main', target('act', { act: 'reset' }));

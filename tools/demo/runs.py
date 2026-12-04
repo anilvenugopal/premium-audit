@@ -180,6 +180,18 @@ def hide(rid):
     return st
 
 
+def effective_payload(rid):
+    """The payload as the engine reads it after the auditor's decisions: a period assigned to a record with no date is on every fact of that record. The file in the run is not changed."""
+    from types import SimpleNamespace
+    import run_engine
+    from engine.run import apply_decisions
+    p = json.load(open(payload_path(rid))); st = state(rid); dec = _read(os.path.join(run_dir(rid), 'decisions.json'))
+    if not st or not dec or 'hitl' not in st['steps']: return p
+    it = item_of(rid)
+    apply_decisions(SimpleNamespace(p=p), run_engine.translate(run_dir(rid), dec['decisions'], it.labels_path if it else None))
+    return p
+
+
 def artifact(rid, name):
     return _read(os.path.join(run_dir(rid), 'engine', name + '.json'))
 

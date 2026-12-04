@@ -1,7 +1,7 @@
 // The case explorer. It loads a case from the server, runs the pipeline steps on request, and draws every tab from the JSON the server returns.
 import * as R from './js/render.js';
 const $ = s => document.querySelector(s), esc = R.esc;
-const S = { cases: [], defs: null, id: null, info: null, run: null, tab: 'payload', sub: {}, payload: null, docs: [], out: {}, key: null, msg: '' };
+const S = { cases: [], defs: null, id: null, info: null, run: null, tab: 'payload', sub: {}, payload: null, eff: null, docs: [], out: {}, key: null, msg: '' };
 
 async function api(method, path, body) {
   const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -19,13 +19,13 @@ async function loadList() {
     ...S.uploads.map(u => `<button class="case-btn ran" data-id="${u.id}" aria-pressed="${u.id === S.id}"><b>${esc(u.id)}</b><span>${esc(u.insured || 'uploaded')}</span></button>`)].join('');
 }
 async function loadCase(id) {
-  S.id = id; S.out = {}; S.key = null; S.msg = '';
+  S.id = id; S.out = {}; S.key = null; S.eff = null; S.msg = '';
   if (isUpload(id)) { S.run = await api('GET', '/api/runs/' + id); S.info = { id, label: id, kind: S.run.kind, insured: S.run.insured || 'Uploaded payload', tests: 'A payload loaded from a file. It has no documents, no answer key and no answer sheet.', steps: S.run.kind === 'audit' ? ['audit', 'mdm'] : ['mdm'], sheet_size: 0, has_sheet: false }; S.docs = []; S.payload = await api('GET', `/api/runs/${id}/payload`); }
   else { S.info = await api('GET', '/api/cases/' + id); S.run = S.info.run; S.payload = await api('GET', `/api/cases/${id}/payload`); S.docs = S.info.kind === 'audit' ? await api('GET', `/api/cases/${id}/documents`) : []; }
   if (S.run && S.run.revealed) await loadKey();
 }
 async function loadKey() { try { S.key = await api('GET', `/api/runs/${S.id}/key`); } catch (e) { S.key = null; } }
-async function refreshRun() { S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run; S.out = {}; S.key = null; if (S.run && S.run.revealed) await loadKey(); }
+async function refreshRun() { S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run; S.out = {}; S.key = null; S.eff = null; if (S.run && S.run.revealed) await loadKey(); }
 async function output(name) { if (!(name in S.out)) { try { S.out[name] = await api('GET', `/api/runs/${S.id}/output/${name}`); } catch (e) { S.out[name] = null; } } return S.out[name]; }
 
 // ---------------------------------------------------------------- the context the renderers read
@@ -76,8 +76,12 @@ async function drawTab() {
     if (tab === 'docs') { useContext(); h = R.renderDocuments(S.docs, S.payload, id => `/api/cases/${S.id}/documents/${id}/file`); }
     else if (tab === 'payload') {
       const form = S.info.kind === 'audit'; const mode = S.sub.payload || (form ? 'form' : 'all');
-      useContext(); h = (form ? subTabs('payload', [['form', 'As a form'], ['all', 'All fields']], 'form') : '') + (mode === 'form' && form ? R.renderPayload() : R.renderTree(S.payload));
-      const cov = R.definitionCoverage(S.payload); h += `<p class="muted" style="margin-top:14px;font-size:12.5px">Information popups: ${cov.defined} of ${cov.paths} kinds of value have a definition, ${cov.rules_only} more show only the rules that read them${cov.none.length ? ', and ' + cov.none.length + ' have neither (' + esc(cov.none.slice(0, 4).join(', ')) + (cov.none.length > 4 ? ', and others' : '') + ')' : ''}.</p>`;
+      const decidedView = ((S.run || {}).steps || {}).hitl && S.sub.pv === 'decided';
+      if (decidedView && !S.eff) S.eff = await api('GET', `/api/runs/${S.id}/payload/effective`);
+      const shown = decidedView ? S.eff : S.payload;
+      useContext({ payload: shown });
+      h = (((S.run || {}).steps || {}).hitl ? subTabs('pv', [['received', 'As received'], ['decided', 'After the auditor\'s decisions']], 'received') : '') + (form ? subTabs('payload', [['form', 'As a form'], ['all', 'All fields']], 'form') : '') + (mode === 'form' && form ? R.renderPayload() : R.renderTree(shown));
+      const cov = R.definitionCoverage(shown); h += `<p class="muted" style="margin-top:14px;font-size:12.5px">Information popups: ${cov.defined} of ${cov.paths} kinds of value have a definition, ${cov.rules_only} more show only the rules that read them${cov.none.length ? ', and ' + cov.none.length + ' have neither (' + esc(cov.none.slice(0, 4).join(', ')) + (cov.none.length > 4 ? ', and others' : '') + ')' : ''}.</p>`;
     }
     else if (tab === 'engine' || tab === 'hitl') {
       const r = await output(tab === 'engine' ? 'result' : 'hitl_result');

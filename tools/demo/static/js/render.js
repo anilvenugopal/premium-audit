@@ -1,6 +1,7 @@
 // The case explorer's renderers. Each one turns JSON into an HTML string and touches no page. The payload form and the result view are those of the examples viewer, which read the
 // same payload and result shapes. The tree shows every value of a payload. The functions here are tested in node against all 24 inputs.
 const SPARK = '<svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="currentColor" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
+const SPARK_HOLLOW = '<svg class="spark hollow" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SYS = '<svg class="sysi" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.2" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 3.2v7.6c0 1.1 2.2 2 5 2s5-.9 5-2V3.2M2 7c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const FINDINGS = {F1:'Exposure differs from estimate',F2:'Unreconciled payroll or sales',F3:'Wrong classification',F4:'Unsupported split or exception class',F5:'Uninsured subcontractor',F6:'Independent contractor',F7:'Officer or owner error',F8:'Pay component error',F9:'Leased or temporary labor',F10:'Unlisted state or federal exposure',F11:'Unlisted entity',F12:'General liability basis error'};
@@ -32,9 +33,9 @@ function box(env, label, path){
     const st = env ? env.status.replace(/_/g,' ') : 'not supplied';
     return `<button class="box empty" data-r="${id}" aria-label="${esc(label)}: ${esc(st)}">${esc(st)}</button>`;
   }
-  const ai = env.source && env.source.source_class === 'document';
-  const mark = ai ? SPARK : (env.source && env.source.source_class !== 'derived' ? SYS : '');
-  return `<button class="box${ai?' ai':''}" data-r="${id}" aria-label="${esc(label)}${ai?', extracted from a document':''}"><span class="v">${esc(showValue(env))}</span><span class="mark">${mark}</span></button>`;
+  const dec = decided(env), ai = (env.source && env.source.source_class === 'document') || dec;
+  const mark = dec ? SPARK_HOLLOW : ai ? SPARK : (env.source && env.source.source_class !== 'derived' ? SYS : '');
+  return `<button class="box${ai?' ai':''}${dec?' decided':''}" data-r="${id}" aria-label="${esc(label)}${dec?', extracted from a document and decided by an auditor':ai?', extracted from a document':''}"><span class="v">${esc(showValue(env))}</span><span class="mark">${mark}</span></button>`;
 }
 function fld(label, env, path){ return `<div class="fld"><label>${esc(label)}${infoButton(path)}</label>${box(env,label,path)}</div>`; }
 function part(n, title, inner, note){ return `<section class="part"><div class="part-h"><span class="n">Part ${n}</span><span>${esc(title)}</span></div>${note?`<p class="part-note">${esc(note)}</p>`:''}${inner}</section>`; }
@@ -47,7 +48,7 @@ export function renderPayload(){
   registry = [];
   const h = p.header;
   let n = 0, html = '';
-  html += `<div class="legend"><span>${SPARK} Extracted from a document. Select to see the source</span><span>${SYS} From a carrier system</span><span><span class="box empty" style="width:auto;min-height:0;padding:1px 8px;cursor:default">not stated</span> Looked for and not found</span></div>`;
+  html += `<div class="legend"><span>${SPARK} Extracted from a document. Select to see the source</span><span>${SPARK_HOLLOW} Decided by an auditor after extraction</span><span>${SYS} From a carrier system</span><span><span class="box empty" style="width:auto;min-height:0;padding:1px 8px;cursor:default">not stated</span> Looked for and not found</span></div>`;
   html += `<div class="sheet"><div class="form-head"><div><h2>${esc(c.insured)}</h2><div class="meta">${esc(c.city)}. ${h.line==='GL'?'General liability':"Workers' compensation"}, ${esc(h.audit_type)} audit, ${esc(h.stage)} stage</div></div><div class="form-id">${esc(h.audit_id)}<br>Policy ${esc(h.policy_number)}<br>Format ${esc(h.format_version)}</div></div>`;
   // Part 1 policy
   let g = '<div class="grid">';
@@ -75,9 +76,9 @@ export function renderPayload(){
   let r = '<div class="grid">' + fld('Operations described in the records', rec.operations_description, 'records.operations_description');
   rec.entities_in_records.forEach((e,i)=>{ r += fld(`Employer found in records, ${e.entity_id}`, e.name, `records.entities_in_records[${i}].name`) + fld('Employer number', e.fein, `records.entities_in_records[${i}].fein`); });
   r += '</div>';
-  r += `<div class="lbl" style="margin-top:14px">Records received</div>` + table([{t:'Document'},{t:'Record type'},{t:'Legibility'},{t:'Relation'}], rec.received.map((d,i)=>{
+  r += `<div class="lbl" style="margin-top:14px">Records received</div>` + table([{t:'Document'},{t:'Record type'},{t:'Legibility'},{t:'From'},{t:'To'},{t:'Relation'}], rec.received.map((d,i)=>{
       const rel = (d.relations||[]).map(x=>`<span class="tag rel">${esc(human(x.relation))} ${esc(x.document_id)}</span>`).join(' ');
-      return `<tr><td><span style="font-family:var(--mono);font-size:12.5px">${esc(d.document_id)}</span> ${esc(docName(d.document_id))}</td><td>${esc(DOC_TYPES[d.record_type]||human(d.record_type))}</td><td>${box(d.legibility,'Legibility',`records.received[${i}].legibility`)}</td><td>${rel||'<span class="muted">None</span>'}</td></tr>`; }));
+      return `<tr><td><span style="font-family:var(--mono);font-size:12.5px">${esc(d.document_id)}</span> ${esc(docName(d.document_id))}</td><td>${esc(DOC_TYPES[d.record_type]||human(d.record_type))}</td><td>${box(d.legibility,'Legibility',`records.received[${i}].legibility`)}</td><td>${cellv(d.period_start,'Record from',`records.received[${i}].period_start`)}</td><td>${cellv(d.period_end,'Record to',`records.received[${i}].period_end`)}</td><td>${rel||'<span class="muted">None</span>'}</td></tr>`; }));
   html += part(++n, 'Records received', r);
   // Part 3 sources
   if (p.sources.payroll.length){
@@ -119,6 +120,9 @@ export function renderPayload(){
   if (p.claims.length){
     html += part(++n, 'Claims', table([{t:'Claim'},{t:'Date of loss'},{t:'Claimant'},{t:'Occupation'},{t:'State'}], p.claims.map((cl,i)=>`<tr><td style="font-family:var(--mono)">${esc(cl.claim_id)}</td><td>${box(cl.date_of_loss,'Date of loss',`claims[${i}].date_of_loss`)}</td><td>${box(cl.claimant_name,'Claimant',`claims[${i}].claimant_name`)}</td><td>${box(cl.occupation,'Occupation',`claims[${i}].occupation`)}</td><td>${box(cl.accident_state,'State',`claims[${i}].accident_state`)}</td></tr>`)), 'From the claims system');
   }
+  const shown = new Set(['header','policy','billing','records','sources','gl','workers','officers','subcontractors','payees_1099','claims']);
+  const more = Object.entries(p).filter(([k, v]) => !shown.has(k) && (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : false));
+  if (more.length) html += `<p class="muted" style="margin:18px 0 0;font-size:13px">Sections that the form does not lay out are in the All fields view: ${more.map(([k, v]) => esc(k) + (Array.isArray(v) ? ' (' + v.length + ')' : '')).join(', ')}.</p>`;
   html += '</div>';
   return html;
 }
@@ -174,6 +178,8 @@ export function renderResult(){
 
 export function setContext(c, defs){ current = c; if (defs) DEFS = defs; }
 export function getRegistry(){ return registry; }
+// a value an auditor decided: its period was assigned by a decision, or the whole value is the auditor's
+export const decided = env => !!env && env.status === 'stated' && ((env.valid && env.valid.basis === 'auditor_decision') || /auditor/i.test((env.source && env.source.formula) || ''));
 export const normPath = p => String(p).replace(/\[[^\]]*\]/g, '[]');
 
 // ---------------------------------------------------------------- definitions: what a field is, and the rules that read it
@@ -214,7 +220,8 @@ function partRows(s){
 }
 export function drawerContent(item){
   const {env, label, path} = item, s = env && env.source, ai = s && s.source_class === 'document';
-  let b = `<div class="dr-kind${ai ? ' ai' : ''}">${ai ? SPARK + ' Extracted from a document' : (s ? 'From ' + esc((SOURCE_CLASS[s.source_class] || s.source_class).toLowerCase()) : 'No value')}</div>`;
+  const dec = decided(env);
+  let b = `<div class="dr-kind${ai || dec ? ' ai' : ''}">${dec ? SPARK_HOLLOW + ' Extracted from a document, then decided by an auditor' : ai ? SPARK + ' Extracted from a document' : (s ? 'From ' + esc((SOURCE_CLASS[s.source_class] || s.source_class).toLowerCase()) : 'No value')}</div>`;
   if (!env || env.status !== 'stated'){
     b += `<div class="dr-row"><span class="lbl">Status</span><div class="raw">${esc(env ? env.status : 'not supplied')}</div></div><p class="muted" style="font-size:13.5px">The value was looked for and not stated in the records. The evaluation treats it as indeterminate.</p>`;
   } else {
@@ -254,7 +261,7 @@ let treeNodes = [];
 const isPlain = v => v === null || typeof v !== 'object';
 export function renderTree(p){
   registry = []; treeNodes = [];
-  const legend = `<div class="legend"><span>${SPARK} Extracted from a document. Select to see the source</span><span>${SYS} From a carrier system</span><span><b class="tag">i</b> What the field is, and the rules that read it</span></div>`;
+  const legend = `<div class="legend"><span>${SPARK} Extracted from a document. Select to see the source</span><span>${SPARK_HOLLOW} Decided by an auditor after extraction</span><span>${SYS} From a carrier system</span><span><b class="tag">i</b> What the field is, and the rules that read it</span></div>`;
   return legend + `<div class="tree">` + Object.entries(p).map(([k, v]) => treeEntry(k, v, k, 0)).join('') + `</div>`;
 }
 function count(v){ return Array.isArray(v) ? v.length + ' items' : (v && typeof v === 'object' ? Object.keys(v).length + ' fields' : ''); }

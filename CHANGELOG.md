@@ -1164,3 +1164,11 @@ Branch `release-2-demo`. Cases rebuilt: none. No result, premium or finding chan
 **Trace of a value.** Selecting a value opens its origin: as printed, the value, confidence, the period it is valid for and why, the document, page, box, sheet and cell, the formula of a derived value, every part of a summed value, a link that opens the document at the page, and the same definition as the popup. A payload with no documents loaded says so.
 
 **Tests.** `tests/demo/render_check.mjs` renders the payload form, the tree, 400 origins, the document list and the engine and key results of all 23 audits in node. `tests/demo/ui_check.mjs` runs the page script against a live server with a small stand-in for the page, and drives case loading, the steps, the reveal, the comparison, the answer sheet, the application and reset. A browser is not part of the tests, so layout and the look are not checked. 27 tests in `tests/demo/` pass.
+
+### 2026-12-04, demonstration phase 2 follow-up: the hollow sparkle
+
+Branch `release-2-demo`. No result, premium or finding changes.
+
+- **Sparkle for a decided value.** A value extracted from a document keeps its filled sparkle. After an auditor's decision gives a value its period, or supplies the value, the sparkle is hollow, the box has a dashed border, and the origin popup says "Extracted from a document, then decided by an auditor". The payload tab offers "As received" and "After the auditor's decisions" once decisions are applied. The second view comes from `/api/runs/<case>/payload/effective`, which applies the decisions in memory as the engine does. The payload file in the run does not change. W17 has six such values (the period of the crew list, and four casual labor amounts). A confirmation, as in W2, changes no value.
+- **Payload form.** The records received table has the period each record covers. A line under the form names the sections it does not lay out (casual labor, for one), which the All fields view shows.
+- **Tests.** 28 in `tests/demo/`.
