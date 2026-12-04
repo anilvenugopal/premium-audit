@@ -1,7 +1,27 @@
 [
- {"path": "/findings/F3-300", "reason": "The key holds the class 5191 for the field technicians as an answer written with the case. The payload holds the position description (travel to client sites, repair of hardware) and no rule maps duties to the class of the work. The engine finds that the clerical exception does not hold, finds no governing class to move the pay to, and leaves the worker in the reported class with a review item. The user decided on 3 December 2026 that the engine raises a review item here."},
- {"path": "/findings/F3-301", "reason": "Same as F3-300: the class 5191 is not derivable from the payload by a rule, so the engine raises a review item for an auditor to decide the class."},
- {"path": "/checks/classification", "reason": "The check raises findings in the key because of F3-300 and F3-301. The engine raises a review item instead of a finding, so the check passes."},
- {"path": "/review_items/RV-GOVERNING-CLASS-ASSIGNMENT-L1-none", "reason": "The engine's review item for the two field technicians: the standard exception does not hold and the location has no class that is not a standard exception, so an auditor decides the class."},
- {"path": "/outcome", "reason": "The key completes with a return premium and no review. The engine sends the audit to an auditor because the class of the two field technicians is undecided. The premium is the same, 3,777.00."}
+ {
+  "path": "/findings/F3-300",
+  "reason": "The key holds the class 5191 for the field technicians as an answer written with the case. The payload holds the position description (travel to client sites, repair of hardware) and no rule maps duties to the class of the work. The engine finds that the clerical exception does not hold, finds no governing class to move the pay to, and leaves the worker in the reported class with a review item. The user decided on 3 December 2026 that the engine raises a review item here.",
+  "kind": "design_choice"
+ },
+ {
+  "path": "/findings/F3-301",
+  "reason": "Same as F3-300: the class 5191 is not derivable from the payload by a rule, so the engine raises a review item for an auditor to decide the class.",
+  "kind": "design_choice"
+ },
+ {
+  "path": "/checks/classification",
+  "reason": "The check raises findings in the key because of F3-300 and F3-301. The engine raises a review item instead of a finding, so the check passes.",
+  "kind": "design_choice"
+ },
+ {
+  "path": "/review_items/RV-GOVERNING-CLASS-ASSIGNMENT-L1-none",
+  "reason": "The engine's review item for the two field technicians: the standard exception does not hold and the location has no class that is not a standard exception, so an auditor decides the class.",
+  "kind": "design_choice"
+ },
+ {
+  "path": "/outcome",
+  "reason": "The key completes with a return premium and no review. The engine sends the audit to an auditor because the class of the two field technicians is undecided. The premium is the same, 3,777.00.",
+  "kind": "design_choice"
+ }
 ]

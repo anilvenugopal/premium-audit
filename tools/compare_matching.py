@@ -29,10 +29,11 @@ def flag_view(intel, resp):
 def prior_view(intel): return sorted((f['type'], f['raised_in'], f['raised_on'], f['decision']) for f in intel['inputs']['prior_flags'])
 
 
-def differences(folder, res, req, resp, intel):
-    """The open differences and the accepted ones, as lists of text."""
+def differences(folder, res, req, resp, intel, key=None, audit_rows=None):
+    """The open differences and the accepted ones, as lists of text. key holds the expected files when they are not in the folder, and audit_rows the audit's rows of difference."""
     open_, accepted = [], []
-    kreq, kresp, kintel = load(folder, 'mdm_request'), load(folder, 'mdm_response'), load(folder, 'party_intelligence')
+    key = key or {}
+    kreq, kresp, kintel = key.get('mdm_request') or load(folder, 'mdm_request'), key.get('mdm_response') or load(folder, 'mdm_response'), key.get('party_intelligence') or load(folder, 'party_intelligence')
     if kreq != req: open_.append('MDM request differs')
     if kresp != resp: open_.append('MDM response differs')
     a, b = flag_view(kintel, kresp), flag_view(intel, resp)
@@ -42,7 +43,7 @@ def differences(folder, res, req, resp, intel):
     if prior_view(kintel) != prior_view(intel): open_.append(f"flags raised before: key {prior_view(kintel)} engine {prior_view(intel)}")
     ka, ea = kintel['inputs'].get('audit_result'), intel['inputs'].get('audit_result')
     if (ka or {}).get('outcome') != (ea or {}).get('outcome') or (ka or {}).get('findings') != (ea or {}).get('findings'):
-        follows = res is not None and any(d['accepted'] for d in C.compare(folder))
+        follows = res is not None and any(d['accepted'] for d in (audit_rows if audit_rows is not None else C.compare(folder)))
         (accepted if follows else open_).append(f'audit result read by party intelligence: key {ka} engine {ea}' + (' (follows from an accepted difference of the audit)' if follows else ''))
     return open_, accepted
 

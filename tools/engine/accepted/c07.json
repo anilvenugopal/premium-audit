@@ -1,4 +1,12 @@
 [
-  {"path": "/exposure/MO-10100", "reason": "The insured did not send the sales tax returns for the third and fourth quarters of 2025. The answer key audits the full year from its own complete sales record. The engine has only the payload, which cannot show those months, so it holds the exposure at the estimate and the premium at the deposit until the records arrive."},
-  {"path": "/premium/standard_premium", "reason": "Follows from the exposure above. The key prices its full-year sales (2,746.43). The engine prices the estimate (2,543.88). The final premium and the outcome are the same, because both hold the premium at the deposit while records are requested."}
+ {
+  "path": "/exposure/MO-10100",
+  "reason": "The insured did not send the sales tax returns for the third and fourth quarters of 2025. The answer key audits the full year from its own complete sales record. The engine has only the payload, which cannot show those months, so it holds the exposure at the estimate and the premium at the deposit until the records arrive.",
+  "kind": "input_gap"
+ },
+ {
+  "path": "/premium/standard_premium",
+  "reason": "Follows from the exposure above. The key prices its full-year sales (2,746.43). The engine prices the estimate (2,543.88). The final premium and the outcome are the same, because both hold the premium at the deposit while records are requested.",
+  "kind": "input_gap"
+ }
 ]

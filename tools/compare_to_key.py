@@ -4,7 +4,7 @@ python tools/compare_to_key.py cases/<folder> [--all] [--detail]
 
 Money is compared to the cent. Run ids, fingerprints, trace text, reason codes and data quality are not compared: the reason code is
 a label the case author wrote, and the data quality list is the author's record of the defects planted in the documents.
-A difference listed in tools/engine/accepted/<case>.json with a written reason is reported as accepted.
+A difference listed in tools/engine/accepted/<case>.json with a written reason is reported as accepted. Each note also says its kind: input_gap (the payload lacks a fact the key had), design_choice (the engine and the key follow different rules by design) or key_limitation (the key does not recompute something after an auditor's decision).
 """
 import os, sys, json, glob, argparse, fnmatch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,19 +49,22 @@ def diff(a, b, path=''):
     return out
 
 
-def compare(folder):
-    key = json.load(open(os.path.join(folder, 'expected', 'result.json')))
-    eng_path = os.path.join(folder, 'engine', 'result.json')
-    if not os.path.exists(eng_path): return None
-    eng = json.load(open(eng_path))
-    labels = json.load(open(os.path.join(folder, 'labels', 'documents.json')))['labels']
+def compare_paths(key_path, eng_path, labels_path, case):
+    """The rows of difference between a key result file and an engine result file. labels_path gives the document keys the key's review items use. case is c01, c02 and so on."""
+    key = json.load(open(key_path)); eng = json.load(open(eng_path))
+    labels = json.load(open(labels_path))['labels']
     keymap = {l['document_key']: l['document_id'] for l in labels}
     d = diff(view(key, keymap), view(eng))
-    case = os.path.basename(folder).split('-')[0]; af = os.path.join(ACCEPTED, case + '.json')
+    af = os.path.join(ACCEPTED, case + '.json')
     accepted = json.load(open(af)) if os.path.exists(af) else []
-    why = lambda p: next((a['reason'] for a in accepted if fnmatch.fnmatchcase(p, a['path'])), None)   # a path may end in * to accept everything under it
-    rows = [{'path': p, 'key': k, 'engine': e, 'accepted': why(p)} for p, k, e in d]
-    return rows
+    note = lambda p: next((a for a in accepted if fnmatch.fnmatchcase(p, a['path'])), None)   # a path may end in * to accept everything under it
+    return [{'path': p, 'key': k, 'engine': e, 'accepted': (note(p) or {}).get('reason'), 'kind': (note(p) or {}).get('kind')} for p, k, e in d]
+
+
+def compare(folder):
+    eng_path = os.path.join(folder, 'engine', 'result.json')
+    if not os.path.exists(eng_path): return None
+    return compare_paths(os.path.join(folder, 'expected', 'result.json'), eng_path, os.path.join(folder, 'labels', 'documents.json'), os.path.basename(folder).split('-')[0])
 
 
 def main():

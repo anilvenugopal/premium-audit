@@ -1,10 +1,12 @@
 [
  {
   "path": "/requests",
-  "reason": "The payroll register prints the overtime of two apprentices inside their regular hours: a check shows 90 regular hours and no overtime hours. The case author recorded this as a gap that needs a register that shows overtime by employee, and the key requests it. The payload keeps hours as totals of a run of checks, so the engine cannot see that single checks exceed the regular hours of a pay period."
+  "reason": "The payroll register prints the overtime of two apprentices inside their regular hours: a check shows 90 regular hours and no overtime hours. The case author recorded this as a gap that needs a register that shows overtime by employee, and the key requests it. The payload keeps hours as totals of a run of checks, so the engine cannot see that single checks exceed the regular hours of a pay period.",
+  "kind": "input_gap"
  },
  {
   "path": "/checks/completeness",
-  "reason": "Follows from the records request above. The key shows the completeness check as indeterminate because a request is open."
+  "reason": "Follows from the records request above. The key shows the completeness check as indeterminate because a request is open.",
+  "kind": "input_gap"
  }
 ]

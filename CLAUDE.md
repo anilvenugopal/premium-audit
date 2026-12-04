@@ -30,6 +30,8 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 | Compare an engine result with the answer key | `python tools/compare_to_key.py cases/<folder>` (or `--all`) |
 | Run the whole pipeline on the 24 inputs (audit, MDM request, MDM response, party intelligence), compare each step with the key, and print the table | `python tools/run_pipeline.py [--reuse-audit] --table` |
 | Build the method page and examples viewer into dist/ | `python site/build.py` |
+| Prepare the library for the demonstration (the key after the answer sheets, the stored results) | `python tools/demo/prepare.py` |
+| Start the demonstration server on http://127.0.0.1:8080 | `python tools/demo/serve.py` |
 
 ## Working rules
 
@@ -42,4 +44,5 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 - The method page must not name the tools or documents used to make it. After editing `site/site.js`, rebuild and open every section and every example view in a browser to check for script errors.
 - The engine (`tools/engine/`) reads one payload and the reference pack and nothing else of a case. It must not import `truth`, open `spec.json`, the truth files, the labels or the answer key. `tests/engine/test_guard.py` enforces it. A change to the builder, the payload or a rule must keep the engine result equal to the key: run `python tools/engine_batch.py --hitl`, then `python tools/compare_to_key.py --all`. A difference that cannot be removed goes in `tools/engine/accepted/<case>.json` with a written reason.
 - The matching steps of the pipeline read less than the key does. The matching service (`tools/engine/mdm_service.py`) reads the party master and, of each group of related parties in it, only the members. Party intelligence (`tools/engine/party_intelligence.py`) reads the MDM request, the MDM response, the audit result and the flags raised before, and opens no file. The pattern, action, reason and chain that the master stores with each group are the expected answers, used only by the key (`tools/matching_response.py`). `tests/engine/test_matching_engine.py` enforces it. After a change to the party master, the matching schemas or either step, run `python tools/matching_request.py --suite`, then `python tools/run_pipeline.py --table`: the pipeline's files must equal the key's.
+- The demonstration server (`tools/demo/`) never changes a case. A run is a folder under `runs/` (ignored by git) that holds a copy of the payload and what each step wrote, so a reset is the deletion of the folder. No endpoint returns the answer key, or a comparison with it, until the presenter reveals it for that run. `tests/demo/` checks this. After a change to a rule, the builder or a payload, run `python tools/demo/prepare.py --force`.
 - Writing in documents, guides and pages: plain English, no em dashes, no emoji.

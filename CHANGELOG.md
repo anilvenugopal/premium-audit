@@ -1124,3 +1124,22 @@ Cases rebuilt: none. The expected MDM responses of W1, W2, W3, W8, W9, W13, W14,
 **Guards and tests.** `tools/engine/guard.py` gains a guard that forbids party intelligence from opening the party master or any file of a case. `tests/engine/test_matching_engine.py` (18 tests) checks that the response does not change when the stored patterns are overwritten, that neither module reads a pattern from a group, that party intelligence runs with every file closed, one test for each decision, and that the pipeline matches the key on the 24 inputs. 930 tests pass.
 
 **Decisions played by a rule.** A flag raised before carries the decision taken on it. The pipeline plays that decision: confirmed for a high severity flag, noted for any other. It stands in for the person and adds no fact.
+
+### 2026-12-04, demonstration phase 1: the server, the runs and the actions
+
+Branch `release-2-demo`. Cases rebuilt: none. No result, premium or finding changes.
+
+**What was built.** A server (`python tools/demo/serve.py`, FastAPI, files only) that serves the case library read-only and runs each step of the pipeline on request: the audit engine, the answer sheet of decisions, and the MDM request, matching service and party intelligence. A bare screen (`tools/demo/static/`) drives every step and shows each output as it is. The case explorer of phase 2 replaces it.
+
+- **Runs.** A run is a folder, `runs/<case>/`, with a copy of the payload and what each step wrote. A reset deletes the folder. The library is never written.
+- **Answer key.** No endpoint returns it, or a comparison with it, until the presenter reveals it for that run. The engine's run folder holds the payload and the case's profile, and nothing else.
+- **Answer sheet.** Decisions apply all at once or one at a time. The key's result after the decisions is written once by `python tools/demo/prepare.py` (`cases/<folder>/expected/after_hitl/result.json`, seven cases), so the comparison after the decisions is instant.
+- **MDM.** The carrier's memory of earlier matches and flags is made from the matching steps run on the stored results of the items received earlier. The same code makes it as in `tools/run_pipeline.py`, which was split into `match_item` and `memory_before`.
+- **Upload.** A payload file is checked against the payload schema and runs through the same steps. It has no key and no answer sheet. Documents cannot be uploaded.
+- **W24.** It appears as an application with the matching steps only.
+
+**Accepted differences now have a kind.** Each note in `tools/engine/accepted/` says `input_gap` (W4, W7: the payload lacks a fact the key had), `design_choice` (W13, W18: the engine and the key follow different rules by design) or `key_limitation` (W17, after the decisions only: the engine drops the request for dated records once an auditor assigns the crew list its period, and the key's request is written with the case and is not recomputed). The comparison returns the kind with the reason.
+
+**Changes to existing tools.** `tools/run_engine.py` takes `--labels` and translates an answer sheet only when it has labels. `tools/compare_to_key.py` has `compare_paths`, which compares two result files. `tools/compare_matching.py` accepts the key's files and the audit's rows as arguments.
+
+**Tests.** `tests/demo/` (23 tests) runs a real server on a free port: the library, the hidden key, the order of steps, the answer sheet for each of the seven cases against the key after the same decisions, matching, reset, and upload.

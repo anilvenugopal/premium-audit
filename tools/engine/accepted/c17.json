@@ -1,0 +1,12 @@
+[
+ {
+  "path": "/requests",
+  "kind": "key_limitation",
+  "reason": "After the auditor assigns the period of the undated crew list, the engine no longer asks for dated time records, because the record now has a period. The key's request is written with the case and is not recomputed after a decision. This shows only in the state after the decisions. Before them the engine and the key agree."
+ },
+ {
+  "path": "/checks/completeness",
+  "kind": "key_limitation",
+  "reason": "Follows from the request above. With the period assigned and no request open, the engine's completeness check passes. The key still shows it as indeterminate because its request stays open."
+ }
+]

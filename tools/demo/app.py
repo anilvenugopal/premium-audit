@@ -1,0 +1,149 @@
+"""The demonstration server.
+
+python tools/demo/serve.py            starts it on http://127.0.0.1:8080
+
+It serves the case library (read-only) and runs the pipeline steps on request. The answer key is behind a reveal: no endpoint returns it, or a comparison with it, until the presenter
+has revealed it for that run. Nothing in this module is an input of the audit engine, the matching service or party intelligence."""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
+from demo import library as LIB, runs as RUNS
+
+app = FastAPI(title='Premium audit demonstration')
+
+
+@app.exception_handler(RUNS.RunError)
+def run_error(request: Request, e: RUNS.RunError): return JSONResponse({'error': str(e)}, status_code=e.status)
+
+
+def item(item_id):
+    it = LIB.get(item_id)
+    if it is None: raise HTTPException(404, f'{item_id} is not a case in the library')
+    return it
+
+
+def run_status(rid):
+    st = RUNS.state(rid)
+    if st is None: return None
+    d = os.path.join(RUNS.run_dir(rid), 'engine')
+    return {**st, 'artifacts': sorted(f[:-5] for f in os.listdir(d)) if os.path.isdir(d) else []}
+
+
+# ------------------------------------------------------------------ the library
+@app.get('/api/cases')
+def cases():
+    runs = RUNS.listing()
+    return [{**i.summary(), 'run': bool(runs.get(i.id))} for i in LIB.items()]
+
+
+@app.get('/api/cases/{item_id}')
+def case(item_id: str):
+    it = item(item_id)
+    return {**it.summary(), 'steps': ['audit', 'hitl', 'mdm'] if it.kind == 'audit' and it.has_sheet else ['audit', 'mdm'] if it.kind == 'audit' else ['mdm'],
+            'sheet_size': len(RUNS.sheet_decisions(item_id)), 'run': run_status(item_id)}
+
+
+@app.get('/api/cases/{item_id}/payload')
+def case_payload(item_id: str): return JSONResponse(item(item_id).payload())
+
+
+@app.get('/api/cases/{item_id}/documents')
+def case_documents(item_id: str): return item(item_id).documents()
+
+
+@app.get('/api/cases/{item_id}/documents/{document_id}/file')
+def case_document_file(item_id: str, document_id: str):
+    it = item(item_id)
+    doc = next((d for d in it.documents() if d['document_id'] == document_id), None)
+    if doc is None: raise HTTPException(404, 'no such document')
+    path = os.path.join(it.folder, 'documents', doc['container'])
+    if not os.path.isfile(path): raise HTTPException(404, 'the document file is not in the library')
+    return FileResponse(path, filename=doc['container'])
+
+
+@app.get('/api/cases/{item_id}/sheet')
+def case_sheet(item_id: str):
+    """The answer sheet that plays the auditor. It is shown to the presenter before it is applied. It is no input of the audit."""
+    item(item_id); return RUNS.sheet_decisions(item_id)
+
+
+# ------------------------------------------------------------------ runs
+@app.get('/api/runs')
+def runs(): return {rid: run_status(rid) for rid in RUNS.listing()}
+
+
+@app.get('/api/runs/{rid}')
+def run_get(rid: str):
+    st = run_status(rid)
+    if st is None: raise HTTPException(404, 'no such run')
+    return st
+
+
+@app.post('/api/runs/upload')
+async def run_upload(request: Request):
+    return run_status(RUNS.upload(await request.json())['id'])
+
+
+@app.post('/api/runs/{rid}/start')
+def run_start(rid: str): RUNS.start(rid); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/audit')
+def run_audit(rid: str): RUNS.audit(rid); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/hitl')
+async def run_hitl(rid: str, request: Request):
+    body = await request.json() if (await request.body()) else {}
+    RUNS.hitl(rid, count=body.get('count'), decisions=body.get('decisions')); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/mdm')
+def run_mdm(rid: str): RUNS.mdm(rid); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/reveal')
+def run_reveal(rid: str): RUNS.reveal(rid); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/hide')
+def run_hide(rid: str): RUNS.hide(rid); return run_status(rid)
+
+
+@app.delete('/api/runs/{rid}')
+def run_reset(rid: str): RUNS.reset(rid); return {'reset': rid}
+
+
+@app.delete('/api/runs')
+def run_reset_all(): RUNS.reset_all(); return {'reset': 'all'}
+
+
+@app.get('/api/runs/{rid}/payload')
+def run_payload(rid: str):
+    if RUNS.state(rid) is None: raise HTTPException(404, 'no such run')
+    return FileResponse(RUNS.payload_path(rid), media_type='application/json')
+
+
+@app.get('/api/runs/{rid}/output/{name}')
+def run_output(rid: str, name: str):
+    """result, hitl_result, mdm_request, mdm_response or party_intelligence, as the steps wrote them."""
+    if name not in ('result', 'hitl_result', 'mdm_request', 'mdm_response', 'party_intelligence'): raise HTTPException(404, 'no such output')
+    doc = RUNS.artifact(rid, name)
+    if doc is None: raise HTTPException(404, 'that step has not been run')
+    return JSONResponse(doc)
+
+
+@app.get('/api/runs/{rid}/key')
+def run_key(rid: str): return JSONResponse(RUNS.key(rid))
+
+
+@app.get('/api/runs/{rid}/compare/{stage}')
+def run_compare(rid: str, stage: str):
+    if stage not in ('audit', 'hitl', 'mdm'): raise HTTPException(404, 'no such comparison')
+    return JSONResponse(RUNS.compare(rid, stage))
+
+
+# ------------------------------------------------------------------ the page
+app.mount('/', StaticFiles(directory=os.path.join(HERE, 'static'), html=True), name='static')
