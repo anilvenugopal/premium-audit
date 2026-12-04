@@ -531,7 +531,7 @@ class Evaluation:
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
         self.run_stage('outcome', ctx, **self.statistical_given(ctx))
-        self.run_stage('collectability', ctx, **self.refund_given(ctx))
+        self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
 
     def insured_subcontractor_operations(self):
@@ -602,6 +602,13 @@ class Evaluation:
         if not self.spec.get('return_premium_deadline') or ctx.vars.get('code') != 'complete_return_premium': return {}
         return {'refund': {'state': self.spec['policy']['primary_state'], 'audit_completed_on': self.spec['audit']['completed_at'][:10]}}
 
+    def clock_given(self, ctx):
+        """The facts for AUDIT-CLOCK: the state, the end of the policy, the day the audit was completed and the day the notice of additional premium was sent. Only a case whose workflow records a notice asks for the check."""
+        n = self.spec['audit'].get('notice')
+        if not n: return {}
+        return {'clock': {'state': self.spec['policy']['primary_state'], 'policy_end': self.spec['policy']['expiration'], 'audit_completed_on': self.spec['audit']['completed_at'][:10],
+                          'notice_given_on': n['sent_at'], 'assigned_risk': bool(self.spec['policy'].get('assigned_risk'))}}
+
     def overrides(self):
         """The auditor decisions recorded for this case, as overrides of rule outputs. They never change a record or a parameter table."""
         return [{'rule_id': d['rule_id'], 'item_id': d['item_id'], 'original_output': d['original_output'], 'new_output': d['new_output'], 'auditor': d['decided_by'], 'decided_on': d['decided_on'], 'reason': d['reason']}
@@ -642,7 +649,7 @@ class Evaluation:
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
          'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(self.next_term(aud, work).items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 
@@ -735,7 +742,7 @@ class GLEvaluation(Evaluation):
         self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx, payroll=(self.gl_payroll_items() or None) if spec.get('gl_payroll') else None); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx))
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
 
     def assemble(self, ctx):

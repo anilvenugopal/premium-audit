@@ -89,6 +89,8 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         spec = {'policy': policy, 'carrier': pl.carrier, 'expected': {}, 'documents': [], 'tolerance': {},
                 'audit': {'audit_id': p['header']['audit_id'], 'engagement_id': p['header']['engagement_id'], 'completed_at': (pl.completed_on or str(pl.eff)) + 'T00:00:00Z', 'records_requested': [r['record_type'] for r in p['audit_workflow']['records_requested']],
                           'response': 'none' if self.no_response() else None}}
+        nt = p['audit_workflow'].get('notice')
+        if nt and val(nt.get('sent_at')): spec['audit']['notice'] = {'sent_at': val(nt['sent_at']), 'method': val(nt.get('method'))}      # the notice of additional premium is checked against the state's deadline
         dd = p['audit_workflow'].get('dispute_date')
         if p['header'].get('stage') == 'revised' and dd and val(dd): spec['revision'] = {'_running': 'revised', 'dispute_date': val(dd)}      # a revised audit is checked against the window for a dispute
         prof = self.profile

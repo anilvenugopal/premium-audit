@@ -6,10 +6,11 @@ import pytest
 from conftest import call, ok
 
 
-def test_the_library_lists_the_23_audits_and_the_application(server):
+def test_the_library_lists_every_audit_in_the_suite_and_the_application_in_case_order(server):
     cs = ok(call(server, 'GET', '/api/cases'))
-    assert [c['id'] for c in cs] == [f'w{i}' for i in range(1, 25)]
-    assert [c['kind'] for c in cs].count('application') == 1 and cs[-1]['kind'] == 'application'
+    audits = [int(os.path.basename(f)[1:3]) for f in glob.glob(os.path.join(ROOT, 'cases', 'c*'))]
+    assert [c['id'] for c in cs] == [f'w{i}' for i in sorted(audits + [24])]
+    assert [c['kind'] for c in cs].count('application') == 1 and next(c for c in cs if c['id'] == 'w24')['kind'] == 'application'
     assert {c['id'] for c in cs if c['has_sheet']} == {'w2', 'w6', 'w10', 'w11', 'w13', 'w17', 'w23'}
 
 

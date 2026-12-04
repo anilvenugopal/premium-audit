@@ -137,10 +137,10 @@ def test_party_intelligence_never_changes_the_premium():
 
 
 # ---------------------------------------------------------------- the pipeline on the 24 inputs
-def test_the_pipeline_matches_the_key_on_all_24_inputs():
+def test_the_pipeline_matches_the_key_on_every_input():
     import run_pipeline as RP
     rows = RP.run(reuse_audit=True)
-    assert len(rows) == 24 and [r['case'] for r in rows if r['differences']] == []
+    assert len(rows) == len(glob.glob(os.path.join(ROOT, 'cases', 'c*'))) + 1 and [r['case'] for r in rows if r['differences']] == []
     assert sorted(f for r in rows for f in r['flags'] if 'successor' in f) == ['successor_evasion (hold_for_auditor)', 'successor_evasion (refer_underwriting)', 'successor_evasion (refer_underwriting) again']
 
 

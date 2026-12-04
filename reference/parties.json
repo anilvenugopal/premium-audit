@@ -2743,6 +2743,40 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "ORG-0092",
+   "legal_name": "Teche Valley Carpentry, Inc.",
+   "entity_type": "corporation",
+   "fein": "49-3340721",
+   "names": [
+    {
+     "name": "Teche Valley Carpentry, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Teche Valley Carpentry",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "4721 Johnston Street, Suite B",
+     "city": "Lafayette",
+     "state": "LA",
+     "zip": "70503"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W30",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(337) 555-0147"
   }
  ],
  "people": [
@@ -4386,6 +4420,42 @@
    ],
    "send_to_matching": true,
    "change": "Added as an officer record in W18: Chief Executive Officer of Northstar Ledger Software from 1 July 2025, successor to Ingrid Solberg"
+  },
+  {
+   "party_id": "PER-0082",
+   "name": "Marcus Thibodeaux",
+   "names": [
+    {
+     "name": "Marcus Thibodeaux",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W30",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0083",
+   "name": "Renee Guidry",
+   "names": [
+    {
+     "name": "Renee Guidry",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W30",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -4944,6 +5014,13 @@
    "to": "ORG-0069",
    "type": "officer_of",
    "title": "Chief Executive Officer",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0082",
+   "to": "ORG-0092",
+   "type": "officer_of",
+   "title": "President",
    "visible_in": "audit_records"
   }
  ],

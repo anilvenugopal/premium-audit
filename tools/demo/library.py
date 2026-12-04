@@ -1,4 +1,4 @@
-"""The case library the demonstration offers: the 23 audits and the new business application, read-only.
+"""The case library the demonstration offers: the audits (W1 to W23 and the cases added after them) and the new business application, read-only.
 
 Nothing here changes a case. A case folder holds the documents, the payload (the input), the answer key and the stored results; the server reads them and never writes in them."""
 import os, sys, json, glob
@@ -52,7 +52,7 @@ class Item:
 def items():
     out = [Item('w%d' % int(os.path.basename(f)[1:3]), 'audit', f) for f in sorted(glob.glob(os.path.join(ROOT, 'cases', 'c*')))]
     out += [Item('w24', 'application', os.path.dirname(f)) for f in sorted(glob.glob(os.path.join(ROOT, 'applications', '*', 'application.json')))]
-    return out
+    return sorted(out, key=lambda i: int(i.id[1:]))      # in case order, so a case added to the suite appears in its place
 
 
 def get(item_id): return next((i for i in items() if i.id == item_id), None)

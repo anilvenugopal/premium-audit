@@ -34,6 +34,7 @@ def view(res, keymap=None):
         'flags': sorted(f['flag'] for f in res['flags']),
         'requests': sorted(r['record_type'] for r in res['records_requests']),
         'steps': [(s['step'], money(s.get('output'))) for s in res['premium']['steps']],
+        'collectability': res.get('collectability'),
         'rules': dict(collections.Counter(t['rule_id'] for t in res['trace'])),         # which rules ran, and how many times
     }
 

@@ -1,5 +1,5 @@
 """The explorer's page code, run against a live server with node and a small stand-in for the page, and its renderers, run on every payload and result of the library."""
-import os, sys, json, shutil, subprocess
+import os, sys, json, glob, shutil, subprocess
 import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,7 @@ def test_every_payload_and_result_renders(tmp_path):
     f = tmp_path / 'defs.json'; f.write_text(json.dumps(D.get())); g = tmp_path / 'rules.json'; g.write_text(json.dumps({r['id']: RU.record(r['id']) for r in RU.index()}))
     r = subprocess.run(['node', os.path.join(HERE, 'render_check.mjs'), ROOT, str(f), str(g)], capture_output=True, text=True)
     out = json.loads(r.stdout.strip().splitlines()[-1])
-    assert out['errors'] == [] and not out.get('undefined_kinds') and out['cases'] == 23 and out['tree_nodes'] > 10000 and out['rule_panels'] > 800 and out['rule_buttons'] > 1000, r.stdout[-800:]
+    assert out['errors'] == [] and not out.get('undefined_kinds') and out['cases'] == len(glob.glob(os.path.join(ROOT, 'cases', 'c*'))) and out['tree_nodes'] > 10000 and out['rule_panels'] > 800 and out['rule_buttons'] > 1000, r.stdout[-800:]
 
 
 def test_the_page_script_drives_the_steps_and_draws_each_tab(server):

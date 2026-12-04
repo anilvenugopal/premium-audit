@@ -213,6 +213,7 @@ class Dates:
             if isinstance(val, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', val): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(val))
             mo = re.match(r'AT(\d+)', rid); at = self.workflow.get('attempts', [])
             if mo and int(mo[1]) < len(at): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(at[int(mo[1])]['attempt_date']))
+            if rid == 'NTC' and (self.workflow.get('notice') or {}).get('sent_at'): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(self.workflow['notice']['sent_at']))
             if rid == 'RQ' and self.workflow.get('requested_date'): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(self.workflow['requested_date']))
         elif f.endswith('claims.csv'):
             c = self.claims.get(rid)

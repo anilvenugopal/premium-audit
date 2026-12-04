@@ -1263,3 +1263,20 @@ Cases rebuilt: none. Result changes: none.
 ### 2026-12-04, the repository is renamed
 
 The GitHub repository `premium-audit-cases` is now `premium-audit` and stays public. GitHub redirects the old address. The local remote, the README, the suite name in `cases/manifest.json` and one line of the enhancement specification use the new name. No case or result changed.
+
+## Release 2, new cases (work package 7)
+
+### 2026-12-04, case W30: a Louisiana carpentry contractor and a late notice
+
+Cases rebuilt: W30 only (new). Result changes: none to W1 to W23. W30: final premium 29,175.52, deposit 19,037.82, additional premium 10,137.70, outcome complete with additional premium, collectability refund only.
+
+W30 is the first case to exercise the audit clock. Teche Valley Carpentry, Inc. (Lafayette, class 5403 and 8810, policy 1 July 2025 to 1 July 2026) grew well beyond its estimate (F1, with the overtime premium excluded under F8). The audit was completed on 3 August 2026. Louisiana allows 90 days to send the notice, so the deadline was 1 November 2026. The carrier's workflow log shows the notice sent on 1 December 2026, 120 days after the audit. The result's new `collectability` section records the deadlines, `notice_given: false` and `collectable: refund_only`.
+
+Changes this needed:
+- **Reference pack.** Louisiana class 5403 (Carpentry NOC) and its loss costs for both editions, added through `tools/build_reference_pack.py`. They carry the same confirmation flags as the other approximations.
+- **Parties.** ORG-0092 Teche Valley Carpentry, Inc., PER-0082 (President) and PER-0083 (office manager).
+- **The answer key.** The audit clock rule now runs when the case's workflow records a notice. The result carries `collectability`. The notice is a record in the carrier's workflow extract (`NTC`) and a payload fact (`audit_workflow.notice`), dated as of the day it was sent.
+- **The engine.** It reads `audit_workflow.notice` from the payload and runs the same rule. The comparison with the key now compares the `collectability` section.
+- **The demonstration.** It lists every case in case order, so W30 appears between W24 and the next case with no change to the page. Tests that counted 23 or 24 inputs now count the cases in the folder.
+
+Checks: quality check, provenance check and the document check on W30 have no errors. The engine equals the key with no accepted difference. `run_checks`, the pipeline and 985 tests pass.

@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Teche Valley Carpentry, Inc.",
+    "producer": "Ark-La-Tex Commercial Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-LA-5403118",
+    "line": "WC",
+    "carrier": "Prairie Shield Casualty Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-07-01",
+        "expiration_date": "2026-07-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Teche Valley Carpentry, Inc.",
+            "fein": "49-3340721",
+            "address": "4721 Johnston Street, Suite B",
+            "city": "Lafayette, LA 70503"
+          }
+        ],
+        "states_3a": [
+          "LA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "LA",
+            "city": "Lafayette"
+          }
+        ],
+        "classes": [
+          {
+            "state": "LA",
+            "class_code": "5403",
+            "basis": "payroll",
+            "estimated_exposure": "300000",
+            "rate": "6.82"
+          },
+          {
+            "state": "LA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "42000",
+            "rate": "0.17"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "LA",
+            "experience_mod": "0.96",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}
