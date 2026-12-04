@@ -26,6 +26,13 @@ for (const f of files) {
       for (const id of new Set(r.trace.map(t => t.rule_id))) { if (!rules[id]) throw new Error('no rule record for ' + id); R.ruleDrawerContent(rules[id], r, {}); out.rule_panels++; }
       R.renderTree(r); for (let i = 0; i < 40; i++) R.treeChildren(i);
     }
+    // the matching panel, with and without the key, and the review panel for the items of the result
+    const rd = n => JSON.parse(fs.readFileSync(path.join(f.dir, n + '.json'))); const q = rd('engine/mdm_request'), rs = rd('engine/mdm_response'), pi = rd('engine/party_intelligence');
+    const key = { mdm_request: rd('expected/mdm_request'), mdm_response: rd('expected/mdm_response'), party_intelligence: rd('expected/party_intelligence') };
+    for (const k of [null, key]) { R.matchingSummary(q, rs, pi); const h = R.renderWho(q, rs, k) + R.renderRelations(q, rs, k) + R.renderPatterns(q, rs, pi, k); if (/undefined|NaN|\[object/.test(h)) throw new Error('the matching panel shows a broken value'); out.matching_views = (out.matching_views || 0) + 1; }
+    const res0 = rd('engine/result'); const rv = { items: res0.outcome.review_items.map(i => ({ ...i, kind: i.item_id.startsWith('RV-DATE-') ? 'date' : i.item_id.startsWith('RV-CONFLICT-') ? 'conflict' : 'confirm', allowed: ['confirm'], context: { policy_period: { from: '2025-01-01', to: '2026-01-01' }, document_id: 'D001', earlier: { value: { holder: 'A' }, as_of: '2025-01-01' }, later: { value: { holder: 'B' }, as_of: '2025-02-01' } }, sheet: null, decision: null })), applied: 0, has_sheet: false, effect: null, default_date: '2026-12-04' };
+    rv.items.forEach(i => { if (i.kind === 'date') i.allowed = ['assign_period', 'confirm']; if (i.kind === 'conflict') i.allowed = ['resolve_conflict', 'confirm']; });
+    const rh = R.renderReview(rv); if (/undefined|NaN|\[object/.test(rh)) throw new Error('the review panel shows a broken value'); out.review_items = (out.review_items || 0) + rv.items.length;
     out.cases++;
   } catch (e) { out.errors.push(f.id + ': ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
 }

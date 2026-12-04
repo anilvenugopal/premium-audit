@@ -52,7 +52,9 @@ await click('#main', target('tab', { tab: 'compare' })); expect(view().includes(
 expect(view().includes('input gap'), 'the kind of each accepted difference is shown');
 
 await click('#cases', target('id', { id: 'w2' })); await click('#main', target('act', { act: 'audit' }));
-await click('#main', target('act', { act: 'hitl-next' })); expect(main().includes('After decisions') && view().includes('Decisions applied'), 'the answer sheet applies and the decision is shown');
+await click('#main', target('act', { act: 'hitl-next' })); expect(main().includes('After decisions') && view().includes('What the decisions did') && view().includes('Decided'), 'the answer sheet applies and the review panel shows the decision and its effect');
+await click('#main', target('act', { act: 'rv-undo', item: 'RV-E2' })); expect(!main().includes('After decisions</button>') && view().includes('Apply this decision'), 'taking the decision back leaves the item open with its form');
+await click('#main', target('act', { act: 'hitl-next' }));
 await click('#main', target('act', { act: 'reset' })); expect(!main().includes('After decisions</button>'), 'a reset removes the run');
 
 await click('#cases', target('id', { id: 'w17' })); await click('#main', target('act', { act: 'audit' })); await click('#main', target('act', { act: 'hitl-all' }));
@@ -62,6 +64,9 @@ expect(view().includes('box ai decided'), 'after the decisions a value an audito
 await click('#main', target('act', { act: 'reset' }));
 
 await click('#cases', target('id', { id: 'w24' })); expect(main().includes('Application'), 'W24 loads as an application');
-await click('#main', target('act', { act: 'mdm' })); expect(view().includes('successor_evasion'), 'the application runs the matching steps');
+await click('#main', target('act', { act: 'mdm' })); expect(view().includes('Who is who') || main().includes('Who is who'), 'the application runs the matching steps');
+await click('#main', target('sub', { sub: 'mt:patterns' })); expect(view().includes('Successor of an insured') && view().includes('Recommended action'), 'the patterns are drawn with the action');
+await click('#main', target('sub', { sub: 'mt:relations' })); expect(view().includes('Relationships stated in the documents'), 'the relationships are drawn');
+await click('#main', target('act', { act: 'reveal' })); await click('#main', target('tab', { tab: 'matching' })); await click('#main', target('sub', { sub: 'mt:patterns' })); expect(view().includes('Same as the key'), 'with the key revealed each pattern says whether the key has it');
 await click('#main', target('act', { act: 'reset' }));
 console.log(JSON.stringify({ failures })); process.exit(failures.length ? 1 : 0);

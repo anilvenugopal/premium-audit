@@ -143,6 +143,96 @@ def hitl(rid, count=None, decisions=None):
     st['steps'].pop('mdm', None); st['steps']['hitl'] = {'at': now(), 'applied': len(decisions), 'of': len(sheet_decisions(rid)) or None}; _save(rid, st); return st
 
 
+def _kind_of_item(iid):
+    return 'date' if iid.startswith('RV-DATE-') else 'conflict' if iid.startswith('RV-CONFLICT-') else 'confirm'
+ALLOWED = {'date': ['assign_period', 'confirm'], 'conflict': ['resolve_conflict', 'confirm'], 'confirm': ['confirm']}
+
+
+def _ids(rid, ds):
+    """Review items of undated records are named by document id. An answer sheet names them by the case's own key for the document. This gives the document id, as the engine reads it."""
+    import run_engine
+    it = item_of(rid); return run_engine.translate(run_dir(rid), ds, it.labels_path if it else None)
+
+
+def decisions_of(rid):
+    return _ids(rid, (_read(os.path.join(run_dir(rid), 'decisions.json')) or {}).get('decisions', []))
+
+
+def sheet_engine(rid): return _ids(rid, sheet_decisions(rid))
+
+
+def _item_context(kind, iid, p):
+    """What the auditor needs to see to decide the item: the undated record, or the two statements that disagree."""
+    if kind == 'date':
+        doc = iid[len('RV-DATE-'):]; rec = next((r for r in p['records']['received'] if r['document_id'] == doc), None)
+        return {'document_id': doc, 'record_type': rec and rec.get('record_type'), 'title': rec and rec.get('title'), 'policy_period': {'from': p['policy']['period']['effective_date']['value'], 'to': p['policy']['period']['expiration_date']['value']}}
+    if kind == 'conflict':
+        subject, attribute = iid[len('RV-CONFLICT-'):].rsplit('-', 1)[0].rsplit('-', 1)
+        t = next((t for t in p['timelines'] if t['subject'] == subject and t['attribute'] == attribute), None)
+        if not t or not t.get('conflicts'): return {}
+        st = t['statements']; pair = sorted(t['conflicts'][0]['statements'], key=lambda i: ((st[i].get('valid') or {}).get('as_of') or ''))
+        say = lambda i: {'value': st[i]['value'], 'as_of': (st[i].get('valid') or {}).get('as_of'), 'document_id': (st[i].get('source') or {}).get('document_id')}
+        return {'subject': subject, 'attribute': attribute, 'earlier': say(pair[0]), 'later': say(pair[-1]), 'reason': t['conflicts'][0]['reason']}
+    return {}
+
+
+def review(rid):
+    """The review items of the audit, each with what the auditor may decide, the context to decide it, the answer sheet's suggestion, and the decision taken so far."""
+    st = state(rid); res = _read(os.path.join(run_dir(rid), 'engine', 'result.json'))
+    if not st or res is None: raise RunError('Run the audit first')
+    p = json.load(open(payload_path(rid))); done = {d['item_id']: d for d in decisions_of(rid)}; sheet = {d['item_id']: d for d in sheet_engine(rid)}
+    items = []
+    for it in res['outcome'].get('review_items', []):
+        iid = it['item_id']; kind = _kind_of_item(iid)
+        items.append({**it, 'kind': kind, 'allowed': ALLOWED[kind], 'context': _item_context(kind, iid, p), 'sheet': sheet.get(iid), 'decision': done.get(iid)})
+    after = _read(os.path.join(run_dir(rid), 'engine', 'hitl_result.json')); effect = None
+    if after:
+        pr = lambda r: r['premium']['final_premium']
+        effect = {'outcome_before': res['outcome']['code'], 'outcome_after': after['outcome']['code'], 'premium_before': pr(res), 'premium_after': pr(after), 'findings_before': len(res['findings']), 'findings_after': len(after['findings']),
+                  'items_left': [i['item_id'] for i in after['outcome'].get('review_items', [])], 'records_requests_before': len(res['records_requests']), 'records_requests_after': len(after['records_requests'])}
+    return {'items': items, 'applied': len(done), 'has_sheet': bool(sheet), 'effect': effect, 'default_date': dt.date.today().isoformat()}
+
+
+def _check_decisions(rid, decisions):
+    res = _read(os.path.join(run_dir(rid), 'engine', 'result.json')); items = {i['item_id']: _kind_of_item(i['item_id']) for i in res['outcome'].get('review_items', [])}
+    for d in decisions:
+        k = items.get(d['item_id'])
+        if k is None: raise RunError(f"{d['item_id']} is not a review item of this audit. The items are {', '.join(sorted(items)) or 'none'}")
+        if d['decision'] not in ALLOWED[k]: raise RunError(f"{d['item_id']} cannot be answered with {d['decision']}. It can be answered with {' or '.join(ALLOWED[k])}")
+        if d['decision'] == 'assign_period' and d['period']['from'] > d['period']['to']: raise RunError('The period ends before it starts')
+
+
+def decide(rid, decision):
+    """One decision of the auditor: it replaces an earlier decision on the same item and the engine runs again with every decision taken so far."""
+    st = state(rid)
+    if not st or 'audit' not in st['steps']: raise RunError('Run the audit first')
+    _check_decisions(rid, [decision]); kept = [d for d in decisions_of(rid) if d['item_id'] != decision['item_id']]
+    return hitl(rid, decisions=kept + [decision])
+
+
+def undo(rid, item_id=None):
+    """Takes back the decision on an item, or the last one. With none left the audit is as the engine first produced it."""
+    cur = decisions_of(rid)
+    if not cur: raise RunError('No decision to take back')
+    rest = [d for d in cur if d['item_id'] != item_id] if item_id else cur[:-1]
+    if len(rest) == len(cur): raise RunError(f'No decision on {item_id}')
+    if rest: return hitl(rid, decisions=rest)
+    st = state(rid); _drop(rid, 'hitl_result.json', 'mdm_request.json', 'mdm_response.json', 'party_intelligence.json')
+    p = os.path.join(run_dir(rid), 'decisions.json')
+    if os.path.exists(p): os.remove(p)
+    st['steps'].pop('hitl', None); st['steps'].pop('mdm', None); _save(rid, st); return st
+
+
+def hitl_from_sheet(rid, everything=False):
+    """The answer sheet plays the auditor: the next of its decisions that has not been taken yet, or all of them."""
+    sheet = sheet_engine(rid)
+    if not sheet: raise RunError('This case has no answer sheet')
+    done = {d['item_id'] for d in decisions_of(rid)}; todo = [d for d in sheet if d['item_id'] not in done]
+    if not todo: raise RunError('Every decision on the answer sheet has been taken')
+    add = todo if everything else todo[:1]
+    return hitl(rid, decisions=decisions_of(rid) + add)
+
+
 def audit_result(rid):
     """The audit result the later steps read: the one after the auditor's decisions when there is one."""
     d = os.path.join(run_dir(rid), 'engine')
@@ -219,7 +309,11 @@ def compare(rid, stage):
         if not os.path.exists(keyp): raise RunError('The library has no key for the state after the decisions. Run python tools/demo/prepare.py')
         rows = C.compare_paths(keyp, eng, it.labels_path, it.code)
         rules = {'key': len(json.load(open(keyp))['trace']), 'engine': len(json.load(open(eng))['trace'])}
-        return {'stage': stage, 'rows': rows, 'open': len([r for r in rows if not r['accepted']]), 'accepted': len([r for r in rows if r['accepted']]), 'rules_ran': rules}
+        follows = None
+        if stage == 'hitl':
+            norm = lambda ds: sorted(json.dumps({k: d.get(k) for k in ('item_id', 'decision', 'period', 'use')}, sort_keys=True) for d in ds)
+            follows = norm(decisions_of(rid)) == norm(sheet_engine(rid))
+        return {'stage': stage, 'follows_sheet': follows, 'rows': rows, 'open': len([r for r in rows if not r['accepted']]), 'accepted': len([r for r in rows if r['accepted']]), 'rules_ran': rules}
     req, resp, intel = (artifact(rid, n) for n in ('mdm_request', 'mdm_response', 'party_intelligence'))
     if req is None: raise RunError('That step has not been run')
     res = audit_result(rid) if it.kind == 'audit' else None

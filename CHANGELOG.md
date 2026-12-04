@@ -1219,3 +1219,19 @@ Branch `release-2-demo`. Cases rebuilt: none. No premium, outcome, finding or ke
 Cases rebuilt: none. Result changes: none.
 
 A server started before the rule and documentation routes were added returned "not found" for them. The rule button then showed only its tooltip and the documentation page stayed on "Loading." Both now show the error and say to restart the server. The fix is in `tools/demo/static/app.js` and `tools/demo/static/js/docs.js`. A fresh server returns every rule, page and table.
+
+### 2026-12-04, demonstration phase 4: the review panel and the matching panel
+
+Cases rebuilt: none. Result changes: none.
+
+**Review panel.** A Review tab lists each review item of the audit with who confirms it, the rule behind it and its status. An open item shows a form with the decisions the item allows: a period for an undated record, which of two statements is right for a conflict, or a confirmation. The presenter gives who decided, the date and a reason, and applies one decision at a time. Where the case has an answer sheet, each open item shows what the sheet says and a button that uses it. A decision can be taken back, and each decision runs the engine again with every decision taken so far. The panel shows the effect: outcome, final premium, findings, records requests and items still open, before and after. An uploaded payload has no sheet, so its items are decided by hand. The server refuses a decision the item does not allow, such as a conflict ruling on an undated record, and a period that ends before it starts. The Compare tab says when a run's decisions are not the answer sheet's, because the key after the decisions assumes the sheet.
+
+**Ladder buttons.** "Apply next" and "Apply all" take the next undecided sheet decision, or every one, and skip an item that was decided by hand. A new button, "Review", opens the panel.
+
+**Matching panel.** Four views: who is who (each party sent, the master record answered, status, match basis, officers), relationships (stated in the documents, found by the service, parties kept apart), patterns (each flag with its action, the sequence of events and the relationships it rests on) and the three files. With the key revealed each party, relationship and flag says whether the key has it. Flags are matched to the key by pattern and parties, because the key numbers its flags differently.
+
+**Interface.** `GET /api/runs/{id}/review`, `POST /api/runs/{id}/hitl/decide`, `POST /api/runs/{id}/hitl/undo`, `POST /api/runs/{id}/hitl/sheet`. The comparison of the state after decisions adds `follows_sheet`.
+
+**Not in this phase.** The reviewer's decision on a flag is still played by a rule (high severity confirmed, others noted). The matching view does not yet link an evidence path to the value in the documents.
+
+**Tests.** `tests/demo/test_review.py` (7), and the render and page-script checks now draw the review and matching panels for all 23 cases, with and without the key.

@@ -161,6 +161,26 @@ async def run_hitl(rid: str, request: Request):
     RUNS.hitl(rid, count=body.get('count'), decisions=body.get('decisions')); return run_status(rid)
 
 
+@app.get('/api/runs/{rid}/review')
+def run_review(rid: str): return JSONResponse(RUNS.review(rid))
+
+
+@app.post('/api/runs/{rid}/hitl/decide')
+async def run_decide(rid: str, request: Request): RUNS.decide(rid, await request.json()); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/hitl/undo')
+async def run_undo(rid: str, request: Request):
+    body = await request.json() if (await request.body()) else {}
+    RUNS.undo(rid, body.get('item_id')); return run_status(rid)
+
+
+@app.post('/api/runs/{rid}/hitl/sheet')
+async def run_sheet(rid: str, request: Request):
+    body = await request.json() if (await request.body()) else {}
+    RUNS.hitl_from_sheet(rid, bool(body.get('all'))); return run_status(rid)
+
+
 @app.post('/api/runs/{rid}/mdm')
 def run_mdm(rid: str): RUNS.mdm(rid); return run_status(rid)
 

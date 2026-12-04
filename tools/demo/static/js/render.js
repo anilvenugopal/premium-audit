@@ -352,3 +352,123 @@ export function ruleDrawerContent(rule, result, focus = {}){
   b += `<div class="dr-row"><span class="lbl">The rule record</span><dl class="rec">${row('Applies', rule.jurisdiction.states === 'all' ? 'All states (' + rule.jurisdiction.bureau + ')' : [].concat(rule.jurisdiction.states).join(', ') + ' (' + rule.jurisdiction.bureau + ')')}${row('Version', v.version + ' from ' + v.effective_from + (v.effective_to ? ' to ' + v.effective_to : ''))}${row('Function', rule.function)}${row('Depends on', (rule.depends_on || []).join(', '))}${row('Overrides', (rule.overrides || []).join(', '))}${row('Unit tests', v.tests.length)}${row('Owner', rule.owner)}</dl><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#rule-${esc(rule.id)}">Open the whole record</a></div>`;
   return { title: `${rule.id}. ${rule.title}`, body: b };
 }
+
+// ---------------------------------------------------------------- the review panel
+const DECIDERS = { underwriting: 'Underwriting manager', auditor: 'Premium auditor', special_investigations: 'Special investigations analyst' };
+export const deciderFor = who => DECIDERS[who] || human(who || 'auditor');
+const holder = v => v && (v.holder ? v.holder + (v.title ? ', ' + v.title : '') : Object.values(v).join(', '));
+export function describeDecision(d, item){
+  if (!d) return '';
+  if (d.decision === 'assign_period') return `The record covers ${d.period.from} to ${d.period.to}`;
+  if (d.decision === 'resolve_conflict') { const s = item && item.context && item.context[d.use]; return `The ${d.use} statement holds` + (s ? ': ' + holder(s.value) + (s.as_of ? ', as of ' + s.as_of : '') : ''); }
+  return 'Confirmed as it stands, with no change to the result';
+}
+const DECISION_LABELS = { assign_period: 'Assign a period to the record', resolve_conflict: 'Say which statement is right', confirm: 'Confirm, with no change to the result' };
+function itemForm(it, k, rv){
+  const c = it.context || {}, id = 'rvf-' + k; const first = it.allowed[0];
+  const radios = it.allowed.map((a, i) => `<label class="rv-opt"><input type="radio" name="${id}-d" value="${a}" ${i === 0 ? 'checked' : ''}> ${esc(DECISION_LABELS[a])}</label>`).join('');
+  const date = it.kind === 'date' ? `<div class="rv-extra" data-for="assign_period"><div class="muted" style="font-size:12.5px">The record is ${esc(c.record_type ? human(c.record_type).toLowerCase() : 'a record')}, document ${esc(c.document_id)}. The policy runs ${esc(c.policy_period.from)} to ${esc(c.policy_period.to)}.</div>
+    <label>From <input type="date" name="${id}-from" value="${esc(c.policy_period.from)}"></label> <label>To <input type="date" name="${id}-to" value="${esc(c.policy_period.to)}"></label></div>` : '';
+  const stmt = w => { const s = c[w]; return s ? `<label class="rv-stmt"><input type="radio" name="${id}-use" value="${w}" ${w === 'later' ? 'checked' : ''}> <b>The ${w} statement.</b> ${esc(holder(s.value))}${s.as_of ? ', as of ' + esc(s.as_of) : ''}${s.document_id ? ' <span class="muted">(document ' + esc(s.document_id) + ')</span>' : ''}</label>` : ''; };
+  const conflict = it.kind === 'conflict' && c.earlier ? `<div class="rv-extra" data-for="resolve_conflict"><div class="muted" style="font-size:12.5px">${esc(c.reason || '')}</div>${stmt('earlier')}${stmt('later')}</div>` : '';
+  return `<form class="rv-form" id="${id}" data-item="${esc(it.item_id)}" data-first="${first}">
+    <div class="rv-opts">${radios}</div>${date}${conflict}
+    <div class="rv-who"><label>Decided by <input type="text" name="${id}-by" value="${esc(deciderFor(it.who_confirms))}"></label> <label>On <input type="date" name="${id}-on" value="${esc(rv.default_date)}"></label></div>
+    <label class="rv-reason">Reason <textarea name="${id}-reason" rows="2" placeholder="Why the auditor decided this"></textarea></label>
+    <div class="rv-go"><button type="button" class="act" data-act="rv-apply" data-form="${id}">Apply this decision</button>${it.sheet ? `<button type="button" class="act ghost" data-act="rv-sheet-item" data-item="${esc(it.item_id)}">Use the answer sheet's decision</button>` : ''}</div></form>`;
+}
+export function renderReview(rv){
+  if (!rv.items.length) return `<div class="empty">The audit left nothing for a person to decide.</div>`;
+  const n = rv.items.length, done = rv.items.filter(i => i.decision).length, e = rv.effect;
+  const money = x => '$' + fmtMoney(x), changed = (a, b) => a === b ? 'unchanged' : 'changed';
+  const effect = e ? `<div class="panel rv-effect"><h3>What the decisions did</h3><div class="summary">
+    <div><b>${esc(OUTCOMES[e.outcome_after] || e.outcome_after)}</b>outcome${e.outcome_before === e.outcome_after ? ', unchanged' : ', was ' + esc(OUTCOMES[e.outcome_before] || e.outcome_before)}</div>
+    <div><b>${money(e.premium_after)}</b>final premium${e.premium_before === e.premium_after ? ', unchanged' : ', was ' + money(e.premium_before)}</div>
+    <div><b>${e.findings_after}</b>findings${e.findings_before === e.findings_after ? ', unchanged' : ', were ' + e.findings_before}</div>
+    <div><b>${e.records_requests_after}</b>records requests${e.records_requests_before === e.records_requests_after ? ', unchanged' : ', were ' + e.records_requests_before}</div>
+    <div><b>${e.items_left.length}</b>items still open</div></div>
+    <p class="muted" style="font-size:12.5px;margin:0">The full result after the decisions is in the After decisions tab. A decision can change the premium only by giving the engine a fact it was missing, such as the period of an undated record.</p></div>` : '';
+  const cards = rv.items.map((it, k) => {
+    const d = it.decision;
+    return `<div class="panel rv-item ${d ? 'decided' : 'open'}"><div class="rv-head"><span class="chip ${d ? 'ok' : 'open'}">${d ? 'Decided' : 'Open'}</span><span class="tag">${esc(human(it.who_confirms))}</span>${ruleBtn(ruleOfItem(it.item_id))}<span class="mono muted rv-id">${esc(it.item_id)}</span></div>
+      <p class="rv-text">${esc(it.text)}</p>${it.field ? `<div class="muted" style="font-size:12.5px">About ${esc(it.field)}</div>` : ''}
+      ${d ? `<div class="rv-done"><b>${esc(describeDecision(d, it))}.</b> <span class="muted">${esc(d.decided_by)}, ${esc(d.decided_on)}.</span><div>${esc(d.reason)}</div><button class="act ghost" data-act="rv-undo" data-item="${esc(it.item_id)}">Take this decision back</button></div>`
+        : (it.sheet ? `<div class="rv-sheet muted">The answer sheet, which plays the auditor, says: ${esc(describeDecision(it.sheet, it))}.</div>` : '') + itemForm(it, k, rv)}</div>`;
+  }).join('');
+  return `<div class="summary rv-top"><div><b>${n}</b>review item${n === 1 ? '' : 's'}</div><div><b>${done}</b>decided</div><div><b>${n - done}</b>open</div></div>${effect}${cards}`;
+}
+
+// ---------------------------------------------------------------- the matching panel
+const PATTERNS = { successor_evasion: 'Successor of an insured', undeclared_affiliation: 'Undeclared affiliate', holding_company: 'Holding company', officer_network: 'Officer in a network of insureds', family_enterprise: 'Family enterprise' };
+const ACTIONS = { hold_for_auditor: 'Hold the audit for the auditor', refer_underwriting: 'Refer to underwriting', aggregate_exposure_for_underwriting: 'Aggregate the exposure for underwriting', none: 'No action' };
+const LINKS = { subcontract: 'Subcontract', paid_on_1099: 'Paid on a 1099', named_on_certificate_for: 'Named on a certificate for', owns: 'Owns', leased_labor: 'Leases labor to' };
+const patternName = t => PATTERNS[t] || human(t), actionName = a => ACTIONS[a] || human(a);
+const STATUS = { resolved: 'ok', partial: 'open', unresolved: 'open' };
+function nameIndex(req, resp){
+  const m = {};
+  for (const p of req.parties) m[p.party_id] = (p.names[0] || {}).name || p.party_id;
+  for (const pp of resp.per_party) { if (!m[pp.mdm_party_id]) m[pp.mdm_party_id] = m[pp.party_id]; for (const o of pp.officers || []) if (o.mdm_party_id && !m[o.mdm_party_id]) m[o.mdm_party_id] = o.name; }
+  for (const f of resp.found_parties || []) if (!m[f.mdm_party_id]) m[f.mdm_party_id] = f.name;
+  return id => m[id] || id;
+}
+const nameWithId = (nm, id) => `${esc(nm(id))} <span class="mono muted">${esc(id)}</span>`;
+const sameMark = (same, label) => same === null ? '' : `<span class="chip ${same ? 'ok' : 'open'}">${same ? 'Same as the key' : esc(label || 'Differs from the key')}</span>`;
+
+export function matchingSummary(req, resp, intel){
+  const st = {}; resp.per_party.forEach(p => st[p.resolution_status] = (st[p.resolution_status] || 0) + 1); const eff = intel.audit_effect;
+  return `<div class="summary"><div><b>${req.parties.length}</b>parties sent</div><div><b>${st.resolved || 0}</b>resolved${st.partial ? ', ' + st.partial + ' partial' : ''}${st.unresolved ? ', ' + st.unresolved + ' unresolved' : ''}</div>
+    <div><b>${resp.relationships.length}</b>relationships found</div><div><b>${intel.flags.length}</b>pattern${intel.flags.length === 1 ? '' : 's'} flagged</div>
+    <div><b>${eff.hold_for_auditor ? 'Hold' : eff.refer_underwriting ? 'Refer' : 'None'}</b>effect on the audit${eff.premium_changed ? '' : ', premium unchanged'}</div></div>`;
+}
+
+export function renderWho(req, resp, key){
+  const nm = nameIndex(req, resp), kp = key && Object.fromEntries(key.mdm_response.per_party.map(p => [p.party_id, p]));
+  const rows = req.parties.map(p => {
+    const r = resp.per_party.find(x => x.party_id === p.party_id) || {}, k = kp && kp[p.party_id];
+    const addr = (p.addresses || []).map(a => esc([a.street, a.city, a.state, a.zip].filter(Boolean).join(', '))).join('<br>');
+    const names = p.names.map(n => `${esc(n.name)} <span class="muted">${esc(n.type)}</span>`).join('<br>');
+    const off = (r.officers || []).map(o => `${esc(o.name)} <span class="mono muted">${esc(o.mdm_party_id || 'new')}</span>${(o.changes_since_known || []).length ? ' <span class="muted">changed: ' + esc(o.changes_since_known.join(', ')) + '</span>' : ''}`).join('<br>');
+    return `<tr><td class="mono">${esc(p.party_id)}</td><td>${names}${p.fein ? '<div class="mono muted">FEIN ' + esc(p.fein) + '</div>' : ''}<div class="muted" style="font-size:12px">${esc(p.roles.map(human).join(', '))}</div></td><td>${addr}</td>
+      <td><span class="mono">${esc(r.mdm_party_id || '')}</span><div><span class="chip ${STATUS[r.resolution_status] || 'open'}">${esc(human(r.resolution_status || 'not answered'))}</span></div><div class="muted" style="font-size:12px">by ${esc(r.matched_by || '')}, ${r.confidence != null ? Math.round(r.confidence * 100) + '%' : ''}${r.reused ? ', known to the carrier' : ''}</div></td>
+      <td>${off}</td>${key ? `<td class="mono">${esc((k || {}).mdm_party_id || 'none')}<div>${sameMark(!!k && k.mdm_party_id === r.mdm_party_id && k.resolution_status === r.resolution_status, 'Differs from the key')}</div></td>` : ''}</tr>`;
+  }).join('');
+  const others = (resp.found_parties || []).map(f => `<li>${nameWithId(nm, f.mdm_party_id)} <span class="muted">${esc(human(f.kind))}, from ${esc(human(f.source))}${f.carrier_book ? (f.carrier_book.insured ? ', insured by the carrier' : ', in the carrier book') : ''}</span></li>`).join('');
+  return `<p class="muted" style="font-size:13px">Each party in the request and the master record the matching service answered with. The request holds identity only. It carries no premium and no finding.</p>
+    <div class="tbl-wrap"><table class="cmp"><thead><tr><th>Party</th><th>Names sent</th><th>Address sent</th><th>Answer of the matching service</th><th>Officers matched</th>${key ? '<th>Answer key</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${others ? `<h3>Other parties the service found</h3><ul class="plain">${others}</ul>` : ''}`;
+}
+
+export function renderRelations(req, resp, key){
+  const nm = nameIndex(req, resp);
+  const links = (req.links || []).map(l => `<tr><td>${nameWithId(nm, l.from)}</td><td>${esc(LINKS[l.type] || human(l.type))}</td><td>${nameWithId(nm, l.to)}</td><td>${l.declared ? 'Declared' : 'Not declared'}</td><td class="mono">${esc(l.evidence)}</td></tr>`).join('');
+  const kr = key && key.mdm_response.relationships, ident = r => [r.party_a, r.party_b, r.signal].join('|');
+  const found = resp.relationships.map(r => `<tr><td>${nameWithId(nm, r.party_a)}</td><td>${esc(human(r.signal))}${r.confidence != null ? ' <span class="muted">' + Math.round(r.confidence * 100) + '%</span>' : ''}</td><td>${nameWithId(nm, r.party_b)}</td><td>${r.declared ? 'Declared' : 'Not declared'}</td>
+    <td>${(r.evidence || []).map(e => esc(Object.values(e).join(', '))).join('<br>')}${kr ? '<div>' + sameMark(kr.some(x => ident(x) === ident(r)), 'Not in the key') + '</div>' : ''}</td></tr>`).join('');
+  const keyOnly = kr ? kr.filter(x => !resp.relationships.some(r => ident(r) === ident(x))) : [];
+  const dis = (resp.distinctions || []).map(d => `<li>${nameWithId(nm, d.party_a)} and ${nameWithId(nm, d.party_b)}. <span class="muted">${esc(d.reason)}</span></li>`).join('');
+  return `<h3>Relationships stated in the documents (${(req.links || []).length})</h3><p class="muted" style="font-size:13px">Built from the payload. Each line points to the value it came from.</p>
+    ${links ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>From</th><th>Relationship</th><th>To</th><th>Stated</th><th>Where in the payload</th></tr></thead><tbody>${links}</tbody></table></div>` : '<div class="empty">The payload states no relationship between parties.</div>'}
+    <h3>Relationships the matching service found (${resp.relationships.length})</h3><p class="muted" style="font-size:13px">From the party master: officers who lead two entities, ownership, shared addresses. Declared means the payload states the same link.</p>
+    ${found ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Party</th><th>Signal</th><th>Party</th><th>Stated</th><th>Evidence</th></tr></thead><tbody>${found}</tbody></table></div>` : '<div class="empty">The service found no relationship the payload does not already state.</div>'}
+    ${keyOnly.length ? `<p class="chip open">The key has ${keyOnly.length} relationship${keyOnly.length === 1 ? '' : 's'} the engine did not find</p>` : ''}
+    ${dis ? `<h3>Parties kept apart (${(resp.distinctions || []).length})</h3><ul class="plain">${dis}</ul>` : ''}`;
+}
+
+export function renderPatterns(req, resp, intel, key){
+  const nm = nameIndex(req, resp), ident = f => f.type + '|' + [...f.parties].sort().join(','), kf = key && Object.fromEntries(key.party_intelligence.flags.map(f => [ident(f), f]));
+  const cards = intel.flags.map(f => {
+    const chain = (f.successor_chain || []).map(c => `<li>${esc(nm(c.party))}: ${esc(human(c.event).toLowerCase())} on ${esc(c.date)}</li>`).join('');
+    const basis = (f.based_on || []).map(i => resp.relationships[i]).filter(Boolean).map(r => `<li>${esc(nm(r.party_a))} and ${esc(nm(r.party_b))}: ${esc(human(r.signal).toLowerCase())}${(r.evidence || []).length ? ' <span class="muted">(' + esc(r.evidence.map(e => Object.values(e).join(', ')).join('; ')) + ')</span>' : ''}</li>`).join('');
+    const k = kf && kf[ident(f)], keyMark = kf ? sameMark(!!k && k.type === f.type && k.recommended_action === f.recommended_action && k.severity === f.severity, k ? 'Differs from the key' : 'Not in the key') : '';
+    return `<div class="panel rv-item ${f.severity === 'high' ? 'open' : 'decided'}"><div class="rv-head"><span class="chip ${f.severity === 'high' ? 'open' : 'ok'}">${esc(human(f.severity))}</span><b>${esc(patternName(f.type))}</b>${f.previously_reported ? `<span class="tag">Reported before, ${esc(f.prior_decision || '')}</span>` : ''}${keyMark}<span class="mono muted rv-id">${esc(f.flag_id)}</span></div>
+      <p class="rv-text">${esc(f.why)}.</p><div style="font-size:13.5px"><b>Recommended action.</b> ${esc(actionName(f.recommended_action))}</div>
+      <div class="muted" style="font-size:12.5px;margin-top:4px">Parties: ${f.parties.map(id => esc(nm(id))).join(', ')}</div>
+      ${chain ? `<div class="lbl">Sequence of events</div><ul class="plain">${chain}</ul>` : ''}${basis ? `<div class="lbl">Based on</div><ul class="plain">${basis}</ul>` : ''}</div>`;
+  }).join('');
+  const keyOnly = kf ? key.party_intelligence.flags.filter(f => !intel.flags.some(x => ident(x) === ident(f))) : [];
+  const eff = intel.audit_effect;
+  return `<p class="muted" style="font-size:13px">Party intelligence reads the matching answer, the audit result and the flags raised in earlier audits. It decides the pattern and the action. It never changes the premium.</p>
+    ${cards || '<div class="empty">No pattern was found among these parties.</div>'}${keyOnly.length ? `<p class="chip open">The key has ${keyOnly.length} flag${keyOnly.length === 1 ? '' : 's'} the engine did not raise</p>` : ''}
+    <div class="panel" style="margin-top:14px"><h3>Effect on the audit</h3><div class="summary"><div><b>${eff.hold_for_auditor ? 'Yes' : 'No'}</b>hold for the auditor</div><div><b>${eff.refer_underwriting ? 'Yes' : 'No'}</b>refer to underwriting</div><div><b>${eff.premium_changed ? 'Yes' : 'No'}</b>premium changed</div></div>
+    <div class="muted" style="font-size:12.5px">Audit result read: ${esc(human(intel.inputs.audit_result ? intel.inputs.audit_result.outcome : 'none'))}${(intel.inputs.prior_flags || []).length ? '. Flags raised before: ' + intel.inputs.prior_flags.length : '. No flag was raised before'}.</div></div>`;
+}

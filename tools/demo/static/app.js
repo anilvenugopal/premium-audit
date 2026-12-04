@@ -1,7 +1,7 @@
 // The case explorer. It loads a case from the server, runs the pipeline steps on request, and draws every tab from the JSON the server returns.
 import * as R from './js/render.js';
 const $ = s => document.querySelector(s), esc = R.esc;
-const S = { cases: [], defs: null, id: null, info: null, run: null, tab: 'payload', sub: {}, payload: null, eff: null, docs: [], out: {}, key: null, msg: '' };
+const S = { cases: [], defs: null, id: null, info: null, run: null, tab: 'payload', sub: {}, payload: null, eff: null, docs: [], out: {}, key: null, review: null, msg: '' };
 
 async function api(method, path, body) {
   const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -22,10 +22,11 @@ async function loadCase(id) {
   S.id = id; S.out = {}; S.key = null; S.eff = null; S.msg = '';
   if (isUpload(id)) { S.run = await api('GET', '/api/runs/' + id); S.info = { id, label: id, kind: S.run.kind, insured: S.run.insured || 'Uploaded payload', tests: 'A payload loaded from a file. It has no documents, no answer key and no answer sheet.', steps: S.run.kind === 'audit' ? ['audit', 'mdm'] : ['mdm'], sheet_size: 0, has_sheet: false }; S.docs = []; S.payload = await api('GET', `/api/runs/${id}/payload`); }
   else { S.info = await api('GET', '/api/cases/' + id); S.run = S.info.run; S.payload = await api('GET', `/api/cases/${id}/payload`); S.docs = S.info.kind === 'audit' ? await api('GET', `/api/cases/${id}/documents`) : []; }
-  if (S.run && S.run.revealed) await loadKey();
+  await loadReview(); if (S.run && S.run.revealed) await loadKey();
 }
+async function loadReview() { S.review = null; if (S.info && S.info.kind === 'audit' && S.run && (S.run.steps || {}).audit) { try { S.review = await api('GET', `/api/runs/${S.id}/review`); } catch (e) { S.review = null; } } }
 async function loadKey() { try { S.key = await api('GET', `/api/runs/${S.id}/key`); } catch (e) { S.key = null; } }
-async function refreshRun() { S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run; S.out = {}; S.key = null; S.eff = null; if (S.run && S.run.revealed) await loadKey(); }
+async function refreshRun() { S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run; S.out = {}; S.key = null; S.eff = null; await loadReview(); if (S.run && S.run.revealed) await loadKey(); }
 async function output(name) { if (!(name in S.out)) { try { S.out[name] = await api('GET', `/api/runs/${S.id}/output/${name}`); } catch (e) { S.out[name] = null; } } return S.out[name]; }
 
 // ---------------------------------------------------------------- the context the renderers read
@@ -45,8 +46,12 @@ const steps = () => {
   const out = [];
   out.push(`<div class="stp done"><span class="n">1</span><span class="t">Payload</span><span class="s">${app ? 'Application record' : 'Input to the engine'}</span></div>`);
   if (!app) out.push(`<div class="stp${st.audit ? ' done' : ''}"><span class="n">2</span><span class="t">Audit engine</span><span class="s">${st.audit ? 'Run ' + at(st.audit) : 'Reads the payload and the reference tables'}</span><div class="row"><button data-act="audit">${st.audit ? 'Run again' : 'Run the engine'}</button></div></div>`);
-  if (!app && n) out.push(`<div class="stp${st.hitl ? ' done' : ''}"><span class="n">3</span><span class="t">Review decisions</span><span class="s">${st.hitl ? applied + ' of ' + n + ' applied' : n + ' decision' + (n > 1 ? 's' : '') + ' on the answer sheet'}</span><div class="row"><button data-act="hitl-next" ${st.audit && applied < n ? '' : 'disabled'}>Apply next</button>${n > 1 ? `<button class="ghost" data-act="hitl-all" ${st.audit && applied < n ? '' : 'disabled'}>Apply all</button>` : ''}</div></div>`);
-  out.push(`<div class="stp${st.mdm ? ' done' : ''}"><span class="n">${app ? 2 : n ? 4 : 3}</span><span class="t">Matching and party intelligence</span><span class="s">${st.mdm ? 'Run ' + at(st.mdm) + ', ' + st.mdm.flags + ' flag' + (st.mdm.flags === 1 ? '' : 's') : 'MDM request, response, patterns'}</span><div class="row"><button data-act="mdm" ${app || st.audit ? '' : 'disabled'}>${st.mdm ? 'Run again' : 'Run'}</button></div></div>`);
+  if (!app) {
+    const rv = S.review, items = rv ? rv.items.length : 0, decided = rv ? rv.items.filter(i => i.decision).length : 0, more = rv ? rv.items.some(i => i.sheet && !i.decision) : false;
+    const text = !st.audit ? 'The auditor answers the review items' : !items ? 'Nothing for a person to decide' : decided + ' of ' + items + ' decided';
+    out.push(`<div class="stp${st.hitl ? ' done' : ''}"><span class="n">3</span><span class="t">Review decisions</span><span class="s">${esc(text)}</span><div class="row"><button data-act="open-review" ${items ? '' : 'disabled'}>Review</button>${n ? `<button class="ghost" data-act="hitl-next" ${more ? '' : 'disabled'}>Apply next</button><button class="ghost" data-act="hitl-all" ${more ? '' : 'disabled'}>Apply all</button>` : ''}</div></div>`);
+  }
+  out.push(`<div class="stp${st.mdm ? ' done' : ''}"><span class="n">${app ? 2 : 4}</span><span class="t">Matching and party intelligence</span><span class="s">${st.mdm ? 'Run ' + at(st.mdm) + ', ' + st.mdm.flags + ' flag' + (st.mdm.flags === 1 ? '' : 's') : 'MDM request, response, patterns'}</span><div class="row"><button data-act="mdm" ${app || st.audit ? '' : 'disabled'}>${st.mdm ? 'Run again' : 'Run'}</button></div></div>`);
   if (!isUpload(S.id)) out.push(`<div class="stp${r.revealed ? ' done' : ''}"><span class="n">&nbsp;</span><span class="t">Answer key</span><span class="s">${r.revealed ? 'Revealed. The engine never read it' : 'Hidden. The engine never reads it'}</span><div class="row"><button class="ghost" data-act="${r.revealed ? 'hide' : 'reveal'}" ${S.run ? '' : 'disabled'}>${r.revealed ? 'Hide' : 'Reveal'}</button></div></div>`);
   out.push(`<div class="stp"><span class="n">&nbsp;</span><span class="t">Reset</span><span class="s">Deletes this run. The case stays</span><div class="row"><button class="ghost" data-act="reset" ${S.run ? '' : 'disabled'}>Reset this case</button></div></div>`);
   return out.join('');
@@ -56,6 +61,7 @@ function tabs() {
   if (S.docs.length) t.push(['docs', 'Documents']);
   t.push(['payload', i.kind === 'application' ? 'Application' : 'Input payload']);
   if (i.kind === 'audit') t.push(['engine', 'Engine output']);
+  if (i.kind === 'audit' && S.review && S.review.items.length) t.push(['review', 'Review']);
   if (a.includes('hitl_result')) t.push(['hitl', 'After decisions']);
   if (i.kind === 'application' || a.includes('mdm_response') || (r.steps || {}).mdm) t.push(['matching', 'Matching']);
   if (r.revealed) { t.push(['key', 'Answer key', 'key']); t.push(['compare', 'Compare', 'key']); }
@@ -89,6 +95,7 @@ async function drawTab() {
       if (!r) h = `<div class="empty">The engine has not run on this payload.<br><br><button class="act" data-act="audit">Run the engine</button></div>`;
       else { useContext({ result: r }); h = banner(tab === 'engine' ? 'Produced by the audit engine from the payload and the reference tables. It read no answer key.' : `Produced after ${((S.run.steps.hitl || {}).applied)} decision${((S.run.steps.hitl || {}).applied) === 1 ? '' : 's'} from the answer sheet, which plays the auditor.`) + resultView(r); }
     }
+    else if (tab === 'review') { useContext(); h = R.renderReview(S.review); }
     else if (tab === 'matching') h = await matchingHtml();
     else if (tab === 'key') {
       if (!S.key) await loadKey();
@@ -99,16 +106,22 @@ async function drawTab() {
     }
     else if (tab === 'compare') h = await compareHtml();
   } catch (e) { h = `<div class="empty">This view could not be drawn.<br><span class="muted">${esc(e.message)}</span></div>`; }
-  v.innerHTML = h;
+  v.innerHTML = h; syncForms();
 }
+function syncForms() { document.querySelectorAll('.rv-form').forEach(f => { const d = (f.querySelector('input[type=radio][name$="-d"]:checked') || {}).value; f.querySelectorAll('.rv-extra').forEach(x => { x.hidden = x.dataset.for !== d; }); }); }
 // a result as a form, or with every field in a tree. The context is already set to the result.
 const HOWLINK = '<p class="howlink"><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>';
 function resultView(r) { const mode = S.sub.rv || 'form'; return subTabs('rv', [['form', 'As a form'], ['all', 'All fields']], 'form') + (mode === 'all' ? R.renderTree(r) + HOWLINK : R.renderResult()); }
 const jsonBlock = j => `<pre style="background:var(--sheet);border:1px solid var(--rule);padding:12px;overflow:auto;max-height:70vh;font-size:12px">${esc(JSON.stringify(j, null, 1))}</pre>`;
 async function matchingHtml() {
   const [q, p, i] = await Promise.all(['mdm_request', 'mdm_response', 'party_intelligence'].map(output));
-  if (!p) return `<div class="empty">The matching steps have not run.</div>`;
-  return banner('The matching steps: the request built from the payload, the answer of the matching service, and the patterns party intelligence found. The full view comes in the next phase.') + `<h3>Patterns</h3>${jsonBlock(i.flags)}<h3>MDM response</h3>${jsonBlock(p)}<h3>MDM request</h3>${jsonBlock(q)}`;
+  if (!p) return `<div class="empty">The matching steps have not run.<br><br><button class="act" data-act="mdm">Run matching and party intelligence</button></div>`;
+  if (S.run && S.run.revealed && !S.key) await loadKey();
+  const key = S.run && S.run.revealed ? S.key : null, mode = S.sub.mt || 'who';
+  const views = { who: () => R.renderWho(q, p, key), relations: () => R.renderRelations(q, p, key), patterns: () => R.renderPatterns(q, p, i, key),
+    files: () => `<p class="muted" style="font-size:13px">The three files as the steps wrote them.</p><h3>Request</h3>${jsonBlock(q)}<h3>Response</h3>${jsonBlock(p)}<h3>Party intelligence result</h3>${jsonBlock(i)}` };
+  return banner('Step 4 reads the payload, asks the matching service who is who, and then party intelligence decides what the relationships mean. Neither changes the premium.' + (key ? ' The answer key is shown beside the result.' : '')) + R.matchingSummary(q, p, i)
+    + subTabs('mt', [['who', 'Who is who'], ['relations', 'Relationships'], ['patterns', `Patterns (${i.flags.length})`], ['files', 'Files']], 'who') + views[mode]();
 }
 async function compareHtml() {
   const stages = S.info.kind === 'application' ? ['mdm'] : ['audit', ...((S.run.artifacts || []).includes('hitl_result') ? ['hitl'] : []), ...((S.run.steps || {}).mdm ? ['mdm'] : [])];
@@ -116,23 +129,43 @@ async function compareHtml() {
   try {
     const c = await api('GET', `/api/runs/${S.id}/compare/${cur}`);
     const rows = c.rows || [...c.open_differences.map(t => ({ path: t, accepted: null })), ...c.accepted_differences.map(t => ({ path: t, accepted: 'accepted', kind: null }))];
-    body = `<div class="summary"><div><b>${c.open}</b>open differences</div><div><b>${c.accepted}</b>accepted differences</div>${c.rules_ran ? `<div><b>${c.rules_ran.key} and ${c.rules_ran.engine}</b>rules ran, in the key and in the engine</div>` : ''}</div>` + (rows.length ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Where</th><th>Answer key</th><th>Engine</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td class="mono">${esc(r.path)}</td><td class="mono">${esc(JSON.stringify(r.key ?? ''))}</td><td class="mono">${esc(JSON.stringify(r.engine ?? ''))}</td><td><span class="chip ${r.accepted ? 'acc' : 'open'}">${r.accepted ? 'Accepted' + (r.kind ? ': ' + esc(r.kind.replace('_', ' ')) : '') : 'Open'}</span>${r.accepted && r.accepted !== 'accepted' ? `<div style="margin-top:4px;font-size:12.5px">${esc(r.accepted)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No differences. The engine's output equals the answer key's.</div>`);
+    const off = c.follows_sheet === false ? '<div class="banner">The decisions in this run are not the ones on the answer sheet. The key after the decisions assumes the sheet, so differences here are expected.</div>' : '';
+    body = off + `<div class="summary"><div><b>${c.open}</b>open differences</div><div><b>${c.accepted}</b>accepted differences</div>${c.rules_ran ? `<div><b>${c.rules_ran.key} and ${c.rules_ran.engine}</b>rules ran, in the key and in the engine</div>` : ''}</div>` + (rows.length ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Where</th><th>Answer key</th><th>Engine</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td class="mono">${esc(r.path)}</td><td class="mono">${esc(JSON.stringify(r.key ?? ''))}</td><td class="mono">${esc(JSON.stringify(r.engine ?? ''))}</td><td><span class="chip ${r.accepted ? 'acc' : 'open'}">${r.accepted ? 'Accepted' + (r.kind ? ': ' + esc(r.kind.replace('_', ' ')) : '') : 'Open'}</span>${r.accepted && r.accepted !== 'accepted' ? `<div style="margin-top:4px;font-size:12.5px">${esc(r.accepted)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No differences. The engine's output equals the answer key's.</div>`);
   } catch (e) { body = `<div class="empty">${esc(e.message)}</div>`; }
   return banner('The engine output compared with the answer key. A difference with a written note is accepted. Anything else is open.', 'key') + subTabs('compare', stages.map(s => [s, { audit: 'Audit', hitl: 'After decisions', mdm: 'Matching' }[s]]), stages[0]) + body;
 }
 
 // ---------------------------------------------------------------- events
+function formDecision(formId) {
+  const f = document.getElementById(formId), v = n => (f.elements[formId + '-' + n] || {}).value, d = f.querySelector('input[name="' + formId + '-d"]:checked').value;
+  const out = { item_id: f.dataset.item, decision: d, decided_by: (v('by') || '').trim(), decided_on: v('on'), reason: (v('reason') || '').trim() };
+  if (d === 'assign_period') out.period = { from: v('from'), to: v('to') };
+  if (d === 'resolve_conflict') out.use = (f.querySelector('input[name="' + formId + '-use"]:checked') || {}).value;
+  return out;
+}
+async function reviewAct(name, el) {
+  S.msg = '';
+  try {
+    const id = S.id;
+    if (name === 'rv-apply') { const d = formDecision(el.dataset.form); if (!d.reason) throw new Error('Give a reason. The result records it with the decision.'); if (!d.decided_by) throw new Error('Say who decided.'); await api('POST', `/api/runs/${id}/hitl/decide`, d); }
+    else if (name === 'rv-sheet-item') { const it = S.review.items.find(i => i.item_id === el.dataset.item); await api('POST', `/api/runs/${id}/hitl/decide`, it.sheet); }
+    else if (name === 'rv-undo') await api('POST', `/api/runs/${id}/hitl/undo`, { item_id: el.dataset.item });
+    await refreshRun(); await loadList();
+  } catch (e) { S.msg = e.message; }
+  await draw();
+}
 async function act(name) {
   S.msg = '';
   try {
     const id = S.id;
     if (name === 'audit') await api('POST', `/api/runs/${id}/audit`);
-    else if (name === 'hitl-next') await api('POST', `/api/runs/${id}/hitl`, { count: (((S.run || {}).steps || {}).hitl || {}).applied + 1 || 1 });
-    else if (name === 'hitl-all') await api('POST', `/api/runs/${id}/hitl`, {});
+    else if (name === 'hitl-next') await api('POST', `/api/runs/${id}/hitl/sheet`, {});
+    else if (name === 'hitl-all') await api('POST', `/api/runs/${id}/hitl/sheet`, { all: true });
+    else if (name === 'open-review') S.tab = 'review';
     else if (name === 'mdm') { if (!S.run) await api('POST', `/api/runs/${id}/start`); await api('POST', `/api/runs/${id}/mdm`); }
     else if (name === 'reveal' || name === 'hide') await api('POST', `/api/runs/${id}/${name}`);
     else if (name === 'reset') { await api('DELETE', `/api/runs/${id}`); if (isUpload(id)) { S.id = null; S.info = null; $('#main').innerHTML = '<p class="muted">The uploaded payload is removed.</p>'; await loadList(); return; } }
-    if (name === 'audit' || name.startsWith('hitl')) S.tab = name === 'audit' ? 'engine' : 'hitl';
+    if (name === 'audit') S.tab = 'engine'; else if (name.startsWith('hitl')) S.tab = 'review';
     if (name === 'mdm') S.tab = 'matching'; if (name === 'reveal') S.tab = 'key';
     await refreshRun(); await loadList();
   } catch (e) { S.msg = e.message; }
@@ -140,7 +173,7 @@ async function act(name) {
 }
 $('#cases').addEventListener('click', async e => { const b = e.target.closest('.case-btn'); if (!b) return; S.tab = 'payload'; S.sub = {}; await loadCase(b.dataset.id); history.replaceState(null, '', '#' + b.dataset.id); await loadList(); await draw(); });
 $('#main').addEventListener('click', async e => {
-  const a = e.target.closest('[data-act]'); if (a) { a.disabled = true; return act(a.dataset.act); }
+  const a = e.target.closest('[data-act]'); if (a) { a.disabled = true; return a.dataset.act.startsWith('rv-') ? reviewAct(a.dataset.act, a) : act(a.dataset.act); }
   const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; return draw(); }
   const sb = e.target.closest('[data-sub]'); if (sb) { const [k, v] = sb.dataset.sub.split(':'); S.sub[k] = v; return drawTab(); }
   const rb2 = e.target.closest('[data-rule]'); if (rb2) { e.preventDefault(); return openRule(rb2); }
@@ -149,6 +182,7 @@ $('#main').addEventListener('click', async e => {
   const rb = e.target.closest('.row-btn'); if (rb) { const x = document.getElementById(rb.dataset.row); const open = x.hidden; x.hidden = !open; rb.setAttribute('aria-expanded', String(open)); return; }
   const fh = e.target.closest('.fh'); if (fh) { const f = document.getElementById(fh.dataset.f); f.classList.toggle('open'); fh.setAttribute('aria-expanded', String(f.classList.contains('open'))); }
 });
+$('#main').addEventListener('change', e => { if (e.target.closest && e.target.closest('.rv-form')) syncForms(); });
 $('#main').addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.tnode') && d.open && !d.dataset.done) { d.dataset.done = '1'; d.querySelector('.tkids').innerHTML = R.treeChildren(+d.dataset.node); } }, true);
 function showPop(btn) {
   const pop = $('#pop'); const path = btn.dataset.info; pop.innerHTML = R.infoHtml(path, ''); pop.hidden = false;
