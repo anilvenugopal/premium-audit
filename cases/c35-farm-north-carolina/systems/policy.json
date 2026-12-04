@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Pender Creek Farms, Inc.",
+    "producer": "Catawba Valley Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-NC-6015233",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Pender Creek Farms, Inc.",
+            "fein": "96-3340818",
+            "address": "6118 Rocky Point Road",
+            "city": "Burgaw, NC 28425"
+          }
+        ],
+        "states_3a": [
+          "NC"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NC",
+            "city": "Burgaw"
+          }
+        ],
+        "classes": [
+          {
+            "state": "NC",
+            "class_code": "99030",
+            "basis": "payroll",
+            "estimated_exposure": "200000",
+            "rate": "3.78"
+          },
+          {
+            "state": "NC",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "32000",
+            "rate": "0.13"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NC",
+            "experience_mod": "0.99",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

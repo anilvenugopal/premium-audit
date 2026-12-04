@@ -1417,3 +1417,15 @@ Changes this needed:
 - **Result.** The `noncompliance` section (already in schema 0.3) gains `applied` and `reason`.
 - **The answer key and the engine.** The rule `NONCOMPLIANCE-BY-STATE` runs for an audit that was completed on a policy that carries the endorsement (change type `noncompliance_charge`, attached at inception), with the number of documented attempts and the estimated premium. A policy whose insured sent nothing keeps the existing path. The engine's facts now carry the attempts and the endorsement dates.
 - **Audit clock.** W31 sets a notice, so the audit clock runs and marks the additional premium refund only because the audit was late.
+
+### 2026-12-04, case W35: a North Carolina farm
+
+Cases rebuilt: W35 (new). Result changes: none to the other cases. W35: final premium 16,405.70, deposit 7,685.58, additional premium 8,720.12, outcome complete with auditor review, one decision on the answer sheet.
+
+Pender Creek Farms, Inc. (Burgaw, a vegetable operation on 120 acres and a hog operation on 40, policy 1 April 2025 to 1 April 2026) reported all farm payroll in one class and has no records that divide it. Four seasonal harvest workers are on its register. The owner's wife and two children work on the farm under a voluntary compensation endorsement.
+
+Changes this needed:
+- **Reference pack.** Test classes 99030 (Farm: Vegetable Crops) and 99031 (Farm: Hog Production) for North Carolina, labelled `design_decision`, because the bureau classes were not confirmed. The generator keeps a note for each test class.
+- **Payload.** `workers[].worker_type` gains `migrant_seasonal`, and each voluntary compensation group carries a class and a payroll (both optional, so older payloads still validate). `operations.farm_acreage` (already in the schema) is filled from the acreage table.
+- **The answer key and the engine.** The rule `FARM-OPERATIONS` divides the payroll of the farm's reported class between the operations by acres, run quietly while the exposure is built and again with its trace in the result. The classes of the operations are found from the class wording. A review item for migrant and seasonal workers sends the audit to an auditor, as the cancellation rule does. The rule `VOLUNTARY-COMPENSATION` is a charge in the premium chain (sequence 28, was 180, with the record's history saying so, and its input path is the group's payroll), priced from the group's payroll at the loss cost of the named state. The deposit does not carry it, because the payroll is known at audit.
+- **Finding.** The division of payroll by acres is explained by F1, not a classification finding. The rule's trace and the exposure by class show it.

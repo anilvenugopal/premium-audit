@@ -105,7 +105,12 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
                 'audit': {'audit_id': p['header']['audit_id'], 'engagement_id': p['header']['engagement_id'], 'completed_at': (pl.completed_on or str(pl.eff)) + 'T00:00:00Z', 'records_requested': [r['record_type'] for r in p['audit_workflow']['records_requested']],
                           'attempts': [{'attempt_date': val(a_['attempt_date']), 'method': val(a_.get('method'))} for a_ in p['audit_workflow']['attempts']],
                           'response': 'none' if self.no_response() else None}}
+        fa = [{'operation': val(a_['operation']), 'acres': str(val(a_['acres']))} for a_ in (p.get('operations') or {}).get('farm_acreage', []) if val(a_.get('operation')) and val(a_.get('acres')) is not None]
+        migrant = any(val(w_.get('worker_type')) == 'migrant_seasonal' for w_ in p['workers'])
+        vcs = [{'group': val(g_['group']), 'state_law': val(g_.get('state_law')), 'class_code': val(g_.get('class_code')), 'payroll': str(val(g_['payroll']))} for g_ in pol.get('voluntary_compensation', []) if val(g_.get('payroll')) is not None]
+        if vcs: policy['voluntary_compensation'] = vcs
         cc_ = [{'class_code': val(c_['class_code']), 'score': str(val(c_['score']))} for c_ in (p.get('operations') or {}).get('class_candidates', []) if val(c_.get('class_code')) and val(c_.get('score')) is not None]
+        if fa: spec['farm'] = {'state': pl.state, 'operations': fa, 'migrant_seasonal': migrant}
         if cc_: spec['unclassified'] = {'candidates': cc_}
         if eu: spec['exposure_units'] = eu      # counts of vehicles, volunteers or athlete weeks, which the state turns into payroll
         nt = p['audit_workflow'].get('notice')
@@ -149,6 +154,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         self.add_off_register(work)
         self.add_contractor_exposure(aud, held, work)
         self.add_units(aud, work)
+        self.add_farm(aud, work)
         self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}
         return {k: m(v) for k, v in aud.items()}, held, work
 

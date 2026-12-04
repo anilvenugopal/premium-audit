@@ -33,7 +33,7 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 180
+sequence: 28
 
 # What the rule does, written for an auditor.
 explanation: Prices a designated group of workers outside the statute at the loss cost of the state the endorsement names, for each 100 of payroll. The carrier multiplier is applied by the premium chain. A class with no loss cost in the named state goes to an auditor.
@@ -70,7 +70,7 @@ versions:
     # extraction confidence. when_missing: hold, skip, use_default or request_records.
     inputs:
     - name: groups
-      path: policy.voluntary_compensation
+      path: policy.voluntary_compensation[*].payroll
       type: object
       required: true
       accepted_validity:
@@ -132,4 +132,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-04'
+  change: Sequence changed from 180 to 28, so the premium of a voluntary compensation group joins the charges the premium chain adds after the experience modification and before the standard premium. The input path is the group's payroll
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 7, case W35: the rule is run by the answer key and the engine for a policy with the endorsement. Position in the chain is a design decision of the project'
   ticket: null

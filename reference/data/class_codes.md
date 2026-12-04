@@ -59,9 +59,9 @@ Code that names it: tools/builder/documents.py, tools/builder/evaluate.py, tools
 
 ## What it holds now
 
-85 rows. States: 24 states.
+87 rows. States: 24 states.
 Effective dates run from 2024-07-01 to 2025-09-01.
-Verified: design_decision 2, needs_licensed_confirmation 41, public_fact 42.
+Verified: design_decision 4, needs_licensed_confirmation 41, public_fact 42.
 Most common sources: Code and phraseology from published filings and cross-references. Hazard group to confirm against the burea... (81 rows); WCIRB classification search, 5140 and 5190. Threshold of 36.00 from 1 September 2024, approved by the Insur... (2 rows); Test class set by the project for case W25. The bureau class for a sign manufacturing and installation shop... (1 rows).
 
 ## Known gaps

@@ -678,6 +678,12 @@
               },
               "state_law": {
                 "$ref": "#/$defs/string_env"
+              },
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "payroll": {
+                "$ref": "#/$defs/money_env"
               }
             },
             "additionalProperties": false,
@@ -1529,6 +1535,7 @@
                       "member",
                       "sole_proprietor",
                       "casual",
+                      "migrant_seasonal",
                       null
                     ]
                   }

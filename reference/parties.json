@@ -3015,6 +3015,40 @@
    ],
    "send_to_matching": true,
    "phone": "(603) 555-0153"
+  },
+  {
+   "party_id": "ORG-0100",
+   "legal_name": "Pender Creek Farms, Inc.",
+   "entity_type": "corporation",
+   "fein": "96-3340818",
+   "names": [
+    {
+     "name": "Pender Creek Farms, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Pender Creek Farms",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "6118 Rocky Point Road",
+     "city": "Burgaw",
+     "state": "NC",
+     "zip": "28425"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W35",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(910) 555-0166"
   }
  ],
  "people": [
@@ -4910,6 +4944,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0096",
+   "name": "Everett Sholar",
+   "names": [
+    {
+     "name": "Everett Sholar",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W35",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0097",
+   "name": "Wanda Merritt",
+   "names": [
+    {
+     "name": "Wanda Merritt",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W35",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5515,6 +5585,13 @@
   {
    "from": "PER-0094",
    "to": "ORG-0099",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0096",
+   "to": "ORG-0100",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"
