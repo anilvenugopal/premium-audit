@@ -1,0 +1,809 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W31",
+ "folder": "c31-distributor-new-hampshire",
+ "seed": 5231,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0078:legal_name}}",
+ "policy": {
+  "number": "WC-NH-4402176",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "NH",
+  "states_3a": [
+   "NH"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.97",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NH",
+    "class_code": "8018",
+    "amount": "230000"
+   },
+   {
+    "state": "NH",
+    "class_code": "7380",
+    "amount": "100000"
+   },
+   {
+    "state": "NH",
+    "class_code": "8810",
+    "amount": "40000"
+   }
+  ],
+  "endorsements": [
+   {
+    "endorsement_id": "END-1",
+    "form_number": "WC 00 04 24",
+    "title": "Audit Noncompliance Charge Endorsement",
+    "effective_date": "2025-04-01",
+    "change_type": "noncompliance_charge",
+    "detail": "Audit noncompliance charge of three times the estimated annual premium"
+   }
+  ],
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0099:legal_name}}",
+   "trade": "{{ORG-0099:names.1}}",
+   "address": "{{ORG-0099:street.street}}",
+   "city": "{{ORG-0099:street.csz}}",
+   "state": "NH",
+   "ui_account": "0348812",
+   "area_code": 603,
+   "signer": "{{PER-0094:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0095:legal_name}}",
+   "ein": "{{ORG-0099:fein}}",
+   "phone": "{{ORG-0099:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NH",
+   "city": "Manchester"
+  }
+ ],
+ "state_forms": {
+  "NH": {
+   "agency": "NEW HAMPSHIRE EMPLOYMENT SECURITY",
+   "title": "EMPLOYER QUARTERLY CONTRIBUTION AND WAGE REPORT",
+   "taxable_wage_base": 14000,
+   "rate": 1.7
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-04-10"
+ },
+ "overtime_hours": {
+  "default": 3,
+  "5": 6,
+  "6": 6
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Dennis Gagnon",
+   "entity": "E1",
+   "dept": "YARD",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "NH",
+   "location": "L1",
+   "title": "Yard Lead",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "951-45-3318"
+  },
+  {
+   "id": "101",
+   "name": "Kyle Ouimet",
+   "entity": "E1",
+   "dept": "YARD",
+   "kind": "hourly",
+   "rate": 19.0,
+   "state": "NH",
+   "location": "L1",
+   "title": "Yard Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "956-41-7742"
+  },
+  {
+   "id": "102",
+   "name": "Travis Lambert",
+   "entity": "E1",
+   "dept": "YARD",
+   "kind": "hourly",
+   "rate": 18.5,
+   "state": "NH",
+   "location": "L1",
+   "title": "Yard Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "948-47-1105"
+  },
+  {
+   "id": "103",
+   "name": "Shane Tardif",
+   "entity": "E1",
+   "dept": "YARD",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "NH",
+   "location": "L1",
+   "title": "Counter Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "962-43-6619"
+  },
+  {
+   "id": "104",
+   "name": "Mike Levesque",
+   "entity": "E1",
+   "dept": "YARD",
+   "kind": "hourly",
+   "rate": 18.5,
+   "state": "NH",
+   "location": "L1",
+   "title": "Yard Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "field": true,
+   "ssn": "954-40-8827"
+  },
+  {
+   "id": "105",
+   "name": "Paul Dionne",
+   "entity": "E1",
+   "dept": "DELIVERY",
+   "kind": "hourly",
+   "rate": 23.0,
+   "state": "NH",
+   "location": "L1",
+   "title": "Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "947-46-2260"
+  },
+  {
+   "id": "106",
+   "name": "Chris Rancourt",
+   "entity": "E1",
+   "dept": "DELIVERY",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "NH",
+   "location": "L1",
+   "title": "Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "959-44-5531"
+  },
+  {
+   "id": "107",
+   "name": "Jesse Thibault",
+   "entity": "E1",
+   "dept": "DELIVERY",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "NH",
+   "location": "L1",
+   "title": "Driver",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7380",
+    "audited": "7380"
+   },
+   "field": true,
+   "ssn": "944-42-9976"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0095:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 50000,
+   "state": "NH",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "953-49-1183"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0094:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 90000,
+   "state": "NH",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8018",
+    "audited": "8018"
+   },
+   "ssn": "961-41-3347",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-2087",
+  "operations_description": "Wholesale distribution of building supplies to contractors from a yard in Manchester, New Hampshire, with three delivery trucks.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0094:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0099:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [
+   {
+    "state": "NH",
+    "class_code": "8018",
+    "basis": "payroll",
+    "amount": "372100.00"
+   },
+   {
+    "state": "NH",
+    "class_code": "7380",
+    "basis": "payroll",
+    "amount": "139800.00"
+   },
+   {
+    "state": "NH",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "50400.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000691",
+  "engagement_id": "ENG-2026-000356",
+  "audit_type": "mail",
+  "completed_at": "2026-08-12T00:00:00Z",
+  "records_received_date": "2026-07-02",
+  "requested_date": "2026-04-14",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-14",
+    "method": "mail"
+   },
+   {
+    "attempt_date": "2026-05-12",
+    "method": "mail"
+   },
+   {
+    "attempt_date": "2026-06-09",
+    "method": "phone"
+   }
+  ],
+  "notice": {
+   "sent_at": "2026-08-19",
+   "method": "certified_mail"
+  }
+ },
+ "operations_description": "Wholesale distribution of building supplies",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "late_audit_charge_removed"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Granite State audit records.pdf",
+   "lines": [
+    "From: {{PER-0095:legal_name}} <linda@granitestatesupply.com>",
+    "Sent: Thursday, July 2, 2026 3:40 PM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "I am sorry we did not answer your letters. Our bookkeeper left in April and the mail sat on her desk. Attached are the records for the policy that ended April 1.",
+    "We sell building supplies to contractors from our yard in Manchester and deliver with three company trucks. The quarterly reports, the payroll register and our payroll report form are attached.",
+    "{{PER-0095:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Granite State 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1"
+   ]
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Granite State 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Granite State 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Granite State 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Granite State 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "NH wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1"
+   ]
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NH",
+   "quarter": "2025-Q2",
+   "bundle": "NH wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NH",
+   "quarter": "2025-Q3",
+   "bundle": "NH wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NH",
+   "quarter": "2025-Q4",
+   "bundle": "NH wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NH",
+   "quarter": "2026-Q1",
+   "bundle": "NH wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Merrimack Payroll",
+   "client_id": "MPS-2043",
+   "from": "2025-04-01",
+   "to": "2026-03-31",
+   "file": "Granite State payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Granite State.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0099:legal_name}}",
+    "policy": "WC-NH-4402176",
+    "period": "04/01/2025 - 04/01/2026",
+    "class_rows": [
+     [
+      "NH",
+      "8018",
+      "Store: Wholesale",
+      "Yard and counter",
+      "see register"
+     ],
+     [
+      "NH",
+      "7380",
+      "Drivers",
+      "Delivery drivers",
+      "see register"
+     ],
+     [
+      "NH",
+      "8810",
+      "Clerical",
+      "Office",
+      "50,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0094:legal_name}} - President - included - 90,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "6/30/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-NH-4402176.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0078:legal_name}}",
+    "policy_number": "WC-NH-4402176",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0099:legal_name}}",
+    "fein": "{{ORG-0099:fein}}",
+    "address": "{{ORG-0099:street.street}}",
+    "city": "{{ORG-0099:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "NH"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "9,258.81",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 00 04 24",
+      "Audit Noncompliance Charge Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "NH annual report Granite State Building Supply 2026.pdf",
+   "content": {
+    "state_title": "New Hampshire Secretary of State, Corporation Division",
+    "form_title": "Annual Report, Domestic Business Corporation",
+    "control_number": "0612754",
+    "jurisdiction": "New Hampshire",
+    "year": "2026",
+    "filed": "04/21/2026",
+    "name": "{{ORG-0099:legal_name}}",
+    "principal_address": "{{ORG-0099:street.street}}",
+    "principal_city": "{{ORG-0099:street.csz}}",
+    "agent_name": "{{PER-0094:legal_name}}",
+    "agent_address": "{{ORG-0099:street.street}}",
+    "agent_city": "{{ORG-0099:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0094:legal_name}}",
+      "President",
+      "{{ORG-0099:street.street}}, {{ORG-0099:street.csz}}"
+     ],
+     [
+      "{{PER-0094:legal_name}}",
+      "Director",
+      "{{ORG-0099:street.street}}, {{ORG-0099:street.csz}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "req1",
+   "type": "correspondence",
+   "file": "Audit request 04-14-2026.pdf",
+   "record_type": "audit_request",
+   "lines": [
+    "{{ORG-0023:legal_name}}",
+    "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "",
+    "April 14, 2026",
+    "",
+    "{{ORG-0099:legal_name}}",
+    "{{ORG-0099:street.street}}",
+    "{{ORG-0099:street.csz}}",
+    "",
+    "Re: Final audit, policy WC-NH-4402176, 04/01/2025 to 04/01/2026",
+    "Your policy requires a final audit. Please send the following within 30 days: Forms 941 for the four quarters of the policy, New Hampshire quarterly wage reports, your payroll register, and the enclosed payroll report form signed by an officer.",
+    "Your policy carries the Audit Noncompliance Charge Endorsement (WC 00 04 24). If we do not receive your records, we may charge three times your estimated annual premium.",
+    "Premium Audit Department"
+   ]
+  },
+  {
+   "key": "req2",
+   "type": "correspondence",
+   "file": "Second request certified 05-12-2026.pdf",
+   "record_type": "audit_request",
+   "lines": [
+    "{{ORG-0023:legal_name}}",
+    "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "",
+    "May 12, 2026",
+    "SENT BY CERTIFIED MAIL, RETURN RECEIPT REQUESTED     Article 9407 1118 9876 5432 2210 14",
+    "",
+    "{{ORG-0099:legal_name}}",
+    "{{ORG-0099:street.street}}",
+    "{{ORG-0099:street.csz}}",
+    "",
+    "Re: SECOND REQUEST - final audit, policy WC-NH-4402176",
+    "We wrote to you on April 14, 2026 and have not received your records. Please send them within 20 days of this letter or call us to arrange an audit.",
+    "If we do not hear from you, we will apply the Audit Noncompliance Charge under endorsement WC 00 04 24.",
+    "Premium Audit Department"
+   ]
+  },
+  {
+   "key": "anc",
+   "type": "text_document",
+   "file": "WC 00 04 24 Audit Noncompliance Charge Endorsement.pdf",
+   "record_type": "endorsement",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "WORKERS COMPENSATION AND EMPLOYERS LIABILITY INSURANCE POLICY",
+     "WC 00 04 24   (Ed. 1-17)"
+    ],
+    "title": "AUDIT NONCOMPLIANCE CHARGE ENDORSEMENT",
+    "paragraphs": [
+     "Policy WC-NH-4402176     Insured: {{ORG-0099:legal_name}}     Endorsement effective 04/01/2025",
+     "If you do not allow us to examine and audit all your records that relate to this policy, or do not provide audit information as requested, and we have made at least two documented attempts to obtain the records or information, we may apply an Audit Noncompliance Charge.",
+     [
+      "field",
+      "anc_multiple",
+      "Audit Noncompliance Charge: three times your estimated annual premium for this policy.",
+      "3"
+     ],
+     "If you later allow us to audit your records, we will compute the final premium on the audited exposure and remove the charge."
+    ]
+   }
+  },
+  {
+   "key": "notes",
+   "type": "table_document",
+   "file": "Audit activity log.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0023:legal_name}} - Premium Audit",
+     "Audit activity log",
+     "Policy WC-NH-4402176   {{ORG-0099:legal_name}}"
+    ],
+    "cols": [
+     "Date",
+     "Activity",
+     "By"
+    ],
+    "rows": [
+     [
+      "04/14/2026",
+      "Audit request mailed with payroll report form",
+      "Premium Audit"
+     ],
+     [
+      "05/12/2026",
+      "Second request mailed certified",
+      "Premium Audit"
+     ],
+     [
+      "05/18/2026",
+      "Return receipt signed, no reply",
+      "Premium Audit"
+     ],
+     [
+      "06/09/2026",
+      "Telephone call, no answer, message left",
+      "Premium Audit"
+     ],
+     [
+      "07/02/2026",
+      "Records received by email",
+      "Premium Audit"
+     ],
+     [
+      "08/12/2026",
+      "Audit completed. Charge not applied",
+      "Premium Audit"
+     ]
+    ],
+    "widths": [
+     70,
+     260,
+     100
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2025-Q4",
+   "file": "NHES Q4 2025 copy.pdf",
+   "treatment": "faxed",
+   "description": "The fourth quarter 2025 New Hampshire wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W31: {{ORG-0099:names.1}}, Manchester, New Hampshire\n\nWorkers' compensation final audit, mail audit. Policy WC-NH-4402176, 1 April 2025 to 1 April 2026, written by {{ORG-0023:legal_name}}. New Hampshire only (NCCI).\n\n## The insured's year\n\n{{ORG-0099:names.1}} sells building supplies to contractors from a yard in Manchester and delivers with three company trucks. Its yard and counter staff are rated in class 8018 (Store: Wholesale), its drivers in 7380 and its office in 8810. The policy carries the Audit Noncompliance Charge Endorsement (WC 00 04 24), attached at inception, which lets the carrier charge three times the estimated annual premium if the insured does not provide its records after at least two documented attempts.\n\n## What happened to the audit\n\nThe carrier mailed the audit request on 14 April 2026 and a second request by certified mail on 12 May 2026. The return receipt was signed and nobody answered. A telephone call on 9 June 2026 went unanswered. The insured's bookkeeper had left in April and the mail sat on her desk. The office manager sent all the records on 2 July 2026. The carrier completed the audit on 12 August 2026.\n\nNew Hampshire gives the carrier 120 days from the end of the policy to complete the audit, which was 30 July 2026. The audit was completed 13 days after it. The notice of the audit result went out on 19 August 2026.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The fourth quarter 2025 New Hampshire wage report arrived twice, once by fax |\n\n## Expected results\n\nThe conditions of the noncompliance charge are met: the endorsement was attached at inception and the carrier made three documented attempts. The charge would be three times the estimated premium. The charge is not applied. The insured sent its records and the carrier completed the audit, and the endorsement says that in that case the final premium is computed on the audited exposure and the charge is removed. The result records the charge, that its conditions were met and that it was not applied.\n\nThe audited payroll is higher than the estimate in every class, so the audit finds an additional premium. The audit was completed after the New Hampshire deadline, so the premium is refund only: the carrier cannot collect an additional premium from an audit that is late. The outcome is complete with additional premium.\n",
+ "guide": {
+  "summary": "A New Hampshire building supply distributor that ignored three requests for its records, then sent them, so the noncompliance charge is priced and removed, and whose audit was completed after the state's 120-day deadline, so its additional premium cannot be collected.",
+  "scenario": "Granite State Building Supply, Inc. is a wholesale distributor in Manchester with a yard, a counter and three delivery trucks. Its policy with Allegheny Atlantic Insurance Company carries the Audit Noncompliance Charge Endorsement.\n\n| Date | Event |\n| --- | --- |\n| 1 April 2026 | The policy ends |\n| 14 April 2026 | First audit request, by mail |\n| 12 May 2026 | Second request, certified mail. The receipt is signed |\n| 9 June 2026 | Telephone call, no answer |\n| 2 July 2026 | The insured sends its records |\n| 30 July 2026 | The 120 day deadline for the audit |\n| 12 August 2026 | The audit is completed |\n\nTwo rules apply. The rule for the noncompliance charge of the state checks that the endorsement was attached at inception and that the carrier made the required attempts, and prices the charge at three times the estimated premium ($27,776.43). Its conditions are met, but the insured then sent the records and the audit was completed, so the endorsement removes the charge. The rule for audit deadlines marks the additional premium refund only, because the audit was completed after 30 July 2026. The result carries both, in its noncompliance and collectability sections.\n\nThe fourth quarter 2025 wage report arrived twice.",
+  "files": {
+   "cover": "The office manager's apology and the records",
+   "req1": "The first audit request, 14 April 2026",
+   "req2": "The second request by certified mail, 12 May 2026",
+   "anc": "The Audit Noncompliance Charge Endorsement, WC 00 04 24",
+   "notes": "The carrier's audit activity log",
+   "941-2025-Q2": "Form 941, second quarter 2025",
+   "941-2025-Q3": "Form 941, third quarter 2025",
+   "941-2025-Q4": "Form 941, fourth quarter 2025",
+   "941-2026-Q1": "Form 941, first quarter 2026",
+   "ui-2025-Q2": "New Hampshire wage report, second quarter 2025",
+   "ui-2025-Q3": "New Hampshire wage report, third quarter 2025",
+   "ui-2025-Q4": "New Hampshire wage report, fourth quarter 2025. Planted: it arrived twice",
+   "ui-2026-Q1": "New Hampshire wage report, first quarter 2026",
+   "reg": "The payroll register for the policy year",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the three classes and the endorsement",
+   "sos": "The New Hampshire annual report, naming the President"
+  },
+  "provenance_examples": [
+   "Two values show W31's evidence.",
+   "",
+   "The noncompliance charge the rule priced, and what became of it:",
+   "",
+   "```json\n{\n  \"state\": \"NH\",\n  \"method\": \"multiple_of_premium\",\n  \"factor\": 3.0,\n  \"amount\": 27776.43,\n  \"conditions_met\": true,\n  \"applied\": false\n}\n```",
+   "",
+   "The audit deadline the audit clock set:",
+   "",
+   "```json\n{\"audit_deadline\": \"2026-07-30\", \"completed_on_time\": false, \"collectable\": \"refund_only\"}\n```"
+  ]
+ }
+}

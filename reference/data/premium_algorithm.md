@@ -42,10 +42,10 @@ Code that names it: tools/builder/rules_charges.py, tools/builder/rules_process.
 
 ## What it holds now
 
-207 rows. States: 23 states.
+216 rows. States: 24 states.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 90, public_fact 117.
-Most common sources: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm (207 rows).
+Verified: needs_licensed_confirmation 90, public_fact 126.
+Most common sources: Step order and codes from statistical plans and issued policy schedules. Bureau algorithms to confirm (216 rows).
 
 ## Known gaps
 

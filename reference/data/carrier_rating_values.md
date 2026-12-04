@@ -48,10 +48,10 @@ Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builde
 
 ## What it holds now
 
-250 rows. States: 24 states.
+260 rows. States: 25 states.
 Effective dates run from 2024-01-01 to 2026-10-01.
-Verified: design_decision 250.
-Most common sources: Case carrier filing (248 rows); Test value set by the project for case W15: a higher expense constant in Oklahoma (2 rows).
+Verified: design_decision 260.
+Most common sources: Case carrier filing (258 rows); Test value set by the project for case W15: a higher expense constant in Oklahoma (2 rows).
 
 ## Known gaps
 

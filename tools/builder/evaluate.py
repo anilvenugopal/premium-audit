@@ -30,7 +30,7 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-WC_CHARGES = ('CONSTRUCTION-WAGE-CREDIT', 'PREMIUM-CREDIT-VERIFICATION', 'ASSIGNED-RISK', 'SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+WC_CHARGES = ('CONSTRUCTION-WAGE-CREDIT', 'PREMIUM-CREDIT-VERIFICATION', 'ASSIGNED-RISK', 'VOLUNTARY-COMPENSATION', 'SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
 CHARGES = WC_CHARGES + ('GL-COVERAGE-PARTS',)                                                          # a general liability policy adds its coverage parts between the class premium and the minimum
 CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *WC_CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'GL-COVERAGE-PARTS', 'PS-GL-MINIMUM']}
 
@@ -131,6 +131,7 @@ class Evaluation:
             if not amt: continue
             key = (v['state'], v['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['vehicles'].append((v, amt))
         self.add_units(aud, work)
+        self.add_farm(aud, work)
         work['leased'] = []
         for l in self.spec.get('leased_labor', []):
             end = dt.date.fromisoformat(l['covered_through']) if l.get('covered_through') else None
@@ -457,6 +458,10 @@ class Evaluation:
                 # the credit the policy gave is the one the filing sets; the certificate must cover the audited period for it to stand
                 out.append({'state': c_['state'], 'type': c_['type'], 'percent': row[0]['percent'], 'certified_from': c_.get('from'), 'certified_to': c_.get('to'), 'period_start': str(self.truth.period_start), 'period_end': str(self.truth.period_end), 'manual_premium': man})
             return {'credits': out} if out else None
+        if rid == 'VOLUNTARY-COMPENSATION':
+            vc = pol.get('voluntary_compensation')
+            if not vc or exp is self.estimates or exp is getattr(self, 'annual_estimates', None): return None      # the group's payroll is known at audit
+            return {'groups': [{'group': g['group'], 'state_law': g['state_law'], 'class_code': g['class_code'], 'payroll': D(str(g['payroll']))} for g in vc]}
         if rid == 'ASSIGNED-RISK':
             ar = pol.get('assigned_risk')
             if not ar: return None
@@ -479,7 +484,7 @@ class Evaluation:
         seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
         for c in new:
             ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
-            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors', 'construction_wage_credit', 'premium_credit', 'assessment') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
+            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors', 'construction_wage_credit', 'premium_credit', 'assessment', 'manual_premium') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
             _step(ctx, c['step'], state=c['state'], **({'input': float(c['input'])} if c['input'] is not None else {}), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, ref))
 
     def interim_billed(self, dep):
@@ -567,6 +572,7 @@ class Evaluation:
         if listed: self.engine.run('ADD-CLASS-OR-STATE-AT-AUDIT', ctx, additions=[{'kind': 'state', 'state': s_, 'in_item_3c': True} for s_ in listed])
         cw = spec.get('classification_wording')
         if cw: self.engine.run('CLASSIFICATION-WORDING', ctx, assignments=[{'state': cw['state'], **a} for a in cw['assignments']])
+        if work.get('farm'): self.engine.run('FARM-OPERATIONS', ctx, farm=work['farm'])
         if spec.get('mercantile'): self.engine.run('MERCANTILE-CLASSIFICATION', ctx, mercantile={'state': spec['mercantile']['state'], 'receipts': [{'merchandise_type': r['merchandise_type'], 'wholesale': r['wholesale'], 'amount': D(str(r['amount']))} for r in spec['mercantile']['receipts']]})
         if spec.get('unclassified'): self.engine.run('UNCLASSIFIED-BUSINESS', ctx, business={'state': spec['policy']['primary_state'], 'candidates': spec['unclassified']['candidates']})
         if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
@@ -585,7 +591,7 @@ class Evaluation:
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'], **self.noncompliance_given(ctx))
         self.run_stage('outcome', ctx, **self.statistical_given(ctx), **self.zero_given(ctx))
         self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
@@ -594,6 +600,26 @@ class Evaluation:
         """The work of each subcontractor whose payments were all covered by its own workers compensation. Such a subcontractor is classed by its own work, so the rule MULTIPLE-BASIC-CLASSES moves nothing for it."""
         return [{'state': s['state'], 'class_code': s['class_code'], 'amount': m(sum((D(str(x['amount'])) for x in s['payments']), D(0))), 'insured_subcontractor': True}
                 for s in self.spec.get('subcontractors', []) if s['payments'] and all(x.get('covered', s.get('insured', True)) for x in s['payments'])]
+
+    def farm_item(self, aud):
+        """The facts for FARM-OPERATIONS: the audited payroll of the class the farm reports its work in, the classes of its operations (found from the wording of the class table), and their acres. There are no records that divide the pay, so the acres divide it."""
+        f = self.spec.get('farm'); st = f['state']; ops = []
+        for o in f['operations']:
+            hit = [c for c in self.pack.lookup('class_codes', self.as_of, state=st) if o['operation'].lower() in c['phraseology'].lower() and c['phraseology'].lower().startswith('farm')]
+            if len(hit) != 1: return None
+            ops.append({'operation': o['operation'], 'class_code': hit[0]['class_code'], 'acres': D(str(o['acres']))})
+        rep = max((o['class_code'] for o in ops), key=lambda c: aud.get((st, c), D(0)))      # the class the farm's workers are reported in
+        return {'state': st, 'payroll': aud.get((st, rep), D(0)), 'reported_class': rep, 'migrant_seasonal': bool(f.get('migrant_seasonal')), 'operations': ops}
+
+    def add_farm(self, aud, work):
+        """Divides the payroll of the reported farm class between the operations by acres (FARM-OPERATIONS, run quietly here and again with its trace in the result)."""
+        if not self.spec.get('farm'): return
+        item = self.farm_item(aud)
+        if item is None or not item['payroll']: return
+        one = Ctx(self, {}, {}, {})
+        with self.engine.quiet(): self.engine.run('FARM-OPERATIONS', one, farm=item)
+        for a in one.acc['adjustments']: aud[(item['state'], a['class_code'])] = aud.get((item['state'], a['class_code']), D(0)) + a['amount']
+        work['farm'] = item
 
     def unit_item(self, u):
         """A count of units that is not payroll, as NON-PAYROLL-BASIS reads it. The count of vehicles is the vehicle years: the days each vehicle was in service in the period, over 365."""
@@ -691,6 +717,13 @@ class Evaluation:
         pol = self.spec['policy']
         return {'period': {'policy_start': pol['effective'], 'policy_end': (dt.date.fromisoformat((pol.get('cancellation') or {}).get('date') or pol['expiration']) - dt.timedelta(days=1)).isoformat(), 'audit_from': ap['from'], 'audit_to': ap['to']}}
 
+    def noncompliance_given(self, ctx):
+        """The facts for NONCOMPLIANCE-BY-STATE: whether the endorsement was on the policy at inception, how many times the carrier asked for the records, and the estimated premium. Only an audit that was completed, on a policy that carries the endorsement, asks for the check:
+        it prices the charge the carrier was entitled to, and the charge is removed because the records came."""
+        pol = self.spec['policy']; end = [e for e in pol.get('endorsements', []) if e['change_type'] == 'noncompliance_charge']
+        if not end or ctx.vars.get('noncompliant') or not self.spec['audit'].get('attempts'): return {}
+        return {'noncompliance': {'state': pol['primary_state'], 'endorsement_at_inception': all(e['effective_date'] <= pol['effective'] for e in end), 'attempts': len(self.spec['audit']['attempts']), 'estimated_premium': self.deposit()}}
+
     def clock_given(self, ctx):
         """The facts for AUDIT-CLOCK: the state, the end of the policy, the day the audit was completed and the day the notice of additional premium was sent. Only a case whose workflow records a notice asks for the check."""
         n = self.spec['audit'].get('notice'); ar = bool(self.spec['policy'].get('assigned_risk'))
@@ -738,7 +771,7 @@ class Evaluation:
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
          'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(self.next_term(aud, work).items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'noncompliance': dict(ctx.acc['noncompliance'], applied=bool(ctx.vars.get('noncompliant')), reason='The charge is removed because the records came and the audit was completed' if not ctx.vars.get('noncompliant') else 'The records did not come')} if ctx.acc.get('noncompliance') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 
@@ -1324,7 +1357,7 @@ def out_date_holds(ctx, inputs, params):
 def out_decision(ctx, inputs, params):
     ev, spec, v = ctx.ev, ctx.spec, ctx.vars
     t = spec.get('tolerance', {}).get('absolute'); default = params.value('rule_parameters', rule_id='default_tolerance'); tol = D(t) if t is not None else default
-    date_review = bool(v.get('date_review') or v.get('class_review') or any(i['item_id'].startswith('RV-CANCELLATION-METHOD-') for i in ctx.acc['review_items']))   # an undated or conflicting fact goes to an auditor, a worker whose class no rule could set, and a cancellation whose return premium cannot be priced
+    date_review = bool(v.get('date_review') or v.get('class_review') or any(i['item_id'].startswith(('RV-CANCELLATION-METHOD-', 'RV-FARM-OPERATIONS-')) for i in ctx.acc['review_items']))   # an undated or conflicting fact goes to an auditor, a worker whose class no rule could set, a cancellation whose return premium cannot be priced, and farm workers the filing prices
     if ev.line == 'WC': review = any(f['status'] == 'indeterminate' for f in ctx.acc['findings']) or bool(ctx.acc['flags']) or date_review; due = v['fin'] - v['dep'] - v.get('interim', ev.monthly_interim())
     else: review = date_review; due = v['fin'] - v['dep']
     row, code = R.decision_table(os.path.join(R.RULES_DIR, params.ver['decision_table']), {'review_needed': review, 'due': due, 'tolerance': tol}, ev.as_of)

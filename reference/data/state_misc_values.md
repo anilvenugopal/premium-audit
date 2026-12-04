@@ -41,10 +41,10 @@ Code that names it: reference/loader.py, tools/builder/evaluate.py, tools/builde
 
 ## What it holds now
 
-114 rows. States: AL, ALL, AZ, CT, FL, GA, IL, LA, MO, MS, NV, OK, OR, PA, TN, TX, VA.
+122 rows. States: AL, ALL, AZ, CT, FL, GA, IL, LA, MO, MS, NH, NV, OK, OR, PA, TN, TX, VA.
 Effective dates run from 2024-01-01 to 2026-10-01.
-Verified: needs_licensed_confirmation 112, public_fact 2.
-Most common sources: Near the Georgia miscellaneous values page (104 rows); Near the PA State Workers Insurance Fund value (3 rows); Connecticut NCCI filing, as cited in the release 2 specification. The 2025 value (3 rows).
+Verified: needs_licensed_confirmation 120, public_fact 2.
+Most common sources: Near the Georgia miscellaneous values page (112 rows); Near the PA State Workers Insurance Fund value (3 rows); Connecticut NCCI filing, as cited in the release 2 specification. The 2025 value (3 rows).
 
 ## Known gaps
 

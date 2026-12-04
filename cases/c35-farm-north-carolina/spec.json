@@ -1,0 +1,800 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W35",
+ "folder": "c35-farm-north-carolina",
+ "seed": 5235,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0026:legal_name}}",
+ "policy": {
+  "number": "WC-NC-6015233",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "NC",
+  "states_3a": [
+   "NC"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.99",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NC",
+    "class_code": "99030",
+    "amount": "200000"
+   },
+   {
+    "state": "NC",
+    "class_code": "8810",
+    "amount": "32000"
+   }
+  ],
+  "endorsements": [],
+  "voluntary_compensation": [
+   {
+    "group": "Owner family members",
+    "state_law": "NC",
+    "class_code": "99030",
+    "doc": "family",
+    "group_field": "header[1]",
+    "payroll_field": "cell[3][2]",
+    "payroll": "42000.00"
+   }
+  ],
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0100:legal_name}}",
+   "trade": "{{ORG-0100:names.1}}",
+   "address": "{{ORG-0100:street.street}}",
+   "city": "{{ORG-0100:street.csz}}",
+   "state": "NC",
+   "ui_account": "4417820",
+   "area_code": 910,
+   "signer": "{{PER-0096:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0097:legal_name}}",
+   "ein": "{{ORG-0100:fein}}",
+   "phone": "{{ORG-0100:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NC",
+   "city": "Burgaw"
+  }
+ ],
+ "state_forms": {
+  "NC": {
+   "agency": "NORTH CAROLINA DIVISION OF EMPLOYMENT SECURITY",
+   "title": "EMPLOYER QUARTERLY TAX AND WAGE REPORT",
+   "taxable_wage_base": 32600,
+   "rate": 1.0
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-04-10"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Rufus Mercer",
+   "entity": "E1",
+   "dept": "FARM",
+   "kind": "hourly",
+   "rate": 20.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Farm Foreman",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "950-47-4421"
+  },
+  {
+   "id": "101",
+   "name": "Gil Padgett",
+   "entity": "E1",
+   "dept": "FARM",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Farm Hand",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "957-40-1186"
+  },
+  {
+   "id": "102",
+   "name": "Tonya Sneed",
+   "entity": "E1",
+   "dept": "FARM",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Farm Hand",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "946-43-7759"
+  },
+  {
+   "id": "103",
+   "name": "Marcus Boney",
+   "entity": "E1",
+   "dept": "FARM",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Tractor Operator",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "962-48-3304"
+  },
+  {
+   "id": "104",
+   "name": "Alvin Kea",
+   "entity": "E1",
+   "dept": "FARM",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Farm Hand",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "953-41-9918"
+  },
+  {
+   "id": "105",
+   "name": "Denise Wooten",
+   "entity": "E1",
+   "dept": "FARM",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Packing Shed Worker",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "948-45-6672"
+  },
+  {
+   "id": "106",
+   "name": "Eduardo Salinas",
+   "entity": "E1",
+   "dept": "HARVEST",
+   "kind": "hourly",
+   "rate": 14.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Seasonal Harvest Worker",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "959-49-2207",
+   "migrant": true
+  },
+  {
+   "id": "107",
+   "name": "Jose Almanza",
+   "entity": "E1",
+   "dept": "HARVEST",
+   "kind": "hourly",
+   "rate": 14.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Seasonal Harvest Worker",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "944-42-8815",
+   "migrant": true
+  },
+  {
+   "id": "108",
+   "name": "Ramon Tello",
+   "entity": "E1",
+   "dept": "HARVEST",
+   "kind": "hourly",
+   "rate": 14.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Seasonal Harvest Worker",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "961-46-5543",
+   "migrant": true
+  },
+  {
+   "id": "109",
+   "name": "Luis Barraza",
+   "entity": "E1",
+   "dept": "HARVEST",
+   "kind": "hourly",
+   "rate": 14.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Seasonal Harvest Worker",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "field": true,
+   "ssn": "955-40-1129",
+   "migrant": true
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0097:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 32000,
+   "state": "NC",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "947-44-3361"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0096:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 60000,
+   "state": "NC",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.04,
+   "class": {
+    "insured": "99030",
+    "audited": "99030"
+   },
+   "ssn": "952-43-9908",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-2231",
+  "operations_description": "Vegetable crops on 120 acres and hog production on 40 acres in Pender County, North Carolina.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0096:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0100:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [
+   {
+    "state": "NC",
+    "class_code": "99030",
+    "basis": "payroll",
+    "amount": "188400.00"
+   },
+   {
+    "state": "NC",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "31000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000739",
+  "engagement_id": "ENG-2026-000402",
+  "audit_type": "telephone",
+  "completed_at": "2026-06-02T00:00:00Z",
+  "records_received_date": "2026-05-11",
+  "requested_date": "2026-04-15",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-15",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Vegetable crops and hog production",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "farm_payroll_by_acreage_and_voluntary_compensation"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Pender Creek audit records.pdf",
+   "lines": [
+    "From: {{PER-0097:legal_name}} <wanda@pendercreekfarms.com>",
+    "Sent: Monday, May 11, 2026 10:20 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ended April 1. We grow vegetables on 120 acres and raise hogs on 40 acres near Burgaw. We have no payroll records that separate the vegetable work from the hog work, because the same crew does both.",
+    "We hire four seasonal harvest workers each year through a crew leader. The farm acreage and the pay of family members who work on the farm are attached. The policy covers the family members under the voluntary compensation endorsement.",
+    "{{PER-0097:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Pender Creek 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1"
+   ]
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Pender Creek 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Pender Creek 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Pender Creek 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Pender Creek 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "NC wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1"
+   ]
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NC",
+   "quarter": "2025-Q2",
+   "bundle": "NC wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NC",
+   "quarter": "2025-Q3",
+   "bundle": "NC wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NC",
+   "quarter": "2025-Q4",
+   "bundle": "NC wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NC",
+   "quarter": "2026-Q1",
+   "bundle": "NC wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Cape Fear Payroll",
+   "client_id": "CFP-3318",
+   "from": "2025-04-01",
+   "to": "2026-03-31",
+   "file": "Pender Creek payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Pender Creek.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0100:legal_name}}",
+    "policy": "WC-NC-6015233",
+    "period": "04/01/2025 - 04/01/2026",
+    "class_rows": [
+     [
+      "NC",
+      "99030",
+      "Farm: vegetable crops",
+      "All farm workers",
+      "see register"
+     ],
+     [
+      "NC",
+      "8810",
+      "Clerical",
+      "Office",
+      "32,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0096:legal_name}} - President - included - 60,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "5/8/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-NC-6015233.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0026:legal_name}}",
+    "policy_number": "WC-NC-6015233",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0100:legal_name}}",
+    "fein": "{{ORG-0100:fein}}",
+    "address": "{{ORG-0100:street.street}}",
+    "city": "{{ORG-0100:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "NC"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "7,685.58",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 00 02 01",
+      "Voluntary Compensation and Employers Liability Coverage Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "NC annual report Pender Creek Farms 2025.pdf",
+   "content": {
+    "state_title": "North Carolina Secretary of State",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "1884021",
+    "jurisdiction": "North Carolina",
+    "year": "2025",
+    "filed": "04/10/2025",
+    "name": "{{ORG-0100:legal_name}}",
+    "principal_address": "{{ORG-0100:street.street}}",
+    "principal_city": "{{ORG-0100:street.csz}}",
+    "agent_name": "{{PER-0096:legal_name}}",
+    "agent_address": "{{ORG-0100:street.street}}",
+    "agent_city": "{{ORG-0100:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0096:legal_name}}",
+      "President",
+      "{{ORG-0100:street.street}}, {{ORG-0100:street.csz}}"
+     ],
+     [
+      "{{PER-0096:legal_name}}",
+      "Director",
+      "{{ORG-0100:street.street}}, {{ORG-0100:street.csz}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "acres",
+   "type": "table_document",
+   "file": "Farm acreage by operation 2025.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0100:legal_name}}",
+     "Farm acreage by operation",
+     "Acres in use from 04/01/2025 to 03/31/2026"
+    ],
+    "cols": [
+     "Operation",
+     "Acres"
+    ],
+    "rows": [
+     [
+      "Vegetable crops",
+      "120"
+     ],
+     [
+      "Hog production",
+      "40"
+     ],
+     [
+      "**Total",
+      "160"
+     ]
+    ],
+    "widths": [
+     220,
+     80
+    ],
+    "font": 9,
+    "row_h": 16
+   }
+  },
+  {
+   "key": "family",
+   "type": "table_document",
+   "file": "Family members who work on the farm.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0100:legal_name}}",
+     "Owner family members who work on the farm",
+     "They are not employees and are paid by the owner each month. Paid 04/01/2025 to 03/31/2026"
+    ],
+    "cols": [
+     "Name",
+     "Relationship",
+     "Paid"
+    ],
+    "rows": [
+     [
+      "Carol Sholar",
+      "Spouse of the President",
+      "18,000.00"
+     ],
+     [
+      "Tyler Sholar",
+      "Son of the President",
+      "14,400.00"
+     ],
+     [
+      "Megan Sholar",
+      "Daughter of the President",
+      "9,600.00"
+     ],
+     [
+      "**Total",
+      "",
+      "42,000.00"
+     ]
+    ],
+    "widths": [
+     140,
+     160,
+     90
+    ],
+    "font": 9,
+    "row_h": 16
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2025-Q3",
+   "file": "NC wage report Q3 2025 copy.pdf",
+   "treatment": "faxed",
+   "description": "The third quarter 2025 North Carolina wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W35: {{ORG-0100:names.1}}, Burgaw, North Carolina\n\nWorkers' compensation final audit, telephone audit. Policy WC-NC-6015233, 1 April 2025 to 1 April 2026, written by {{ORG-0023:legal_name}}. North Carolina only (the North Carolina Rate Bureau).\n\n## The insured's year\n\n{{ORG-0100:names.1}} grows vegetables on 120 acres and raises hogs on 40 acres in Pender County. It reported all of its farm payroll in the project's test class 99030 (Farm: Vegetable Crops), and the policy has an estimate of $200,000 in that class and $32,000 in clerical class 8810. The same crew does both kinds of work, and the insured keeps no records that divide the pay between them. The bureau classes for vegetable farms and hog operations were not confirmed, so the project sets test classes 99030 and 99031 (Farm: Hog Production).\n\nEach year the farm hires four seasonal harvest workers through a crew leader. The owner's wife and two of his children also work on the farm. They are not employees, and the statute does not cover them. The policy has a voluntary compensation endorsement for the group, under North Carolina law, and the insured reports what it paid them, $42,000.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The third quarter 2025 North Carolina wage report arrived twice, once by fax |\n\n## Expected results\n\nWith no records that divide the farm payroll, the audit divides it by acres: 120 of 160 acres, three quarters, is vegetable crops and 40, a quarter, is hog production. The payroll moves from class 99030 to 99031 in those shares, and the exposure in class 99031 is new, since the policy was written with no estimate for it.\n\nThe carrier's filing for migrant and seasonal workers is not loaded in the reference tables, so the audit cannot price them and raises a review item for an auditor. The outcome is complete with auditor review.\n\nThe voluntary compensation group is priced at the loss cost of North Carolina for class 99030, for each 100 of its payroll, $42,000 at 2.70, which is $1,134.00. It is a step of the premium.\n",
+ "guide": {
+  "summary": "A North Carolina farm with a vegetable operation and a hog operation and no records that divide its payroll, so the audit divides the payroll by acres, with seasonal harvest workers the carrier's filing must price and a voluntary compensation group for the owner's family.",
+  "scenario": "Pender Creek Farms, Inc. grows vegetables on 120 acres and raises hogs on 40 acres. Its policy with Allegheny Atlantic Insurance Company ran from 1 April 2025 to 1 April 2026.\n\n| Operation | Acres | Share | Class |\n| --- | --- | --- | --- |\n| Vegetable crops | 120 | 75 percent | 99030 |\n| Hog production | 40 | 25 percent | 99031 |\n\nThe farm reported all its payroll in the vegetable class. The same crew does both kinds of work and the insured has no records that divide the pay, so the audit divides the farm payroll of $381,342.57 by acres: $286,006.93 stays in class 99030 and $95,335.64 moves to class 99031.\n\nThree more things are in the case. Four seasonal harvest workers are listed in the register's harvest department. The carrier's filing for such workers is not loaded in the reference tables, so the rule for farm operations raises a review item, and the answer sheet has one decision for it. The owner's wife and two children work on the farm and are not employees. The voluntary compensation endorsement covers them, and the audit prices their $42,000 at North Carolina's loss cost for class 99030, $1,134.00, as a premium step. The third quarter wage report arrived twice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2025-Q2": "Form 941, second quarter 2025",
+   "941-2025-Q3": "Form 941, third quarter 2025",
+   "941-2025-Q4": "Form 941, fourth quarter 2025",
+   "941-2026-Q1": "Form 941, first quarter 2026",
+   "ui-2025-Q2": "North Carolina wage report, second quarter 2025",
+   "ui-2025-Q3": "North Carolina wage report, third quarter 2025. Planted: it arrived twice",
+   "ui-2025-Q4": "North Carolina wage report, fourth quarter 2025",
+   "ui-2026-Q1": "North Carolina wage report, first quarter 2026",
+   "reg": "The payroll register, with a harvest department for the seasonal workers",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the endorsement",
+   "sos": "The North Carolina annual report, naming the President",
+   "acres": "The farm acreage by operation",
+   "family": "The owner's family members who work on the farm, and what each was paid"
+  },
+  "provenance_examples": [
+   "Two values show W35's evidence.",
+   "",
+   "The acres the division used, read from the acreage table:",
+   "",
+   "```json\n[\n  {\"operation\": \"Vegetable crops\", \"acres\": 120},\n  {\"operation\": \"Hog production\", \"acres\": 40}\n]\n```",
+   "",
+   "The review item for the seasonal workers:",
+   "",
+   "```json\n{\n  \"item_id\": \"RV-FARM-OPERATIONS-NC-migrant\",\n  \"who_confirms\": \"auditor\"\n}\n```"
+  ]
+ },
+ "farm": {
+  "state": "NC",
+  "doc": "acres",
+  "operations": [
+   {
+    "operation": "Vegetable crops",
+    "acres": "120"
+   },
+   {
+    "operation": "Hog production",
+    "acres": "40"
+   }
+  ],
+  "migrant_seasonal": true
+ }
+}

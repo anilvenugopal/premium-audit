@@ -1,0 +1,83 @@
+{
+  "account": {
+    "name": "Granite State Building Supply, Inc.",
+    "producer": "Raritan Bay Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-NH-4402176",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Granite State Building Supply, Inc.",
+            "fein": "69-1936052",
+            "address": "415 Gold Street",
+            "city": "Manchester, NH 03103"
+          }
+        ],
+        "states_3a": [
+          "NH"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NH",
+            "city": "Manchester"
+          }
+        ],
+        "classes": [
+          {
+            "state": "NH",
+            "class_code": "8018",
+            "basis": "payroll",
+            "estimated_exposure": "230000",
+            "rate": "2.29"
+          },
+          {
+            "state": "NH",
+            "class_code": "7380",
+            "basis": "payroll",
+            "estimated_exposure": "100000",
+            "rate": "4.00"
+          },
+          {
+            "state": "NH",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "40000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NH",
+            "experience_mod": "0.97",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "END-1",
+            "form_number": "WC 00 04 24",
+            "title": "Audit Noncompliance Charge Endorsement",
+            "effective_date": "2025-04-01",
+            "change_type": "noncompliance_charge",
+            "detail": "Audit noncompliance charge of three times the estimated annual premium"
+          }
+        ]
+      }
+    ]
+  }
+}
