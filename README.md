@@ -1,4 +1,4 @@
-# Premium audit cases
+# Premium audit
 
 Case files for an AI-assisted premium audit of US workers' compensation and general liability policies. The suite holds audit cases (W1, W2 and on) and one new business application. Each case has what an auditor receives (the insured's records and the carrier's system extracts), page-level labels, the expected payload and result, the expected request and response of the party matching step, and the expected party intelligence result. A demonstration runs every case through the pipeline from its payload and compares the output with the answer key.
 
