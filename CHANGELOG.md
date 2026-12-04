@@ -1235,3 +1235,17 @@ Cases rebuilt: none. Result changes: none.
 **Not in this phase.** The reviewer's decision on a flag is still played by a rule (high severity confirmed, others noted). The matching view does not yet link an evidence path to the value in the documents.
 
 **Tests.** `tests/demo/test_review.py` (7), and the render and page-script checks now draw the review and matching panels for all 23 cases, with and without the key.
+
+### 2026-12-04, demonstration phase 5: documentation, the method page and the field definitions
+
+Cases rebuilt: none. Result changes: none.
+
+**Method page.** Reviewed against what was built. Changed: the payload version in the contracts table (0.3 to 0.4) and the result version (0.2 to 0.3, in the table and the sequence diagram); the MDM request is now said to be built from the payload alone; a row for the review decisions (`hitl.decisions` 0.1) joins the contracts; the architecture caption says neither later step changes the audit result. A new section, "The audit engine", says what the engine reads, the order of a run, what a rule is, how a person reviews, and what it does not do. It names no tool or file. The other sections describe the audit method and are unchanged.
+
+**Narrative stays in one place.** The method page's narrative stays in `site/site.js`, where its figures and its case-driven tables are built. It is not copied into Markdown. The demonstration server shows the built page at `/method` and the examples viewer at `/examples`, and the documentation page links to both, so nothing is written twice. `prepare.py` builds them into `dist/`.
+
+**Documentation.** New page `docs/demonstration.md` (start, steps, tabs, a session, guarantees), listed first in the documentation. The main page header links to the documentation, the method page and the examples viewer.
+
+**Definitions.** The seven kinds of value that had no definition now have one in the field guide (`site/knowledge.json`, ids ending in a): legibility, entity type of an officer's company, type of coverage on a certificate, basis of a prior audit exposure, record basis of an overtime figure, kind of work location, and waiver of subrogation type. Two of them (legibility and entity type) say plainly that no rule reads the value today. Every kind of value in the 23 payloads now has a definition, and a test fails if one does not.
+
+**Tests.** `tests/demo` has 50: the routes for the method page, the examples viewer and the new page; the definition coverage over all 23 payloads; and a check that draws every section and example view of the method page (110 views) with a stand-in for the page. None of these checks layout.

@@ -138,7 +138,7 @@ function valuePanel(item, el){
 // ---------------------------------------------------------------- sections
 const NAV = [
  ['overview','Overview'],['process','The audit process'],['rules','Rules and jurisdictions'],['premium','How premium is built'],['sources','Data sources'],
- ['reference','Reference data'],['format','Payload and result'],['findings','Findings, checks and data quality'],['architecture','Architecture and interfaces'],['mdm','Master data management (MDM)'],['parties','Party intelligence'],['cases','The example cases'],['examples','Examples'],['networks','Party networks']];
+ ['reference','Reference data'],['format','Payload and result'],['findings','Findings, checks and data quality'],['engine','The audit engine'],['architecture','Architecture and interfaces'],['mdm','Master data management (MDM)'],['parties','Party intelligence'],['cases','The example cases'],['examples','Examples'],['networks','Party networks']];
 
 function sOverview(){
   return `<div class="doc"><h2>Premium audit</h2>
@@ -663,7 +663,7 @@ function svgInterfaces(){
   const msg = (y, a, b, n, t, sub) => { const xa = lanes[a][1], xb = lanes[b][1]; const mid = (xa+xb)/2;
     return `<path d="M${xa} ${y}H${xb + (xb>xa?-4:4)}" class="sv-line" marker-end="url(#ah3)"/><text x="${mid}" y="${y-8}" text-anchor="middle" class="sv-t" style="font-size:12px">${n}. ${t}</text>`+(sub?`<text x="${mid}" y="${y+16}" text-anchor="middle" class="sv-s" style="font-size:10.5px">${sub}</text>`:''); };
   s += `<rect x="20" y="66" width="140" height="40" rx="4" class="sv-tint"/><text x="90" y="91" text-anchor="middle" class="sv-s">Audit completes</text>`;
-  s += msg(140, 0, 4, 1, 'Audit result', 'result 0.2, shown to the auditor at once');
+  s += msg(140, 0, 4, 1, 'Audit result', 'result 0.3, shown to the auditor at once');
   s += msg(200, 3, 0, 2, 'Known matches', 'master ids and the attributes at each match');
   s += msg(260, 0, 1, 3, 'MDM request', 'mdm.request 0.3');
   s += msg(320, 1, 2, 4, 'MDM response', 'mdm.response 0.3');
@@ -674,19 +674,46 @@ function svgInterfaces(){
   return s + '</svg>';
 }
 
+function sEngine(){
+  return `<div class="doc"><h2>The audit engine</h2>
+  <p class="lede">The audit engine turns one payload into one audit result. It reads the payload and the reference data and nothing else. It does not read the insured’s documents: the facts in the payload carry the page and box or the sheet and cell they came from, and the engine passes those citations through to the result.</p>
+  <h3>What goes in and what comes out</h3>
+  ${table([{t:'Part'},{t:'Content'}], ['<tr><td>Payload</td><td>The facts of one audit, each with its status, the text as printed, its source and the period it is valid for</td></tr>',
+   '<tr><td>Reference data</td><td>Rates, limits, class tables and rule values by state and date. The carrier owns them and a change is a change to a table row</td></tr>',
+   '<tr><td>Rule set profile</td><td>A few choices a carrier makes where a rule allows two readings. The result header records the choices</td></tr>',
+   '<tr><td>Result</td><td>The outcome, the findings, every premium step, the ten checks, the review items, the records to request, and a trace of each rule that ran</td></tr>'])}
+  <h3>The order of a run</h3><ol class="flow">
+   <li><b>Read the payload</b>The payload is read once and never changed</li>
+   <li><b>Apply an auditor’s decisions</b>A period an auditor assigned to an undated record goes on every fact of that record, and a conflict an auditor settled is no longer a conflict. This happens in memory</li>
+   <li><b>Build the exposure</b>Each worker’s pay components are included, excluded or limited by the state’s rules. Contractors, leased labor and work in other states are added. Pay that belongs to an entity not on the policy is held apart</li>
+   <li><b>Run the rules by stage</b>Date check, ten checks, classification, exposure adjustment, findings, premium steps, outcome and collectability. Within a stage each rule follows its dependencies</li>
+   <li><b>Assemble the result</b>The findings become the step from the premium at the estimates to the final premium. Every cited fact is attached with its source</li></ol>
+  <h3>What a rule is</h3>
+  <p>A rule is a record, a function and some table rows. The record says what the rule does, where it comes from, the dates it applies, and the facts and tables it reads. The function holds the calculation. The tables hold every number. A rule can have several versions, and the engine picks the one whose dates contain the policy effective date. A rule may read only the tables its record lists, and only the rows for its state and date.</p>
+  <p>Where a rule cannot reach a conclusion, it writes a review item. It does not choose a value.</p>
+  <h3>Review by a person</h3>
+  <p>An auditor can take three decisions: assign a period to a record that has no date, say which of two conflicting statements holds, or confirm an item as it stands. Each decision is recorded in the result with who decided, when and why. A decision gives the engine a fact it lacked. It never changes a rule or a table.</p>
+  <h3>The result for each example</h3>
+  <p>Each example case has an engine result view that sets the engine’s premium, outcome and findings beside the expected result. Where the two differ, the view lists the difference with the reason.</p>
+  <h3>What the engine does not do</h3>
+  <ul><li>It does not run the dual wage check.</li><li>It cannot test the class of an insured subcontractor’s own work, or the activity an employer describes for a class, because the payload does not carry those facts.</li><li>It cannot raise a request for records that depends on how a document is laid out, such as overtime printed inside regular hours.</li></ul>
+  </div>`;
+}
+
 function sArchitecture(){
   return `<div class="doc"><h2>Architecture and interfaces</h2>
   <p class="lede">The audit runs in three steps, each with its own contract. The audit itself reads the records and sets the premium. MDM then establishes who is who among the parties the records name. Party intelligence then decides whether anything MDM found matters for the audit. The second and third steps never change the premium.</p>
   <h3>The architecture</h3><div class="fig">${svgArchitecture()}</div>
-  <p class="cap">Blue boxes do the work, dark boxes are what the auditor and underwriter see. The audit result is complete before MDM is called. The decisions store feeds the next request, so a party matched once is not matched again from scratch.</p>
+  <p class="cap">Blue boxes do the work, dark boxes are what the auditor and underwriter see. The audit result is complete before MDM is called, and neither later step changes it. The decisions store feeds the next request, so a party matched once is not matched again from scratch.</p>
   <h3>The interfaces in sequence</h3><div class="fig">${svgInterfaces()}</div>
   <h3>The contracts</h3>
   ${table([{t:'Interface'},{t:'From'},{t:'To'},{t:'Schema'},{t:'Holds'}], [
-   '<tr><td>Payload</td><td>Document pipeline and carrier systems</td><td>Audit engine</td><td>payload 0.3</td><td>Every fact the audit needs, each with its source</td></tr>',
-   '<tr><td>Audit result</td><td>Audit engine</td><td>Workbench, party intelligence</td><td>result 0.2</td><td>Outcome, findings with citations, premium steps and reconciliation</td></tr>',
-   '<tr><td>MDM request</td><td>Audit engine</td><td>MDM</td><td>mdm.request 0.3</td><td>Parties, officers, declared links, known matches. Identity only</td></tr>',
+   '<tr><td>Payload</td><td>Document pipeline and carrier systems</td><td>Audit engine</td><td>payload 0.4</td><td>Every fact the audit needs, each with its source</td></tr>',
+   '<tr><td>Audit result</td><td>Audit engine</td><td>Workbench, party intelligence</td><td>result 0.3</td><td>Outcome, findings with citations, premium steps and reconciliation</td></tr>',
+   '<tr><td>MDM request</td><td>Built from the payload alone</td><td>MDM</td><td>mdm.request 0.3</td><td>Parties, officers, declared links, known matches. Identity only</td></tr>',
    '<tr><td>MDM response</td><td>MDM</td><td>Party intelligence</td><td>mdm.response 0.3</td><td>Resolutions, reuse and changes, parties found, relationships with evidence, distinctions</td></tr>',
    '<tr><td>Party intelligence result</td><td>Party intelligence</td><td>Workbench, underwriting</td><td>party_intelligence.result 0.1</td><td>Patterns, severity, recommended action, successor chain, effect on the audit</td></tr>',
+   '<tr><td>Review decisions</td><td>Auditor, through the workbench</td><td>Audit engine</td><td>hitl.decisions 0.1</td><td>A period for an undated record, which of two statements holds, or a confirmation, each with who decided, when and why</td></tr>',
    '<tr><td>Decisions</td><td>Auditor, through the workbench</td><td>Decisions store</td><td>Held by the carrier</td><td>Confirmed or rejected matches, flags confirmed, noted or dismissed</td></tr>'])}
   <h3>Who owns what</h3>
   ${table([{t:'Step'},{t:'Owner'},{t:'Why'}], ['<tr><td>1. The audit</td><td>The audit platform</td><td>It applies the carrier\u2019s rules to the insured\u2019s records</td></tr>','<tr><td>2. MDM</td><td>The MDM service</td><td>Identity and relationships are reference data, shared across every line and every audit</td></tr>','<tr><td>3. Party intelligence</td><td>The audit platform</td><td>Whether a relationship matters is an audit and underwriting judgement, made by rules the carrier controls</td></tr>'])}
@@ -752,7 +779,7 @@ function sNetworks(){
 }
 
 // ---------------------------------------------------------------- routing and events
-const SECTIONS = {overview:sOverview, process:sProcess, rules:sRules, premium:sPremium, sources:sSources, reference:sReference, format:sFormat, findings:sFindings, architecture:sArchitecture, mdm:sMdm, parties:sParties, cases:sCases, examples:renderExamples, networks:sNetworks};
+const SECTIONS = {overview:sOverview, process:sProcess, rules:sRules, premium:sPremium, sources:sSources, reference:sReference, format:sFormat, findings:sFindings, engine:sEngine, architecture:sArchitecture, mdm:sMdm, parties:sParties, cases:sCases, examples:renderExamples, networks:sNetworks};
 let section = 'overview';
 function render(){
   document.querySelectorAll('.nav a').forEach(a=>{ if (a.dataset.s===section) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });

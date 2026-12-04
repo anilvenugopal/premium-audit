@@ -106,7 +106,7 @@ def rule_record(rule_id: str):
 
 
 # ------------------------------------------------------------------ the documents of the method and of the engine, as Markdown
-PAGES = {'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md'), 'end-to-end-run': ('End-to-end run on the 24 inputs', 'docs/end-to-end-run.md'),
+PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md'), 'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md'), 'end-to-end-run': ('End-to-end run on the 24 inputs', 'docs/end-to-end-run.md'),
          'rule-records': ('Rule records', 'reference/rules/README.md'), 'rule-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md'),
          'reference-pack': ('The reference pack', 'reference/README.md'), 'reference-tables': ('The reference tables', 'reference/data/README.md'),
          'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md'), 'specification': ('Enhancement specification, release 2', 'docs/premium-audit-enhancement-spec.md')}
@@ -128,6 +128,21 @@ def page(slug: str):
     else: raise HTTPException(404, 'no such page')
     if not os.path.isfile(path): raise HTTPException(404, 'no such page')
     return {'slug': slug, 'title': title, 'markdown': open(path).read()}
+
+
+# ------------------------------------------------------------------ the method page and the examples viewer, built by site/build.py into dist/
+def built(name):
+    path = os.path.join(LIB.ROOT, 'dist', name)
+    if not os.path.isfile(path): raise HTTPException(404, 'This page is not built yet. Run python tools/demo/prepare.py')
+    return FileResponse(path, media_type='text/html')
+
+
+@app.get('/method')
+def method_page(): return built('premium-audit.html')
+
+
+@app.get('/examples')
+def examples_page(): return built('premium-audit-examples.html')
 
 
 # ------------------------------------------------------------------ runs

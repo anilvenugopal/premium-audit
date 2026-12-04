@@ -13,7 +13,7 @@ def test_every_payload_and_result_renders(tmp_path):
     f = tmp_path / 'defs.json'; f.write_text(json.dumps(D.get())); g = tmp_path / 'rules.json'; g.write_text(json.dumps({r['id']: RU.record(r['id']) for r in RU.index()}))
     r = subprocess.run(['node', os.path.join(HERE, 'render_check.mjs'), ROOT, str(f), str(g)], capture_output=True, text=True)
     out = json.loads(r.stdout.strip().splitlines()[-1])
-    assert out['errors'] == [] and out['cases'] == 23 and out['tree_nodes'] > 10000 and out['rule_panels'] > 800 and out['rule_buttons'] > 1000, r.stdout[-800:]
+    assert out['errors'] == [] and not out.get('undefined_kinds') and out['cases'] == 23 and out['tree_nodes'] > 10000 and out['rule_panels'] > 800 and out['rule_buttons'] > 1000, r.stdout[-800:]
 
 
 def test_the_page_script_drives_the_steps_and_draws_each_tab(server):
@@ -29,3 +29,11 @@ def test_the_markdown_reader_renders_the_documents():
 def test_the_viewer_functions():
     r = subprocess.run(['node', os.path.join(HERE, 'viewer_check.mjs')], capture_output=True, text=True)
     assert r.returncode == 0, (r.stdout + r.stderr)[-1200:]
+
+
+def test_every_section_and_example_of_the_method_page_draws():
+    import sys
+    page = os.path.join(ROOT, 'dist', 'premium-audit.html')
+    subprocess.run([sys.executable, os.path.join(ROOT, 'site', 'build.py')], check=True, capture_output=True)
+    r = subprocess.run(['node', os.path.join(HERE, 'site_check.mjs'), page], capture_output=True, text=True, timeout=240)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-1500:]

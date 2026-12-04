@@ -7,7 +7,7 @@ let pages = [], rules = [], tables = [];
 function nav(cur) {
   const link = (h, t, c) => `<a href="#${h}" class="${c === h ? 'on' : ''}">${esc(t)}</a>`;
   const byKind = {}; rules.forEach(r => (byKind[r.kind] ||= []).push(r));
-  $('#nav').innerHTML = `<h3>Pages</h3>${pages.map(p => link(p.slug, p.title, cur)).join('')}<h3>Rules (${rules.length})</h3>${Object.entries(byKind).map(([k, rs]) => `<details ${cur.startsWith('rule-') && rs.some(r => 'rule-' + r.id === cur) ? 'open' : ''}><summary>${esc(R.human(k))} (${rs.length})</summary>${rs.map(r => link('rule-' + r.id, r.id, cur)).join('')}</details>`).join('')}<h3>Reference tables (${tables.length})</h3><details ${cur.startsWith('table-') ? 'open' : ''}><summary>All tables</summary>${tables.map(t => link('table-' + t, t, cur)).join('')}</details>`;
+  $('#nav').innerHTML = `<h3>Pages</h3>${pages.map(p => link(p.slug, p.title, cur)).join('')}<h3>The method</h3><a href="/method" target="_blank" rel="noopener">Method page</a><a href="/examples" target="_blank" rel="noopener">Examples viewer</a><h3>Rules (${rules.length})</h3>${Object.entries(byKind).map(([k, rs]) => `<details ${cur.startsWith('rule-') && rs.some(r => 'rule-' + r.id === cur) ? 'open' : ''}><summary>${esc(R.human(k))} (${rs.length})</summary>${rs.map(r => link('rule-' + r.id, r.id, cur)).join('')}</details>`).join('')}<h3>Reference tables (${tables.length})</h3><details ${cur.startsWith('table-') ? 'open' : ''}><summary>All tables</summary>${tables.map(t => link('table-' + t, t, cur)).join('')}</details>`;
 }
 async function show() {
   const h = decodeURIComponent((location.hash || '#engine-architecture').slice(1)); nav(h); const el = $('#page');

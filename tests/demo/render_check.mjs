@@ -12,7 +12,7 @@ for (const f of files) {
     const docs = Object.fromEntries(labels.map(l => [l.document_id, { file: l.attachment || l.file, type: l.pages[0].doc_type, rendering: l.attachment ? 'attachment' : (l.rendering || 'native') }]));
     const ni = p.policy.named_insureds[0];
     R.setContext({ id: f.id, insured: ni.name.value, city: '', payload: p, docs, key: f.id, docUrl: (id, s) => '/x/' + id + (s && s.page ? '#page=' + s.page : '') }, defs);
-    const html = R.renderPayload();
+    const html = R.renderPayload(); const cov = R.definitionCoverage(p); for (const n of cov.none) (out.undefined_kinds ||= []).includes(n) || out.undefined_kinds.push(n);
     out.payload_html += html.length;
     R.setContext({ id: f.id, insured: ni.name.value, docs, docUrl: () => null }, defs);
     const tree = R.renderTree(p); const walk = (depth) => { let n = 0; for (let i = 0; ; i++) { try { const h = R.treeChildren(i); n++; out.tree_nodes++; } catch (e) { if (i > 100000) break; if (/undefined/.test(e.message)) break; throw e; } } return n; };
