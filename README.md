@@ -4,6 +4,16 @@ Audit case files for evaluating document classification, extraction, linking and
 
 The design is described in the Premium audit primer, the data requirements workbook, and the payload and result schemas.
 
+## Run the demonstration
+
+The demonstration runs each of the 24 inputs through the audit engine, the matching service and party intelligence from the payload, and compares the output with the answer key when you reveal it. It needs podman or docker, or Python 3.13 with poppler.
+
+```
+tools/demo/start.sh
+```
+
+The first run builds a container image, which takes a few minutes. Open http://127.0.0.1:8080 when it says it is ready. Stopping it deletes every run. `NO_CONTAINER=1 tools/demo/start.sh` runs it with the local Python instead, and `REBUILD=1` rebuilds the image after a change. The guide to the steps and the tabs is `docs/demonstration.md`, and the same pages are in the demonstration under View documentation.
+
 ## Layout
 
 ```
@@ -21,8 +31,9 @@ cases/
     expected/                   payload.json, result.json, mdm_request.json, mdm_response.json, party_intelligence.json
 applications/                   new business applications for the party matching tests, W24 among them
 reference/                      the reference pack (metadata, tables, loader) and parties.json, the party master
-schemas/                        payload 0.3, result 0.2, MDM request and response 0.3, party intelligence result 0.1
+schemas/                        payload 0.4, result 0.3, MDM request and response 0.3, party intelligence result 0.1, review decisions 0.1, rule record 0.1
 site/                           sources of the method page and the examples viewer, and their build script
+docs/                           the engine architecture, the end-to-end run, the demonstration guide and the specification
 dist/                           the built pages (made by site/build.py, not kept in version control)
 skills/                         instructions for AI agents: case-document-construction and case-data-quality
 tools/                          the case builder (tools/builder), renderers, checks, and the party matching tools

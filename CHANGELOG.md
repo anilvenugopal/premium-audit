@@ -1249,3 +1249,13 @@ Cases rebuilt: none. Result changes: none.
 **Definitions.** The seven kinds of value that had no definition now have one in the field guide (`site/knowledge.json`, ids ending in a): legibility, entity type of an officer's company, type of coverage on a certificate, basis of a prior audit exposure, record basis of an overtime figure, kind of work location, and waiver of subrogation type. Two of them (legibility and entity type) say plainly that no rule reads the value today. Every kind of value in the 23 payloads now has a definition, and a test fails if one does not.
 
 **Tests.** `tests/demo` has 50: the routes for the method page, the examples viewer and the new page; the definition coverage over all 23 payloads; and a check that draws every section and example view of the method page (110 views) with a stand-in for the page. None of these checks layout.
+
+### 2026-12-04, demonstration phase 6: a container image and one command to start
+
+Cases rebuilt: none. Result changes: none.
+
+- `tools/demo/start.sh` starts the demonstration with one command. It uses podman or docker, builds the image the first time and runs it on 127.0.0.1:8080. With neither, or with `NO_CONTAINER=1`, it installs `requirements-demo.txt`, runs `prepare.py` and uses the local Python. `PORT` and `REBUILD=1` are options.
+- `Containerfile` (Python 3.13 slim with poppler) holds the library, the engine and the built method page, runs as a user without privileges, and writes runs and page images under `/data`, which is scratch space. Stopping the container deletes every run. `requirements-demo.txt` lists what the server and the engine need. The image is 495 MB.
+- Checked by building the image and running a full path in it: audit, all decisions from the answer sheet, matching, reveal, and both comparisons with no open difference, plus a document page, the method page and the documentation.
+- `README.md` has a section for running the demonstration, and its schema versions are current. `docs/demonstration.md` has the same instructions.
+- The main page header is now two rows. The second holds View documentation, View method page, Load a payload file and Reset all runs. The examples viewer is no longer linked or served by the demonstration, because each case already shows its payload, result and matching in the explorer. `site/build.py` still builds it as a standalone file.

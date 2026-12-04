@@ -176,10 +176,10 @@ def test_the_comparison_counts_the_rules_that_ran_and_explains_each_difference(s
     assert rows['/rules/MULTIPLE-BASIC-CLASSES']['kind'] == 'input_gap' and rows['/rules/STANDARD-EXCEPTION-FIELD-DUTIES']['kind'] == 'design_choice'
 
 
-def test_the_method_page_and_the_examples_viewer_are_served_from_the_build(server):
+def test_the_method_page_is_served_from_the_build(server):
     import subprocess, sys, os
     if not os.path.exists(os.path.join(ROOT, 'dist', 'premium-audit.html')): subprocess.run([sys.executable, os.path.join(ROOT, 'site', 'build.py')], check=True)
-    for path, text in (('/method', b'The audit engine'), ('/examples', b'<html')):
-        r = call(server, 'GET', path, raw=True); assert r[0] == 200 and text in r[1][:20000000], path
+    r = call(server, 'GET', '/method', raw=True); assert r[0] == 200 and b'The audit engine' in r[1]
+    assert call(server, 'GET', '/examples')[0] == 404
     pages = [p['slug'] for p in ok(call(server, 'GET', '/api/pages'))]; assert 'demonstration' in pages
     page = ok(call(server, 'GET', '/api/pages/demonstration')); assert 'The demonstration' in page['markdown']

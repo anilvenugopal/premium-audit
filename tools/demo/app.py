@@ -130,7 +130,7 @@ def page(slug: str):
     return {'slug': slug, 'title': title, 'markdown': open(path).read()}
 
 
-# ------------------------------------------------------------------ the method page and the examples viewer, built by site/build.py into dist/
+# ------------------------------------------------------------------ the method page, built by site/build.py into dist/
 def built(name):
     path = os.path.join(LIB.ROOT, 'dist', name)
     if not os.path.isfile(path): raise HTTPException(404, 'This page is not built yet. Run python tools/demo/prepare.py')
@@ -139,10 +139,6 @@ def built(name):
 
 @app.get('/method')
 def method_page(): return built('premium-audit.html')
-
-
-@app.get('/examples')
-def examples_page(): return built('premium-audit-examples.html')
 
 
 # ------------------------------------------------------------------ runs

@@ -4,12 +4,22 @@ The demonstration runs each of the 24 inputs through the pipeline from its paylo
 
 ## Starting it
 
+One command starts it in a container, and builds the image the first time:
+
+```
+tools/demo/start.sh
+```
+
+The script uses podman or docker. With neither it installs `requirements-demo.txt`, runs `prepare.py` and starts the server with the local Python. The image holds the library, the engine and the built method page. Runs are written under `/data` inside the container, so stopping the container deletes them. Set `PORT` to use another port on this computer, `REBUILD=1` to rebuild the image after a change, or `NO_CONTAINER=1` to use the local Python.
+
+To start it without the script:
+
 ```
 python tools/demo/prepare.py      once after a clone, and after a change to a rule, the builder or a payload
 python tools/demo/serve.py        then open http://127.0.0.1:8080
 ```
 
-`prepare.py` writes the key's result after each answer sheet's decisions for the seven cases that have a sheet, checks that the stored results exist, and builds the method page and the examples viewer into `dist/`. The server must be stopped and started again after the code changes.
+`prepare.py` writes the key's result after each answer sheet's decisions for the seven cases that have a sheet, checks that the stored results exist, and builds the method page into `dist/`. The server must be stopped and started again after the code changes.
 
 ## The 24 inputs
 
@@ -56,4 +66,4 @@ Cases W1 to W23 are audits. W24 is a new business application: it has no audit, 
 
 ## Other pages
 
-The documentation page at `/docs.html` shows the engine architecture, the end-to-end run, the rule records, the reference tables and the specification, drawn from the files themselves. The method page at `/method` explains the audit method and shows every case. The examples viewer at `/examples` shows the payload and result of every case.
+The documentation page at `/docs.html` shows the engine architecture, the end-to-end run, the rule records, the reference tables and the specification, drawn from the files themselves. The method page at `/method` explains the audit method.
