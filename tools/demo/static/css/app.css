@@ -1,0 +1,48 @@
+/* additions to the viewer's styles: the case header, the steps, tabs, information popovers, the payload tree, banners and the comparison */
+.title-row .spacer{flex:1}
+.tool{border:1px solid var(--rule);background:var(--sheet);border-radius:4px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--ink)}
+.case-btn.ran{box-shadow:inset 3px 0 0 var(--down)}
+.case-btn.app span::after{content:" application"}
+.mono{font-family:var(--mono);font-size:12.5px}
+.tv{font-family:var(--mono);font-size:13px}
+.chead h2{margin:0 0 2px;font-size:20px;letter-spacing:-.01em}
+.chead p{margin:2px 0 10px;color:var(--ink-2);font-size:13.5px;max-width:980px}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 4px}
+.stp{border:1px solid var(--rule);background:var(--sheet);border-radius:6px;padding:8px 10px;min-width:150px;display:flex;flex-direction:column;gap:4px}
+.stp .n{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.stp .t{font-weight:600;font-size:13.5px}
+.stp .s{font-size:12px;color:var(--ink-2)}
+.stp.done{border-color:var(--down);background:var(--down-wash)}
+.stp button,.act{border:1px solid var(--ink);background:var(--ink);color:var(--sheet);border-radius:4px;padding:4px 9px;cursor:pointer;font-size:12.5px;font-weight:600}
+.stp button.ghost,.act.ghost{background:var(--sheet);color:var(--ink)}
+.stp button:disabled,.act:disabled{opacity:.35;cursor:default}
+.stp .row{display:flex;gap:6px;flex-wrap:wrap}
+.msg{color:var(--up);white-space:pre-wrap;font-size:13px;margin:6px 0}
+.tabs{display:flex;gap:2px;margin:14px 0 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.tab{border:0;background:none;padding:9px 14px 10px;cursor:pointer;font-weight:600;color:var(--ink-3);border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab.key{color:var(--hold)}
+.sub-tabs{display:flex;gap:6px;margin:14px 0 10px}
+.sub-tabs button{border:1px solid var(--rule);background:var(--sheet);border-radius:14px;padding:3px 12px;cursor:pointer;font-size:12.5px}
+.sub-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--rule);border-left:4px solid var(--ai);background:var(--sheet);border-radius:4px;padding:9px 14px;margin:14px 0 0;font-size:13.5px}
+.banner.key{border-left-color:var(--hold);background:var(--hold-wash)}
+.empty{border:1px dashed var(--rule);border-radius:6px;padding:26px;text-align:center;color:var(--ink-2);margin-top:16px}
+.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;border-radius:50%;border:1px solid var(--ink-3);background:none;color:var(--ink-3);font:italic 700 10px var(--sans);cursor:pointer;padding:0;vertical-align:middle}
+.info:hover{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.pop{position:absolute;z-index:30;width:340px;max-width:92vw;background:var(--sheet);border:1px solid var(--ink-3);border-radius:6px;box-shadow:0 8px 28px rgba(10,20,30,.18);padding:10px 14px;font-size:13px}
+.pop p{margin:6px 0}.pop .ih{font-weight:700;font-size:14px}
+.about p{margin:5px 0;font-size:13px}.about .ih{font-weight:700}
+.tree{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:10px 14px}
+.tnode>summary{cursor:pointer;padding:3px 0;font-size:13.5px}
+.tkids{margin-left:18px;border-left:1px solid var(--rule-2);padding-left:12px}
+.trow{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr);gap:10px;align-items:center;padding:2px 0}
+.trow .box{max-width:560px}
+.tk{font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.trace{margin:0;padding-left:22px}.trace li{padding:6px 0;border-bottom:1px solid var(--rule-2);font-size:13px}.trace .rid{font-weight:600}
+table.parts td{font-size:12px}
+table.cmp td{vertical-align:top;font-size:13px}
+table.cmp tr.open td{background:var(--up-wash)}table.cmp tr.acc td{background:var(--hold-wash)}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--rule-2)}
+.chip.open{background:var(--up);color:#fff}.chip.acc{background:var(--hold);color:#fff}
+.summary{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}.summary div b{display:block;font-size:22px}

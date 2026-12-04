@@ -1,50 +1,163 @@
-// The first screen of the demonstration: it drives every step of the server and shows each output as it is. The case explorer replaces it.
-const $ = s => document.querySelector(s);
-let cases = [], cur = null, tab = 'payload', info = null, uploads = [];
+// The case explorer. It loads a case from the server, runs the pipeline steps on request, and draws every tab from the JSON the server returns.
+import * as R from './js/render.js';
+const $ = s => document.querySelector(s), esc = R.esc;
+const S = { cases: [], defs: null, id: null, info: null, run: null, tab: 'payload', sub: {}, payload: null, docs: [], out: {}, key: null, msg: '' };
+
 async function api(method, path, body) {
   const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch (e) { j = t; }
-  if (!r.ok) throw new Error((j && j.error) || (j && j.detail) || t);
+  if (!r.ok) { const e = new Error((j && (j.error || j.detail)) || t); e.status = r.status; throw e; }
   return j;
 }
-const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const isUpload = id => id && id.startsWith('upload');
+
+// ---------------------------------------------------------------- loading
 async function loadList() {
-  cases = await api('GET', '/api/cases'); const runs = await api('GET', '/api/runs');
-  uploads = Object.values(runs).filter(r => r.source === 'upload');
-  $('#list').innerHTML = [...cases.map(c => `<button data-id="${c.id}" class="${c.run ? 'ran' : ''} ${cur === c.id ? 'on' : ''}">${c.label}${c.kind === 'application' ? ' application' : ''} ${esc(c.insured)}<small>${esc(c.location)} ${c.line || ''}</small></button>`),
-    ...uploads.map(u => `<button data-id="${u.id}" class="ran ${cur === u.id ? 'on' : ''}">${u.id} ${esc(u.insured || '')}<small>uploaded payload</small></button>`)].join('');
-  document.querySelectorAll('nav button').forEach(b => b.onclick = () => select(b.dataset.id));
+  S.cases = await api('GET', '/api/cases'); const runs = await api('GET', '/api/runs');
+  S.uploads = Object.values(runs).filter(r => r.source === 'upload');
+  $('#cases').innerHTML = [...S.cases.map(c => `<button class="case-btn${c.run ? ' ran' : ''}${c.kind === 'application' ? ' app' : ''}" data-id="${c.id}" aria-pressed="${c.id === S.id}"><b>${esc(c.label)}</b><span>${esc(c.insured)}</span></button>`),
+    ...S.uploads.map(u => `<button class="case-btn ran" data-id="${u.id}" aria-pressed="${u.id === S.id}"><b>${esc(u.id)}</b><span>${esc(u.insured || 'uploaded')}</span></button>`)].join('');
 }
-async function select(id) { cur = id; tab = 'payload'; await loadList(); await show(); }
-async function show(msg) {
-  if (!cur) return; const up = cur.startsWith('upload');
-  const c = up ? await api('GET', '/api/runs/' + cur) : await api('GET', '/api/cases/' + cur); const run = up ? c : c.run; const st = run ? run.steps : {};
-  const app = c.kind === 'application', sheet = !up && c.has_sheet, revealed = run && run.revealed, art = run ? run.artifacts : [];
-  const b = (id, label, en) => `<button id="${id}" ${en ? '' : 'disabled'}>${label}</button>`;
-  $('#pane').innerHTML = `<h2>${up ? esc(cur) : esc(c.label)} ${esc(c.insured || '')}</h2><p>${esc(c.tests || '')}</p>
-  <div class="steps">${app ? '' : b('audit', 'Run the audit engine', true)}${sheet ? b('hitl', 'Apply the answer sheet', !!st.audit) : (!app && st.audit ? b('hitl', 'Decide review items', false) : '')}
-  ${b('mdm', 'Run MDM and party intelligence', app || !!st.audit)}${up ? '' : b('reveal', revealed ? 'Hide the answer key' : 'Reveal the answer key', !!run)}${b('reset', 'Reset this case', !!run)}</div>
-  <p class="msg" id="msg">${esc(msg || '')}</p>
-  <div class="tabs">${['payload', 'result', 'hitl_result', 'mdm_response', 'party_intelligence', 'key', 'compare audit', 'compare hitl', 'compare mdm'].filter(t => !t.startsWith('key') && !t.startsWith('compare') || revealed).map(t => `<button data-t="${t}" class="${tab === t ? 'on' : ''}">${t.replace('_', ' ')}</button>`).join('')}</div><div id="out"></div>`;
-  const act = (id, fn) => { const el = $('#' + id); if (el) el.onclick = async () => { el.disabled = true; try { await fn(); await loadList(); await show(); } catch (e) { await show(e.message); } }; };
-  act('audit', () => api('POST', `/api/runs/${cur}/audit`)); act('hitl', () => api('POST', `/api/runs/${cur}/hitl`)); act('mdm', async () => { if (!run) await api('POST', `/api/runs/${cur}/start`); await api('POST', `/api/runs/${cur}/mdm`); });
-  act('reveal', () => api('POST', `/api/runs/${cur}/${revealed ? 'hide' : 'reveal'}`)); act('reset', async () => { await api('DELETE', `/api/runs/${cur}`); if (up) cur = null; });
-  document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => { tab = t.dataset.t; show(); });
-  await out(run, art);
+async function loadCase(id) {
+  S.id = id; S.out = {}; S.key = null; S.msg = '';
+  if (isUpload(id)) { S.run = await api('GET', '/api/runs/' + id); S.info = { id, label: id, kind: S.run.kind, insured: S.run.insured || 'Uploaded payload', tests: 'A payload loaded from a file. It has no documents, no answer key and no answer sheet.', steps: S.run.kind === 'audit' ? ['audit', 'mdm'] : ['mdm'], sheet_size: 0, has_sheet: false }; S.docs = []; S.payload = await api('GET', `/api/runs/${id}/payload`); }
+  else { S.info = await api('GET', '/api/cases/' + id); S.run = S.info.run; S.payload = await api('GET', `/api/cases/${id}/payload`); S.docs = S.info.kind === 'audit' ? await api('GET', `/api/cases/${id}/documents`) : []; }
+  if (S.run && S.run.revealed) await loadKey();
 }
-async function out(run, art) {
-  const el = $('#out'); if (!el) return;
+async function loadKey() { try { S.key = await api('GET', `/api/runs/${S.id}/key`); } catch (e) { S.key = null; } }
+async function refreshRun() { S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run; S.out = {}; S.key = null; if (S.run && S.run.revealed) await loadKey(); }
+async function output(name) { if (!(name in S.out)) { try { S.out[name] = await api('GET', `/api/runs/${S.id}/output/${name}`); } catch (e) { S.out[name] = null; } } return S.out[name]; }
+
+// ---------------------------------------------------------------- the context the renderers read
+function context(extra) {
+  const docs = Object.fromEntries(S.docs.map(d => [d.document_id, { file: d.file, type: d.type, rendering: d.rendering }]));
+  const upl = isUpload(S.id), pdf = id => /\.pdf$/i.test((docs[id] || {}).file || '');
+  const loc = S.info && S.info.location || '';
+  return { id: S.id, key: S.id, insured: S.info.insured, city: loc, payload: S.payload, docs, docUrl: (id, s) => !upl && docs[id] ? `/api/cases/${S.id}/documents/${id}/file${s && s.page && pdf(id) ? '#page=' + s.page : ''}` : null, ...extra };
+}
+function useContext(extra) { R.setContext(context(extra), S.defs); }
+
+// ---------------------------------------------------------------- the page
+const steps = () => {
+  const i = S.info, r = S.run || { steps: {} }, st = r.steps || {}, app = i.kind === 'application', n = i.sheet_size || 0, applied = (st.hitl || {}).applied || 0;
+  const at = x => x ? new Date(x.at).toLocaleTimeString() : '';
+  const out = [];
+  out.push(`<div class="stp done"><span class="n">1</span><span class="t">Payload</span><span class="s">${app ? 'Application record' : 'Input to the engine'}</span></div>`);
+  if (!app) out.push(`<div class="stp${st.audit ? ' done' : ''}"><span class="n">2</span><span class="t">Audit engine</span><span class="s">${st.audit ? 'Run ' + at(st.audit) : 'Reads the payload and the reference tables'}</span><div class="row"><button data-act="audit">${st.audit ? 'Run again' : 'Run the engine'}</button></div></div>`);
+  if (!app && n) out.push(`<div class="stp${st.hitl ? ' done' : ''}"><span class="n">3</span><span class="t">Review decisions</span><span class="s">${st.hitl ? applied + ' of ' + n + ' applied' : n + ' decision' + (n > 1 ? 's' : '') + ' on the answer sheet'}</span><div class="row"><button data-act="hitl-next" ${st.audit && applied < n ? '' : 'disabled'}>Apply next</button>${n > 1 ? `<button class="ghost" data-act="hitl-all" ${st.audit && applied < n ? '' : 'disabled'}>Apply all</button>` : ''}</div></div>`);
+  out.push(`<div class="stp${st.mdm ? ' done' : ''}"><span class="n">${app ? 2 : n ? 4 : 3}</span><span class="t">Matching and party intelligence</span><span class="s">${st.mdm ? 'Run ' + at(st.mdm) + ', ' + st.mdm.flags + ' flag' + (st.mdm.flags === 1 ? '' : 's') : 'MDM request, response, patterns'}</span><div class="row"><button data-act="mdm" ${app || st.audit ? '' : 'disabled'}>${st.mdm ? 'Run again' : 'Run'}</button></div></div>`);
+  if (!isUpload(S.id)) out.push(`<div class="stp${r.revealed ? ' done' : ''}"><span class="n">&nbsp;</span><span class="t">Answer key</span><span class="s">${r.revealed ? 'Revealed. The engine never read it' : 'Hidden. The engine never reads it'}</span><div class="row"><button class="ghost" data-act="${r.revealed ? 'hide' : 'reveal'}" ${S.run ? '' : 'disabled'}>${r.revealed ? 'Hide' : 'Reveal'}</button></div></div>`);
+  out.push(`<div class="stp"><span class="n">&nbsp;</span><span class="t">Reset</span><span class="s">Deletes this run. The case stays</span><div class="row"><button class="ghost" data-act="reset" ${S.run ? '' : 'disabled'}>Reset this case</button></div></div>`);
+  return out.join('');
+};
+function tabs() {
+  const i = S.info, r = S.run || { steps: {}, artifacts: [] }, a = r.artifacts || [], t = [];
+  if (S.docs.length) t.push(['docs', 'Documents']);
+  t.push(['payload', i.kind === 'application' ? 'Application' : 'Input payload']);
+  if (i.kind === 'audit') t.push(['engine', 'Engine output']);
+  if (a.includes('hitl_result')) t.push(['hitl', 'After decisions']);
+  if (i.kind === 'application' || a.includes('mdm_response') || (r.steps || {}).mdm) t.push(['matching', 'Matching']);
+  if (r.revealed) { t.push(['key', 'Answer key', 'key']); t.push(['compare', 'Compare', 'key']); }
+  return t;
+}
+async function draw() {
+  if (!S.info) return;
+  const t = tabs(); if (!t.some(x => x[0] === S.tab)) S.tab = 'payload';
+  $('#main').innerHTML = `<div class="chead"><h2>${esc(S.info.label)} ${esc(S.info.insured)}${S.info.location ? ', ' + esc(S.info.location) : ''}</h2><p>${esc(S.info.tests || '')}</p></div>
+    <div class="ladder">${steps()}</div><div class="msg" id="msg">${esc(S.msg)}</div>
+    <div class="tabs" role="tablist">${t.map(([k, l, c]) => `<button class="tab ${c || ''}" role="tab" data-tab="${k}" aria-selected="${k === S.tab}">${esc(l)}</button>`).join('')}</div><div id="view"></div>`;
+  await drawTab();
+}
+const subTabs = (name, options, dflt) => { const cur = S.sub[name] || dflt; return `<div class="sub-tabs">${options.map(([k, l]) => `<button data-sub="${name}:${k}" aria-pressed="${k === cur}">${esc(l)}</button>`).join('')}</div>`; };
+const banner = (text, cls) => `<div class="banner ${cls || ''}">${text}</div>`;
+async function drawTab() {
+  const v = $('#view'); if (!v) return; const tab = S.tab; let h = '';
   try {
-    if (tab === 'payload') { const j = await api('GET', cur.startsWith('upload') ? `/api/runs/${cur}/payload` : `/api/cases/${cur}/payload`); return el.innerHTML = `<pre>${esc(JSON.stringify(j, null, 1).slice(0, 200000))}</pre>`; }
-    if (tab.startsWith('compare')) {
-      const j = await api('GET', `/api/runs/${cur}/compare/${tab.split(' ')[1]}`);
-      const rows = j.rows || [...(j.open_differences || []).map(t => ({ path: t, accepted: null })), ...(j.accepted_differences || []).map(t => ({ path: t, accepted: 'accepted' }))];
-      return el.innerHTML = `<p>${j.open} open, ${j.accepted} accepted</p><table>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td>${esc(r.path)}</td><td>${esc(JSON.stringify(r.key ?? ''))}</td><td>${esc(JSON.stringify(r.engine ?? ''))}</td><td>${esc(r.accepted || '')}${r.kind ? ' [' + r.kind + ']' : ''}</td></tr>`).join('')}</table>`;
+    if (tab === 'docs') { useContext(); h = R.renderDocuments(S.docs, S.payload, id => `/api/cases/${S.id}/documents/${id}/file`); }
+    else if (tab === 'payload') {
+      const form = S.info.kind === 'audit'; const mode = S.sub.payload || (form ? 'form' : 'all');
+      useContext(); h = (form ? subTabs('payload', [['form', 'As a form'], ['all', 'All fields']], 'form') : '') + (mode === 'form' && form ? R.renderPayload() : R.renderTree(S.payload));
+      const cov = R.definitionCoverage(S.payload); h += `<p class="muted" style="margin-top:14px;font-size:12.5px">Information popups: ${cov.defined} of ${cov.paths} kinds of value have a definition, ${cov.rules_only} more show only the rules that read them${cov.none.length ? ', and ' + cov.none.length + ' have neither (' + esc(cov.none.slice(0, 4).join(', ')) + (cov.none.length > 4 ? ', and others' : '') + ')' : ''}.</p>`;
     }
-    const j = tab === 'key' ? await api('GET', `/api/runs/${cur}/key`) : await api('GET', `/api/runs/${cur}/output/${tab}`);
-    el.innerHTML = `<pre>${esc(JSON.stringify(j, null, 1).slice(0, 200000))}</pre>`;
-  } catch (e) { el.innerHTML = `<p>${esc(e.message)}</p>`; }
+    else if (tab === 'engine' || tab === 'hitl') {
+      const r = await output(tab === 'engine' ? 'result' : 'hitl_result');
+      if (!r) h = `<div class="empty">The engine has not run on this payload.<br><br><button class="act" data-act="audit">Run the engine</button></div>`;
+      else { useContext({ result: r }); h = banner(tab === 'engine' ? 'Produced by the audit engine from the payload and the reference tables. It read no answer key.' : `Produced after ${((S.run.steps.hitl || {}).applied)} decision${((S.run.steps.hitl || {}).applied) === 1 ? '' : 's'} from the answer sheet, which plays the auditor.`) + '<div style="margin-top:14px"></div>' + R.renderResult(); }
+    }
+    else if (tab === 'matching') h = await matchingHtml();
+    else if (tab === 'key') {
+      if (!S.key) await loadKey();
+      if (!S.key) h = `<div class="empty">The answer key is hidden.</div>`;
+      else if (S.info.kind === 'application') h = banner('The answer key for this application: the expected matching and party intelligence files.', 'key') + jsonBlock(S.key);
+      else { const hasAfter = !!S.key.after_hitl; const mode = S.sub.key || 'before'; useContext({ result: mode === 'after' && hasAfter ? S.key.after_hitl : S.key.result });
+        h = banner('The answer key. It is computed from the case record, not from the payload, and no step of the pipeline reads it.', 'key') + (hasAfter ? subTabs('key', [['before', 'Before decisions'], ['after', 'After decisions']], 'before') : '<div style="margin-top:14px"></div>') + R.renderResult(); }
+    }
+    else if (tab === 'compare') h = await compareHtml();
+  } catch (e) { h = `<div class="empty">This view could not be drawn.<br><span class="muted">${esc(e.message)}</span></div>`; }
+  v.innerHTML = h;
 }
-$('#resetall').onclick = async () => { await api('DELETE', '/api/runs'); cur = null; $('#pane').innerHTML = '<p>All runs are reset.</p>'; loadList(); };
-$('#up').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const r = await api('POST', '/api/runs/upload', JSON.parse(await f.text())); await select(r.id); } catch (x) { $('#pane').innerHTML = `<p class="msg">${esc(x.message)}</p>`; } e.target.value = ''; };
-loadList();
+const jsonBlock = j => `<pre style="background:var(--sheet);border:1px solid var(--rule);padding:12px;overflow:auto;max-height:70vh;font-size:12px">${esc(JSON.stringify(j, null, 1))}</pre>`;
+async function matchingHtml() {
+  const [q, p, i] = await Promise.all(['mdm_request', 'mdm_response', 'party_intelligence'].map(output));
+  if (!p) return `<div class="empty">The matching steps have not run.</div>`;
+  return banner('The matching steps: the request built from the payload, the answer of the matching service, and the patterns party intelligence found. The full view comes in the next phase.') + `<h3>Patterns</h3>${jsonBlock(i.flags)}<h3>MDM response</h3>${jsonBlock(p)}<h3>MDM request</h3>${jsonBlock(q)}`;
+}
+async function compareHtml() {
+  const stages = S.info.kind === 'application' ? ['mdm'] : ['audit', ...((S.run.artifacts || []).includes('hitl_result') ? ['hitl'] : []), ...((S.run.steps || {}).mdm ? ['mdm'] : [])];
+  const cur = S.sub.compare && stages.includes(S.sub.compare) ? S.sub.compare : stages[0]; let body = '';
+  try {
+    const c = await api('GET', `/api/runs/${S.id}/compare/${cur}`);
+    const rows = c.rows || [...c.open_differences.map(t => ({ path: t, accepted: null })), ...c.accepted_differences.map(t => ({ path: t, accepted: 'accepted', kind: null }))];
+    body = `<div class="summary"><div><b>${c.open}</b>open differences</div><div><b>${c.accepted}</b>accepted differences</div></div>` + (rows.length ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Where</th><th>Answer key</th><th>Engine</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td class="mono">${esc(r.path)}</td><td class="mono">${esc(JSON.stringify(r.key ?? ''))}</td><td class="mono">${esc(JSON.stringify(r.engine ?? ''))}</td><td><span class="chip ${r.accepted ? 'acc' : 'open'}">${r.accepted ? 'Accepted' + (r.kind ? ': ' + esc(r.kind.replace('_', ' ')) : '') : 'Open'}</span>${r.accepted && r.accepted !== 'accepted' ? `<div style="margin-top:4px;font-size:12.5px">${esc(r.accepted)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No differences. The engine's output equals the answer key's.</div>`);
+  } catch (e) { body = `<div class="empty">${esc(e.message)}</div>`; }
+  return banner('The engine output compared with the answer key. A difference with a written note is accepted. Anything else is open.', 'key') + subTabs('compare', stages.map(s => [s, { audit: 'Audit', hitl: 'After decisions', mdm: 'Matching' }[s]]), stages[0]) + body;
+}
+
+// ---------------------------------------------------------------- events
+async function act(name) {
+  S.msg = '';
+  try {
+    const id = S.id;
+    if (name === 'audit') await api('POST', `/api/runs/${id}/audit`);
+    else if (name === 'hitl-next') await api('POST', `/api/runs/${id}/hitl`, { count: (((S.run || {}).steps || {}).hitl || {}).applied + 1 || 1 });
+    else if (name === 'hitl-all') await api('POST', `/api/runs/${id}/hitl`, {});
+    else if (name === 'mdm') { if (!S.run) await api('POST', `/api/runs/${id}/start`); await api('POST', `/api/runs/${id}/mdm`); }
+    else if (name === 'reveal' || name === 'hide') await api('POST', `/api/runs/${id}/${name}`);
+    else if (name === 'reset') { await api('DELETE', `/api/runs/${id}`); if (isUpload(id)) { S.id = null; S.info = null; $('#main').innerHTML = '<p class="muted">The uploaded payload is removed.</p>'; await loadList(); return; } }
+    if (name === 'audit' || name.startsWith('hitl')) S.tab = name === 'audit' ? 'engine' : 'hitl';
+    if (name === 'mdm') S.tab = 'matching'; if (name === 'reveal') S.tab = 'key';
+    await refreshRun(); await loadList();
+  } catch (e) { S.msg = e.message; }
+  await draw();
+}
+$('#cases').addEventListener('click', async e => { const b = e.target.closest('.case-btn'); if (!b) return; S.tab = 'payload'; S.sub = {}; await loadCase(b.dataset.id); history.replaceState(null, '', '#' + b.dataset.id); await loadList(); await draw(); });
+$('#main').addEventListener('click', async e => {
+  const a = e.target.closest('[data-act]'); if (a) { a.disabled = true; return act(a.dataset.act); }
+  const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; return draw(); }
+  const sb = e.target.closest('[data-sub]'); if (sb) { const [k, v] = sb.dataset.sub.split(':'); S.sub[k] = v; return drawTab(); }
+  const inf = e.target.closest('.info'); if (inf) { e.preventDefault(); return showPop(inf); }
+  const bx = e.target.closest('[data-r]'); if (bx) return openDrawer(R.getRegistry()[+bx.dataset.r], bx);
+  const rb = e.target.closest('.row-btn'); if (rb) { const x = document.getElementById(rb.dataset.row); const open = x.hidden; x.hidden = !open; rb.setAttribute('aria-expanded', String(open)); return; }
+  const fh = e.target.closest('.fh'); if (fh) { const f = document.getElementById(fh.dataset.f); f.classList.toggle('open'); fh.setAttribute('aria-expanded', String(f.classList.contains('open'))); }
+});
+$('#main').addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.tnode') && d.open && !d.dataset.done) { d.dataset.done = '1'; d.querySelector('.tkids').innerHTML = R.treeChildren(+d.dataset.node); } }, true);
+function showPop(btn) {
+  const pop = $('#pop'); const path = btn.dataset.info; pop.innerHTML = R.infoHtml(path, ''); pop.hidden = false;
+  const r = btn.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + window.innerWidth - 350)) + 'px'; pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+}
+document.addEventListener('click', e => { if (!e.target.closest('.info') && !e.target.closest('#pop')) $('#pop').hidden = true; });
+let sel = null;
+function openDrawer(item, el) {
+  const c = R.drawerContent(item); $('#dr-title').textContent = c.title; $('#dr-body').innerHTML = c.body;
+  if (sel) sel.classList.remove('sel'); sel = el; if (el) el.classList.add('sel');
+  $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); $('#dr-close').focus();
+}
+function closeDrawer() { $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('open'); if (sel) { sel.classList.remove('sel'); sel.focus(); sel = null; } }
+$('#dr-close').onclick = closeDrawer; $('#scrim').onclick = closeDrawer; document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('#pop').hidden = true; } });
+$('#resetall').onclick = async () => { await api('DELETE', '/api/runs'); S.id = null; S.info = null; $('#main').innerHTML = '<p class="muted">All runs are reset. Choose a case.</p>'; await loadList(); };
+$('#up').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const r = await api('POST', '/api/runs/upload', JSON.parse(await f.text())); await loadCase(r.id); await loadList(); await draw(); } catch (x) { $('#main').innerHTML = `<div class="msg">${esc(x.message)}</div>`; } e.target.value = ''; };
+
+(async () => {
+  S.defs = await api('GET', '/api/definitions'); await loadList();
+  const h = (location.hash || '').slice(1) || 'w1'; if (S.cases.some(c => c.id === h)) { await loadCase(h); await loadList(); await draw(); } else $('#main').innerHTML = '<p class="muted">Choose a case.</p>';
+})();

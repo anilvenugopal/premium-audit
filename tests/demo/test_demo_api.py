@@ -1,40 +1,9 @@
 """The demonstration server: library, runs, the order of steps, the hidden key, reset and upload. A real server runs on a free port and the tests call it over HTTP."""
 import os, sys, json, glob, socket, threading, time, tempfile, shutil, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TMP = tempfile.mkdtemp(); os.environ['DEMO_RUNS'] = os.path.join(TMP, 'runs')
-sys.path[:0] = [os.path.join(ROOT, 'tools')]
-import pytest, uvicorn
-from demo.app import app
-from demo import runs as RUNS
-
-
-@pytest.fixture(scope='module')
-def server():
-    s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
-    srv = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=port, log_level='error')); t = threading.Thread(target=srv.run, daemon=True); t.start()
-    for _ in range(100):
-        try: urllib.request.urlopen(f'http://127.0.0.1:{port}/api/cases', timeout=1); break
-        except Exception: time.sleep(0.1)
-    yield f'http://127.0.0.1:{port}'
-    srv.should_exit = True; t.join(5); shutil.rmtree(TMP, ignore_errors=True)
-
-
-@pytest.fixture(autouse=True)
-def clean(server): call(server, 'DELETE', '/api/runs'); yield
-
-
-def call(base, method, path, body=None, raw=False):
-    data = None if body is None else json.dumps(body).encode()
-    req = urllib.request.Request(base + path, data=data, method=method, headers={'Content-Type': 'application/json'})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r: out = r.read(); return (r.status, out if raw else json.loads(out))
-    except urllib.error.HTTPError as e:
-        out = e.read()
-        try: return e.code, json.loads(out)
-        except Exception: return e.code, out
-
-
-def ok(r): assert r[0] == 200, r; return r[1]
+sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.dirname(os.path.abspath(__file__))]
+import pytest
+from conftest import call, ok
 
 
 def test_the_library_lists_the_23_audits_and_the_application(server):
@@ -156,3 +125,15 @@ def test_after_the_answer_sheet_every_case_matches_the_key_after_the_same_decisi
     ok(call(server, 'POST', f'/api/runs/{case}/audit')); ok(call(server, 'POST', f'/api/runs/{case}/hitl')); ok(call(server, 'POST', f'/api/runs/{case}/reveal'))
     c = ok(call(server, 'GET', f'/api/runs/{case}/compare/hitl')); assert c['open'] == 0, c['rows']
     assert ok(call(server, 'GET', f'/api/runs/{case}/output/hitl_result'))['outcome']['review_items'] == []
+
+
+def test_the_definitions_come_with_their_source_and_the_rules_that_read_a_field(server):
+    d = ok(call(server, 'GET', '/api/definitions'))
+    assert set(d) == {'payload', 'result', 'rules_reading', 'rule_titles'} and len(d['rule_titles']) == 100
+    assert d['payload']['policy.period.effective_date']['source'] in ('field guide', 'payload schema')
+    assert 'DATE-CHECK' in d['rules_reading']['workers[].pay_components[].amount']
+
+
+def test_the_explorer_modules_are_served(server):
+    for path, marker in (('/js/render.js', b'renderPayload'), ('/css/viewer.css', b'--ink'), ('/css/app.css', b'.ladder')):
+        status, body = call(server, 'GET', path, raw=True); assert status == 200 and marker in body, path

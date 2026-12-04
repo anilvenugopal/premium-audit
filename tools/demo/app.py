@@ -9,9 +9,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.di
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from demo import library as LIB, runs as RUNS
+from fastapi.middleware.gzip import GZipMiddleware
+from demo import library as LIB, runs as RUNS, definitions as DEFS
 
 app = FastAPI(title='Premium audit demonstration')
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
 @app.exception_handler(RUNS.RunError)
@@ -67,6 +69,10 @@ def case_document_file(item_id: str, document_id: str):
 def case_sheet(item_id: str):
     """The answer sheet that plays the auditor. It is shown to the presenter before it is applied. It is no input of the audit."""
     item(item_id); return RUNS.sheet_decisions(item_id)
+
+
+@app.get('/api/definitions')
+def definitions(): return JSONResponse(DEFS.get())
 
 
 # ------------------------------------------------------------------ runs

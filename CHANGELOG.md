@@ -1143,3 +1143,24 @@ Branch `release-2-demo`. Cases rebuilt: none. No result, premium or finding chan
 **Changes to existing tools.** `tools/run_engine.py` takes `--labels` and translates an answer sheet only when it has labels. `tools/compare_to_key.py` has `compare_paths`, which compares two result files. `tools/compare_matching.py` accepts the key's files and the audit's rows as arguments.
 
 **Tests.** `tests/demo/` (23 tests) runs a real server on a free port: the library, the hidden key, the order of steps, the answer sheet for each of the seven cases against the key after the same decisions, matching, reset, and upload.
+
+### 2026-12-04, demonstration phase 2: the case explorer
+
+Branch `release-2-demo`. Cases rebuilt: none. No result, premium or finding changes.
+
+**What was built.** The page at `tools/demo/static/` is now a case explorer. It lists the 23 audits and the application along the top, shows the steps of the pipeline for the chosen case with a button on each, and draws every tab from the JSON the server returns. Nothing is written into the page. The look and the payload form and result view come from the examples viewer (`site/viewer_template.html`), ported into `static/js/render.js` so they read the payload and result files directly.
+
+| Tab | What it shows |
+| --- | --- |
+| Documents | The documents received, with their type, form and page count, and how many payload values cite each one. Each opens from the library |
+| Input payload | The payload as a form, or every field of it as a tree that opens a branch when you select it. The application opens as the tree |
+| Engine output | The result the engine wrote, drawn as the examples viewer draws a result, with the rules that ran, in order, the profile and the decisions applied |
+| After decisions | The result after the answer sheet, once it is applied |
+| Matching | The request, the response and the patterns, as data. The full view is phase 4 |
+| Answer key, Compare | Present only after the presenter reveals the key. The key is drawn by the same renderer from the key's own file |
+
+**Information popups.** Each field label has an information button. The definition comes from the field guide where one exists, then from the description in the payload or result schema, and the popup also lists the rules that read the field, from the inputs the rule records declare (`tools/demo/definitions.py`, served at `/api/definitions`). The payload tab says how many kinds of value in the case have a definition: across the 23 audits, 174 of 188 kinds have one and 7 more show only the rules that read them. Seven kinds have neither: `officers[].entity_type`, `policy.endorsements[].waiver_type`, `prior_audit.exposure[].basis`, `records.received[].legibility`, `subcontractors[].coverage[].coverage_type`, `workers[].overtime[].record_basis` and `workers[].work_locations[].kind`. They need a description in the schema.
+
+**Trace of a value.** Selecting a value opens its origin: as printed, the value, confidence, the period it is valid for and why, the document, page, box, sheet and cell, the formula of a derived value, every part of a summed value, a link that opens the document at the page, and the same definition as the popup. A payload with no documents loaded says so.
+
+**Tests.** `tests/demo/render_check.mjs` renders the payload form, the tree, 400 origins, the document list and the engine and key results of all 23 audits in node. `tests/demo/ui_check.mjs` runs the page script against a live server with a small stand-in for the page, and drives case loading, the steps, the reveal, the comparison, the answer sheet, the application and reset. A browser is not part of the tests, so layout and the look are not checked. 27 tests in `tests/demo/` pass.

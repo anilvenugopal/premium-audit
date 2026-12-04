@@ -1,0 +1,50 @@
+// Drives the explorer's script (static/app.js) against a live server with a small stand-in for the page, and checks what each step draws. No browser is involved, so layout is not checked.
+// Usage: node ui_check.mjs <server url>
+const base = process.argv[2];
+const els = {};
+class El {
+  constructor(id) { this.id = id; this._html = ''; this.dataset = {}; this.hidden = false; this.style = {}; this.handlers = {}; this.cls = new Set(); this.attrs = {}; this.disabled = false; this.value = ''; this.textContent = ''; this.files = []; this.classList = { add: c => this.cls.add(c), remove: c => this.cls.delete(c), toggle: c => this.cls.has(c) ? this.cls.delete(c) : this.cls.add(c), contains: c => this.cls.has(c) }; }
+  set innerHTML(v) { this._html = String(v); } get innerHTML() { return this._html; }
+  addEventListener(t, f) { (this.handlers[t] ||= []).push(f); }
+  setAttribute(k, v) { this.attrs[k] = v; } getAttribute(k) { return this.attrs[k]; }
+  querySelector() { return new El('child'); } focus() {} getBoundingClientRect() { return { left: 10, bottom: 10 }; }
+}
+const get = sel => els[sel] ||= new El(sel);
+globalThis.document = { querySelector: get, querySelectorAll: () => [], getElementById: id => get('#' + id), addEventListener: (t, f) => (get('doc').handlers[t] ||= []).push(f) };
+globalThis.window = { scrollX: 0, scrollY: 0, innerWidth: 1200 }; globalThis.location = { hash: '' }; globalThis.history = { replaceState() {} };
+const realFetch = globalThis.fetch; globalThis.fetch = (p, o) => realFetch(base + p, o);
+// an event target that answers closest() for the one kind of element it stands for
+const target = (kind, data = {}) => ({ closest(sel) { const map = { '[data-act]': 'act', '[data-tab]': 'tab', '[data-sub]': 'sub', '.case-btn': 'id', '.info': 'info', '[data-r]': 'r', '.row-btn': 'row', '.fh': 'f' }; return map[sel] === kind ? { dataset: data, disabled: false, setAttribute() {}, getBoundingClientRect: () => ({ left: 10, bottom: 10 }), classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, focus() {} } : null; }, matches: () => false });
+const click = async (sel, t) => { for (const f of get(sel).handlers.click || []) await f({ target: t, preventDefault() {} }); await settle(); };
+const settle = async () => { for (let i = 0; i < 40; i++) await new Promise(r => setTimeout(r, 25)); };
+const failures = []; const expect = (c, m) => { if (!c) failures.push(m); };
+const view = () => get('#view').innerHTML, main = () => get('#main').innerHTML;
+
+await realFetch(base + '/api/runs', { method: 'DELETE' });
+await import('../../tools/demo/static/app.js'); await settle();
+expect(main().includes('Summit Roofing') && main().includes('Run the engine'), 'the first case loads with the engine step offered');
+expect(get('#cases').innerHTML.split('case-btn').length > 24, 'the case list holds the 24 inputs');
+
+await click('#main', target('tab', { tab: 'docs' })); expect(view().includes('Documents received (41)'), 'W1 lists 41 documents');
+await click('#main', target('tab', { tab: 'payload' })); expect(view().includes('Named insured') && view().includes('class="info"'), 'the payload form shows fields with information buttons');
+await click('#main', target('sub', { sub: 'payload:all' })); expect(view().includes('class="tnode"'), 'the all-fields tree draws');
+await click('#main', target('info', { info: 'workers[W1].pay_components[0].amount' }));
+expect(!get('#pop').hidden && get('#pop').innerHTML.includes('The amount'), 'an information popup gives the definition');
+await click('#main', target('sub', { sub: 'payload:form' })); await click('#main', target('r', { r: '3' }));
+expect(get('#dr-body').innerHTML.includes('Where it came from') || get('#dr-body').innerHTML.includes('Status'), 'a value opens its origin');
+
+await click('#cases', target('id', { id: 'w4' })); expect(main().includes('Bright Circuit') || main().includes('W4'), 'W4 loads');
+await click('#main', target('act', { act: 'audit' })); expect(view().includes('Final premium') && view().includes('Produced by the audit engine'), 'the engine output draws after the run');
+expect(!main().includes('Answer key</button>'), 'the answer key tab is not offered before the reveal');
+await click('#main', target('act', { act: 'reveal' })); expect(main().includes('Compare') && view().includes('The answer key'), 'the reveal shows the key');
+await click('#main', target('tab', { tab: 'compare' })); expect(view().includes('0</b>open differences') && view().includes('accepted'), 'the comparison has no open difference and two accepted ones');
+expect(view().includes('input gap'), 'the kind of each accepted difference is shown');
+
+await click('#cases', target('id', { id: 'w2' })); await click('#main', target('act', { act: 'audit' }));
+await click('#main', target('act', { act: 'hitl-next' })); expect(main().includes('After decisions') && view().includes('Decisions applied'), 'the answer sheet applies and the decision is shown');
+await click('#main', target('act', { act: 'reset' })); expect(!main().includes('After decisions</button>'), 'a reset removes the run');
+
+await click('#cases', target('id', { id: 'w24' })); expect(main().includes('Application'), 'W24 loads as an application');
+await click('#main', target('act', { act: 'mdm' })); expect(view().includes('successor_evasion'), 'the application runs the matching steps');
+await click('#main', target('act', { act: 'reset' }));
+console.log(JSON.stringify({ failures })); process.exit(failures.length ? 1 : 0);
