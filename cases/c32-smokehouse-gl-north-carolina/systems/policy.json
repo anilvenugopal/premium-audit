@@ -1,0 +1,74 @@
+{
+  "account": {
+    "name": "Catawba Valley Smokehouse, Inc.",
+    "producer": "Catawba Valley Insurance"
+  },
+  "policy": {
+    "policy_number": "GL-NC-4410763",
+    "line": "GL",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-04-01",
+        "expiration_date": "2026-04-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Catawba Valley Smokehouse, Inc.",
+            "fein": "07-3318264",
+            "address": "312 Industrial Park Drive",
+            "city": "Hickory, NC 28601"
+          }
+        ],
+        "states_3a": [
+          "NC"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NC",
+            "city": "Hickory"
+          }
+        ],
+        "classes": [
+          {
+            "state": "NC",
+            "class_code": "53374",
+            "basis": "gross_sales",
+            "estimated_exposure": "2200000.0",
+            "rate": "1.972"
+          },
+          {
+            "state": "NC",
+            "class_code": "15224",
+            "basis": "gross_sales",
+            "estimated_exposure": "640000.0",
+            "rate": "3.451"
+          },
+          {
+            "state": "NC",
+            "class_code": "99001",
+            "basis": "area",
+            "estimated_exposure": "18000.0",
+            "rate": "40.455"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NC",
+            "experience_mod": "1.00",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

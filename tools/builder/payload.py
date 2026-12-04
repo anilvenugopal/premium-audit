@@ -678,6 +678,21 @@ def build_payload(case, figs):
                                             derived(covered, 'Every payment falls within the general liability dates on the certificate' if covered else 'Some work falls outside the general liability dates on the certificate', gl_parts) if k_
                                             else derived(covered, 'No certificate among the records received'))})
         out['gl'] = {'basis_amounts': rows, 'subcontract_cost': cost}
+        if spec.get('gl_ledger'):
+            sl_ = []
+            for g_ in spec['gl_ledger']:
+                for i_, l_ in enumerate(g_['lines']):
+                    c0_, c1_ = loc(g_['doc'], f'cell[{i_}][0]'), loc(g_['doc'], f'cell[{i_}][1]')
+                    e_ = {'item': cited(l_['item'], [c0_]), 'amount': cited(float(D(str(l_['amount']))), [c1_]), 'include': derived(True, 'A line of the sales ledger of the class', [c0_]), 'class_code': E(g_['class_code'], None, sysref('policy.json', 'PP-1'))}
+                    if l_.get('wholesale_value') is not None: e_['wholesale_value'] = cited(float(D(str(l_['wholesale_value']))), [loc(g_['doc'], f'cell[{i_}][2]')])
+                    sl_.append(e_)
+            out['gl']['sales_ledger'] = sl_
+        if spec.get('gl_area'):
+            out['gl']['spaces'] = []
+            for a_ in spec['gl_area']:
+                for i_, sp_ in enumerate(a_['spaces']):
+                    out['gl']['spaces'].append({'class_code': E(a_['class_code'], None, sysref('policy.json', 'PP-1')), 'area': cited(float(D(str(sp_['area']))), [loc(a_['doc'], f'cell[{i_}][1]')]),
+                                                **({'mechanical_area': cited(float(D(str(sp_['mechanical_area']))), [loc(a_['doc'], f'cell[{i_}][2]')])} if sp_.get('mechanical_area') is not None else {})})
         # The sales journal, month by month: each line is cited to its cell. The Rule 24 table, and not this record, says how each line counts.
         led = []
         for g_ in spec.get('gl_sales', []):

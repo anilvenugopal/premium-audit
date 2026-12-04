@@ -12,6 +12,8 @@ const S = {
   cases: [], uploads: [], runs: {}, outcomes: {}, defs: null, r: { area: 'cases' }, tok: 0,
   presenter: pref('presenter', '1') === '1', large: pref('large', '0') === '1', mode: 'light',
   panel: { q: '', line: 'all', collapsed: pref('panel', '0') === '1' }, grid: { tab: 'all', q: '', sort: ['n', 1], state: '', progress: '' },
+  rules: { rows: null, q: '', kind: '', line: '', layer: '', status: '', state: '', sort: ['id', 1] },
+  data: { list: null, q: '', sort: ['name', 1], pq: '', cache: {}, facets: {}, name: null, qs: null, view: 'rows', q2: '', f: {}, asof: '', shown: 200, sort2: null },
   lib: { rows: null, q: '', case: '', type: '', form: '', leg: '', sort: ['n', 1], shown: 100 },
   id: null, info: null, run: null, payload: null, eff: null, docs: [], out: {}, key: null, review: null, sub: {}, busy: null, about: false, msg: ''
 };
@@ -58,6 +60,8 @@ function parse() {
   const [a, b, c, d] = (qi >= 0 ? raw.slice(0, qi) : raw).split('/').filter(Boolean).map(decodeURIComponent);
   if (!a || (a === 'cases' && !b)) return { area: 'cases' };
   if (a === 'library') return { area: 'library' };
+  if (a === 'rules') return { area: 'rules', id: b };
+  if (a === 'data') return { area: 'data', table: b, q };
   if (a === 'method') return { area: 'method', sec: b || 'overview' };
   if (a === 'docs') return { area: 'docs', slug: b || D.DEFAULT };
   if (a === 'cases') return b && c === 'doc' && d ? { area: 'cases', id: b, doc: d, q } : { area: 'cases', id: b, step: c, view: d };
@@ -68,6 +72,8 @@ const go = h => { if (location.hash === h) return route(); location.hash = h; };
 
 async function route() {
   const tok = ++S.tok, r = parse(); S.r = r; closeOverlay(); closeDrawer();
+  if (r.area === 'docs' && /^rule-/.test(r.slug)) return go('#/rules/' + encodeURIComponent(r.slug.slice(5)));
+  if (r.area === 'docs' && /^table-/.test(r.slug)) return go('#/data/' + encodeURIComponent(r.slug.slice(6)));
   if (r.legacy) { history.replaceState(null, '', hrefCase(r.id)); r.legacy = false; }
   try {
     if (!S.cases.length) await loadList();
@@ -77,6 +83,8 @@ async function route() {
     drawChrome(); drawPanel();
     if (r.area === 'cases') { if (!r.id) await showGrid(tok); else if (r.doc) await showViewer(r, tok); else await showCase(tok); }
     else if (r.area === 'library') await showLibrary(tok);
+    else if (r.area === 'rules') await (r.id ? showRule(r, tok) : showRules(tok));
+    else if (r.area === 'data') await (r.table ? showTable(r, tok) : showDataIndex(tok));
     else if (r.area === 'method') await showMethod(r, tok);
     else await showDocs(r, tok);
     if (tok === S.tok) drawChrome();
@@ -89,6 +97,8 @@ function drawChrome() {
   $('#rail').innerHTML = `<div class="brand" aria-hidden="true">PA</div>
     <a class="rail__btn ${area === 'cases' ? 'is-active' : ''}" href="#/cases" data-tip="Cases" aria-label="Cases" ${area === 'cases' ? 'aria-current="page"' : ''}>${ico('list', 'lg')}</a>
     <a class="rail__btn ${area === 'library' ? 'is-active' : ''}" href="#/library" data-tip="Document library" aria-label="Document library" ${area === 'library' ? 'aria-current="page"' : ''}>${ico('folder', 'lg')}</a>
+    <a class="rail__btn ${area === 'rules' ? 'is-active' : ''}" href="#/rules" data-tip="Rules" aria-label="Rules" ${area === 'rules' ? 'aria-current="page"' : ''}>${ico('rules', 'lg')}</a>
+    <a class="rail__btn ${area === 'data' ? 'is-active' : ''}" href="#/data" data-tip="Reference data" aria-label="Reference data" ${area === 'data' ? 'aria-current="page"' : ''}>${ico('table', 'lg')}</a>
     <a class="rail__btn ${area === 'method' ? 'is-active' : ''}" href="#/method" data-tip="Method" aria-label="Method" ${area === 'method' ? 'aria-current="page"' : ''}>${ico('book', 'lg')}</a>
     <a class="rail__btn ${area === 'docs' ? 'is-active' : ''}" href="#/docs" data-tip="Documentation" aria-label="Documentation" ${area === 'docs' ? 'aria-current="page"' : ''}>${ico('doc', 'lg')}</a>
     <div class="rail__sp"></div>
@@ -100,13 +110,15 @@ function drawChrome() {
     crumbs = r.doc ? `<a href="#/cases">Cases</a><span class="sep">/</span><a href="${hrefCase(r.id)}">${label}</a><span class="sep">/</span><a href="${hrefCase(r.id, 'inputs', 'documents')}">Documents</a><span class="sep">/</span><b>${esc(r.doc)}</b>` : `<a href="#/cases">Cases</a><span class="sep">/</span><b>${label}</b>`;
   }
   if (area === 'library') crumbs = '<b>Document library</b>';
+  if (area === 'rules') crumbs = r.id ? `<a href="#/rules">Rules</a><span class="sep">/</span><b>${esc(r.id)}</b>` : '<b>Rules</b>';
+  if (area === 'data') crumbs = r.table ? `<a href="#/data">Reference data</a><span class="sep">/</span><b>${esc(r.table)}</b>` : '<b>Reference data</b>';
   if (area === 'method') crumbs = `<a href="#/method">Method</a><span class="sep">/</span><b>${esc((METHOD_NAV.find(m => m[0] === r.sec) || METHOD_NAV[0])[1])}</b>`;
   if (area === 'docs') crumbs = `<a href="#/docs">Documentation</a><span class="sep">/</span><b>${esc(D.titleOf(r.slug))}</b>`;
   $('#top').innerHTML = `<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
     <button class="jump" data-act="palette" aria-label="Jump to a case, step or page">${ico('search')}<span>Jump to a case, step or page</span><kbd>Ctrl K</kbd></button>
     <div class="topbar__right"><button class="switch" role="switch" aria-checked="${S.presenter}" data-act="presenter"><i></i>Presenter tools</button><button class="iconbtn" data-act="menu" aria-label="More actions">${ico('sliders')}</button></div>`;
   const run = c ? S.run || { steps: {} } : null, st = (run && run.steps) || {}, open = c && S.review ? S.review.items.length - S.review.items.filter(i => i.decision).length : 0;
-  const left = c ? `<span>${esc(c.label)} · ${esc(c.insured)}</span><span>${c.kind === 'audit' ? (st.audit ? 'Audit done' + (S.review && S.review.items.length ? ` · ${S.review.items.length - open} of ${S.review.items.length} decisions` : '') : 'Audit not run') : 'Application'}${st.mdm ? ' · Matching done' : ''}</span>` : area === 'library' ? `<span>${S.lib.rows ? S.lib.rows.length : 0} documents in ${S.cases.filter(x => x.kind === 'audit').length} cases</span>` : `<span>${all().length} cases</span>`;
+  const left = c ? `<span>${esc(c.label)} · ${esc(c.insured)}</span><span>${c.kind === 'audit' ? (st.audit ? 'Audit done' + (S.review && S.review.items.length ? ` · ${S.review.items.length - open} of ${S.review.items.length} decisions` : '') : 'Audit not run') : 'Application'}${st.mdm ? ' · Matching done' : ''}</span>` : area === 'rules' ? `<span>${S.rules.rows ? S.rules.rows.length : 0} rules</span>` : area === 'data' ? `<span>${S.data.list ? S.data.list.length : 0} reference tables</span>` : area === 'library' ? `<span>${S.lib.rows ? S.lib.rows.length : 0} documents in ${S.cases.filter(x => x.kind === 'audit').length} cases</span>` : `<span>${all().length} cases</span>`;
   const key = S.presenter ? `<span class="keystate ${run && run.revealed ? 'open' : ''}">${ico(run && run.revealed ? 'alert' : 'lock')}${run && run.revealed ? 'Answer key revealed' : 'Answer key hidden'}</span>` : '';
   $('#status').innerHTML = `${left}<span class="sp"></span>${key}`;
 }
@@ -115,11 +127,13 @@ function drawChrome() {
 const reached = id => { const r = S.runs[id], st = (r && r.steps) || {}; return !r ? [0, 'Not started'] : r.revealed ? [4, 'Revealed'] : st.mdm ? [3, 'Matched'] : st.hitl ? [2, 'Reviewed'] : st.audit ? [1, 'Audited'] : [0, 'Not started']; };
 function drawPanel() {
   const r = S.r, p = $('#panel'); p.hidden = false; p.className = 'lpanel';
-  if ((r.area === 'cases' && (!r.id || r.doc)) || r.area === 'library') { p.hidden = true; return; }
+  if ((r.area === 'cases' && (!r.id || r.doc)) || r.area === 'library' || r.area === 'rules' || (r.area === 'data' && !r.table)) { p.hidden = true; return; }
   if (r.area === 'cases') {
     p.classList.toggle('collapsed', S.panel.collapsed);
     p.innerHTML = `<div class="lp__head"><span class="lp__title">Cases</span><button class="iconbtn" data-act="collapse" aria-label="${S.panel.collapsed ? 'Expand' : 'Collapse'} the case list">${ico('panel')}</button></div>
       <div class="lp__tools"><input class="input" id="pq" placeholder="Search by id, name or state" value="${esc(S.panel.q)}" aria-label="Search cases"><div class="seg" role="group" aria-label="Line">${[['all', 'All'], ['WC', 'WC'], ['GL', 'GL']].map(([k, l]) => `<button data-act="pline" data-v="${k}" aria-pressed="${S.panel.line === k}">${l}</button>`).join('')}</div></div><nav class="lp__list" id="plist" aria-label="Cases"></nav>`;
+  } else if (r.area === 'data') {
+    p.innerHTML = `<div class="lp__head"><span class="lp__title">Reference data</span></div><div class="lp__tools"><input class="input" id="dpq" placeholder="Search the tables" value="${esc(S.data.pq)}" aria-label="Search the tables"></div><nav class="lp__list" id="plist" aria-label="Reference tables"></nav>`;
   } else if (r.area === 'method') {
     p.innerHTML = `<div class="lp__head"><span class="lp__title">Method</span></div><nav class="lp__list" id="plist" aria-label="Method sections"></nav>`;
   } else {
@@ -134,6 +148,8 @@ function drawPlist() {
     const match = c => (S.panel.line === 'all' || c.line === S.panel.line || c.upload) && (!q || (c.label + ' ' + c.insured + ' ' + c.state).toLowerCase().includes(q));
     const groups = [['Workers’ compensation', S.cases.filter(c => c.kind === 'audit' && c.line === 'WC')], ['General liability', S.cases.filter(c => c.kind === 'audit' && c.line === 'GL')], ['Applications', S.cases.filter(c => c.kind === 'application')], ['Uploaded payloads', S.uploads]];
     el.innerHTML = groups.map(([t, cs]) => { const f = cs.filter(match); return f.length ? `<div class="grp"><span>${t}</span><span>${f.length}</span></div>${f.map(c => `<a class="pitem ${c.id === cur ? 'is-active' : ''}" href="${hrefCase(c.id, step)}" title="${esc(c.label + ' ' + c.insured)}" ${c.id === cur ? 'aria-current="page"' : ''}><span class="id">${esc(c.label)}</span><span class="nm">${esc(c.insured)}</span><span class="dotstate s${reached(c.id)[0]}" title="${reached(c.id)[1]}"></span></a>`).join('')}` : ''; }).join('') || '<p class="lp__note">No case matches.</p>';
+  } else if (r.area === 'data') {
+    const q = S.data.pq.toLowerCase(); el.innerHTML = (S.data.list || []).filter(t => !q || t.name.includes(q) || t.description.toLowerCase().includes(q)).map(t => `<a class="pitem ${t.name === r.table ? 'is-active' : ''}" href="#/data/${esc(t.name)}" title="${esc(t.description)}"><span class="nm mono">${esc(t.name)}</span><span class="no">${t.rows}</span></a>`).join('') || '<p class="lp__note">No table matches.</p>';
   } else if (r.area === 'method') {
     el.innerHTML = METHOD_NAV.filter(m => m[0] !== 'networks' || S.presenter).map(([k, t], i) => `<a class="pitem ${k === r.sec ? 'is-active' : ''}" href="#/method/${k}"><span class="no">${k === 'networks' ? '' : i + 1}</span><span class="nm">${esc(t)}</span></a>`).join('');
   } else el.innerHTML = D.D.loaded ? D.panelHtml(r.slug, S.docsQ || '') : '<p class="lp__note">Loading.</p>';
@@ -309,6 +325,114 @@ async function compareView(run, app) {
 }
 function syncForms() { document.querySelectorAll('.rv-form').forEach(f => { const d = (f.querySelector('input[type=radio][name$="-d"]:checked') || {}).value; f.querySelectorAll('.rv-extra').forEach(x => { x.hidden = x.dataset.for !== d; }); }); }
 
+// ---------------------------------------------------------------- the rules: every rule record in one grid, read from reference/rules
+const ensureRules = async () => { if (!S.rules.rows) S.rules.rows = await api('GET', '/api/rules'); };
+const appliesTo = x => x.states === 'all' ? 'All states' : [].concat(x.states).join(', ');
+function ruleRows() {
+  const L = S.rules, q = L.q.toLowerCase(), [k, d] = L.sort;
+  return L.rows.filter(x => (!L.kind || x.kind === L.kind) && (!L.line || x.line === L.line) && (!L.layer || x.layer === L.layer) && (!L.status || x.status === L.status) && (!L.state || x.states === 'all' || [].concat(x.states).includes(L.state))
+    && (!q || (x.id + ' ' + x.title + ' ' + (x.owner || '') + ' ' + x.tables.join(' ')).toLowerCase().includes(q)))
+    .sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k] ?? '').localeCompare(String(b[k] ?? ''))) * d || a.id.localeCompare(b.id));
+}
+// a select is offered only for a column that has more than one value
+function selectFor(key, label, rows, get, show, cur, attr) {
+  const vals = [...new Set(rows.flatMap(get).filter(Boolean))].sort(); if (vals.length < 2) return '';
+  return `<select class="pill" ${attr}="${key}" aria-label="${label}"><option value="">${label}</option>${vals.map(v => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(show(v))}</option>`).join('')}</select>`;
+}
+function drawRulesControls() {
+  const L = S.rules, a = L.rows, sel = (key, label, get, show = R.human) => selectFor(key, label, a, get, show, L[key], 'data-rsel');
+  $('#rtool').innerHTML = `<input class="input" id="rlq" placeholder="Search id, title, owner or table" value="${esc(L.q)}" aria-label="Search rules">${sel('kind', 'Kind', x => [x.kind])}${sel('line', 'Line', x => [x.line], v => v)}${sel('layer', 'Layer', x => [x.layer])}${sel('status', 'Status', x => [x.status])}${sel('state', 'Applies to', x => [].concat(x.states === 'all' ? [] : x.states), v => v)}
+    ${L.q || L.kind || L.line || L.layer || L.status || L.state ? '<button class="btn sm" data-act="rclear">Clear filters</button>' : ''}`;
+}
+function drawRulesTable() {
+  const L = S.rules, rows = ruleRows(), [k, d] = L.sort;
+  const th = (key, t) => `<th data-act="rsort" data-v="${key}" aria-sort="${k === key ? (d > 0 ? 'ascending' : 'descending') : 'none'}">${t}${k === key ? (d > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`;
+  $('#rtable').innerHTML = `<table class="cg"><thead><tr>${th('id', 'Rule')}${th('title', 'What it does')}${th('kind', 'Kind')}${th('line', 'Line')}${th('layer', 'Layer')}${th('status', 'Status')}<th>Applies to</th>${th('owner', 'Owner')}${th('sequence', 'Order')}<th>Reads tables</th></tr></thead><tbody>
+    ${rows.map(x => `<tr data-act="orule" data-v="${esc(x.id)}" tabindex="0"><td><a href="#/rules/${encodeURIComponent(x.id)}"><b class="mono">${esc(x.id)}</b></a></td><td>${esc(x.title)}</td><td>${esc(R.human(x.kind))}</td><td>${x.line ? `<span class="badge ${x.line === 'WC' ? 'tone-info' : 'tone-accent'}">${esc(x.line)}</span>` : ''}</td><td>${esc(R.human(x.layer))}${x.carrier_option ? ' <span class="badge tone-warning">carrier option</span>' : ''}</td><td><span class="badge tone-${/approv|active|publish|final/.test(x.status) ? 'success' : 'neutral'}">${esc(x.status)}</span></td><td>${esc(appliesTo(x))}${x.bureau ? ` <span class="faint">${esc(x.bureau)}</span>` : ''}</td><td>${esc(x.owner || '')}</td><td>${x.sequence ?? ''}</td><td class="mono wrapc">${x.tables.map(t => `<a href="#/data/${esc(t)}">${esc(t)}</a>`).join(', ') || '<span class="faint">&ndash;</span>'}</td></tr>`).join('')
+      || `<tr class="plain"><td colspan="10"><div class="empty bare"><h3>No rule matches</h3><p>Change or clear the filters.</p><button class="btn" data-act="rclear">Clear filters</button></div></td></tr>`}</tbody></table>`;
+  $('#rfoot').innerHTML = `<span>${rows.length ? `1 to ${rows.length} of ${rows.length}` : '0 rules'}</span><span class="faint">Select a rule to read its record</span>`;
+}
+async function showRules(tok) {
+  await ensureRules(); if (tok !== S.tok) return;
+  $('#main').innerHTML = `<div class="page"><h1>Rules</h1><p class="lede">${S.rules.rows.length} rules, read from the rule records in reference/rules. Each one says what it reads, what it writes, where it applies, where it comes from and how it has changed.</p>
+    <div class="card"><div class="gtool" id="rtool"></div><div class="tablewrap" id="rtable"></div><div class="gridfoot" id="rfoot"></div></div></div>`;
+  drawRulesControls(); drawRulesTable(); drawChrome(); $('#main').scrollTop = 0;
+}
+async function showRule(r, tok) {
+  $('#main').innerHTML = '<p class="lp__note">Loading.</p>'; await ensureRules();
+  try { const p = await D.page('rule-' + r.id, S.defs); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, [], 'mdbody md', '<p><a class="linkbtn" href="#/rules">All rules</a></p>'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; }
+  catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">There is no rule ${esc(r.id)}.<br><br><a class="btn primary" href="#/rules">Open the rules</a></div></div>`; }
+}
+
+// ---------------------------------------------------------------- the reference data: every table and its rows, read from reference/data
+const ensureDataList = async () => { if (!S.data.list) S.data.list = await api('GET', '/api/data'); };
+function drawDataIndex() {
+  const L = S.data, q = L.q.toLowerCase(), [k, d] = L.sort;
+  const rows = L.list.filter(t => !q || (t.name + ' ' + t.description + ' ' + t.grain + ' ' + t.key.join(' ')).toLowerCase().includes(q)).sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]))) * d);
+  const th = (key, t) => `<th data-act="dxsort" data-v="${key}" aria-sort="${k === key ? (d > 0 ? 'ascending' : 'descending') : 'none'}">${t}${k === key ? (d > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`;
+  $('#xtable').innerHTML = `<table class="cg"><thead><tr>${th('name', 'Table')}${th('description', 'What it holds')}<th>One row per</th><th>Key</th>${th('rows', 'Rows')}<th>Dated</th></tr></thead><tbody>
+    ${rows.map(t => `<tr data-act="otable" data-v="${esc(t.name)}" tabindex="0"><td><a href="#/data/${esc(t.name)}"><b class="mono">${esc(t.name)}</b></a></td><td>${esc(t.description)}</td><td class="faint">${esc(t.grain.replace(/^one row per /, ''))}</td><td class="mono wrapc">${esc(t.key.join(', '))}</td><td>${t.rows}</td><td>${t.effective_dated ? '<span class="badge tone-info">Dated</span>' : '<span class="faint">&ndash;</span>'}</td></tr>`).join('') || `<tr class="plain"><td colspan="6"><div class="empty bare"><h3>No table matches</h3><p>Change the search.</p></div></td></tr>`}</tbody></table>`;
+  $('#xfoot').innerHTML = `<span>${rows.length} of ${L.list.length} tables, ${rows.reduce((n, t) => n + t.rows, 0).toLocaleString('en-US')} rows</span><span class="faint">Select a table to see its rows</span>`;
+}
+async function showDataIndex(tok) {
+  await ensureDataList(); if (tok !== S.tok) return;
+  $('#main').innerHTML = `<div class="page"><h1>Reference data</h1><p class="lede">${S.data.list.length} tables of rates, limits, class definitions and rule values, read from reference/data. The audit engine reads these tables and nothing else besides the payload.</p>
+    <div class="card"><div class="gtool"><input class="input" id="dxq" placeholder="Search tables by name, content or key" value="${esc(S.data.q)}" aria-label="Search the tables"></div><div class="tablewrap" id="xtable"></div><div class="gridfoot" id="xfoot"></div></div></div>`;
+  drawDataIndex(); drawChrome(); $('#main').scrollTop = 0;
+}
+// the rows of one table
+const asOf = (r, d) => (!r.effective_from || r.effective_from <= d) && (!r.effective_to || d <= r.effective_to);
+function facetsOf(t) {
+  if (S.data.facets[t.name]) return S.data.facets[t.name];
+  const cand = t.columns.filter(c => !['decimal', 'integer'].includes(c.type)).map(c => ({ name: c.name, n: new Set(t.rows.map(r => r[c.name]).filter(v => v !== '')).size })).filter(c => c.n >= 2 && c.n <= 60 && !/^effective_to$|^value$/.test(c.name));
+  cand.sort((a, b) => (t.key.includes(b.name) - t.key.includes(a.name)) || a.n - b.n);
+  return S.data.facets[t.name] = cand.slice(0, 4).map(c => c.name);
+}
+function dataRows() {
+  const t = S.data.cache[S.data.name], L = S.data, q = L.q2.toLowerCase();
+  const rows = t.rows.filter(r => Object.entries(L.f).every(([k, v]) => r[k] === v) && (!L.asof || asOf(r, L.asof)) && (!q || Object.values(r).some(v => String(v).toLowerCase().includes(q))));
+  if (L.sort2) { const [k, d] = L.sort2, num = v => v !== '' && !isNaN(Number(v)); rows.sort((a, b) => (num(a[k]) && num(b[k]) ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]))) * d); }
+  return rows;
+}
+function drawTableTools() {
+  const t = S.data.cache[S.data.name], L = S.data, facets = facetsOf(t), distinct = c => [...new Set(t.rows.map(r => r[c]).filter(v => v !== ''))].sort();
+  const dated = t.columns.some(c => c.name === 'effective_from');
+  const chips = Object.entries(L.f).filter(([k]) => !facets.includes(k)).map(([k, v]) => `<span class="fchip">${esc(k)} = ${esc(v)}<button data-act="dfdel" data-v="${esc(k)}" aria-label="Remove the filter on ${esc(k)}">&times;</button></span>`).join('');
+  $('#dtool').innerHTML = `<input class="input" id="trq" placeholder="Search the rows" value="${esc(L.q2)}" aria-label="Search the rows">
+    ${facets.map(c => `<select class="pill" data-dsel="${esc(c)}" aria-label="${esc(c)}"><option value="">${esc(c)}</option>${distinct(c).map(v => `<option ${L.f[c] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`).join('')}
+    ${dated ? `<label class="asof">As of <input class="input" type="date" id="dasof" value="${esc(L.asof)}" aria-label="Show the rows in force on this date"></label>` : ''}${chips}
+    ${L.q2 || L.asof || Object.keys(L.f).length ? '<button class="btn sm" data-act="dclear">Clear filters</button>' : ''}`;
+}
+function drawTableRows() {
+  const t = S.data.cache[S.data.name], L = S.data, rows = dataRows(), shown = rows.slice(0, L.shown), [sk, sd] = L.sort2 || [];
+  const num = c => ['decimal', 'integer'].includes(c.type), isKey = c => t.key.includes(c.name);
+  const cell = (c, v) => v === '' ? '<span class="faint">&ndash;</span>' : /^(true|false)$/.test(v) ? `<span class="badge tone-${v === 'true' ? 'success' : 'neutral'}">${v}</span>` : c.name === 'verified' ? `<span class="badge tone-${v === 'verified' ? 'success' : 'warning'}" title="${esc(c.description || '')}">${esc(v.replace(/_/g, ' '))}</span>` : esc(v);
+  $('#dtable').innerHTML = `<table class="cg"><thead><tr>${t.columns.map(c => `<th data-act="dsort" data-v="${esc(c.name)}" title="${esc(c.description || '')}${c.unit ? ' (' + esc(c.unit) + ')' : ''}" aria-sort="${sk === c.name ? (sd > 0 ? 'ascending' : 'descending') : 'none'}" class="${num(c) ? 'num' : ''}">${esc(c.name)}${sk === c.name ? (sd > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`).join('')}</tr></thead><tbody>
+    ${shown.map(r => `<tr class="plain">${t.columns.map(c => `<td class="${num(c) ? 'num mono' : isKey(c) ? 'mono' : ''} ${c.name === 'source' || c.name === 'notes' ? 'wrapc' : ''}">${cell(c, r[c.name] ?? '')}</td>`).join('')}</tr>`).join('') || `<tr class="plain"><td colspan="${t.columns.length}"><div class="empty bare"><h3>No row matches</h3><p>Change or clear the filters.</p><button class="btn" data-act="dclear">Clear filters</button></div></td></tr>`}</tbody></table>`;
+  $('#dfoot').innerHTML = `<span>${rows.length ? `1 to ${shown.length} of ${rows.length} rows${rows.length < t.rows.length ? ` (the table has ${t.rows.length})` : ''}` : '0 rows'}</span>${rows.length > shown.length ? `<button class="btn sm" data-act="dmore">Show ${Math.min(200, rows.length - shown.length)} more</button>` : '<span class="faint">Hover a column heading for its meaning</span>'}`;
+}
+async function drawTableView(tok) {
+  const t = S.data.cache[S.data.name], L = S.data, box = $('#dview');
+  $('#dtabs').innerHTML = [['rows', 'Rows'], ['cols', 'Columns'], ['about', 'About this table']].map(([k, l]) => `<button data-act="dtab" data-v="${k}" aria-pressed="${L.view === k}">${l}</button>`).join('');
+  if (L.view === 'rows') { box.innerHTML = '<div class="card"><div class="gtool" id="dtool"></div><div class="tablewrap" id="dtable"></div><div class="gridfoot" id="dfoot"></div></div>'; drawTableTools(); drawTableRows(); }
+  else if (L.view === 'cols') box.innerHTML = `<div class="card"><div class="tablewrap"><table class="cg"><thead><tr><th>Column</th><th>Type</th><th>Required</th><th>Meaning</th><th>Unit</th><th>Code list</th></tr></thead><tbody>${t.columns.map(c => `<tr class="plain"><td class="mono"><b>${esc(c.name)}</b>${t.key.includes(c.name) ? ' <span class="badge tone-info">key</span>' : ''}</td><td>${esc(c.type || '')}</td><td>${c.required ? 'yes' : 'no'}</td><td class="wrapc">${esc(c.description || '')}</td><td>${esc(c.unit || '')}</td><td class="mono">${esc(c.code_list || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  else { box.innerHTML = '<p class="lp__note">Loading.</p>'; try { const p = await D.page('table-' + t.name, S.defs); if (tok === S.tok) box.innerHTML = `<div class="card"><div class="card__body"><article class="mdbody md">${p.html}</article></div></div>`; } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; } }
+}
+async function showTable(r, tok) {
+  await ensureDataList(); const name = r.table; let t = S.data.cache[name];
+  if (!t) { try { t = S.data.cache[name] = await api('GET', '/api/data/' + encodeURIComponent(name)); } catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">There is no reference table ${esc(name)}.<br><br><a class="btn primary" href="#/data">Open the tables</a></div></div>`; return; } }
+  if (tok !== S.tok) return; const L = S.data;
+  if (L.name !== name || L.qs !== r.q) {                       // a new table, or a link with a different filter: take the filters from the link
+    const q = new URLSearchParams(r.q); Object.assign(L, { name, qs: r.q, view: q.get('view') || 'rows', q2: '', f: {}, asof: q.get('asof') || '', shown: 200, sort2: null });
+    for (const [k, v] of q) if (t.columns.some(c => c.name === k)) L.f[k] = v;
+  }
+  drawPanel();
+  $('#main').innerHTML = `<div class="page"><h1><span class="mono">${esc(t.name)}</span> <span class="badge tone-neutral">${t.rows.length} rows</span> ${t.effective_dated ? '<span class="badge tone-info">Dated by effective_from</span>' : ''}</h1>
+    <p class="lede">${esc(t.description)}.${t.grain ? ' ' + esc(t.grain.charAt(0).toUpperCase() + t.grain.slice(1)) + '.' : ''}${t.key.length ? ` Key: <span class="mono">${esc(t.key.join(', '))}</span>.` : ''}</p>
+    <div class="viewhead"><div class="seg" role="group" aria-label="View" id="dtabs"></div></div><div id="dview"></div></div>`;
+  await drawTableView(tok); drawChrome(); $('#main').scrollTop = 0;
+}
+
 // ---------------------------------------------------------------- the document library: every document of every case
 async function ensureLib() { if (!S.lib.rows) S.lib.rows = (await api('GET', '/api/documents')).map(x => ({ ...x, n: +x.case.slice(1) })); }
 function libRows() {
@@ -348,7 +472,7 @@ async function showViewer(r, tok) {
   await mountViewer($('#doc'), $('#side'), q.toString(), info => { if (tok === S.tok && $('#vtitle')) $('#vtitle').textContent = `${info.document_id} ${info.file}`; });
 }
 const tocOf = html => [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(m => ({ n: 2, id: m[1], text: m[2].replace(/<[^>]+>/g, '') }));
-const reading = (title, html, toc, cls) => `<div class="reading"><article class="${cls}"><h1>${esc(title)}</h1>${html}</article>${toc.length ? `<nav class="toc" aria-label="On this page"><h5>On this page</h5>${toc.map(t => `<a class="h${t.n}" data-scroll="${esc(t.id)}">${esc(t.text)}</a>`).join('')}</nav>` : ''}</div>`;
+const reading = (title, html, toc, cls, before = '') => `<div class="reading"><article class="${cls}">${before}<h1>${esc(title)}</h1>${html}</article>${toc.length ? `<nav class="toc" aria-label="On this page"><h5>On this page</h5>${toc.map(t => `<a class="h${t.n}" data-scroll="${esc(t.id)}">${esc(t.text)}</a>`).join('')}</nav>` : ''}</div>`;
 async function showDocs(r, tok) {
   $('#main').innerHTML = '<p class="lp__note">Loading.</p>';
   try { await D.load(); if (tok !== S.tok) return; drawPlist(); const p = await D.page(r.slug, S.defs); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, p.toc, 'mdbody md'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; drawChrome(); }
@@ -404,14 +528,17 @@ function paletteItems() {
   const items = [], r = S.r;
   if (r.area === 'cases' && r.id && S.info) stepsFor().forEach(s => s.views.forEach(v => items.push([`Steps in ${S.info.label}`, `${s.t}: ${v[1]}`, hrefCase(S.id, s.k, v[0]), s.st === 'locked' && s.k !== 'key' ? 'locked' : '', s.st === 'locked' && s.k !== 'key'])));
   items.push(['Areas', 'Document library', '#/library', ''], ['Areas', 'Case list', '#/cases', '']);
+  items.push(['Areas', 'Rules', '#/rules', ''], ['Areas', 'Reference data', '#/data', '']);
   all().forEach(c => items.push(['Cases', `${c.label}  ${c.insured}`, hrefCase(c.id), c.state]));
   METHOD_NAV.filter(m => m[0] !== 'networks' || S.presenter).forEach(([k, t]) => items.push(['Method', t, '#/method/' + k, '']));
   D.D.pages.forEach(p => items.push(['Documentation', p.title, '#/docs/' + p.slug, '']));
-  D.D.rules.forEach(x => items.push(['Rules', x.id, '#/docs/rule-' + encodeURIComponent(x.id), R.human(x.kind)]));
+  (S.rules.rows || []).forEach(x => items.push(['Rules', `${x.id}  ${x.title}`, '#/rules/' + encodeURIComponent(x.id), R.human(x.kind)]));
+  (S.data.list || []).forEach(t => items.push(['Reference data', t.name, '#/data/' + t.name, `${t.rows} rows`]));
   return items;
 }
 function onAct(el, e) {
   const a = el.dataset.act, v = el.dataset.v;
+  if (['orule', 'otable'].includes(a) && e.target && e.target.closest && e.target.closest('a[href]')) return;   // a link inside the row goes where it says
   if (a === 'scrim') { if (e.target === el) closeOverlay(); return; }
   if (a === 'cancel') return closeOverlay();
   if (a === 'confirm') { closeOverlay(); const f = takeConfirm(); return f && f(); }
@@ -421,7 +548,7 @@ function onAct(el, e) {
     toast(S.presenter ? 'Presenter tools on.' : 'Presenter tools off. The answer key, the comparison and Reset all runs are hidden.');
     if (!S.presenter && S.r.step === 'key') return go(hrefCase(S.id)); if (!S.presenter && S.r.area === 'method' && S.r.sec === 'networks') return go('#/method/overview'); return route();
   }
-  if (a === 'palette') { D.load().catch(() => 0); return openPalette(paletteItems(), go); }
+  if (a === 'palette') return Promise.all([D.load(), ensureRules(), ensureDataList()]).catch(() => 0).then(() => openPalette(paletteItems(), go));
   if (a === 'shortcuts') return modal({ title: 'Keyboard shortcuts', html: '<dl><dt><kbd>Ctrl K</kbd></dt><dd>Jump to a case, step or page</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close a panel, menu or window</dd></dl>', cancel: false });
   if (a === 'menu') return openMenu(el, [{ act: 'large', icon: 'check', label: S.large ? 'Normal text size' : 'Large text for projectors' }, { act: 'upload', icon: 'upload', label: 'Load a payload file' }, { hr: true },
     ...(S.r.id && S.run ? [{ act: 'reset', icon: 'trash', label: 'Reset this run', danger: true }] : []), ...(S.presenter ? [{ act: 'resetall', icon: 'trash', label: 'Reset all runs', danger: true }] : [])]);
@@ -438,6 +565,16 @@ function onAct(el, e) {
   if (a === 'gclear') { S.grid = { ...S.grid, tab: 'all', q: '', state: '', progress: '' }; drawGridControls(); return drawGridTable(); }
   if (a === 'sort') { S.grid.sort = S.grid.sort[0] === v ? [v, -S.grid.sort[1]] : [v, 1]; return drawGridTable(); }
   if (a === 'open') return go(hrefCase(v));
+  if (a === 'rsort') { S.rules.sort = S.rules.sort[0] === v ? [v, -S.rules.sort[1]] : [v, 1]; return drawRulesTable(); }
+  if (a === 'rclear') { Object.assign(S.rules, { q: '', kind: '', line: '', layer: '', status: '', state: '' }); drawRulesControls(); return drawRulesTable(); }
+  if (a === 'orule') return go('#/rules/' + encodeURIComponent(v));
+  if (a === 'dxsort') { S.data.sort = S.data.sort[0] === v ? [v, -S.data.sort[1]] : [v, 1]; return drawDataIndex(); }
+  if (a === 'otable') return go('#/data/' + encodeURIComponent(v));
+  if (a === 'dtab') { S.data.view = v; return drawTableView(S.tok); }
+  if (a === 'dsort') { const c = S.data.sort2; S.data.sort2 = c && c[0] === v ? [v, -c[1]] : [v, 1]; return drawTableRows(); }
+  if (a === 'dmore') { S.data.shown += 200; return drawTableRows(); }
+  if (a === 'dfdel') { delete S.data.f[v]; drawTableTools(); return drawTableRows(); }
+  if (a === 'dclear') { Object.assign(S.data, { q2: '', f: {}, asof: '', shown: 200 }); drawTableTools(); return drawTableRows(); }
   if (a === 'lsort') { S.lib.sort = S.lib.sort[0] === v ? [v, -S.lib.sort[1]] : [v, 1]; return drawLibTable(); }
   if (a === 'lmore') { S.lib.shown += 100; return drawLibTable(); }
   if (a === 'lclear') { Object.assign(S.lib, { q: '', case: '', type: '', form: '', leg: '', shown: 100 }); drawLibControls(); return drawLibTable(); }
@@ -461,6 +598,9 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target; if (t.closest && t.closest('.rv-form')) syncForms();
+  if (t.dataset && t.dataset.rsel) { S.rules[t.dataset.rsel] = t.value; drawRulesControls(); drawRulesTable(); }
+  if (t.dataset && t.dataset.dsel) { if (t.value) S.data.f[t.dataset.dsel] = t.value; else delete S.data.f[t.dataset.dsel]; S.data.shown = 200; drawTableTools(); drawTableRows(); }
+  if (t.id === 'dasof') { S.data.asof = t.value; S.data.shown = 200; drawTableTools(); drawTableRows(); }
   if (t.dataset && t.dataset.lsel) { S.lib[t.dataset.lsel] = t.value; S.lib.shown = 100; drawLibControls(); drawLibTable(); }
   if (t.dataset && t.dataset.sel) { S.grid[t.dataset.sel] = t.value; drawGridControls(); drawGridTable(); }
 });
@@ -468,6 +608,10 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'pq') { S.panel.q = t.value; drawPlist(); }
   else if (t.id === 'dq') { S.docsQ = t.value; drawPlist(); }
+  else if (t.id === 'rlq') { S.rules.q = t.value; drawRulesTable(); }
+  else if (t.id === 'dxq') { S.data.q = t.value; drawDataIndex(); }
+  else if (t.id === 'trq') { S.data.q2 = t.value; S.data.shown = 200; drawTableRows(); }
+  else if (t.id === 'dpq') { S.data.pq = t.value; drawPlist(); }
   else if (t.id === 'lq') { S.lib.q = t.value; S.lib.shown = 100; drawLibTable(); }
   else if (t.id === 'gq') { S.grid.q = t.value; drawGridTable(); }
 });

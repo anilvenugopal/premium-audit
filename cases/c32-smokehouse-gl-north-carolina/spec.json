@@ -1,0 +1,671 @@
+{
+ "case": "W32",
+ "folder": "c32-smokehouse-gl-north-carolina",
+ "seed": 5232,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0026:legal_name}}",
+ "policy": {
+  "line": "GL",
+  "number": "GL-NC-4410763",
+  "effective": "2025-04-01",
+  "expiration": "2026-04-01",
+  "primary_state": "NC",
+  "states_3a": [
+   "NC"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NC",
+    "class_code": "53374",
+    "basis": "gross_sales",
+    "amount": "2200000.0"
+   },
+   {
+    "state": "NC",
+    "class_code": "15224",
+    "basis": "gross_sales",
+    "amount": "640000.0"
+   },
+   {
+    "state": "NC",
+    "class_code": "99001",
+    "basis": "area",
+    "amount": "18000.0"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0101:legal_name}}",
+   "trade": "{{ORG-0101:names.1}}",
+   "address": "{{ORG-0101:street.street}}",
+   "city": "{{ORG-0101:street.csz}}",
+   "state": "NC",
+   "ui_account": "4492018",
+   "area_code": 828,
+   "signer": "{{PER-0098:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0098:legal_name}}",
+   "ein": "{{ORG-0101:fein}}",
+   "phone": "{{ORG-0101:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NC",
+   "city": "Hickory"
+  }
+ ],
+ "state_forms": {
+  "NC": {
+   "agency": "NORTH CAROLINA DIVISION OF EMPLOYMENT SECURITY",
+   "title": "EMPLOYER QUARTERLY TAX AND WAGE REPORT",
+   "taxable_wage_base": 32600,
+   "rate": 1.0
+  }
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Wanda Huffman",
+   "entity": "E1",
+   "dept": "PLANT",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Production",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0.02,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "968-40-7567"
+  },
+  {
+   "id": "101",
+   "name": "Dale Pruitt",
+   "entity": "E1",
+   "dept": "PLANT",
+   "kind": "hourly",
+   "rate": 18.0,
+   "state": "NC",
+   "location": "L1",
+   "title": "Production",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0.02,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "984-43-3232"
+  },
+  {
+   "id": "102",
+   "name": "Rosa Medina",
+   "entity": "E1",
+   "dept": "PLANT",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "NC",
+   "location": "L1",
+   "title": "Production",
+   "hire": null,
+   "term": null,
+   "fed": 0.08,
+   "k401": 0.02,
+   "state_rate": 0.0425,
+   "class": {
+    "insured": null,
+    "audited": null
+   },
+   "ssn": "956-42-5023"
+  }
+ ],
+ "pay_schedule": {
+  "first": "2025-01-03",
+  "last": "2026-04-24"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "extras": [],
+ "claims": [],
+ "gl_sales": [],
+ "underwriting": {
+  "submission_id": "SUB-2025-1190",
+  "operations_description": "Smoking and curing of meats for wholesale, a company retail store, and a rented warehouse.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0098:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0101:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-04-01",
+  "period_end": "2025-04-01",
+  "exposure": [],
+  "findings": []
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000702",
+  "engagement_id": "ENG-2026-000371",
+  "audit_type": "field",
+  "completed_at": "2026-05-13T00:00:00Z",
+  "records_received_date": "2026-04-27",
+  "requested_date": "2026-04-06",
+  "records_requested": [
+   "voluntary_audit_form",
+   "general_ledger"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-04-06",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Smoking and curing of meats, a company retail store and a rented warehouse",
+ "operations_source": "cover",
+ "officer_source": "cover",
+ "self_audit_doc": "worksheet",
+ "ledger_doc": "ledger",
+ "gl_payload": {
+  "basis_amounts": [
+   {
+    "doc": "worksheet",
+    "field": "basis[53374]",
+    "state": "NC",
+    "class_code": "53374",
+    "basis": "gross_sales"
+   },
+   {
+    "doc": "worksheet",
+    "field": "basis[15224]",
+    "state": "NC",
+    "class_code": "15224",
+    "basis": "gross_sales"
+   },
+   {
+    "doc": "worksheet",
+    "field": "basis[99001]",
+    "state": "NC",
+    "class_code": "99001",
+    "basis": "area"
+   }
+  ]
+ },
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Catawba Valley Smokehouse GL audit.pdf",
+   "lines": [
+    "From: {{PER-0098:legal_name}} <calvin@catawbasmokehouse.com>",
+    "Sent: Monday, April 27, 2026 2:30 PM",
+    "To: Premium Audit",
+    "Subject: GL audit",
+    "",
+    "Attached are the audit worksheet, the sales ledger summaries for the smokehouse and our company store, and the schedule of the warehouse we rent.",
+    "We smoke and cure meats and sell them wholesale, and we run a retail store at the plant. Some of the sales are on consignment, and we move goods from the smokehouse to the store each week. The worksheet is the gross receipts from the ledger.",
+    "{{PER-0098:legal_name}}",
+    "President"
+   ]
+  },
+  {
+   "key": "worksheet",
+   "type": "table_document",
+   "file": "GL audit worksheet Catawba Valley.pdf",
+   "record_type": "voluntary_audit_form",
+   "content": {
+    "doc_type": "voluntary_audit_form",
+    "header": [
+     "{{ORG-0023:legal_name}}",
+     "General Liability Audit Worksheet",
+     "Insured: {{ORG-0101:legal_name}}     Policy GL-NC-4410763     Period 04/01/2025 - 04/01/2026",
+     "Report the basis for each class"
+    ],
+    "cols": [
+     "Class",
+     "Description",
+     "Basis",
+     ">Amount"
+    ],
+    "rows": [
+     [
+      "53374",
+      "Food Products Mfg. - Dry",
+      "Gross sales",
+      "2,738,400"
+     ],
+     [
+      "15224",
+      "Meat Stores",
+      "Gross sales",
+      "842,300"
+     ],
+     [
+      "99001",
+      "Warehouse, rated by area",
+      "Area",
+      "28,800"
+     ]
+    ],
+    "widths": [
+     60,
+     230,
+     90,
+     100
+    ],
+    "font": 8,
+    "row_h": 15,
+    "extra_fields": [
+     {
+      "field": "basis[53374]",
+      "raw": "2,738,400",
+      "value": "2738400.0"
+     },
+     {
+      "field": "basis[15224]",
+      "raw": "842,300",
+      "value": "842300.0"
+     },
+     {
+      "field": "basis[99001]",
+      "raw": "28,800",
+      "value": "28800.0"
+     }
+    ],
+    "row_fields": [
+     "class",
+     "description",
+     "basis",
+     "amount"
+    ]
+   },
+   "treatment": "scanned"
+  },
+  {
+   "key": "ledger",
+   "type": "table_document",
+   "file": "Sales ledger summary manufacturing Apr25-Mar26.pdf",
+   "record_type": "sales_record",
+   "content": {
+    "doc_type": "general_ledger",
+    "header": [
+     "{{ORG-0101:legal_name}}",
+     "Sales ledger summary, smokehouse manufacturing",
+     "Period 04/01/2025 - 03/31/2026"
+    ],
+    "cols": [
+     "Account",
+     ">Amount",
+     ">Wholesale value"
+    ],
+    "rows": [
+     [
+      "Total charged for goods, operations performed",
+      "2,140,000.00",
+      ""
+     ],
+     [
+      "Total sales of consigned goods and warehouse receipts",
+      "186,400.00",
+      ""
+     ],
+     [
+      "Goods moved to the insureds own store, at wholesale value",
+      "412,000.00",
+      "398,500.00"
+     ],
+     [
+      "Sales and excise taxes collected and remitted",
+      "132,800.00",
+      ""
+     ],
+     [
+      "Finance charges shown separately",
+      "18,300.00",
+      ""
+     ],
+     [
+      "Freight billed separately",
+      "41,250.00",
+      ""
+     ],
+     [
+      "Credits for returns and repossessions, and allowances for damaged goods",
+      "22,600.00",
+      ""
+     ]
+    ],
+    "widths": [
+     330,
+     90,
+     90
+    ],
+    "font": 8,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "ledger-store",
+   "type": "table_document",
+   "file": "Sales ledger summary company store Apr25-Mar26.pdf",
+   "record_type": "sales_record",
+   "content": {
+    "doc_type": "general_ledger",
+    "header": [
+     "{{ORG-0101:legal_name}}",
+     "Sales ledger summary, company store",
+     "Period 04/01/2025 - 03/31/2026"
+    ],
+    "cols": [
+     "Account",
+     ">Amount",
+     ">Wholesale value"
+    ],
+    "rows": [
+     [
+      "Total charged for goods, operations performed",
+      "842,300.00",
+      ""
+     ],
+     [
+      "Sales and excise taxes collected and remitted",
+      "58,900.00",
+      ""
+     ],
+     [
+      "Credits for returns and repossessions, and allowances for damaged goods",
+      "9,800.00",
+      ""
+     ]
+    ],
+    "widths": [
+     330,
+     90,
+     90
+    ],
+    "font": 8,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "lease",
+   "type": "table_document",
+   "file": "Warehouse lease space schedule.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0101:legal_name}}",
+     "Warehouse at 1400 Tate Boulevard, rented under a lease",
+     "Space schedule attached to the lease, in square feet"
+    ],
+    "cols": [
+     "Space",
+     ">Area",
+     ">Mechanical use only"
+    ],
+    "rows": [
+     [
+      "Warehouse floor",
+      "20,000",
+      "0"
+     ],
+     [
+      "Mezzanine storage",
+      "4,000",
+      "0"
+     ],
+     [
+      "Boiler and compressor room",
+      "3,000",
+      "3,000"
+     ],
+     [
+      "Warehouse office",
+      "1,800",
+      "0"
+     ]
+    ],
+    "widths": [
+     220,
+     90,
+     110
+    ],
+    "font": 8,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "dec",
+   "type": "gl_declarations",
+   "file": "CGL declarations GL-NC-4410763.pdf",
+   "record_type": "gl_declarations",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0026:legal_name}}",
+    "policy_number": "GL-NC-4410763",
+    "period_from": "04/01/2025",
+    "period_to": "04/01/2026",
+    "name": "{{ORG-0101:legal_name}}",
+    "address": "{{ORG-0101:street.street}}",
+    "city": "{{ORG-0101:street.csz}}",
+    "form_of_business": "Corporation",
+    "limits": [
+     [
+      "Each occurrence",
+      "1,000,000"
+     ],
+     [
+      "General aggregate",
+      "2,000,000"
+     ],
+     [
+      "Products-completed operations aggregate",
+      "2,000,000"
+     ],
+     [
+      "Personal and advertising injury",
+      "1,000,000"
+     ],
+     [
+      "Damage to premises rented to you",
+      "100,000"
+     ],
+     [
+      "Medical expense, any one person",
+      "5,000"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-fd",
+   "type": "business_registration",
+   "file": "NC SOS annual report Catawba Valley Smokehouse 2025.pdf",
+   "content": {
+    "state_title": "North Carolina Department of the Secretary of State",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "0930772",
+    "name": "{{ORG-0101:legal_name}}",
+    "jurisdiction": "North Carolina",
+    "year": "2025",
+    "principal_address": "{{ORG-0101:street.street}}",
+    "principal_city": "{{ORG-0101:street.csz}}",
+    "agent_name": "{{PER-0098:legal_name}}",
+    "agent_address": "{{ORG-0101:street.street}}",
+    "agent_city": "{{ORG-0101:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0098:legal_name}}",
+      "President",
+      "{{ORG-0101:street.street}}, {{ORG-0101:street.csz}}"
+     ]
+    ],
+    "filed": "04/10/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "lease",
+   "file": "Warehouse lease space schedule copy.pdf",
+   "treatment": "faxed",
+   "description": "The space schedule of the warehouse lease arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "gl.spaces"
+   ]
+  }
+ ],
+ "expected": {
+  "reason_code": "gross_sales_rule_24_and_area"
+ },
+ "narrative": "# Case W32: {{ORG-0101:names.1}}, Hickory, North Carolina\n\nGeneral liability final audit, field audit. Policy GL-NC-4410763, 1 April 2025 to 1 April 2026, written by {{ORG-0023:legal_name}}. North Carolina.\n\n## The insured's year\n\n{{ORG-0101:names.1}} smokes and cures meats and sells them wholesale. It has three rated classes: the smokehouse manufacturing, rated on gross sales (53374), a retail store at the plant, rated on gross sales (15224), and a warehouse it rents, rated by area (99001, the project's test class). The policy estimated $2,200,000 of smokehouse sales, $640,000 of store sales and 18,000 square feet.\n\nThe sales ledger of the smokehouse carries items that the Rule 24 table treats in different ways. Sales of consigned goods are included. Goods the smokehouse moves to its own store count at their wholesale value, $398,500, and not at the transfer value of $412,000. Sales tax collected, finance charges shown separately, freight billed separately and credits for returns are not part of gross sales. The store's ledger carries sales tax and returns.\n\nThe warehouse schedule lists four spaces. The boiler and compressor room is used for mechanical equipment only, which is all of its floor and more than half, so it does not count.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The space schedule of the warehouse lease arrived twice, once by fax |\n\n## Expected results\n\nGross sales in class 53374 are $2,509,950.00: the charged total of $2,140,000.00, consigned goods of $186,400.00 and the goods moved to the store at $398,500.00, less $214,950.00 of tax, finance charges, freight and returns. Gross sales in class 15224 are $773,600.00. The area of class 99001 is 25,800 square feet. All three are higher than the estimates, so F12 raises an additional premium for each gross sales class and F1 for the area class. The outcome is complete with additional premium.\n",
+ "registration_doc": "sos-fd",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "guide": {
+  "summary": "A North Carolina smokehouse with a retail store, consigned goods, finance charges and goods moved to its own store, and a rented warehouse rated by area, so the audit builds gross sales line by line from the ledger and counts the warehouse area.",
+  "scenario": "Catawba Valley Smokehouse, Inc. smokes and cures meats in Hickory. Its general liability policy with Allegheny Atlantic Insurance Company ran from 1 April 2025 to 1 April 2026 and rates three classes.\n\n| Class | Basis | Estimate | Audited |\n| --- | --- | --- | --- |\n| 53374 Food Products Mfg.\u2014Dry | Gross sales | $2,200,000 | $2,509,950.00 |\n| 15224 Meat Stores | Gross sales | $640,000 | $773,600.00 |\n| 99001 Warehouse, rated by area (test class) | Square feet | 18,000 | 25,800 |\n\nThe rule for gross sales builds each class's sales from its ledger lines with the Rule 24 table. A line the table includes is added and a line it deducts is subtracted. Goods the smokehouse moves to its own store count at wholesale value. The rule for area counts every space except a floor used only for mechanical equipment, where that use is at least half of it. The insured's worksheet reported the gross receipts of the ledger, $2,738,400 for the smokehouse, and 28,800 square feet, and both differ from the audited figures. The space schedule arrived twice.",
+  "files": {
+   "cover": "The president's note with the records",
+   "worksheet": "The insured's audit worksheet, with the basis it reports for each class. Scanned",
+   "ledger": "The sales ledger summary of the smokehouse, by item",
+   "ledger-store": "The sales ledger summary of the company store, by item",
+   "lease": "The space schedule of the rented warehouse. Planted: it arrived twice",
+   "dec": "The general liability declarations",
+   "sos-fd": "The North Carolina annual report, naming the President"
+  },
+  "provenance_examples": [
+   "Two values show W32's evidence.",
+   "",
+   "The gross sales and the area the rules built:",
+   "",
+   "```json\n[\n  {\"class_code\": \"53374\", \"audited\": 2509950.0},\n  {\"class_code\": \"15224\", \"audited\": 773600.0},\n  {\"class_code\": \"99001\", \"audited\": 25800.0}\n]\n```",
+   "",
+   "One ledger line, with its printed text and place:",
+   "",
+   "```json\n{\"item\": \"Goods moved to the insureds own store, at wholesale value\", \"amount\": 412000.0, \"wholesale_value\": 398500.0}\n```"
+  ]
+ },
+ "gl_ledger": [
+  {
+   "state": "NC",
+   "class_code": "53374",
+   "doc": "ledger",
+   "lines": [
+    {
+     "item": "Total charged for goods, operations performed",
+     "amount": "2140000.00"
+    },
+    {
+     "item": "Total sales of consigned goods and warehouse receipts",
+     "amount": "186400.00"
+    },
+    {
+     "item": "Goods moved to the insureds own store, at wholesale value",
+     "amount": "412000.00",
+     "wholesale_value": "398500.00"
+    },
+    {
+     "item": "Sales and excise taxes collected and remitted",
+     "amount": "132800.00"
+    },
+    {
+     "item": "Finance charges shown separately",
+     "amount": "18300.00"
+    },
+    {
+     "item": "Freight billed separately",
+     "amount": "41250.00"
+    },
+    {
+     "item": "Credits for returns and repossessions, and allowances for damaged goods",
+     "amount": "22600.00"
+    }
+   ]
+  },
+  {
+   "state": "NC",
+   "class_code": "15224",
+   "doc": "ledger-store",
+   "lines": [
+    {
+     "item": "Total charged for goods, operations performed",
+     "amount": "842300.00"
+    },
+    {
+     "item": "Sales and excise taxes collected and remitted",
+     "amount": "58900.00"
+    },
+    {
+     "item": "Credits for returns and repossessions, and allowances for damaged goods",
+     "amount": "9800.00"
+    }
+   ]
+  }
+ ],
+ "gl_area": [
+  {
+   "state": "NC",
+   "class_code": "99001",
+   "doc": "lease",
+   "spaces": [
+    {
+     "area": "20000",
+     "mechanical_area": "0"
+    },
+    {
+     "area": "4000",
+     "mechanical_area": "0"
+    },
+    {
+     "area": "3000",
+     "mechanical_area": "3000"
+    },
+    {
+     "area": "1800",
+     "mechanical_area": "0"
+    }
+   ]
+  }
+ ]
+}

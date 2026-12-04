@@ -50,6 +50,17 @@ class GLPayloadEvaluation(PayloadEvaluation, GLEvaluation):
         spec['policy'].pop('endorsements', None); spec['policy']['endorsements'] = []
         classes = {c for (_, c) in self.estimates} if hasattr(self, 'estimates') else set()
         spec['gl_payroll'] = True   # the payroll definition of general liability applies to every payroll class
+        gl = self.pl.p.get('gl') or {}; groups = {}
+        for e in gl.get('sales_ledger') or []:
+            if not e.get('class_code') or not val(e['class_code']): continue          # a line with no class belongs to the monthly ledger of the one gross sales class
+            g = groups.setdefault((self.pl.state, val(e['class_code'])), {'state': self.pl.state, 'class_code': val(e['class_code']), 'lines': []})
+            g['lines'].append(dict({'item': val(e['item']), 'amount': str(dec(e['amount']))}, **({'wholesale_value': str(dec(e['wholesale_value']))} if e.get('wholesale_value') and dec(e['wholesale_value']) is not None else {})))
+        if groups: spec['gl_ledger'] = list(groups.values())
+        spaces = {}
+        for sp in gl.get('spaces') or []:
+            a = spaces.setdefault((self.pl.state, val(sp['class_code'])), {'state': self.pl.state, 'class_code': val(sp['class_code']), 'spaces': []})
+            a['spaces'].append(dict({'area': str(dec(sp['area']))}, **({'mechanical_area': str(dec(sp['mechanical_area']))} if sp.get('mechanical_area') and dec(sp['mechanical_area']) is not None else {})))
+        if spaces: spec['gl_area'] = list(spaces.values())
         return spec
 
     # ---------------- gaps in the records of sales
@@ -81,6 +92,7 @@ class GLPayloadEvaluation(PayloadEvaluation, GLEvaluation):
         sales = self.gross_sales()
         if sales is not None: aud[sales[0]] = aud.get(sales[0], D(0)) + sales[1]
         self.add_subcontract_cost(aud, work)
+        self.add_gl_groups(aud, work)
         return {k: m(v) for k, v in aud.items() if v}, {}, work
 
     def carrier_rule(self, rule_id):
@@ -127,13 +139,14 @@ class GLPayloadEvaluation(PayloadEvaluation, GLEvaluation):
     def gross_sales(self):
         """Gross sales from the ledger lines, month by month. The base is the lines the journal total of receipts counts. A line the Rule 24 table deducts (sales tax, returns) is taken off it,
         counted in the journal or not. Intercompany sales are in the journal total and are taken off where the carrier rule excludes them."""
-        led = self.pl.p.get('gl', {}).get('sales_ledger') or []
+        led = [e for e in (self.pl.p.get('gl', {}).get('sales_ledger') or []) if not (e.get('class_code') and val(e['class_code']))]
         if not led: return None
         key = self.sales_class()
         if key is None: return None
         excl = self.carrier_rule('intercompany_sales_between_named_insureds') == 'exclude'
         table = self.pack.lookup('gl_sales_items', self.as_of, state='ALL'); total = D(0)
         for e in led:
+            if e.get('class_code') and val(e['class_code']): continue
             if not (self.pl.start <= dt.date.fromisoformat(e['month'] + '-01') <= self.pl.end): continue
             item = val(e['item']); amt = dec(e['amount'])
             row = next((r for r in table if r['item'] == item or r['item'].startswith(item)), None)

@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.gzip import GZipMiddleware
-from demo import library as LIB, runs as RUNS, definitions as DEFS, docs as DOCS, rules as RULES
+from demo import library as LIB, runs as RUNS, definitions as DEFS, docs as DOCS, rules as RULES, refdata as REF
 
 app = FastAPI(title='Premium audit demonstration')
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -115,6 +115,17 @@ PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md'), 'engin
          'rule-records': ('Rule records', 'reference/rules/README.md'), 'rule-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md'),
          'reference-pack': ('The reference pack', 'reference/README.md'), 'reference-tables': ('The reference tables', 'reference/data/README.md'),
          'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md'), 'specification': ('Enhancement specification, release 2', 'docs/premium-audit-enhancement-spec.md')}
+
+
+@app.get('/api/data')
+def data_tables(): return REF.listing()
+
+
+@app.get('/api/data/{name}')
+def data_table(name: str):
+    t = REF.table(name)
+    if t is None: raise HTTPException(404, 'no such reference table')
+    return t
 
 
 @app.get('/api/pages')

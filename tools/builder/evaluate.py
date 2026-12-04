@@ -821,7 +821,30 @@ class GLEvaluation(Evaluation):
                 else: unins += amt
             if unins:
                 key = (s['state'], s['gl_trade_class']); aud[key] = aud.get(key, D(0)) + unins; work['uninsured'].append((s, unins, None))
+        self.add_gl_groups(aud, work)
         return {k: m(v) for k, v in aud.items()}, {}, work
+
+    def run_gl_groups(self, ctx):
+        for g in self.spec.get('gl_ledger', []): self.engine.run('GL-GROSS-SALES', ctx, sales=self.gl_ledger_item(g))
+        for a in self.spec.get('gl_area', []): self.engine.run('GL-AREA-ADMISSIONS-TOTAL-COST', ctx, exposure=self.gl_space_item(a))
+
+    def gl_ledger_item(self, g):
+        """A ledger of one class as GL-GROSS-SALES reads it: the lines with their amounts, and the wholesale value of goods moved to the insured's own store."""
+        return {'ledger': [dict({'item': l['item'], 'amount': D(str(l['amount']))}, **({'wholesale_value': D(str(l['wholesale_value']))} if l.get('wholesale_value') is not None else {})) for l in g['lines']], 'intercompany_endorsement': bool(g.get('intercompany_endorsement'))}
+
+    def gl_space_item(self, a):
+        return {'state': a['state'], 'class_code': a['class_code'], 'spaces': [dict({'area': D(str(sp['area']))}, **({'mechanical_area': D(str(sp['mechanical_area']))} if sp.get('mechanical_area') is not None else {})) for sp in a['spaces']]}
+
+    def add_gl_groups(self, aud, work):
+        """The exposure of the classes whose basis the rules build: gross sales from the ledger lines of a class (GL-GROSS-SALES) and area from the spaces of a class (GL-AREA-ADMISSIONS-TOTAL-COST), run quietly here and again with their traces in the result."""
+        for g in self.spec.get('gl_ledger', []):
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('GL-GROSS-SALES', one, sales=self.gl_ledger_item(g))
+            key = (g['state'], g['class_code']); aud[key] = aud.get(key, D(0)) + one.acc['gl_sales']['premises_operations_base']
+        for a in self.spec.get('gl_area', []):
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('GL-AREA-ADMISSIONS-TOTAL-COST', one, exposure=self.gl_space_item(a))
+            key = (a['state'], a['class_code']); aud[key] = aud.get(key, D(0)) + one.acc['gl_exposure'][-1]['exposure']
 
     def gl_sublines(self, exp):
         """The premium of each subline (premises and operations, products and completed operations) by state, at the carrier multiplier, for the carrier minimum of each subline."""
@@ -861,7 +884,7 @@ class GLEvaluation(Evaluation):
         spec = self.spec; ex = spec['expected']; self.engine.trace = []
         aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
         ctx.vars.update(ex=ex, noncompliant=False, dep=self.premium(self.estimates)[1], interim=D(0), date_check=date_check)
-        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx, payroll=(self.gl_payroll_items() or None) if spec.get('gl_payroll') else None); self.run_stage('finding', ctx)
+        self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx, payroll=(self.gl_payroll_items() or None) if spec.get('gl_payroll') else None); self.run_gl_groups(ctx); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))

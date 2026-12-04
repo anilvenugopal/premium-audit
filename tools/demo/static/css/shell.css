@@ -216,3 +216,11 @@ a.step:hover{text-decoration:none;background:var(--surface-hover)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 table.cg tr.plain{cursor:default} table.cg tr.plain:hover{background:none}
+td.wrapc{white-space:normal;max-width:360px}
+table.cg th.num,table.cg td.num{text-align:right}
+.fchip{display:inline-flex;gap:4px;align-items:center;height:26px;padding:0 4px 0 10px;border-radius:var(--r-pill);background:var(--surface-selected);border:1px solid var(--tone-info-bd);color:var(--brand);font-size:var(--fs-sm)}
+.fchip button{border:0;background:none;color:inherit;font-size:16px;line-height:1;padding:0 6px;border-radius:var(--r-pill)}
+.fchip button:hover{background:var(--surface-selected-strong)}
+.asof{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-md);color:var(--text-2)} .asof .input{width:150px}
+.card__body{padding:var(--sp-4) var(--sp-5)}
+.page h1 .mono{font-size:inherit}

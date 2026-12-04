@@ -2606,6 +2606,22 @@
                 "type": "string",
                 "pattern": "^[0-9]{4}-[0-9]{2}$"
               },
+              "class_code": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/string_env"
+                  }
+                ],
+                "description": "The class the line belongs to, where a policy has ledgers for more than one class"
+              },
+              "wholesale_value": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/money_env"
+                  }
+                ],
+                "description": "The wholesale value, for goods moved to the insured's own store"
+              },
               "evidence": {
                 "type": "array",
                 "items": {
@@ -2630,6 +2646,39 @@
             }
           ],
           "description": "Area, in square feet"
+        },
+        "spaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "area": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/number_env"
+                  }
+                ],
+                "description": "Area of the space, in square feet"
+              },
+              "mechanical_area": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/number_env"
+                  }
+                ],
+                "description": "The part of the space used only for building maintenance or mechanical equipment, in square feet"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "class_code",
+              "area"
+            ]
+          },
+          "description": "The spaces of an area-rated class"
         },
         "admissions": {
           "allOf": [
