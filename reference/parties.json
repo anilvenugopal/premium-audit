@@ -2811,6 +2811,40 @@
    ],
    "send_to_matching": true,
    "phone": "(201) 555-0132"
+  },
+  {
+   "party_id": "ORG-0094",
+   "legal_name": "Cumberland Sign & Graphics, Inc.",
+   "entity_type": "corporation",
+   "fein": "07-2284916",
+   "names": [
+    {
+     "name": "Cumberland Sign & Graphics, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Cumberland Sign & Graphics",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2204 Memorial Boulevard, Suite 6",
+     "city": "Murfreesboro",
+     "state": "TN",
+     "zip": "37129"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W25",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(615) 555-0164"
   }
  ],
  "people": [
@@ -4526,6 +4560,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0086",
+   "name": "Wesley Tackett",
+   "names": [
+    {
+     "name": "Wesley Tackett",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W25",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0087",
+   "name": "Marcy Gaither",
+   "names": [
+    {
+     "name": "Marcy Gaither",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W25",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5096,6 +5166,13 @@
   {
    "from": "PER-0084",
    "to": "ORG-0093",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0086",
+   "to": "ORG-0094",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"

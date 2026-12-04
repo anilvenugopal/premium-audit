@@ -1,0 +1,67 @@
+{
+  "account": {
+    "name": "Cumberland Sign & Graphics, Inc.",
+    "producer": "Volunteer State Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-TN-905276",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-16",
+        "expiration_date": "2026-03-16",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Cumberland Sign & Graphics, Inc.",
+            "fein": "07-2284916",
+            "address": "2204 Memorial Boulevard, Suite 6",
+            "city": "Murfreesboro, TN 37129"
+          }
+        ],
+        "states_3a": [
+          "TN"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "TN",
+            "city": "Murfreesboro"
+          }
+        ],
+        "classes": [
+          {
+            "state": "TN",
+            "class_code": "99020",
+            "basis": "payroll",
+            "estimated_exposure": "330000",
+            "rate": "3.40"
+          },
+          {
+            "state": "TN",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "36000",
+            "rate": "0.11"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "TN",
+            "experience_mod": "1.02",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

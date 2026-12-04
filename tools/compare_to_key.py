@@ -35,6 +35,7 @@ def view(res, keymap=None):
         'requests': sorted(r['record_type'] for r in res['records_requests']),
         'steps': [(s['step'], money(s.get('output'))) for s in res['premium']['steps']],
         'collectability': res.get('collectability'),
+        'audit_period': (res.get('date_check') or {}).get('audit_period'),
         'rules': dict(collections.Counter(t['rule_id'] for t in res['trace'])),         # which rules ran, and how many times
     }
 

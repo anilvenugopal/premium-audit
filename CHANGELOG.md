@@ -1295,3 +1295,17 @@ Changes this needed:
 - **Tests.** The tests that count the cases in the folder pass unchanged.
 
 Checks: quality check, provenance check and document check on W29 have no errors, the engine equals the key with no accepted difference, and the pipeline shows no open difference.
+
+### 2026-12-04, case W25: a Tennessee sign maker and an audit period of whole months
+
+Cases rebuilt: W25 (new). Result changes: none to the other cases. W25: final premium 15,506.05, deposit 11,564.57, additional premium 3,941.48, outcome complete with additional premium, audit period 1 March 2025 to 28 February 2026.
+
+Cumberland Sign & Graphics, Inc. (Murfreesboro, a shop class and a clerical class, policy 16 March 2025 to 16 March 2026) keeps its payroll by calendar month, so the carrier set the audit period to the months it touches. The rule for the audit period accepts it because both ends are 15 days from the policy period, inside the 30 day tolerance. The register covers February 2025 to April 2026 and the 941s and wage reports cover five quarters, so the date check sets aside the checks outside the audit period and splits the quarterly records that cross it.
+
+Changes this needed:
+- **Reference pack.** Test class 99020, Sign Manufacturing and Installation Shop, with Tennessee rates for the three editions, labelled `design_decision` like the W9 test class. The bureau class for a sign shop was not confirmed. The generator keeps a note for each test class, so W9's rows are unchanged.
+- **Payload.** `policy.audit_period` (already in schema 0.4) is filled from the carrier's workflow record (`AP`), dated as of the day it was set.
+- **The answer key and the engine.** The audit period replaces the policy period for every fact the rules read. The answer key's truth, the date check and the engine's payload reader take it from the case or the payload, and the rule `AUDIT-PERIOD` runs in the check stage and leaves the period it accepted in the trace. The comparison with the key now compares the audit period.
+- **Tests.** Unchanged.
+
+Checks: the quality check on W25 has no errors, with two OCR warnings on the faxed copy of a wage report. The provenance check has no errors. The engine equals the key with no accepted difference, and the pipeline shows no open difference.

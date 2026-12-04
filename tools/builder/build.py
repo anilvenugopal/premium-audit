@@ -185,7 +185,7 @@ class Case:
                           [{'invoice_id': f"MR-{r['month']}", 'date': r['billed_date'], 'type': 'monthly_report', 'amount': str(r['billed'])} for r in s.get('monthly_reports', [])],
               'interim_adjustments': self.cancellation_credit(pol, dep), 'balance': '0.00'}, os.path.join(self.dir, 'systems', 'billing.json'))
         dump(s.get('underwriting', {}), os.path.join(self.dir, 'systems', 'underwriting.json'))
-        dump(dict(s['audit'], **({'dispute_date': s['revision']['dispute_date']} if (s.get('revision') or {}).get('dispute_date') else {}), received=[{'document_id': l['document_id'], 'file': l['file']} for l in self.labels]), os.path.join(self.dir, 'systems', 'audit_workflow.json'))
+        dump(dict(s['audit'], **({'audit_period': s['policy']['audit_period']} if s['policy'].get('audit_period') else {}), **({'dispute_date': s['revision']['dispute_date']} if (s.get('revision') or {}).get('dispute_date') else {}), received=[{'document_id': l['document_id'], 'file': l['file']} for l in self.labels]), os.path.join(self.dir, 'systems', 'audit_workflow.json'))
         dump(s.get('prior_audit', {}), os.path.join(self.dir, 'systems', 'prior_audit.json'))
         with open(os.path.join(self.dir, 'systems', 'claims.csv'), 'w', newline='') as f:
             w = csv.writer(f); w.writerow(['claim_id', 'date_of_loss', 'claimant_name', 'claimant_last4', 'employer_entity_id', 'occupation', 'accident_state', 'status'])

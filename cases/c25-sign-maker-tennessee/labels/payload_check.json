@@ -1,0 +1,20 @@
+{
+ "counts": {
+  "confirmed_ocr": 20,
+  "confirmed": 1595,
+  "unreadable_ocr": 2,
+  "confirmed_ocr_region": 5
+ },
+ "problems": [
+  {
+   "level": "warning",
+   "where": ".records.received[].period_start part",
+   "message": "D016 page 1: OCR does not find '09/30/2025'"
+  },
+  {
+   "level": "warning",
+   "where": ".records.received[].period_end part",
+   "message": "D016 page 1: OCR does not find '09/30/2025'"
+  }
+ ]
+}

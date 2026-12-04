@@ -17,6 +17,7 @@ class Truth:
         self.spec, self.rng = spec, rng
         pol = spec['policy']
         self.period_start, self.period_end = _date(pol['effective']), _date(pol['expiration']) - dt.timedelta(days=1)
+        if pol.get('audit_period'): self.period_start, self.period_end = _date(pol['audit_period']['from']), _date(pol['audit_period']['to'])      # an audit period inside the tolerance of the policy period replaces it (rule AUDIT-PERIOD)
         self.entities = {}
         for e in spec['entities']:
             e = dict(e); e.setdefault('ein', ein(rng)); e.setdefault('phone', phone(rng, e.get('area_code', 615)))

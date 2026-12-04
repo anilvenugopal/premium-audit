@@ -78,6 +78,8 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
                   'line': pl.line, 'named_insureds': [n['entity_id'] for n in pol['named_insureds']], 'stop_gap_states': [val(s) for s in pol['stop_gap_states']], 'federal_endorsements': [val(f) for f in pol['federal_endorsements']],
                   'endorsements': [{'change_type': val(e['change_type']), 'waiver_type': val(e.get('waiver_type')), 'classes': [val(c) for c in e.get('classes') or []] or None, 'state': pl.state} for e in pol['endorsements']],
                   'estimates': [{'state': k[0], 'class_code': k[1], 'amount': str(v)} for k, v in self.estimates.items()]}
+        ap = pol.get('audit_period')
+        if ap and val(ap.get('from')) and val(ap.get('to')): policy['audit_period'] = {'from': val(ap['from']), 'to': val(ap['to'])}
         if pol.get('wage_credit_program') and val(pol['wage_credit_program']): policy['wage_credit_program'] = val(pol['wage_credit_program'])
         sch = pol.get('schedule_rating')
         if sch and val(sch.get('percent')) is not None: policy['schedule_rating'] = {'inception_percent': float(val(sch['percent']))}

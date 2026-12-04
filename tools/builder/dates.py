@@ -375,6 +375,8 @@ def _facts(payload):
 def date_check(payload, timelines, held=None):
     """Sorts the facts the rules read against the audit period, using only the payload's dates."""
     per = payload['policy']['period']; A = dt.date.fromisoformat(per['effective_date']['value']); B = dt.date.fromisoformat(per['expiration_date']['value']) - dt.timedelta(days=1)
+    ap = payload['policy'].get('audit_period')
+    if ap and ap.get('from', {}).get('value') and ap.get('to', {}).get('value'): A, B = dt.date.fromisoformat(ap['from']['value']), dt.date.fromisoformat(ap['to']['value'])      # the audit period the carrier set, which the rule AUDIT-PERIOD accepted
     rtype = {r['document_id']: r['record_type'] for r in payload['records']['received']}
     rec = {}; unknown = {}; used = 0
     for path, env, doc in _facts(payload):

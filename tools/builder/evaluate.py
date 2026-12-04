@@ -515,7 +515,7 @@ class Evaluation:
         ctx.vars.update(ex=ex, noncompliant=noncompliant, dep=self.deposit(), interim=self.monthly_interim() if spec.get('monthly_reports') else D(0), date_check=date_check)
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
-        self.run_stage('check', ctx, verifications=self.federal_forms() or None)
+        self.run_stage('check', ctx, verifications=self.federal_forms() or None, **self.period_given())
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange'),
                                   ('STANDARD-EXCEPTION-FIELD-DUTIES', 'employees', 'field_duties'), ('DIVISION-OF-PAYROLL', 'employees', 'division')):
@@ -616,6 +616,13 @@ class Evaluation:
         """The facts for RETURN-PREMIUM-TIMING: the state and the day the audit was completed, for a case that asks for the check and whose audit returns premium."""
         if not self.spec.get('return_premium_deadline') or ctx.vars.get('code') != 'complete_return_premium': return {}
         return {'refund': {'state': self.spec['policy']['primary_state'], 'audit_completed_on': self.spec['audit']['completed_at'][:10]}}
+
+    def period_given(self):
+        """The facts for AUDIT-PERIOD: the policy period and the audit period the carrier set. Only a case whose workflow sets an audit period asks for the check."""
+        ap = self.spec['policy'].get('audit_period')
+        if not ap: return {}
+        pol = self.spec['policy']
+        return {'period': {'policy_start': pol['effective'], 'policy_end': (dt.date.fromisoformat(pol['expiration']) - dt.timedelta(days=1)).isoformat(), 'audit_from': ap['from'], 'audit_to': ap['to']}}
 
     def clock_given(self, ctx):
         """The facts for AUDIT-CLOCK: the state, the end of the policy, the day the audit was completed and the day the notice of additional premium was sent. Only a case whose workflow records a notice asks for the check."""
