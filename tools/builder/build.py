@@ -89,7 +89,7 @@ class Case:
         """The return premium credited at cancellation, pro rata on days unearned, as the billing system records it.
         Only a cancelled policy closed without an audit applies it, so only such a policy carries it."""
         canc = pol.get('cancellation')
-        if not canc or self.spec['audit'].get('response') != 'none': return []
+        if not canc: return []
         eff, exp_, cd = (dt.date.fromisoformat(x) for x in (pol['effective'], pol['expiration'], canc['date']))
         credit = -m(D(str(dep)) * D((exp_ - cd).days) / D((exp_ - eff).days))
         return [{'adjustment_id': 'CX-1', 'type': 'cancellation_return_premium', 'date': canc['date'], 'period_start': canc['date'], 'period_end': pol['expiration'], 'amount': str(credit)}]
@@ -174,7 +174,7 @@ class Case:
                          'periods': [{'period_id': 'PP-1', 'effective_date': pol['effective'], 'expiration_date': pol['expiration'], 'cancelled': bool(pol.get('cancellation')),
                                       **({'cancellation_date': pol['cancellation']['date'], 'cancellation_initiated_by': pol['cancellation']['initiated_by']} if pol.get('cancellation') else {}),
                                       'named_insureds': [dict({'entity_id': e, 'name': self.truth.entities[e]['name'], 'fein': self.truth.entities[e]['ein'], 'address': self.truth.entities[e]['address'], 'city': self.truth.entities[e]['city']}, **({'effective_date': f} if f else {})) for e, f in self.named],
-                                      'states_3a': pol['states_3a'], 'states_3c': pol['states_3c'], 'locations': s.get('locations', []),
+                                      'states_3a': pol['states_3a'], 'states_3c': pol['states_3c'], 'locations': s.get('locations', []), **({'wage_credit_program': pol['wage_credit_program']} if pol.get('wage_credit_program') else {}), **({'assigned_risk': pol['assigned_risk']} if pol.get('assigned_risk') else {}), **({'premium_credits': [{'type': c_['type'], 'state': c_['state']} for c_ in pol['premium_credits']]} if pol.get('premium_credits') else {}),
                                       'classes': [{'state': e['state'], 'class_code': e['class_code'], 'basis': e.get('basis', 'payroll'), 'estimated_exposure': e['amount'], 'rate': str(ev.rate(e['state'], e['class_code']))} for e in pol['estimates']],
                                       'rating_factors': [{'state': pol['primary_state'], 'experience_mod': pol.get('experience_mod', '1.00'), 'premium_discount_table': 'type_a', **({'schedule_rating': pol['schedule_rating']['inception_percent']} if pol.get('schedule_rating') else {})}],
                                       **({'employers_liability_limits': pol['employers_liability_limits']} if pol.get('employers_liability_limits') else {}),
@@ -185,7 +185,7 @@ class Case:
                           [{'invoice_id': f"MR-{r['month']}", 'date': r['billed_date'], 'type': 'monthly_report', 'amount': str(r['billed'])} for r in s.get('monthly_reports', [])],
               'interim_adjustments': self.cancellation_credit(pol, dep), 'balance': '0.00'}, os.path.join(self.dir, 'systems', 'billing.json'))
         dump(s.get('underwriting', {}), os.path.join(self.dir, 'systems', 'underwriting.json'))
-        dump(dict(s['audit'], **({'dispute_date': s['revision']['dispute_date']} if (s.get('revision') or {}).get('dispute_date') else {}), received=[{'document_id': l['document_id'], 'file': l['file']} for l in self.labels]), os.path.join(self.dir, 'systems', 'audit_workflow.json'))
+        dump(dict(s['audit'], **({'audit_period': s['policy']['audit_period']} if s['policy'].get('audit_period') else {}), **({'dispute_date': s['revision']['dispute_date']} if (s.get('revision') or {}).get('dispute_date') else {}), received=[{'document_id': l['document_id'], 'file': l['file']} for l in self.labels]), os.path.join(self.dir, 'systems', 'audit_workflow.json'))
         dump(s.get('prior_audit', {}), os.path.join(self.dir, 'systems', 'prior_audit.json'))
         with open(os.path.join(self.dir, 'systems', 'claims.csv'), 'w', newline='') as f:
             w = csv.writer(f); w.writerow(['claim_id', 'date_of_loss', 'claimant_name', 'claimant_last4', 'employer_entity_id', 'occupation', 'accident_state', 'status'])

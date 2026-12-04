@@ -33,7 +33,7 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 110
+sequence: 26
 
 # What the rule does, written for an auditor.
 explanation: Allows a safety or drug-free workplace credit only when its certificate covers the whole audited period. Otherwise the credit is reversed. A credit that the table caps, such as a safety program credit of up to 2 percent, is reversed above the cap.
@@ -134,4 +134,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-04'
+  change: Sequence changed from 110 to 26, so a credit reversed at audit joins the charges the premium chain adds after the experience modification and before the standard premium
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 7, case W28: the rule is run by the answer key and the engine for a policy that claims a credit that needs proof. Position in the chain is a design decision of the project'
   ticket: null

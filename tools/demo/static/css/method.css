@@ -1,0 +1,232 @@
+/* The method sections. Every rule is scoped under .mpage, the wrapper around the html that renderMethodSection returns. Colors come from the tokens in tokens.css. */
+.mpage{max-width:860px;color:var(--text);font-size:var(--fs-base);line-height:var(--lh-base)}
+.mpage .lede{font-size:var(--fs-lg);color:var(--text-2);line-height:var(--lh-loose);margin:0 0 var(--sp-6);max-width:68ch}
+.mpage h2{font-size:var(--fs-xl);margin:var(--sp-8) 0 var(--sp-2);padding-bottom:6px;border-bottom:1px solid var(--border);letter-spacing:-.005em;line-height:var(--lh-tight);scroll-margin-top:var(--sp-4)}
+.mpage h2:first-child{margin-top:0}
+.mpage h3{font-size:var(--fs-lg);margin:var(--sp-5) 0 var(--sp-2)}
+.mpage p{max-width:72ch;margin:0 0 var(--sp-3)}
+.mpage ul{max-width:72ch;margin:0 0 var(--sp-3);padding-left:var(--sp-5)}
+.mpage li{margin:3px 0}
+.mpage a{color:var(--link)}
+.mpage .muted{color:var(--text-3);font-weight:400}
+.mpage .lbl{font-size:var(--fs-sm);font-weight:600;color:var(--text-2)}
+
+/* tables */
+.mpage .tbl-wrap{margin:var(--sp-3) 0 var(--sp-2);overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-panel)}
+.mpage table{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
+.mpage th{padding:8px 10px;text-align:left;font-size:var(--fs-xs);font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--text-2);background:var(--surface-recessed);border-bottom:1px solid var(--border);white-space:nowrap}
+.mpage td{padding:8px 10px;vertical-align:top;font-size:var(--fs-md);border-bottom:1px solid var(--border-faint)}
+.mpage tr:last-child td{border-bottom:0}
+.mpage td.num,.mpage th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* figures */
+.mpage .fig{background:var(--surface-panel);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-4);margin:var(--sp-3) 0 6px;overflow-x:auto}
+.mpage .fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.mpage .cap{font-size:var(--fs-md);color:var(--text-2);margin:6px 0 var(--sp-4);max-width:72ch}
+.mpage .sv-box{fill:var(--surface-panel);stroke:var(--border);stroke-width:1.2}
+.mpage .sv-ink{fill:var(--text);stroke:none}
+.mpage .sv-tint{fill:var(--surface-recessed);stroke:var(--border);stroke-width:1.2}
+.mpage .sv-ai{fill:var(--tone-accent-bg);stroke:var(--tone-accent-fg);stroke-width:1.2}
+.mpage .sv-t{fill:var(--text);font:600 13px var(--font-ui)}
+.mpage .sv-s{fill:var(--text-2);font:400 11.5px var(--font-ui)}
+.mpage .sv-w{fill:var(--surface-panel);font:600 13px var(--font-ui)}
+.mpage .sv-ws{fill:var(--surface-panel);font:400 11.5px var(--font-ui);opacity:.85}
+.mpage .sv-line{stroke:var(--text-3);stroke-width:1.4;fill:none}
+.mpage .sv-head{fill:var(--text-3)}
+
+/* the eleven audit questions */
+.mpage .q-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mpage .q-col h4{margin:0 0 8px;font-size:var(--fs-md);padding-bottom:6px;border-bottom:2px solid var(--text)}
+.mpage .q{border:1px solid var(--border);border-radius:var(--r-md);padding:8px 10px;margin-bottom:8px;font-size:var(--fs-md);line-height:1.35;background:var(--surface-panel)}
+.mpage .q b{display:block;font-family:var(--font-mono);font-weight:500;font-size:var(--fs-sm);color:var(--text-3)}
+
+/* ordered steps */
+.mpage .flow{list-style:none;margin:10px 0;padding:0;counter-reset:f;max-width:none}
+.mpage .flow li{position:relative;padding:10px 12px 10px 46px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-panel);margin:0 0 8px;font-size:var(--fs-md)}
+.mpage .flow li::before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--text);color:var(--surface-panel);font-family:var(--font-mono);font-size:var(--fs-sm);display:flex;align-items:center;justify-content:center}
+.mpage .flow li b{display:block;font-size:var(--fs-base)}
+.mpage .flow li .ex{display:block;margin-top:4px;font-size:var(--fs-sm);color:var(--tone-warning-fg)}
+
+/* reference marks */
+.mpage .prov{font-size:var(--fs-xs);font-weight:600;padding:1px 8px;border-radius:var(--r-pill);border:1px solid}
+.mpage .prov.public_fact{background:var(--tone-success-bg);color:var(--tone-success-fg);border-color:var(--tone-success-bd)}
+.mpage .prov.approximation{background:var(--tone-neutral-bg);color:var(--tone-neutral-fg);border-color:var(--tone-neutral-bd)}
+.mpage .prov.confirm{background:var(--tone-warning-bg);color:var(--tone-warning-fg);border-color:var(--tone-warning-bd)}
+
+/* the state map: a state is chosen with a radio button, so no script is needed */
+.mpage .tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:640px;margin:0 auto}
+.mpage .tile{aspect-ratio:1;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:500;cursor:pointer;user-select:none}
+.mpage .tile.ncci{background:var(--surface-recessed);color:var(--text)}
+.mpage .tile.independent{background:var(--text);color:var(--surface-panel)}
+.mpage .tile.monopolistic{background:var(--tone-warning-bg);color:var(--tone-warning-fg);outline:1px dashed var(--tone-warning-fg);outline-offset:-3px}
+.mpage .tile:hover{box-shadow:inset 0 0 0 2px var(--brand)}
+.mpage .key{display:flex;flex-wrap:wrap;gap:var(--sp-4);justify-content:center;font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--sp-3)}
+.mpage .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.mpage .st-radio{position:absolute;opacity:0;width:1px;height:1px}
+.mpage .state-cards{margin-top:var(--sp-3)}
+.mpage .state-card{display:none;border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;background:var(--surface-panel);font-size:var(--fs-base)}
+.mpage .state-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0 0}
+.mpage .state-card dt{color:var(--text-2)}
+.mpage .state-card dd{margin:0}
+.mpage .mstate:has(.st-radio:checked) .hint{display:none}
+/* one set of rules for each state, from the jurisdiction list */
+.mpage .mstate:has(#mst-AK:checked) .state-card[data-state="AK"]{display:block}
+.mpage .mstate:has(#mst-AK:checked) .tile[for="mst-AK"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-AK:focus-visible) .tile[for="mst-AK"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-AL:checked) .state-card[data-state="AL"]{display:block}
+.mpage .mstate:has(#mst-AL:checked) .tile[for="mst-AL"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-AL:focus-visible) .tile[for="mst-AL"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-AR:checked) .state-card[data-state="AR"]{display:block}
+.mpage .mstate:has(#mst-AR:checked) .tile[for="mst-AR"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-AR:focus-visible) .tile[for="mst-AR"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-AZ:checked) .state-card[data-state="AZ"]{display:block}
+.mpage .mstate:has(#mst-AZ:checked) .tile[for="mst-AZ"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-AZ:focus-visible) .tile[for="mst-AZ"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-CA:checked) .state-card[data-state="CA"]{display:block}
+.mpage .mstate:has(#mst-CA:checked) .tile[for="mst-CA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-CA:focus-visible) .tile[for="mst-CA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-CO:checked) .state-card[data-state="CO"]{display:block}
+.mpage .mstate:has(#mst-CO:checked) .tile[for="mst-CO"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-CO:focus-visible) .tile[for="mst-CO"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-CT:checked) .state-card[data-state="CT"]{display:block}
+.mpage .mstate:has(#mst-CT:checked) .tile[for="mst-CT"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-CT:focus-visible) .tile[for="mst-CT"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-DC:checked) .state-card[data-state="DC"]{display:block}
+.mpage .mstate:has(#mst-DC:checked) .tile[for="mst-DC"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-DC:focus-visible) .tile[for="mst-DC"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-DE:checked) .state-card[data-state="DE"]{display:block}
+.mpage .mstate:has(#mst-DE:checked) .tile[for="mst-DE"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-DE:focus-visible) .tile[for="mst-DE"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-FL:checked) .state-card[data-state="FL"]{display:block}
+.mpage .mstate:has(#mst-FL:checked) .tile[for="mst-FL"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-FL:focus-visible) .tile[for="mst-FL"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-GA:checked) .state-card[data-state="GA"]{display:block}
+.mpage .mstate:has(#mst-GA:checked) .tile[for="mst-GA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-GA:focus-visible) .tile[for="mst-GA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-HI:checked) .state-card[data-state="HI"]{display:block}
+.mpage .mstate:has(#mst-HI:checked) .tile[for="mst-HI"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-HI:focus-visible) .tile[for="mst-HI"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-IA:checked) .state-card[data-state="IA"]{display:block}
+.mpage .mstate:has(#mst-IA:checked) .tile[for="mst-IA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-IA:focus-visible) .tile[for="mst-IA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-ID:checked) .state-card[data-state="ID"]{display:block}
+.mpage .mstate:has(#mst-ID:checked) .tile[for="mst-ID"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-ID:focus-visible) .tile[for="mst-ID"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-IL:checked) .state-card[data-state="IL"]{display:block}
+.mpage .mstate:has(#mst-IL:checked) .tile[for="mst-IL"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-IL:focus-visible) .tile[for="mst-IL"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-IN:checked) .state-card[data-state="IN"]{display:block}
+.mpage .mstate:has(#mst-IN:checked) .tile[for="mst-IN"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-IN:focus-visible) .tile[for="mst-IN"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-KS:checked) .state-card[data-state="KS"]{display:block}
+.mpage .mstate:has(#mst-KS:checked) .tile[for="mst-KS"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-KS:focus-visible) .tile[for="mst-KS"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-KY:checked) .state-card[data-state="KY"]{display:block}
+.mpage .mstate:has(#mst-KY:checked) .tile[for="mst-KY"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-KY:focus-visible) .tile[for="mst-KY"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-LA:checked) .state-card[data-state="LA"]{display:block}
+.mpage .mstate:has(#mst-LA:checked) .tile[for="mst-LA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-LA:focus-visible) .tile[for="mst-LA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MA:checked) .state-card[data-state="MA"]{display:block}
+.mpage .mstate:has(#mst-MA:checked) .tile[for="mst-MA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MA:focus-visible) .tile[for="mst-MA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MD:checked) .state-card[data-state="MD"]{display:block}
+.mpage .mstate:has(#mst-MD:checked) .tile[for="mst-MD"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MD:focus-visible) .tile[for="mst-MD"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-ME:checked) .state-card[data-state="ME"]{display:block}
+.mpage .mstate:has(#mst-ME:checked) .tile[for="mst-ME"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-ME:focus-visible) .tile[for="mst-ME"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MI:checked) .state-card[data-state="MI"]{display:block}
+.mpage .mstate:has(#mst-MI:checked) .tile[for="mst-MI"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MI:focus-visible) .tile[for="mst-MI"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MN:checked) .state-card[data-state="MN"]{display:block}
+.mpage .mstate:has(#mst-MN:checked) .tile[for="mst-MN"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MN:focus-visible) .tile[for="mst-MN"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MO:checked) .state-card[data-state="MO"]{display:block}
+.mpage .mstate:has(#mst-MO:checked) .tile[for="mst-MO"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MO:focus-visible) .tile[for="mst-MO"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MS:checked) .state-card[data-state="MS"]{display:block}
+.mpage .mstate:has(#mst-MS:checked) .tile[for="mst-MS"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MS:focus-visible) .tile[for="mst-MS"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-MT:checked) .state-card[data-state="MT"]{display:block}
+.mpage .mstate:has(#mst-MT:checked) .tile[for="mst-MT"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-MT:focus-visible) .tile[for="mst-MT"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NC:checked) .state-card[data-state="NC"]{display:block}
+.mpage .mstate:has(#mst-NC:checked) .tile[for="mst-NC"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NC:focus-visible) .tile[for="mst-NC"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-ND:checked) .state-card[data-state="ND"]{display:block}
+.mpage .mstate:has(#mst-ND:checked) .tile[for="mst-ND"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-ND:focus-visible) .tile[for="mst-ND"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NE:checked) .state-card[data-state="NE"]{display:block}
+.mpage .mstate:has(#mst-NE:checked) .tile[for="mst-NE"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NE:focus-visible) .tile[for="mst-NE"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NH:checked) .state-card[data-state="NH"]{display:block}
+.mpage .mstate:has(#mst-NH:checked) .tile[for="mst-NH"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NH:focus-visible) .tile[for="mst-NH"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NJ:checked) .state-card[data-state="NJ"]{display:block}
+.mpage .mstate:has(#mst-NJ:checked) .tile[for="mst-NJ"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NJ:focus-visible) .tile[for="mst-NJ"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NM:checked) .state-card[data-state="NM"]{display:block}
+.mpage .mstate:has(#mst-NM:checked) .tile[for="mst-NM"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NM:focus-visible) .tile[for="mst-NM"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NV:checked) .state-card[data-state="NV"]{display:block}
+.mpage .mstate:has(#mst-NV:checked) .tile[for="mst-NV"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NV:focus-visible) .tile[for="mst-NV"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-NY:checked) .state-card[data-state="NY"]{display:block}
+.mpage .mstate:has(#mst-NY:checked) .tile[for="mst-NY"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-NY:focus-visible) .tile[for="mst-NY"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-OH:checked) .state-card[data-state="OH"]{display:block}
+.mpage .mstate:has(#mst-OH:checked) .tile[for="mst-OH"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-OH:focus-visible) .tile[for="mst-OH"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-OK:checked) .state-card[data-state="OK"]{display:block}
+.mpage .mstate:has(#mst-OK:checked) .tile[for="mst-OK"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-OK:focus-visible) .tile[for="mst-OK"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-OR:checked) .state-card[data-state="OR"]{display:block}
+.mpage .mstate:has(#mst-OR:checked) .tile[for="mst-OR"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-OR:focus-visible) .tile[for="mst-OR"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-PA:checked) .state-card[data-state="PA"]{display:block}
+.mpage .mstate:has(#mst-PA:checked) .tile[for="mst-PA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-PA:focus-visible) .tile[for="mst-PA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-RI:checked) .state-card[data-state="RI"]{display:block}
+.mpage .mstate:has(#mst-RI:checked) .tile[for="mst-RI"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-RI:focus-visible) .tile[for="mst-RI"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-SC:checked) .state-card[data-state="SC"]{display:block}
+.mpage .mstate:has(#mst-SC:checked) .tile[for="mst-SC"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-SC:focus-visible) .tile[for="mst-SC"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-SD:checked) .state-card[data-state="SD"]{display:block}
+.mpage .mstate:has(#mst-SD:checked) .tile[for="mst-SD"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-SD:focus-visible) .tile[for="mst-SD"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-TN:checked) .state-card[data-state="TN"]{display:block}
+.mpage .mstate:has(#mst-TN:checked) .tile[for="mst-TN"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-TN:focus-visible) .tile[for="mst-TN"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-TX:checked) .state-card[data-state="TX"]{display:block}
+.mpage .mstate:has(#mst-TX:checked) .tile[for="mst-TX"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-TX:focus-visible) .tile[for="mst-TX"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-UT:checked) .state-card[data-state="UT"]{display:block}
+.mpage .mstate:has(#mst-UT:checked) .tile[for="mst-UT"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-UT:focus-visible) .tile[for="mst-UT"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-VA:checked) .state-card[data-state="VA"]{display:block}
+.mpage .mstate:has(#mst-VA:checked) .tile[for="mst-VA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-VA:focus-visible) .tile[for="mst-VA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-VT:checked) .state-card[data-state="VT"]{display:block}
+.mpage .mstate:has(#mst-VT:checked) .tile[for="mst-VT"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-VT:focus-visible) .tile[for="mst-VT"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-WA:checked) .state-card[data-state="WA"]{display:block}
+.mpage .mstate:has(#mst-WA:checked) .tile[for="mst-WA"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-WA:focus-visible) .tile[for="mst-WA"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-WI:checked) .state-card[data-state="WI"]{display:block}
+.mpage .mstate:has(#mst-WI:checked) .tile[for="mst-WI"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-WI:focus-visible) .tile[for="mst-WI"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-WV:checked) .state-card[data-state="WV"]{display:block}
+.mpage .mstate:has(#mst-WV:checked) .tile[for="mst-WV"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-WV:focus-visible) .tile[for="mst-WV"]{box-shadow:var(--focus-ring)}
+.mpage .mstate:has(#mst-WY:checked) .state-card[data-state="WY"]{display:block}
+.mpage .mstate:has(#mst-WY:checked) .tile[for="mst-WY"]{outline:2px solid var(--tone-accent-fg);outline-offset:1px}
+.mpage .mstate:has(#mst-WY:focus-visible) .tile[for="mst-WY"]{box-shadow:var(--focus-ring)}
+
+/* party networks */
+.mpage .net-card{background:var(--surface-panel);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-5) var(--sp-5);margin:var(--sp-4) 0}
+.mpage .net-card h3{margin-top:0}
+
+@media (max-width:900px){.mpage .q-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mpage .q-grid{grid-template-columns:1fr}.mpage .tiles{gap:3px}.mpage .tile{font-size:9.5px}}

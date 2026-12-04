@@ -1,0 +1,662 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W25",
+ "folder": "c25-sign-maker-tennessee",
+ "seed": 5225,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0021:legal_name}}",
+ "policy": {
+  "number": "WC-TN-905276",
+  "effective": "2025-03-16",
+  "expiration": "2026-03-16",
+  "primary_state": "TN",
+  "states_3a": [
+   "TN"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.02",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "TN",
+    "class_code": "99020",
+    "amount": "330000"
+   },
+   {
+    "state": "TN",
+    "class_code": "8810",
+    "amount": "36000"
+   }
+  ],
+  "endorsements": [],
+  "audit_period": {
+   "from": "2025-03-01",
+   "to": "2026-02-28"
+  },
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0094:legal_name}}",
+   "trade": "{{ORG-0094:names.1}}",
+   "address": "{{ORG-0094:street.street}}",
+   "city": "{{ORG-0094:street.csz}}",
+   "state": "TN",
+   "ui_account": "0412873",
+   "area_code": 615,
+   "signer": "{{PER-0086:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0087:legal_name}}",
+   "ein": "{{ORG-0094:fein}}",
+   "phone": "{{ORG-0094:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "TN",
+   "city": "Murfreesboro"
+  }
+ ],
+ "state_forms": {
+  "TN": {
+   "agency": "TENNESSEE DEPARTMENT OF LABOR AND WORKFORCE DEVELOPMENT",
+   "title": "EMPLOYER'S QUARTERLY PREMIUM AND WAGE REPORT",
+   "taxable_wage_base": 7000,
+   "rate": 2.7
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-02-07",
+  "last": "2026-04-03"
+ },
+ "overtime_hours": {
+  "default": 2,
+  "4": 5,
+  "5": 5
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Dewayne Pruett",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 24.5,
+   "state": "TN",
+   "location": "L1",
+   "title": "Sign Fabricator",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "950-45-6118"
+  },
+  {
+   "id": "101",
+   "name": "Carla Mebane",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 23.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Sign Fabricator",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "959-42-3374"
+  },
+  {
+   "id": "102",
+   "name": "Roy Lassiter",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 21.5,
+   "state": "TN",
+   "location": "L1",
+   "title": "Vinyl Graphics Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "946-48-9921"
+  },
+  {
+   "id": "103",
+   "name": "Hector Barrera",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 22.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Installer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "952-46-7740"
+  },
+  {
+   "id": "104",
+   "name": "Jamal Tolbert",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 21.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Installer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "961-41-5503"
+  },
+  {
+   "id": "105",
+   "name": "Nikki Overby",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 25.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Graphics Designer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "957-43-2287"
+  },
+  {
+   "id": "106",
+   "name": "Gil Sparks",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "TN",
+   "location": "L1",
+   "title": "Shop Helper",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "948-40-8815"
+  },
+  {
+   "id": "107",
+   "name": "Tara Hollis",
+   "entity": "E1",
+   "dept": "SHOP",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "TN",
+   "location": "L1",
+   "title": "Sign Painter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "field": true,
+   "ssn": "955-44-1362"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0087:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 38000,
+   "state": "TN",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "943-47-6609"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0086:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 90000,
+   "state": "TN",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "99020",
+    "audited": "99020"
+   },
+   "ssn": "962-49-0436",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-1744",
+  "operations_description": "Manufacture and installation of commercial signs and vehicle graphics in Rutherford County, Tennessee.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0086:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0094:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-16",
+  "period_end": "2025-03-16",
+  "exposure": [
+   {
+    "state": "TN",
+    "class_code": "99020",
+    "basis": "payroll",
+    "amount": "341800.00"
+   },
+   {
+    "state": "TN",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "35200.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000388",
+  "engagement_id": "ENG-2026-000191",
+  "audit_type": "telephone",
+  "completed_at": "2026-04-14T00:00:00Z",
+  "records_received_date": "2026-04-01",
+  "requested_date": "2026-03-18",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-03-18",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Manufacture and installation of commercial signs and vehicle graphics",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "audit_period_by_calendar_month"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Cumberland Sign audit records.pdf",
+   "lines": [
+    "From: {{PER-0087:legal_name}} <marcy@cumberlandsign.com>",
+    "Sent: Wednesday, April 1, 2026 11:05 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the payroll records for our policy. We make and install commercial signs and vehicle graphics in Rutherford County.",
+    "Our payroll is kept by calendar month, so the register runs by calendar month, from February 2025 through April 2026, the months the policy touches. The quarterly reports and our payroll report form are attached.",
+    "{{PER-0087:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Cumberland Sign 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q1",
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1"
+   ]
+  },
+  {
+   "key": "941-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Cumberland Sign 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Cumberland Sign 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Cumberland Sign 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Cumberland Sign 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Cumberland Sign 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "TN wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q1",
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1"
+   ]
+  },
+  {
+   "key": "ui-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TN",
+   "quarter": "2025-Q1",
+   "bundle": "TN wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TN",
+   "quarter": "2025-Q2",
+   "bundle": "TN wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TN",
+   "quarter": "2025-Q3",
+   "bundle": "TN wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TN",
+   "quarter": "2025-Q4",
+   "bundle": "TN wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "TN",
+   "quarter": "2026-Q1",
+   "bundle": "TN wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Music City Payroll",
+   "client_id": "MCP-2290",
+   "from": "2025-02-01",
+   "to": "2026-04-30",
+   "file": "Cumberland Sign payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Cumberland Sign.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0094:legal_name}}",
+    "policy": "WC-TN-905276",
+    "period": "03/16/2025 - 03/16/2026",
+    "class_rows": [
+     [
+      "TN",
+      "99020",
+      "Sign manufacturing and installation",
+      "Shop and installers",
+      "see register"
+     ],
+     [
+      "TN",
+      "8810",
+      "Clerical",
+      "Office",
+      "38,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0086:legal_name}} - President - included - 90,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "3/30/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-TN-905276.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0021:legal_name}}",
+    "policy_number": "WC-TN-905276",
+    "period_from": "03/16/2025",
+    "period_to": "03/16/2026",
+    "name": "{{ORG-0094:legal_name}}",
+    "fein": "{{ORG-0094:fein}}",
+    "address": "{{ORG-0094:street.street}}",
+    "city": "{{ORG-0094:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "TN"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "11,564.57",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 41 03 01",
+      "Tennessee Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "TN annual report Cumberland Sign 2025.pdf",
+   "content": {
+    "state_title": "Tennessee Secretary of State, Division of Business and Charitable Organizations",
+    "form_title": "Annual Report, For-Profit Corporation",
+    "control_number": "000884271",
+    "year": "2025",
+    "filed": "03/27/2025",
+    "name": "{{ORG-0094:legal_name}}",
+    "principal_address": "{{ORG-0094:street.street}}",
+    "principal_city": "{{ORG-0094:street.csz}}",
+    "agent_name": "{{PER-0086:legal_name}}",
+    "agent_address": "{{ORG-0094:street.street}}",
+    "agent_city": "{{ORG-0094:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0086:legal_name}}",
+      "President",
+      "{{ORG-0094:street.street}}, {{ORG-0094:street.csz}}"
+     ],
+     [
+      "{{PER-0086:legal_name}}",
+      "Director",
+      "{{ORG-0094:street.street}}, {{ORG-0094:street.csz}}"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2025-Q3",
+   "file": "TN wage report Q3 2025 copy.pdf",
+   "treatment": "faxed",
+   "description": "The third quarter 2025 Tennessee wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W25: {{ORG-0094:names.1}}, Murfreesboro, Tennessee\n\nWorkers' compensation final audit, telephone audit. Policy WC-TN-905276, 16 March 2025 to 16 March 2026, written by {{ORG-0012:legal_name}}. Tennessee only (NCCI).\n\n## The insured's year\n\n{{ORG-0094:names.1}} makes and installs commercial signs and vehicle graphics in Rutherford County. Its shop and installers are rated in the project's test class 99020 (Sign Manufacturing and Installation Shop), and its office in 8810. The President works in the shop and is included in 99020.\n\nThe policy took effect on 16 March 2025, in the middle of a month. The insured keeps its payroll by calendar month, and its register runs by month from February 2025 through April 2026, so the policy period starts and ends in the middle of a payroll month. The carrier set the audit period to the months of March 2025 to February 2026, 1 March 2025 to 1 March 2026. The audit period starts and ends 15 days from the policy period, inside the 30 day tolerance, so the audit uses it.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The third quarter 2025 Tennessee wage report arrived twice, once by fax |\n\n## Expected results\n\nThe rule for the audit period accepts the period 1 March 2025 to 28 February 2026, because it is within 30 days of the policy period at both ends. Every fact is read against the audit period. Checks paid before 1 March 2025 or after 28 February 2026 are set aside, and a quarterly record that crosses the audit period is split by check date. The audited payroll is higher than the estimate, so F1 raises an additional premium, and the overtime premium is excluded under F8. The outcome is complete with additional premium.\n",
+ "guide": {
+  "summary": "A Tennessee sign maker whose policy starts on 16 March 2025 and whose payroll runs on calendar months, so the audit uses 1 March 2025 to 1 March 2026 and the records outside it are set aside or split.",
+  "scenario": "Cumberland Sign & Graphics, Inc. makes and installs commercial signs, rated in the project's test class 99020 with its office in 8810. Its policy with Peachstate Mutual Insurance Company ran from 16 March 2025 to 16 March 2026.\n\nIts payroll runs by calendar month, so the carrier set the audit period to whole months: 1 March 2025 to 28 February 2026. That is 15 days from the policy period at each end, and the rule for the audit period accepts a period within 30 days.\n\n| Period | From | To |\n| --- | --- | --- |\n| Policy | 16 March 2025 | 15 March 2026 |\n| Audit period used | 1 March 2025 | 28 February 2026 |\n\nThe register runs from February 2025 to April 2026 and the 941s and wage reports cover five quarters, so some records fall outside the audit period. The date check sets aside checks paid outside it, splits a quarterly record that crosses it by check date, and counts only what is inside it. The audited payroll in class 99020 is $454,365 against an estimate of $330,000, so F1 raises an additional premium. The third quarter 2025 wage report arrived twice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2025-Q1": "Form 941, first quarter 2025, which spans the start of the audit period",
+   "941-2025-Q2": "Form 941, second quarter 2025",
+   "941-2025-Q3": "Form 941, third quarter 2025",
+   "941-2025-Q4": "Form 941, fourth quarter 2025",
+   "941-2026-Q1": "Form 941, first quarter 2026, which spans the end of the audit period",
+   "ui-2025-Q1": "Tennessee wage report, first quarter 2025",
+   "ui-2025-Q2": "Tennessee wage report, second quarter 2025",
+   "ui-2025-Q3": "Tennessee wage report, third quarter 2025. Planted: it arrived twice",
+   "ui-2025-Q4": "Tennessee wage report, fourth quarter 2025",
+   "ui-2026-Q1": "Tennessee wage report, first quarter 2026",
+   "reg": "The payroll register by calendar month, February 2025 to April 2026",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the two classes",
+   "sos": "The Tennessee annual report, naming the President"
+  },
+  "provenance_examples": [
+   "Two values show W25's evidence.",
+   "",
+   "The audit period the rule accepted:",
+   "",
+   "```json\n{\n  \"from\": \"2025-03-01\",\n  \"to\": \"2026-02-28\"\n}\n```",
+   "",
+   "The audit period the carrier set, read from its workflow record:",
+   "",
+   "```json\n{\n  \"raw\": \"2025-03-01\",\n  \"source\": {\"source_class\": \"audit_workflow\", \"system_file\": \"systems/audit_workflow.json\", \"record_id\": \"AP\"}\n}\n```"
+  ]
+ }
+}

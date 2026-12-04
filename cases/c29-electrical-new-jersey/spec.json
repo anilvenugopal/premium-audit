@@ -1,0 +1,600 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W29",
+ "folder": "c29-electrical-new-jersey",
+ "seed": 5229,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0078:legal_name}}",
+ "policy": {
+  "number": "WC-NJ-7420615",
+  "effective": "2026-01-01",
+  "expiration": "2026-07-01",
+  "primary_state": "NJ",
+  "states_3a": [
+   "NJ"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.94",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "NJ",
+    "class_code": "5190",
+    "amount": "235000"
+   },
+   {
+    "state": "NJ",
+    "class_code": "8810",
+    "amount": "62000"
+   }
+  ],
+  "endorsements": [],
+  "wage_credit_program": "CCPAP",
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0093:legal_name}}",
+   "trade": "{{ORG-0093:names.1}}",
+   "address": "{{ORG-0093:street.street}}",
+   "city": "{{ORG-0093:street.csz}}",
+   "state": "NJ",
+   "ui_account": "312-640-118/000",
+   "area_code": 201,
+   "signer": "{{PER-0084:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0085:legal_name}}",
+   "ein": "{{ORG-0093:fein}}",
+   "phone": "{{ORG-0093:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "NJ",
+   "city": "Hackensack"
+  }
+ ],
+ "state_forms": {
+  "NJ": {
+   "agency": "NEW JERSEY DEPARTMENT OF LABOR AND WORKFORCE DEVELOPMENT",
+   "title": "EMPLOYER REPORT OF WAGES PAID",
+   "form_id": "WR-30",
+   "taxable_wage_base": 44800,
+   "rate": 2.8
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-12-19",
+  "last": "2026-07-17"
+ },
+ "overtime_hours": {
+  "default": 3,
+  "3": 6,
+  "4": 6
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Vincent Marchetti",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 46.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "952-43-1186"
+  },
+  {
+   "id": "101",
+   "name": "Paul Dziedzic",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 45.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "958-41-7720"
+  },
+  {
+   "id": "102",
+   "name": "Samir Haddad",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 44.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "947-46-2259"
+  },
+  {
+   "id": "103",
+   "name": "Kevin Oliveira",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 43.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "961-44-6013"
+  },
+  {
+   "id": "104",
+   "name": "Brian Kowalczyk",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 42.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "954-42-8871"
+  },
+  {
+   "id": "105",
+   "name": "Rafael Mendes",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 41.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Journeyman Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "949-45-3392"
+  },
+  {
+   "id": "106",
+   "name": "Tyler Brandt",
+   "entity": "E1",
+   "dept": "ELECTRICAL",
+   "kind": "hourly",
+   "rate": 30.0,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Apprentice Electrician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5190",
+    "audited": "5190"
+   },
+   "field": true,
+   "ssn": "956-47-1548"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0085:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 48000,
+   "state": "NJ",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "963-40-9024"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0084:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 80000,
+   "state": "NJ",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "944-49-2761",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-3187",
+  "operations_description": "Electrical wiring in homes and small commercial buildings in Bergen County, New Jersey.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0084:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0093:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2025-01-01",
+  "period_end": "2026-01-01",
+  "exposure": [
+   {
+    "state": "NJ",
+    "class_code": "5190",
+    "basis": "payroll",
+    "amount": "512300.00"
+   },
+   {
+    "state": "NJ",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "118000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000861",
+  "engagement_id": "ENG-2026-000469",
+  "audit_type": "field",
+  "completed_at": "2026-08-25T00:00:00Z",
+  "records_received_date": "2026-08-10",
+  "requested_date": "2026-07-07",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-07-07",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Electrical wiring in homes and small commercial buildings",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "wage_credit_and_payroll_growth"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Meadowlands audit records.pdf",
+   "lines": [
+    "From: {{PER-0085:legal_name}} <denise@meadowlandselectric.com>",
+    "Sent: Monday, August 10, 2026 9:15 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ran from January 1 to July 1. We do electrical wiring inside homes and small commercial buildings in Bergen County.",
+    "Our crew is seven electricians, and the policy ended when we moved to a new carrier. The quarterly reports, the payroll register and our payroll report form are attached.",
+    "{{PER-0085:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Meadowlands 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2026-Q1",
+    "941-2026-Q2"
+   ]
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Meadowlands 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Meadowlands 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "NJ wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2026-Q1",
+    "ui-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NJ",
+   "quarter": "2026-Q1",
+   "bundle": "NJ wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "NJ",
+   "quarter": "2026-Q2",
+   "bundle": "NJ wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Garden State Payroll Services",
+   "client_id": "GSP-6118",
+   "from": "2026-01-01",
+   "to": "2026-06-30",
+   "file": "Meadowlands payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Meadowlands.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0093:legal_name}}",
+    "policy": "WC-NJ-7420615",
+    "period": "01/01/2026 - 07/01/2026",
+    "class_rows": [
+     [
+      "NJ",
+      "5190",
+      "Electrical Wiring",
+      "Electricians",
+      "see register"
+     ],
+     [
+      "NJ",
+      "8810",
+      "Clerical",
+      "Office",
+      "24,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0084:legal_name}} - President - included - 40,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "8/7/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-NJ-7420615.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0078:legal_name}}",
+    "policy_number": "WC-NJ-7420615",
+    "period_from": "01/01/2026",
+    "period_to": "07/01/2026",
+    "name": "{{ORG-0093:legal_name}}",
+    "fein": "{{ORG-0093:fein}}",
+    "address": "{{ORG-0093:street.street}}",
+    "city": "{{ORG-0093:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "NJ"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "9,585.07",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 29 03 01",
+      "New Jersey Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "NJ annual report Meadowlands Electrical 2026.pdf",
+   "content": {
+    "state_title": "New Jersey Division of Revenue and Enterprise Services",
+    "form_title": "Annual Report, Domestic For-Profit Corporation",
+    "control_number": "0400771452",
+    "jurisdiction": "New Jersey",
+    "year": "2026",
+    "filed": "02/24/2026",
+    "name": "{{ORG-0093:legal_name}}",
+    "principal_address": "{{ORG-0093:street.street}}",
+    "principal_city": "{{ORG-0093:street.csz}}",
+    "agent_name": "{{PER-0084:legal_name}}",
+    "agent_address": "{{ORG-0093:street.street}}",
+    "agent_city": "{{ORG-0093:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0084:legal_name}}",
+      "President",
+      "{{ORG-0093:street.street}}, {{ORG-0093:street.csz}}"
+     ],
+     [
+      "{{PER-0084:legal_name}}",
+      "Director",
+      "{{ORG-0093:street.street}}, {{ORG-0093:street.csz}}"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2026-Q2",
+   "file": "WR-30 Q2 2026 copy.pdf",
+   "treatment": "faxed",
+   "description": "The second quarter 2026 New Jersey wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "transposed_digits",
+   "document": "941-2026-Q1",
+   "field": "l5c",
+   "payload_field": "sources.payroll[form_941 E1 2026-Q1]",
+   "description": "Two digits of the Medicare wages on the first quarter 2026 941 were transposed. A 941-X corrects them",
+   "correction": {
+    "line": "10",
+    "label": "Medicare wages and tips",
+    "rate": "0.029",
+    "file": "941-X Q1 2026.pdf",
+    "treatment": "scanned",
+    "date": "06/18/2026",
+    "discovered": "06/05/2026",
+    "explanation": "Line 5c was keyed with two digits transposed. Column 1 is the amount from the payroll register."
+   }
+  }
+ ],
+ "narrative": "# Case W29: {{ORG-0093:names.1}}, Hackensack, New Jersey\n\nWorkers' compensation final audit, field audit. Policy WC-NJ-7420615, 1 January 2026 to 1 July 2026, written by {{ORG-0023:legal_name}}. New Jersey only (the state's own bureau, administered rates). The policy is for six months because the insured moved to another carrier on 1 July 2026.\n\n## The insured's year\n\n{{ORG-0093:names.1}} wires homes and small commercial buildings in Bergen County (5190). It estimated $235,000 of electrical payroll and $62,000 of clerical payroll for the six months. The crew is six journeyman electricians and one apprentice. The President works in the office and is included as an executive officer, so he is rated in the clerical class (8810).\n\nThe policy takes part in the New Jersey construction classification premium adjustment program (CCPAP). For a construction class the program credits a percentage of the class's manual premium, set by the average hourly wage the class paid in the audit period. For policies effective in 2026 the qualifying wage is $38.00, and each further dollar of average wage earns a larger credit.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The second quarter 2026 New Jersey wage report arrived twice, once by fax |\n| DQ2 | The first quarter 2026 941 has transposed digits, corrected by a 941-X |\n\n## Expected results\n\nAudited electrical payroll is higher than the estimate, so F1 raises an additional premium. The overtime premium is excluded because the records show it by employee, under F8.\n\nThe audit divides the electrical class payroll by the hours worked in the class. The average hourly wage is above the qualifying wage and falls in the $41 band, so the program credit is 4 percent of the class's manual premium. The credit is shown as its own step of the premium. The clerical class is not a construction class and earns no credit. The outcome is complete with additional premium.\n",
+ "guide": {
+  "summary": "A New Jersey electrical contractor on a six-month policy, whose crew earned an average hourly wage above the program's qualifying wage, so the audit gives the construction classification premium credit for the electrical class.",
+  "scenario": "Meadowlands Electrical Services, Inc. does electrical wiring in Bergen County, rated in New Jersey class 5190, with its office in 8810. Its policy with Allegheny Atlantic Insurance Company ran from 1 January 2026 to 1 July 2026.\n\nThe audited electrical payroll is $307,326 against an estimate of $235,000, so F1 raises an additional premium. The case tests the New Jersey construction classification premium adjustment program. The audit divides the payroll of each construction class by the hours worked in it. If the average hourly wage reaches the qualifying wage for the policy year ($38.00 in 2026), the credit of the wage band the average falls in applies to the manual premium of the class.\n\n| Class | Payroll | Hours | Average hourly wage | Credit |\n| --- | --- | --- | --- | --- |\n| 5190 Electrical wiring | 307,326 | see the trace | 41.60 | 4 percent of the manual premium |\n| 8810 Clerical | 63,999.91 | | Not a construction class | None |\n\nThe credit comes off after the experience modification and before the standard premium. The result shows it as its own premium step, and the trace shows the hours it read, with their documents, and the table rows it used. The second quarter 2026 wage report arrived twice, and the first quarter 941 had two Medicare digits transposed, which a 941-X corrects.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2026-Q1": "Form 941, first quarter 2026. Planted: two Medicare digits transposed",
+   "941-2026-Q2": "Form 941, second quarter 2026",
+   "ui-2026-Q1": "New Jersey WR-30 wage report, first quarter 2026",
+   "ui-2026-Q2": "New Jersey WR-30 wage report, second quarter 2026. Planted: it arrived twice",
+   "reg": "The payroll register for January to June 2026, with hours for each pay entry",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the two New Jersey classes",
+   "sos": "The New Jersey annual report, naming the President"
+  },
+  "provenance_examples": [
+   "Two values show W29's evidence.",
+   "",
+   "The premium step for the program credit:",
+   "",
+   "```json\n{\n  \"step\": \"construction_wage_credit\",\n  \"input\": 12941.5,\n  \"factor\": 4.0,\n  \"output\": 11774.29\n}\n```",
+   "",
+   "The hours the rule read, as the trace lists them:",
+   "",
+   "```json\n{\n  \"path\": \"workers[*].pay_components[*].hours\",\n  \"values\": 32,\n  \"documents\": [\"D006\"]\n}\n```"
+  ]
+ }
+}

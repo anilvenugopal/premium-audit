@@ -25,12 +25,12 @@ export function textHtml(t) {
 const side = (p, info, where) => `<h3>${esc(info.document_id)}</h3><dl><dt>File</dt><dd>${esc(info.file)}</dd>${info.container !== info.file ? `<dt>In</dt><dd>${esc(info.container)}</dd>` : ''}<dt>Type</dt><dd>${esc(info.type.replace(/_/g, ' '))}</dd><dt>Form</dt><dd>${esc(info.rendering.replace('_', ' '))}</dd></dl>
   ${p.label ? `<h3>${esc(p.label)}</h3>` : ''}${p.raw ? `<div class="lbl">As printed in the document</div><div class="raw ai">${esc(p.raw)}</div>` : ''}<div class="lbl">Where the payload says it was read</div><dl><dd style="grid-column:1/3">${esc(where)}</dd></dl>`;
 
-async function main() {
-  const p = parseParams(location.search); const base = `/api/cases/${p.case}/documents/${p.doc}`;
+// Draws one document into the shell. doc and sd are the two elements to fill, query is the part after the question mark of the route, onInfo gets the document's description.
+export async function mountViewer(doc, sd, query, onInfo) {
+  const p = parseParams(query); const base = `/api/cases/${p.case}/documents/${p.doc}`;
   const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText); return r.json(); };
-  const doc = document.getElementById('doc'), sd = document.getElementById('side');
   let info; try { info = await get(base + '/info'); } catch (e) { doc.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
-  document.title = `${info.document_id} ${info.file}`; document.getElementById('dtitle').textContent = info.file; document.getElementById('dsub').textContent = `${info.document_id}, case ${p.case.toUpperCase()}`;
+  if (onInfo) onInfo(info);
   if (info.kind === 'pdf') {
     let page = Math.min(Math.max(p.page || 1, 1), info.pages), zoom = 1.25;
     const where = p.box ? `page ${p.page}, box ${p.box.map(v => Math.round(v * 10) / 10).join(', ')} (points from the top left)` : p.page ? `page ${p.page}. The citation gives the page and no box` : 'the document. The citation gives no page';
@@ -64,4 +64,3 @@ async function main() {
     try { doc.innerHTML = textHtml(await get(base + '/text')); } catch (e) { doc.innerHTML = `<div class="empty">${esc(e.message)}<br><a class="link-btn" href="${base}/file">Download</a></div>`; }
   }
 }
-if (typeof document !== 'undefined' && document.getElementById && document.getElementById('doc')) main().catch(e => { document.getElementById('doc').innerHTML = `<div class="empty">${esc(e.message)}</div>`; });

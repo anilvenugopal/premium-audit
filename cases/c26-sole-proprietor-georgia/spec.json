@@ -1,0 +1,292 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "dol",
+ "officer_source": "ex-rd",
+ "case": "W26",
+ "folder": "c26-sole-proprietor-georgia",
+ "seed": 5226,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0079:legal_name}}",
+ "policy": {
+  "number": "WC-GA-3318204",
+  "effective": "2025-03-01",
+  "expiration": "2026-03-01",
+  "primary_state": "GA",
+  "states_3a": [
+   "GA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.00",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "GA",
+    "class_code": "5403",
+    "amount": "60000"
+   }
+  ],
+  "endorsements": [],
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0097:legal_name}}",
+   "trade": "{{ORG-0097:names.1}}",
+   "address": "{{ORG-0097:street.street}}",
+   "city": "{{ORG-0097:street.csz}}",
+   "state": "GA",
+   "ui_account": "4417209",
+   "area_code": 770,
+   "signer": "{{ORG-0097:legal_name}}",
+   "signer_title": "Owner",
+   "preparer": "{{ORG-0097:legal_name}}",
+   "ein": "{{ORG-0097:fein}}",
+   "phone": "{{ORG-0097:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "GA",
+   "city": "Gainesville"
+  }
+ ],
+ "state_forms": {
+  "GA": {
+   "agency": "GEORGIA DEPARTMENT OF LABOR",
+   "title": "EMPLOYER TAX AND WAGE REPORT",
+   "taxable_wage_base": 9500,
+   "rate": 2.64
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-03-07",
+  "last": "2026-02-27"
+ },
+ "overtime_hours": {
+  "default": 0
+ },
+ "people": [
+  {
+   "id": "301",
+   "name": "Dale Whitlock",
+   "entity": "E1",
+   "dept": "OWNER",
+   "kind": "salary",
+   "rate": 0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Owner",
+   "hire": null,
+   "term": null,
+   "fed": 0,
+   "k401": 0,
+   "state_rate": 0,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "officer": {
+    "title": "Owner",
+    "entity_type": "sole_proprietorship",
+    "owner_type": "sole_proprietor",
+    "election": "excluded"
+   },
+   "ssn": "940-41-5507"
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-1127",
+  "operations_description": "Finish carpentry, trim and built-in cabinets for homeowners in Hall County, Georgia, by the owner working alone.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{ORG-0097:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0097:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-01",
+  "period_end": "2025-03-01",
+  "exposure": [
+   {
+    "state": "GA",
+    "class_code": "5403",
+    "basis": "payroll",
+    "amount": "0.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "No employees. The owner is excluded."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000402",
+  "engagement_id": "ENG-2026-000203",
+  "audit_type": "mail",
+  "completed_at": "2026-04-21T00:00:00Z",
+  "records_received_date": "2026-04-08",
+  "requested_date": "2026-03-16",
+  "records_requested": [
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-03-16",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Finish carpentry, trim and built-in cabinets",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "no_employees_sole_proprietor_excluded"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Whitlock audit records.pdf",
+   "lines": [
+    "From: Dale Whitlock <dale@whitlockfinishcarpentry.com>",
+    "Sent: Wednesday, April 8, 2026 4:10 PM",
+    "To: Premium Audit",
+    "Subject: Audit of my policy",
+    "",
+    "I am a finish carpenter and I work alone. I do trim, cabinets and built-ins for homeowners in Hall County.",
+    "I bought the policy because a general contractor asked for proof of coverage. I had no employees this year and paid no wages. I am a sole proprietor and I am not covered under the policy. My payroll report form and the state letter are attached.",
+    "Dale Whitlock"
+   ]
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Whitlock.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0097:legal_name}}",
+    "policy": "WC-GA-3318204",
+    "period": "03/01/2025 - 03/01/2026",
+    "class_rows": [
+     [
+      "GA",
+      "5403",
+      "Carpentry NOC",
+      "Owner only",
+      "0"
+     ]
+    ],
+    "officers": [
+     "{{ORG-0097:legal_name}} - President - included - excluded"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "4/6/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-GA-3318204.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0079:legal_name}}",
+    "policy_number": "WC-GA-3318204",
+    "period_from": "03/01/2025",
+    "period_to": "03/01/2026",
+    "name": "{{ORG-0097:legal_name}}",
+    "fein": "{{ORG-0097:fein}}",
+    "address": "{{ORG-0097:street.street}}",
+    "city": "{{ORG-0097:street.csz}}",
+    "entity_type": "Individual",
+    "states_3a": [
+     "GA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "3,577.00",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 10 03 01",
+      "Georgia Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "dol",
+   "type": "text_document",
+   "file": "Georgia Department of Labor no wages letter.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "GEORGIA DEPARTMENT OF LABOR",
+     "EMPLOYER SERVICES"
+    ],
+    "title": "EMPLOYER ACCOUNT STATEMENT",
+    "paragraphs": [
+     "Employer: Dale Whitlock, Whitlock Finish Carpentry",
+     "Account number: 4417209",
+     "The Department has no wages reported for this account for the quarters ended 06/30/2025, 09/30/2025, 12/31/2025 and 03/31/2026.",
+     "The account is open with no employees. Quarterly reports are not required while no wages are paid."
+    ]
+   }
+  }
+ ],
+ "defects": [],
+ "narrative": "# Case W26: {{ORG-0097:names.1}}, Gainesville, Georgia\n\nWorkers' compensation final audit, mail audit. Policy WC-GA-3318204, 1 March 2025 to 1 March 2026, written by {{ORG-0012:legal_name}}. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0097:names.1}} is a finish carpenter, a sole proprietor who works alone on trim and built-in cabinets for homeowners in Hall County. He bought the policy because a general contractor asked for proof of coverage. He estimated $60,000 of payroll in class 5403 in case he hired help. He hired nobody, paid no wages, filed no quarterly payroll returns, and paid no subcontractors. He is not covered under the policy as a sole proprietor, and the policy excludes him.\n\nThe insured's payroll report form shows no payroll, and the state employer account statement shows no wages reported for the four quarters.\n\n## Expected results\n\nEvery class has no audited exposure, so the audit is complete with no exposure. The premium is the minimum premium of the carrier. The audit returns the difference between the deposit and the minimum premium, the outcome is no exposure with the minimum premium, and the policy is reported to the statistical agent with a no-exposure report.\n\nThe audit raises no finding. The estimate was a plan the insured did not carry out, and the owner's exclusion is a fact of the policy.\n",
+ "guide": {
+  "summary": "A Georgia sole proprietor who works alone, has no employees and is excluded from the policy, so every class has no exposure and the minimum premium applies.",
+  "scenario": "Whitlock Finish Carpentry is the trade name of Dale Whitlock, a sole proprietor in Gainesville, Georgia. His policy with Peachstate Mutual Insurance Company ran from 1 March 2025 to 1 March 2026. He estimated $60,000 of payroll in class 5403 and the carrier billed a deposit of $3,577.00.\n\nHe worked alone, paid no wages and has no employees. As a sole proprietor he is excluded from the policy, so his own earnings are not payroll. Nothing else enters the audit: no subcontractor, no leased labor, no payroll record exists.\n\n| Fact | Value |\n| --- | --- |\n| Audited exposure, class 5403 | $0.00 |\n| Deposit billed | $3,577.00 |\n| Minimum premium | $1,296.00 |\n| Return premium | $2,281.00 |\n\nThe result has the new outcome code for an audit with no exposure. The rule for zero exposure says that every class has none and that the minimum premium applies. The minimum premium is the carrier's multiple of the highest rate of the classes the policy was written for, plus the expense constant, up to the carrier's maximum. The unit statistical report is a no-exposure report, valued 18 months after the policy effective month.",
+  "files": {
+   "cover": "The insured's note: he works alone, hired nobody and paid no wages",
+   "selfaudit": "The insured's payroll report form, with no payroll. Scanned",
+   "pip": "The policy information page, an individual with one class",
+   "dol": "The state employer account statement: no wages reported for four quarters"
+  },
+  "provenance_examples": [
+   "Two values show W26's evidence.",
+   "",
+   "The outcome and the statistical report:",
+   "",
+   "```json\n{\n  \"outcome\": \"complete_zero_exposure\",\n  \"statistical_report\": {\"report_level\": \"no_exposure\", \"valuation_date\": \"2026-09-01\", \"due_date\": \"2026-11-01\", \"exposure_records\": []}\n}\n```",
+   "",
+   "The minimum premium step:",
+   "",
+   "```json\n{\"step\": \"minimum_premium\", \"input\": 160.0, \"output\": 1296.0}\n```"
+  ]
+ }
+}

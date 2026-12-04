@@ -64,7 +64,7 @@ def test_an_unknown_document_and_a_wrong_view_are_refused(server):
 
 
 def test_the_viewer_page_is_served(server):
-    status, body = call(server, 'GET', '/viewer.html', raw=True); assert status == 200 and b'viewer.js' in body
+    status, body = call(server, 'GET', '/viewer.html?case=w1&doc=D002', raw=True); assert status == 200 and b'app.js' in body  # the old page link lands on the shell
     assert call(server, 'GET', '/js/viewer.js', raw=True)[0] == 200
 
 
@@ -116,3 +116,29 @@ def test_every_place_a_payload_value_says_it_was_read_from_can_be_found():
         walk(it.payload())
     assert problems == [], problems[:5]
     assert stats['pdf box'] > 2000 and stats['cell'] > 24000
+
+
+def test_a_server_without_the_pdf_package_says_how_to_install_it(server, monkeypatch):
+    monkeypatch.setitem(sys.modules, 'pypdf', None)
+    status, body = call(server, 'GET', '/api/cases/w1/documents/D001/info')
+    assert status == 503 and 'requirements-demo.txt' in body['error'] and 'pypdf' in body['error']
+
+
+def test_a_server_without_poppler_says_so(server, monkeypatch):
+    real = subprocess.run
+    def missing(cmd, *a, **k):
+        if cmd and cmd[0] == 'pdftoppm': raise FileNotFoundError('pdftoppm')
+        return real(cmd, *a, **k)
+    monkeypatch.setattr(D.subprocess, 'run', missing)
+    status, body = call(server, 'GET', '/api/cases/w1/documents/D001/page/1.png?dpi=51')
+    assert status == 503 and 'poppler' in body['error']
+
+
+def test_the_library_lists_every_document_of_every_audit(server):
+    rows = ok(call(server, 'GET', '/api/documents'))
+    audits = [i for i in L.items() if i.kind == 'audit']
+    assert len(rows) == sum(len(i.documents()) for i in audits) and len(rows) > 400
+    assert {r['case'] for r in rows} == {i.id for i in audits}
+    r = next(x for x in rows if x['case'] == 'w1' and x['document_id'] == 'D001')
+    assert r['type'] == 'correspondence' and r['values'] >= 1 and r['legibility'] and r['label'] == 'W1' and r['insured']
+    assert not any('key' in x or 'expected' in json.dumps(x) for x in rows)

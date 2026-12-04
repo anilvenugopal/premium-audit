@@ -1,0 +1,71 @@
+{
+  "account": {
+    "name": "Peach Corner Home & Garden, Inc.",
+    "producer": "Augusta Business Insurance"
+  },
+  "policy": {
+    "policy_number": "WC-GA-8801537",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-01",
+        "expiration_date": "2026-03-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Peach Corner Home & Garden, Inc.",
+            "fein": "70-8826143",
+            "address": "2907 Peachtree Industrial Boulevard",
+            "city": "Duluth, GA 30096"
+          }
+        ],
+        "states_3a": [
+          "GA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "GA",
+            "city": "Duluth"
+          }
+        ],
+        "assigned_risk": {
+          "plan": "Georgia Workers Compensation Assigned Risk Plan",
+          "surcharge_factor": "1.15"
+        },
+        "classes": [
+          {
+            "state": "GA",
+            "class_code": "8017",
+            "basis": "payroll",
+            "estimated_exposure": "330000",
+            "rate": "1.28"
+          },
+          {
+            "state": "GA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "41000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "GA",
+            "experience_mod": "1.10",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

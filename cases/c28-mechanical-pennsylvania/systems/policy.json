@@ -1,0 +1,76 @@
+{
+  "account": {
+    "name": "Keystone Mechanical Services, Inc.",
+    "producer": "Brandywine Valley Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-PA-613480",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2026-10-01",
+        "expiration_date": "2027-10-01",
+        "cancelled": true,
+        "cancellation_date": "2026-11-01",
+        "cancellation_initiated_by": "insured",
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Keystone Mechanical Services, Inc.",
+            "fein": "17-5530482",
+            "address": "880 Valley Forge Road, Suite 12",
+            "city": "Norristown, PA 19401"
+          }
+        ],
+        "states_3a": [
+          "PA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "PA",
+            "city": "Norristown"
+          }
+        ],
+        "wage_credit_program": "PCCPAP",
+        "premium_credits": [
+          {
+            "type": "safety_committee",
+            "state": "PA"
+          }
+        ],
+        "classes": [
+          {
+            "state": "PA",
+            "class_code": "5537",
+            "basis": "payroll",
+            "estimated_exposure": "540000",
+            "rate": "2.826"
+          },
+          {
+            "state": "PA",
+            "class_code": "0953",
+            "basis": "payroll",
+            "estimated_exposure": "48000",
+            "rate": "0.212"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "PA",
+            "experience_mod": "0.95",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

@@ -213,6 +213,7 @@ class Dates:
             if isinstance(val, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', val): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(val))
             mo = re.match(r'AT(\d+)', rid); at = self.workflow.get('attempts', [])
             if mo and int(mo[1]) < len(at): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(at[int(mo[1])]['attempt_date']))
+            if rid == 'NTC' and (self.workflow.get('notice') or {}).get('sent_at'): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(self.workflow['notice']['sent_at']))
             if rid == 'RQ' and self.workflow.get('requested_date'): return _v('as_of', 'system_record', as_of=dt.date.fromisoformat(self.workflow['requested_date']))
         elif f.endswith('claims.csv'):
             c = self.claims.get(rid)
@@ -374,6 +375,8 @@ def _facts(payload):
 def date_check(payload, timelines, held=None):
     """Sorts the facts the rules read against the audit period, using only the payload's dates."""
     per = payload['policy']['period']; A = dt.date.fromisoformat(per['effective_date']['value']); B = dt.date.fromisoformat(per['expiration_date']['value']) - dt.timedelta(days=1)
+    ap = payload['policy'].get('audit_period')
+    if ap and ap.get('from', {}).get('value') and ap.get('to', {}).get('value'): A, B = dt.date.fromisoformat(ap['from']['value']), dt.date.fromisoformat(ap['to']['value'])      # the audit period the carrier set, which the rule AUDIT-PERIOD accepted
     rtype = {r['document_id']: r['record_type'] for r in payload['records']['received']}
     rec = {}; unknown = {}; used = 0
     for path, env, doc in _facts(payload):

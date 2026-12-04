@@ -1263,3 +1263,145 @@ Cases rebuilt: none. Result changes: none.
 ### 2026-12-04, the repository is renamed
 
 The GitHub repository `premium-audit-cases` is now `premium-audit` and stays public. GitHub redirects the old address. The local remote, the README, the suite name in `cases/manifest.json` and one line of the enhancement specification use the new name. No case or result changed.
+
+## Release 2, new cases (work package 7)
+
+### 2026-12-04, case W30: a Louisiana carpentry contractor and a late notice
+
+Cases rebuilt: W30 only (new). Result changes: none to W1 to W23. W30: final premium 29,175.52, deposit 19,037.82, additional premium 10,137.70, outcome complete with additional premium, collectability refund only.
+
+W30 is the first case to exercise the audit clock. Teche Valley Carpentry, Inc. (Lafayette, class 5403 and 8810, policy 1 July 2025 to 1 July 2026) grew well beyond its estimate (F1, with the overtime premium excluded under F8). The audit was completed on 3 August 2026. Louisiana allows 90 days to send the notice, so the deadline was 1 November 2026. The carrier's workflow log shows the notice sent on 1 December 2026, 120 days after the audit. The result's new `collectability` section records the deadlines, `notice_given: false` and `collectable: refund_only`.
+
+Changes this needed:
+- **Reference pack.** Louisiana class 5403 (Carpentry NOC) and its loss costs for both editions, added through `tools/build_reference_pack.py`. They carry the same confirmation flags as the other approximations.
+- **Parties.** ORG-0092 Teche Valley Carpentry, Inc., PER-0082 (President) and PER-0083 (office manager).
+- **The answer key.** The audit clock rule now runs when the case's workflow records a notice. The result carries `collectability`. The notice is a record in the carrier's workflow extract (`NTC`) and a payload fact (`audit_workflow.notice`), dated as of the day it was sent.
+- **The engine.** It reads `audit_workflow.notice` from the payload and runs the same rule. The comparison with the key now compares the `collectability` section.
+- **The demonstration.** It lists every case in case order, so W30 appears between W24 and the next case with no change to the page. Tests that counted 23 or 24 inputs now count the cases in the folder.
+
+Checks: quality check, provenance check and the document check on W30 have no errors. The engine equals the key with no accepted difference. `run_checks`, the pipeline and 985 tests pass.
+
+### 2026-12-04, case W29: a New Jersey electrical contractor and the wage credit
+
+Cases rebuilt: W29 (new). Result changes: none to W1 to W23 and W30. W29: final premium 11,772.83, deposit 9,585.07, additional premium 2,187.76, outcome complete with additional premium, construction classification premium credit of 4 percent on the electrical class.
+
+Meadowlands Electrical Services, Inc. (Hackensack, classes 5190 and 8810, a six-month policy from 1 January to 1 July 2026, because a policy that runs the whole of 2026 cannot be audited by the date of this suite) takes part in the New Jersey construction classification premium adjustment program. Its electrical crew paid an average hourly wage of 41.60, above the 2026 qualifying wage of $38.00, so the credit of the $41 band applies to the manual premium of the class.
+
+Changes this needed:
+- **Reference pack.** New Jersey class 5190 and its rates for both years, added through `tools/build_reference_pack.py`.
+- **Payload.** `policy.wage_credit_program` (`CCPAP` or `PCCPAP`) says that the policy takes part in a program. It comes from the policy system record. Schema 0.4 gains the field and nothing else changes.
+- **The answer key and the engine.** The rule `CONSTRUCTION-WAGE-CREDIT` runs in the premium chain after the experience modification and before the standard premium, with the other charges, for a policy that takes part. Both routes work out the hours worked in each class from the payroll register (`workers[*].pay_components[*].hours` in the payload) and give the rule the class payroll, the hours and the manual premium. The overtime premium is already out of the payroll in a state that excludes it, so none is left for the rule to take out of the wage.
+- **The rule record.** Its sequence is 23 (was 100), which is where the project places the credit in the chain, and its input path is the hours of the pay entries. The record's history says so.
+- **Tests.** The tests that count the cases in the folder pass unchanged.
+
+Checks: quality check, provenance check and document check on W29 have no errors, the engine equals the key with no accepted difference, and the pipeline shows no open difference.
+
+### 2026-12-04, case W25: a Tennessee sign maker and an audit period of whole months
+
+Cases rebuilt: W25 (new). Result changes: none to the other cases. W25: final premium 15,506.05, deposit 11,564.57, additional premium 3,941.48, outcome complete with additional premium, audit period 1 March 2025 to 28 February 2026.
+
+Cumberland Sign & Graphics, Inc. (Murfreesboro, a shop class and a clerical class, policy 16 March 2025 to 16 March 2026) keeps its payroll by calendar month, so the carrier set the audit period to the months it touches. The rule for the audit period accepts it because both ends are 15 days from the policy period, inside the 30 day tolerance. The register covers February 2025 to April 2026 and the 941s and wage reports cover five quarters, so the date check sets aside the checks outside the audit period and splits the quarterly records that cross it.
+
+Changes this needed:
+- **Reference pack.** Test class 99020, Sign Manufacturing and Installation Shop, with Tennessee rates for the three editions, labelled `design_decision` like the W9 test class. The bureau class for a sign shop was not confirmed. The generator keeps a note for each test class, so W9's rows are unchanged.
+- **Payload.** `policy.audit_period` (already in schema 0.4) is filled from the carrier's workflow record (`AP`), dated as of the day it was set.
+- **The answer key and the engine.** The audit period replaces the policy period for every fact the rules read. The answer key's truth, the date check and the engine's payload reader take it from the case or the payload, and the rule `AUDIT-PERIOD` runs in the check stage and leaves the period it accepted in the trace. The comparison with the key now compares the audit period.
+- **Tests.** Unchanged.
+
+Checks: the quality check on W25 has no errors, with two OCR warnings on the faxed copy of a wage report. The provenance check has no errors. The engine equals the key with no accepted difference, and the pipeline shows no open difference.
+
+### 2026-12-04, case W28: a Pennsylvania mechanical contractor cancelled after a month
+
+Cases rebuilt: W28 (new). Result changes: none to the other cases. W28: final premium 1,922.06, deposit 14,335.99, return premium credited 13,118.41, adjustment 704.48, outcome complete with auditor review. One answer sheet decision (the short-rate review item). Construction classification credit 13 percent of the class manual premium.
+
+Keystone Mechanical Services, Inc. (Norristown, classes 5537 and 0953, policy 1 October 2026 to 1 October 2027) cancelled on 1 November 2026 and was audited at cancellation, as decision D1 of the specification asks for a Pennsylvania policy, because the Pennsylvania credit table starts on 1 October 2026 and no policy that starts then can be audited at term. The audit covers 1 to 31 October. The crew's average hourly wage falls in the $43.60 band of the Pennsylvania construction classification premium credit program. A workplace safety committee certificate covers the audited period, so the credit stands. The insured cancelled and the policy has no pro rata endorsement, so the cancellation is short rate, and the state's short-rate table is not loaded, so the audit raises a review item.
+
+Changes this needed:
+- **Reference pack.** Pennsylvania class 5537 and its rates for both editions.
+- **Payload.** `policy.premium_credits` (type and state from the policy system, the dates the certificate covers cited to the certificate) and `policy.audit_period` for the days the policy ran. Schema 0.4 is unchanged for these. The result schema 0.3 gains an optional `cancellation` section (state, reason, method, table, expense constant minimum, fee limit).
+- **The answer key and the engine.** The audit period of a cancelled policy ends the day before the cancellation, and the rule for the audit period reads that day as the end of the policy. The estimate for the whole term is cut to the days the policy ran. The deposit is the premium on the estimate for the whole term, and the return premium credited at cancellation is the interim billing, as for a cancelled policy that sent no records, now for an audited one too. The rules `CANCELLATION-METHOD` and `PREMIUM-CREDIT-VERIFICATION` run, the second as a charge in the premium chain after the experience modification (sequence 26, was 110, with the record's history saying so). A review item of the cancellation rule sends the audit to an auditor. The comparison with the key now compares the cancellation section.
+- **The wage credit.** An estimate earns no credit. A premium that is sized for a finding keeps the average hourly wage the audit found.
+- **Quality check.** The date check accepts the scheduled end of a cancelled policy on the information page.
+- **Tests.** The tests that name the cases with an answer sheet now read them from the folder.
+
+W28 has no 941 and no state wage report, because the fourth quarter return is not due until the end of January 2027. The payroll register and the payroll service's summary are its payroll records.
+
+Also for W28: the check for documents that carry a date after today now uses 2 December 2026, the date of the newest audit (it was 15 November 2026), and ignores a policy's scheduled end date, as for a policy cancelled in its term. The audit request of a cancelled policy that has an audit period names the days the policy ran. Every older case was rebuilt in a scratch copy and compared with the committed one: payload, premium, outcome, findings and every other part of the result are identical. The stored answer-sheet results and engine results of the older cases carry a new rule set fingerprint, because two rule records changed, and nothing else.
+
+### 2026-12-04, W28 corrected: the claimed credit is in the premium
+
+The first W28 build verified a safety committee credit that the premium never carried, so a credit that stands changed nothing and a credit that lapsed would have added a charge for a credit never given. The premium chain now applies each credit the policy claims (the percent the filing sets, on the manual premium) before the rule `PREMIUM-CREDIT-VERIFICATION` checks it, so the deposit carries it and the rule reverses it where the certificate does not cover the audited period. W28 now shows a 5 percent credit step: final premium 1,814.90 (was 1,922.06), deposit 13,637.78, return premium credited 12,479.50, adjustment 656.62. No other case claims a credit that needs proof.
+
+### 2026-12-04, case W33: a Florida taxicab company
+
+Cases rebuilt: W33 (new). Result changes: none to the other cases. W33: final premium 46,087.78, deposit 39,130.62, additional premium 6,957.16, outcome complete with additional premium, 5.7151 vehicle years counted at the state payroll per vehicle, and a drug-free workplace credit reversed.
+
+Gulf Breeze Taxi & Shuttle, Inc. (Fort Myers, classes 7370 and 8810, a six-month policy from 1 January to 1 July 2026, so that the Florida payroll per vehicle in force from 1 January 2026 applies and the audit can be done) has twelve cabs that its drivers lease. Florida sets $101,000 of payroll for each vehicle for a year, and the cab fleet schedule gives the days each cab was in service, which the audit turns into vehicle years. The policy claims the drug-free workplace credit, and the certificate lapsed on 31 March 2026, before the end of the audited period.
+
+Changes this needed:
+- **Reference pack.** Florida class 7370 and its rates for both years.
+- **Payload.** `exposure_units` (already in schema 0.4): the unit is a vehicle and the count is the vehicle years, a derived value that cites the days printed for each cab on the fleet schedule.
+- **The answer key and the engine.** Both read the count and give it to the rule `NON-PAYROLL-BASIS`, which adds the state's payroll for each vehicle year to the class, run quietly while the exposure is built and again with its trace in the exposure adjustment stage. The payroll per vehicle is for a year and the count is in years, so a part year needs no change to the rule.
+- **The premium chain.** Both credit steps show: the credit the policy claims (5 percent of the manual premium, in the deposit as well) and its reversal when the certificate does not cover the audited period.
+- **Quality check.** "Taxicab Co." in a class description is not a company.
+- **Definitions.** The field guide has an entry for `exposure_units[].unit`, so every kind of value in the payloads still has a definition.
+
+### 2026-12-04, the start script without a container uses a virtual environment
+
+`tools/demo/start.sh` installed the requirements into the system Python when no container tool was found, which Debian and Ubuntu refuse (PEP 668). It now makes a virtual environment in `.venv` (ignored by git), installs `requirements-demo.txt` there, and runs `prepare.py` and the server from it. It warns when `pdftoppm` is missing and says to install `python3-venv` when the environment cannot be made. Checked from a fresh environment: 29 cases listed, including W25, W28, W29, W30 and W33.
+
+### 2026-12-04, case W26: a Georgia sole proprietor with no exposure
+
+Cases rebuilt: W26 (new). Result changes: none to the other cases (each older case was rebuilt in a scratch copy and its payload and result are identical). W26: final premium 1,296.00 (the minimum premium), deposit 3,577.00, return premium 2,281.00, outcome `complete_zero_exposure`, no-exposure statistical report.
+
+Dale Whitlock, a finish carpenter in Gainesville, works alone, paid no wages and is excluded from the policy as a sole proprietor. He estimated $60,000 of payroll in case he hired help. Every class has no audited exposure.
+
+Changes this needed:
+- **Result schema.** The outcome code `complete_zero_exposure` is added to schema 0.3, as the rule record for ZERO-EXPOSURE asked for.
+- **The answer key and the engine.** The rule `ZERO-EXPOSURE` runs in the outcome stage with the audited exposure of every class the policy was written for, and it replaces the outcome of the decision table. It leaves a rule-set trace and the statistical report as a no-exposure report. The minimum premium of a policy with no audited exposure is taken from the classes the policy was written for.
+- **The engine reads a reply.** A payroll report form the insured filled in counts as a reply to the audit request, so an insured who sent no payroll records because there was no payroll is not treated as having sent nothing.
+- **The payload.** An officer who is on no payroll is listed with a name and an entity, not a worker id. Nothing else about officers changes.
+- **The builder.** A case can have no payroll rows, and so no 941, wage report or register. W26 has a note from the insured, the payroll report form, the information page and the state employer account statement.
+- **Display.** The outcome has a label in the demonstration and in the method page.
+
+### 2026-12-04, demonstration: an application shell with a rail, a case panel and a case list
+
+Cases rebuilt: none. Result changes: none. The engine, the matching steps and the answer key are untouched.
+
+The demonstration page had four ways to move (a strip of case buttons, step cards, tabs and pill buttons) and three page designs (the cases, the documentation and the document viewer). It is now one shell built on the Lattice theme: a rail with Cases, Method and Documentation, a left panel that lists the cases (or the method sections, or the documentation), a top bar with a breadcrumb and a jump box on Ctrl K, and a status bar that always says whether the answer key is hidden.
+
+- **Case list.** A grid of every case with search, state and progress filters, saved-view tabs, sortable columns, progress marks and the engine's outcome.
+- **Case.** One step bar (Inputs, Audit, Review, Matching, Answer key) replaces the step cards and the tabs. Views of a step are a group of buttons, display options sit beside the step's action, and one button always names the next step. Every view has an address, so back, refresh and copied links work.
+- **Presenter tools.** A switch, on by default, shows or hides the answer key step, the comparison, the answer sheet buttons and Reset all runs. Both resets and the reveal ask for confirmation. Toasts replace the red message line.
+- **Method page.** It moved into the shell as code (`js/method.js`) instead of a built 11 MB page. The examples viewer is gone because the demonstration has the same views live. The method page used to carry every case's expected result and so the answer key. It now shows case facts only, with a link to the live case. The party networks section still shows the expected pattern, action and reason of each party group, so it is hidden with the presenter switch, and `/api/method` still returns it.
+- **Old addresses.** `/method`, `/docs.html` and `/viewer.html` redirect to the shell.
+- **Theme.** Lattice's tokens, in light and dark, with the old colour names kept as aliases so the renderers did not change. IBM Plex is named first and falls back to system fonts.
+- **Tests.** `tests/demo/ui_check.mjs` is rewritten for the routes, and `site_check.mjs` draws every method section with no page.
+
+### 2026-12-04, demonstration: a document library, documents in a new tab, and a clear error for a missing package
+
+Cases rebuilt: none. Result changes: none.
+
+- **Document library.** A new area in the rail lists every document of every audit case (`GET /api/documents`) with search and filters for case, type, form and legibility, sortable columns, and the count of payload values that cite each document. It reads the labels and the payload and never the answer key.
+- **New tab.** Every link to a document opens in a new browser tab and carries an arrow that says so.
+- **Missing packages.** A server whose Python lacked `pypdf` answered a document request with a 500 and a stack trace. The viewer now says which package is missing and to run `pip install -r requirements-demo.txt`, and the same for `openpyxl`, `pillow`, `python-docx` and the `pdftoppm` program. The status is 503.
+
+
+### 2026-12-04, case W36: a Georgia assigned risk retailer
+
+Cases rebuilt: W36 (new). Result changes: none to the other cases. W36: final premium 6,647.42, deposit 5,631.62, additional premium 1,015.80, outcome complete with additional premium, assigned risk surcharge of 15 percent, audit completed 10 days inside the assigned risk deadline.
+
+Peach Corner Home & Garden, Inc. (Duluth, classes 8017 and 8810, policy 1 March 2025 to 1 March 2026, in the Georgia assigned risk plan) sells in four departments and none gives more than half of its sales, so the rule for mercantile classification gives the class for retail stores not otherwise classified. A back-room framing and engraving business that no class describes is classed by the rule for such a business. The audit was completed on 20 May 2026, inside the 90 days the plan allows.
+
+Changes this needed:
+- **Payload.** `operations.class_candidates` (new, schema 0.4): the classes offered for a business no class describes, each with a score of how closely its wording describes the business, as a derived value citing the lines that describe it. `policy.assigned_risk` and `rating_factors[].assessments` (the surcharge) were already in the schema.
+- **The answer key and the engine.** The rules `ASSIGNED-RISK` and `UNCLASSIFIED-BUSINESS` run. The surcharge is a premium step (`assessment`) after the experience modification, in the deposit as well. The rule record's sequence is 27 (was 190), with its history saying so. The audit clock runs for an assigned risk policy even when no notice was sent, and says whether the audit was inside the plan's deadline.
+- **Mercantile classification** runs as in W14 and confirms the class the insured reports.
+
+### 2026-12-04, demonstration: an example payload to upload, and a reason when matching cannot read one
+
+Cases rebuilt: none. Result changes: none.
+
+- **Example payload.** `docs/examples/upload-payload-minimal.json` is a small audit payload for trying Load a payload file: a Georgia workers' compensation policy for a sole proprietor with no workers. It was trimmed from the smallest library case until the payload schema, the audit and matching all still accepted it, and then given invented names and ids. It validates, runs to the minimum premium (1,296.00, no findings, no review items) and matches with no flags.
+- **Matching an uploaded payload.** A payload without `records.other_parties` passed the schema and the audit, and then matching failed with a server error. The matching step of an uploaded payload now answers 400 with the reason. A library case still raises the error, because for one it is a bug. `tests/demo/test_demo_api.py` uploads the example, runs it and checks the refusal.
+- **README.** It now covers how to start the demonstration, running the server from your own Python, using the screens, the resets, loading a payload, the setup and commands for the builder, the tests, and the layout.

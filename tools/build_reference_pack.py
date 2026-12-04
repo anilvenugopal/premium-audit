@@ -242,22 +242,26 @@ NAT = {  # code: (phraseology, industry group, hazard group, standard exception,
  '8017': ('Store: Retail NOC', 'Goods and Services', 'B', False, 0.9, True), '8803': ('Auditors, Accountants or Factory Cost or Office Systems Consultants—Traveling', 'Office and Clerical', 'C', False, 0.05, True),
  '3632': ('Machine Shop NOC', 'Manufacturing', 'D', False, 1.6, False), '5403': ('Carpentry NOC', 'Contracting', 'F', False, 4.0, False),
  '99010': ('Day Care Operated by an Employer for its Employees (test class)', 'Goods and Services', 'C', False, 0.9, True),
+ '7370': ('Taxicab Co.: All Other Employees & Drivers', 'Goods and Services', 'E', False, 4.5, True),
+ '99020': ('Sign Manufacturing and Installation Shop (test class)', 'Manufacturing', 'D', False, 3.2, True),
  '5645': ('Carpentry—Detached One- or Two-Family Dwellings', 'Contracting', 'F', False, 6.0, True), '5437': ('Carpentry—Installation of Cabinet Work or Interior Trim', 'Contracting', 'D', False, 3.5, True), '8292': ('Warehouse NOC', 'Goods and Services', 'D', False, 2.2, False),
  '8018': ('Store: Wholesale NOC', 'Goods and Services', 'D', False, 1.6, True), '9014': ('Janitorial Services by Contractors—No Window Cleaning Above Ground Level & Drivers', 'Goods and Services', 'C', False, 2.3, True),
  '0042': ('Landscape Gardening & Drivers', 'Miscellaneous', 'D', False, 3.0, True), '5191': ('Office Machine or Appliance Installation, Inspection, Adjustment or Repair', 'Contracting', 'D', False, 0.9, True),
  '5537': ('Heating, Ventilation, Air-Conditioning and Refrigeration Systems—Installation, Service and Repair & Drivers', 'Contracting', 'E', False, 2.0, True),
  '5190': ('Electrical Wiring—Within Buildings & Drivers', 'Contracting', 'E', False, 2.0, False), '6005': ('Jetty or Breakwater Construction—All Operations to Completion & Drivers', 'Contracting', 'G', False, 4.5, True),
 }
-TEST_CLASSES = {'99010'}   # classes the project sets itself, because the bureau class could not be confirmed. Their rows are design decisions
+TEST_CLASSES = {'99010', '99020'}
+TEST_NOTE = {'99010': ('W9', 'a day care an employer runs for its employees'), '99020': ('W25', 'a sign manufacturing and installation shop')}   # classes the project sets itself, because the bureau class could not be confirmed. Their rows are design decisions
 PA = {'0899': ('Restaurant', 'Goods and Services', 'B', False, 1.3, True), '0897': ('Fast Food Restaurant', 'Goods and Services', 'B', False, 1.1, False), '0953': ('Clerical Office Employees', 'Office and Clerical', 'C', True, 0.15, False),
-      '0951': ('Salespersons—Outside', 'Office and Clerical', 'C', True, 0.40, True), '0822': ('Telecommuting Clerical Employees', 'Office and Clerical', 'C', True, 0.12, False)}
+      '0951': ('Salespersons—Outside', 'Office and Clerical', 'C', True, 0.40, True), '0822': ('Telecommuting Clerical Employees', 'Office and Clerical', 'C', True, 0.12, False),
+      '5537': ('Heating, Ventilation, Air-Conditioning and Refrigeration Systems—Installation, Service and Repair & Drivers', 'Contracting', 'E', False, 2.0, True)}
 CA = {'5140': ('Electrical Wiring — within buildings — including installation or repair of electrical fixtures — including shop, yard or storage operations — employees whose regular hourly wage equals or exceeds $36.00 per hour', 'Contracting', None, False, 3.4, False),
       '5190': ('Electrical Wiring — within buildings — including installation or repair of electrical fixtures — including shop, yard or storage operations — employees whose regular hourly wage does not equal or exceed $36.00 per hour', 'Contracting', None, False, 6.9, False),
       '5195': ('Communications Cabling', 'Contracting', None, False, 2.9, True), '8810': ('Clerical Office Employees', 'Office and Clerical', None, True, 0.30, False), '8742': ('Salespersons — Outside', 'Office and Clerical', None, True, 0.60, True)}
 CA_DUAL = {'5140': ('high', '5190'), '5190': ('low', '5140')}
-NEED = {'GA': ['5551', '8810', '8742', '8017', '8292', '7380', '5403'], 'TN': ['9082', '9083', '8810', '7219', '7228', '7229'], 'AL': ['7219', '7228', '7229', '8810'], 'MS': ['7219', '7228', '7229', '8810'], 'AZ': ['8017', '8292', '8810'],
-        'VA': ['8810', '8742', '8803', '99010'], 'IL': ['3632', '8810', '8742'], 'FL': ['5645', '5403', '8810', '5437'], 'TX': ['8018', '7380', '8810', '9014'], 'OK': ['8018', '7380', '8810'], 'LA': ['8018', '7380', '8810'], 'OR': ['5403', '8810'],
-        'MO': ['8810', '7380'], 'NJ': ['6005', '5403', '8810'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810'], 'NC': ['8810']}
+NEED = {'GA': ['5551', '8810', '8742', '8017', '8292', '7380', '5403'], 'TN': ['9082', '9083', '8810', '7219', '7228', '7229', '99020'], 'AL': ['7219', '7228', '7229', '8810'], 'MS': ['7219', '7228', '7229', '8810'], 'AZ': ['8017', '8292', '8810'],
+        'VA': ['8810', '8742', '8803', '99010'], 'IL': ['3632', '8810', '8742'], 'FL': ['5645', '5403', '8810', '5437', '7370'], 'TX': ['8018', '7380', '8810', '9014'], 'OK': ['8018', '7380', '8810'], 'LA': ['8018', '7380', '8810', '5403'], 'OR': ['5403', '8810'],
+        'MO': ['8810', '7380'], 'NJ': ['6005', '5403', '8810', '5190'], 'WI': ['3632', '8810', '8742'], 'MI': ['0042', '8810'], 'MN': ['8810', '8742', '5191'], 'MA': ['5537', '8810'], 'IN': ['9082', '9083', '8810'], 'NY': ['8810'], 'NC': ['8810']}
 SF = {'GA': 1.0, 'TN': 0.7, 'AL': 1.1, 'MS': 1.0, 'MO': 1.0, 'AZ': 0.85, 'VA': 0.8, 'FL': 1.45, 'IL': 1.35, 'TX': 0.55, 'OK': 1.0, 'LA': 1.1, 'OR': 0.9, 'NJ': 2.2, 'WI': 1.4, 'MI': 0.9, 'MN': 1.1, 'MA': 1.3, 'IN': 0.6, 'NY': 1.6, 'NC': 0.9, 'PA': 1.0, 'CA': 1.0}
 CHG26 = {'GA': -0.088, 'TN': -0.02, 'TX': -0.038, 'PA': -0.0122, 'NJ': -0.043, 'WI': -0.0197, 'NY': -0.219, 'AL': -0.045, 'LA': -0.053, 'CA': -0.03}
 def three_decimals(s, eff):  # precision the bureau files for an edition
@@ -281,12 +285,12 @@ for s, codes in list(NEED.items()) + [('PA', list(PA)), ('CA', list(CA))]:
                 source_ref='WCIRB classification search, 5140 and 5190. Threshold of 36.00 from 1 September 2024, approved by the Insurance Commissioner on 31 May 2024')
         else: add('class_codes', state=s, class_code=c, phraseology=ph, premium_basis='payroll', industry_group=ig, hazard_group=hg or '', standard_exception=se,
             federal_flag='', effective_date=eds[0][0], expiration_date='', effective_date_basis='filing_cycle', provenance='public_fact', confirm=bool(cf or not hg or s not in NCCI_CYCLE and s not in ('PA',)), design=c in TEST_CLASSES,
-            source_ref='Test class set by the project for case W9. The bureau class for a day care an employer runs for its employees could not be confirmed. Replace it with the bureau class' if c in TEST_CLASSES else 'Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table')
+            source_ref=f'Test class set by the project for case {TEST_NOTE[c][0]}. The bureau class for {TEST_NOTE[c][1]} could not be confirmed. Replace it with the bureau class' if c in TEST_CLASSES else 'Code and phraseology from published filings and cross-references. Hazard group to confirm against the bureau table')
         for k, (e, x) in enumerate(eds):
             v = base * SF.get(s, 1.0) * (1 + (CHG26.get(s, -0.03) if e >= '2026-01-01' else 0)) * (1.15 if e.startswith('2024') else 1)
             if s == 'TN' and e == '2026-10-01': v *= 1.048
             pl = 3 if three_decimals(s, e) else 2
-            r = dict(design=c in TEST_CLASSES, state=s, class_code=c, value_type=pt, published=True, value=q(v, pl), decimal_places=str(pl), effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref='Test value set by the project for case W9, with the test class. Replace it with the bureau rate' if c in TEST_CLASSES else APPROX)
+            r = dict(design=c in TEST_CLASSES, state=s, class_code=c, value_type=pt, published=True, value=q(v, pl), decimal_places=str(pl), effective_date=e, expiration_date=x, effective_date_basis='filing_cycle', provenance='approximation', source_ref=f'Test value set by the project for case {TEST_NOTE[c][0]}, with the test class. Replace it with the bureau rate' if c in TEST_CLASSES else APPROX)
             if s in NCCI_CYCLE: r.update(expected_loss_rate=q(v * 0.38, pl), d_ratio=q(0.40 + (H(c) % 9) / 100, 2))
             if s in ('PA', 'DE'): r.update(elf_a1=q(v * 0.70, pl), elf_a2=q(v * 0.84, pl), elf_a3=q(v * 0.90, pl))
             add('loss_costs', **r)

@@ -123,6 +123,7 @@ policy_r2 = {
  "deductible":obj({"amount":env(M),"percent":env(N),"evidence":EVIDENCE},desc="A deductible, as an amount or a percent"),
  "schedule_rating":obj({"percent":env(N),"evidence":EVIDENCE},desc="Schedule rating set at inception, a credit or a debit"),
  "assigned_risk":obj({"is_assigned_risk":env(B),"plan_name":env(S)},desc="Whether the policy is in the assigned risk plan, and the plan"),
+ "wage_credit_program":env(S,["CCPAP","PCCPAP"],desc="The construction classification premium credit program the policy takes part in, as the rating worksheet names it"),
  "carrier":env(S,desc="The insurer that wrote the policy, as the policy system holds it. The engine reads its rates and constants by carrier"),
 }
 del policy_r2["cancellation_detail"]
@@ -232,7 +233,8 @@ payload = {
   "jobsites":arr(obj({"jobsite_id":ID,"name":env(S),"address":env(AD),"state":env(ST),"start_date":env(D),"end_date":env(D),"wrap_up":obj({"program":env(S,["ocip","ccip"]),"enrolled_from":env(D),"enrolled_to":env(D),"certificate":EVIDENCE},desc="An owner or contractor controlled wrap-up program the project is enrolled in"),"project_type":env(S,["commercial","one_two_family_residential","public_works"])},required=["jobsite_id","state"]),"Job sites the records name, with addresses and dates."),
   "underwriting":obj({"operations_description":env(S)}),
   "operations":obj({"mercantile_receipts":arr(obj({"merchandise_type":env(S),"wholesale":env(B),"amount":env(M)},required=["amount"]),"Receipts by type of merchandise, for the mercantile classification"),
-                    "farm_acreage":arr(obj({"operation":env(S),"acres":env(N)},required=["operation","acres"]),"Acres by farm operation")},desc="Facts about operations that decide a classification"),
+                    "farm_acreage":arr(obj({"operation":env(S),"acres":env(N)},required=["operation","acres"]),"Acres by farm operation"),
+                    "class_candidates":arr(obj({"class_code":env(S),"score":env(N)},required=["class_code","score"]),"Classes offered for a business no class describes, each with how closely its wording describes the business")},desc="Facts about operations that decide a classification"),
   "exposure_units":arr(obj({"state":env(ST),"class_code":env(S),"unit":env(S,["vehicle","passenger_seat","per_capita","volunteer","athlete_week"]),"count":env(N),"evidence":EVIDENCE},required=["unit","count"]),"Exposure in units other than payroll"),
   "contract_vehicles":arr(obj({"vendor":env(S),"state":env(ST),"class_code":env(S),"coverage_shown":env(B,desc="Whether the records show the owner has workers compensation for the drivers"),"contract_price":env(M),"fuel_maintenance":env(M),"coverage_evidence":EVIDENCE},required=["contract_price"]),"Vehicles under contract"),
   "claims":arr(claim),"prior_audit":prior,"timelines":arr(timeline,"Dated statements about facts that change over time, and the intervals and conflicts derived from them")
@@ -283,7 +285,7 @@ result = {
       "model_calls":{"type":"integer","minimum":0,"description":"Number of model calls in this run. Zero means fully deterministic."}},
       required=["run_id","completed_at","payload_fingerprint","ruleset_fingerprint","engine_version","model_calls"])},
     required=["audit_id","policy_number","line","format_version","run"]),
-  "outcome":obj({"code":{"enum":["complete_no_material_change","complete_additional_premium","complete_return_premium","complete_auditor_review","incomplete_records_requested","non_compliant"]},
+  "outcome":obj({"code":{"enum":["complete_no_material_change","complete_additional_premium","complete_return_premium","complete_auditor_review","incomplete_records_requested","non_compliant","complete_zero_exposure"]},
     "reason_code":{"type":"string"},
     "review_items":arr(obj({"item_id":ID,"text":{"type":"string"},"field":{"type":"string"},"finding_instance":{"type":"string"},"who_confirms":{"enum":["auditor","insured","agent","underwriting","special_investigations"]}},required=["item_id","text","who_confirms"]))},
     required=["code","review_items"]),
@@ -334,6 +336,7 @@ result = {
   "date_check":date_check,
   "collectability":obj({"state":{"type":"string","pattern":STATES},"audit_deadline":{"type":["string","null"],"format":"date"},"completed_on_time":{"type":["boolean","null"]},"notice_deadline":{"type":["string","null"],"format":"date"},"notice_given":{"type":["boolean","null"]},"lookback_limit":{"type":["string","null"],"format":"date"},
      "collectable":{"enum":["yes","refund_only","no"]},"reason":{"type":"string"}},required=["state","collectable","reason"],desc="Whether the state's audit clock lets the additional premium be collected"),
+  "cancellation":obj({"state":{"type":"string","pattern":STATES},"reason":{"type":"string"},"method":{"enum":["pro_rata","short_rate"]},"short_rate_table":{"type":["string","null"]},"expense_constant_minimum":{"type":["number","null"]},"fee_percent_maximum":{"type":["number","null"]}},required=["state","reason","method"],desc="How the return premium of a cancellation is figured, by who cancelled and the policy endorsements"),
   "noncompliance":obj({"state":{"type":"string","pattern":STATES},"method":{"enum":["multiple_of_premium","multiple_of_payroll","audit_cost"]},"factor":num,"amount":num,"conditions_met":{"type":"boolean"}},required=["state","method","conditions_met"],desc="The state's audit noncompliance charge"),
   "audit_type_check":obj({"required":{"enum":["physical","mail_or_physical","waivable"]},"performed":{"enum":["field","telephone","mail"]},"compliant":{"type":"boolean"},"reason":{"type":"string"}},required=["required","performed","compliant"],desc="The audit type performed against the type the state requires"),
   "statistical_report":obj({"report_level":{"type":"string"},"valuation_date":{"type":"string","format":"date"},"due_date":{"type":"string","format":"date"},

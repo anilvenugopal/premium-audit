@@ -124,7 +124,7 @@ def r_letter(c, rec, v, case, doc):
              'subcontract_agreement': 'Subcontract agreements', 'job_description': 'Job descriptions for office and clerical staff', 'voluntary_audit_form': ('The enclosed audit report form, completed and signed' if case.spec.get('gl_payload') else 'The enclosed payroll report form, completed and signed'),
              'tip_report': 'Form 8027 or other tip reports', 'officer_record': 'Records of officer elections and salaries', 'irs_w9': 'Forms W-9 from subcontractors'}
     quoted = [f'From: {to_}', f"Sent: {req:%A, %B} {req.day}, {req.year} 9:15 AM", f'To: {frm}', f"Subject: {subject[4:] if subject.upper().startswith('RE:') else subject}", '',
-              f"Good morning. Your policy {pol['number']} is due for its premium audit for the period {dt.date.fromisoformat(pol['effective']):%m/%d/%Y} to {dt.date.fromisoformat(pol['expiration']):%m/%d/%Y}. Please send the following records by {due:%m/%d/%Y}:"]
+              f"Good morning. Your policy {pol['number']} is due for its premium audit for the period {dt.date.fromisoformat(pol['effective']):%m/%d/%Y} to {dt.date.fromisoformat(((pol.get('cancellation') or {}).get('date') if pol.get('audit_period') else None) or pol['expiration']):%m/%d/%Y}. Please send the following records by {due:%m/%d/%Y}:"]
     quoted += ['  - ' + names.get(r, r.replace('_', ' ')) for r in a.get('records_requested', [])] + ['', 'Thank you,', 'Premium Audit Department', case.spec['carrier']]
     F.email_print(c, rec, lines, quoted)
 

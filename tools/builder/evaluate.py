@@ -30,7 +30,7 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-WC_CHARGES = ('SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+WC_CHARGES = ('CONSTRUCTION-WAGE-CREDIT', 'PREMIUM-CREDIT-VERIFICATION', 'ASSIGNED-RISK', 'SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
 CHARGES = WC_CHARGES + ('GL-COVERAGE-PARTS',)                                                          # a general liability policy adds its coverage parts between the class premium and the minimum
 CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *WC_CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'GL-COVERAGE-PARTS', 'PS-GL-MINIMUM']}
 
@@ -75,6 +75,11 @@ class Evaluation:
         self.named = {n if isinstance(n, str) else n['id'] for n in pol['named_insureds']}
         self.named_from = {n['id']: dt.date.fromisoformat(n['from']) for n in pol['named_insureds'] if isinstance(n, dict) and n.get('from')}
         self.estimates = {(e['state'], e['class_code']): D(e['amount']) for e in pol['estimates']}
+        self.annual_estimates = dict(self.estimates)       # the deposit is billed on the estimate for the whole term
+        if pol.get('cancellation') and self.spec['audit'].get('response') != 'none':
+            # the estimate is for the whole term. A policy cancelled before its end is audited for the days it ran, so the estimate is cut to the same days
+            eff, exp_, cd = (dt.date.fromisoformat(x) for x in (pol['effective'], pol['expiration'], pol['cancellation']['date']))
+            self.estimates = {k: m(v * D((cd - eff).days) / D((exp_ - eff).days)) for k, v in self.estimates.items()}
         self.mod = D(pol.get('experience_mod', '1.00'))
 
     def rp(self, rule_id):
@@ -125,6 +130,7 @@ class Evaluation:
             amt = sum((a['amount'] for a in one.acc['adjustments']), D(0))
             if not amt: continue
             key = (v['state'], v['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['vehicles'].append((v, amt))
+        self.add_units(aud, work)
         work['leased'] = []
         for l in self.spec.get('leased_labor', []):
             end = dt.date.fromisoformat(l['covered_through']) if l.get('covered_through') else None
@@ -143,6 +149,7 @@ class Evaluation:
         work['reclass'] = [(p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), None) for p in self.truth.people
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and f"{p['class'].get('finding', 'F3')}-{p['id']}" not in deferred and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
+        self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}      # the average hourly wage of a class stays what the audit found when the premium is sized for a finding
         return {k: m(v) for k, v in aud.items()}, held, work
 
     def resolve_governing(self, work):
@@ -316,6 +323,10 @@ class Evaluation:
                 target[(state, c)] = target.get((state, c), D(0)) + part
         if rated:
             work['ot_premium'] += otp
+            hrs = sum((D(str(r.get('reg_hours', 0))) + D(str(r.get('ot_hours', 0))) for r in rows), D(0))      # hours worked, for the average hourly wage of a construction class
+            for state, sp in split(hrs, self.state_shares(p)).items():
+                if state in self.spec['policy'].get('stop_gap_states', []) or not self.covered_state(state): continue
+                for c, part in split(sp, shares(cls)).items(): work.setdefault('hours', {}); work['hours'][(state, c)] = work['hours'].get((state, c), D(0)) + part
             # the same split as the pay, so each finding knows its exposure by state and class
             for nm, val in (('ot_by', otp), ('tips_by', tip)):
                 if not val: continue
@@ -382,7 +393,7 @@ class Evaluation:
 
     def deposit(self):
         """Deposit premium: the premium on the estimates, or the share of it the policy holds as a deposit under monthly reporting."""
-        return m(self.premium(self.estimates)[1] * D(str(self.spec['policy'].get('deposit_share', 1))))
+        return m(self.premium(self.annual_estimates)[1] * D(str(self.spec['policy'].get('deposit_share', 1))))
 
     def stop_gap(self, sg, steps=None):
         """Employers liability stop gap premium for payroll in a state where only the state fund writes workers' compensation."""
@@ -401,10 +412,20 @@ class Evaluation:
         with (contextlib.nullcontext() if steps is not None else self.engine.quiet()):
             for rid in [r for r in self.engine.cat.order('premium_step') if r in CHAIN[self.line]]:
                 if rid not in CHARGES: self.engine.run(rid, ctx, exp=exp); continue
+                if rid == 'PREMIUM-CREDIT-VERIFICATION': self.claimed_credits(ctx)
                 given = self.charge_inputs(rid, ctx, exp)
                 if given: self.engine.run(rid, ctx, **given); self.apply_charges(ctx)
         if steps is not None: steps += ctx.acc['steps']
         return ctx.vars['std'], ctx.vars['fin']
+
+    def claimed_credits(self, ctx):
+        """The credits the policy claims that need proof at audit. The policy gives each at the percent the filing sets, on the manual premium, so the deposit carries it. The rule PREMIUM-CREDIT-VERIFICATION reverses it where the certificate does not cover the audited period."""
+        for c_ in self.spec['policy'].get('premium_credits') or []:
+            row = self.pack.lookup('premium_credits', self.as_of, state=c_['state'], type=c_['type'])
+            if not row: continue
+            ctx.acc.setdefault('charges', []).append({'rule': 'PREMIUM-CREDIT-VERIFICATION', 'step': 'premium_credit', 'state': c_['state'], 'class_code': None, 'input': ctx.vars.get('man'), 'factor': -D(str(row[0]['percent'])),
+                                                      'amount': -m(ctx.vars.get('man') * D(str(row[0]['percent'])) / 100), 'reason': f"The {c_['type'].replace('_', ' ')} credit the policy claims"})
+        self.apply_charges(ctx)
 
     def charge_inputs(self, rid, ctx, exp):
         """The facts a charge rule reads, from the policy record and the manual premium the chain has reached. None when the policy holds no such fact, and then no charge is made."""
@@ -415,6 +436,32 @@ class Evaluation:
         if rid == 'SCHEDULE-RATING-AT-AUDIT':
             sch = pol.get('schedule_rating')
             return {'schedule': {'state': st, 'premium': ctx.vars['std'], 'inception_percent': sch['inception_percent'], **({'filing_allows_change': True, 'audit_percent': sch['audit_percent']} if sch.get('audit_percent') is not None else {})}} if sch else None
+        if rid == 'CONSTRUCTION-WAGE-CREDIT':
+            prog = pol.get('wage_credit_program')
+            if not prog: return None
+            if exp is self.estimates or exp is getattr(self, 'annual_estimates', None): return None      # an estimate has no hours, so it earns no credit
+            hrs = getattr(self, 'class_hours', {}); aud_ = getattr(self, 'audited_payroll', {}); out = []
+            for (s_, c_), v in sorted(exp.items()):
+                rows_ = self.pack.lookup('class_codes', self.as_of, state=s_, class_code=c_); ig = rows_[0]['industry_group'] if rows_ else None
+                if ig != 'Contracting': continue
+                # The overtime premium is already out of the audited payroll where the state excludes it, so none is left for the program to take out of the wage
+                out.append({'state': s_, 'program': prog, 'class_code': c_, 'payroll': v, 'hours': (v * hrs[(s_, c_)] / aud_[(s_, c_)]) if hrs.get((s_, c_)) and aud_.get((s_, c_)) else D(0), 'overtime_premium': D(0), 'manual_premium': m(v / 100 * self.rate(s_, c_))})
+            return {'classes': out} if out else None
+        if rid == 'PREMIUM-CREDIT-VERIFICATION':
+            cr = pol.get('premium_credits')
+            if not cr or exp is self.estimates or exp is getattr(self, 'annual_estimates', None): return None      # nobody verifies a credit at inception
+            out = []
+            for c_ in cr:
+                row = self.pack.lookup('premium_credits', self.as_of, state=c_['state'], type=c_['type'])
+                if not row: continue
+                # the credit the policy gave is the one the filing sets; the certificate must cover the audited period for it to stand
+                out.append({'state': c_['state'], 'type': c_['type'], 'percent': row[0]['percent'], 'certified_from': c_.get('from'), 'certified_to': c_.get('to'), 'period_start': str(self.truth.period_start), 'period_end': str(self.truth.period_end), 'manual_premium': man})
+            return {'credits': out} if out else None
+        if rid == 'ASSIGNED-RISK':
+            ar = pol.get('assigned_risk')
+            if not ar: return None
+            return {'assigned': {'state': st, 'policy_end': pol['expiration'], 'audit_completed_on': self.spec['audit']['completed_at'][:10],
+                                 'surcharge_factor': D(str(ar['surcharge_factor'])), 'premium': ctx.vars['std']}}
         if rid == 'INCREASED-LIMITS-CHARGE':
             lim = pol.get('employers_liability_limits')
             return {'limits': {'state': st, **lim, 'manual_premium': man}} if lim else None
@@ -432,8 +479,16 @@ class Evaluation:
         seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
         for c in new:
             ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
-            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
+            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors', 'construction_wage_credit', 'premium_credit', 'assessment') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
             _step(ctx, c['step'], state=c['state'], **({'input': float(c['input'])} if c['input'] is not None else {}), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, ref))
+
+    def interim_billed(self, dep):
+        """What was billed or credited between the deposit and the audit: premium on monthly reports, or the return premium credited when the policy was cancelled, pro rata on days unearned."""
+        if self.spec.get('monthly_reports'): return self.monthly_interim()
+        canc = self.spec['policy'].get('cancellation')
+        if not canc or self.spec['audit'].get('response') == 'none': return D(0)
+        eff, exp_, cd = (dt.date.fromisoformat(x) for x in (self.spec['policy']['effective'], self.spec['policy']['expiration'], canc['date']))
+        return -m(dep * D((exp_ - cd).days) / D((exp_ - eff).days))
 
     def monthly_interim(self):
         """Premium billed on the monthly reports, at the carrier rate and experience modification."""
@@ -497,10 +552,10 @@ class Evaluation:
         spec = self.spec; ex = spec['expected']; self.engine.trace = []
         aud, held, work = self.exposure(); ctx = Ctx(self, aud, held, work)
         noncompliant = spec['audit'].get('response') == 'none'
-        ctx.vars.update(ex=ex, noncompliant=noncompliant, dep=self.deposit(), interim=self.monthly_interim() if spec.get('monthly_reports') else D(0), date_check=date_check)
+        ctx.vars.update(ex=ex, noncompliant=noncompliant, dep=self.deposit(), interim=self.interim_billed(self.deposit()), date_check=date_check)
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
-        self.run_stage('check', ctx, verifications=self.federal_forms() or None)
+        self.run_stage('check', ctx, verifications=self.federal_forms() or None, **self.period_given(), **self.cancellation_given())
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange'),
                                   ('STANDARD-EXCEPTION-FIELD-DUTIES', 'employees', 'field_duties'), ('DIVISION-OF-PAYROLL', 'employees', 'division')):
@@ -513,6 +568,7 @@ class Evaluation:
         cw = spec.get('classification_wording')
         if cw: self.engine.run('CLASSIFICATION-WORDING', ctx, assignments=[{'state': cw['state'], **a} for a in cw['assignments']])
         if spec.get('mercantile'): self.engine.run('MERCANTILE-CLASSIFICATION', ctx, mercantile={'state': spec['mercantile']['state'], 'receipts': [{'merchandise_type': r['merchandise_type'], 'wholesale': r['wholesale'], 'amount': D(str(r['amount']))} for r in spec['mercantile']['receipts']]})
+        if spec.get('unclassified'): self.engine.run('UNCLASSIFIED-BUSINESS', ctx, business={'state': spec['policy']['primary_state'], 'candidates': spec['unclassified']['candidates']})
         if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
         if spec.get('classification_timing') is not None: self.engine.run('CLASSIFICATION-CORRECTION-TIMING', ctx, corrections=self.timing_items(spec['classification_timing']))
         # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.
@@ -525,19 +581,33 @@ class Evaluation:
         if adds:
             scratch = Ctx(self, {}, {}, {}); self.engine.run('ADD-CLASS-OR-STATE-AT-AUDIT', scratch, additions=adds)
             ctx.vars['held_states'] = {h['state'] for h in scratch.acc.get('held_additions', [])}
-        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None, vehicles=[self.vehicle_item(v) for v, _ in work.get('vehicles', [])] or None)
+        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None, vehicles=[self.vehicle_item(v) for v, _ in work.get('vehicles', [])] or None, units=[self.unit_item(u) for u, _ in work.get('units', [])] or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL'])
-        self.run_stage('outcome', ctx, **self.statistical_given(ctx))
-        self.run_stage('collectability', ctx, **self.refund_given(ctx))
+        self.run_stage('outcome', ctx, **self.statistical_given(ctx), **self.zero_given(ctx))
+        self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
 
     def insured_subcontractor_operations(self):
         """The work of each subcontractor whose payments were all covered by its own workers compensation. Such a subcontractor is classed by its own work, so the rule MULTIPLE-BASIC-CLASSES moves nothing for it."""
         return [{'state': s['state'], 'class_code': s['class_code'], 'amount': m(sum((D(str(x['amount'])) for x in s['payments']), D(0))), 'insured_subcontractor': True}
                 for s in self.spec.get('subcontractors', []) if s['payments'] and all(x.get('covered', s.get('insured', True)) for x in s['payments'])]
+
+    def unit_item(self, u):
+        """A count of units that is not payroll, as NON-PAYROLL-BASIS reads it. The count of vehicles is the vehicle years: the days each vehicle was in service in the period, over 365."""
+        return {'state': u['state'], 'class_code': u['class_code'], 'unit': u['unit'], 'count': D(str(u['count'])) if u.get('count') is not None else (D(sum(r['days'] for r in u['rows'])) / D(365)).quantize(D('0.0001'))}
+
+    def add_units(self, aud, work):
+        """The payroll the state sets for a count of vehicles, volunteers or athlete weeks (NON-PAYROLL-BASIS, run quietly here and again with its trace in the exposure adjustment stage)."""
+        work['units'] = []
+        for u in self.spec.get('exposure_units', []):
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('NON-PAYROLL-BASIS', one, units=[self.unit_item(u)])
+            amt = sum((a['amount'] for a in one.acc['adjustments']), D(0))
+            if not amt: continue
+            key = (u['state'], u['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['units'].append((u, amt))
 
     def vehicle_item(self, v):
         return {'vendor': v['name'], 'state': v['state'], 'class_code': v['class_code'], 'contract_price': D(str(v['contract_price'])), 'fuel_maintenance': D(str(v.get('fuel_maintenance', 0))),
@@ -586,6 +656,11 @@ class Evaluation:
             for c, v in split(amt, aud_sh).items(): out[(p['state'], c)] = out.get((p['state'], c), D(0)) + v
         return {k: v for k, v in out.items() if v}
 
+    def zero_given(self, ctx):
+        """The facts for ZERO-EXPOSURE: the audited exposure of every class the policy was written for or the audit found. An audit that was not completed has none."""
+        if ctx.vars.get('noncompliant') or any(ctx.aud.values()): return {}      # the rule is asked for only when the audit found no exposure at all
+        return {'classes': [{'state': s, 'class_code': c, 'exposure': ctx.aud.get((s, c), D(0))} for s, c in sorted(set(ctx.aud) | set(self.estimates))]}
+
     def statistical_given(self, ctx):
         """The facts for STATISTICAL-REPORT: the audited exposure by state and class with the manual rate and premium of each, and the policy start. An audit that was not completed has no audited exposure to report.
         A revised audit gives a correction report. A policy with no exposure gives a no-exposure report."""
@@ -601,6 +676,27 @@ class Evaluation:
         """The facts for RETURN-PREMIUM-TIMING: the state and the day the audit was completed, for a case that asks for the check and whose audit returns premium."""
         if not self.spec.get('return_premium_deadline') or ctx.vars.get('code') != 'complete_return_premium': return {}
         return {'refund': {'state': self.spec['policy']['primary_state'], 'audit_completed_on': self.spec['audit']['completed_at'][:10]}}
+
+    def cancellation_given(self):
+        """The facts for CANCELLATION-METHOD: who cancelled, and whether a pro rata cancellation endorsement is on the policy. Only a cancelled policy asks for the check."""
+        c = self.spec['policy'].get('cancellation')
+        if not c or self.spec['audit'].get('response') == 'none': return {}      # a cancelled policy whose insured sent no records has no audit to price
+        pol = self.spec['policy']
+        return {'cancellation': {'state': pol['primary_state'], 'cancelled_by': c['initiated_by'], 'pro_rata_endorsement': any(e['change_type'] == 'pro_rata_cancellation' for e in pol.get('endorsements', [])), 'reason': c.get('reason')}}
+
+    def period_given(self):
+        """The facts for AUDIT-PERIOD: the policy period and the audit period the carrier set. Only a case whose workflow sets an audit period asks for the check."""
+        ap = self.spec['policy'].get('audit_period')
+        if not ap: return {}
+        pol = self.spec['policy']
+        return {'period': {'policy_start': pol['effective'], 'policy_end': (dt.date.fromisoformat((pol.get('cancellation') or {}).get('date') or pol['expiration']) - dt.timedelta(days=1)).isoformat(), 'audit_from': ap['from'], 'audit_to': ap['to']}}
+
+    def clock_given(self, ctx):
+        """The facts for AUDIT-CLOCK: the state, the end of the policy, the day the audit was completed and the day the notice of additional premium was sent. Only a case whose workflow records a notice asks for the check."""
+        n = self.spec['audit'].get('notice'); ar = bool(self.spec['policy'].get('assigned_risk'))
+        if not n and not ar: return {}      # a notice is checked against the state's deadline, and an assigned risk audit against its own
+        return {'clock': {'state': self.spec['policy']['primary_state'], 'policy_end': self.spec['policy']['expiration'], 'audit_completed_on': self.spec['audit']['completed_at'][:10],
+                          'notice_given_on': n['sent_at'] if n else None, 'assigned_risk': ar}}
 
     def overrides(self):
         """The auditor decisions recorded for this case, as overrides of rule outputs. They never change a record or a parameter table."""
@@ -642,7 +738,7 @@ class Evaluation:
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
          'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(self.next_term(aud, work).items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 
@@ -735,7 +831,7 @@ class GLEvaluation(Evaluation):
         self.run_stage('date_check', ctx); self.run_stage('check', ctx); self.run_stage('classification', ctx); self.run_stage('exposure_adjustment', ctx, payroll=(self.gl_payroll_items() or None) if spec.get('gl_payroll') else None); self.run_stage('finding', ctx)
         std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
         self.engine.facts['blocked'] = bool(ex.get('requests_block_completion') and any(d['resolution'] == 'requested_record' for d in self.case.register))
-        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx))
+        self.run_stage('premium_step', ctx, skip=CHAIN['WC'] + CHAIN['GL']); self.run_stage('outcome', ctx); self.run_stage('collectability', ctx, **self.refund_given(ctx), **self.clock_given(ctx))
         return self.assemble(ctx)
 
     def assemble(self, ctx):
@@ -1150,7 +1246,8 @@ def ps_terrorism(ctx, inputs, params):
 def ps_minimum(ctx, inputs, params):
     ev, exp = ctx.ev, inputs['exp']; st = ctx.spec['policy']['primary_state']; v = ctx.vars
     cv = lambda i: params.value('carrier_rating_values', carrier=ev.carrier, state=st, item=i)
-    minp = min(max(ev.rate(s, c) for (s, c) in exp) * cv('minimum_premium_multiplier') + v['ec'], cv('minimum_premium_maximum'))
+    classes = list(exp) or list(ev.estimates)      # a policy with no audited exposure takes the minimum of the classes it was written for
+    minp = min(max(ev.rate(s, c) for (s, c) in classes) * cv('minimum_premium_multiplier') + v['ec'], cv('minimum_premium_maximum'))
     v['fin'] = m(max(minp, v['std'] - v['disc'] + v['ec'] + v['tc']))
     _step(ctx, 'minimum_premium', state=st, input=float(v['std'] - v['disc'] + v['ec'] + v['tc']), output=float(v['fin']), rule=_ref(ctx, 'Minimum premium'))
     return {'minimum': m(minp), 'final': v['fin']}
@@ -1227,8 +1324,8 @@ def out_date_holds(ctx, inputs, params):
 def out_decision(ctx, inputs, params):
     ev, spec, v = ctx.ev, ctx.spec, ctx.vars
     t = spec.get('tolerance', {}).get('absolute'); default = params.value('rule_parameters', rule_id='default_tolerance'); tol = D(t) if t is not None else default
-    date_review = bool(v.get('date_review') or v.get('class_review'))   # an undated or conflicting fact goes to an auditor, and so does a worker whose class no rule could set
-    if ev.line == 'WC': review = any(f['status'] == 'indeterminate' for f in ctx.acc['findings']) or bool(ctx.acc['flags']) or date_review; due = v['fin'] - v['dep'] - ev.monthly_interim()
+    date_review = bool(v.get('date_review') or v.get('class_review') or any(i['item_id'].startswith('RV-CANCELLATION-METHOD-') for i in ctx.acc['review_items']))   # an undated or conflicting fact goes to an auditor, a worker whose class no rule could set, and a cancellation whose return premium cannot be priced
+    if ev.line == 'WC': review = any(f['status'] == 'indeterminate' for f in ctx.acc['findings']) or bool(ctx.acc['flags']) or date_review; due = v['fin'] - v['dep'] - v.get('interim', ev.monthly_interim())
     else: review = date_review; due = v['fin'] - v['dep']
     row, code = R.decision_table(os.path.join(R.RULES_DIR, params.ver['decision_table']), {'review_needed': review, 'due': due, 'tolerance': tol}, ev.as_of)
     v['code'] = code

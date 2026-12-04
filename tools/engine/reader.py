@@ -38,6 +38,8 @@ class Payload:
         self.line = p['header']['line']
         self.eff, self.exp = day(pol['period']['effective_date']), day(pol['period']['expiration_date'])
         self.start, self.end = self.eff, self.exp - dt.timedelta(days=1)
+        ap = pol.get('audit_period')
+        if ap and val(ap.get('from')) and val(ap.get('to')): self.start, self.end = day(ap['from']), day(ap['to'])      # the audit period the carrier set, which the rule AUDIT-PERIOD accepted
         self.states_3a = [val(s) for s in pol['states_3a']]
         self.state = self.states_3a[0]
         self.carrier = val(pol['carrier']) if not isinstance(pol['carrier'], dict) or 'status' in pol['carrier'] else pol['carrier']

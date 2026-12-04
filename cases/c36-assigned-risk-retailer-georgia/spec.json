@@ -1,0 +1,832 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W36",
+ "folder": "c36-assigned-risk-retailer-georgia",
+ "seed": 5236,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0080:legal_name}}",
+ "policy": {
+  "number": "WC-GA-8801537",
+  "effective": "2025-03-01",
+  "expiration": "2026-03-01",
+  "primary_state": "GA",
+  "states_3a": [
+   "GA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.10",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "GA",
+    "class_code": "8017",
+    "amount": "330000"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "amount": "41000"
+   }
+  ],
+  "endorsements": [],
+  "assigned_risk": {
+   "plan": "Georgia Workers Compensation Assigned Risk Plan",
+   "surcharge_factor": "1.15"
+  },
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0098:legal_name}}",
+   "trade": "{{ORG-0098:names.1}}",
+   "address": "{{ORG-0098:street.street}}",
+   "city": "{{ORG-0098:street.csz}}",
+   "state": "GA",
+   "ui_account": "5581293",
+   "area_code": 678,
+   "signer": "{{PER-0092:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0093:legal_name}}",
+   "ein": "{{ORG-0098:fein}}",
+   "phone": "{{ORG-0098:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "GA",
+   "city": "Duluth"
+  }
+ ],
+ "state_forms": {
+  "GA": {
+   "agency": "GEORGIA DEPARTMENT OF LABOR",
+   "title": "EMPLOYER'S QUARTERLY TAX AND WAGE REPORT",
+   "form_id": "DOL-4N (R-2023)",
+   "taxable_wage_base": 9500,
+   "rate": 2.64
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-03-07",
+  "last": "2026-02-27"
+ },
+ "overtime_hours": {
+  "default": 2
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Brenda Satterfield",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Sales Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "950-43-2271"
+  },
+  {
+   "id": "101",
+   "name": "Cedric Hollowell",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Sales Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "957-46-6618"
+  },
+  {
+   "id": "102",
+   "name": "Janelle Pettigrew",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Cashier",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "945-41-9034"
+  },
+  {
+   "id": "103",
+   "name": "Marcus Tillery",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Stock Clerk",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "961-49-1157"
+  },
+  {
+   "id": "104",
+   "name": "Lorena Qui\u00f1ones",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Garden Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "953-40-7726"
+  },
+  {
+   "id": "105",
+   "name": "Wade Ashford",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Sales Associate",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "948-44-3389"
+  },
+  {
+   "id": "106",
+   "name": "Tamika Blount",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 14.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Cashier",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "959-42-8815"
+  },
+  {
+   "id": "107",
+   "name": "Hollis Wren",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 20.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Custom Framer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "943-45-0662"
+  },
+  {
+   "id": "108",
+   "name": "Rosa Abernathy",
+   "entity": "E1",
+   "dept": "STORE",
+   "kind": "hourly",
+   "rate": 19.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Engraver",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "field": true,
+   "ssn": "956-47-5543"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0093:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 42000,
+   "state": "GA",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "946-48-2290"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0092:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 84000,
+   "state": "GA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8017",
+    "audited": "8017"
+   },
+   "ssn": "960-41-7731",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-1604",
+  "operations_description": "Retail home and garden store in Duluth, Georgia, with custom framing and engraving.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0092:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0098:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-01",
+  "period_end": "2025-03-01",
+  "exposure": [
+   {
+    "state": "GA",
+    "class_code": "8017",
+    "basis": "payroll",
+    "amount": "398600.00"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "40000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Store class agreed with the sales by department. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000713",
+  "engagement_id": "ENG-2026-000388",
+  "audit_type": "field",
+  "completed_at": "2026-05-20T00:00:00Z",
+  "records_received_date": "2026-05-04",
+  "requested_date": "2026-03-18",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-03-18",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Retail home and garden store with custom framing and engraving",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "store_class_by_sales_and_assigned_risk_surcharge"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Peach Corner audit records.pdf",
+   "lines": [
+    "From: {{PER-0093:legal_name}} <odessa@peachcornerhg.com>",
+    "Sent: Monday, May 4, 2026 2:15 PM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ended March 1. We run a home and garden store in Duluth, and we sell to shoppers at the counter and on our website.",
+    "We also do custom picture framing and trophy engraving in the back room. Our sales by department and a summary of the framing and engraving jobs are attached. We carry the policy through the Georgia assigned risk plan.",
+    "{{PER-0093:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Peach Corner 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q1",
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1"
+   ]
+  },
+  {
+   "key": "941-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Peach Corner 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Peach Corner 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Peach Corner 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Peach Corner 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Peach Corner 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "GA wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q1",
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1"
+   ]
+  },
+  {
+   "key": "ui-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q1",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q2",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q3",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q4",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2026-Q1",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Atlanta Payroll Partners",
+   "client_id": "APP-7722",
+   "from": "2025-03-01",
+   "to": "2026-02-28",
+   "file": "Peach Corner payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Peach Corner.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0098:legal_name}}",
+    "policy": "WC-GA-8801537",
+    "period": "03/01/2025 - 03/01/2026",
+    "class_rows": [
+     [
+      "GA",
+      "8017",
+      "Store: Retail NOC",
+      "Store and back room",
+      "see register"
+     ],
+     [
+      "GA",
+      "8810",
+      "Clerical",
+      "Office",
+      "42,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0092:legal_name}} - President - included - 84,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "4/30/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-GA-8801537.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0080:legal_name}}",
+    "policy_number": "WC-GA-8801537",
+    "period_from": "03/01/2025",
+    "period_to": "03/01/2026",
+    "name": "{{ORG-0098:legal_name}}",
+    "fein": "{{ORG-0098:fein}}",
+    "address": "{{ORG-0098:street.street}}",
+    "city": "{{ORG-0098:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "GA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "5,631.62",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 10 03 01",
+      "Georgia Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "GA annual report Peach Corner Home and Garden 2025.pdf",
+   "content": {
+    "state_title": "Georgia Secretary of State, Corporations Division",
+    "form_title": "Annual Registration, Domestic Profit Corporation",
+    "control_number": "K318445610",
+    "jurisdiction": "Georgia",
+    "year": "2025",
+    "filed": "04/02/2025",
+    "name": "{{ORG-0098:legal_name}}",
+    "principal_address": "{{ORG-0098:street.street}}",
+    "principal_city": "{{ORG-0098:street.csz}}",
+    "agent_name": "{{PER-0092:legal_name}}",
+    "agent_address": "{{ORG-0098:street.street}}",
+    "agent_city": "{{ORG-0098:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0092:legal_name}}",
+      "President",
+      "{{ORG-0098:street.street}}, {{ORG-0098:street.csz}}"
+     ],
+     [
+      "{{PER-0092:legal_name}}",
+      "Director",
+      "{{ORG-0098:street.street}}, {{ORG-0098:street.csz}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sales",
+   "type": "table_document",
+   "file": "Retail sales by department 2025.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0098:legal_name}}",
+     "Retail sales by department",
+     "Period 03/01/2025 to 02/28/2026. All sales are at the store counter or on the web to shoppers"
+    ],
+    "cols": [
+     "Department",
+     "Sales"
+    ],
+    "rows": [
+     [
+      "Garden and plants",
+      "231,400.00"
+     ],
+     [
+      "Hardware and tools",
+      "204,900.00"
+     ],
+     [
+      "Pet supplies",
+      "158,300.00"
+     ],
+     [
+      "Paint and sundries",
+      "112,700.00"
+     ],
+     [
+      "**Total",
+      "707,300.00"
+     ]
+    ],
+    "widths": [
+     200,
+     100
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  },
+  {
+   "key": "svc",
+   "type": "table_document",
+   "file": "Custom framing and engraving jobs.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0098:legal_name}}",
+     "Custom framing and engraving jobs",
+     "Work done in the back room of the store for customers, from customers' own items"
+    ],
+    "cols": [
+     "Job type",
+     "Jobs",
+     "Billed"
+    ],
+    "rows": [
+     [
+      "Picture framing",
+      "96",
+      "21,840.00"
+     ],
+     [
+      "Trophy and plaque engraving",
+      "74",
+      "16,205.00"
+     ],
+     [
+      "Glass and mirror cutting",
+      "31",
+      "6,120.00"
+     ],
+     [
+      "**Total",
+      "201",
+      "44,165.00"
+     ]
+    ],
+    "widths": [
+     180,
+     60,
+     100
+    ],
+    "font": 8.5,
+    "row_h": 15
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2025-Q3",
+   "file": "DOL-4N Q3 2025 copy.pdf",
+   "treatment": "faxed",
+   "description": "The third quarter 2025 Georgia wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W36: {{ORG-0098:names.1}}, Duluth, Georgia\n\nWorkers' compensation final audit, field audit. Policy WC-GA-8801537, 1 March 2025 to 1 March 2026, written by {{ORG-0012:legal_name}} through the Georgia Workers Compensation Assigned Risk Plan. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0098:names.1}} is a home and garden store in Duluth. Its sales to shoppers were $707,300 for the year, in four departments: garden and plants, hardware and tools, pet supplies, and paint and sundries. No department gave more than half of the sales, and all sales were retail. The store is rated in Georgia class 8017, Store: Retail NOC, and its office in 8810.\n\nIn the back room the store frames pictures and engraves trophies and plaques from customers' own items. Two employees do this work. No class describes that business.\n\nThe policy is in the assigned risk plan. The carrier adds the assigned risk adjustment program surcharge of 15 percent to the premium. The plan gives the carrier 90 days from the end of the policy to complete the audit.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The third quarter 2025 Georgia wage report arrived twice, once by fax |\n\n## Expected results\n\nThe rule for mercantile classification finds that no merchandise gives more than half of receipts and that the sales are retail, so the store takes the class for retail stores not otherwise classified, 8017. For the framing and engraving work the rule for a business no class describes uses the class that most closely describes it. Class 8017 scores higher than the machine shop class, so the two employees stay in 8017, and the result records the wording of that class.\n\nThe audit was completed on 20 May 2026, 80 days after the policy ended and inside the assigned risk deadline of 30 May 2026, so the additional premium is collectable. The surcharge of 15 percent is a step of the premium, after the experience modification. Audited payroll is higher than the estimate, so F1 raises an additional premium, and the overtime premium is excluded under F8.\n",
+ "guide": {
+  "summary": "A Georgia home and garden store in the assigned risk plan whose sales mix gives no majority merchandise, so it takes the retail store class, with a back-room framing and engraving business no class describes and the 15 percent assigned risk surcharge.",
+  "scenario": "Peach Corner Home & Garden, Inc. is a retail store in Duluth, rated in Georgia class 8017 with its office in 8810. Its policy with Peachstate Mutual Insurance Company is in the assigned risk plan and ran from 1 March 2025 to 1 March 2026.\n\n| Department | Sales | Share |\n| --- | --- | --- |\n| Garden and plants | 231,400 | 32.7 percent |\n| Hardware and tools | 204,900 | 29.0 percent |\n| Pet supplies | 158,300 | 22.4 percent |\n| Paint and sundries | 112,700 | 15.9 percent |\n\nNo department gives more than half of the sales, and all sales are retail, so the rule for mercantile classification gives the class for retail stores not otherwise classified. The store also frames pictures and engraves trophies, a business no class describes. The rule for such a business takes the candidate class with the highest score, here 8017 over 3632, and the trace records the wording of the class.\n\nThe policy is in the assigned risk plan, so Georgia's assigned risk deadline of 90 days applies: the audit was due by 30 May 2026 and was completed on 20 May 2026. The result's collectability says so. The surcharge of 15 percent of the premium is a step of its own, after the experience modification, and the deposit carries it as well. The third quarter wage report arrived twice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2025-Q1": "Form 941, first quarter 2025",
+   "941-2025-Q2": "Form 941, second quarter 2025",
+   "941-2025-Q3": "Form 941, third quarter 2025",
+   "941-2025-Q4": "Form 941, fourth quarter 2025",
+   "941-2026-Q1": "Form 941, first quarter 2026",
+   "ui-2025-Q1": "Georgia wage report, first quarter 2025",
+   "ui-2025-Q2": "Georgia wage report, second quarter 2025",
+   "ui-2025-Q3": "Georgia wage report, third quarter 2025. Planted: it arrived twice",
+   "ui-2025-Q4": "Georgia wage report, fourth quarter 2025",
+   "ui-2026-Q1": "Georgia wage report, first quarter 2026",
+   "reg": "The payroll register for March 2025 to February 2026",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the two classes",
+   "sos": "The Georgia annual registration, naming the President",
+   "sales": "Retail sales by department for the year",
+   "svc": "A summary of the framing and engraving jobs done in the back room"
+  },
+  "provenance_examples": [
+   "Two values show W36's evidence.",
+   "",
+   "The surcharge step and the collectability result:",
+   "",
+   "```json\n{\"step\": \"assessment\", \"input\": 5584.63, \"factor\": 1.15, \"output\": 6422.32}\n```",
+   "",
+   "```json\n{\"state\": \"GA\", \"audit_deadline\": \"2026-05-30\", \"completed_on_time\": true, \"collectable\": \"yes\"}\n```"
+  ]
+ },
+ "mercantile": {
+  "state": "GA",
+  "period": "2025-03-01 to 2026-02-28",
+  "receipts": [
+   {
+    "merchandise_type": "garden and plants",
+    "wholesale": false,
+    "amount": "231400.00"
+   },
+   {
+    "merchandise_type": "hardware and tools",
+    "wholesale": false,
+    "amount": "204900.00"
+   },
+   {
+    "merchandise_type": "pet supplies",
+    "wholesale": false,
+    "amount": "158300.00"
+   },
+   {
+    "merchandise_type": "paint and sundries",
+    "wholesale": false,
+    "amount": "112700.00"
+   }
+  ],
+  "evidence": {
+   "doc": "sales",
+   "rows": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heading": "header[1]"
+  }
+ },
+ "unclassified": {
+  "doc": "svc",
+  "evidence": [
+   "header[2]",
+   "cell[0][0]",
+   "cell[1][0]"
+  ],
+  "candidates": [
+   {
+    "class_code": "8017",
+    "score": 7
+   },
+   {
+    "class_code": "3632",
+    "score": 4
+   }
+  ]
+ }
+}

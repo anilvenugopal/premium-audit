@@ -33,7 +33,7 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 190
+sequence: 27
 
 # What the rule does, written for an auditor.
 explanation: Sets the assigned risk audit deadline from the state table and says whether the audit was on time. Applies the adjustment program surcharge factor that the policy carries. Loss-sensitive rating is not loaded, so it goes to an auditor.
@@ -134,4 +134,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-04'
+  change: Sequence changed from 190 to 27, so the surcharge joins the charges the premium chain adds after the experience modification and before the standard premium
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 7, case W36: the rule is run by the answer key and the engine for an assigned risk policy. Position in the chain is a design decision of the project'
   ticket: null

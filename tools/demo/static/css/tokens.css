@@ -1,0 +1,64 @@
+/* Design tokens, from the Lattice platform: primitives, then semantic tokens for the light theme, then the dark theme as a remap of the semantic tokens. */
+:root{
+  --p-white:#FFFFFF; --p-navy-950:#13213F; --p-navy-700:#1A3461; --p-navy-600:#234484; --p-navy-500:#2E57A8; --p-navy-400:#4C74C4; --p-navy-350:#5D84D2;
+  --p-navy-300:#8FAADC; --p-navy-200:#B8CCF0; --p-navy-100:#D8E5F8; --p-navy-050:#EEF3FC; --p-navy-dk-1:#1D2A47; --p-navy-dk-2:#243560;
+  --p-amber-900:#1A1200; --p-amber-700:#8A5208; --p-amber-500:#D4820F; --p-amber-200:#F5D89A; --p-amber-050:#FDF8EE;
+  --p-green-700:#1E6B45; --p-green-500:#2E8F5E; --p-green-200:#A8D9BE; --p-green-050:#E8F7EF;
+  --p-red-700:#9B1F33; --p-red-500:#BE2D44; --p-red-450:#D9475E; --p-red-200:#F0B8C0; --p-red-050:#FCEEF0;
+  --p-violet-700:#5B3BA8; --p-violet-200:#D5C8F2; --p-violet-050:#F3EFFC;
+  --p-gray-1000:#0A0E18; --p-gray-950:#0E1320; --p-gray-900:#151B2B; --p-gray-850:#1B2234; --p-gray-800:#232B3F; --p-gray-750:#2A3348; --p-gray-700:#313A50; --p-gray-650:#33405C;
+  --p-gray-600:#4B5569; --p-gray-500:#64748B; --p-gray-450:#5A657A; --p-gray-400:#94A3B8; --p-gray-300:#C3CAD6; --p-gray-200:#DCE0E8; --p-gray-150:#E7EAF0; --p-gray-100:#F0F2F5; --p-gray-050:#F7F8FA;
+  --p-slate-rail:#1C2333; --p-ink-200:#E6EAF2; --p-ink-300:#AAB4C6; --p-ink-400:#8591A6; --p-ink-500:#A9B3C7;
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --fs-2xs:10px; --fs-xs:11px; --fs-sm:12px; --fs-md:13px; --fs-base:14px; --fs-lg:16px; --fs-xl:20px; --fs-2xl:24px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+  --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:12px; --r-pill:999px; --dur:140ms;
+  --surface-page:var(--p-gray-050); --surface-panel:var(--p-white); --surface-recessed:var(--p-gray-100); --surface-hover:var(--p-gray-100);
+  --surface-selected:var(--p-navy-050); --surface-selected-strong:var(--p-navy-100); --surface-nav:var(--p-white); --surface-rail:var(--p-slate-rail);
+  --surface-rail-hover:var(--p-gray-750); --surface-rail-active:var(--p-gray-650); --surface-statusbar:var(--p-navy-700); --surface-inverse:var(--p-gray-900);
+  --surface-input:var(--p-white); --surface-overlay:rgba(15,22,41,.45);
+  --border:var(--p-gray-200); --border-strong:var(--p-gray-300); --border-faint:var(--p-gray-150);
+  --text:var(--p-gray-900); --text-2:var(--p-gray-600); --text-3:var(--p-gray-500); --text-disabled:var(--p-gray-400); --text-inverse:var(--p-white);
+  --text-on-rail:var(--p-ink-500); --text-on-statusbar:rgba(255,255,255,.85); --link:var(--p-navy-500);
+  --brand:var(--p-navy-500); --brand-hover:var(--p-navy-600); --accent:var(--p-amber-500); --text-on-accent:var(--p-amber-900);
+  --danger:var(--p-red-500); --success:var(--p-green-500); --warning:var(--p-amber-500);
+  --tone-neutral-bg:var(--p-gray-100); --tone-neutral-fg:var(--p-gray-600); --tone-neutral-bd:var(--p-gray-200);
+  --tone-info-bg:var(--p-navy-050); --tone-info-fg:var(--p-navy-600); --tone-info-bd:var(--p-navy-200);
+  --tone-success-bg:var(--p-green-050); --tone-success-fg:var(--p-green-700); --tone-success-bd:var(--p-green-200);
+  --tone-warning-bg:var(--p-amber-050); --tone-warning-fg:var(--p-amber-700); --tone-warning-bd:var(--p-amber-200);
+  --tone-danger-bg:var(--p-red-050); --tone-danger-fg:var(--p-red-700); --tone-danger-bd:var(--p-red-200);
+  --tone-accent-bg:var(--p-violet-050); --tone-accent-fg:var(--p-violet-700); --tone-accent-bd:var(--p-violet-200);
+  --focus-ring:0 0 0 3px rgba(46,87,168,.28);
+  --shadow-sm:0 1px 2px rgba(15,22,41,.06); --shadow-md:0 4px 12px rgba(15,22,41,.10),0 1px 3px rgba(15,22,41,.06); --shadow-lg:0 16px 40px rgba(15,22,41,.18),0 2px 6px rgba(15,22,41,.08);
+  --rail-w:56px; --panel-w:268px; --topbar-h:48px; --statusbar-h:24px; --control-h:32px;
+  color-scheme:light;
+}
+[data-mode="dark"]{
+  --surface-page:var(--p-gray-950); --surface-panel:var(--p-gray-900); --surface-recessed:var(--p-gray-850); --surface-hover:var(--p-gray-850);
+  --surface-selected:var(--p-navy-dk-1); --surface-selected-strong:var(--p-navy-dk-2); --surface-nav:var(--p-gray-900); --surface-rail:var(--p-gray-1000);
+  --surface-rail-hover:var(--p-gray-850); --surface-rail-active:var(--p-gray-800); --surface-statusbar:var(--p-navy-950); --surface-inverse:var(--p-gray-700);
+  --surface-input:var(--p-gray-850); --surface-overlay:rgba(0,0,0,.6);
+  --border:var(--p-gray-800); --border-strong:var(--p-gray-700); --border-faint:var(--p-gray-850);
+  --text:var(--p-ink-200); --text-2:var(--p-ink-300); --text-3:var(--p-ink-400); --text-disabled:var(--p-gray-450); --link:var(--p-navy-300);
+  --brand:var(--p-navy-400); --brand-hover:var(--p-navy-350); --danger:var(--p-red-450);
+  --tone-neutral-bg:#222A3C; --tone-neutral-fg:#B4BDCD; --tone-neutral-bd:#2E374C;
+  --tone-info-bg:#18264A; --tone-info-fg:#9DB8EC; --tone-info-bd:#263A6A;
+  --tone-success-bg:#12301F; --tone-success-fg:#7FD1A3; --tone-success-bd:#1D4A31;
+  --tone-warning-bg:#33250C; --tone-warning-fg:#EBBE6A; --tone-warning-bd:#4D3812;
+  --tone-danger-bg:#3A151C; --tone-danger-fg:#F09AA8; --tone-danger-bd:#5A1F2A;
+  --tone-accent-bg:#261C42; --tone-accent-fg:#BFAAF0; --tone-accent-bd:#3A2B66;
+  --focus-ring:0 0 0 3px rgba(143,170,220,.35); --shadow-md:0 4px 14px rgba(0,0,0,.45); --shadow-lg:0 18px 44px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+/* The names the renderers and older stylesheets use, mapped onto the semantic tokens above. */
+:root{
+  --ink:var(--text); --ink-2:var(--text-2); --ink-3:var(--text-3);
+  --paper:var(--surface-page); --sheet:var(--surface-panel); --rule:var(--border); --rule-2:var(--border-faint);
+  --box:var(--surface-recessed); --box-ink:var(--text); --sys:var(--text-3);
+  --ai:var(--tone-accent-fg); --ai-wash:var(--tone-accent-bg);
+  --up:var(--danger); --up-wash:var(--tone-danger-bg);
+  --down:var(--success); --down-wash:var(--tone-success-bg);
+  --hold:var(--tone-warning-fg); --hold-wash:var(--tone-warning-bg);
+  --focus:var(--brand); --sans:var(--font-ui); --mono:var(--font-mono);
+}

@@ -1,0 +1,73 @@
+{
+  "account": {
+    "name": "Gulf Breeze Taxi & Shuttle, Inc.",
+    "producer": "Caloosahatchee Insurance Group"
+  },
+  "policy": {
+    "policy_number": "WC-FL-7210946",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2026-01-01",
+        "expiration_date": "2026-07-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Gulf Breeze Taxi & Shuttle, Inc.",
+            "fein": "96-7210385",
+            "address": "3318 Cleveland Avenue",
+            "city": "Fort Myers, FL 33901"
+          }
+        ],
+        "states_3a": [
+          "FL"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "FL",
+            "city": "Fort Myers"
+          }
+        ],
+        "premium_credits": [
+          {
+            "type": "drug_free_workplace",
+            "state": "FL"
+          }
+        ],
+        "classes": [
+          {
+            "state": "FL",
+            "class_code": "7370",
+            "basis": "payroll",
+            "estimated_exposure": "640000",
+            "rate": "6.329"
+          },
+          {
+            "state": "FL",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "23000",
+            "rate": "0.141"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "FL",
+            "experience_mod": "1.08",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

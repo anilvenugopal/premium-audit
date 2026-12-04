@@ -5,7 +5,7 @@ python tools/demo/prepare.py [--force]
 1. For each case with an answer sheet, writes the answer key's result after the sheet's decisions (cases/<folder>/expected/after_hitl/result.json). The key rebuilds the case in a scratch
    copy, as tools/hitl_demo.py does, so the committed case does not change. This takes about ten seconds a case.
 2. Checks that every case has the stored results the matching memory is made from (cases/<folder>/engine/). If one is missing it runs python tools/run_pipeline.py.
-3. Builds the method page into dist/ (python site/build.py), which the server shows at /method.
+3. Builds the data of the method page into dist/ (python site/build.py), which the server returns at /api/method.
 """
 import os, sys, json, shutil, tempfile, subprocess, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(HERE))

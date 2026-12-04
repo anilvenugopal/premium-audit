@@ -277,6 +277,12 @@ def build_payload(case, figs):
             part_ = loc(k_, f"report[{r_['month']}].payroll[{code_}]")
             if part_: out_.append({'class_code': derived(code_, 'The class named in the heading of the column of the monthly report', [part_]), 'amount': cited(float(D(part_['raw'].replace(',', ''))), [part_])})
         return out_
+    def credit_entry(c_):
+        """A credit that needs proof at audit: its type and state from the policy system, and the dates the certificate covers, cited to the certificate that prints them."""
+        def iso_(field_):
+            part_ = loc(c_['doc'], field_); mo_ = re.search(r'(\d{2})/(\d{2})/(\d{4})', part_['raw']) if part_ else None
+            return cited(f'{mo_[3]}-{mo_[1]}-{mo_[2]}', [part_]) if mo_ else None
+        return {'type': S(c_['type']), 'state': S(c_['state']), **{k_: v_ for k_, v_ in (('certified_from', iso_('credit_effective')), ('certified_to', iso_('credit_expiration'))) if v_}}
     def exemption_expiry(p_):
         """The date an officer's exemption certificate expires, from the certificate that names the officer, cited to its expiration line."""
         for k2_, l_ in by_key.items():
@@ -533,9 +539,9 @@ def build_payload(case, figs):
                 'period': {'effective_date': S(pol['effective']), 'expiration_date': S(pol['expiration'])}, 'cancellation': ({'is_cancelled': S(True), 'date': S(pol['cancellation']['date']), 'initiated_by': S(pol['cancellation']['initiated_by'])} if pol.get('cancellation') else {'is_cancelled': S(False)}),
                 'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail']), **({'waiver_type': S(x['waiver_type'])} if x.get('waiver_type') else {}), **({'classes': [S(c_) for c_ in x['classes']]} if x.get('classes') else {}), **({'count': S(float(x['count']))} if x.get('count') else {}), **class_change_fields(x)} for x in pol.get('endorsements', [])],
                 'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
-                'rating_plan': S(pol['rating_plan']),
+                'rating_plan': S(pol['rating_plan']), **({'assigned_risk': {'is_assigned_risk': S(True), 'plan_name': S(pol['assigned_risk']['plan'])}} if pol.get('assigned_risk') else {}), **({'premium_credits': [credit_entry(c_) for c_ in pol['premium_credits']]} if pol.get('premium_credits') else {}), **({'audit_period': {'from': E(pol['audit_period']['from'], source=sysref('audit_workflow.json', 'AP')), 'to': E(pol['audit_period']['to'], source=sysref('audit_workflow.json', 'AP'))}} if pol.get('audit_period') else {}), **({'wage_credit_program': S(pol['wage_credit_program'])} if pol.get('wage_credit_program') else {}),
                 'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
-                'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
+                'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a'), **({'assessments': [{'name': S('Assigned risk adjustment program surcharge'), 'rate': S(float(pol['assigned_risk']['surcharge_factor']))}]} if pol.get('assigned_risk') else {})}],
                 'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])],
                 **({'employers_liability_limits': {k: S(float(v)) for k, v in pol['employers_liability_limits'].items()}} if pol.get('employers_liability_limits') else {}),
                 **({'stop_gap_estimates': [{'state': S(st_), 'amount': S(float(D(str(v_))))} for st_, v_ in pol['stop_gap_estimates'].items()]} if pol.get('stop_gap_estimates') else {}),
@@ -549,13 +555,14 @@ def build_payload(case, figs):
                                            for x in json.load(open(os.path.join(case.dir, 'systems', 'billing.json'))).get('interim_adjustments', [])]},
      'audit_workflow': {'records_requested': [{'record_type': canonical(t), 'requested_date': E(spec['audit']['requested_date'], source=sysref('audit_workflow.json', 'RQ'))} for t in spec['audit']['records_requested']],
                         'attempts': [{'attempt_date': E(a['attempt_date'], source=sysref('audit_workflow.json', f'AT{i}')), 'method': E(a['method'], source=sysref('audit_workflow.json', f'AT{i}'))} for i, a in enumerate(spec['audit']['attempts'])],
+                        **({'notice': {'sent_at': E(spec['audit']['notice']['sent_at'], source=sysref('audit_workflow.json', 'NTC')), 'method': E(spec['audit']['notice']['method'], source=sysref('audit_workflow.json', 'NTC'))}} if spec['audit'].get('notice') else {}),
                         **({'dispute_date': E(spec['revision']['dispute_date'], source=sysref('audit_workflow.json', 'DSP'))} if (spec.get('revision') or {}).get('_running') == 'revised' and spec['revision'].get('dispute_date') else {})},
      'records': {'received': received, 'entities_in_records': ent_seen, 'other_parties': other_parties(), 'operations_description': (cited(spec['operations_description'], para_parts(spec['operations_source'], spec['operations_description']), 0.9) if para_parts(spec['operations_source'], spec['operations_description'])
                                    # a description written from several printed clues is derived, and cites each clue
                                    else derived(spec['operations_description'], 'A summary of the operations the records show', [loc(k_, f_) for k_, f_ in spec['operations_evidence']]) if spec.get('operations_evidence')
                                    else E(spec['operations_description'], source={'source_class': 'document', 'document_id': case.doc_ids[spec['operations_source']]}, conf=0.9))},
      'sources': {'payroll': sources, 'sales': []}, 'workers': workers,
-     'officers': [{'worker_id': p['id'], 'addresses': officer_addresses(p['name']), 'title': officer_title(p), 'entity_type': E(p['officer']['entity_type'], source=sysref('policy.json', 'PP-1')),
+     'officers': [{**({'worker_id': p['id']} if p['id'] in {w_['worker_id'] for w_ in workers} else {'name': E(p['name'], source=sysref('underwriting.json', 'SUB')), 'entity_id': p['entity']}), 'addresses': officer_addresses(p['name']), 'title': officer_title(p), 'entity_type': E(p['officer']['entity_type'], source=sysref('policy.json', 'PP-1')),
                    'state': E(p['state'], source=sysref('policy.json', 'PP-1')), 'election': E(p['officer']['election'], source=sysref('policy.json', 'PP-1')),
                    **({'election_expires': exemption_expiry(p)} if p['officer'].get('excluded_until') and exemption_expiry(p) else {})} for p in truth.people if p.get('officer')]
                  + [{'name': E(o['name'], source=sysref('underwriting.json', 'SUB')), 'addresses': officer_addresses(o['name']), 'entity_id': ent_by_name[o['company']], 'title': E(o['title'], source=sysref('underwriting.json', 'SUB')), 'election': E(None)}
@@ -622,6 +629,18 @@ def build_payload(case, figs):
         out['operations'] = {'mercantile_receipts': [{'merchandise_type': cited(loc(ev_['doc'], f'cell[{i_}][0]')['raw'], [loc(ev_['doc'], f'cell[{i_}][0]')]),
                                                        'wholesale': derived(False, 'The report is of retail sales', [loc(ev_['doc'], ev_['heading'])]),
                                                        'amount': cited(float(D(loc(ev_['doc'], f'cell[{i_}][1]')['raw'].replace(',', ''))), [loc(ev_['doc'], f'cell[{i_}][1]')])} for i_ in ev_['rows']]}
+    if spec.get('unclassified'):
+        uc_ = spec['unclassified']; out.setdefault('operations', {})['class_candidates'] = [
+            {'class_code': E(c_['class_code'], None, sysref('policy.json', 'PP-1')),
+             'score': derived(float(c_['score']), 'How closely the wording of the class describes the business the records show, on a scale of 0 to 10', [loc(uc_['doc'], f_) for f_ in uc_['evidence']])} for c_ in uc_['candidates']]
+    if spec.get('exposure_units'):
+        out['exposure_units'] = []
+        for u_ in spec['exposure_units']:
+            rows_ = [loc(u_['doc'], f"cell[{i_}][3]") for i_ in range(len(u_['rows']))]
+            n_ = (D(sum(r_['days'] for r_ in u_['rows'])) / D(365)).quantize(D('0.0001'))
+            out['exposure_units'].append({'state': E(u_['state'], None, sysref('policy.json', 'PP-1')), 'class_code': E(u_['class_code'], None, sysref('policy.json', 'PP-1')),
+                                          'unit': derived('vehicle', 'Each row of the fleet schedule is one vehicle', [loc(u_['doc'], 'cell[0][0]')]),
+                                          'count': derived(float(n_), 'The days each vehicle was in service in the period, added up and divided by 365', rows_)})
     vc_ = [v_ for v_ in spec.get('vehicles_under_contract', []) if v_.get('evidence')]
     if vc_:
         out['contract_vehicles'] = []

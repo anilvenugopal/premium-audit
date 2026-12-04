@@ -737,6 +737,25 @@
           "additionalProperties": false,
           "description": "Whether the policy is in the assigned risk plan, and the plan"
         },
+        "wage_credit_program": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/string_env"
+            },
+            {
+              "properties": {
+                "value": {
+                  "enum": [
+                    "CCPAP",
+                    "PCCPAP",
+                    null
+                  ]
+                }
+              }
+            }
+          ],
+          "description": "The construction classification premium credit program the policy takes part in, as the rating worksheet names it"
+        },
         "carrier": {
           "allOf": [
             {
@@ -2913,6 +2932,26 @@
             ]
           },
           "description": "Acres by farm operation"
+        },
+        "class_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "score": {
+                "$ref": "#/$defs/number_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "class_code",
+              "score"
+            ]
+          },
+          "description": "Classes offered for a business no class describes, each with how closely its wording describes the business"
         }
       },
       "additionalProperties": false,

@@ -4,13 +4,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.dirname(os.path.abspath(__file__))]
 import pytest
 from conftest import call, ok
+SHEETS = sorted(('w%d' % int(os.path.basename(os.path.dirname(f))[1:3]) for f in glob.glob(os.path.join(ROOT, 'cases', 'c*', 'hitl.json'))), key=lambda x: int(x[1:]))      # the cases that have an answer sheet
 
 
-def test_the_library_lists_the_23_audits_and_the_application(server):
+def test_the_library_lists_every_audit_in_the_suite_and_the_application_in_case_order(server):
     cs = ok(call(server, 'GET', '/api/cases'))
-    assert [c['id'] for c in cs] == [f'w{i}' for i in range(1, 25)]
-    assert [c['kind'] for c in cs].count('application') == 1 and cs[-1]['kind'] == 'application'
-    assert {c['id'] for c in cs if c['has_sheet']} == {'w2', 'w6', 'w10', 'w11', 'w13', 'w17', 'w23'}
+    audits = [int(os.path.basename(f)[1:3]) for f in glob.glob(os.path.join(ROOT, 'cases', 'c*'))]
+    assert [c['id'] for c in cs] == [f'w{i}' for i in sorted(audits + [24])]
+    assert [c['kind'] for c in cs].count('application') == 1 and next(c for c in cs if c['id'] == 'w24')['kind'] == 'application'
+    assert {c['id'] for c in cs if c['has_sheet']} == set(SHEETS)
 
 
 def test_the_payload_is_served_and_is_the_library_payload(server):
@@ -116,11 +118,11 @@ def test_a_payload_that_does_not_match_the_schema_is_refused_with_the_reason(ser
 
 
 def test_the_page_and_its_script_are_served(server):
-    for path, marker in (('/', b'Premium audit demonstration'), ('/app.js', b'api(')):
+    for path, marker in (('/', b'Premium audit demonstration'), ('/app.js', b'hashchange')):
         status, body = call(server, 'GET', path, raw=True); assert status == 200 and marker in body
 
 
-@pytest.mark.parametrize('case', ['w2', 'w6', 'w10', 'w11', 'w13', 'w17', 'w23'])
+@pytest.mark.parametrize('case', SHEETS)
 def test_after_the_answer_sheet_every_case_matches_the_key_after_the_same_decisions(server, case):
     ok(call(server, 'POST', f'/api/runs/{case}/audit')); ok(call(server, 'POST', f'/api/runs/{case}/hitl')); ok(call(server, 'POST', f'/api/runs/{case}/reveal'))
     c = ok(call(server, 'GET', f'/api/runs/{case}/compare/hitl')); assert c['open'] == 0, c['rows']
@@ -135,7 +137,7 @@ def test_the_definitions_come_with_their_source_and_the_rules_that_read_a_field(
 
 
 def test_the_explorer_modules_are_served(server):
-    for path, marker in (('/js/render.js', b'renderPayload'), ('/css/viewer.css', b'--ink'), ('/css/app.css', b'.ladder')):
+    for path, marker in (('/js/render.js', b'renderPayload'), ('/js/method.js', b'METHOD_NAV'), ('/css/tokens.css', b'--brand'), ('/css/shell.css', b'.lpanel'), ('/css/viewer.css', b'.verdict'), ('/css/app.css', b'.chip')):
         status, body = call(server, 'GET', path, raw=True); assert status == 200 and marker in body, path
 
 
@@ -176,10 +178,26 @@ def test_the_comparison_counts_the_rules_that_ran_and_explains_each_difference(s
     assert rows['/rules/MULTIPLE-BASIC-CLASSES']['kind'] == 'input_gap' and rows['/rules/STANDARD-EXCEPTION-FIELD-DUTIES']['kind'] == 'design_choice'
 
 
-def test_the_method_page_is_served_from_the_build(server):
-    import subprocess, sys, os
-    if not os.path.exists(os.path.join(ROOT, 'dist', 'premium-audit.html')): subprocess.run([sys.executable, os.path.join(ROOT, 'site', 'build.py')], check=True)
-    r = call(server, 'GET', '/method', raw=True); assert r[0] == 200 and b'The audit engine' in r[1]
+def test_the_method_data_is_served_from_the_build(server):
+    import subprocess, sys, os, http.client
+    if not os.path.exists(os.path.join(ROOT, 'dist', 'method-data.json')): subprocess.run([sys.executable, os.path.join(ROOT, 'site', 'build.py')], check=True)
+    d = ok(call(server, 'GET', '/api/method')); assert d['knowledge']['jurisdictions'] and d['knowledge']['ref_tables'] and d['network']['clusters']
+    assert set(d) == {'knowledge', 'network'}   # the data holds no case and no case result
+    host, port = server.replace('http://', '').split(':'); c = http.client.HTTPConnection(host, int(port)); c.request('GET', '/method'); r = c.getresponse()
+    assert r.status == 307 and r.getheader('Location') == '/#/method'; c.close()
     assert call(server, 'GET', '/examples')[0] == 404
     pages = [p['slug'] for p in ok(call(server, 'GET', '/api/pages'))]; assert 'demonstration' in pages
     page = ok(call(server, 'GET', '/api/pages/demonstration')); assert 'The demonstration' in page['markdown']
+
+
+def test_the_example_upload_payload_uploads_runs_and_matches(server):
+    import copy
+    path = os.path.join(ROOT, 'docs', 'examples', 'upload-payload-minimal.json'); doc = json.load(open(path))
+    st = ok(call(server, 'POST', '/api/runs/upload', doc)); rid = st['id']
+    assert st['kind'] == 'audit' and st['insured'] == 'Alex Example' and rid.startswith('upload-')
+    assert 'complete_zero_exposure' in ok(call(server, 'POST', f'/api/runs/{rid}/audit'))['steps']['audit']['line']
+    assert ok(call(server, 'POST', f'/api/runs/{rid}/mdm'))['steps']['mdm']['flags'] == 0
+    # a payload that leaves out what matching reads is refused with a reason, not a server error
+    broken = copy.deepcopy(doc); del broken['records']['other_parties']
+    rid2 = ok(call(server, 'POST', '/api/runs/upload', broken))['id']; ok(call(server, 'POST', f'/api/runs/{rid2}/audit'))
+    status, body = call(server, 'POST', f'/api/runs/{rid2}/mdm'); assert status == 400 and 'other_parties' in body['error']

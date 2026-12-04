@@ -1,11 +1,13 @@
-// The case explorer's renderers. Each one turns JSON into an HTML string and touches no page. The payload form and the result view are those of the examples viewer, which read the
-// same payload and result shapes. The tree shows every value of a payload. The functions here are tested in node against all 24 inputs.
+// The case explorer's renderers. Each one turns JSON into an HTML string and touches no page. The tree shows every value of a payload.
+// The functions here are tested in node against every payload and result of the library.
+// the mark on a link that opens in a new tab
+export const EXT = '<svg class="i ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
 const SPARK = '<svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="currentColor" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SPARK_HOLLOW = '<svg class="spark hollow" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SYS = '<svg class="sysi" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.2" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 3.2v7.6c0 1.1 2.2 2 5 2s5-.9 5-2V3.2M2 7c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const FINDINGS = {F1:'Exposure differs from estimate',F2:'Unreconciled payroll or sales',F3:'Wrong classification',F4:'Unsupported split or exception class',F5:'Uninsured subcontractor',F6:'Independent contractor',F7:'Officer or owner error',F8:'Pay component error',F9:'Leased or temporary labor',F10:'Unlisted state or federal exposure',F11:'Unlisted entity',F12:'General liability basis error'};
-const OUTCOMES = {complete_additional_premium:'Additional premium',complete_return_premium:'Return premium',complete_no_material_change:'No material change',complete_auditor_review:'Auditor review needed',incomplete_records_requested:'Records requested',non_compliant:'Non-compliant'};
+const OUTCOMES = {complete_additional_premium:'Additional premium',complete_return_premium:'Return premium',complete_no_material_change:'No material change',complete_auditor_review:'Auditor review needed',incomplete_records_requested:'Records requested',non_compliant:'Non-compliant',complete_zero_exposure:'No exposure, minimum premium'};
 const FLAGS = {coverage_gap:'Coverage gap',refer_underwriting:'Refer to underwriting',refer_fraud:'Refer for fraud review'};
 const SOURCE_CLASS = {document:'Document',policy_system:'Policy system',billing_system:'Billing system',underwriting_system:'Underwriting system',claims_system:'Claims system',audit_workflow:'Audit workflow log',reference_data:'Reference data',external:'External',derived:'Derived by the system'};
 const DOC_TYPES = {"wc_information_page":"Information page","gl_declarations":"GL declarations","endorsement":"Endorsement","cancellation_notice":"Cancellation notice","audit_request":"Audit request","premium_estimate":"Premium estimate","prior_audit_report":"Prior audit report","audit_activity_log":"Audit activity log","voluntary_audit_form":"Insured payroll report","payroll_register":"Payroll record","time_and_overtime_record":"Time record","tip_report":"Tip report","irs_941":"Form 941","irs_941x":"Form 941-X","irs_940":"Form 940","irs_w2":"Form W-2","irs_w3":"Form W-3","irs_1096":"Form 1096","irs_1099_nec":"Form 1099-NEC","irs_1099_misc":"Form 1099-MISC","irs_w9":"Form W-9","state_ui_wage_report":"State wage report","state_fund_report":"State fund report","tax_return_business":"Business tax return","sales_record":"Sales record","financial_statement":"Financial statement","general_ledger":"General ledger","job_cost_report":"Job cost report","bank_statement":"Bank statement","subcontract_agreement":"Subcontract","staffing_invoice":"Staffing invoice or agreement","service_agreement":"Service agreement","independent_contractor_agreement":"Contractor agreement","apprentice_agreement":"Apprentice agreement","lease_agreement":"Lease","subcontractor_invoice":"Subcontractor invoice","supplier_invoice":"Supplier invoice","settlement_statement":"Settlement statement","certificate_of_insurance":"Certificate of insurance","coverage_exemption":"Exemption","officer_record":"Officer record","business_registration":"State registration","license_record":"Contractor licence","business_license":"Business licence","carrier_registration":"Carrier registration","job_description":"Job description","jobsite_records":"Job or location list","travel_records":"Mileage log","fuel_tax_return":"Fuel tax return","certified_payroll":"Certified payroll","first_report_of_injury":"Report of injury","correspondence":"Correspondence","return_receipt":"Return receipt","portal_entry":"Portal entry","blank_page":"Blank page","other":"Other"};
@@ -13,6 +15,7 @@ const DOC_TYPES = {"wc_information_page":"Information page","gl_declarations":"G
 export const fmtMoney = v => (v<0?'-':'') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export const human = k => { const s = String(k).replace(/_/g,' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+export const docTypeLabel = t => DOC_TYPES[t] || human(t);
 export const isEnv = o => o && typeof o === 'object' && !Array.isArray(o) && 'status' in o && 'value' in o;
 let current = null, registry = [], DEFS = {payload: {}, result: {}, rules_reading: {}, rule_titles: {}};
 
@@ -140,9 +143,9 @@ export function renderResult(){
     <div><div class="adj-l">${adjLabel}</div><div class="adj ${dir}">${fmtMoney(Math.abs(adj))}</div>
     <div class="money"><div><b>${fmtMoney(pr.final_premium)}</b><span>Final premium</span></div><div><b>${fmtMoney(pr.standard_premium)}</b><span>Standard premium</span></div><div><b>${fmtMoney(pr.deposit)}</b><span>Deposit</span></div><div><b>${fmtMoney(pr.interim_billed)}</b><span>Interim billing</span></div></div></div></section>`;
   if (r.lifecycle && r.lifecycle.revised_from_run_id){
-    html += `<div class="life"><span>This revision replaces run <b style="font-family:var(--mono)">${esc(r.lifecycle.revised_from_run_id)}</b>. Dispute ${esc(r.lifecycle.dispute_status)}. ${esc(r.lifecycle.close_reason||'')}</span><button class="link-btn" data-goto="w19-first">Open the first audit</button></div>`;
+    html += `<div class="life"><span>This revision replaces run <b style="font-family:var(--mono)">${esc(r.lifecycle.revised_from_run_id)}</b>. Dispute ${esc(r.lifecycle.dispute_status)}. ${esc(r.lifecycle.close_reason||'')}</span></div>`;
   } else if (c.key === 'w19-first'){
-    html += `<div class="life"><span>The insured disputed this audit. The revision replaces it.</span><button class="link-btn" data-goto="w19-revised">Open the revision</button></div>`;
+    html += `<div class="life"><span>The insured disputed this audit. The revision replaces it.</span></div>`;
   }
   if (r.outcome.review_items.length){
     html += `<div class="panel" style="margin-top:18px"><h3>For review</h3>${r.outcome.review_items.map(i=>`<p style="margin:6px 0">${esc(i.text)} <span class="tag">${esc(human(i.who_confirms))}</span>${ruleBtn(ruleOfItem(i.item_id))}</p>`).join('')}</div>`;
@@ -172,7 +175,7 @@ export function renderResult(){
     <div class="panel"><h3>Checks in order</h3><div class="checks">${checks}</div></div>
     ${reqs?`<div class="panel"><h3>Records requested</h3>${reqs}</div>`:''}</div></div>`;
   html += renderRun(r);
-  html += `<p class="howlink"><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
+  html += `<p class="howlink"><a class="link-btn" href="#/docs/engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
   return html;
 }
 
@@ -222,7 +225,7 @@ function partRows(s){
   if (!s.parts || !s.parts.length) return '';
   const rows = s.parts.slice(0, 40).map(x => { const where = [x.sheet && 'sheet ' + x.sheet, x.cell && 'cell ' + x.cell, x.page && 'page ' + x.page, x.field && x.field, x.record_id && x.record_id].filter(Boolean).join(', ');
     const u = x.document_id && docUrl(x.document_id) ? docUrl(x.document_id, locFor({ document_id: x.document_id, ...x }, x.document_id, 'Part')) : null;
-    return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.document_id)}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
+    return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" title="Opens in a new tab">${esc(x.document_id)}${EXT}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
   return `<div class="dr-row"><span class="lbl">Parts (${s.parts.length})</span><div class="tbl-wrap"><table class="parts"><thead><tr><th>Source</th><th>Where</th><th>As printed</th></tr></thead><tbody>${rows}</tbody></table></div>${s.parts.length > 40 ? `<p class="muted">First 40 of ${s.parts.length}.</p>` : ''}</div>`;
 }
 export function drawerContent(item){
@@ -254,7 +257,7 @@ export function drawerContent(item){
       if (s.box) b += `<p class="muted" style="font-size:12.5px;margin:-4px 0 14px">Box gives left, top, right and bottom in points from the top left of the page.</p>`;
       b += partRows(s);
       const ids = [...new Set([s.document_id, ...(s.parts || []).map(x => x.document_id)].filter(Boolean))];
-      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(docUrl(i, locFor(s, i, label)))}">Open ${esc(i)} at this value</a>` : '').join(' ');
+      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(docUrl(i, locFor(s, i, label)))}" title="Opens in a new tab">Open ${esc(i)} at this value${EXT}</a>` : '').join(' ');
       b += links ? `<div class="dr-row">${links}</div>` : (ids.length ? `<p class="muted" style="font-size:12.5px">The documents of this payload are not loaded in the demonstration, so the source cannot be opened.</p>` : '');
     }
   }
@@ -299,7 +302,7 @@ export function documentValueCounts(payload){
 }
 export function renderDocuments(list, payload, urlFor){
   const n = documentValueCounts(payload); const rec = Object.fromEntries(((payload.records || {}).received || []).map(r => [r.document_id, r]));
-  const rows = list.map(d => `<tr><td class="mono">${esc(d.document_id)}</td><td>${esc(d.file)}${d.container !== d.file ? `<br><span class="muted">in ${esc(d.container)}</span>` : ''}</td><td>${esc(DOC_TYPES[d.type] || human(d.type))}</td><td>${esc(d.rendering.replace('_', ' '))}</td><td class="num">${d.pages}</td><td class="num">${n[d.document_id] || 0}</td><td>${rec[d.document_id] && rec[d.document_id].legibility ? esc(val(rec[d.document_id].legibility) || '') : ''}</td><td>${urlFor ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(urlFor(d.document_id))}">Open</a>` : ''}</td></tr>`).join('');
+  const rows = list.map(d => `<tr><td class="mono">${esc(d.document_id)}</td><td>${esc(d.file)}${d.container !== d.file ? `<br><span class="muted">in ${esc(d.container)}</span>` : ''}</td><td>${esc(DOC_TYPES[d.type] || human(d.type))}</td><td>${esc(d.rendering.replace('_', ' '))}</td><td class="num">${d.pages}</td><td class="num">${n[d.document_id] || 0}</td><td>${rec[d.document_id] && rec[d.document_id].legibility ? esc(val(rec[d.document_id].legibility) || '') : ''}</td><td>${urlFor ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(urlFor(d.document_id))}" title="Opens in a new tab">Open${EXT}</a>` : ''}</td></tr>`).join('');
   return `<div class="panel"><h3>Documents received (${list.length})</h3><p class="muted">The audit records an auditor receives. Each payload value cites the document it was read from. The last count column is how many payload values cite each one.</p><div class="tbl-wrap"><table><thead><tr><th>Id</th><th>File</th><th>Type</th><th>Form</th><th class="num">Pages</th><th class="num">Values citing it</th><th>Legibility</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
@@ -375,7 +378,7 @@ function itemForm(it, k, rv){
     <div class="rv-opts">${radios}</div>${date}${conflict}
     <div class="rv-who"><label>Decided by <input type="text" name="${id}-by" value="${esc(deciderFor(it.who_confirms))}"></label> <label>On <input type="date" name="${id}-on" value="${esc(rv.default_date)}"></label></div>
     <label class="rv-reason">Reason <textarea name="${id}-reason" rows="2" placeholder="Why the auditor decided this"></textarea></label>
-    <div class="rv-go"><button type="button" class="act" data-act="rv-apply" data-form="${id}">Apply this decision</button>${it.sheet ? `<button type="button" class="act ghost" data-act="rv-sheet-item" data-item="${esc(it.item_id)}">Use the answer sheet's decision</button>` : ''}</div></form>`;
+    <div class="rv-go"><button type="button" class="btn primary sm" data-act="rv-apply" data-form="${id}">Apply this decision</button>${it.sheet ? `<button type="button" class="btn sm" data-act="rv-sheet-item" data-item="${esc(it.item_id)}">Use the answer sheet's decision</button>` : ''}</div></form>`;
 }
 export function renderReview(rv){
   if (!rv.items.length) return `<div class="empty">The audit left nothing for a person to decide.</div>`;
@@ -387,12 +390,12 @@ export function renderReview(rv){
     <div><b>${e.findings_after}</b>findings${e.findings_before === e.findings_after ? ', unchanged' : ', were ' + e.findings_before}</div>
     <div><b>${e.records_requests_after}</b>records requests${e.records_requests_before === e.records_requests_after ? ', unchanged' : ', were ' + e.records_requests_before}</div>
     <div><b>${e.items_left.length}</b>items still open</div></div>
-    <p class="muted" style="font-size:12.5px;margin:0">The full result after the decisions is in the After decisions tab. A decision can change the premium only by giving the engine a fact it was missing, such as the period of an undated record.</p></div>` : '';
+    <p class="muted" style="font-size:12.5px;margin:0">The full result after the decisions is in the After decisions view of the Review step. A decision can change the premium only by giving the engine a fact it was missing, such as the period of an undated record.</p></div>` : '';
   const cards = rv.items.map((it, k) => {
     const d = it.decision;
     return `<div class="panel rv-item ${d ? 'decided' : 'open'}"><div class="rv-head"><span class="chip ${d ? 'ok' : 'open'}">${d ? 'Decided' : 'Open'}</span><span class="tag">${esc(human(it.who_confirms))}</span>${ruleBtn(ruleOfItem(it.item_id))}<span class="mono muted rv-id">${esc(it.item_id)}</span></div>
       <p class="rv-text">${esc(it.text)}</p>${it.field ? `<div class="muted" style="font-size:12.5px">About ${esc(it.field)}</div>` : ''}
-      ${d ? `<div class="rv-done"><b>${esc(describeDecision(d, it))}.</b> <span class="muted">${esc(d.decided_by)}, ${esc(d.decided_on)}.</span><div>${esc(d.reason)}</div><button class="act ghost" data-act="rv-undo" data-item="${esc(it.item_id)}">Take this decision back</button></div>`
+      ${d ? `<div class="rv-done"><b>${esc(describeDecision(d, it))}.</b> <span class="muted">${esc(d.decided_by)}, ${esc(d.decided_on)}.</span><div>${esc(d.reason)}</div><button class="btn sm" data-act="rv-undo" data-item="${esc(it.item_id)}">Take this decision back</button></div>`
         : (it.sheet ? `<div class="rv-sheet muted">The answer sheet, which plays the auditor, says: ${esc(describeDecision(it.sheet, it))}.</div>` : '') + itemForm(it, k, rv)}</div>`;
   }).join('');
   return `<div class="summary rv-top"><div><b>${n}</b>review item${n === 1 ? '' : 's'}</div><div><b>${done}</b>decided</div><div><b>${n - done}</b>open</div></div>${effect}${cards}`;

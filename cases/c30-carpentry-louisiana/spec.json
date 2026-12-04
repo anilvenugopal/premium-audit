@@ -1,0 +1,661 @@
+{
+ "seed": 5230,
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos-fl",
+ "officer_source": "ex-rd",
+ "case": "W30",
+ "folder": "c30-carpentry-louisiana",
+ "carrier": "{{ORG-0025:legal_name}}",
+ "producer": "{{ORG-0081:legal_name}}",
+ "policy": {
+  "number": "WC-LA-5403118",
+  "effective": "2025-07-01",
+  "expiration": "2026-07-01",
+  "primary_state": "LA",
+  "states_3a": [
+   "LA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.96",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "LA",
+    "class_code": "5403",
+    "amount": "300000"
+   },
+   {
+    "state": "LA",
+    "class_code": "8810",
+    "amount": "42000"
+   }
+  ],
+  "endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0092:legal_name}}",
+   "trade": "{{ORG-0092:names.1}}",
+   "address": "{{ORG-0092:street.street}}",
+   "city": "{{ORG-0092:street.csz}}",
+   "state": "LA",
+   "ui_account": "2204418",
+   "area_code": 337,
+   "signer": "{{PER-0082:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0083:legal_name}}",
+   "ein": "{{ORG-0092:fein}}",
+   "phone": "{{ORG-0092:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "LA",
+   "city": "Lafayette"
+  }
+ ],
+ "state_forms": {
+  "LA": {
+   "agency": "LOUISIANA WORKFORCE COMMISSION",
+   "title": "EMPLOYER'S QUARTERLY REPORT OF WAGES PAID",
+   "taxable_wage_base": 7700,
+   "rate": 1.9
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-04-04",
+  "last": "2026-07-24"
+ },
+ "overtime_hours": {
+  "default": 3,
+  "3": 6,
+  "4": 6
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Dwight Landry",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 27.0,
+   "state": "LA",
+   "location": "L1",
+   "title": "Lead Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "955-41-2208"
+  },
+  {
+   "id": "101",
+   "name": "Troy Broussard",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 24.5,
+   "state": "LA",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "951-48-6633"
+  },
+  {
+   "id": "102",
+   "name": "Terrence Alcorn",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 23.0,
+   "state": "LA",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "957-44-1907"
+  },
+  {
+   "id": "103",
+   "name": "Caleb Arceneaux",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 22.5,
+   "state": "LA",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "962-46-3381"
+  },
+  {
+   "id": "104",
+   "name": "Luis Escobedo",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 21.0,
+   "state": "LA",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "948-42-7754"
+  },
+  {
+   "id": "105",
+   "name": "Dalton Menard",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 20.5,
+   "state": "LA",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "953-47-5126"
+  },
+  {
+   "id": "106",
+   "name": "Nolan Savoie",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "LA",
+   "location": "L1",
+   "title": "Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "960-45-8842"
+  },
+  {
+   "id": "107",
+   "name": "Eli Hebert",
+   "entity": "E1",
+   "dept": "CARPENTRY",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "LA",
+   "location": "L1",
+   "title": "Apprentice Carpenter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "field": true,
+   "ssn": "946-43-9015"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0083:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 46000,
+   "state": "LA",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "944-40-3317"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0082:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 96000,
+   "state": "LA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.03,
+   "class": {
+    "insured": "5403",
+    "audited": "5403"
+   },
+   "ssn": "949-41-5570",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-2406",
+  "operations_description": "Residential remodelling and finish carpentry in Lafayette and the surrounding parishes.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0082:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0092:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-07-01",
+  "period_end": "2025-07-01",
+  "exposure": [
+   {
+    "state": "LA",
+    "class_code": "5403",
+    "basis": "payroll",
+    "amount": "268400.00"
+   },
+   {
+    "state": "LA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "41000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000812",
+  "engagement_id": "ENG-2026-000447",
+  "audit_type": "field",
+  "completed_at": "2026-08-03T00:00:00Z",
+  "records_received_date": "2026-07-20",
+  "requested_date": "2026-07-06",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-07-06",
+    "method": "email"
+   }
+  ],
+  "notice": {
+   "sent_at": "2026-12-01",
+   "method": "certified_mail"
+  }
+ },
+ "operations_description": "Residential remodelling and finish carpentry",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "payroll_growth_notice_late"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Teche Valley audit records.pdf",
+   "lines": [
+    "From: {{PER-0083:legal_name}} <renee@techevalleycarpentry.com>",
+    "Sent: Monday, July 20, 2026 10:30 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy year that ended July 1. We do residential remodelling and finish carpentry around Lafayette, and we took on two large kitchen and bath remodels this year.",
+    "We hired three carpenters in the fall to staff them. The quarterly reports, the payroll register and our payroll report form are attached.",
+    "{{PER-0083:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Teche Valley 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1",
+    "941-2026-Q2"
+   ]
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Teche Valley 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Teche Valley 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Teche Valley 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Teche Valley 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "LA wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1",
+    "ui-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2025-Q3",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2025-Q4",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2026-Q1",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "LA",
+   "quarter": "2026-Q2",
+   "bundle": "LA wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Bayou Payroll Services",
+   "client_id": "BPS-3095",
+   "from": "2025-07-01",
+   "to": "2026-06-30",
+   "file": "Teche Valley payroll register FY26.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Teche Valley.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0025:mailing.street}}, Peoria IL 61601",
+    "insured": "{{ORG-0092:legal_name}}",
+    "policy": "WC-LA-5403118",
+    "period": "07/01/2025 - 07/01/2026",
+    "class_rows": [
+     [
+      "LA",
+      "5403",
+      "Carpentry NOC",
+      "Carpentry crew",
+      "see register"
+     ],
+     [
+      "LA",
+      "8810",
+      "Clerical",
+      "Office",
+      "46,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0082:legal_name}} - President - included - 96,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "7/17/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-LA-5403118.pdf",
+   "content": {
+    "carrier": "{{ORG-0025:legal_name}}",
+    "producer": "{{ORG-0081:legal_name}}",
+    "policy_number": "WC-LA-5403118",
+    "period_from": "07/01/2025",
+    "period_to": "07/01/2026",
+    "name": "{{ORG-0092:legal_name}}",
+    "fein": "{{ORG-0092:fein}}",
+    "address": "{{ORG-0092:street.street}}",
+    "city": "{{ORG-0092:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "LA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "19,037.82",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 17 03 01",
+      "Louisiana Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos-la",
+   "type": "business_registration",
+   "file": "LA SOS annual report Teche Valley Carpentry 2025.pdf",
+   "content": {
+    "state_title": "Louisiana Secretary of State, Commercial Division",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "41907365H",
+    "name": "{{ORG-0092:legal_name}}",
+    "jurisdiction": "Louisiana",
+    "year": "2025",
+    "principal_address": "{{ORG-0092:street.street}}",
+    "principal_city": "{{ORG-0092:street.csz}}",
+    "agent_name": "{{PER-0082:legal_name}}",
+    "agent_address": "{{ORG-0092:street.street}}",
+    "agent_city": "{{ORG-0092:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0082:legal_name}}",
+      "President",
+      "{{ORG-0092:street.street}}, {{ORG-0092:street.csz}}"
+     ],
+     [
+      "{{PER-0082:legal_name}}",
+      "Director",
+      "{{ORG-0092:street.street}}, {{ORG-0092:street.csz}}"
+     ]
+    ],
+    "filed": "05/19/2025"
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2026-Q1",
+   "file": "LA ULS-1 Q1 2026 copy.pdf",
+   "treatment": "faxed",
+   "description": "The first quarter 2026 Louisiana wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  },
+  {
+   "id": "DQ2",
+   "op": "transposed_digits",
+   "document": "941-2025-Q4",
+   "field": "l5c",
+   "payload_field": "sources.payroll[form_941 E1 2025-Q4]",
+   "description": "Two digits of the Medicare wages on the fourth quarter 2025 941 were transposed. A 941-X corrects them",
+   "correction": {
+    "line": "10",
+    "label": "Medicare wages and tips",
+    "rate": "0.029",
+    "file": "941-X Q4 2025.pdf",
+    "treatment": "scanned",
+    "date": "03/12/2026",
+    "discovered": "03/03/2026",
+    "explanation": "Line 5c was keyed with two digits transposed. Column 1 is the amount from the payroll register."
+   }
+  }
+ ],
+ "narrative": "# Case W30: {{ORG-0092:names.1}}, Lafayette, Louisiana\n\nWorkers' compensation final audit, field audit. Policy WC-LA-5403118, 1 July 2025 to 1 July 2026, written by {{ORG-0025:legal_name}}. Louisiana only (NCCI, administered rates).\n\n## The insured's year\n\n{{ORG-0092:names.1}} does residential remodelling and finish carpentry around Lafayette. It estimated $300,000 of carpentry payroll (5403) and $42,000 of clerical payroll (8810). In the fall it hired three carpenters to staff two large kitchen and bath remodels, so the crew payroll came in well above the estimate. The President is included as an executive officer, and his pay is within the Louisiana officer limits.\n\nThe audit was completed on 3 August 2026. Louisiana requires the carrier to send the notice of additional premium within 90 days of the day the audit is completed, under a rule in force from 1 July 2025 (R.S. 23:1172.3). The carrier's workflow log shows the notice went out by certified mail on 1 December 2026, 120 days after the audit was completed and 30 days after the deadline of 1 November 2026.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first quarter 2026 Louisiana wage report arrived twice, once by fax |\n| DQ2 | The fourth quarter 2025 941 has transposed digits, corrected by a 941-X |\n\n## Expected results\n\nAudited carpentry payroll is higher than the estimate, so F1 raises an additional premium. The overtime premium is excluded where the records show it by employee, under F8. The outcome is complete with additional premium.\n\nThe rule for audit deadlines marks the additional premium refund only. The audit sets the premium, and the premium is still stated, but the carrier did not give notice in time and cannot collect it.\n",
+ "guide": {
+  "summary": "A Louisiana carpentry contractor whose payroll grew well above its estimate, so the audit finds an additional premium. The carrier's notice of that premium went out 120 days after the audit was completed, past Louisiana's 90 days, so the premium cannot be collected.",
+  "scenario": "Teche Valley Carpentry, Inc. does residential remodelling and finish carpentry in Lafayette, rated in Louisiana class 5403, with its office in 8810. Its policy with Prairie Shield Casualty Company ran from 1 July 2025 to 1 July 2026.\n\nIt hired three carpenters in the fall for two large remodels, so audited carpentry payroll is $469,804 against an estimate of $300,000. The audit finds an additional premium under F1. The overtime premium is excluded under F8.\n\nThe case tests the audit clock. Louisiana's rule in force from 1 July 2025 gives the carrier 90 days from the day the audit is completed to send the notice of additional premium, and limits an audit to three years after the policy ends.\n\n| Step | Date | Days |\n| --- | --- | --- |\n| Policy ends | 1 July 2026 | |\n| Audit completed | 3 August 2026 | |\n| Notice due | 1 November 2026 | 90 |\n| Notice sent, by certified mail | 1 December 2026 | 120 |\n\nThe notice is 30 days late, so the additional premium is refund only: the carrier keeps the audit result but cannot collect an additional premium. The result records the deadlines, whether the notice was given in time, and the reason, in its collectability section. The first quarter 2026 wage report arrived twice, and the fourth quarter 2025 941 had two Medicare digits transposed, which a 941-X corrects.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2025-Q3": "Form 941, third quarter 2025",
+   "941-2025-Q4": "Form 941, fourth quarter 2025. Planted: two Medicare digits transposed",
+   "941-2026-Q1": "Form 941, first quarter 2026",
+   "941-2026-Q2": "Form 941, second quarter 2026",
+   "ui-2025-Q3": "Louisiana wage report, third quarter 2025",
+   "ui-2025-Q4": "Louisiana wage report, fourth quarter 2025",
+   "ui-2026-Q1": "Louisiana wage report, first quarter 2026. Planted: it arrived twice",
+   "ui-2026-Q2": "Louisiana wage report, second quarter 2026",
+   "reg": "The payroll register for July 2025 to June 2026",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the two Louisiana classes",
+   "sos-la": "The Louisiana annual report, naming the President"
+  },
+  "provenance_examples": [
+   "Two values show W30's evidence.",
+   "",
+   "The collectability result, with the deadline the audit clock set and the reason:",
+   "",
+   "```json\n{\n  \"state\": \"LA\",\n  \"notice_deadline\": \"2026-11-01\",\n  \"notice_given\": false,\n  \"lookback_limit\": \"2029-07-01\",\n  \"collectable\": \"refund_only\",\n  \"reason\": \"The notice of additional premium was not given by 2026-11-01\"\n}\n```",
+   "",
+   "The day the notice was sent, read from the carrier's workflow log:",
+   "",
+   "```json\n{\n  \"raw\": \"2026-12-01\",\n  \"source\": {\"source_class\": \"audit_workflow\", \"system_file\": \"systems/audit_workflow.json\", \"record_id\": \"NTC\"}\n}\n```"
+  ]
+ }
+}

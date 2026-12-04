@@ -5,9 +5,10 @@ python tools/demo/serve.py            starts it on http://127.0.0.1:8080
 It serves the case library (read-only) and runs the pipeline steps on request. The answer key is behind a reveal: no endpoint returns it, or a comparison with it, until the presenter
 has revealed it for that run. Nothing in this module is an input of the audit engine, the matching service or party intelligence."""
 import os, sys, json
+from urllib.parse import urlencode
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.gzip import GZipMiddleware
 from demo import library as LIB, runs as RUNS, definitions as DEFS, docs as DOCS, rules as RULES
@@ -84,6 +85,10 @@ def case_document_sheet(item_id: str, document_id: str, sheet: str = None, cells
 def case_document_text(item_id: str, document_id: str): return DOCS.text(item(item_id), document_id)
 
 
+@app.get('/api/documents')
+def documents_library(): return DOCS.library(LIB.items())
+
+
 @app.get('/api/cases/{item_id}/sheet')
 def case_sheet(item_id: str):
     """The answer sheet that plays the auditor. It is shown to the presenter before it is applied. It is no input of the audit."""
@@ -106,7 +111,7 @@ def rule_record(rule_id: str):
 
 
 # ------------------------------------------------------------------ the documents of the method and of the engine, as Markdown
-PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md'), 'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md'), 'end-to-end-run': ('End-to-end run on the 24 inputs', 'docs/end-to-end-run.md'),
+PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md'), 'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md'), 'end-to-end-run': ('End-to-end run on every case', 'docs/end-to-end-run.md'),
          'rule-records': ('Rule records', 'reference/rules/README.md'), 'rule-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md'),
          'reference-pack': ('The reference pack', 'reference/README.md'), 'reference-tables': ('The reference tables', 'reference/data/README.md'),
          'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md'), 'specification': ('Enhancement specification, release 2', 'docs/premium-audit-enhancement-spec.md')}
@@ -130,15 +135,27 @@ def page(slug: str):
     return {'slug': slug, 'title': title, 'markdown': open(path).read()}
 
 
-# ------------------------------------------------------------------ the method page, built by site/build.py into dist/
-def built(name):
-    path = os.path.join(LIB.ROOT, 'dist', name)
-    if not os.path.isfile(path): raise HTTPException(404, 'This page is not built yet. Run python tools/demo/prepare.py')
-    return FileResponse(path, media_type='text/html')
+# ------------------------------------------------------------------ the method page: its data is built by site/build.py into dist/, and the sections are drawn by js/method.js
+@app.get('/api/method')
+def method_data():
+    path = os.path.join(LIB.ROOT, 'dist', 'method-data.json')
+    if not os.path.isfile(path): raise HTTPException(404, 'The method data is not built yet. Run python tools/demo/prepare.py')
+    return FileResponse(path, media_type='application/json')
 
 
 @app.get('/method')
-def method_page(): return built('premium-audit.html')
+def method_page(): return RedirectResponse('/#/method', status_code=307)
+
+
+# links to the pages the shell replaced still work
+@app.get('/docs.html')
+def old_docs_page(): return RedirectResponse('/#/docs', status_code=307)
+
+
+@app.get('/viewer.html')
+def old_viewer_page(request: Request):
+    q = dict(request.query_params); case, doc = q.pop('case', ''), q.pop('doc', '')
+    return RedirectResponse(f'/#/cases/{case}/doc/{doc}' + ('?' + urlencode(q) if q else ''), status_code=307)
 
 
 # ------------------------------------------------------------------ runs
