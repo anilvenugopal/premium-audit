@@ -22,9 +22,13 @@ def test_every_accepted_difference_has_a_reason_and_still_occurs(folder):
     af = os.path.join(C.ACCEPTED, os.path.basename(folder)[:3] + '.json')
     if not os.path.exists(af): return
     rows = C.compare(folder); accepted = json.load(open(af))
+    after = os.path.join(folder, 'expected', 'after_hitl', 'result.json'); hp = os.path.join(folder, 'engine', 'hitl_result.json')
+    rows_after = C.compare_paths(after, hp, os.path.join(folder, 'labels', 'documents.json'), os.path.basename(folder)[:3]) if os.path.exists(after) and os.path.exists(hp) else []
     for a in accepted:
         assert len(a['reason']) > 40 and '—' not in a['reason'], a
-        assert any(r['accepted'] == a['reason'] for r in rows), f"accepted difference no longer occurs: {a['path']}"
+        assert a.get('kind') in ('input_gap', 'design_choice', 'key_limitation'), a
+        # a note with stage hitl describes a difference that shows only after the answer sheet's decisions
+        assert any(r['accepted'] == a['reason'] for r in (rows_after if a.get('stage') == 'hitl' else rows)), f"accepted difference no longer occurs: {a['path']}"
 
 
 @pytest.mark.parametrize('folder', CASES, ids=lambda f: os.path.basename(f)[:3])
