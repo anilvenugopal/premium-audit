@@ -1684,6 +1684,49 @@
       ],
       "description": "Whether the state's audit clock lets the additional premium be collected"
     },
+    "cancellation": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "pro_rata",
+            "short_rate"
+          ]
+        },
+        "short_rate_table": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expense_constant_minimum": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "fee_percent_maximum": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason",
+        "method"
+      ],
+      "description": "How the return premium of a cancellation is figured, by who cancelled and the policy endorsements"
+    },
     "noncompliance": {
       "type": "object",
       "properties": {

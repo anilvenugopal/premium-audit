@@ -1,0 +1,586 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W28",
+ "folder": "c28-mechanical-pennsylvania",
+ "seed": 5228,
+ "carrier": "{{ORG-0023:legal_name}}",
+ "producer": "{{ORG-0022:legal_name}}",
+ "policy": {
+  "number": "WC-PA-613480",
+  "effective": "2026-10-01",
+  "expiration": "2027-10-01",
+  "primary_state": "PA",
+  "states_3a": [
+   "PA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.95",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "PA",
+    "class_code": "5537",
+    "amount": "540000"
+   },
+   {
+    "state": "PA",
+    "class_code": "0953",
+    "amount": "48000"
+   }
+  ],
+  "endorsements": [],
+  "audit_period": {
+   "from": "2026-10-01",
+   "to": "2026-10-31"
+  },
+  "cancellation": {
+   "date": "2026-11-01",
+   "initiated_by": "insured"
+  },
+  "wage_credit_program": "PCCPAP",
+  "premium_credits": [
+   {
+    "type": "safety_committee",
+    "state": "PA",
+    "doc": "safety-cert",
+    "from": "2026-09-15",
+    "to": "2027-09-14"
+   }
+  ],
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0095:legal_name}}",
+   "trade": "{{ORG-0095:names.1}}",
+   "address": "{{ORG-0095:street.street}}",
+   "city": "{{ORG-0095:street.csz}}",
+   "state": "PA",
+   "ui_account": "7164228",
+   "area_code": 610,
+   "signer": "{{PER-0088:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0089:legal_name}}",
+   "ein": "{{ORG-0095:fein}}",
+   "phone": "{{ORG-0095:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "PA",
+   "city": "Norristown"
+  }
+ ],
+ "state_forms": {
+  "PA": {
+   "agency": "PENNSYLVANIA DEPARTMENT OF LABOR & INDUSTRY",
+   "title": "EMPLOYER'S QUARTERLY REPORT OF WAGES PAID TO EACH EMPLOYEE",
+   "form_id": "UC-2A",
+   "taxable_wage_base": 10000,
+   "rate": 3.82
+  }
+ },
+ "pay_schedule": {
+  "first": "2026-09-18",
+  "last": "2026-11-13"
+ },
+ "overtime_hours": {
+  "default": 3,
+  "3": 5,
+  "4": 5
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Walter Pietrzak",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 46.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Journeyman Pipefitter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "951-40-2236"
+  },
+  {
+   "id": "101",
+   "name": "Ray Bolling",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 45.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Journeyman Pipefitter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "956-45-7783"
+  },
+  {
+   "id": "102",
+   "name": "Dennis Kuhn",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 44.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "947-43-1190"
+  },
+  {
+   "id": "103",
+   "name": "Shawn Tulley",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 43.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "960-47-5521"
+  },
+  {
+   "id": "104",
+   "name": "Ed Mazur",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 42.5,
+   "state": "PA",
+   "location": "L1",
+   "title": "Journeyman Pipefitter",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "953-41-8864"
+  },
+  {
+   "id": "105",
+   "name": "Luke Sherwood",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 41.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "HVAC Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "945-46-3307"
+  },
+  {
+   "id": "106",
+   "name": "Aaron Fenstermacher",
+   "entity": "E1",
+   "dept": "SERVICE",
+   "kind": "hourly",
+   "rate": 40.0,
+   "state": "PA",
+   "location": "L1",
+   "title": "Service Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "5537",
+    "audited": "5537"
+   },
+   "field": true,
+   "ssn": "958-44-9915"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0089:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 52000,
+   "state": "PA",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "0953",
+    "audited": "0953"
+   },
+   "ssn": "962-42-6628"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0088:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 96000,
+   "state": "PA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0307,
+   "class": {
+    "insured": "0953",
+    "audited": "0953"
+   },
+   "ssn": "943-48-1174",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2026-4412",
+  "operations_description": "Installation and service of heating, cooling and piping systems in Montgomery County, Pennsylvania.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0088:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0095:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2025-10-01",
+  "period_end": "2026-10-01",
+  "exposure": [
+   {
+    "state": "PA",
+    "class_code": "5537",
+    "basis": "payroll",
+    "amount": "498700.00"
+   },
+   {
+    "state": "PA",
+    "class_code": "0953",
+    "basis": "payroll",
+    "amount": "142000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000904",
+  "engagement_id": "ENG-2026-000488",
+  "audit_type": "field",
+  "completed_at": "2026-12-02T00:00:00Z",
+  "records_received_date": "2026-11-23",
+  "requested_date": "2026-11-04",
+  "records_requested": [
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-11-04",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Installation and service of heating, cooling and piping systems",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "cancellation_short_rate_and_wage_credit"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Keystone Mechanical audit records.pdf",
+   "lines": [
+    "From: {{PER-0089:legal_name}} <joanne@keystonemechanical.com>",
+    "Sent: Monday, November 23, 2026 1:20 PM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ended on November 1. We install and service heating, cooling and piping systems for homes and light commercial buildings around Montgomery County.",
+    "We cancelled the policy because our new carrier offered a group program that starts November 1. Our safety committee certificate is attached.",
+    "{{PER-0089:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Delaware Valley Payroll",
+   "client_id": "DVP-7340",
+   "from": "2026-09-01",
+   "to": "2026-11-30",
+   "file": "Keystone Mechanical payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Keystone Mechanical.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "carrier_addr": "Premium Audit  |  {{ORG-0023:mailing.street}}, Harrisburg PA 17105",
+    "insured": "{{ORG-0095:legal_name}}",
+    "policy": "WC-PA-613480",
+    "period": "10/01/2026 - 11/01/2026",
+    "class_rows": [
+     [
+      "PA",
+      "5537",
+      "Heating and air conditioning",
+      "Service and install crew",
+      "see register"
+     ],
+     [
+      "PA",
+      "0953",
+      "Clerical",
+      "Office and President",
+      "see register"
+     ]
+    ],
+    "officers": [
+     "{{PER-0088:legal_name}} - President - included - see register"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "11/20/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-PA-613480.pdf",
+   "content": {
+    "carrier": "{{ORG-0023:legal_name}}",
+    "producer": "{{ORG-0022:legal_name}}",
+    "policy_number": "WC-PA-613480",
+    "period_from": "10/01/2026",
+    "period_to": "10/01/2027",
+    "name": "{{ORG-0095:legal_name}}",
+    "fein": "{{ORG-0095:fein}}",
+    "address": "{{ORG-0095:street.street}}",
+    "city": "{{ORG-0095:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "PA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "14,335.99",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 37 03 01",
+      "Pennsylvania Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "PA annual report Keystone Mechanical 2026.pdf",
+   "content": {
+    "state_title": "Pennsylvania Department of State, Bureau of Corporations and Charitable Organizations",
+    "form_title": "Annual Report, Business Corporation",
+    "control_number": "7458210",
+    "jurisdiction": "Pennsylvania",
+    "year": "2026",
+    "filed": "05/14/2026",
+    "name": "{{ORG-0095:legal_name}}",
+    "principal_address": "{{ORG-0095:street.street}}",
+    "principal_city": "{{ORG-0095:street.csz}}",
+    "agent_name": "{{PER-0088:legal_name}}",
+    "agent_address": "{{ORG-0095:street.street}}",
+    "agent_city": "{{ORG-0095:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0088:legal_name}}",
+      "President",
+      "{{ORG-0095:street.street}}, {{ORG-0095:street.csz}}"
+     ],
+     [
+      "{{PER-0088:legal_name}}",
+      "Director",
+      "{{ORG-0095:street.street}}, {{ORG-0095:street.csz}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "safety-cert",
+   "type": "text_document",
+   "file": "Safety committee certification.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "COMMONWEALTH OF PENNSYLVANIA",
+     "DEPARTMENT OF LABOR AND INDUSTRY",
+     "BUREAU OF WORKERS' COMPENSATION"
+    ],
+    "title": "CERTIFICATE OF WORKPLACE SAFETY COMMITTEE",
+    "paragraphs": [
+     "This certifies that the employer named below has a workplace safety committee that meets the requirements of the Commonwealth.",
+     "Employer: {{ORG-0095:legal_name}}     FEIN on file",
+     [
+      "field",
+      "credit_effective",
+      "Certified from: 09/15/2026",
+      "09/15/2026"
+     ],
+     [
+      "field",
+      "credit_expiration",
+      "Certified through: 09/14/2027",
+      "09/14/2027"
+     ],
+     "Certificate number: WSC 4721826",
+     "The certification applies to the employer at the location named above. It must be renewed each year."
+    ]
+   }
+  },
+  {
+   "key": "sum-2026Q4",
+   "type": "payroll_summary_pdf",
+   "entity": "E1",
+   "quarter": "2026-Q4",
+   "provider": "Delaware Valley Payroll",
+   "file": "Payroll Summary Q4 2026 to date.pdf"
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "safety-cert",
+   "file": "Safety committee certification fax copy.pdf",
+   "treatment": "faxed",
+   "description": "The safety committee certificate arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "policy.premium_credits"
+   ]
+  }
+ ],
+ "narrative": "# Case W28: {{ORG-0095:names.1}}, Norristown, Pennsylvania\n\nWorkers' compensation final audit at cancellation, field audit. Policy WC-PA-613480, 1 October 2026 to 1 October 2027, cancelled by the insured on 1 November 2026, written by {{ORG-0023:legal_name}}. Pennsylvania only (the state's own bureau).\n\n## The insured's year\n\n{{ORG-0095:names.1}} installs and services heating, cooling and piping systems in Montgomery County (5537), with its office and its President in clerical class 0953. The policy took effect on 1 October 2026. On 1 November 2026 the insured cancelled it to join a group program with another carrier. The policy carries no pro rata cancellation endorsement.\n\nThe policy takes part in the Pennsylvania construction classification premium credit program. The insured also holds a certificate for a workplace safety committee, certified from 15 September 2026 to 14 September 2027, which earns a safety committee credit.\n\nThe audit covers the days the policy ran: 1 October 2026 to 31 October 2026. The estimate for the whole term is cut to those days. The deposit billed at inception was for the whole term, and the return premium for the unearned days was credited when the policy was cancelled.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The safety committee certificate arrived twice, once by fax |\n\n## Expected results\n\nThe audit period runs from the effective date to the day before the cancellation, and the rule for the audit period accepts it. The estimate and the premium are for the days the policy ran. The crew's average hourly wage is above the qualifying wage of $38.40 for policies effective from 1 October 2026, and falls in the $43.60 band, so the program credit is 13 percent of the class's manual premium. The certificate covers the audited period, so the safety committee credit stands and nothing is reversed.\n\nThe insured cancelled and no pro rata endorsement is on the policy, so the cancellation is short rate. The state's short-rate table is not loaded, so the return premium of the cancellation cannot be priced by the audit. The outcome is complete with auditor review, and the auditor confirms the item.\n",
+ "guide": {
+  "summary": "A Pennsylvania mechanical contractor whose policy was cancelled by the insured after one month and audited at cancellation, with the construction classification premium credit for its crew, a certified safety committee, and a short-rate cancellation the audit cannot price.",
+  "scenario": "Keystone Mechanical Services, Inc. installs and services heating, cooling and piping systems in Montgomery County, rated in Pennsylvania class 5537 with its office in 0953. Its policy with Allegheny Atlantic Insurance Company took effect on 1 October 2026. The insured cancelled it on 1 November 2026.\n\n| Fact | Value |\n| --- | --- |\n| Policy term | 1 October 2026 to 1 October 2027 |\n| Cancelled by the insured | 1 November 2026 |\n| Audit period | 1 October 2026 to 31 October 2026 |\n| Deposit billed | $14,335.99 for the whole term |\n| Return premium credited | $13,118.41, pro rata on the 334 unearned days |\n\nThe audit covers only the days the policy ran, and the estimate is cut to the same days. The case tests three rules. The construction classification premium credit: the crew's average hourly wage is between $43.60 and $44.29, in the band that earns 13 percent. The safety committee credit: the certificate covers the audited period, so the credit stands and the rule reverses nothing. The cancellation method: the insured cancelled and the policy has no pro rata endorsement, so the return premium is short rate, but the short-rate table is not loaded, so the audit raises a review item and the outcome is auditor review.\n\nThe case also shows that no 941 or state wage report exists yet for the month audited, because the fourth quarter return is not due until the end of January 2027. The audit rests on the payroll register and the payroll service's quarter-to-date summary.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "reg": "The payroll register, September to November 2026",
+   "sum-2026Q4": "The payroll service's summary of the fourth quarter to date",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the two classes",
+   "sos": "The Pennsylvania annual report, naming the President",
+   "safety-cert": "The certificate of the workplace safety committee, certified from 15 September 2026 to 14 September 2027. Planted: it arrived twice"
+  },
+  "provenance_examples": [
+   "Two values show W28's evidence.",
+   "",
+   "The review item the cancellation raised:",
+   "",
+   "```json\n{\n  \"item_id\": \"RV-CANCELLATION-METHOD-PA-short-rate\",\n  \"text\": \"The short-rate table state_short_rate_table is not loaded, so the return premium of the cancellation cannot be priced\",\n  \"who_confirms\": \"auditor\"\n}\n```",
+   "",
+   "The dates the safety committee certificate covers, read from the certificate:",
+   "",
+   "```json\n{\n  \"certified_from\": \"2026-09-15\",\n  \"certified_to\": \"2027-09-14\"\n}\n```"
+  ]
+ }
+}

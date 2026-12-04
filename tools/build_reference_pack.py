@@ -252,7 +252,8 @@ NAT = {  # code: (phraseology, industry group, hazard group, standard exception,
 TEST_CLASSES = {'99010', '99020'}
 TEST_NOTE = {'99010': ('W9', 'a day care an employer runs for its employees'), '99020': ('W25', 'a sign manufacturing and installation shop')}   # classes the project sets itself, because the bureau class could not be confirmed. Their rows are design decisions
 PA = {'0899': ('Restaurant', 'Goods and Services', 'B', False, 1.3, True), '0897': ('Fast Food Restaurant', 'Goods and Services', 'B', False, 1.1, False), '0953': ('Clerical Office Employees', 'Office and Clerical', 'C', True, 0.15, False),
-      '0951': ('Salespersons—Outside', 'Office and Clerical', 'C', True, 0.40, True), '0822': ('Telecommuting Clerical Employees', 'Office and Clerical', 'C', True, 0.12, False)}
+      '0951': ('Salespersons—Outside', 'Office and Clerical', 'C', True, 0.40, True), '0822': ('Telecommuting Clerical Employees', 'Office and Clerical', 'C', True, 0.12, False),
+      '5537': ('Heating, Ventilation, Air-Conditioning and Refrigeration Systems—Installation, Service and Repair & Drivers', 'Contracting', 'E', False, 2.0, True)}
 CA = {'5140': ('Electrical Wiring — within buildings — including installation or repair of electrical fixtures — including shop, yard or storage operations — employees whose regular hourly wage equals or exceeds $36.00 per hour', 'Contracting', None, False, 3.4, False),
       '5190': ('Electrical Wiring — within buildings — including installation or repair of electrical fixtures — including shop, yard or storage operations — employees whose regular hourly wage does not equal or exceed $36.00 per hour', 'Contracting', None, False, 6.9, False),
       '5195': ('Communications Cabling', 'Contracting', None, False, 2.9, True), '8810': ('Clerical Office Employees', 'Office and Clerical', None, True, 0.30, False), '8742': ('Salespersons — Outside', 'Office and Clerical', None, True, 0.60, True)}

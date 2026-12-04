@@ -4,6 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.dirname(os.path.abspath(__file__))]
 import pytest
 from conftest import call, ok
+SHEETS = sorted(('w%d' % int(os.path.basename(os.path.dirname(f))[1:3]) for f in glob.glob(os.path.join(ROOT, 'cases', 'c*', 'hitl.json'))), key=lambda x: int(x[1:]))      # the cases that have an answer sheet
 
 
 def test_the_library_lists_every_audit_in_the_suite_and_the_application_in_case_order(server):
@@ -11,7 +12,7 @@ def test_the_library_lists_every_audit_in_the_suite_and_the_application_in_case_
     audits = [int(os.path.basename(f)[1:3]) for f in glob.glob(os.path.join(ROOT, 'cases', 'c*'))]
     assert [c['id'] for c in cs] == [f'w{i}' for i in sorted(audits + [24])]
     assert [c['kind'] for c in cs].count('application') == 1 and next(c for c in cs if c['id'] == 'w24')['kind'] == 'application'
-    assert {c['id'] for c in cs if c['has_sheet']} == {'w2', 'w6', 'w10', 'w11', 'w13', 'w17', 'w23'}
+    assert {c['id'] for c in cs if c['has_sheet']} == set(SHEETS)
 
 
 def test_the_payload_is_served_and_is_the_library_payload(server):
@@ -121,7 +122,7 @@ def test_the_page_and_its_script_are_served(server):
         status, body = call(server, 'GET', path, raw=True); assert status == 200 and marker in body
 
 
-@pytest.mark.parametrize('case', ['w2', 'w6', 'w10', 'w11', 'w13', 'w17', 'w23'])
+@pytest.mark.parametrize('case', SHEETS)
 def test_after_the_answer_sheet_every_case_matches_the_key_after_the_same_decisions(server, case):
     ok(call(server, 'POST', f'/api/runs/{case}/audit')); ok(call(server, 'POST', f'/api/runs/{case}/hitl')); ok(call(server, 'POST', f'/api/runs/{case}/reveal'))
     c = ok(call(server, 'GET', f'/api/runs/{case}/compare/hitl')); assert c['open'] == 0, c['rows']

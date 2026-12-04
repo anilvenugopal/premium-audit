@@ -277,6 +277,12 @@ def build_payload(case, figs):
             part_ = loc(k_, f"report[{r_['month']}].payroll[{code_}]")
             if part_: out_.append({'class_code': derived(code_, 'The class named in the heading of the column of the monthly report', [part_]), 'amount': cited(float(D(part_['raw'].replace(',', ''))), [part_])})
         return out_
+    def credit_entry(c_):
+        """A credit that needs proof at audit: its type and state from the policy system, and the dates the certificate covers, cited to the certificate that prints them."""
+        def iso_(field_):
+            part_ = loc(c_['doc'], field_); mo_ = re.search(r'(\d{2})/(\d{2})/(\d{4})', part_['raw']) if part_ else None
+            return cited(f'{mo_[3]}-{mo_[1]}-{mo_[2]}', [part_]) if mo_ else None
+        return {'type': S(c_['type']), 'state': S(c_['state']), **{k_: v_ for k_, v_ in (('certified_from', iso_('credit_effective')), ('certified_to', iso_('credit_expiration'))) if v_}}
     def exemption_expiry(p_):
         """The date an officer's exemption certificate expires, from the certificate that names the officer, cited to its expiration line."""
         for k2_, l_ in by_key.items():
@@ -533,7 +539,7 @@ def build_payload(case, figs):
                 'period': {'effective_date': S(pol['effective']), 'expiration_date': S(pol['expiration'])}, 'cancellation': ({'is_cancelled': S(True), 'date': S(pol['cancellation']['date']), 'initiated_by': S(pol['cancellation']['initiated_by'])} if pol.get('cancellation') else {'is_cancelled': S(False)}),
                 'endorsements': [{'endorsement_id': x['endorsement_id'], 'form_number': S(x['form_number']), 'effective_date': S(x['effective_date']), 'change_type': S(x['change_type']), 'detail': S(x['detail']), **({'waiver_type': S(x['waiver_type'])} if x.get('waiver_type') else {}), **({'classes': [S(c_) for c_ in x['classes']]} if x.get('classes') else {}), **({'count': S(float(x['count']))} if x.get('count') else {}), **class_change_fields(x)} for x in pol.get('endorsements', [])],
                 'states_3a': [S(s) for s in pol['states_3a']], 'states_3c': {'rule': S(pol['states_3c']['rule']), 'states': [S(s) for s in pol['states_3c'].get('states', [])]}, 'stop_gap_states': [S(x) for x in pol.get('stop_gap_states', [])], 'federal_endorsements': [],
-                'rating_plan': S(pol['rating_plan']), **({'audit_period': {'from': E(pol['audit_period']['from'], source=sysref('audit_workflow.json', 'AP')), 'to': E(pol['audit_period']['to'], source=sysref('audit_workflow.json', 'AP'))}} if pol.get('audit_period') else {}), **({'wage_credit_program': S(pol['wage_credit_program'])} if pol.get('wage_credit_program') else {}),
+                'rating_plan': S(pol['rating_plan']), **({'premium_credits': [credit_entry(c_) for c_ in pol['premium_credits']]} if pol.get('premium_credits') else {}), **({'audit_period': {'from': E(pol['audit_period']['from'], source=sysref('audit_workflow.json', 'AP')), 'to': E(pol['audit_period']['to'], source=sysref('audit_workflow.json', 'AP'))}} if pol.get('audit_period') else {}), **({'wage_credit_program': S(pol['wage_credit_program'])} if pol.get('wage_credit_program') else {}),
                 'estimated_exposure': [{'state': S(e['state']), 'class_code': S(e['class_code']), 'basis': S(e.get('basis', 'payroll')), 'amount': S(float(e['amount'])), 'rate': S(float(ev.rate(e['state'], e['class_code'])))} for e in pol['estimates']],
                 'rating_factors': [{'state': S(pol['primary_state']), 'experience_mod': S(float(pol.get('experience_mod', '1.00'))), **({'schedule_rating': S(float(pol['schedule_rating']['inception_percent']))} if pol.get('schedule_rating') else {}), 'premium_discount_ref': S('reference pack premium_discount, type_a')}],
                 'locations': [{'location_id': x['location_id'], 'state': S(x['state']), 'city': S(x['city'])} for x in spec.get('locations', [])],

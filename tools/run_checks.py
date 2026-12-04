@@ -24,10 +24,11 @@ def wording_and_dates(root):
     import re, datetime as dt
     bad = re.compile(r'\b(synthetic|dummy|sample|fake|test data|lorem|placeholder|generated)\b', re.I)
     future = re.compile(r'\b(\d{1,2})/(\d{1,2})/(20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b')
-    today = dt.date(2026, 11, 15); problems = []
+    today = dt.date(2026, 12, 4); problems = []      # the date of the newest case: its audit was completed on 2 December 2026
     for c in json.load(open(f'{root}/cases/manifest.json'))['cases']:
         if c['status'] != 'built': continue
         d = f"{root}/cases/{c['folder']}/documents"
+        sched = json.load(open(f"{root}/cases/{c['folder']}/spec.json"))['policy']['expiration']      # the scheduled end of a policy may lie after the audit, as for a policy cancelled in its term
         for f in sorted(os.listdir(d)):
             t = document_text(os.path.join(d, f))
             if bad.search(f) or bad.search(t): problems.append(f"{c['case']} {f}: wording")
@@ -37,7 +38,7 @@ def wording_and_dates(root):
                 line_ = t[t.rfind('\n', 0, m_.start()) + 1: t.find('\n', m_.end()) if t.find('\n', m_.end()) >= 0 else len(t)]
                 near_ = t[max(0, m_.start() - 80): m_.end() + 80]   # text extraction can put a label before or after its value
                 if re.search(r'(?i)expir|\bexp\b|term|through|valid|until', line_ + ' ' + near_): continue   # an expiry or term may run past the audit
-                if dd > today: problems.append(f"{c['case']} {f}: date {m_[0]} after today"); break
+                if dd > today and dd.isoformat() != sched: problems.append(f"{c['case']} {f}: date {m_[0]} after today"); break
     return problems
 
 for c in json.load(open(f'{root}/cases/manifest.json'))['cases']:

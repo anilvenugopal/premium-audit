@@ -1309,3 +1309,21 @@ Changes this needed:
 - **Tests.** Unchanged.
 
 Checks: the quality check on W25 has no errors, with two OCR warnings on the faxed copy of a wage report. The provenance check has no errors. The engine equals the key with no accepted difference, and the pipeline shows no open difference.
+
+### 2026-12-04, case W28: a Pennsylvania mechanical contractor cancelled after a month
+
+Cases rebuilt: W28 (new). Result changes: none to the other cases. W28: final premium 1,922.06, deposit 14,335.99, return premium credited 13,118.41, adjustment 704.48, outcome complete with auditor review. One answer sheet decision (the short-rate review item). Construction classification credit 13 percent of the class manual premium.
+
+Keystone Mechanical Services, Inc. (Norristown, classes 5537 and 0953, policy 1 October 2026 to 1 October 2027) cancelled on 1 November 2026 and was audited at cancellation, as decision D1 of the specification asks for a Pennsylvania policy, because the Pennsylvania credit table starts on 1 October 2026 and no policy that starts then can be audited at term. The audit covers 1 to 31 October. The crew's average hourly wage falls in the $43.60 band of the Pennsylvania construction classification premium credit program. A workplace safety committee certificate covers the audited period, so the credit stands. The insured cancelled and the policy has no pro rata endorsement, so the cancellation is short rate, and the state's short-rate table is not loaded, so the audit raises a review item.
+
+Changes this needed:
+- **Reference pack.** Pennsylvania class 5537 and its rates for both editions.
+- **Payload.** `policy.premium_credits` (type and state from the policy system, the dates the certificate covers cited to the certificate) and `policy.audit_period` for the days the policy ran. Schema 0.4 is unchanged for these. The result schema 0.3 gains an optional `cancellation` section (state, reason, method, table, expense constant minimum, fee limit).
+- **The answer key and the engine.** The audit period of a cancelled policy ends the day before the cancellation, and the rule for the audit period reads that day as the end of the policy. The estimate for the whole term is cut to the days the policy ran. The deposit is the premium on the estimate for the whole term, and the return premium credited at cancellation is the interim billing, as for a cancelled policy that sent no records, now for an audited one too. The rules `CANCELLATION-METHOD` and `PREMIUM-CREDIT-VERIFICATION` run, the second as a charge in the premium chain after the experience modification (sequence 26, was 110, with the record's history saying so). A review item of the cancellation rule sends the audit to an auditor. The comparison with the key now compares the cancellation section.
+- **The wage credit.** An estimate earns no credit. A premium that is sized for a finding keeps the average hourly wage the audit found.
+- **Quality check.** The date check accepts the scheduled end of a cancelled policy on the information page.
+- **Tests.** The tests that name the cases with an answer sheet now read them from the folder.
+
+W28 has no 941 and no state wage report, because the fourth quarter return is not due until the end of January 2027. The payroll register and the payroll service's summary are its payroll records.
+
+Also for W28: the check for documents that carry a date after today now uses 2 December 2026, the date of the newest audit (it was 15 November 2026), and ignores a policy's scheduled end date, as for a policy cancelled in its term. The audit request of a cancelled policy that has an audit period names the days the policy ran. Every older case was rebuilt in a scratch copy and compared with the committed one: payload, premium, outcome, findings and every other part of the result are identical. The stored answer-sheet results and engine results of the older cases carry a new rule set fingerprint, because two rule records changed, and nothing else.

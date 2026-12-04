@@ -191,7 +191,7 @@ def run(folder):
             for d_ in re.findall(r'\b(\d{2})/(\d{2})/(\d{4})\b', str(fl['raw'])):
                 try: day = dt.date(int(d_[2]), int(d_[0]), int(d_[1]))
                 except ValueError: R.err('dates', f"{l['document_id']} {fl['field']}: {fl['raw']!r} is not a date"); continue
-                if day > done: R.err('dates', f"{l['document_id']} {fl['field']}: {day} is after the audit was completed on {done}")
+                if day > done and not (spec['policy'].get('cancellation') and day.isoformat() == spec['policy']['expiration']): R.err('dates', f"{l['document_id']} {fl['field']}: {day} is after the audit was completed on {done}")
     # ---- wording
     for f, t in texts.items():
         for m in BAD_WORDS.finditer(t): R.err('wording', f'{f}: {m[0]!r}')

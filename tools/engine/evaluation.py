@@ -53,6 +53,11 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         p, pol = pl.p, pl.p['policy']
         self.pack = pack(); self.as_of = pl.eff; self.carrier = pl.carrier; self.line = pl.line
         self.estimates = {(val(e['state']), val(e['class_code'])): dec(e['amount']) for e in pol['estimated_exposure']}
+        canc = pol.get('cancellation')
+        if canc and val(canc.get('is_cancelled')) and not self.no_response():
+            # the estimate is for the whole term. A policy cancelled before its end is audited for the days it ran, so the estimate is cut to the same days
+            eff, exp_, cd = day(pol['period']['effective_date']), day(pol['period']['expiration_date']), day(canc['date'])
+            self.estimates = {k: m(v * D((cd - eff).days) / D((exp_ - eff).days)) for k, v in self.estimates.items()}
         rf = pol['rating_factors'][0] if pol['rating_factors'] else {}
         self.mod = dec(rf.get('experience_mod')) or D('1.00')
         self.named = set(pl.named_ids)
@@ -78,6 +83,8 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
                   'line': pl.line, 'named_insureds': [n['entity_id'] for n in pol['named_insureds']], 'stop_gap_states': [val(s) for s in pol['stop_gap_states']], 'federal_endorsements': [val(f) for f in pol['federal_endorsements']],
                   'endorsements': [{'change_type': val(e['change_type']), 'waiver_type': val(e.get('waiver_type')), 'classes': [val(c) for c in e.get('classes') or []] or None, 'state': pl.state} for e in pol['endorsements']],
                   'estimates': [{'state': k[0], 'class_code': k[1], 'amount': str(v)} for k, v in self.estimates.items()]}
+        pcs = [{'type': val(c['type']), 'state': val(c.get('state')) or pl.state, 'from': val(c.get('certified_from')), 'to': val(c.get('certified_to'))} for c in pol.get('premium_credits', []) if val(c.get('type'))]
+        if pcs: policy['premium_credits'] = pcs
         ap = pol.get('audit_period')
         if ap and val(ap.get('from')) and val(ap.get('to')): policy['audit_period'] = {'from': val(ap['from']), 'to': val(ap['to'])}
         if pol.get('wage_credit_program') and val(pol['wage_credit_program']): policy['wage_credit_program'] = val(pol['wage_credit_program'])
@@ -132,7 +139,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
             self.add_worker(w, offs.get(w['worker_id']), aud, held, work)
         self.add_off_register(work)
         self.add_contractor_exposure(aud, held, work)
-        self.class_hours = work.get('hours', {})
+        self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}
         return {k: m(v) for k, v in aud.items()}, held, work
 
     def officers(self):
@@ -316,6 +323,10 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         if kind == 'date_check' and not ctx.vars.get('requests_merged'):
             ctx.acc['requests'].extend(ctx.work.get('requests', [])); ctx.vars['requests_merged'] = True
         return super().run_stage(kind, ctx, only, skip, **given)
+
+    def interim_billed(self, dep):
+        """What was billed or credited between the deposit and the audit: the billing adjustments. Premium on monthly reports is billed, and the return premium of a cancellation is credited."""
+        return m(sum((dec(i['amount']) for i in self.pl.p['billing']['interim_adjustments']), D(0)))
 
     def monthly_interim(self):
         """Premium billed on the monthly reports: the billing records that carry a reported payroll."""
