@@ -64,7 +64,7 @@ def test_an_unknown_document_and_a_wrong_view_are_refused(server):
 
 
 def test_the_viewer_page_is_served(server):
-    status, body = call(server, 'GET', '/viewer.html', raw=True); assert status == 200 and b'viewer.js' in body
+    status, body = call(server, 'GET', '/viewer.html?case=w1&doc=D002', raw=True); assert status == 200 and b'app.js' in body  # the old page link lands on the shell
     assert call(server, 'GET', '/js/viewer.js', raw=True)[0] == 200
 
 

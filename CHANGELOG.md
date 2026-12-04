@@ -1363,3 +1363,18 @@ Changes this needed:
 - **The payload.** An officer who is on no payroll is listed with a name and an entity, not a worker id. Nothing else about officers changes.
 - **The builder.** A case can have no payroll rows, and so no 941, wage report or register. W26 has a note from the insured, the payroll report form, the information page and the state employer account statement.
 - **Display.** The outcome has a label in the demonstration and in the method page.
+
+### 2026-12-04, demonstration: an application shell with a rail, a case panel and a case list
+
+Cases rebuilt: none. Result changes: none. The engine, the matching steps and the answer key are untouched.
+
+The demonstration page had four ways to move (a strip of case buttons, step cards, tabs and pill buttons) and three page designs (the cases, the documentation and the document viewer). It is now one shell built on the Lattice theme: a rail with Cases, Method and Documentation, a left panel that lists the cases (or the method sections, or the documentation), a top bar with a breadcrumb and a jump box on Ctrl K, and a status bar that always says whether the answer key is hidden.
+
+- **Case list.** A grid of every case with search, state and progress filters, saved-view tabs, sortable columns, progress marks and the engine's outcome.
+- **Case.** One step bar (Inputs, Audit, Review, Matching, Answer key) replaces the step cards and the tabs. Views of a step are a group of buttons, display options sit beside the step's action, and one button always names the next step. Every view has an address, so back, refresh and copied links work.
+- **Presenter tools.** A switch, on by default, shows or hides the answer key step, the comparison, the answer sheet buttons and Reset all runs. Both resets and the reveal ask for confirmation. Toasts replace the red message line.
+- **Method page.** It moved into the shell as code (`js/method.js`) instead of a built 11 MB page. The examples viewer is gone because the demonstration has the same views live. The method page used to carry every case's expected result and so the answer key. It now shows case facts only, with a link to the live case. The party networks section still shows the expected pattern, action and reason of each party group, so it is hidden with the presenter switch, and `/api/method` still returns it.
+- **Old addresses.** `/method`, `/docs.html` and `/viewer.html` redirect to the shell.
+- **Theme.** Lattice's tokens, in light and dark, with the old colour names kept as aliases so the renderers did not change. IBM Plex is named first and falls back to system fonts.
+- **Tests.** `tests/demo/ui_check.mjs` is rewritten for the routes, and `site_check.mjs` draws every method section with no page.
+

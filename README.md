@@ -32,9 +32,9 @@ cases/
 applications/                   new business applications for the party matching tests, W24 among them
 reference/                      the reference pack (metadata, tables, loader) and parties.json, the party master
 schemas/                        payload 0.4, result 0.3, MDM request and response 0.3, party intelligence result 0.1, review decisions 0.1, rule record 0.1
-site/                           sources of the method page and the examples viewer, and their build script
+site/                           the method's knowledge tables and the script that builds the method data
 docs/                           the engine architecture, the end-to-end run, the demonstration guide and the specification
-dist/                           the built pages (made by site/build.py, not kept in version control)
+dist/                           the built method data (made by site/build.py, not kept in version control)
 skills/                         instructions for AI agents: case-document-construction and case-data-quality
 tools/                          the case builder (tools/builder), renderers, checks, and the party matching tools
 ```

@@ -1,141 +1,330 @@
-// The case explorer. It loads a case from the server, runs the pipeline steps on request, and draws every tab from the JSON the server returns.
+// The demonstration application. A hash router chooses an area (cases, method, documentation) and the shell draws its regions: rail, top bar, left panel, main area and status bar.
+// A case is loaded from the server, its steps run on request, and every view is drawn from the JSON the server returns.
 import * as R from './js/render.js';
-const $ = s => document.querySelector(s), esc = R.esc;
-const S = { cases: [], defs: null, id: null, info: null, run: null, tab: 'payload', sub: {}, payload: null, eff: null, docs: [], out: {}, key: null, review: null, msg: '' };
+import { api, isUpload } from './js/api.js';
+import { esc, ico, toast, modal, takeConfirm, closeOverlay, openMenu, openPalette, pref, setPref, applyMode, initialMode } from './js/ui.js';
+import * as D from './js/docs.js';
+import { mountViewer } from './js/viewer.js';
+import { METHOD_NAV, loadMethod, renderMethodSection } from './js/method.js';
+const $ = s => document.querySelector(s);
 
-async function api(method, path, body) {
-  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-  const t = await r.text(); let j; try { j = JSON.parse(t); } catch (e) { j = t; }
-  if (!r.ok) { const e = new Error((j && (j.error || j.detail)) || t); e.status = r.status; throw e; }
-  return j;
-}
-const isUpload = id => id && id.startsWith('upload');
+const S = {
+  cases: [], uploads: [], runs: {}, outcomes: {}, defs: null, r: { area: 'cases' }, tok: 0,
+  presenter: pref('presenter', '1') === '1', large: pref('large', '0') === '1', mode: 'light',
+  panel: { q: '', line: 'all', collapsed: pref('panel', '0') === '1' }, grid: { tab: 'all', q: '', sort: ['n', 1], state: '', progress: '' },
+  id: null, info: null, run: null, payload: null, eff: null, docs: [], out: {}, key: null, review: null, sub: {}, busy: null, about: false, msg: ''
+};
+const all = () => [...S.cases, ...S.uploads];
+const byId = id => all().find(c => c.id === id);
 
 // ---------------------------------------------------------------- loading
 async function loadList() {
-  S.cases = await api('GET', '/api/cases'); const runs = await api('GET', '/api/runs');
-  S.uploads = Object.values(runs).filter(r => r.source === 'upload');
-  $('#cases').innerHTML = [...S.cases.map(c => `<button class="case-btn${c.run ? ' ran' : ''}${c.kind === 'application' ? ' app' : ''}" data-id="${c.id}" aria-pressed="${c.id === S.id}"><b>${esc(c.label)}</b><span>${esc(c.insured)}</span></button>`),
-    ...S.uploads.map(u => `<button class="case-btn ran" data-id="${u.id}" aria-pressed="${u.id === S.id}"><b>${esc(u.id)}</b><span>${esc(u.insured || 'uploaded')}</span></button>`)].join('');
+  const [cases, runs] = await Promise.all([api('GET', '/api/cases'), api('GET', '/api/runs')]);
+  S.cases = cases.map(c => ({ ...c, n: +((c.id.match(/\d+/) || [0])[0]), state: (c.location || '').split(',').pop().trim() }));
+  S.runs = runs;
+  S.uploads = Object.values(runs).filter(r => r.source === 'upload').map(u => ({ id: u.id, label: u.id, kind: u.kind, insured: u.insured || 'Uploaded payload', location: '', state: '', line: '', tests: 'A payload loaded from a file. It has no documents, no answer key and no answer sheet.', documents: 0, n: 1e6, upload: true }));
+  for (const id of Object.keys(S.outcomes)) if (!((runs[id] || {}).artifacts || []).includes('result')) delete S.outcomes[id];
 }
 async function loadCase(id) {
-  S.id = id; S.out = {}; S.key = null; S.eff = null; S.msg = '';
-  if (isUpload(id)) { S.run = await api('GET', '/api/runs/' + id); S.info = { id, label: id, kind: S.run.kind, insured: S.run.insured || 'Uploaded payload', tests: 'A payload loaded from a file. It has no documents, no answer key and no answer sheet.', steps: S.run.kind === 'audit' ? ['audit', 'mdm'] : ['mdm'], sheet_size: 0, has_sheet: false }; S.docs = []; S.payload = await api('GET', `/api/runs/${id}/payload`); }
-  else { S.info = await api('GET', '/api/cases/' + id); S.run = S.info.run; S.payload = await api('GET', `/api/cases/${id}/payload`); S.docs = S.info.kind === 'audit' ? await api('GET', `/api/cases/${id}/documents`) : []; }
+  S.id = id; S.out = {}; S.key = null; S.eff = null; S.sub = {}; S.busy = null; S.msg = '';
+  if (isUpload(id)) {
+    S.run = await api('GET', '/api/runs/' + id);
+    S.info = { id, label: id, kind: S.run.kind, insured: S.run.insured || 'Uploaded payload', location: '', tests: 'A payload loaded from a file. It has no documents, no answer key and no answer sheet.', sheet_size: 0, has_sheet: false };
+    S.docs = []; S.payload = await api('GET', `/api/runs/${id}/payload`);
+  } else {
+    S.info = await api('GET', '/api/cases/' + id); S.run = S.info.run; S.payload = await api('GET', `/api/cases/${id}/payload`);
+    S.docs = S.info.kind === 'audit' ? await api('GET', `/api/cases/${id}/documents`) : [];
+  }
   await loadReview(); if (S.run && S.run.revealed) await loadKey();
 }
 async function loadReview() { S.review = null; if (S.info && S.info.kind === 'audit' && S.run && (S.run.steps || {}).audit) { try { S.review = await api('GET', `/api/runs/${S.id}/review`); } catch (e) { S.review = null; } } }
 async function loadKey() { try { S.key = await api('GET', `/api/runs/${S.id}/key`); } catch (e) { S.key = null; } }
-async function refreshRun() { S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run; S.out = {}; S.key = null; S.eff = null; await loadReview(); if (S.run && S.run.revealed) await loadKey(); }
+async function refreshRun() {
+  S.run = isUpload(S.id) ? await api('GET', '/api/runs/' + S.id) : (await api('GET', '/api/cases/' + S.id)).run;
+  S.out = {}; S.key = null; S.eff = null; delete S.outcomes[S.id]; await loadReview(); if (S.run && S.run.revealed) await loadKey();
+}
 async function output(name) { if (!(name in S.out)) { try { S.out[name] = await api('GET', `/api/runs/${S.id}/output/${name}`); } catch (e) { S.out[name] = null; } } return S.out[name]; }
+// the engine's own outcome for each run that has one, for the case grid. It is engine output, never the key.
+async function fillOutcomes() {
+  await Promise.all(Object.entries(S.runs).filter(([id, r]) => (r.artifacts || []).includes('result') && !S.outcomes[id]).map(async ([id]) => {
+    try { const r = await api('GET', `/api/runs/${id}/output/result`); S.outcomes[id] = { code: r.outcome.code, premium: r.premium.final_premium, items: (r.outcome.review_items || []).length }; } catch (e) { /* no result yet */ }
+  }));
+}
 
-// ---------------------------------------------------------------- the context the renderers read
+// ---------------------------------------------------------------- routes
+function parse() {
+  const raw = (location.hash || '').replace(/^#\/?/, ''), qi = raw.indexOf('?'), q = qi >= 0 ? raw.slice(qi + 1) : '';
+  const [a, b, c, d] = (qi >= 0 ? raw.slice(0, qi) : raw).split('/').filter(Boolean).map(decodeURIComponent);
+  if (!a || (a === 'cases' && !b)) return { area: 'cases' };
+  if (a === 'method') return { area: 'method', sec: b || 'overview' };
+  if (a === 'docs') return { area: 'docs', slug: b || D.DEFAULT };
+  if (a === 'cases') return b && c === 'doc' && d ? { area: 'cases', id: b, doc: d, q } : { area: 'cases', id: b, step: c, view: d };
+  return { area: 'cases', id: a, legacy: true };
+}
+const hrefCase = (id, step, view) => '#/cases/' + [id, step, view].filter(Boolean).map(encodeURIComponent).join('/');
+const go = h => { if (location.hash === h) return route(); location.hash = h; };
+
+async function route() {
+  const tok = ++S.tok, r = parse(); S.r = r; closeOverlay(); closeDrawer();
+  if (r.legacy) { history.replaceState(null, '', hrefCase(r.id)); r.legacy = false; }
+  try {
+    if (!S.cases.length) await loadList();
+    if (r.area === 'cases' && r.id && (S.id !== r.id || !S.info)) { $('#main').innerHTML = '<p class="lp__note">Loading.</p>'; drawChrome(); try { await loadCase(r.id); } catch (e) { S.info = null; S.id = null; if (tok === S.tok) { drawChrome(); drawPanel(); $('#main').innerHTML = `<div class="page"><div class="empty">There is no case ${esc(r.id)}.<br><br><a class="btn primary" href="#/cases">Open the case list</a></div></div>`; } return; } }
+    if (tok !== S.tok) return;
+    if (r.area === 'cases' && r.id) { const st = stepsFor(), step = st.find(s => s.k === r.step) || st[0]; r.step = step.k; r.view = step.views.some(v => v[0] === r.view) ? r.view : step.views[0][0]; }
+    drawChrome(); drawPanel();
+    if (r.area === 'cases') { if (!r.id) await showGrid(tok); else if (r.doc) await showViewer(r, tok); else await showCase(tok); }
+    else if (r.area === 'method') await showMethod(r, tok);
+    else await showDocs(r, tok);
+    if (tok === S.tok) drawChrome();
+  } catch (e) { if (tok === S.tok) $('#main').innerHTML = `<div class="page"><div class="empty">This page could not be drawn.<br><span class="muted">${esc(e.message)}</span></div></div>`; }
+}
+
+// ---------------------------------------------------------------- the chrome: rail, top bar, status bar
+function drawChrome() {
+  const r = S.r, area = r.area, c = S.info && r.id ? S.info : null;
+  $('#rail').innerHTML = `<div class="brand" aria-hidden="true">PA</div>
+    <a class="rail__btn ${area === 'cases' ? 'is-active' : ''}" href="#/cases" data-tip="Cases" aria-label="Cases" ${area === 'cases' ? 'aria-current="page"' : ''}>${ico('list', 'lg')}</a>
+    <a class="rail__btn ${area === 'method' ? 'is-active' : ''}" href="#/method" data-tip="Method" aria-label="Method" ${area === 'method' ? 'aria-current="page"' : ''}>${ico('book', 'lg')}</a>
+    <a class="rail__btn ${area === 'docs' ? 'is-active' : ''}" href="#/docs" data-tip="Documentation" aria-label="Documentation" ${area === 'docs' ? 'aria-current="page"' : ''}>${ico('doc', 'lg')}</a>
+    <div class="rail__sp"></div>
+    <button class="rail__btn" data-act="theme" data-tip="${S.mode === 'dark' ? 'Light theme' : 'Dark theme'}" aria-label="Switch theme">${ico(S.mode === 'dark' ? 'sun' : 'moon', 'lg')}</button>
+    <button class="rail__btn" data-act="shortcuts" data-tip="Keyboard shortcuts" aria-label="Keyboard shortcuts">${ico('kbd', 'lg')}</button>`;
+  let crumbs = '<b>Cases</b>';
+  if (area === 'cases' && r.id) {
+    const label = c ? `${esc(c.label)} ${esc(c.insured)}` : esc(r.id);
+    crumbs = r.doc ? `<a href="#/cases">Cases</a><span class="sep">/</span><a href="${hrefCase(r.id)}">${label}</a><span class="sep">/</span><a href="${hrefCase(r.id, 'inputs', 'documents')}">Documents</a><span class="sep">/</span><b>${esc(r.doc)}</b>` : `<a href="#/cases">Cases</a><span class="sep">/</span><b>${label}</b>`;
+  }
+  if (area === 'method') crumbs = `<a href="#/method">Method</a><span class="sep">/</span><b>${esc((METHOD_NAV.find(m => m[0] === r.sec) || METHOD_NAV[0])[1])}</b>`;
+  if (area === 'docs') crumbs = `<a href="#/docs">Documentation</a><span class="sep">/</span><b>${esc(D.titleOf(r.slug))}</b>`;
+  $('#top').innerHTML = `<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
+    <button class="jump" data-act="palette" aria-label="Jump to a case, step or page">${ico('search')}<span>Jump to a case, step or page</span><kbd>Ctrl K</kbd></button>
+    <div class="topbar__right"><button class="switch" role="switch" aria-checked="${S.presenter}" data-act="presenter"><i></i>Presenter tools</button><button class="iconbtn" data-act="menu" aria-label="More actions">${ico('sliders')}</button></div>`;
+  const run = c ? S.run || { steps: {} } : null, st = (run && run.steps) || {}, open = c && S.review ? S.review.items.length - S.review.items.filter(i => i.decision).length : 0;
+  const left = c ? `<span>${esc(c.label)} · ${esc(c.insured)}</span><span>${c.kind === 'audit' ? (st.audit ? 'Audit done' + (S.review && S.review.items.length ? ` · ${S.review.items.length - open} of ${S.review.items.length} decisions` : '') : 'Audit not run') : 'Application'}${st.mdm ? ' · Matching done' : ''}</span>` : `<span>${all().length} cases</span>`;
+  const key = S.presenter ? `<span class="keystate ${run && run.revealed ? 'open' : ''}">${ico(run && run.revealed ? 'alert' : 'lock')}${run && run.revealed ? 'Answer key revealed' : 'Answer key hidden'}</span>` : '';
+  $('#status').innerHTML = `${left}<span class="sp"></span>${key}`;
+}
+
+// ---------------------------------------------------------------- the left panel
+const reached = id => { const r = S.runs[id], st = (r && r.steps) || {}; return !r ? [0, 'Not started'] : r.revealed ? [4, 'Revealed'] : st.mdm ? [3, 'Matched'] : st.hitl ? [2, 'Reviewed'] : st.audit ? [1, 'Audited'] : [0, 'Not started']; };
+function drawPanel() {
+  const r = S.r, p = $('#panel'); p.hidden = false; p.className = 'lpanel';
+  if (r.area === 'cases' && !r.id) { p.hidden = true; return; }
+  if (r.area === 'cases') {
+    p.classList.toggle('collapsed', S.panel.collapsed);
+    p.innerHTML = `<div class="lp__head"><span class="lp__title">Cases</span><button class="iconbtn" data-act="collapse" aria-label="${S.panel.collapsed ? 'Expand' : 'Collapse'} the case list">${ico('panel')}</button></div>
+      <div class="lp__tools"><input class="input" id="pq" placeholder="Search by id, name or state" value="${esc(S.panel.q)}" aria-label="Search cases"><div class="seg" role="group" aria-label="Line">${[['all', 'All'], ['WC', 'WC'], ['GL', 'GL']].map(([k, l]) => `<button data-act="pline" data-v="${k}" aria-pressed="${S.panel.line === k}">${l}</button>`).join('')}</div></div><nav class="lp__list" id="plist" aria-label="Cases"></nav>`;
+  } else if (r.area === 'method') {
+    p.innerHTML = `<div class="lp__head"><span class="lp__title">Method</span></div><nav class="lp__list" id="plist" aria-label="Method sections"></nav>`;
+  } else {
+    p.innerHTML = `<div class="lp__head"><span class="lp__title">Documentation</span></div><div class="lp__tools"><input class="input" id="dq" placeholder="Search pages, rules and tables" value="${esc(S.docsQ || '')}" aria-label="Search the documentation"></div><nav class="lp__list" id="plist" aria-label="Documentation"></nav>`;
+  }
+  drawPlist();
+}
+function drawPlist() {
+  const r = S.r, el = $('#plist'); if (!el) return;
+  if (r.area === 'cases') {
+    const q = S.panel.q.toLowerCase(), cur = r.id, step = r.step && r.step !== 'inputs' ? r.step : '';
+    const match = c => (S.panel.line === 'all' || c.line === S.panel.line || c.upload) && (!q || (c.label + ' ' + c.insured + ' ' + c.state).toLowerCase().includes(q));
+    const groups = [['Workers’ compensation', S.cases.filter(c => c.kind === 'audit' && c.line === 'WC')], ['General liability', S.cases.filter(c => c.kind === 'audit' && c.line === 'GL')], ['Applications', S.cases.filter(c => c.kind === 'application')], ['Uploaded payloads', S.uploads]];
+    el.innerHTML = groups.map(([t, cs]) => { const f = cs.filter(match); return f.length ? `<div class="grp"><span>${t}</span><span>${f.length}</span></div>${f.map(c => `<a class="pitem ${c.id === cur ? 'is-active' : ''}" href="${hrefCase(c.id, step)}" title="${esc(c.label + ' ' + c.insured)}" ${c.id === cur ? 'aria-current="page"' : ''}><span class="id">${esc(c.label)}</span><span class="nm">${esc(c.insured)}</span><span class="dotstate s${reached(c.id)[0]}" title="${reached(c.id)[1]}"></span></a>`).join('')}` : ''; }).join('') || '<p class="lp__note">No case matches.</p>';
+  } else if (r.area === 'method') {
+    el.innerHTML = METHOD_NAV.filter(m => m[0] !== 'networks' || S.presenter).map(([k, t], i) => `<a class="pitem ${k === r.sec ? 'is-active' : ''}" href="#/method/${k}"><span class="no">${k === 'networks' ? '' : i + 1}</span><span class="nm">${esc(t)}</span></a>`).join('');
+  } else el.innerHTML = D.D.loaded ? D.panelHtml(r.slug, S.docsQ || '') : '<p class="lp__note">Loading.</p>';
+}
+
+// ---------------------------------------------------------------- the case grid
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+function gridRows() {
+  const g = S.grid, q = g.q.toLowerCase(), rd = c => reached(c.id)[0];
+  const rows = all().filter(c => (g.tab === 'all' || (g.tab === 'WC' && c.kind === 'audit' && c.line === 'WC') || (g.tab === 'GL' && c.line === 'GL') || (g.tab === 'app' && c.kind === 'application') || (g.tab === 'prog' && rd(c) > 0 && rd(c) < 4) || (g.tab === 'new' && rd(c) === 0))
+    && (!q || (c.label + ' ' + c.insured + ' ' + c.state + ' ' + c.tests).toLowerCase().includes(q)) && (!g.state || c.state === g.state) && (!g.progress || reached(c.id)[1] === g.progress));
+  const [k, d] = g.sort; return rows.sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]))) * d);
+}
+function pips(c) {
+  const r = S.runs[c.id], st = (r && r.steps) || {}, o = S.outcomes[c.id], app = c.kind === 'application', v = ['done'];
+  if (!app) { v.push(st.audit ? 'done' : ''); v.push(!st.audit ? '' : (o ? o.items : 0) > ((st.hitl || {}).applied || 0) ? 'attn' : 'done'); }
+  v.push(st.mdm ? 'done' : ''); if (!c.upload) v.push(r && r.revealed ? 'key' : '');
+  return `<span class="pips" title="${reached(c.id)[1]}">${v.map(x => `<i class="pip ${x}"></i>`).join('')}</span>`;
+}
+const outcomeTone = code => /additional|owed|due/i.test(code) ? 'warning' : /return|refund/i.test(code) ? 'success' : 'neutral';
+function drawGridTable() {
+  const rows = gridRows(), g = S.grid;
+  const th = (k, t) => `<th data-act="sort" data-v="${k}" aria-sort="${g.sort[0] === k ? (g.sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${t}${g.sort[0] === k ? (g.sort[1] > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`;
+  $('#gtable').innerHTML = `<table class="cg"><thead><tr>${th('n', 'Case')}${th('insured', 'Insured')}${th('state', 'State')}${th('line', 'Line')}<th>Kind</th><th>What it tests</th>${th('documents', 'Docs')}<th>Progress</th><th>Engine outcome</th></tr></thead><tbody>
+    ${rows.map(c => { const o = S.outcomes[c.id]; return `<tr data-act="open" data-v="${esc(c.id)}" tabindex="0"><td><b class="mono">${esc(c.label)}</b></td><td><b style="font-weight:600">${esc(c.insured)}</b></td><td>${esc(c.state)}</td><td>${c.line ? `<span class="badge ${c.line === 'WC' ? 'tone-info' : 'tone-accent'}">${esc(c.line)}</span>` : ''}</td><td>${c.kind === 'audit' ? 'Audit' : 'Application'}</td><td class="tests" title="${esc(c.tests)}">${esc(c.tests)}</td><td>${c.documents || '&ndash;'}</td><td>${pips(c)}</td><td>${o ? `<span class="badge tone-${outcomeTone(o.code)}">${esc(R.human(o.code))}</span> <span class="mono">${money(o.premium)}</span>` : '<span class="faint">&ndash;</span>'}</td></tr>`; }).join('')
+      || `<tr><td colspan="9"><div class="empty bare"><h3>No case matches</h3><p>Change or clear the filters.</p><button class="btn" data-act="gclear">Clear filters</button></div></td></tr>`}</tbody></table>`;
+  $('#gfoot').innerHTML = `<span>${rows.length ? `1 to ${rows.length} of ${rows.length}` : '0 cases'}</span><span class="faint">Select a row to open the case</span>`;
+}
+function drawGridControls() {
+  const g = S.grid, cnt = f => all().filter(f).length, states = [...new Set(all().map(c => c.state).filter(Boolean))].sort(), rd = c => reached(c.id)[0];
+  const tabs = [['all', 'All', all().length], ['WC', 'Workers’ compensation', cnt(c => c.kind === 'audit' && c.line === 'WC')], ['GL', 'General liability', cnt(c => c.line === 'GL')], ['app', 'Applications', cnt(c => c.kind === 'application')], ['prog', 'In progress', cnt(c => rd(c) > 0 && rd(c) < 4)], ['new', 'Not started', cnt(c => rd(c) === 0)]];
+  $('#gtabs').innerHTML = tabs.map(([k, l, n]) => `<button class="gtab" role="tab" data-act="gtab" data-v="${k}" aria-selected="${g.tab === k}">${l}<em>${n}</em></button>`).join('');
+  $('#gtool').innerHTML = `<input class="input" id="gq" placeholder="Search id, insured, state or what it tests" value="${esc(g.q)}" aria-label="Search cases">
+    <select class="pill" data-sel="state" aria-label="State"><option value="">State</option>${states.map(s => `<option ${g.state === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+    <select class="pill" data-sel="progress" aria-label="Progress"><option value="">Progress</option>${['Not started', 'Audited', 'Reviewed', 'Matched', 'Revealed'].map(s => `<option ${g.progress === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+    ${g.q || g.state || g.progress || g.tab !== 'all' ? '<button class="btn sm" data-act="gclear">Clear filters</button>' : ''}`;
+}
+async function showGrid(tok) {
+  await fillOutcomes(); if (tok !== S.tok) return;
+  $('#main').innerHTML = `<div class="page"><h1>Cases</h1><p class="lede">${all().length} cases. Choose one to run the audit, record decisions, match parties and, when you are ready, reveal the answer key.</p>
+    <div class="card"><div class="gtabs" role="tablist" id="gtabs"></div><div class="gtool" id="gtool"></div><div class="tablewrap" id="gtable"></div><div class="gridfoot" id="gfoot"></div></div></div>`;
+  drawGridControls(); drawGridTable(); $('#main').scrollTop = 0;
+}
+
+// ---------------------------------------------------------------- a case: header, step bar and the view of the step
+const time = x => x ? new Date(x.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+function stepsFor() {
+  const i = S.info, r = S.run || { steps: {} }, st = r.steps || {}, app = i.kind === 'application';
+  const items = S.review ? S.review.items.length : 0, decided = S.review ? S.review.items.filter(x => x.decision).length : 0, open = items - decided, a = !!st.audit;
+  const out = [{ k: 'inputs', t: app ? 'Application' : 'Inputs', views: [...(S.docs.length ? [['documents', 'Documents']] : []), ['payload', app ? 'Application' : 'Payload']], st: 'done', sub: app ? 'Application record' : S.docs.length ? `${S.docs.length} documents` : 'Payload' }];
+  if (!app) {
+    out.push({ k: 'audit', t: 'Audit', views: [['result', 'Engine output']], st: S.busy === 'audit' ? 'running' : a ? 'done' : 'ready', sub: S.busy === 'audit' ? 'Running' : a ? 'Run ' + time(st.audit) : 'Ready to run' });
+    out.push({ k: 'review', t: 'Review', views: [['items', 'Review items'], ['after', 'After decisions']], st: !a ? 'locked' : !items ? 'done' : open > 0 ? 'attn' : 'done', sub: !a ? 'Needs the audit' : !items ? 'Nothing to decide' : `${decided} of ${items} decided` });
+  }
+  out.push({ k: 'matching', t: 'Matching', views: [['who', 'Who is who'], ['relations', 'Relationships'], ['patterns', 'Patterns'], ['files', 'Files']], st: S.busy === 'mdm' ? 'running' : !app && !a ? 'locked' : st.mdm ? 'done' : 'ready', sub: S.busy === 'mdm' ? 'Running' : !app && !a ? 'Needs the audit' : st.mdm ? `${st.mdm.flags} flag${st.mdm.flags === 1 ? '' : 's'}` : 'Ready to run' });
+  if (S.presenter && !isUpload(S.id)) out.push({ k: 'key', t: 'Answer key', views: [['key', 'Answer key'], ['compare', 'Compare']], st: r.revealed ? 'revealed' : 'locked', sub: r.revealed ? 'Revealed' : 'Hidden until reveal' });
+  return out.map((s, n) => ({ ...s, n }));
+}
+function nextStep() {
+  const i = S.info, r = S.run || { steps: {} }, st = r.steps || {}, app = i.kind === 'application', open = S.review ? S.review.items.filter(x => !x.decision).length : 0;
+  if (!app && !st.audit) return { t: 'Run the engine', act: 'audit' };
+  if (!app && open > 0) return { t: 'Review decisions', go: 'review' };
+  if (!st.mdm) return { t: 'Run matching', act: 'mdm' };
+  if (S.presenter && !isUpload(S.id) && !r.revealed) return { t: 'Reveal the answer key', act: 'reveal' };
+  return null;
+}
+const ph = (c, l, cur) => `<a class="${cur ? 'is-on' : ''}"`;
+function frame() {
+  const i = S.info, r = S.r, steps = stepsFor(), nx = nextStep(), long = (i.tests || '').length > 170;
+  const stepEl = s => {
+    const link = s.st !== 'locked' || s.k === 'key', sym = s.st === 'done' || s.st === 'revealed' ? ico('check') : s.st === 'locked' ? ico('lock') : s.st === 'attn' ? ico('alert') : s.st === 'running' ? '' : s.n + 1;
+    return `<${link ? 'a' : 'span'} class="step ${s.st} ${s.k === r.step ? 'is-active' : ''}" ${link ? `href="${hrefCase(S.id, s.k)}"` : 'aria-disabled="true"'} ${s.k === r.step ? 'aria-current="step"' : ''}><span class="dot">${sym}</span><span><b>${esc(s.t)}</b><small>${esc(s.sub)}</small></span></${link ? 'a' : 'span'}>`;
+  };
+  const line = i.line ? `<span class="badge ${i.line === 'WC' ? 'tone-info' : 'tone-accent'}">${i.line === 'WC' ? 'Workers’ comp' : 'General liability'}</span>` : '';
+  return `<div class="wshead"><div class="wstitle"><div class="grow"><h1>${esc(i.insured)}<span class="idchip">${esc(i.label)}</span>${line}${i.location ? `<span class="badge tone-neutral">${esc(i.location)}</span>` : ''}<span class="badge tone-neutral">${i.kind === 'audit' ? 'Audit' : 'Application'}</span></h1>
+    <div class="wsabout ${S.about ? 'open' : ''}">${esc(i.tests || '')}</div>${long ? `<button class="linkbtn" data-act="about">${S.about ? 'Show less' : 'Show more'}</button>` : ''}</div>
+    <div class="wsact">${nx ? `<button class="btn primary" data-act="next" ${S.busy ? 'disabled' : ''}>${esc(nx.t)} ${ico('arrow')}</button>` : '<span class="badge tone-success">All steps done</span>'}</div></div>
+    <nav class="pipe" aria-label="Pipeline steps">${steps.map(stepEl).join('')}</nav></div><div class="page" id="view"></div>`;
+}
+async function showCase(tok) {
+  $('#main').innerHTML = frame(); const keep = S.keepScroll; S.keepScroll = null;
+  await drawView(tok); if ($('#main') && tok === S.tok) $('#main').scrollTop = keep || 0;
+}
+// a group of buttons that changes how a view is shown, not which view it is
+const seg = (name, options, dflt) => { const cur = S.sub[name] || dflt; return `<div class="seg" role="group">${options.map(([k, l]) => `<button data-sub="${name}:${k}" aria-pressed="${k === cur}">${esc(l)}</button>`).join('')}</div>`; };
+const alertBox = (text, tone = 'info', icon = 'info') => `<div class="alert tone-${tone}"><span>${ico(icon)}</span><span>${text}</span></div>`;
+const emptyBox = (title, text, btn = '') => `<div class="empty"><h3>${esc(title)}</h3><p>${esc(text)}</p>${btn}</div>`;
+const runBtn = (act, label, primary = true) => `<button class="btn ${primary ? 'primary' : ''}" data-act="${act}" ${S.busy ? 'disabled' : ''}>${act === 'reveal' ? '' : ico('play')} ${esc(label)}</button>`;
+const jsonBlock = j => `<pre style="background:var(--surface-recessed);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;overflow:auto;max-height:70vh;font-size:12px">${esc(JSON.stringify(j, null, 1))}</pre>`;
+const HOWLINK = '<p class="howlink"><a class="link-btn" href="#/docs/engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>';
+function resultParts(r) { const mode = S.sub.rv || 'form'; return { opt: seg('rv', [['form', 'As a form'], ['all', 'All fields']], 'form'), body: mode === 'all' ? R.renderTree(r) + HOWLINK : R.renderResult() }; }
+
 function context(extra) {
   const docs = Object.fromEntries(S.docs.map(d => [d.document_id, { file: d.file, type: d.type, rendering: d.rendering }]));
-  const upl = isUpload(S.id);
-  const loc = S.info && S.info.location || '';
-  const viewer = (id, loc) => { const q = new URLSearchParams({ case: S.id, doc: id }); if (loc) { if (loc.page) q.set('page', loc.page); if (loc.box) q.set('box', loc.box.join(',')); if (loc.sheet) q.set('sheet', loc.sheet); if (loc.cells && loc.cells.length) q.set('cells', loc.cells.join(',')); if (loc.raw) q.set('raw', loc.raw); if (loc.label) q.set('label', loc.label); } return '/viewer.html?' + q; };
-  return { id: S.id, key: S.id, insured: S.info.insured, city: loc, payload: S.payload, docs, docUrl: (id, loc) => !upl && docs[id] ? viewer(id, loc) : null, ...extra };
+  const upl = isUpload(S.id), loc = S.info && S.info.location || '';
+  const viewer = (id, l) => { const q = new URLSearchParams(); if (l) { if (l.page) q.set('page', l.page); if (l.box) q.set('box', l.box.join(',')); if (l.sheet) q.set('sheet', l.sheet); if (l.cells && l.cells.length) q.set('cells', l.cells.join(',')); if (l.raw) q.set('raw', l.raw); if (l.label) q.set('label', l.label); } const s = q.toString(); return `#/cases/${encodeURIComponent(S.id)}/doc/${encodeURIComponent(id)}${s ? '?' + s : ''}`; };
+  return { id: S.id, key: S.id, insured: S.info.insured, city: loc, payload: S.payload, docs, docUrl: (id, l) => !upl && docs[id] ? viewer(id, l) : null, ...extra };
 }
-function useContext(extra) { R.setContext(context(extra), S.defs); }
+const useContext = extra => R.setContext(context(extra), S.defs);
 
-// ---------------------------------------------------------------- the page
-const steps = () => {
-  const i = S.info, r = S.run || { steps: {} }, st = r.steps || {}, app = i.kind === 'application', n = i.sheet_size || 0, applied = (st.hitl || {}).applied || 0;
-  const at = x => x ? new Date(x.at).toLocaleTimeString() : '';
-  const out = [];
-  out.push(`<div class="stp done"><span class="n">1</span><span class="t">Payload</span><span class="s">${app ? 'Application record' : 'Input to the engine'}</span></div>`);
-  if (!app) out.push(`<div class="stp${st.audit ? ' done' : ''}"><span class="n">2</span><span class="t">Audit engine</span><span class="s">${st.audit ? 'Run ' + at(st.audit) : 'Reads the payload and the reference tables'}</span><div class="row"><button data-act="audit">${st.audit ? 'Run again' : 'Run the engine'}</button></div></div>`);
-  if (!app) {
-    const rv = S.review, items = rv ? rv.items.length : 0, decided = rv ? rv.items.filter(i => i.decision).length : 0, more = rv ? rv.items.some(i => i.sheet && !i.decision) : false;
-    const text = !st.audit ? 'The auditor answers the review items' : !items ? 'Nothing for a person to decide' : decided + ' of ' + items + ' decided';
-    out.push(`<div class="stp${st.hitl ? ' done' : ''}"><span class="n">3</span><span class="t">Review decisions</span><span class="s">${esc(text)}</span><div class="row"><button data-act="open-review" ${items ? '' : 'disabled'}>Review</button>${n ? `<button class="ghost" data-act="hitl-next" ${more ? '' : 'disabled'}>Apply next</button><button class="ghost" data-act="hitl-all" ${more ? '' : 'disabled'}>Apply all</button>` : ''}</div></div>`);
+async function drawView(tok) {
+  const r = S.r, steps = stepsFor(), step = steps.find(s => s.k === r.step) || steps[0], view = r.view; let out;
+  try { out = await viewOf(step.k, view); } catch (e) { out = { body: `<div class="empty">This view could not be drawn.<br><span class="muted">${esc(e.message)}</span></div>` }; }
+  if (tok !== S.tok || !$('#view')) return;
+  const run = S.run || { artifacts: [] };
+  const nav = step.views.length > 1 ? `<div class="seg" role="group" aria-label="View">${step.views.map(([k, l]) => (step.k === 'review' && k === 'after' && !(run.artifacts || []).includes('hitl_result')) || (step.k === 'matching' && !(S.run && S.run.steps && S.run.steps.mdm) && k !== 'who' && false) ? `<span class="is-off" style="display:inline-flex;align-items:center;padding:0 12px;height:28px">${esc(l)}</span>` : `<a href="${hrefCase(S.id, step.k, k)}" ${k === view ? 'aria-current="true"' : ''}>${esc(l)}</a>`).join('')}</div>` : `<h2>${esc(step.views[0][1])}</h2>`;
+  $('#view').innerHTML = `<div class="viewhead">${nav}<span class="grow"></span>${out.right || ''}</div>${S.msg ? `<div class="msg">${esc(S.msg)}</div>` : ''}${out.body}`; syncForms();
+}
+async function viewOf(k, v) {
+  const i = S.info, run = S.run || { steps: {}, artifacts: [] }, st = run.steps || {}, art = run.artifacts || [], app = i.kind === 'application';
+  if (k === 'inputs' && v === 'documents') { useContext(); return { body: R.renderDocuments(S.docs, S.payload, id => `#/cases/${encodeURIComponent(S.id)}/doc/${encodeURIComponent(id)}`) }; }
+  if (k === 'inputs') {
+    const form = !app, mode = S.sub.payload || (form ? 'form' : 'all'), dec = !!st.hitl, decidedView = dec && S.sub.pv === 'decided';
+    if (decidedView && !S.eff) S.eff = await api('GET', `/api/runs/${S.id}/payload/effective`);
+    const shown = decidedView ? S.eff : S.payload; useContext({ payload: shown });
+    const cov = R.definitionCoverage(shown);
+    return { right: (dec ? seg('pv', [['received', 'As received'], ['decided', 'After the auditor’s decisions']], 'received') : '') + (form ? seg('payload', [['form', 'As a form'], ['all', 'All fields']], 'form') : ''),
+      body: (mode === 'form' && form ? R.renderPayload() : R.renderTree(shown)) + `<p class="muted" style="margin-top:14px;font-size:12.5px">Information popups: ${cov.defined} of ${cov.paths} kinds of value have a definition, ${cov.rules_only} more show only the rules that read them${cov.none.length ? ', and ' + cov.none.length + ' have neither (' + esc(cov.none.slice(0, 4).join(', ')) + (cov.none.length > 4 ? ', and others' : '') + ')' : ''}.</p>` };
   }
-  out.push(`<div class="stp${st.mdm ? ' done' : ''}"><span class="n">${app ? 2 : 4}</span><span class="t">Matching and party intelligence</span><span class="s">${st.mdm ? 'Run ' + at(st.mdm) + ', ' + st.mdm.flags + ' flag' + (st.mdm.flags === 1 ? '' : 's') : 'MDM request, response, patterns'}</span><div class="row"><button data-act="mdm" ${app || st.audit ? '' : 'disabled'}>${st.mdm ? 'Run again' : 'Run'}</button></div></div>`);
-  if (!isUpload(S.id)) out.push(`<div class="stp${r.revealed ? ' done' : ''}"><span class="n">&nbsp;</span><span class="t">Answer key</span><span class="s">${r.revealed ? 'Revealed. The engine never read it' : 'Hidden. The engine never reads it'}</span><div class="row"><button class="ghost" data-act="${r.revealed ? 'hide' : 'reveal'}" ${S.run ? '' : 'disabled'}>${r.revealed ? 'Hide' : 'Reveal'}</button></div></div>`);
-  out.push(`<div class="stp"><span class="n">&nbsp;</span><span class="t">Reset</span><span class="s">Deletes this run. The case stays</span><div class="row"><button class="ghost" data-act="reset" ${S.run ? '' : 'disabled'}>Reset this case</button></div></div>`);
-  return out.join('');
-};
-function tabs() {
-  const i = S.info, r = S.run || { steps: {}, artifacts: [] }, a = r.artifacts || [], t = [];
-  if (S.docs.length) t.push(['docs', 'Documents']);
-  t.push(['payload', i.kind === 'application' ? 'Application' : 'Input payload']);
-  if (i.kind === 'audit') t.push(['engine', 'Engine output']);
-  if (i.kind === 'audit' && S.review && S.review.items.length) t.push(['review', 'Review']);
-  if (a.includes('hitl_result')) t.push(['hitl', 'After decisions']);
-  if (i.kind === 'application' || a.includes('mdm_response') || (r.steps || {}).mdm) t.push(['matching', 'Matching']);
-  if (r.revealed) { t.push(['key', 'Answer key', 'key']); t.push(['compare', 'Compare', 'key']); }
-  return t;
+  if (k === 'audit') {
+    if (S.busy === 'audit') return { body: emptyBox('Running the audit engine', 'It reads the payload and the reference tables.') };
+    const r = await output('result');
+    if (!r) return { body: `<div class="empty">${emptyBox('The engine has not run on this payload', 'It reads the payload and the reference tables. It does not read the answer key.', runBtn('audit', 'Run the engine')).replace('<div class="empty">', '').replace(/<\/div>$/, '')}</div>` };
+    useContext({ result: r }); const p = resultParts(r);
+    return { right: p.opt + `<button class="btn" data-act="audit" ${S.busy ? 'disabled' : ''}>${ico('refresh')} Run again</button>`, body: alertBox('Produced by the audit engine from the payload and the reference tables. It read no answer key.') + p.body };
+  }
+  if (k === 'review' && v === 'items') {
+    if (!st.audit) return { body: emptyBox('Review items appear after the audit', 'Run the engine first.', `<a class="btn primary" href="${hrefCase(S.id, 'audit')}">Go to Audit</a>`) };
+    if (!S.review || !S.review.items.length) return { body: emptyBox('Nothing for a person to decide', 'The engine raised no review items for this case.') };
+    useContext(); const n = i.sheet_size || 0, more = S.review.items.some(x => x.sheet && !x.decision);
+    return { right: S.presenter && n ? `<button class="btn sm" data-act="hitl-next" ${more ? '' : 'disabled'}>Apply next from the answer sheet</button><button class="btn sm" data-act="hitl-all" ${more ? '' : 'disabled'}>Apply all</button>` : '', body: R.renderReview(S.review) };
+  }
+  if (k === 'review') {
+    if (!art.includes('hitl_result')) return { body: emptyBox('No decisions have been applied', 'Record a decision on a review item to see its effect on the result.', `<a class="btn" href="${hrefCase(S.id, 'review', 'items')}">Go to the review items</a>`) };
+    const r = await output('hitl_result'), n = (st.hitl || {}).applied; useContext({ result: r }); const p = resultParts(r);
+    return { right: p.opt, body: alertBox(`Produced after ${n} decision${n === 1 ? '' : 's'}.`) + p.body };
+  }
+  if (k === 'matching') return matchingView(v, app, st);
+  if (k === 'key' && v === 'key') {
+    if (!run.revealed) return { body: `<div class="empty">${ico('lock', 'lg')}${emptyBox('The answer key is hidden', 'It is computed from the case record. No step of the pipeline reads it. Reveal it when you are ready to compare.', runBtn('reveal', 'Reveal the answer key')).replace('<div class="empty">', '').replace(/<\/div>$/, '')}</div>` };
+    if (!S.key) await loadKey();
+    if (!S.key) return { body: emptyBox('The answer key is hidden', 'It could not be read.') };
+    const hide = '<button class="btn" data-act="hide">Hide the key</button>';
+    if (app) return { right: hide, body: alertBox('The answer key for this application: the expected matching and party intelligence files.', 'warning', 'alert') + jsonBlock(S.key) };
+    const hasAfter = !!S.key.after_hitl, mode = S.sub.key || 'before', r = mode === 'after' && hasAfter ? S.key.after_hitl : S.key.result; useContext({ result: r }); const p = resultParts(r);
+    return { right: (hasAfter ? seg('key', [['before', 'Before decisions'], ['after', 'After decisions']], 'before') : '') + p.opt + hide, body: alertBox('The answer key. It is computed from the case record, not from the payload, and no step of the pipeline reads it.', 'warning', 'alert') + p.body };
+  }
+  if (k === 'key') return compareView(run, app);
 }
-async function draw() {
-  if (!S.info) return;
-  const t = tabs(); if (!t.some(x => x[0] === S.tab)) S.tab = 'payload';
-  $('#main').innerHTML = `<div class="chead"><h2>${esc(S.info.label)} ${esc(S.info.insured)}${S.info.location ? ', ' + esc(S.info.location) : ''}</h2><p>${esc(S.info.tests || '')}</p></div>
-    <div class="ladder">${steps()}</div><div class="msg" id="msg">${esc(S.msg)}</div>
-    <div class="tabs" role="tablist">${t.map(([k, l, c]) => `<button class="tab ${c || ''}" role="tab" data-tab="${k}" aria-selected="${k === S.tab}">${esc(l)}</button>`).join('')}</div><div id="view"></div>`;
-  await drawTab();
-}
-const subTabs = (name, options, dflt) => { const cur = S.sub[name] || dflt; return `<div class="sub-tabs">${options.map(([k, l]) => `<button data-sub="${name}:${k}" aria-pressed="${k === cur}">${esc(l)}</button>`).join('')}</div>`; };
-const banner = (text, cls) => `<div class="banner ${cls || ''}">${text}</div>`;
-async function drawTab() {
-  const v = $('#view'); if (!v) return; const tab = S.tab; let h = '';
-  try {
-    if (tab === 'docs') { useContext(); h = R.renderDocuments(S.docs, S.payload, id => `/viewer.html?case=${S.id}&doc=${id}`); }
-    else if (tab === 'payload') {
-      const form = S.info.kind === 'audit'; const mode = S.sub.payload || (form ? 'form' : 'all');
-      const decidedView = ((S.run || {}).steps || {}).hitl && S.sub.pv === 'decided';
-      if (decidedView && !S.eff) S.eff = await api('GET', `/api/runs/${S.id}/payload/effective`);
-      const shown = decidedView ? S.eff : S.payload;
-      useContext({ payload: shown });
-      h = (((S.run || {}).steps || {}).hitl ? subTabs('pv', [['received', 'As received'], ['decided', 'After the auditor\'s decisions']], 'received') : '') + (form ? subTabs('payload', [['form', 'As a form'], ['all', 'All fields']], 'form') : '') + (mode === 'form' && form ? R.renderPayload() : R.renderTree(shown));
-      const cov = R.definitionCoverage(shown); h += `<p class="muted" style="margin-top:14px;font-size:12.5px">Information popups: ${cov.defined} of ${cov.paths} kinds of value have a definition, ${cov.rules_only} more show only the rules that read them${cov.none.length ? ', and ' + cov.none.length + ' have neither (' + esc(cov.none.slice(0, 4).join(', ')) + (cov.none.length > 4 ? ', and others' : '') + ')' : ''}.</p>`;
-    }
-    else if (tab === 'engine' || tab === 'hitl') {
-      const r = await output(tab === 'engine' ? 'result' : 'hitl_result');
-      if (!r) h = `<div class="empty">The engine has not run on this payload.<br><br><button class="act" data-act="audit">Run the engine</button></div>`;
-      else { useContext({ result: r }); h = banner(tab === 'engine' ? 'Produced by the audit engine from the payload and the reference tables. It read no answer key.' : `Produced after ${((S.run.steps.hitl || {}).applied)} decision${((S.run.steps.hitl || {}).applied) === 1 ? '' : 's'} from the answer sheet, which plays the auditor.`) + resultView(r); }
-    }
-    else if (tab === 'review') { useContext(); h = R.renderReview(S.review); }
-    else if (tab === 'matching') h = await matchingHtml();
-    else if (tab === 'key') {
-      if (!S.key) await loadKey();
-      if (!S.key) h = `<div class="empty">The answer key is hidden.</div>`;
-      else if (S.info.kind === 'application') h = banner('The answer key for this application: the expected matching and party intelligence files.', 'key') + jsonBlock(S.key);
-      else { const hasAfter = !!S.key.after_hitl; const mode = S.sub.key || 'before'; useContext({ result: mode === 'after' && hasAfter ? S.key.after_hitl : S.key.result });
-        h = banner('The answer key. It is computed from the case record, not from the payload, and no step of the pipeline reads it.', 'key') + (hasAfter ? subTabs('key', [['before', 'Before decisions'], ['after', 'After decisions']], 'before') : '') + resultView(mode === 'after' && hasAfter ? S.key.after_hitl : S.key.result); }
-    }
-    else if (tab === 'compare') h = await compareHtml();
-  } catch (e) { h = `<div class="empty">This view could not be drawn.<br><span class="muted">${esc(e.message)}</span></div>`; }
-  v.innerHTML = h; syncForms();
-}
-function syncForms() { document.querySelectorAll('.rv-form').forEach(f => { const d = (f.querySelector('input[type=radio][name$="-d"]:checked') || {}).value; f.querySelectorAll('.rv-extra').forEach(x => { x.hidden = x.dataset.for !== d; }); }); }
-// a result as a form, or with every field in a tree. The context is already set to the result.
-const HOWLINK = '<p class="howlink"><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>';
-function resultView(r) { const mode = S.sub.rv || 'form'; return subTabs('rv', [['form', 'As a form'], ['all', 'All fields']], 'form') + (mode === 'all' ? R.renderTree(r) + HOWLINK : R.renderResult()); }
-const jsonBlock = j => `<pre style="background:var(--sheet);border:1px solid var(--rule);padding:12px;overflow:auto;max-height:70vh;font-size:12px">${esc(JSON.stringify(j, null, 1))}</pre>`;
-async function matchingHtml() {
-  const [q, p, i] = await Promise.all(['mdm_request', 'mdm_response', 'party_intelligence'].map(output));
-  if (!p) return `<div class="empty">The matching steps have not run.<br><br><button class="act" data-act="mdm">Run matching and party intelligence</button></div>`;
+async function matchingView(v, app, st) {
+  if (!app && !st.audit) return { body: emptyBox('Matching needs the audit', 'Run the engine first.', `<a class="btn primary" href="${hrefCase(S.id, 'audit')}">Go to Audit</a>`) };
+  if (S.busy === 'mdm') return { body: emptyBox('Running matching and party intelligence', 'Asking the matching service who is who.') };
+  const [q, p, pi] = await Promise.all(['mdm_request', 'mdm_response', 'party_intelligence'].map(output));
+  if (!p) return { body: `<div class="empty">${emptyBox('The matching steps have not run', 'The request holds identity only. Neither matching nor party intelligence changes the premium.', runBtn('mdm', 'Run matching and party intelligence')).replace('<div class="empty">', '').replace(/<\/div>$/, '')}</div>` };
   if (S.run && S.run.revealed && !S.key) await loadKey();
-  const key = S.run && S.run.revealed ? S.key : null, mode = S.sub.mt || 'who';
-  const views = { who: () => R.renderWho(q, p, key), relations: () => R.renderRelations(q, p, key), patterns: () => R.renderPatterns(q, p, i, key),
-    files: () => `<p class="muted" style="font-size:13px">The three files as the steps wrote them.</p><h3>Request</h3>${jsonBlock(q)}<h3>Response</h3>${jsonBlock(p)}<h3>Party intelligence result</h3>${jsonBlock(i)}` };
-  return banner('Step 4 reads the payload, asks the matching service who is who, and then party intelligence decides what the relationships mean. Neither changes the premium.' + (key ? ' The answer key is shown beside the result.' : '')) + R.matchingSummary(q, p, i)
-    + subTabs('mt', [['who', 'Who is who'], ['relations', 'Relationships'], ['patterns', `Patterns (${i.flags.length})`], ['files', 'Files']], 'who') + views[mode]();
+  const key = S.run && S.run.revealed ? S.key : null;
+  const views = { who: () => R.renderWho(q, p, key), relations: () => R.renderRelations(q, p, key), patterns: () => R.renderPatterns(q, p, pi, key),
+    files: () => `<p class="muted" style="font-size:13px">The three files as the steps wrote them.</p><h3>Request</h3>${jsonBlock(q)}<h3>Response</h3>${jsonBlock(p)}<h3>Party intelligence result</h3>${jsonBlock(pi)}` };
+  useContext();
+  return { right: `<button class="btn" data-act="mdm" ${S.busy ? 'disabled' : ''}>${ico('refresh')} Run again</button>`, body: alertBox('Matching asks who is who. Party intelligence then decides what the relationships mean. Neither changes the premium.' + (key ? ' The answer key is shown beside the result.' : '')) + R.matchingSummary(q, p, pi) + (views[v] || views.who)() };
 }
-async function compareHtml() {
-  const stages = S.info.kind === 'application' ? ['mdm'] : ['audit', ...((S.run.artifacts || []).includes('hitl_result') ? ['hitl'] : []), ...((S.run.steps || {}).mdm ? ['mdm'] : [])];
+async function compareView(run, app) {
+  if (!run.revealed) return { body: emptyBox('The comparison is available after the reveal', 'Reveal the answer key to compare it with the engine output.', `<a class="btn" href="${hrefCase(S.id, 'key', 'key')}">Go to the answer key</a>`) };
+  const stages = app ? ['mdm'] : ['audit', ...((run.artifacts || []).includes('hitl_result') ? ['hitl'] : []), ...((run.steps || {}).mdm ? ['mdm'] : [])];
   const cur = S.sub.compare && stages.includes(S.sub.compare) ? S.sub.compare : stages[0]; let body = '';
   try {
     const c = await api('GET', `/api/runs/${S.id}/compare/${cur}`);
     const rows = c.rows || [...c.open_differences.map(t => ({ path: t, accepted: null })), ...c.accepted_differences.map(t => ({ path: t, accepted: 'accepted', kind: null }))];
-    const off = c.follows_sheet === false ? '<div class="banner">The decisions in this run are not the ones on the answer sheet. The key after the decisions assumes the sheet, so differences here are expected.</div>' : '';
+    const off = c.follows_sheet === false ? alertBox('The decisions in this run are not the ones on the answer sheet. The key after the decisions assumes the sheet, so differences here are expected.', 'warning', 'alert') : '';
     body = off + `<div class="summary"><div><b>${c.open}</b>open differences</div><div><b>${c.accepted}</b>accepted differences</div>${c.rules_ran ? `<div><b>${c.rules_ran.key} and ${c.rules_ran.engine}</b>rules ran, in the key and in the engine</div>` : ''}</div>` + (rows.length ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Where</th><th>Answer key</th><th>Engine</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td class="mono">${esc(r.path)}</td><td class="mono">${esc(JSON.stringify(r.key ?? ''))}</td><td class="mono">${esc(JSON.stringify(r.engine ?? ''))}</td><td><span class="chip ${r.accepted ? 'acc' : 'open'}">${r.accepted ? 'Accepted' + (r.kind ? ': ' + esc(r.kind.replace('_', ' ')) : '') : 'Open'}</span>${r.accepted && r.accepted !== 'accepted' ? `<div style="margin-top:4px;font-size:12.5px">${esc(r.accepted)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No differences. The engine's output equals the answer key's.</div>`);
   } catch (e) { body = `<div class="empty">${esc(e.message)}</div>`; }
-  return banner('The engine output compared with the answer key. A difference with a written note is accepted. Anything else is open.', 'key') + subTabs('compare', stages.map(s => [s, { audit: 'Audit', hitl: 'After decisions', mdm: 'Matching' }[s]]), stages[0]) + body;
+  return { right: stages.length > 1 ? seg('compare', stages.map(s => [s, { audit: 'Audit', hitl: 'After decisions', mdm: 'Matching' }[s]]), stages[0]) : '', body: alertBox('The engine output compared with the answer key. A difference with a written note is accepted. Anything else is open.', 'warning', 'alert') + body };
+}
+function syncForms() { document.querySelectorAll('.rv-form').forEach(f => { const d = (f.querySelector('input[type=radio][name$="-d"]:checked') || {}).value; f.querySelectorAll('.rv-extra').forEach(x => { x.hidden = x.dataset.for !== d; }); }); }
+
+// ---------------------------------------------------------------- the document viewer, documentation and method inside the shell
+async function showViewer(r, tok) {
+  const q = new URLSearchParams(r.q); q.set('case', r.id); q.set('doc', r.doc);
+  $('#main').innerHTML = `<div class="page"><div class="viewhead"><h2 id="vtitle">${esc(r.doc)}</h2><span class="grow"></span><a class="btn" href="${hrefCase(r.id, 'inputs', 'payload')}">${ico('left')} Back to the payload</a></div><div class="vwrap"><div class="vmain" id="doc"><p class="lp__note">Loading.</p></div><aside class="vside" id="side"></aside></div></div>`;
+  await mountViewer($('#doc'), $('#side'), q.toString(), info => { if (tok === S.tok && $('#vtitle')) $('#vtitle').textContent = `${info.document_id} ${info.file}`; });
+}
+const tocOf = html => [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(m => ({ n: 2, id: m[1], text: m[2].replace(/<[^>]+>/g, '') }));
+const reading = (title, html, toc, cls) => `<div class="reading"><article class="${cls}"><h1>${esc(title)}</h1>${html}</article>${toc.length ? `<nav class="toc" aria-label="On this page"><h5>On this page</h5>${toc.map(t => `<a class="h${t.n}" data-scroll="${esc(t.id)}">${esc(t.text)}</a>`).join('')}</nav>` : ''}</div>`;
+async function showDocs(r, tok) {
+  $('#main').innerHTML = '<p class="lp__note">Loading.</p>';
+  try { await D.load(); if (tok !== S.tok) return; drawPlist(); const p = await D.page(r.slug, S.defs); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, p.toc, 'mdbody md'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; drawChrome(); }
+  catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">The documentation could not be loaded: ${esc(e.message)}.</div></div>`; }
+}
+async function showMethod(r, tok) {
+  if (r.sec === 'networks' && !S.presenter) return go('#/method/overview');
+  $('#main').innerHTML = '<p class="lp__note">Loading.</p>';
+  try { await loadMethod(); if (tok !== S.tok) return; const m = renderMethodSection(r.sec); $('#main').innerHTML = reading(m.title, m.html, tocOf(m.html), 'mpage'); $('#main').scrollTop = 0; document.title = m.title + ' | Premium audit demonstration'; }
+  catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">The method page could not be loaded: ${esc(e.message)}.</div></div>`; }
 }
 
-// ---------------------------------------------------------------- events
+// ---------------------------------------------------------------- actions
 function formDecision(formId) {
   const f = document.getElementById(formId), v = n => (f.elements[formId + '-' + n] || {}).value, d = f.querySelector('input[name="' + formId + '-d"]:checked').value;
   const out = { item_id: f.dataset.item, decision: d, decided_by: (v('by') || '').trim(), decided_on: v('on'), reason: (v('reason') || '').trim() };
@@ -143,53 +332,126 @@ function formDecision(formId) {
   if (d === 'resolve_conflict') out.use = (f.querySelector('input[name="' + formId + '-use"]:checked') || {}).value;
   return out;
 }
+async function afterChange(target) { await refreshRun(); await loadList(); if (target) { S.keepScroll = null; return go(target); } return showCase(++S.tok), drawChrome(), drawPlist(); }
 async function reviewAct(name, el) {
   S.msg = '';
   try {
-    const id = S.id;
-    if (name === 'rv-apply') { const d = formDecision(el.dataset.form); if (!d.reason) throw new Error('Give a reason. The result records it with the decision.'); if (!d.decided_by) throw new Error('Say who decided.'); await api('POST', `/api/runs/${id}/hitl/decide`, d); }
-    else if (name === 'rv-sheet-item') { const it = S.review.items.find(i => i.item_id === el.dataset.item); await api('POST', `/api/runs/${id}/hitl/decide`, it.sheet); }
-    else if (name === 'rv-undo') await api('POST', `/api/runs/${id}/hitl/undo`, { item_id: el.dataset.item });
-    await refreshRun(); await loadList();
-  } catch (e) { S.msg = e.message; }
-  await draw();
+    const id = S.id, y = $('#main').scrollTop;
+    if (name === 'rv-apply') { const d = formDecision(el.dataset.form); if (!d.reason) throw new Error('Give a reason. The result records it with the decision.'); if (!d.decided_by) throw new Error('Say who decided.'); await api('POST', `/api/runs/${id}/hitl/decide`, d); toast('Decision recorded.', 'success'); }
+    else if (name === 'rv-sheet-item') { const it = S.review.items.find(i => i.item_id === el.dataset.item); await api('POST', `/api/runs/${id}/hitl/decide`, it.sheet); toast('Decision recorded from the answer sheet.', 'success'); }
+    else if (name === 'rv-undo') { await api('POST', `/api/runs/${id}/hitl/undo`, { item_id: el.dataset.item }); toast('Decision removed.'); }
+    S.keepScroll = y; await afterChange();
+  } catch (e) { S.msg = e.message; toast(e.message, 'danger'); await showCase(++S.tok); }
 }
 async function act(name) {
   S.msg = '';
   try {
-    const id = S.id;
-    if (name === 'audit') await api('POST', `/api/runs/${id}/audit`);
-    else if (name === 'hitl-next') await api('POST', `/api/runs/${id}/hitl/sheet`, {});
-    else if (name === 'hitl-all') await api('POST', `/api/runs/${id}/hitl/sheet`, { all: true });
-    else if (name === 'open-review') S.tab = 'review';
-    else if (name === 'mdm') { if (!S.run) await api('POST', `/api/runs/${id}/start`); await api('POST', `/api/runs/${id}/mdm`); }
-    else if (name === 'reveal' || name === 'hide') await api('POST', `/api/runs/${id}/${name}`);
-    else if (name === 'reset') { await api('DELETE', `/api/runs/${id}`); if (isUpload(id)) { S.id = null; S.info = null; $('#main').innerHTML = '<p class="muted">The uploaded payload is removed.</p>'; await loadList(); return; } }
-    if (name === 'audit') S.tab = 'engine'; else if (name.startsWith('hitl')) S.tab = 'review';
-    if (name === 'mdm') S.tab = 'matching'; if (name === 'reveal') S.tab = 'key';
-    await refreshRun(); await loadList();
-  } catch (e) { S.msg = e.message; }
-  await draw();
+    const id = S.id; let target = '';
+    if (name === 'audit') { S.busy = 'audit'; go(hrefCase(id, 'audit')); await showCase(++S.tok); await api('POST', `/api/runs/${id}/audit`); toast('The audit engine finished.', 'success'); target = hrefCase(id, 'audit'); }
+    else if (name === 'hitl-next' || name === 'hitl-all') { await api('POST', `/api/runs/${id}/hitl/sheet`, name === 'hitl-all' ? { all: true } : {}); toast('Decisions from the answer sheet applied.', 'success'); target = hrefCase(id, 'review', 'items'); }
+    else if (name === 'mdm') { S.busy = 'mdm'; go(hrefCase(id, 'matching')); await showCase(++S.tok); if (!S.run) await api('POST', `/api/runs/${id}/start`); await api('POST', `/api/runs/${id}/mdm`); toast('Matching and party intelligence finished.', 'success'); target = hrefCase(id, 'matching'); }
+    else if (name === 'reveal') { await api('POST', `/api/runs/${id}/reveal`); toast('Answer key revealed for ' + S.info.label + '.', 'warning'); target = hrefCase(id, 'key', 'key'); }
+    else if (name === 'hide') { await api('POST', `/api/runs/${id}/hide`); toast('Answer key hidden again.'); target = hrefCase(id, 'key', 'key'); }
+    S.busy = null; await afterChange(target);
+  } catch (e) { S.busy = null; S.msg = e.message; toast(e.message, 'danger'); await refreshRun().catch(() => 0); await showCase(++S.tok); drawChrome(); }
 }
-$('#cases').addEventListener('click', async e => { const b = e.target.closest('.case-btn'); if (!b) return; S.tab = 'payload'; S.sub = {}; await loadCase(b.dataset.id); history.replaceState(null, '', '#' + b.dataset.id); await loadList(); await draw(); });
-$('#main').addEventListener('click', async e => {
-  const a = e.target.closest('[data-act]'); if (a) { a.disabled = true; return a.dataset.act.startsWith('rv-') ? reviewAct(a.dataset.act, a) : act(a.dataset.act); }
-  const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; return draw(); }
-  const sb = e.target.closest('[data-sub]'); if (sb) { const [k, v] = sb.dataset.sub.split(':'); S.sub[k] = v; return drawTab(); }
-  const rb2 = e.target.closest('[data-rule]'); if (rb2) { e.preventDefault(); return openRule(rb2); }
-  const inf = e.target.closest('.info'); if (inf) { e.preventDefault(); return showPop(inf); }
-  const bx = e.target.closest('[data-r]'); if (bx) return openDrawer(R.getRegistry()[+bx.dataset.r], bx);
-  const rb = e.target.closest('.row-btn'); if (rb) { const x = document.getElementById(rb.dataset.row); const open = x.hidden; x.hidden = !open; rb.setAttribute('aria-expanded', String(open)); return; }
-  const fh = e.target.closest('.fh'); if (fh) { const f = document.getElementById(fh.dataset.f); f.classList.toggle('open'); fh.setAttribute('aria-expanded', String(f.classList.contains('open'))); }
+async function resetRun() {
+  const id = S.id; await api('DELETE', `/api/runs/${id}`); toast('Run reset.');
+  if (isUpload(id)) { S.id = null; S.info = null; await loadList(); return go('#/cases'); }
+  await afterChange(hrefCase(id));
+}
+function nextAct() { const n = nextStep(); if (!n) return; if (n.go) return go(hrefCase(S.id, n.go)); return n.act === 'reveal' ? askReveal() : act(n.act); }
+const askReveal = () => modal({ title: 'Reveal the answer key', text: 'The key shows the expected result for ' + S.info.label + '. The engine and the matching steps never read it. Reveal it when you are ready to compare.', label: 'Reveal' }, () => act('reveal'));
+
+function paletteItems() {
+  const items = [], r = S.r;
+  if (r.area === 'cases' && r.id && S.info) stepsFor().forEach(s => s.views.forEach(v => items.push([`Steps in ${S.info.label}`, `${s.t}: ${v[1]}`, hrefCase(S.id, s.k, v[0]), s.st === 'locked' && s.k !== 'key' ? 'locked' : '', s.st === 'locked' && s.k !== 'key'])));
+  all().forEach(c => items.push(['Cases', `${c.label}  ${c.insured}`, hrefCase(c.id), c.state]));
+  METHOD_NAV.filter(m => m[0] !== 'networks' || S.presenter).forEach(([k, t]) => items.push(['Method', t, '#/method/' + k, '']));
+  D.D.pages.forEach(p => items.push(['Documentation', p.title, '#/docs/' + p.slug, '']));
+  D.D.rules.forEach(x => items.push(['Rules', x.id, '#/docs/rule-' + encodeURIComponent(x.id), R.human(x.kind)]));
+  return items;
+}
+function onAct(el, e) {
+  const a = el.dataset.act, v = el.dataset.v;
+  if (a === 'scrim') { if (e.target === el) closeOverlay(); return; }
+  if (a === 'cancel') return closeOverlay();
+  if (a === 'confirm') { closeOverlay(); const f = takeConfirm(); return f && f(); }
+  if (a === 'theme') { S.mode = S.mode === 'dark' ? 'light' : 'dark'; applyMode(S.mode); return drawChrome(); }
+  if (a === 'presenter') {
+    S.presenter = !S.presenter; setPref('presenter', S.presenter ? '1' : '0');
+    toast(S.presenter ? 'Presenter tools on.' : 'Presenter tools off. The answer key, the comparison and Reset all runs are hidden.');
+    if (!S.presenter && S.r.step === 'key') return go(hrefCase(S.id)); if (!S.presenter && S.r.area === 'method' && S.r.sec === 'networks') return go('#/method/overview'); return route();
+  }
+  if (a === 'palette') { D.load().catch(() => 0); return openPalette(paletteItems(), go); }
+  if (a === 'shortcuts') return modal({ title: 'Keyboard shortcuts', html: '<dl><dt><kbd>Ctrl K</kbd></dt><dd>Jump to a case, step or page</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd><dt><kbd>Esc</kbd></dt><dd>Close a panel, menu or window</dd></dl>', cancel: false });
+  if (a === 'menu') return openMenu(el, [{ act: 'large', icon: 'check', label: S.large ? 'Normal text size' : 'Large text for projectors' }, { act: 'upload', icon: 'upload', label: 'Load a payload file' }, { hr: true },
+    ...(S.r.id && S.run ? [{ act: 'reset', icon: 'trash', label: 'Reset this run', danger: true }] : []), ...(S.presenter ? [{ act: 'resetall', icon: 'trash', label: 'Reset all runs', danger: true }] : [])]);
+  if (a === 'large') { S.large = !S.large; setPref('large', S.large ? '1' : '0'); document.body.classList.toggle('large', S.large); return closeOverlay(); }
+  if (a === 'upload') { closeOverlay(); return $('#up').click(); }
+  if (a === 'reset') { closeOverlay(); return modal({ title: 'Reset this run', text: `This deletes the run for ${S.info.label} and everything it produced. The case stays.`, label: 'Reset this run', danger: true }, resetRun); }
+  if (a === 'resetall') {
+    closeOverlay(); const n = Object.keys(S.runs).length;
+    return modal({ title: 'Reset all runs', text: n ? `This deletes ${n} run${n === 1 ? '' : 's'} and everything they produced. The cases stay.` : 'There are no runs to delete.', label: 'Reset all runs', danger: true }, async () => { await api('DELETE', '/api/runs'); S.id = null; S.info = null; S.outcomes = {}; await loadList(); toast('All runs reset.'); go('#/cases'); });
+  }
+  if (a === 'collapse') { S.panel.collapsed = !S.panel.collapsed; setPref('panel', S.panel.collapsed ? '1' : '0'); return drawPanel(); }
+  if (a === 'pline') { S.panel.line = v; return drawPanel(); }
+  if (a === 'gtab') { S.grid.tab = v; drawGridControls(); return drawGridTable(); }
+  if (a === 'gclear') { S.grid = { ...S.grid, tab: 'all', q: '', state: '', progress: '' }; drawGridControls(); return drawGridTable(); }
+  if (a === 'sort') { S.grid.sort = S.grid.sort[0] === v ? [v, -S.grid.sort[1]] : [v, 1]; return drawGridTable(); }
+  if (a === 'open') return go(hrefCase(v));
+  if (a === 'about') { S.about = !S.about; return showCase(++S.tok); }
+  if (a === 'next') return nextAct();
+  if (a === 'reveal') return askReveal();
+  if (a.startsWith('rv-')) { el.disabled = true; return reviewAct(a, el); }
+  if (['audit', 'mdm', 'hide', 'hitl-next', 'hitl-all'].includes(a)) { el.disabled = true; return act(a); }
+}
+document.addEventListener('click', e => {
+  const t = e.target, c = s => t && t.closest && t.closest(s); let x;
+  if ((x = c('[data-act]'))) return onAct(x, e);
+  if ((x = c('[data-sub]'))) { const [k, v] = x.dataset.sub.split(':'); S.sub[k] = v; if (k === 'pv') S.eff = null; return drawView(++S.tok); }
+  if ((x = c('[data-rule]'))) { e.preventDefault(); return openRule(x); }
+  if ((x = c('.info'))) { e.preventDefault(); return showPop(x); }
+  if ((x = c('[data-r]'))) return openDrawer(R.getRegistry()[+x.dataset.r], x);
+  if ((x = c('.row-btn'))) { const y = document.getElementById(x.dataset.row), open = y.hidden; y.hidden = !open; x.setAttribute('aria-expanded', String(open)); return; }
+  if ((x = c('.fh'))) { const f = document.getElementById(x.dataset.f); f.classList.toggle('open'); x.setAttribute('aria-expanded', String(f.classList.contains('open'))); return; }
+  if ((x = c('[data-scroll]'))) { const el = document.getElementById(x.dataset.scroll); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); return; }
+  if (!c('.info') && !c('#pop')) $('#pop').hidden = true;
 });
-$('#main').addEventListener('change', e => { if (e.target.closest && e.target.closest('.rv-form')) syncForms(); });
-$('#main').addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.tnode') && d.open && !d.dataset.done) { d.dataset.done = '1'; d.querySelector('.tkids').innerHTML = R.treeChildren(+d.dataset.node); } }, true);
+document.addEventListener('change', e => {
+  const t = e.target; if (t.closest && t.closest('.rv-form')) syncForms();
+  if (t.dataset && t.dataset.sel) { S.grid[t.dataset.sel] = t.value; drawGridControls(); drawGridTable(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'pq') { S.panel.q = t.value; drawPlist(); }
+  else if (t.id === 'dq') { S.docsQ = t.value; drawPlist(); }
+  else if (t.id === 'gq') { S.grid.q = t.value; drawGridTable(); }
+});
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.tnode') && d.open && !d.dataset.done) { d.dataset.done = '1'; d.querySelector('.tkids').innerHTML = R.treeChildren(+d.dataset.node); } }, true);
+document.addEventListener('keydown', e => {
+  const typing = e.target && e.target.matches && e.target.matches('input,textarea,select');
+  if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'k') { e.preventDefault(); onAct({ dataset: { act: 'palette' } }, e); }
+  else if (e.key === 'Escape') { closeOverlay(); closeDrawer(); $('#pop').hidden = true; }
+  else if (e.key === '?' && !typing) onAct({ dataset: { act: 'shortcuts' } }, e);
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-act],.switch')) { e.preventDefault(); e.target.click(); }
+});
+$('#up').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const r = await api('POST', '/api/runs/upload', JSON.parse(await f.text())); await loadList(); toast('Payload loaded.', 'success'); go(hrefCase(r.id)); } catch (x) { toast(x.message, 'danger'); }
+  e.target.value = '';
+});
+window.addEventListener('hashchange', route);
+
+// ---------------------------------------------------------------- popups and the side drawer
 function showPop(btn) {
-  const pop = $('#pop'); const path = btn.dataset.info; pop.innerHTML = R.infoHtml(path, ''); pop.hidden = false;
-  const r = btn.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + window.innerWidth - 350)) + 'px'; pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  const pop = $('#pop'); pop.innerHTML = R.infoHtml(btn.dataset.info, ''); pop.hidden = false;
+  const r = btn.getBoundingClientRect(), w = typeof innerWidth === 'number' ? innerWidth : 1200;
+  pop.style.left = Math.max(8, Math.min(r.left, w - 350)) + 'px'; pop.style.top = (r.bottom + 6) + 'px';
 }
-document.addEventListener('click', e => { if (!e.target.closest('.info') && !e.target.closest('#pop')) $('#pop').hidden = true; });
 const ruleCache = {};
+let sel = null;
+const openDr = () => { $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); };
 async function openRule(btn) {
   const id = btn.dataset.rule, res = R.currentResult();
   try {
@@ -198,24 +460,20 @@ async function openRule(btn) {
     if (btn.dataset.check && res) focus.check = res.checks.find(c => c.check_id === btn.dataset.check);
     if (btn.dataset.outcome) focus.outcome = true;
     const c = R.ruleDrawerContent(rule, res, focus); $('#dr-title').textContent = c.title; $('#dr-body').innerHTML = c.body;
-    if (sel) sel.classList.remove('sel'); sel = null; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); $('#dr-close').focus();
-  } catch (e) {
-    $('#dr-title').textContent = 'The rule could not be shown'; $('#dr-body').innerHTML = `<div class="msg">${esc(e.message)}. If the server was started before the latest update, stop it and start it again with python tools/demo/serve.py.</div>`;
-    $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open');
-  }
+    if (sel) sel.classList.remove('sel'); sel = null; openDr(); $('#dr-close').focus();
+  } catch (e) { $('#dr-title').textContent = 'The rule could not be shown'; $('#dr-body').innerHTML = `<div class="msg">${esc(e.message)}. If the server was started before the latest update, stop it and start it again with python tools/demo/serve.py.</div>`; openDr(); }
 }
-let sel = null;
 function openDrawer(item, el) {
   const c = R.drawerContent(item); $('#dr-title').textContent = c.title; $('#dr-body').innerHTML = c.body;
-  if (sel) sel.classList.remove('sel'); sel = el; if (el) el.classList.add('sel');
-  $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); $('#dr-close').focus();
+  if (sel) sel.classList.remove('sel'); sel = el; if (el) el.classList.add('sel'); openDr(); $('#dr-close').focus();
 }
-function closeDrawer() { $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('open'); if (sel) { sel.classList.remove('sel'); sel.focus(); sel = null; } }
-$('#dr-close').onclick = closeDrawer; $('#scrim').onclick = closeDrawer; document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('#pop').hidden = true; } });
-$('#resetall').onclick = async () => { await api('DELETE', '/api/runs'); S.id = null; S.info = null; $('#main').innerHTML = '<p class="muted">All runs are reset. Choose a case.</p>'; await loadList(); };
-$('#up').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const r = await api('POST', '/api/runs/upload', JSON.parse(await f.text())); await loadCase(r.id); await loadList(); await draw(); } catch (x) { $('#main').innerHTML = `<div class="msg">${esc(x.message)}</div>`; } e.target.value = ''; };
+function closeDrawer() { $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('open'); if (sel) { sel.classList.remove('sel'); if (sel.focus) sel.focus(); sel = null; } }
+$('#dr-close').onclick = closeDrawer; $('#scrim').onclick = closeDrawer;
 
+// ---------------------------------------------------------------- start
 (async () => {
-  S.defs = await api('GET', '/api/definitions'); await loadList();
-  const h = (location.hash || '').slice(1) || 'w1'; if (S.cases.some(c => c.id === h)) { await loadCase(h); await loadList(); await draw(); } else $('#main').innerHTML = '<p class="muted">Choose a case.</p>';
+  S.mode = initialMode(); applyMode(S.mode); document.body.classList.toggle('large', S.large);
+  try { S.defs = await api('GET', '/api/definitions'); } catch (e) { S.defs = null; }
+  D.load().then(() => { if (S.r.area === 'docs') drawPlist(); }).catch(() => 0);
+  await route();
 })();

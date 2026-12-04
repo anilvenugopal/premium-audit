@@ -1,5 +1,5 @@
-// The case explorer's renderers. Each one turns JSON into an HTML string and touches no page. The payload form and the result view are those of the examples viewer, which read the
-// same payload and result shapes. The tree shows every value of a payload. The functions here are tested in node against all 24 inputs.
+// The case explorer's renderers. Each one turns JSON into an HTML string and touches no page. The tree shows every value of a payload.
+// The functions here are tested in node against every payload and result of the library.
 const SPARK = '<svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="currentColor" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SPARK_HOLLOW = '<svg class="spark hollow" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SYS = '<svg class="sysi" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.2" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 3.2v7.6c0 1.1 2.2 2 5 2s5-.9 5-2V3.2M2 7c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
@@ -140,9 +140,9 @@ export function renderResult(){
     <div><div class="adj-l">${adjLabel}</div><div class="adj ${dir}">${fmtMoney(Math.abs(adj))}</div>
     <div class="money"><div><b>${fmtMoney(pr.final_premium)}</b><span>Final premium</span></div><div><b>${fmtMoney(pr.standard_premium)}</b><span>Standard premium</span></div><div><b>${fmtMoney(pr.deposit)}</b><span>Deposit</span></div><div><b>${fmtMoney(pr.interim_billed)}</b><span>Interim billing</span></div></div></div></section>`;
   if (r.lifecycle && r.lifecycle.revised_from_run_id){
-    html += `<div class="life"><span>This revision replaces run <b style="font-family:var(--mono)">${esc(r.lifecycle.revised_from_run_id)}</b>. Dispute ${esc(r.lifecycle.dispute_status)}. ${esc(r.lifecycle.close_reason||'')}</span><button class="link-btn" data-goto="w19-first">Open the first audit</button></div>`;
+    html += `<div class="life"><span>This revision replaces run <b style="font-family:var(--mono)">${esc(r.lifecycle.revised_from_run_id)}</b>. Dispute ${esc(r.lifecycle.dispute_status)}. ${esc(r.lifecycle.close_reason||'')}</span></div>`;
   } else if (c.key === 'w19-first'){
-    html += `<div class="life"><span>The insured disputed this audit. The revision replaces it.</span><button class="link-btn" data-goto="w19-revised">Open the revision</button></div>`;
+    html += `<div class="life"><span>The insured disputed this audit. The revision replaces it.</span></div>`;
   }
   if (r.outcome.review_items.length){
     html += `<div class="panel" style="margin-top:18px"><h3>For review</h3>${r.outcome.review_items.map(i=>`<p style="margin:6px 0">${esc(i.text)} <span class="tag">${esc(human(i.who_confirms))}</span>${ruleBtn(ruleOfItem(i.item_id))}</p>`).join('')}</div>`;
@@ -172,7 +172,7 @@ export function renderResult(){
     <div class="panel"><h3>Checks in order</h3><div class="checks">${checks}</div></div>
     ${reqs?`<div class="panel"><h3>Records requested</h3>${reqs}</div>`:''}</div></div>`;
   html += renderRun(r);
-  html += `<p class="howlink"><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
+  html += `<p class="howlink"><a class="link-btn" href="#/docs/engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
   return html;
 }
 
@@ -222,7 +222,7 @@ function partRows(s){
   if (!s.parts || !s.parts.length) return '';
   const rows = s.parts.slice(0, 40).map(x => { const where = [x.sheet && 'sheet ' + x.sheet, x.cell && 'cell ' + x.cell, x.page && 'page ' + x.page, x.field && x.field, x.record_id && x.record_id].filter(Boolean).join(', ');
     const u = x.document_id && docUrl(x.document_id) ? docUrl(x.document_id, locFor({ document_id: x.document_id, ...x }, x.document_id, 'Part')) : null;
-    return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.document_id)}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
+    return `<tr><td>${u ? `<a href="${esc(u)}">${esc(x.document_id)}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
   return `<div class="dr-row"><span class="lbl">Parts (${s.parts.length})</span><div class="tbl-wrap"><table class="parts"><thead><tr><th>Source</th><th>Where</th><th>As printed</th></tr></thead><tbody>${rows}</tbody></table></div>${s.parts.length > 40 ? `<p class="muted">First 40 of ${s.parts.length}.</p>` : ''}</div>`;
 }
 export function drawerContent(item){
@@ -254,7 +254,7 @@ export function drawerContent(item){
       if (s.box) b += `<p class="muted" style="font-size:12.5px;margin:-4px 0 14px">Box gives left, top, right and bottom in points from the top left of the page.</p>`;
       b += partRows(s);
       const ids = [...new Set([s.document_id, ...(s.parts || []).map(x => x.document_id)].filter(Boolean))];
-      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(docUrl(i, locFor(s, i, label)))}">Open ${esc(i)} at this value</a>` : '').join(' ');
+      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" href="${esc(docUrl(i, locFor(s, i, label)))}">Open ${esc(i)} at this value</a>` : '').join(' ');
       b += links ? `<div class="dr-row">${links}</div>` : (ids.length ? `<p class="muted" style="font-size:12.5px">The documents of this payload are not loaded in the demonstration, so the source cannot be opened.</p>` : '');
     }
   }
@@ -375,7 +375,7 @@ function itemForm(it, k, rv){
     <div class="rv-opts">${radios}</div>${date}${conflict}
     <div class="rv-who"><label>Decided by <input type="text" name="${id}-by" value="${esc(deciderFor(it.who_confirms))}"></label> <label>On <input type="date" name="${id}-on" value="${esc(rv.default_date)}"></label></div>
     <label class="rv-reason">Reason <textarea name="${id}-reason" rows="2" placeholder="Why the auditor decided this"></textarea></label>
-    <div class="rv-go"><button type="button" class="act" data-act="rv-apply" data-form="${id}">Apply this decision</button>${it.sheet ? `<button type="button" class="act ghost" data-act="rv-sheet-item" data-item="${esc(it.item_id)}">Use the answer sheet's decision</button>` : ''}</div></form>`;
+    <div class="rv-go"><button type="button" class="btn primary sm" data-act="rv-apply" data-form="${id}">Apply this decision</button>${it.sheet ? `<button type="button" class="btn sm" data-act="rv-sheet-item" data-item="${esc(it.item_id)}">Use the answer sheet's decision</button>` : ''}</div></form>`;
 }
 export function renderReview(rv){
   if (!rv.items.length) return `<div class="empty">The audit left nothing for a person to decide.</div>`;
@@ -387,12 +387,12 @@ export function renderReview(rv){
     <div><b>${e.findings_after}</b>findings${e.findings_before === e.findings_after ? ', unchanged' : ', were ' + e.findings_before}</div>
     <div><b>${e.records_requests_after}</b>records requests${e.records_requests_before === e.records_requests_after ? ', unchanged' : ', were ' + e.records_requests_before}</div>
     <div><b>${e.items_left.length}</b>items still open</div></div>
-    <p class="muted" style="font-size:12.5px;margin:0">The full result after the decisions is in the After decisions tab. A decision can change the premium only by giving the engine a fact it was missing, such as the period of an undated record.</p></div>` : '';
+    <p class="muted" style="font-size:12.5px;margin:0">The full result after the decisions is in the After decisions view of the Review step. A decision can change the premium only by giving the engine a fact it was missing, such as the period of an undated record.</p></div>` : '';
   const cards = rv.items.map((it, k) => {
     const d = it.decision;
     return `<div class="panel rv-item ${d ? 'decided' : 'open'}"><div class="rv-head"><span class="chip ${d ? 'ok' : 'open'}">${d ? 'Decided' : 'Open'}</span><span class="tag">${esc(human(it.who_confirms))}</span>${ruleBtn(ruleOfItem(it.item_id))}<span class="mono muted rv-id">${esc(it.item_id)}</span></div>
       <p class="rv-text">${esc(it.text)}</p>${it.field ? `<div class="muted" style="font-size:12.5px">About ${esc(it.field)}</div>` : ''}
-      ${d ? `<div class="rv-done"><b>${esc(describeDecision(d, it))}.</b> <span class="muted">${esc(d.decided_by)}, ${esc(d.decided_on)}.</span><div>${esc(d.reason)}</div><button class="act ghost" data-act="rv-undo" data-item="${esc(it.item_id)}">Take this decision back</button></div>`
+      ${d ? `<div class="rv-done"><b>${esc(describeDecision(d, it))}.</b> <span class="muted">${esc(d.decided_by)}, ${esc(d.decided_on)}.</span><div>${esc(d.reason)}</div><button class="btn sm" data-act="rv-undo" data-item="${esc(it.item_id)}">Take this decision back</button></div>`
         : (it.sheet ? `<div class="rv-sheet muted">The answer sheet, which plays the auditor, says: ${esc(describeDecision(it.sheet, it))}.</div>` : '') + itemForm(it, k, rv)}</div>`;
   }).join('');
   return `<div class="summary rv-top"><div><b>${n}</b>review item${n === 1 ? '' : 's'}</div><div><b>${done}</b>decided</div><div><b>${n - done}</b>open</div></div>${effect}${cards}`;

@@ -31,9 +31,8 @@ def test_the_viewer_functions():
     assert r.returncode == 0, (r.stdout + r.stderr)[-1200:]
 
 
-def test_every_section_and_example_of_the_method_page_draws():
+def test_every_method_section_draws():
     import sys
-    page = os.path.join(ROOT, 'dist', 'premium-audit.html')
     subprocess.run([sys.executable, os.path.join(ROOT, 'site', 'build.py')], check=True, capture_output=True)
-    r = subprocess.run(['node', os.path.join(HERE, 'site_check.mjs'), page], capture_output=True, text=True, timeout=240)
+    r = subprocess.run(['node', os.path.join(HERE, 'site_check.mjs'), os.path.join(ROOT, 'dist', 'method-data.json')], capture_output=True, text=True, timeout=240)
     assert r.returncode == 0, (r.stdout + r.stderr)[-1500:]
