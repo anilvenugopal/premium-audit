@@ -65,6 +65,26 @@
      "registry": {
       "type": "object"
      },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "event": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string",
+         "format": "date"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "event",
+        "date"
+       ]
+      }
+     },
      "signals": {
       "type": "array",
       "items": {
@@ -118,6 +138,38 @@
      },
      "formed": {
       "type": "string"
+     },
+     "events": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "event": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string",
+         "format": "date"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "event",
+        "date"
+       ]
+      }
+     },
+     "carrier_book": {
+      "type": "object",
+      "properties": {
+       "insured": {
+        "type": "boolean"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "insured"
+      ]
      }
     },
     "additionalProperties": false,
@@ -145,7 +197,8 @@
        "officer_overlap",
        "nickname_match",
        "address_continuity",
-       "name_similarity"
+       "name_similarity",
+       "ownership"
       ]
      },
      "declared": {

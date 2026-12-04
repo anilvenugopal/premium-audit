@@ -1,0 +1,51 @@
+{
+ "response_id": "RSP-AUD-2026-000781",
+ "request_id": "REQ-AUD-2026-000781",
+ "case_id": "AUD-2026-000781",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0036",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Brendan Keane",
+     "mdm_party_id": "MDM-P0018",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0037",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "officers": [
+    {
+     "name": "Paul Riordan",
+     "mdm_party_id": "MDM-P0077",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  }
+ ],
+ "found_parties": [],
+ "relationships": [],
+ "distinctions": []
+}

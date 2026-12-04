@@ -1,0 +1,91 @@
+{
+ "response_id": "RSP-AUD-2025-002644",
+ "request_id": "REQ-AUD-2025-002644",
+ "case_id": "AUD-2025-002644",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0017",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Robert Lindqvist",
+     "mdm_party_id": "MDM-P0006",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0018",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "officers": [
+    {
+     "name": "Robert Lindqvist",
+     "mdm_party_id": "MDM-P0006",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  }
+ ],
+ "found_parties": [],
+ "relationships": [
+  {
+   "party_a": "P1",
+   "party_b": "P2",
+   "signal": "officer_overlap",
+   "declared": true,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Robert Lindqvist",
+     "source": "WI_SOS",
+     "entity": "Lakeshore Industrial Products, Inc."
+    },
+    {
+     "officer": "Robert Lindqvist",
+     "source": "WI_SOS",
+     "entity": "Badger Precision Machining LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "P2",
+   "signal": "ownership",
+   "declared": true,
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "owner": "Lakeshore Industrial Products, Inc.",
+     "owned": "Badger Precision Machining LLC",
+     "source": "public_registry"
+    }
+   ]
+  }
+ ],
+ "distinctions": [
+  {
+   "party_a": "MDM-O0059",
+   "party_b": "P1",
+   "reason": "negative: Lakeshore Payroll Co and Lakeshore Industrial Products share one word"
+  }
+ ]
+}

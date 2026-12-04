@@ -1102,3 +1102,25 @@ The final premium stays 51,364.63. Three premium steps move by the same amounts 
 The engine result is unchanged in every case: 23 of 23 with no open difference. The new rules appear in the trace of W1, W4 and W18. Each has ten unit tests.
 
 **Tests.** 910 pass (20 new).
+
+### 2026-12-03, the matching steps in the pipeline: an end-to-end run on the 24 inputs
+
+Cases rebuilt: none. The expected MDM responses of W1, W2, W3, W8, W9, W13, W14, W16 and W24 and the expected party intelligence results of W2, W3, W13 and W16 are regenerated, as listed below. No premium, outcome, finding or flag changes.
+
+**What was built.** `tools/run_pipeline.py` runs, for each of the 23 audits and the application, the audit engine, the MDM request, the matching service and party intelligence, and compares each step with the expected file (`tools/compare_matching.py`). The run is part of `tools/run_checks.py`. `docs/end-to-end-run.md` records the result: 24 items, no open difference.
+
+- **Matching service** (`tools/engine/mdm_service.py`). It answers a request from the party master. Of each group of related parties it reads the members only. The key's expected response is now made by the same service, so the two cannot differ.
+- **Party intelligence** (`tools/engine/party_intelligence.py`). It decides each pattern from the relationships and dated facts in the response, the roles and trigger in the request, the audit result and the flags raised before. It opens no file. The decision for each pair is in the module text. The flag number is made from the pattern and the master ids of the parties, so the same pattern between the same parties has the same number in every case. The numbers of the key (FL-0001 and so on) are not compared.
+- **Key side.** `tools/matching_response.py` still reads the pattern, action, reason and chain that the master stores with each group. Those are the expected answers.
+
+**Changes to the data the service answers from.**
+
+| Change | Why |
+| --- | --- |
+| The master gives four parties dated events: the cancellation and dissolution of Cactus Corner Market, the formation of Cactus Corner Grocery, the start of Commonwealth Office Solutions' policy and the formation of Commonwealth Office Partners | The chain of events of a successor is built from dated facts, and the master was the only place that held them (as part of the expected answer) |
+| The response has a new relationship signal, `ownership`, from the registry or the audit records, and the name similarity signal appears for any two parties whose names share their first two words | A holding company is decided from ownership, and a family business is not told apart from a successor by the type of its group any more. The expected responses of W1, W2, W3, W13, W14 and W16 gain these entries, and the positions that a flag's `based_on` points to move |
+| The response has optional `events` on a party and `carrier_book.insured` on a party found beyond the request | Party intelligence needs the dated facts and needs to know whether the carrier insures a party. Both fields are in `schemas/mdm.response.v0.3.schema.json` |
+
+**Guards and tests.** `tools/engine/guard.py` gains a guard that forbids party intelligence from opening the party master or any file of a case. `tests/engine/test_matching_engine.py` (18 tests) checks that the response does not change when the stored patterns are overwritten, that neither module reads a pattern from a group, that party intelligence runs with every file closed, one test for each decision, and that the pipeline matches the key on the 24 inputs. 930 tests pass.
+
+**Decisions played by a rule.** A flag raised before carries the decision taken on it. The pipeline plays that decision: confirmed for a high severity flag, noted for any other. It stands in for the person and adds no fact.

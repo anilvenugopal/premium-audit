@@ -1,0 +1,78 @@
+{
+ "request_id": "REQ-AUD-2026-000219",
+ "case_id": "AUD-2026-000219",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-01-01",
+  "to": "2026-01-01"
+ },
+ "states": [
+  "NJ"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Raritan Marine Construction, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Raritan Marine Construction",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "18-1388593",
+   "addresses": [
+    {
+     "street": "550 Front Street",
+     "city": "Perth Amboy",
+     "state": "NJ",
+     "zip": "08861",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Frank Raritano",
+     "title": "President",
+     "evidence": "workers[10].name",
+     "addresses": [
+      {
+       "street": "550 Front Street",
+       "city": "Perth Amboy",
+       "state": "NJ",
+       "zip": "08861",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-01-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Raritan Marine Construction, Inc.",
+     "fein": "18-1388593",
+     "street": "550 Front Street"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  }
+ ],
+ "links": []
+}

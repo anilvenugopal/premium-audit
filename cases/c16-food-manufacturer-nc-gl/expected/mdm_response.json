@@ -65,6 +65,36 @@
      "entity": "Blue Ridge Pantry Retail LLC"
     }
    ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "P2",
+   "signal": "ownership",
+   "declared": false,
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "owner": "Blue Ridge Pantry Foods, Inc.",
+     "owned": "Blue Ridge Pantry Retail LLC",
+     "source": "public_registry"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "P2",
+   "signal": "name_similarity",
+   "declared": false,
+   "confidence": 0.8,
+   "evidence": [
+    {
+     "fact": "Names share their leading words",
+     "names": [
+      "Blue Ridge Pantry Foods, Inc.",
+      "Blue Ridge Pantry Retail LLC"
+     ]
+    }
+   ]
   }
  ],
  "distinctions": [

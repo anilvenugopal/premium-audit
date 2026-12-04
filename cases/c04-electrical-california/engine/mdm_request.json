@@ -1,0 +1,93 @@
+{
+ "request_id": "REQ-AUD-2026-000877",
+ "case_id": "AUD-2026-000877",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-09-01",
+  "to": "2026-09-01"
+ },
+ "states": [
+  "CA"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Bright Circuit Electric, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Bright Circuit Electric",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "97-8316731",
+   "addresses": [
+    {
+     "street": "1880 Lundy Avenue, Suite 120",
+     "city": "San Jose",
+     "state": "CA",
+     "zip": "95131",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Ramon Velasco",
+     "title": "President",
+     "evidence": "workers[12].name",
+     "addresses": [
+      {
+       "street": "1880 Lundy Avenue, Suite 120",
+       "city": "San Jose",
+       "state": "CA",
+       "zip": "95131",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    },
+    {
+     "name": "Lucia Velasco",
+     "title": "Secretary",
+     "evidence": "officers[1].name",
+     "addresses": [
+      {
+       "street": "1880 Lundy Avenue, Suite 120",
+       "city": "San Jose",
+       "state": "CA",
+       "zip": "95131",
+       "use": "street",
+       "evidence": "officers[1].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-09-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Bright Circuit Electric, Inc.",
+     "fein": "97-8316731",
+     "street": "1880 Lundy Avenue, Suite 120"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  }
+ ],
+ "links": []
+}

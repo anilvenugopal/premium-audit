@@ -1,0 +1,41 @@
+{
+ "result_id": "PIR-AUD-2026-000421",
+ "case_id": "AUD-2026-000421",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2026-000421",
+  "mdm_response_id": "RSP-AUD-2026-000421",
+  "prior_flags": [],
+  "audit_result": {
+   "audit_id": "AUD-2026-000421",
+   "outcome": "complete_return_premium",
+   "findings": [
+    "F12"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-5B31F7",
+   "type": "holding_company",
+   "parties": [
+    "P1",
+    "P2",
+    "MDM-P0007"
+   ],
+   "severity": "info",
+   "recommended_action": "none",
+   "why": "Blue Ridge Pantry Foods, Inc. owns Blue Ridge Pantry Retail LLC",
+   "based_on": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": false,
+  "premium_changed": false
+ }
+}

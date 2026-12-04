@@ -1,0 +1,57 @@
+{
+ "result_id": "PIR-AUD-2026-000123",
+ "case_id": "AUD-2026-000123",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2026-000123",
+  "mdm_response_id": "RSP-AUD-2026-000123",
+  "prior_flags": [],
+  "audit_result": {
+   "audit_id": "AUD-2026-000123",
+   "outcome": "complete_additional_premium",
+   "findings": [
+    "F1",
+    "F4",
+    "F5",
+    "F8"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-10CC79",
+   "type": "family_enterprise",
+   "parties": [
+    "P1",
+    "P8",
+    "MDM-P0001"
+   ],
+   "severity": "info",
+   "recommended_action": "aggregate_exposure_for_underwriting",
+   "why": "The same officer leads Summit Roofing LLC and KESSLER PROPERTIES LLC, and one of them is not insured by the carrier",
+   "based_on": [
+    0
+   ]
+  },
+  {
+   "flag_id": "FL-0B6F38",
+   "type": "officer_network",
+   "parties": [
+    "P1",
+    "MDM-O0067",
+    "MDM-P0001"
+   ],
+   "severity": "info",
+   "recommended_action": "none",
+   "why": "The same officer leads two insureds of the carrier",
+   "based_on": [
+    1
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": true,
+  "premium_changed": false
+ }
+}

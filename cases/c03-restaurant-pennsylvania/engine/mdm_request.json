@@ -1,0 +1,191 @@
+{
+ "request_id": "REQ-AUD-2026-000452",
+ "case_id": "AUD-2026-000452",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-04-01",
+  "to": "2026-04-01"
+ },
+ "states": [
+  "PA"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Copper Kettle West Chester, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "The Copper Kettle",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "17-5530286",
+   "addresses": [
+    {
+     "street": "18 West Gay Street",
+     "city": "West Chester",
+     "state": "PA",
+     "zip": "19380",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Marcus Delaney",
+     "title": "President",
+     "evidence": "workers[0].name",
+     "addresses": [
+      {
+       "street": "1408 Division Street",
+       "city": "Nashville",
+       "state": "TN",
+       "zip": "37203",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ],
+     "known_match": {
+      "mdm_party_id": "MDM-P0004",
+      "matched_on": "2026-05-29",
+      "matched_by": "name_and_company",
+      "confidence": 0.9,
+      "attributes_at_match": {
+       "name": "Marcus Delaney",
+       "company": "Copper Kettle Hospitality, Inc.",
+       "street": "1408 Division Street"
+      },
+      "source": "AUD-2026-000418",
+      "auditor_decision": "confirmed"
+     }
+    },
+    {
+     "name": "Ruth Delaney",
+     "title": "Secretary",
+     "evidence": "officers[1].name",
+     "known_match": {
+      "mdm_party_id": "MDM-P0065",
+      "matched_on": "2026-05-29",
+      "matched_by": "name_and_company",
+      "confidence": 0.9,
+      "attributes_at_match": {
+       "name": "Ruth Delaney",
+       "company": "Copper Kettle Hospitality, Inc."
+      },
+      "source": "AUD-2026-000418",
+      "auditor_decision": "confirmed"
+     }
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-04-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Copper Kettle West Chester, Inc.",
+     "fein": "17-5530286",
+     "street": "18 West Gay Street"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "guarantor"
+   ],
+   "names": [
+    {
+     "name": "Copper Kettle Hospitality, Inc.",
+     "type": "legal",
+     "evidence": "records.other_parties[0].name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "1408 Division Street",
+     "city": "Nashville",
+     "state": "TN",
+     "zip": "37203",
+     "use": "street",
+     "evidence": "records.other_parties[0].addresses[0].address"
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": "MDM-O0015",
+    "matched_on": "2026-05-29",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Copper Kettle Hospitality, Inc.",
+     "fein": "18-7586408",
+     "street": "1408 Division Street"
+    },
+    "source": "AUD-2026-000418",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P3",
+   "kind": "organization",
+   "roles": [
+    "landlord"
+   ],
+   "names": [
+    {
+     "name": "Borough Court Properties LP",
+     "type": "legal",
+     "evidence": "records.other_parties[1].name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "120 North Church Street",
+     "city": "West Chester",
+     "state": "PA",
+     "zip": "19380",
+     "use": "street",
+     "evidence": "records.other_parties[1].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Helen Ashbury",
+     "title": "General Partner",
+     "evidence": "records.other_parties[2].name"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "guarantor_for",
+   "declared": true,
+   "evidence": "records.other_parties[0]"
+  },
+  {
+   "from": "P3",
+   "to": "P1",
+   "type": "landlord_of",
+   "declared": true,
+   "evidence": "records.other_parties[1]"
+  }
+ ]
+}

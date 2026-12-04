@@ -73,4 +73,12 @@ def engine_against_key(root):
     return problems
 found_engine = engine_against_key(root)
 print('engine against key, open differences', len(found_engine)); [print('  ', p) for p in found_engine[:20]]
-sys.exit(0 if ok and not found and not found_engine else 1)
+
+def pipeline_against_key(root):
+    """The matching steps of the pipeline (MDM request, MDM response, party intelligence) for the 23 audits and the application, from the engine's audit results, against the expected files.
+    The audit results are the ones tools/engine_batch.py wrote."""
+    sys.path.insert(0, f'{root}/tools'); import run_pipeline as RP
+    return [f"{r['case']}: {d}" for r in RP.run(reuse_audit=True) for d in r['differences']]
+found_pipeline = pipeline_against_key(root)
+print('pipeline against key, open differences', len(found_pipeline)); [print('  ', p) for p in found_pipeline[:20]]
+sys.exit(0 if ok and not found and not found_engine and not found_pipeline else 1)

@@ -1,0 +1,122 @@
+{
+ "request_id": "REQ-AUD-2026-000421",
+ "case_id": "AUD-2026-000421",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "GL",
+ "policy_period": {
+  "from": "2025-04-01",
+  "to": "2026-04-01"
+ },
+ "states": [
+  "NC"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured"
+   ],
+   "names": [
+    {
+     "name": "Blue Ridge Pantry Foods, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    }
+   ],
+   "fein": "28-2046764",
+   "addresses": [
+    {
+     "street": "2150 Highland Avenue NE",
+     "city": "Hickory",
+     "state": "NC",
+     "zip": "28601",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Frances Lowe",
+     "title": "Chief Financial Officer",
+     "evidence": "officers[0].name",
+     "addresses": [
+      {
+       "street": "2150 Highland Avenue NE",
+       "city": "Hickory",
+       "state": "NC",
+       "zip": "28601",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-04-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Blue Ridge Pantry Foods, Inc.",
+     "fein": "28-2046764",
+     "street": "2150 Highland Avenue NE"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "co_insured"
+   ],
+   "names": [
+    {
+     "name": "Blue Ridge Pantry Retail LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[1].name"
+    }
+   ],
+   "fein": "70-4984408",
+   "addresses": [
+    {
+     "street": "615 Main Avenue SE",
+     "city": "Hickory",
+     "state": "NC",
+     "zip": "28602",
+     "use": "street",
+     "evidence": "policy.named_insureds[1].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Frances Lowe",
+     "title": "Manager",
+     "evidence": "officers[1].name",
+     "addresses": [
+      {
+       "street": "2150 Highland Avenue NE",
+       "city": "Hickory",
+       "state": "NC",
+       "zip": "28601",
+       "use": "street",
+       "evidence": "officers[1].addresses[0].address"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "co_insured",
+   "declared": true,
+   "evidence": "policy.named_insureds[1]"
+  }
+ ]
+}

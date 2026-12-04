@@ -48,7 +48,10 @@
    "mdm_party_id": "MDM-O0086",
    "kind": "organization",
    "name": "Copper Kettle West Chester, Inc.",
-   "source": "carrier_book"
+   "source": "carrier_book",
+   "carrier_book": {
+    "insured": true
+   }
   }
  ],
  "relationships": [
@@ -73,6 +76,22 @@
   },
   {
    "party_a": "P1",
+   "party_b": "P2",
+   "signal": "name_similarity",
+   "declared": false,
+   "confidence": 0.8,
+   "evidence": [
+    {
+     "fact": "Names share their leading words",
+     "names": [
+      "Copper Kettle Hospitality, Inc.",
+      "Copper Kettle Catering LLC"
+     ]
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
    "party_b": "MDM-O0086",
    "signal": "officer_overlap",
    "declared": false,
@@ -87,6 +106,36 @@
      "officer": "Marcus Delaney",
      "source": "TN_SOS",
      "entity": "Copper Kettle West Chester, Inc."
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0086",
+   "signal": "ownership",
+   "declared": true,
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "owner": "Copper Kettle Hospitality, Inc.",
+     "owned": "Copper Kettle West Chester, Inc.",
+     "source": "public_registry"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0086",
+   "signal": "name_similarity",
+   "declared": false,
+   "confidence": 0.8,
+   "evidence": [
+    {
+     "fact": "Names share their leading words",
+     "names": [
+      "Copper Kettle Hospitality, Inc.",
+      "Copper Kettle West Chester, Inc."
+     ]
     }
    ]
   }

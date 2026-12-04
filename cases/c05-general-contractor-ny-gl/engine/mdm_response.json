@@ -1,0 +1,135 @@
+{
+ "response_id": "RSP-AUD-2026-000611",
+ "request_id": "REQ-AUD-2026-000611",
+ "case_id": "AUD-2026-000611",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0027",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": true,
+   "officers": [
+    {
+     "name": "Gregory Haines",
+     "mdm_party_id": "MDM-P0010",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P2",
+   "mdm_party_id": "MDM-O0028",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P3",
+   "mdm_party_id": "MDM-O0029",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "signals": [
+    "nickname_match"
+   ]
+  },
+  {
+   "party_id": "P4",
+   "mdm_party_id": "MDM-O0030",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P5",
+   "mdm_party_id": "MDM-O0031",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "officers": [
+    {
+     "name": "Kevin Dwyer",
+     "mdm_party_id": "MDM-P0067",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": []
+  },
+  {
+   "party_id": "P6",
+   "mdm_party_id": "MDM-O0032",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P7",
+   "mdm_party_id": "MDM-O0033",
+   "resolution_status": "partial",
+   "matched_by": "name",
+   "confidence": 0.75,
+   "reused": false,
+   "signals": []
+  },
+  {
+   "party_id": "P8",
+   "mdm_party_id": "MDM-O0034",
+   "resolution_status": "resolved",
+   "matched_by": "name_and_address",
+   "confidence": 0.92,
+   "reused": false,
+   "signals": []
+  }
+ ],
+ "found_parties": [],
+ "relationships": [
+  {
+   "party_a": "P1",
+   "party_b": "P3",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.88,
+   "evidence": [
+    {
+     "officer": "Gregory Haines",
+     "source": "NY_SOS",
+     "entity": "Hudson Ridge Builders, Inc."
+    },
+    {
+     "officer": "Greg Haines",
+     "source": "NY_SOS",
+     "entity": "Pinnacle Mechanical LLC",
+     "matched_to": "Gregory Haines",
+     "matched_by": "nickname"
+    }
+   ]
+  }
+ ],
+ "distinctions": [
+  {
+   "party_a": "P7",
+   "party_b": "P6",
+   "reason": "negative: similar name on the same street, different owners in the registry"
+  }
+ ]
+}

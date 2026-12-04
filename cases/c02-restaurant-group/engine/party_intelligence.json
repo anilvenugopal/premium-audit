@@ -1,0 +1,61 @@
+{
+ "result_id": "PIR-AUD-2026-000418",
+ "case_id": "AUD-2026-000418",
+ "format_version": "0.1",
+ "inputs": {
+  "mdm_request_id": "REQ-AUD-2026-000418",
+  "mdm_response_id": "RSP-AUD-2026-000418",
+  "prior_flags": [],
+  "audit_result": {
+   "audit_id": "AUD-2026-000418",
+   "outcome": "complete_auditor_review",
+   "findings": [
+    "F1",
+    "F3",
+    "F7",
+    "F8",
+    "F11"
+   ]
+  }
+ },
+ "flags": [
+  {
+   "flag_id": "FL-72E105",
+   "type": "family_enterprise",
+   "parties": [
+    "P1",
+    "P2",
+    "MDM-P0004"
+   ],
+   "severity": "info",
+   "recommended_action": "aggregate_exposure_for_underwriting",
+   "why": "The same officer leads Copper Kettle Hospitality, Inc. and Copper Kettle Catering LLC, and one of them is not insured by the carrier",
+   "based_on": [
+    0,
+    1
+   ]
+  },
+  {
+   "flag_id": "FL-996503",
+   "type": "holding_company",
+   "parties": [
+    "P1",
+    "MDM-O0086",
+    "MDM-P0004"
+   ],
+   "severity": "info",
+   "recommended_action": "none",
+   "why": "Copper Kettle Hospitality, Inc. owns Copper Kettle West Chester, Inc.",
+   "based_on": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "audit_effect": {
+  "hold_for_auditor": false,
+  "refer_underwriting": true,
+  "premium_changed": false
+ }
+}

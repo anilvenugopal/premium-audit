@@ -1,0 +1,116 @@
+{
+ "response_id": "RSP-AUD-2025-002217",
+ "request_id": "REQ-AUD-2025-002217",
+ "case_id": "AUD-2025-002217",
+ "format_version": "0.3",
+ "sources_searched": [
+  "secretary_of_state",
+  "fmcsa",
+  "osha",
+  "sec_edgar",
+  "bls",
+  "carrier_book"
+ ],
+ "per_party": [
+  {
+   "party_id": "P1",
+   "mdm_party_id": "MDM-O0050",
+   "resolution_status": "resolved",
+   "matched_by": "fein",
+   "confidence": 0.99,
+   "reused": false,
+   "registry": {
+    "status": "administratively dissolved",
+    "formed": "2016-04-11",
+    "dissolved": "2025-11-30"
+   },
+   "events": [
+    {
+     "event": "policy_cancelled",
+     "date": "2025-07-15"
+    },
+    {
+     "event": "dissolved",
+     "date": "2025-11-30"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Rafael Ochoa",
+     "mdm_party_id": "MDM-P0032",
+     "resolution_status": "resolved"
+    }
+   ],
+   "signals": [
+    "address_continuity"
+   ]
+  }
+ ],
+ "found_parties": [
+  {
+   "mdm_party_id": "MDM-O0061",
+   "kind": "organization",
+   "name": "Cactus Corner Grocery LLC",
+   "source": "secretary_of_state",
+   "formed": "2025-08-20",
+   "events": [
+    {
+     "event": "formed",
+     "date": "2025-08-20"
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0061",
+   "signal": "officer_overlap",
+   "declared": false,
+   "confidence": 0.93,
+   "evidence": [
+    {
+     "officer": "Rafael Ochoa",
+     "source": "AZ_SOS",
+     "entity": "Cactus Corner Market, Inc."
+    },
+    {
+     "officer": "Rafael Ochoa",
+     "source": "AZ_SOS",
+     "entity": "Cactus Corner Grocery LLC"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0061",
+   "signal": "address_continuity",
+   "declared": false,
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "fact": "Same street address",
+     "street": "2731eastmainstreet",
+     "source": "secretary_of_state"
+    }
+   ]
+  },
+  {
+   "party_a": "P1",
+   "party_b": "MDM-O0061",
+   "signal": "name_similarity",
+   "declared": false,
+   "confidence": 0.8,
+   "evidence": [
+    {
+     "fact": "Names share their leading words",
+     "names": [
+      "Cactus Corner Market, Inc.",
+      "Cactus Corner Grocery LLC"
+     ]
+    }
+   ]
+  }
+ ],
+ "distinctions": []
+}

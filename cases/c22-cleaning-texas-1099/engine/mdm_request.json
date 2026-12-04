@@ -1,0 +1,335 @@
+{
+ "request_id": "REQ-AUD-2026-000752",
+ "case_id": "AUD-2026-000752",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-07-01",
+  "to": "2026-07-01"
+ },
+ "states": [
+  "TX"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Lone Star Clean Team LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Lone Star Clean Team",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "97-8095345",
+   "addresses": [
+    {
+     "street": "9550 Westheimer Road, Suite 210",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77063",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Yolanda Villegas",
+     "title": "Managing Member",
+     "evidence": "officers[0].name",
+     "addresses": [
+      {
+       "street": "9550 Westheimer Road, Suite 210",
+       "city": "Houston",
+       "state": "TX",
+       "zip": "77063",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-07-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Lone Star Clean Team LLC",
+     "fein": "97-8095345",
+     "street": "9550 Westheimer Road, Suite 210"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "ANA LUCIA PAREDES",
+     "type": "as_printed",
+     "evidence": "payees_1099[0].name"
+    }
+   ],
+   "ssn_last4": "3310",
+   "addresses": [
+    {
+     "street": "1200 Gessner Rd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77030",
+     "use": "street",
+     "evidence": "payees_1099[0].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P3",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "BLANCA ORTIZ",
+     "type": "as_printed",
+     "evidence": "payees_1099[1].name"
+    }
+   ],
+   "ssn_last4": "3351",
+   "addresses": [
+    {
+     "street": "1237 Bellaire Blvd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77031",
+     "use": "street",
+     "evidence": "payees_1099[1].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P4",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "CARMEN SOLIS",
+     "type": "as_printed",
+     "evidence": "payees_1099[2].name"
+    }
+   ],
+   "ssn_last4": "3392",
+   "addresses": [
+    {
+     "street": "1274 Fondren Rd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77032",
+     "use": "street",
+     "evidence": "payees_1099[2].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P5",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "DELIA CASTANEDA",
+     "type": "as_printed",
+     "evidence": "payees_1099[3].name"
+    }
+   ],
+   "ssn_last4": "3433",
+   "addresses": [
+    {
+     "street": "1311 Hillcroft Ave",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77033",
+     "use": "street",
+     "evidence": "payees_1099[3].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P6",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "ESPERANZA RIOS",
+     "type": "as_printed",
+     "evidence": "payees_1099[4].name"
+    }
+   ],
+   "ssn_last4": "3474",
+   "addresses": [
+    {
+     "street": "1348 Beechnut St",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77034",
+     "use": "street",
+     "evidence": "payees_1099[4].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P7",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "FABIOLA MARIN",
+     "type": "as_printed",
+     "evidence": "payees_1099[5].name"
+    }
+   ],
+   "ssn_last4": "3515",
+   "addresses": [
+    {
+     "street": "1385 Wilcrest Dr",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77035",
+     "use": "street",
+     "evidence": "payees_1099[5].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P8",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "GLORIA BENAVIDES",
+     "type": "as_printed",
+     "evidence": "payees_1099[6].name"
+    }
+   ],
+   "ssn_last4": "3556",
+   "addresses": [
+    {
+     "street": "1422 Kirkwood Rd",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77036",
+     "use": "street",
+     "evidence": "payees_1099[6].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P9",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "HILDA ZAMORA",
+     "type": "as_printed",
+     "evidence": "payees_1099[7].name"
+    }
+   ],
+   "ssn_last4": "3597",
+   "addresses": [
+    {
+     "street": "1459 Bissonnet St",
+     "city": "Houston",
+     "state": "TX",
+     "zip": "77037",
+     "use": "street",
+     "evidence": "payees_1099[7].addresses[0].address"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[0].amount"
+  },
+  {
+   "from": "P3",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[1].amount"
+  },
+  {
+   "from": "P4",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[2].amount"
+  },
+  {
+   "from": "P5",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[3].amount"
+  },
+  {
+   "from": "P6",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[4].amount"
+  },
+  {
+   "from": "P7",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[5].amount"
+  },
+  {
+   "from": "P8",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[6].amount"
+  },
+  {
+   "from": "P9",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[7].amount"
+  }
+ ]
+}

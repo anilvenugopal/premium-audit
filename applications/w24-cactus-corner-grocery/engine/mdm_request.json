@@ -1,0 +1,77 @@
+{
+ "request_id": "REQ-APP-2026-000071",
+ "case_id": "APP-2026-000071",
+ "trigger": "new_business",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2026-01-01",
+  "to": "2027-01-01"
+ },
+ "states": [
+  "AZ"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured"
+   ],
+   "names": [
+    {
+     "name": "Cactus Corner Grocery LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Cactus Corner Grocery",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "89-6604183",
+   "addresses": [
+    {
+     "street": "2731 East Main Street",
+     "city": "Mesa",
+     "state": "AZ",
+     "zip": "85213",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Rafael Ochoa",
+     "title": "Managing Member",
+     "evidence": "officers[0].name",
+     "addresses": [
+      {
+       "street": "2731 East Main Street",
+       "city": "Mesa",
+       "state": "AZ",
+       "zip": "85213",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ],
+     "known_match": {
+      "mdm_party_id": "MDM-P0032",
+      "matched_on": "2025-10-08",
+      "matched_by": "name_and_company",
+      "confidence": 0.9,
+      "attributes_at_match": {
+       "name": "Rafael Ochoa",
+       "company": "Cactus Corner Market, Inc.",
+       "street": "2731 East Main Street"
+      },
+      "source": "AUD-2025-002217",
+      "auditor_decision": "confirmed"
+     }
+    }
+   ]
+  }
+ ],
+ "links": []
+}

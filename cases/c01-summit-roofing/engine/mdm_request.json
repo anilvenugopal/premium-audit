@@ -1,0 +1,337 @@
+{
+ "request_id": "REQ-AUD-2026-000123",
+ "case_id": "AUD-2026-000123",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-03-01",
+  "to": "2026-03-01"
+ },
+ "states": [
+  "GA"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Summit Roofing LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Summit Roofing",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "18-4551255",
+   "addresses": [
+    {
+     "street": "2215 Canton Road NE, Suite 4",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30066",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Daniel Kessler",
+     "title": "Managing Member",
+     "evidence": "workers[10].name",
+     "addresses": [
+      {
+       "street": "2215 Canton Road NE, Suite 4",
+       "city": "Marietta",
+       "state": "GA",
+       "zip": "30066",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-03-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Summit Roofing LLC",
+     "fein": "18-4551255",
+     "street": "2215 Canton Road NE, Suite 4"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Peak Gutter Co",
+     "type": "legal",
+     "evidence": "subcontractors[0].legal_name"
+    }
+   ],
+   "fein": "28-7015824",
+   "addresses": [
+    {
+     "street": "PO Box 1462",
+     "city": "Woodstock",
+     "state": "GA",
+     "zip": "30188",
+     "use": "mailing",
+     "evidence": "subcontractors[0].addresses[0].address"
+    },
+    {
+     "street": "418 Industrial Park Dr",
+     "city": "Woodstock",
+     "state": "GA",
+     "zip": "30188",
+     "use": "street",
+     "evidence": "subcontractors[0].addresses[1].address"
+    },
+    {
+     "street": "418 Industrial Park Dr",
+     "city": "Woodstock",
+     "state": "GA",
+     "zip": "30188",
+     "use": "street",
+     "evidence": "subcontractors[0].addresses[2].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Gary Teague",
+     "title": "President",
+     "evidence": "records.other_parties[2].name"
+    }
+   ]
+  },
+  {
+   "party_id": "P3",
+   "kind": "person",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Luis Ortega",
+     "type": "as_printed",
+     "evidence": "subcontractors[1].legal_name"
+    }
+   ],
+   "ssn_last4": "1386",
+   "addresses": [
+    {
+     "street": "1180 Old Hwy 41 Lot 22",
+     "city": "Acworth",
+     "state": "GA",
+     "zip": "30101",
+     "use": "street",
+     "evidence": "subcontractors[1].addresses[0].address"
+    },
+    {
+     "street": "1180 Old Hwy 41 Lot 22",
+     "city": "Acworth",
+     "state": "GA",
+     "zip": "30101",
+     "use": "street",
+     "evidence": "subcontractors[1].addresses[1].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P4",
+   "kind": "organization",
+   "roles": [
+    "certificate_insured"
+   ],
+   "names": [
+    {
+     "name": "Ortega Construction Services, Inc.",
+     "type": "legal",
+     "evidence": "subcontractors[1].coverage[0].insured_name_on_certificate"
+    }
+   ]
+  },
+  {
+   "party_id": "P5",
+   "kind": "organization",
+   "roles": [
+    "subcontractor"
+   ],
+   "names": [
+    {
+     "name": "Blue Ridge Sheet Metal LLC",
+     "type": "legal",
+     "evidence": "subcontractors[2].legal_name"
+    }
+   ],
+   "fein": "07-3574580",
+   "addresses": [
+    {
+     "street": "655 Riverstone Pkwy, Suite 210",
+     "city": "Canton",
+     "state": "GA",
+     "zip": "30114",
+     "use": "street",
+     "evidence": "subcontractors[2].addresses[0].address"
+    },
+    {
+     "street": "1840 Marietta Hwy",
+     "city": "Canton",
+     "state": "GA",
+     "zip": "30114",
+     "use": "street",
+     "evidence": "subcontractors[2].addresses[1].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Wes Albright",
+     "evidence": "records.other_parties[3].name"
+    }
+   ]
+  },
+  {
+   "party_id": "P6",
+   "kind": "person",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "LUIS ORTEGA",
+     "type": "as_printed",
+     "evidence": "payees_1099[0].name"
+    }
+   ],
+   "ssn_last4": "1386",
+   "addresses": [
+    {
+     "street": "1180 Old Hwy 41 Lot 22",
+     "city": "Acworth",
+     "state": "GA",
+     "zip": "30101",
+     "use": "street",
+     "evidence": "payees_1099[0].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P7",
+   "kind": "organization",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "CARTER & WYNN LLP",
+     "type": "legal",
+     "evidence": "records.other_parties[0].name"
+    }
+   ],
+   "fein": "29-4410287",
+   "addresses": [
+    {
+     "street": "200 Church St Ste 300",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30060",
+     "use": "street",
+     "evidence": "records.other_parties[0].addresses[0].address"
+    }
+   ]
+  },
+  {
+   "party_id": "P8",
+   "kind": "organization",
+   "roles": [
+    "payee_1099"
+   ],
+   "names": [
+    {
+     "name": "KESSLER PROPERTIES LLC",
+     "type": "legal",
+     "evidence": "records.other_parties[1].name"
+    }
+   ],
+   "fein": "97-2201836",
+   "addresses": [
+    {
+     "street": "2215 Canton Road NE",
+     "city": "Marietta",
+     "state": "GA",
+     "zip": "30066",
+     "use": "street",
+     "evidence": "records.other_parties[1].addresses[0].address"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P2",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[0].payments"
+  },
+  {
+   "from": "P3",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[1].payments"
+  },
+  {
+   "from": "P4",
+   "to": "P3",
+   "type": "named_on_certificate_for",
+   "declared": true,
+   "evidence": "subcontractors[1].coverage[0]"
+  },
+  {
+   "from": "P5",
+   "to": "P1",
+   "type": "subcontract",
+   "declared": true,
+   "evidence": "subcontractors[2].payments"
+  },
+  {
+   "from": "P6",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "payees_1099[0].amount"
+  },
+  {
+   "from": "P7",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "records.other_parties[0]"
+  },
+  {
+   "from": "P8",
+   "to": "P1",
+   "type": "paid_on_1099",
+   "declared": true,
+   "evidence": "records.other_parties[1]"
+  }
+ ]
+}

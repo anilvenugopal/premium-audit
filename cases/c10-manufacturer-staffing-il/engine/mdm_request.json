@@ -1,0 +1,117 @@
+{
+ "request_id": "REQ-AUD-2026-000288",
+ "case_id": "AUD-2026-000288",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2025-01-01",
+  "to": "2026-01-01"
+ },
+ "states": [
+  "IL"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Prairie Ridge Precision LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Prairie Ridge Precision",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "69-1143552",
+   "addresses": [
+    {
+     "street": "4120 Kishwaukee Street",
+     "city": "Rockford",
+     "state": "IL",
+     "zip": "61109",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Victor Sandoval",
+     "title": "President",
+     "evidence": "workers[18].name",
+     "addresses": [
+      {
+       "street": "4120 Kishwaukee Street",
+       "city": "Rockford",
+       "state": "IL",
+       "zip": "61109",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-01-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Prairie Ridge Precision LLC",
+     "fein": "69-1143552",
+     "street": "4120 Kishwaukee Street"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  },
+  {
+   "party_id": "P2",
+   "kind": "organization",
+   "roles": [
+    "leased_labor_provider"
+   ],
+   "names": [
+    {
+     "name": "Lakefront Staffing Solutions, Inc.",
+     "type": "legal",
+     "evidence": "leased_labor[0].firm_name"
+    }
+   ],
+   "addresses": [
+    {
+     "street": "1 North Wacker Drive, Suite 900",
+     "city": "Chicago",
+     "state": "IL",
+     "zip": "60606",
+     "use": "street",
+     "evidence": "leased_labor[0].firm_addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Meredith Kane",
+     "title": "Branch Manager",
+     "evidence": "records.other_parties[0].name"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "P1",
+   "to": "P2",
+   "type": "leased_from",
+   "declared": true,
+   "evidence": "leased_labor[0].invoices"
+  }
+ ]
+}

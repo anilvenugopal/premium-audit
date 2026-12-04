@@ -30,15 +30,16 @@ request = {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'md
          'links': arr(obj({'from': S, 'to': S, 'type': {'enum': LINKS}, 'declared': {'type': 'boolean'}, 'from_date': D, 'evidence': S}, ['from', 'to', 'type', 'declared', 'evidence']))},
         ['request_id', 'case_id', 'trigger', 'format_version', 'line', 'parties', 'links'])}
 EV = {'type': 'object'}
-REL = obj({'party_a': S, 'party_b': S, 'signal': {'enum': ['officer_overlap', 'nickname_match', 'address_continuity', 'name_similarity']},
+EVENTS = arr(obj({'event': S, 'date': D}, ['event', 'date']))   # dated facts the registry and the carrier's book hold about a party
+REL = obj({'party_a': S, 'party_b': S, 'signal': {'enum': ['officer_overlap', 'nickname_match', 'address_continuity', 'name_similarity', 'ownership']},
             'declared': {'type': 'boolean'}, 'confidence': N, 'evidence': arr(EV)}, ['party_a', 'party_b', 'signal', 'declared', 'evidence'])
 response = {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'mdm.response.v0.3', 'title': 'MDM response, version 0.3',
   'description': 'Who is who: each party resolved to a master record, parties found beyond the request, relationships with their evidence, and pairs judged to be different parties. MDM makes no judgement about the audit.',
   **obj({'response_id': S, 'request_id': S, 'case_id': S, 'format_version': {'const': '0.3'}, 'sources_searched': arr(S),
          'per_party': arr(obj({'party_id': S, 'mdm_party_id': {'type': ['string', 'null']}, 'resolution_status': {'enum': ['resolved', 'partial', 'not_resolved', 'ambiguous']},
-                               'matched_by': S, 'confidence': N, 'reused': {'type': 'boolean'}, 'changes_since_known': arr(S), 'registry': EV, 'signals': arr(S),
+                               'matched_by': S, 'confidence': N, 'reused': {'type': 'boolean'}, 'changes_since_known': arr(S), 'registry': EV, 'events': EVENTS, 'signals': arr(S),
                                'candidates': arr(EV), 'officers': arr(EV)}, ['party_id', 'mdm_party_id', 'resolution_status', 'reused'])),
-         'found_parties': arr(obj({'mdm_party_id': S, 'kind': {'enum': ['organization', 'person']}, 'name': S, 'source': S, 'status': S, 'formed': S}, ['mdm_party_id', 'kind', 'name', 'source'])),
+         'found_parties': arr(obj({'mdm_party_id': S, 'kind': {'enum': ['organization', 'person']}, 'name': S, 'source': S, 'status': S, 'formed': S, 'events': EVENTS, 'carrier_book': obj({'insured': {'type': 'boolean'}}, ['insured'])}, ['mdm_party_id', 'kind', 'name', 'source'])),
          'relationships': arr(REL), 'distinctions': arr(obj({'party_a': S, 'party_b': S, 'reason': S}, ['party_a', 'party_b', 'reason']))},
         ['response_id', 'request_id', 'case_id', 'format_version', 'per_party', 'found_parties', 'relationships', 'distinctions'])}
 PRIOR = obj({'flag_id': S, 'type': {'enum': FLAGS}, 'raised_in': S, 'raised_on': D, 'decision': {'enum': ['confirmed', 'noted', 'dismissed']}}, ['flag_id', 'type', 'raised_in', 'decision'])

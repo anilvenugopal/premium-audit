@@ -28,6 +28,7 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 | Run the payload engine on one case (reads the payload and the reference pack only) | `python tools/run_engine.py cases/<folder> [--decisions cases/<folder>/hitl.json]` |
 | Run the engine on every case, run the answer sheets, and print the 23-case table | `python tools/engine_batch.py --hitl --table` |
 | Compare an engine result with the answer key | `python tools/compare_to_key.py cases/<folder>` (or `--all`) |
+| Run the whole pipeline on the 24 inputs (audit, MDM request, MDM response, party intelligence), compare each step with the key, and print the table | `python tools/run_pipeline.py [--reuse-audit] --table` |
 | Build the method page and examples viewer into dist/ | `python site/build.py` |
 
 ## Working rules
@@ -40,4 +41,5 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 - After matching changes, rebuild the suite (`--suite`), then validate against `schemas/mdm.request.v0.3`, `schemas/mdm.response.v0.3` and `schemas/party_intelligence.result.v0.1`.
 - The method page must not name the tools or documents used to make it. After editing `site/site.js`, rebuild and open every section and every example view in a browser to check for script errors.
 - The engine (`tools/engine/`) reads one payload and the reference pack and nothing else of a case. It must not import `truth`, open `spec.json`, the truth files, the labels or the answer key. `tests/engine/test_guard.py` enforces it. A change to the builder, the payload or a rule must keep the engine result equal to the key: run `python tools/engine_batch.py --hitl`, then `python tools/compare_to_key.py --all`. A difference that cannot be removed goes in `tools/engine/accepted/<case>.json` with a written reason.
+- The matching steps of the pipeline read less than the key does. The matching service (`tools/engine/mdm_service.py`) reads the party master and, of each group of related parties in it, only the members. Party intelligence (`tools/engine/party_intelligence.py`) reads the MDM request, the MDM response, the audit result and the flags raised before, and opens no file. The pattern, action, reason and chain that the master stores with each group are the expected answers, used only by the key (`tools/matching_response.py`). `tests/engine/test_matching_engine.py` enforces it. After a change to the party master, the matching schemas or either step, run `python tools/matching_request.py --suite`, then `python tools/run_pipeline.py --table`: the pipeline's files must equal the key's.
 - Writing in documents, guides and pages: plain English, no em dashes, no emoji.

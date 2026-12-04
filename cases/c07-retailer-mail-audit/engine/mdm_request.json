@@ -1,0 +1,72 @@
+{
+ "request_id": "REQ-AUD-2026-000164",
+ "case_id": "AUD-2026-000164",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "GL",
+ "policy_period": {
+  "from": "2025-02-01",
+  "to": "2026-02-01"
+ },
+ "states": [
+  "MO"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured"
+   ],
+   "names": [
+    {
+     "name": "Hearthside Bakery LLC",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    }
+   ],
+   "fein": "08-5037110",
+   "addresses": [
+    {
+     "street": "118 North Kirkwood Road",
+     "city": "Kirkwood",
+     "state": "MO",
+     "zip": "63122",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Claire Mondale",
+     "title": "Owner",
+     "evidence": "officers[0].name",
+     "addresses": [
+      {
+       "street": "118 North Kirkwood Road",
+       "city": "Kirkwood",
+       "state": "MO",
+       "zip": "63122",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2025-02-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Hearthside Bakery LLC",
+     "fein": "08-5037110",
+     "street": "118 North Kirkwood Road"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  }
+ ],
+ "links": []
+}
