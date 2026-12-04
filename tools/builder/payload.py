@@ -629,6 +629,14 @@ def build_payload(case, figs):
         out['operations'] = {'mercantile_receipts': [{'merchandise_type': cited(loc(ev_['doc'], f'cell[{i_}][0]')['raw'], [loc(ev_['doc'], f'cell[{i_}][0]')]),
                                                        'wholesale': derived(False, 'The report is of retail sales', [loc(ev_['doc'], ev_['heading'])]),
                                                        'amount': cited(float(D(loc(ev_['doc'], f'cell[{i_}][1]')['raw'].replace(',', ''))), [loc(ev_['doc'], f'cell[{i_}][1]')])} for i_ in ev_['rows']]}
+    if spec.get('exposure_units'):
+        out['exposure_units'] = []
+        for u_ in spec['exposure_units']:
+            rows_ = [loc(u_['doc'], f"cell[{i_}][3]") for i_ in range(len(u_['rows']))]
+            n_ = (D(sum(r_['days'] for r_ in u_['rows'])) / D(365)).quantize(D('0.0001'))
+            out['exposure_units'].append({'state': E(u_['state'], None, sysref('policy.json', 'PP-1')), 'class_code': E(u_['class_code'], None, sysref('policy.json', 'PP-1')),
+                                          'unit': derived('vehicle', 'Each row of the fleet schedule is one vehicle', [loc(u_['doc'], 'cell[0][0]')]),
+                                          'count': derived(float(n_), 'The days each vehicle was in service in the period, added up and divided by 365', rows_)})
     vc_ = [v_ for v_ in spec.get('vehicles_under_contract', []) if v_.get('evidence')]
     if vc_:
         out['contract_vehicles'] = []

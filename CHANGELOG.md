@@ -1331,3 +1331,17 @@ Also for W28: the check for documents that carry a date after today now uses 2 D
 ### 2026-12-04, W28 corrected: the claimed credit is in the premium
 
 The first W28 build verified a safety committee credit that the premium never carried, so a credit that stands changed nothing and a credit that lapsed would have added a charge for a credit never given. The premium chain now applies each credit the policy claims (the percent the filing sets, on the manual premium) before the rule `PREMIUM-CREDIT-VERIFICATION` checks it, so the deposit carries it and the rule reverses it where the certificate does not cover the audited period. W28 now shows a 5 percent credit step: final premium 1,814.90 (was 1,922.06), deposit 13,637.78, return premium credited 12,479.50, adjustment 656.62. No other case claims a credit that needs proof.
+
+### 2026-12-04, case W33: a Florida taxicab company
+
+Cases rebuilt: W33 (new). Result changes: none to the other cases. W33: final premium 46,087.78, deposit 39,130.62, additional premium 6,957.16, outcome complete with additional premium, 5.7151 vehicle years counted at the state payroll per vehicle, and a drug-free workplace credit reversed.
+
+Gulf Breeze Taxi & Shuttle, Inc. (Fort Myers, classes 7370 and 8810, a six-month policy from 1 January to 1 July 2026, so that the Florida payroll per vehicle in force from 1 January 2026 applies and the audit can be done) has twelve cabs that its drivers lease. Florida sets $101,000 of payroll for each vehicle for a year, and the cab fleet schedule gives the days each cab was in service, which the audit turns into vehicle years. The policy claims the drug-free workplace credit, and the certificate lapsed on 31 March 2026, before the end of the audited period.
+
+Changes this needed:
+- **Reference pack.** Florida class 7370 and its rates for both years.
+- **Payload.** `exposure_units` (already in schema 0.4): the unit is a vehicle and the count is the vehicle years, a derived value that cites the days printed for each cab on the fleet schedule.
+- **The answer key and the engine.** Both read the count and give it to the rule `NON-PAYROLL-BASIS`, which adds the state's payroll for each vehicle year to the class, run quietly while the exposure is built and again with its trace in the exposure adjustment stage. The payroll per vehicle is for a year and the count is in years, so a part year needs no change to the rule.
+- **The premium chain.** Both credit steps show: the credit the policy claims (5 percent of the manual premium, in the deposit as well) and its reversal when the certificate does not cover the audited period.
+- **Quality check.** "Taxicab Co." in a class description is not a company.
+- **Definitions.** The field guide has an entry for `exposure_units[].unit`, so every kind of value in the payloads still has a definition.

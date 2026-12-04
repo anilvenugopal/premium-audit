@@ -130,6 +130,7 @@ class Evaluation:
             amt = sum((a['amount'] for a in one.acc['adjustments']), D(0))
             if not amt: continue
             key = (v['state'], v['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['vehicles'].append((v, amt))
+        self.add_units(aud, work)
         work['leased'] = []
         for l in self.spec.get('leased_labor', []):
             end = dt.date.fromisoformat(l['covered_through']) if l.get('covered_through') else None
@@ -574,7 +575,7 @@ class Evaluation:
         if adds:
             scratch = Ctx(self, {}, {}, {}); self.engine.run('ADD-CLASS-OR-STATE-AT-AUDIT', scratch, additions=adds)
             ctx.vars['held_states'] = {h['state'] for h in scratch.acc.get('held_additions', [])}
-        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None, vehicles=[self.vehicle_item(v) for v, _ in work.get('vehicles', [])] or None)
+        self.run_stage('exposure_adjustment', ctx, components=work.get('components') or None, overtime=work.get('overtime_items') or None, vehicles=[self.vehicle_item(v) for v, _ in work.get('vehicles', [])] or None, units=[self.unit_item(u) for u, _ in work.get('units', [])] or None)
         if not noncompliant:
             self.run_stage('finding', ctx)
             std, fin = self.premium(aud, ctx.acc['steps']); ctx.vars.update(std=std, fin=fin)
@@ -587,6 +588,20 @@ class Evaluation:
         """The work of each subcontractor whose payments were all covered by its own workers compensation. Such a subcontractor is classed by its own work, so the rule MULTIPLE-BASIC-CLASSES moves nothing for it."""
         return [{'state': s['state'], 'class_code': s['class_code'], 'amount': m(sum((D(str(x['amount'])) for x in s['payments']), D(0))), 'insured_subcontractor': True}
                 for s in self.spec.get('subcontractors', []) if s['payments'] and all(x.get('covered', s.get('insured', True)) for x in s['payments'])]
+
+    def unit_item(self, u):
+        """A count of units that is not payroll, as NON-PAYROLL-BASIS reads it. The count of vehicles is the vehicle years: the days each vehicle was in service in the period, over 365."""
+        return {'state': u['state'], 'class_code': u['class_code'], 'unit': u['unit'], 'count': D(str(u['count'])) if u.get('count') is not None else (D(sum(r['days'] for r in u['rows'])) / D(365)).quantize(D('0.0001'))}
+
+    def add_units(self, aud, work):
+        """The payroll the state sets for a count of vehicles, volunteers or athlete weeks (NON-PAYROLL-BASIS, run quietly here and again with its trace in the exposure adjustment stage)."""
+        work['units'] = []
+        for u in self.spec.get('exposure_units', []):
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('NON-PAYROLL-BASIS', one, units=[self.unit_item(u)])
+            amt = sum((a['amount'] for a in one.acc['adjustments']), D(0))
+            if not amt: continue
+            key = (u['state'], u['class_code']); aud[key] = aud.get(key, D(0)) + amt; work['units'].append((u, amt))
 
     def vehicle_item(self, v):
         return {'vendor': v['name'], 'state': v['state'], 'class_code': v['class_code'], 'contract_price': D(str(v['contract_price'])), 'fuel_maintenance': D(str(v.get('fuel_maintenance', 0))),

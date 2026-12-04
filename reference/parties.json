@@ -2879,6 +2879,40 @@
    ],
    "send_to_matching": true,
    "phone": "(610) 555-0118"
+  },
+  {
+   "party_id": "ORG-0096",
+   "legal_name": "Gulf Breeze Taxi & Shuttle, Inc.",
+   "entity_type": "corporation",
+   "fein": "96-7210385",
+   "names": [
+    {
+     "name": "Gulf Breeze Taxi & Shuttle, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Gulf Breeze Taxi",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "3318 Cleveland Avenue",
+     "city": "Fort Myers",
+     "state": "FL",
+     "zip": "33901"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W33",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(239) 555-0171"
   }
  ],
  "people": [
@@ -4666,6 +4700,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0090",
+   "name": "Nestor Villaverde",
+   "names": [
+    {
+     "name": "Nestor Villaverde",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W33",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0091",
+   "name": "Patrice Ouellette",
+   "names": [
+    {
+     "name": "Patrice Ouellette",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W33",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5250,6 +5320,13 @@
   {
    "from": "PER-0088",
    "to": "ORG-0095",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0090",
+   "to": "ORG-0096",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"

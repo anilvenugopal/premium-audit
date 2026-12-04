@@ -83,6 +83,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
                   'line': pl.line, 'named_insureds': [n['entity_id'] for n in pol['named_insureds']], 'stop_gap_states': [val(s) for s in pol['stop_gap_states']], 'federal_endorsements': [val(f) for f in pol['federal_endorsements']],
                   'endorsements': [{'change_type': val(e['change_type']), 'waiver_type': val(e.get('waiver_type')), 'classes': [val(c) for c in e.get('classes') or []] or None, 'state': pl.state} for e in pol['endorsements']],
                   'estimates': [{'state': k[0], 'class_code': k[1], 'amount': str(v)} for k, v in self.estimates.items()]}
+        eu = [{'state': val(u.get('state')) or pl.state, 'class_code': val(u.get('class_code')), 'unit': val(u['unit']), 'count': str(val(u['count']))} for u in p.get('exposure_units', []) if val(u.get('unit')) and val(u.get('count')) is not None]
         pcs = [{'type': val(c['type']), 'state': val(c.get('state')) or pl.state, 'from': val(c.get('certified_from')), 'to': val(c.get('certified_to'))} for c in pol.get('premium_credits', []) if val(c.get('type'))]
         if pcs: policy['premium_credits'] = pcs
         ap = pol.get('audit_period')
@@ -99,6 +100,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         spec = {'policy': policy, 'carrier': pl.carrier, 'expected': {}, 'documents': [], 'tolerance': {},
                 'audit': {'audit_id': p['header']['audit_id'], 'engagement_id': p['header']['engagement_id'], 'completed_at': (pl.completed_on or str(pl.eff)) + 'T00:00:00Z', 'records_requested': [r['record_type'] for r in p['audit_workflow']['records_requested']],
                           'response': 'none' if self.no_response() else None}}
+        if eu: spec['exposure_units'] = eu      # counts of vehicles, volunteers or athlete weeks, which the state turns into payroll
         nt = p['audit_workflow'].get('notice')
         if nt and val(nt.get('sent_at')): spec['audit']['notice'] = {'sent_at': val(nt['sent_at']), 'method': val(nt.get('method'))}      # the notice of additional premium is checked against the state's deadline
         dd = p['audit_workflow'].get('dispute_date')
@@ -139,6 +141,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
             self.add_worker(w, offs.get(w['worker_id']), aud, held, work)
         self.add_off_register(work)
         self.add_contractor_exposure(aud, held, work)
+        self.add_units(aud, work)
         self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}
         return {k: m(v) for k, v in aud.items()}, held, work
 

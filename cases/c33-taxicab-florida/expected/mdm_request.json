@@ -1,0 +1,78 @@
+{
+ "request_id": "REQ-AUD-2026-000829",
+ "case_id": "AUD-2026-000829",
+ "trigger": "audit",
+ "format_version": "0.3",
+ "line": "WC",
+ "policy_period": {
+  "from": "2026-01-01",
+  "to": "2026-07-01"
+ },
+ "states": [
+  "FL"
+ ],
+ "parties": [
+  {
+   "party_id": "P1",
+   "kind": "organization",
+   "roles": [
+    "named_insured",
+    "employer_in_records"
+   ],
+   "names": [
+    {
+     "name": "Gulf Breeze Taxi & Shuttle, Inc.",
+     "type": "legal",
+     "evidence": "policy.named_insureds[0].name"
+    },
+    {
+     "name": "Gulf Breeze Taxi",
+     "type": "trade",
+     "evidence": "policy.named_insureds[0].other_names[0].name"
+    }
+   ],
+   "fein": "96-7210385",
+   "addresses": [
+    {
+     "street": "3318 Cleveland Avenue",
+     "city": "Fort Myers",
+     "state": "FL",
+     "zip": "33901",
+     "use": "street",
+     "evidence": "policy.named_insureds[0].addresses[0].address"
+    }
+   ],
+   "officers": [
+    {
+     "name": "Nestor Villaverde",
+     "title": "President",
+     "evidence": "workers[6].name",
+     "addresses": [
+      {
+       "street": "3318 Cleveland Avenue",
+       "city": "Fort Myers",
+       "state": "FL",
+       "zip": "33901",
+       "use": "street",
+       "evidence": "officers[0].addresses[0].address"
+      }
+     ]
+    }
+   ],
+   "known_match": {
+    "mdm_party_id": null,
+    "matched_on": "2026-01-01",
+    "matched_by": "fein",
+    "confidence": 0.99,
+    "attributes_at_match": {
+     "legal_name": "Gulf Breeze Taxi & Shuttle, Inc.",
+     "fein": "96-7210385",
+     "street": "3318 Cleveland Avenue"
+    },
+    "source": "prior_audit",
+    "auditor_decision": "confirmed"
+   }
+  }
+ ],
+ "links": []
+}

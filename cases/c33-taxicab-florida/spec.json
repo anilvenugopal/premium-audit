@@ -1,0 +1,728 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W33",
+ "folder": "c33-taxicab-florida",
+ "seed": 5233,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0079:legal_name}}",
+ "policy": {
+  "number": "WC-FL-7210946",
+  "effective": "2026-01-01",
+  "expiration": "2026-07-01",
+  "primary_state": "FL",
+  "states_3a": [
+   "FL"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "1.08",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "FL",
+    "class_code": "7370",
+    "amount": "640000"
+   },
+   {
+    "state": "FL",
+    "class_code": "8810",
+    "amount": "23000"
+   }
+  ],
+  "endorsements": [],
+  "premium_credits": [
+   {
+    "type": "drug_free_workplace",
+    "state": "FL",
+    "doc": "dfw-cert",
+    "from": "2025-04-01",
+    "to": "2026-03-31"
+   }
+  ],
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0096:legal_name}}",
+   "trade": "{{ORG-0096:names.1}}",
+   "address": "{{ORG-0096:street.street}}",
+   "city": "{{ORG-0096:street.csz}}",
+   "state": "FL",
+   "ui_account": "3320715",
+   "area_code": 239,
+   "signer": "{{PER-0090:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0091:legal_name}}",
+   "ein": "{{ORG-0096:fein}}",
+   "phone": "{{ORG-0096:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "FL",
+   "city": "Fort Myers"
+  }
+ ],
+ "state_forms": {
+  "FL": {
+   "agency": "FLORIDA DEPARTMENT OF REVENUE",
+   "title": "EMPLOYER'S QUARTERLY REPORT",
+   "form_id": "RT-6",
+   "taxable_wage_base": 7000,
+   "rate": 2.7
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-12-19",
+  "last": "2026-07-17"
+ },
+ "overtime_hours": {
+  "default": 2
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Marisol Quintana",
+   "entity": "E1",
+   "dept": "OPERATIONS",
+   "kind": "hourly",
+   "rate": 17.5,
+   "state": "FL",
+   "location": "L1",
+   "title": "Dispatcher",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7370",
+    "audited": "7370"
+   },
+   "field": true,
+   "ssn": "954-46-1127"
+  },
+  {
+   "id": "101",
+   "name": "Terrence Pickett",
+   "entity": "E1",
+   "dept": "OPERATIONS",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "FL",
+   "location": "L1",
+   "title": "Dispatcher",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7370",
+    "audited": "7370"
+   },
+   "field": true,
+   "ssn": "949-41-8836"
+  },
+  {
+   "id": "102",
+   "name": "Yolanda Sistrunk",
+   "entity": "E1",
+   "dept": "OPERATIONS",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Dispatcher",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7370",
+    "audited": "7370"
+   },
+   "field": true,
+   "ssn": "958-45-2290"
+  },
+  {
+   "id": "103",
+   "name": "Gustavo Arriaga",
+   "entity": "E1",
+   "dept": "OPERATIONS",
+   "kind": "hourly",
+   "rate": 26.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Garage Mechanic",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7370",
+    "audited": "7370"
+   },
+   "field": true,
+   "ssn": "946-40-6618"
+  },
+  {
+   "id": "104",
+   "name": "Lamar Heyward",
+   "entity": "E1",
+   "dept": "OPERATIONS",
+   "kind": "hourly",
+   "rate": 24.0,
+   "state": "FL",
+   "location": "L1",
+   "title": "Garage Mechanic",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7370",
+    "audited": "7370"
+   },
+   "field": true,
+   "ssn": "961-44-3071"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0091:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 46000,
+   "state": "FL",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "952-48-9942"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0090:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 80000,
+   "state": "FL",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0,
+   "class": {
+    "insured": "7370",
+    "audited": "7370"
+   },
+   "ssn": "947-43-5504",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "included"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-3902",
+  "operations_description": "Taxicab and airport shuttle service in Lee County, Florida.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0090:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0096:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2025-07-01",
+  "period_end": "2026-01-01",
+  "exposure": [
+   {
+    "state": "FL",
+    "class_code": "7370",
+    "basis": "payroll",
+    "amount": "655400.00"
+   },
+   {
+    "state": "FL",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "21000.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Cabs counted at the state payroll per vehicle. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000829",
+  "engagement_id": "ENG-2026-000452",
+  "audit_type": "telephone",
+  "completed_at": "2026-08-12T00:00:00Z",
+  "records_received_date": "2026-07-21",
+  "requested_date": "2026-07-07",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-07-07",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Taxicab and airport shuttle service",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "vehicle_payroll_and_lapsed_credit"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Gulf Breeze audit records.pdf",
+   "lines": [
+    "From: {{PER-0091:legal_name}} <patrice@gulfbreezetaxi.com>",
+    "Sent: Tuesday, July 21, 2026 9:50 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ran from January 1 to July 1. We run taxicabs and airport shuttles out of Fort Myers, and our drivers lease the cabs from us by the week.",
+    "Our dispatchers and mechanics are on payroll. The cab schedule shows the days each cab was in service. Our drug-free workplace certificate is attached. We have not yet received the renewal.",
+    "{{PER-0091:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Gulf Breeze 941s.pdf",
+   "treatment": "scanned",
+   "order": [
+    "941-2026-Q1",
+    "941-2026-Q2"
+   ]
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Gulf Breeze 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Gulf Breeze 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "FL wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2026-Q1",
+    "ui-2026-Q2"
+   ]
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "FL",
+   "quarter": "2026-Q1",
+   "bundle": "FL wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "FL",
+   "quarter": "2026-Q2",
+   "bundle": "FL wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Southwest Florida Payroll",
+   "client_id": "SWF-5127",
+   "from": "2026-01-01",
+   "to": "2026-06-30",
+   "file": "Gulf Breeze payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Gulf Breeze.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0096:legal_name}}",
+    "policy": "WC-FL-7210946",
+    "period": "01/01/2026 - 07/01/2026",
+    "class_rows": [
+     [
+      "FL",
+      "7370",
+      "Taxicab",
+      "Dispatch, garage and office",
+      "see register"
+     ],
+     [
+      "FL",
+      "8810",
+      "Clerical",
+      "Office",
+      "46,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0090:legal_name}} - President - included - 80,000"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "7/17/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-FL-7210946.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0079:legal_name}}",
+    "policy_number": "WC-FL-7210946",
+    "period_from": "01/01/2026",
+    "period_to": "07/01/2026",
+    "name": "{{ORG-0096:legal_name}}",
+    "fein": "{{ORG-0096:fein}}",
+    "address": "{{ORG-0096:street.street}}",
+    "city": "{{ORG-0096:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "FL"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "39,130.62",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 09 03 01",
+      "Florida Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "FL annual report Gulf Breeze Taxi 2026.pdf",
+   "content": {
+    "state_title": "Florida Department of State, Division of Corporations",
+    "form_title": "Annual Report, Florida Profit Corporation",
+    "control_number": "P19000051884",
+    "jurisdiction": "Florida",
+    "year": "2026",
+    "filed": "03/09/2026",
+    "name": "{{ORG-0096:legal_name}}",
+    "principal_address": "{{ORG-0096:street.street}}",
+    "principal_city": "{{ORG-0096:street.csz}}",
+    "agent_name": "{{PER-0090:legal_name}}",
+    "agent_address": "{{ORG-0096:street.street}}",
+    "agent_city": "{{ORG-0096:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0090:legal_name}}",
+      "President",
+      "{{ORG-0096:street.street}}, {{ORG-0096:street.csz}}"
+     ],
+     [
+      "{{PER-0090:legal_name}}",
+      "Director",
+      "{{ORG-0096:street.street}}, {{ORG-0096:street.csz}}"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "fleet",
+   "type": "table_document",
+   "file": "Cab fleet schedule January to June 2026.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "header": [
+     "{{ORG-0096:legal_name}}",
+     "Cab fleet schedule",
+     "Days each cab was in service, 01/01/2026 to 06/30/2026",
+     "Cabs are driven by drivers who lease them by the week and are not on payroll"
+    ],
+    "cols": [
+     "Cab",
+     "Year and make",
+     "In service from",
+     "Days in service"
+    ],
+    "widths": [
+     70,
+     170,
+     110,
+     90
+    ],
+    "font": 9,
+    "row_h": 16,
+    "rows": [
+     [
+      "Cab 01",
+      "2021 Toyota Camry",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 02",
+      "2021 Toyota Camry",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 03",
+      "2020 Ford Fusion",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 04",
+      "2020 Ford Fusion",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 05",
+      "2022 Toyota Sienna",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 06",
+      "2022 Toyota Sienna",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 07",
+      "2019 Chevrolet Impala",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 08",
+      "2019 Chevrolet Impala",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 09",
+      "2023 Toyota Camry",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 10",
+      "2023 Toyota Camry",
+      "01/01/2026",
+      "181"
+     ],
+     [
+      "Cab 11",
+      "2024 Hyundai Sonata",
+      "02/10/2026",
+      "141"
+     ],
+     [
+      "Cab 12",
+      "2018 Ford Fusion",
+      "01/01/2026",
+      "135"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "dfw-cert",
+   "type": "text_document",
+   "file": "Drug-free workplace certificate.pdf",
+   "record_type": "other",
+   "content": {
+    "doc_type": "other",
+    "letterhead": [
+     "STATE OF FLORIDA",
+     "DEPARTMENT OF FINANCIAL SERVICES",
+     "DIVISION OF WORKERS' COMPENSATION"
+    ],
+    "title": "DRUG-FREE WORKPLACE PROGRAM CERTIFICATE",
+    "paragraphs": [
+     "This certifies that the employer named below has a drug-free workplace program that meets the requirements of the Division.",
+     "Employer: {{ORG-0096:legal_name}}     FEIN on file",
+     [
+      "field",
+      "credit_effective",
+      "Certified from: 04/01/2025",
+      "04/01/2025"
+     ],
+     [
+      "field",
+      "credit_expiration",
+      "Certified through: 03/31/2026",
+      "03/31/2026"
+     ],
+     "Certificate number: DFW 2504418",
+     "The certification must be renewed each year. A lapse ends the premium credit from the date of the lapse."
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2026-Q1",
+   "file": "RT-6 Q1 2026 copy.pdf",
+   "treatment": "faxed",
+   "description": "The first quarter 2026 Florida wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W33: {{ORG-0096:names.1}}, Fort Myers, Florida\n\nWorkers' compensation final audit, telephone audit. Policy WC-FL-7210946, 1 January 2026 to 1 July 2026, written by {{ORG-0012:legal_name}}. Florida only (NCCI, administered rates). The policy is for six months because a policy that runs the whole of 2026 cannot yet be audited.\n\n## The insured's year\n\n{{ORG-0096:names.1}} runs taxicabs and airport shuttles in Lee County. It has twelve cabs, and its drivers lease them by the week and are not on payroll. Its dispatchers, mechanics and office staff are on payroll. The cabs are rated in Florida class 7370 (Taxicab Co.), with the office in 8810.\n\nFor a taxicab company whose drivers are not employees the state sets the payroll for each vehicle. For policies from 1 January 2026 Florida sets $101,000 of payroll for each vehicle for a year. The cab fleet schedule shows the days each cab was in service from 1 January to 30 June 2026: ten cabs for 181 days, one placed in service on 10 February and one retired on 15 May.\n\nThe policy claims the Florida drug-free workplace credit, 5 percent of the manual premium, and the deposit carries it. The insured's drug-free workplace certificate runs from 1 April 2025 to 31 March 2026. It lapsed in the middle of the policy, and the renewal had not arrived by the time of the audit.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first quarter 2026 Florida wage report arrived twice, once by fax |\n\n## Expected results\n\nThe audit counts the vehicles as vehicle years: the days each cab was in service, added up and divided by 365, is 5.7151 vehicle years. Florida's payroll for each vehicle gives $577,225.10 of payroll in class 7370, which is added to the payroll of the dispatchers, mechanics and officer. The audited payroll in class 7370 is higher than the estimate, so F1 raises an additional premium, and the overtime premium is excluded under F8.\n\nThe drug-free workplace certificate does not cover the whole audited period, so the credit is reversed. The reversal is 5 percent of the manual premium and cancels the credit the policy gave. The outcome is complete with additional premium.\n",
+ "guide": {
+  "summary": "A Florida taxicab company whose drivers lease the cabs, so the state sets the payroll for each vehicle, and whose drug-free workplace certificate lapsed in the middle of the policy, so the credit it claimed is reversed.",
+  "scenario": "Gulf Breeze Taxi & Shuttle, Inc. runs twelve cabs in Fort Myers, rated in Florida class 7370 with its office in 8810. Its policy with Peachstate Mutual Insurance Company ran from 1 January 2026 to 1 July 2026.\n\nIts drivers lease the cabs and are not on payroll. For such a company Florida sets payroll for each vehicle, $101,000 a year from 1 January 2026. The fleet schedule gives the days each cab was in service, and the audit turns the days into vehicle years.\n\n| Item | Value |\n| --- | --- |\n| Cabs | 12 |\n| Days in service, all cabs | 2,086 |\n| Vehicle years | 5.7151 |\n| Payroll set per vehicle year | $101,000 |\n| Payroll set for the fleet | $577,225.10 |\n\nThe policy claims the drug-free workplace credit at 5 percent of the manual premium. The certificate runs to 31 March 2026, which is before the end of the audited period, so the audit reverses the credit. The result shows two premium credit steps: the credit the policy claimed, and its reversal. The first quarter 2026 wage report arrived twice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2026-Q1": "Form 941, first quarter 2026",
+   "941-2026-Q2": "Form 941, second quarter 2026",
+   "ui-2026-Q1": "Florida RT-6 wage report, first quarter 2026. Planted: it arrived twice",
+   "ui-2026-Q2": "RT-6, second quarter 2026",
+   "reg": "The payroll register for January to June 2026, for the dispatchers, mechanics and office",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page with the two classes",
+   "sos": "The Florida annual report, naming the President",
+   "fleet": "The cab fleet schedule, with the days each cab was in service",
+   "dfw-cert": "The drug-free workplace certificate, from 1 April 2025 to 31 March 2026"
+  },
+  "provenance_examples": [
+   "Two values show W33's evidence.",
+   "",
+   "The vehicle years the rule read, as a derived value citing the days printed for each cab:",
+   "",
+   "```json\n{\n  \"unit\": \"vehicle\",\n  \"count\": 5.7151\n}\n```",
+   "",
+   "The two premium steps for the credit:",
+   "",
+   "```json\n[\n  {\"step\": \"premium_credit\", \"input\": 45734.59, \"factor\": -5.0, \"output\": 47106.63},\n  {\"step\": \"premium_credit\", \"input\": 45734.59, \"factor\": 5.0, \"output\": 49393.36}\n]\n```"
+  ]
+ },
+ "exposure_units": [
+  {
+   "state": "FL",
+   "class_code": "7370",
+   "unit": "vehicle",
+   "doc": "fleet",
+   "rows": [
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 181
+    },
+    {
+     "days": 141
+    },
+    {
+     "days": 135
+    }
+   ]
+  }
+ ]
+}

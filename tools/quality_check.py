@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 from parties import load_spec, index
 import provenance_check
 BAD_WORDS = re.compile(r'\b(synthetic|dummy|sample|fake|test data|lorem|placeholder|generated)\b', re.I)
-NOISE_COMPANIES = re.compile(r'^(check date|employee|s corp|s u ?s|state,? corp|limited liability company|pay|equipment|tip|classification|for-profit corp|business corp|stock corp|report |profit corp|.*profit corp|.*commission|.*regulatory affairs|massachusetts, corp|.*state corp|domestic business corp|.*for-profit corp|.*limited liability company|.*entity corp|s u\.?s\.?)\b', re.I)
+NOISE_COMPANIES = re.compile(r'^(taxicab co|check date|employee|s corp|s u ?s|state,? corp|limited liability company|pay|equipment|tip|classification|for-profit corp|business corp|stock corp|report |profit corp|.*profit corp|.*commission|.*regulatory affairs|massachusetts, corp|.*state corp|domestic business corp|.*for-profit corp|.*limited liability company|.*entity corp|s u\.?s\.?)\b', re.I)
 norm = lambda s: re.sub(r'\s+', ' ', str(s)).strip()
 
 class Report:
