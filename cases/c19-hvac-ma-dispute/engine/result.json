@@ -1047,6 +1047,36 @@
    "explanation": "Outcome check read its fields and raised outcome"
   },
   {
+   "rule_id": "APPEAL-AND-REAUDIT-WINDOWS",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "audit_workflow.notice",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "classification_rules",
+     "key": {
+      "state": "ALL",
+      "rule_id": "reaudit_lookback_years",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-07-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "windows": 1,
+    "refused": 0
+   },
+   "explanation": "Windows: 0 requests refused"
+  },
+  {
    "rule_id": "F1",
    "version": "1.0",
    "inputs": [
@@ -1933,6 +1963,7 @@
     "premium": 399.0
    }
   ],
-  "no_exposure": false
+  "no_exposure": false,
+  "correction_type": "revised_audit"
  }
 }

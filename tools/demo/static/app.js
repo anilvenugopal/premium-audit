@@ -87,7 +87,7 @@ async function drawTab() {
     else if (tab === 'engine' || tab === 'hitl') {
       const r = await output(tab === 'engine' ? 'result' : 'hitl_result');
       if (!r) h = `<div class="empty">The engine has not run on this payload.<br><br><button class="act" data-act="audit">Run the engine</button></div>`;
-      else { useContext({ result: r }); h = banner(tab === 'engine' ? 'Produced by the audit engine from the payload and the reference tables. It read no answer key.' : `Produced after ${((S.run.steps.hitl || {}).applied)} decision${((S.run.steps.hitl || {}).applied) === 1 ? '' : 's'} from the answer sheet, which plays the auditor.`) + '<div style="margin-top:14px"></div>' + R.renderResult(); }
+      else { useContext({ result: r }); h = banner(tab === 'engine' ? 'Produced by the audit engine from the payload and the reference tables. It read no answer key.' : `Produced after ${((S.run.steps.hitl || {}).applied)} decision${((S.run.steps.hitl || {}).applied) === 1 ? '' : 's'} from the answer sheet, which plays the auditor.`) + resultView(r); }
     }
     else if (tab === 'matching') h = await matchingHtml();
     else if (tab === 'key') {
@@ -95,12 +95,15 @@ async function drawTab() {
       if (!S.key) h = `<div class="empty">The answer key is hidden.</div>`;
       else if (S.info.kind === 'application') h = banner('The answer key for this application: the expected matching and party intelligence files.', 'key') + jsonBlock(S.key);
       else { const hasAfter = !!S.key.after_hitl; const mode = S.sub.key || 'before'; useContext({ result: mode === 'after' && hasAfter ? S.key.after_hitl : S.key.result });
-        h = banner('The answer key. It is computed from the case record, not from the payload, and no step of the pipeline reads it.', 'key') + (hasAfter ? subTabs('key', [['before', 'Before decisions'], ['after', 'After decisions']], 'before') : '<div style="margin-top:14px"></div>') + R.renderResult(); }
+        h = banner('The answer key. It is computed from the case record, not from the payload, and no step of the pipeline reads it.', 'key') + (hasAfter ? subTabs('key', [['before', 'Before decisions'], ['after', 'After decisions']], 'before') : '') + resultView(mode === 'after' && hasAfter ? S.key.after_hitl : S.key.result); }
     }
     else if (tab === 'compare') h = await compareHtml();
   } catch (e) { h = `<div class="empty">This view could not be drawn.<br><span class="muted">${esc(e.message)}</span></div>`; }
   v.innerHTML = h;
 }
+// a result as a form, or with every field in a tree. The context is already set to the result.
+const HOWLINK = '<p class="howlink"><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>';
+function resultView(r) { const mode = S.sub.rv || 'form'; return subTabs('rv', [['form', 'As a form'], ['all', 'All fields']], 'form') + (mode === 'all' ? R.renderTree(r) + HOWLINK : R.renderResult()); }
 const jsonBlock = j => `<pre style="background:var(--sheet);border:1px solid var(--rule);padding:12px;overflow:auto;max-height:70vh;font-size:12px">${esc(JSON.stringify(j, null, 1))}</pre>`;
 async function matchingHtml() {
   const [q, p, i] = await Promise.all(['mdm_request', 'mdm_response', 'party_intelligence'].map(output));
@@ -113,7 +116,7 @@ async function compareHtml() {
   try {
     const c = await api('GET', `/api/runs/${S.id}/compare/${cur}`);
     const rows = c.rows || [...c.open_differences.map(t => ({ path: t, accepted: null })), ...c.accepted_differences.map(t => ({ path: t, accepted: 'accepted', kind: null }))];
-    body = `<div class="summary"><div><b>${c.open}</b>open differences</div><div><b>${c.accepted}</b>accepted differences</div></div>` + (rows.length ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Where</th><th>Answer key</th><th>Engine</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td class="mono">${esc(r.path)}</td><td class="mono">${esc(JSON.stringify(r.key ?? ''))}</td><td class="mono">${esc(JSON.stringify(r.engine ?? ''))}</td><td><span class="chip ${r.accepted ? 'acc' : 'open'}">${r.accepted ? 'Accepted' + (r.kind ? ': ' + esc(r.kind.replace('_', ' ')) : '') : 'Open'}</span>${r.accepted && r.accepted !== 'accepted' ? `<div style="margin-top:4px;font-size:12.5px">${esc(r.accepted)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No differences. The engine's output equals the answer key's.</div>`);
+    body = `<div class="summary"><div><b>${c.open}</b>open differences</div><div><b>${c.accepted}</b>accepted differences</div>${c.rules_ran ? `<div><b>${c.rules_ran.key} and ${c.rules_ran.engine}</b>rules ran, in the key and in the engine</div>` : ''}</div>` + (rows.length ? `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Where</th><th>Answer key</th><th>Engine</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.accepted ? 'acc' : 'open'}"><td class="mono">${esc(r.path)}</td><td class="mono">${esc(JSON.stringify(r.key ?? ''))}</td><td class="mono">${esc(JSON.stringify(r.engine ?? ''))}</td><td><span class="chip ${r.accepted ? 'acc' : 'open'}">${r.accepted ? 'Accepted' + (r.kind ? ': ' + esc(r.kind.replace('_', ' ')) : '') : 'Open'}</span>${r.accepted && r.accepted !== 'accepted' ? `<div style="margin-top:4px;font-size:12.5px">${esc(r.accepted)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No differences. The engine's output equals the answer key's.</div>`);
   } catch (e) { body = `<div class="empty">${esc(e.message)}</div>`; }
   return banner('The engine output compared with the answer key. A difference with a written note is accepted. Anything else is open.', 'key') + subTabs('compare', stages.map(s => [s, { audit: 'Audit', hitl: 'After decisions', mdm: 'Matching' }[s]]), stages[0]) + body;
 }
@@ -140,6 +143,7 @@ $('#main').addEventListener('click', async e => {
   const a = e.target.closest('[data-act]'); if (a) { a.disabled = true; return act(a.dataset.act); }
   const t = e.target.closest('[data-tab]'); if (t) { S.tab = t.dataset.tab; return draw(); }
   const sb = e.target.closest('[data-sub]'); if (sb) { const [k, v] = sb.dataset.sub.split(':'); S.sub[k] = v; return drawTab(); }
+  const rb2 = e.target.closest('[data-rule]'); if (rb2) { e.preventDefault(); return openRule(rb2); }
   const inf = e.target.closest('.info'); if (inf) { e.preventDefault(); return showPop(inf); }
   const bx = e.target.closest('[data-r]'); if (bx) return openDrawer(R.getRegistry()[+bx.dataset.r], bx);
   const rb = e.target.closest('.row-btn'); if (rb) { const x = document.getElementById(rb.dataset.row); const open = x.hidden; x.hidden = !open; rb.setAttribute('aria-expanded', String(open)); return; }
@@ -151,6 +155,18 @@ function showPop(btn) {
   const r = btn.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + window.innerWidth - 350)) + 'px'; pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
 }
 document.addEventListener('click', e => { if (!e.target.closest('.info') && !e.target.closest('#pop')) $('#pop').hidden = true; });
+const ruleCache = {};
+async function openRule(btn) {
+  const id = btn.dataset.rule, res = R.currentResult();
+  try {
+    const rule = ruleCache[id] ||= await api('GET', '/api/rules/' + encodeURIComponent(id)); const focus = {};
+    if (btn.dataset.step !== undefined && res) focus.step = res.premium.steps[+btn.dataset.step];
+    if (btn.dataset.check && res) focus.check = res.checks.find(c => c.check_id === btn.dataset.check);
+    if (btn.dataset.outcome) focus.outcome = true;
+    const c = R.ruleDrawerContent(rule, res, focus); $('#dr-title').textContent = c.title; $('#dr-body').innerHTML = c.body;
+    if (sel) sel.classList.remove('sel'); sel = null; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); $('#dr-close').focus();
+  } catch (e) { S.msg = e.message; }
+}
 let sel = null;
 function openDrawer(item, el) {
   const c = R.drawerContent(item); $('#dr-title').textContent = c.title; $('#dr-body').innerHTML = c.body;

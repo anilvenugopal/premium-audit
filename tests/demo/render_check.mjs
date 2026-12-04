@@ -1,8 +1,8 @@
 // Renders every payload and result of the library with the explorer's renderers and fails on any error. Run by tests/demo/test_render.py.
 import fs from 'node:fs'; import path from 'node:path';
 import * as R from '../../tools/demo/static/js/render.js';
-const root = path.resolve(process.argv[2]); const defs = JSON.parse(fs.readFileSync(process.argv[3]));
-const out = { cases: 0, payload_html: 0, result_html: 0, tree_nodes: 0, errors: [] };
+const root = path.resolve(process.argv[2]); const defs = JSON.parse(fs.readFileSync(process.argv[3])); const rules = JSON.parse(fs.readFileSync(process.argv[4]));
+const out = { cases: 0, payload_html: 0, result_html: 0, tree_nodes: 0, rule_panels: 0, rule_buttons: 0, errors: [] };
 const files = [];
 for (const c of fs.readdirSync(path.join(root, 'cases')).filter(x => /^c\d\d/.test(x))) files.push({ id: 'w' + parseInt(c.slice(1, 3)), dir: path.join(root, 'cases', c) });
 for (const f of files) {
@@ -22,7 +22,9 @@ for (const f of files) {
     for (const rp of ['expected/result.json', 'engine/result.json']) {
       const r = JSON.parse(fs.readFileSync(path.join(f.dir, rp)));
       R.setContext({ id: f.id, insured: ni.name.value, docs, docUrl: () => null, payload: p, result: r, key: f.id }, defs);
-      out.result_html += R.renderResult().length;
+      const html = R.renderResult(); out.result_html += html.length; out.rule_buttons += (html.match(/data-rule=/g) || []).length;
+      for (const id of new Set(r.trace.map(t => t.rule_id))) { if (!rules[id]) throw new Error('no rule record for ' + id); R.ruleDrawerContent(rules[id], r, {}); out.rule_panels++; }
+      R.renderTree(r); for (let i = 0; i < 40; i++) R.treeChildren(i);
     }
     out.cases++;
   } catch (e) { out.errors.push(f.id + ': ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }

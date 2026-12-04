@@ -89,6 +89,8 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         spec = {'policy': policy, 'carrier': pl.carrier, 'expected': {}, 'documents': [], 'tolerance': {},
                 'audit': {'audit_id': p['header']['audit_id'], 'engagement_id': p['header']['engagement_id'], 'completed_at': (pl.completed_on or str(pl.eff)) + 'T00:00:00Z', 'records_requested': [r['record_type'] for r in p['audit_workflow']['records_requested']],
                           'response': 'none' if self.no_response() else None}}
+        dd = p['audit_workflow'].get('dispute_date')
+        if p['header'].get('stage') == 'revised' and dd and val(dd): spec['revision'] = {'_running': 'revised', 'dispute_date': val(dd)}      # a revised audit is checked against the window for a dispute
         prof = self.profile
         if prof.principal_business: spec['principal_business'] = True
         if prof.refund_deadline: spec['return_premium_deadline'] = True
@@ -316,7 +318,16 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         names = {norm(val(w['name'])): w['worker_id'] for w in self.pl.p['workers']}
         return [{'claim_id': c['claim_id'], 'matched_worker_id': names.get(norm(val(c['claimant_name']))), 'matched': norm(val(c['claimant_name'])) in names} for c in self.pl.p['claims']]
 
-    def federal_forms(self): return []
+    def federal_forms(self):
+        """Form 940 against the payroll the payload holds, for each Form 940 among the payroll sources: the total payments to all employees on the form, and the pay of the same entity in the same calendar year (tips are not paid through payroll)."""
+        out = []
+        for src in self.pl.p['sources']['payroll']:
+            if src['source_type'] != 'form_940' or dec(src['amount']) is None: continue
+            year = int((src['amount'].get('valid') or {}).get('from', '')[:4] or 0); ent = src['entity_id']
+            total = sum((dec(c['amount']) or D(0) for w in self.pl.p['workers'] if w['entity_id'] == ent for c in w['pay_components']
+                         if c['component'] != 'tips' and c['amount']['status'] == 'stated' and int(c['period_start'][:4]) == year and int(c['period_end'][:4]) == year), D(0))
+            out.append({'form': '940', 'year': str(year), 'audited_payroll': m(total), 'form_total': dec(src['amount']), 'entity_id': ent})
+        return out
 
     def reconciliation(self): return []
 

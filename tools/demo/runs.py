@@ -218,7 +218,8 @@ def compare(rid, stage):
         if not os.path.exists(eng): raise RunError('That step has not been run')
         if not os.path.exists(keyp): raise RunError('The library has no key for the state after the decisions. Run python tools/demo/prepare.py')
         rows = C.compare_paths(keyp, eng, it.labels_path, it.code)
-        return {'stage': stage, 'rows': rows, 'open': len([r for r in rows if not r['accepted']]), 'accepted': len([r for r in rows if r['accepted']])}
+        rules = {'key': len(json.load(open(keyp))['trace']), 'engine': len(json.load(open(eng))['trace'])}
+        return {'stage': stage, 'rows': rows, 'open': len([r for r in rows if not r['accepted']]), 'accepted': len([r for r in rows if r['accepted']]), 'rules_ran': rules}
     req, resp, intel = (artifact(rid, n) for n in ('mdm_request', 'mdm_response', 'party_intelligence'))
     if req is None: raise RunError('That step has not been run')
     res = audit_result(rid) if it.kind == 'audit' else None

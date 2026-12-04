@@ -7,13 +7,15 @@ for p in (os.path.join(ROOT, 'tools'), os.path.join(ROOT, 'tools', 'builder'), o
 import compare_to_key as C
 from engine.guard import guarded
 from engine.run import run_case
+from engine.evaluation import Profile
 
 CASES = {'c05': 'c05-general-contractor-ny-gl', 'c07': 'c07-retailer-mail-audit', 'c16': 'c16-food-manufacturer-nc-gl'}
 
 
 def engine_and_key(case):
     folder = os.path.join(ROOT, 'cases', CASES[case])
-    with guarded(folder): res, _ = run_case(folder)
+    pf = os.path.join(folder, 'profile.json'); prof = Profile(json.load(open(pf))) if os.path.exists(pf) else None      # a case's rule set profile is part of its input
+    with guarded(folder, extra=[pf] if os.path.exists(pf) else []): res, _ = run_case(folder, prof)
     key = json.load(open(os.path.join(folder, 'expected', 'result.json')))
     keymap = {l['document_key']: l['document_id'] for l in json.load(open(os.path.join(folder, 'labels', 'documents.json')))['labels']}
     return res, key, C.diff(C.view(key, keymap), C.view(res)), folder

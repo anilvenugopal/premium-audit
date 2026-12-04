@@ -14,7 +14,7 @@ globalThis.document = { querySelector: get, querySelectorAll: () => [], getEleme
 globalThis.window = { scrollX: 0, scrollY: 0, innerWidth: 1200 }; globalThis.location = { hash: '' }; globalThis.history = { replaceState() {} };
 const realFetch = globalThis.fetch; globalThis.fetch = (p, o) => realFetch(base + p, o);
 // an event target that answers closest() for the one kind of element it stands for
-const target = (kind, data = {}) => ({ closest(sel) { const map = { '[data-act]': 'act', '[data-tab]': 'tab', '[data-sub]': 'sub', '.case-btn': 'id', '.info': 'info', '[data-r]': 'r', '.row-btn': 'row', '.fh': 'f' }; return map[sel] === kind ? { dataset: data, disabled: false, setAttribute() {}, getBoundingClientRect: () => ({ left: 10, bottom: 10 }), classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, focus() {} } : null; }, matches: () => false });
+const target = (kind, data = {}) => ({ closest(sel) { const map = { '[data-act]': 'act', '[data-tab]': 'tab', '[data-sub]': 'sub', '.case-btn': 'id', '.info': 'info', '[data-r]': 'r', '.row-btn': 'row', '.fh': 'f', '[data-rule]': 'rule' }; return map[sel] === kind ? { dataset: data, disabled: false, setAttribute() {}, getBoundingClientRect: () => ({ left: 10, bottom: 10 }), classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, focus() {} } : null; }, matches: () => false });
 const click = async (sel, t) => { for (const f of get(sel).handlers.click || []) await f({ target: t, preventDefault() {} }); await settle(); };
 const settle = async () => { for (let i = 0; i < 40; i++) await new Promise(r => setTimeout(r, 25)); };
 const failures = []; const expect = (c, m) => { if (!c) failures.push(m); };
@@ -42,7 +42,12 @@ expect(get('#dr-body').innerHTML.includes('/viewer.html?case=w1&amp;doc=D') && g
 await click('#cases', target('id', { id: 'w4' })); expect(main().includes('Bright Circuit') || main().includes('W4'), 'W4 loads');
 await click('#main', target('act', { act: 'audit' })); expect(view().includes('Final premium') && view().includes('Produced by the audit engine'), 'the engine output draws after the run');
 expect(!main().includes('Answer key</button>'), 'the answer key tab is not offered before the reveal');
+expect(view().includes('data-rule="DATE-CHECK"') && view().includes('data-rule="PS-MANUAL"') && view().includes('data-rule="CHK-SETUP"') && view().includes('/docs.html#engine-architecture'), 'the engine output has an information button on its rules, steps and checks and a link to how the engine works');
+await click('#main', target('rule', { rule: 'PS-MANUAL', step: '0' })); expect(get('#dr-body').innerHTML.includes('What the rule does') && get('#dr-body').innerHTML.includes('In this result') && get('#dr-body').innerHTML.includes('Manual premium'), 'a rule opens its record with what it did in this result');
+await click('#main', target('sub', { sub: 'rv:all' })); expect(view().includes('class="tnode"') && view().includes('/docs.html#engine-architecture'), 'the engine output as every field, with the link');
+await click('#main', target('sub', { sub: 'rv:form' }));
 await click('#main', target('act', { act: 'reveal' })); expect(main().includes('Compare') && view().includes('The answer key'), 'the reveal shows the key');
+await click('#main', target('tab', { tab: 'key' })); await click('#main', target('sub', { sub: 'rv:all' })); expect(view().includes('class="tnode"'), 'the answer key as every field');
 await click('#main', target('tab', { tab: 'compare' })); expect(view().includes('0</b>open differences') && view().includes('accepted'), 'the comparison has no open difference and two accepted ones');
 expect(view().includes('input gap'), 'the kind of each accepted difference is shown');
 

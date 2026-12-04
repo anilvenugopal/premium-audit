@@ -1,0 +1,12 @@
+[
+ {
+  "path": "/rules/MULTIPLE-BASIC-CLASSES",
+  "kind": "input_gap",
+  "reason": "The key runs the rule on the three subcontractors whose payments were all covered by their own workers compensation, and it moves nothing, because an insured subcontractor is classed by its own work. The payload does not say what class each subcontractor's work is in, so the engine has no operation to give the rule and does not run it. The premium and findings are the same."
+ },
+ {
+  "path": "/rules/STANDARD-EXCEPTION-FIELD-DUTIES",
+  "kind": "design_choice",
+  "reason": "The engine decides from the payload that the office manager's clerical class does not hold, because the manager works on job sites, and runs the rule for it. The key holds the answer in the case plan and does not run this rule. The class the worker ends in is the same."
+ }
+]

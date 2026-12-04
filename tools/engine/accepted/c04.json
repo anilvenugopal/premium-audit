@@ -8,5 +8,10 @@
   "path": "/checks/completeness",
   "reason": "Follows from the records request above. The key shows the completeness check as indeterminate because a request is open.",
   "kind": "input_gap"
+ },
+ {
+  "path": "/rules/DIVISION-OF-PAYROLL",
+  "kind": "design_choice",
+  "reason": "The engine divides each electrician's pay between classes with the rule, from the hours by class in the payload, and runs the rule. The key holds the audited share of each class in the case plan and does not run it. The shares agree."
  }
 ]

@@ -2162,6 +2162,42 @@
    "explanation": "Completeness check read its fields and raised completeness"
   },
   {
+   "rule_id": "VERIFICATION-940-943",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "sources.payroll[*].source_type",
+     "values": 0,
+     "documents": []
+    }
+   ],
+   "parameters": [
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "federal_form_difference_floor",
+      "effective_from": "2024-01-01"
+     }
+    },
+    {
+     "table": "rule_parameters",
+     "key": {
+      "rule_id": "federal_form_difference_percent",
+      "effective_from": "2024-01-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-01-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "reconciliations": 1,
+    "over_tolerance": 0
+   },
+   "explanation": "Federal forms: 0 over tolerance"
+  },
+  {
    "rule_id": "CHK-RECONCILIATION",
    "version": "1.0",
    "inputs": [

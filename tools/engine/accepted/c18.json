@@ -23,5 +23,10 @@
   "path": "/outcome",
   "reason": "The key completes with a return premium and no review. The engine sends the audit to an auditor because the class of the two field technicians is undecided. The premium is the same, 3,777.00.",
   "kind": "design_choice"
+ },
+ {
+  "path": "/rules/STANDARD-EXCEPTION-FIELD-DUTIES",
+  "kind": "design_choice",
+  "reason": "The engine runs the rule on the two field technicians, whose clerical class does not hold because they work at client sites, and finds no governing class. The key holds a class for them in the case plan and does not run this rule. See the note on the finding for the review item."
  }
 ]

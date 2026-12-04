@@ -32,7 +32,7 @@ def test_an_audit_runs_in_the_engine_and_the_key_stays_hidden_until_it_is_reveal
     for path in ('/api/runs/w4/key', '/api/runs/w4/compare/audit'): assert call(server, 'GET', path)[0] == 403
     ok(call(server, 'POST', '/api/runs/w4/reveal'))
     cmp = ok(call(server, 'GET', '/api/runs/w4/compare/audit'))
-    assert cmp['open'] == 0 and cmp['accepted'] == 2 and {r['kind'] for r in cmp['rows']} == {'input_gap'}
+    assert cmp['open'] == 0 and cmp['accepted'] == 3 and {r['kind'] for r in cmp['rows']} == {'input_gap', 'design_choice'}
     assert ok(call(server, 'GET', '/api/runs/w4/key'))['result']['premium']['final_premium'] == 51364.63
     ok(call(server, 'POST', '/api/runs/w4/hide')); assert call(server, 'GET', '/api/runs/w4/key')[0] == 403
 
@@ -157,3 +157,20 @@ def _walk(o):
         for v in o.values(): yield from _walk(v)
     elif isinstance(o, list):
         for v in o: yield from _walk(v)
+
+
+def test_a_rule_record_and_the_documentation_pages_are_served(server):
+    assert len(ok(call(server, 'GET', '/api/rules'))) == 100
+    r = ok(call(server, 'GET', '/api/rules/DIVISION-OF-PAYROLL')); assert r['status'] == 'draft' and r['versions'][0]['parameters'][0]['table'] == 'loss_costs' and r['versions'][0]['authority']
+    assert call(server, 'GET', '/api/rules/NOPE')[0] == 404
+    assert any(p['slug'] == 'engine-architecture' for p in ok(call(server, 'GET', '/api/pages')))
+    assert '# How the audit engine works' in ok(call(server, 'GET', '/api/pages/engine-architecture'))['markdown']
+    assert len(ok(call(server, 'GET', '/api/tables'))) == 42 and '# loss_costs' in ok(call(server, 'GET', '/api/pages/table-loss_costs'))['markdown']
+    assert call(server, 'GET', '/api/pages/nothing')[0] == 404 and call(server, 'GET', '/docs.html', raw=True)[0] == 200
+
+
+def test_the_comparison_counts_the_rules_that_ran_and_explains_each_difference(server):
+    ok(call(server, 'POST', '/api/runs/w1/audit')); ok(call(server, 'POST', '/api/runs/w1/reveal'))
+    c = ok(call(server, 'GET', '/api/runs/w1/compare/audit')); rows = {r['path']: r for r in c['rows']}
+    assert c['open'] == 0 and c['rules_ran'] == {'key': 46, 'engine': 46}
+    assert rows['/rules/MULTIPLE-BASIC-CLASSES']['kind'] == 'input_gap' and rows['/rules/STANDARD-EXCEPTION-FIELD-DUTIES']['kind'] == 'design_choice'

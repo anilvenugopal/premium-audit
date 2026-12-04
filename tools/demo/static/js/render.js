@@ -135,7 +135,7 @@ export function renderResult(){
   const neutral = code === 'complete_no_material_change' || code === 'incomplete_records_requested';
   const dir = neutral ? '' : (adj > 0.005 ? 'up' : (adj < -0.005 ? 'down' : ''));
   const adjLabel = code === 'complete_no_material_change' ? 'Difference within tolerance, not billed' : code === 'incomplete_records_requested' ? 'Premium held at the deposit until records arrive' : code === 'non_compliant' ? 'Noncompliance charge due' : (adj > 0.005 ? 'Additional premium due' : adj < -0.005 ? 'Return premium' : 'Adjustment');
-  let html = `<section class="verdict"><div><div class="oc">${esc(OUTCOMES[r.outcome.code]||r.outcome.code)}</div><div class="rc">${esc(r.outcome.reason_code)}</div>
+  let html = `<section class="verdict"><div><div class="oc">${esc(OUTCOMES[r.outcome.code]||r.outcome.code)}${ruleBtn('OUT-DECISION', 'data-outcome="1"')}</div><div class="rc">${esc(r.outcome.reason_code)}</div>
     ${r.flags.length?`<div class="flags">${r.flags.map(f=>`<span class="flag" title="${esc(f.reason)}">${esc(FLAGS[f.flag]||f.flag)}</span>`).join('')}</div>`:''}</div>
     <div><div class="adj-l">${adjLabel}</div><div class="adj ${dir}">${fmtMoney(Math.abs(adj))}</div>
     <div class="money"><div><b>${fmtMoney(pr.final_premium)}</b><span>Final premium</span></div><div><b>${fmtMoney(pr.standard_premium)}</b><span>Standard premium</span></div><div><b>${fmtMoney(pr.deposit)}</b><span>Deposit</span></div><div><b>${fmtMoney(pr.interim_billed)}</b><span>Interim billing</span></div></div></div></section>`;
@@ -145,7 +145,7 @@ export function renderResult(){
     html += `<div class="life"><span>The insured disputed this audit. The revision replaces it.</span><button class="link-btn" data-goto="w19-revised">Open the revision</button></div>`;
   }
   if (r.outcome.review_items.length){
-    html += `<div class="panel" style="margin-top:18px"><h3>For review</h3>${r.outcome.review_items.map(i=>`<p style="margin:6px 0">${esc(i.text)} <span class="tag">${esc(human(i.who_confirms))}</span></p>`).join('')}</div>`;
+    html += `<div class="panel" style="margin-top:18px"><h3>For review</h3>${r.outcome.review_items.map(i=>`<p style="margin:6px 0">${esc(i.text)} <span class="tag">${esc(human(i.who_confirms))}</span>${ruleBtn(ruleOfItem(i.item_id))}</p>`).join('')}</div>`;
   }
   // findings
   let f = r.findings.length ? r.findings.map((x,i)=>{
@@ -156,14 +156,14 @@ export function renderResult(){
     const wwc = r.what_would_change.filter(w=>w.target===x.instance_id).map(w=>`<p style="margin:8px 0 0;font-size:13px"><b>Would change it:</b> ${esc(w.change)}. ${esc(w.effect)}</p>`).join('');
     return `<div class="finding" id="f${i}"><button class="fh" data-f="f${i}" aria-expanded="false"><span class="fid">${esc(x.finding_id)}</span><span><span class="fname">${esc(FINDINGS[x.finding_id]||'')}</span> <span class="st ${esc(x.status)}">${esc(x.status)}</span><br><span class="fsub">${esc(x.instance_id)}${x.class_code?', class '+esc(x.class_code):''}${x.state?', '+esc(x.state):''}</span></span>
       <span class="fnum ${pc!=null?esc(d):''}"><b class="${pc==null?(x.status==='indeterminate'?'held':'within'):''}">${pc!=null?(pc>=0?'+':'-')+fmtMoney(Math.abs(pc)):(x.status==='indeterminate'?'Held for review':'In class totals')}</b><span class="fsub">${ex>=0?'+':'-'}${fmtMoney(Math.abs(ex))} exposure</span></span></button>
-      <div class="fbody">${cites?`<div class="lbl">Cited facts</div>${cites}`:''}${checks?`<div class="lbl" style="margin-top:10px">Checks before raising</div>${checks}`:''}${wwc}</div></div>`;
+      <div class="fbody">${findingRules(x, r)}${cites?`<div class="lbl">Cited facts</div>${cites}`:''}${checks?`<div class="lbl" style="margin-top:10px">Checks before raising</div>${checks}`:''}${wwc}</div></div>`;
   }).join('') : '<p class="muted">No findings. The audit ends before findings are raised.</p>';
   // exposure bars
   const ex = r.exposure_by_state_class, mx = Math.max(1, ...ex.map(e=>Math.max(e.estimated,e.audited)));
   const bars = ex.map(e=>`<div class="b"><div class="k">${esc(e.state)} ${esc(e.class_code)}<small>${esc(human(e.basis))}</small></div><div class="track"><span class="e" style="width:${(e.estimated/mx*100).toFixed(1)}%"></span><span class="a" style="width:${(e.audited/mx*100).toFixed(1)}%"></span></div><div class="vals">${fmtMoney(e.estimated)}<br><b>${fmtMoney(e.audited)}</b></div></div>`).join('');
   const nStates = new Set(pr.steps.map(s=>s.state)).size;
-  const steps = pr.steps.map(s=>`<li><span>${esc(human(s.step))}${s.class_code?' '+esc(s.class_code):''}${s.state&&nStates>1?' <span class="muted">'+esc(s.state)+'</span>':''}${s.factor!=null?' <span class="muted">x '+s.factor+'</span>':''}</span><b>${fmtMoney(s.output)}</b></li>`).join('');
-  const checks = r.checks.map(k=>`<div class="ck ${esc(k.result)}"><b>${k.order}. ${esc(human(k.check_id))}</b><span>${esc(human(k.result))}</span></div>`).join('');
+  const steps = pr.steps.map((s,si)=>`<li><span>${esc(human(s.step))}${s.class_code?' '+esc(s.class_code):''}${s.state&&nStates>1?' <span class="muted">'+esc(s.state)+'</span>':''}${s.factor!=null?' <span class="muted">x '+s.factor+'</span>':''}</span><b>${fmtMoney(s.output)}</b>${ruleBtn(STEP_RULES[s.step], 'data-step="'+si+'"')}</li>`).join('');
+  const checks = r.checks.map(k=>`<div class="ck ${esc(k.result)}"><b>${k.order}. ${esc(human(k.check_id))}</b><span>${esc(human(k.result))}</span>${ruleBtn('CHK-' + String(k.check_id).toUpperCase().replace(/_/g,'-'), 'data-check="'+esc(k.check_id)+'"')}</div>`).join('');
   const dq = r.data_quality.length ? `<div class="tbl-wrap"><table class="dq"><thead><tr><th>Rule</th><th>Kind</th><th>Issue</th><th>Resolution</th></tr></thead><tbody>${r.data_quality.map(d=>`<tr><td style="font-family:var(--mono)">${d.rule}</td><td class="kind">${esc(human(d.kind))}</td><td>${esc(d.description)}<br><span class="muted" style="font-size:12px">${d.documents.map(x=>esc(docName(x))).join(', ')}</span></td><td>${esc(human(d.resolution))}${d.affects_premium?'<br><span class="tag">affects premium</span>':''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No data quality issues in the records.</p>';
   const reqs = r.records_requests.length ? r.records_requests.map(q=>`<p style="margin:6px 0;font-size:13.5px"><b>${esc(DOC_TYPES[q.record_type]||human(q.record_type))}.</b> ${esc(q.reason)}</p>`).join('') : '';
   html += `<div class="cols"><div><div class="panel"><h3>Findings</h3>${f}</div><div class="panel"><h3>Data quality</h3>${dq}</div></div>
@@ -172,6 +172,7 @@ export function renderResult(){
     <div class="panel"><h3>Checks in order</h3><div class="checks">${checks}</div></div>
     ${reqs?`<div class="panel"><h3>Records requested</h3>${reqs}</div>`:''}</div></div>`;
   html += renderRun(r);
+  html += `<p class="howlink"><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
   return html;
 }
 
@@ -284,7 +285,7 @@ export function treeChildren(id){
   return entries.map(([k, x, p]) => treeEntry(k, x, p, depth + 1)).join('');
 }
 function titleOf(x, i){
-  if (x && typeof x === 'object') for (const k of ['worker_id', 'sub_id', 'payee_id', 'entity_id', 'claim_id', 'document_id', 'item_id', 'subject', 'component', 'period']) if (typeof x[k] === 'string') return `${i}. ${x[k]}`;
+  if (x && typeof x === 'object') for (const k of ['worker_id', 'sub_id', 'payee_id', 'entity_id', 'claim_id', 'document_id', 'instance_id', 'check_id', 'rule_id', 'item_id', 'step', 'flag', 'record_type', 'subject', 'component', 'period']) if (typeof x[k] === 'string') return `${i}. ${x[k]}`;
   return String(i);
 }
 
@@ -307,6 +308,47 @@ export function renderRun(r){
   let h = '';
   if ((r.overrides || []).length) h += `<div class="panel" style="margin-top:18px"><h3>Decisions applied</h3>${r.overrides.map(o => `<p style="margin:6px 0;font-size:13.5px"><b>${esc(o.item_id)}</b> ${esc(human(o.decision))}. ${esc(o.new_output || '')} <span class="muted">${esc(o.decided_by || '')}${o.decided_on ? ', ' + esc(o.decided_on) : ''}</span><br><span class="muted">${esc(o.reason || '')}</span></p>`).join('')}</div>`;
   const prof = r.header && r.header.profile; if (prof && Object.values(prof).some(v => v)) h += `<div class="panel" style="margin-top:18px"><h3>Rule set profile</h3><p class="muted" style="font-size:13px">Where two readings of a rule are allowed, the carrier's choice is recorded here.</p><div class="grid">${Object.entries(prof).map(([k, v]) => `<div class="fld"><label>${esc(human(k))}</label><span class="tv">${esc(v ?? 'default')}</span></div>`).join('')}</div></div>`;
-  if ((r.trace || []).length) h += `<div class="panel" style="margin-top:18px"><h3>Rules that ran (${r.trace.length})</h3><p class="muted" style="font-size:13px">In the order the engine ran them. Each line is the sentence the rule wrote, with the version chosen and the reference rows it read.</p><ol class="trace">${r.trace.map(t => `<li><span class="mono rid">${esc(t.rule_id)}</span> <span class="muted">v${esc(t.version)}</span><div>${esc(t.explanation || '')}</div>${(t.parameters || []).length ? `<div class="muted" style="font-size:12px">Read ${(t.parameters).map(p => esc(p.table) + (p.key ? ' ' + esc(Object.values(p.key).join(' ')) : '')).slice(0, 4).join('; ')}${t.parameters.length > 4 ? ' and ' + (t.parameters.length - 4) + ' more' : ''}</div>` : ''}</li>`).join('')}</ol></div>`;
+  if ((r.trace || []).length) h += `<div class="panel" style="margin-top:18px"><h3>Rules that ran (${r.trace.length})</h3><p class="muted" style="font-size:13px">In the order the engine ran them. Each line is the sentence the rule wrote, with the version chosen and the reference rows it read.</p><ol class="trace">${r.trace.map(t => `<li><span class="mono rid">${esc(t.rule_id)}</span> <span class="muted">v${esc(t.version)}</span>${ruleBtn(t.rule_id)}<div>${esc(t.explanation || '')}</div>${(t.parameters || []).length ? `<div class="muted" style="font-size:12px">Read ${(t.parameters).map(p => esc(p.table) + (p.key ? ' ' + esc(Object.values(p.key).join(' ')) : '')).slice(0, 4).join('; ')}${t.parameters.length > 4 ? ' and ' + (t.parameters.length - 4) + ' more' : ''}</div>` : ''}</li>`).join('')}</ol></div>`;
   return h;
+}
+
+// ---------------------------------------------------------------- the rules behind a result
+export const STEP_RULES = { manual_premium: 'PS-MANUAL', experience_mod: 'PS-EXPERIENCE-MOD', standard_premium: 'PS-STANDARD', premium_discount: 'PS-DISCOUNT', expense_constant: 'PS-EXPENSE-CONSTANT', terrorism: 'PS-TERRORISM', minimum_premium: 'PS-MINIMUM',
+  gl_class_premium: 'PS-GL-CLASS', increased_limits: 'INCREASED-LIMITS-CHARGE', gl_factors: 'GL-COVERAGE-PARTS', assessment: 'ASSIGNED-RISK', stop_gap: 'PS-STOP-GAP', waiver_of_subrogation: 'WAIVER-OF-SUBROGATION-CHARGE', noncompliance: 'PS-NONCOMPLIANCE' };
+export function ruleBtn(id, attrs = ''){
+  if (!id || !DEFS.rule_titles || !DEFS.rule_titles[id]) return '';
+  return `<button class="info rule" data-rule="${esc(id)}" ${attrs} aria-label="About rule ${esc(id)}" title="${esc(DEFS.rule_titles[id])}">i</button>`;
+}
+function ruleOfItem(itemId){
+  const ids = Object.keys(DEFS.rule_titles || {}).filter(id => String(itemId).startsWith('RV-' + id + '-')); return ids.sort((a, b) => b.length - a.length)[0] || '';
+}
+function findingRules(x, r){
+  const ids = [...new Set((r.trace || []).map(t => t.rule_id).filter(id => id === x.finding_id || id.startsWith(x.finding_id + '-')))];
+  if (!ids.length) return '';
+  return `<div class="lbl">Rules that raised it</div><p style="margin:4px 0 10px">${ids.map(id => `<span class="mono">${esc(id)}</span>${ruleBtn(id, 'data-finding="' + esc(x.instance_id) + '"')} `).join(' ')}</p>`;
+}
+export function currentResult(){ return current && current.result; }
+const row = (k, v) => v === undefined || v === null || v === '' ? '' : `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+const obj = o => Object.entries(o || {}).map(([k, v]) => `${human(k)}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('; ');
+// the explanation of one rule: what the record says, and what the rule did in this result
+export function ruleDrawerContent(rule, result, focus = {}){
+  const v = rule.versions[rule.versions.length - 1], entries = (result && result.trace || []).filter(t => t.rule_id === rule.id);
+  let b = `<div class="chips"><span class="tag">${esc(human(rule.kind))}</span> <span class="tag">${esc(rule.line === 'both' ? 'WC and GL' : rule.line)}</span> <span class="tag">${esc(human(rule.layer))}</span> <span class="tag${rule.status === 'draft' ? ' warn' : ''}">${esc(human(rule.status))}</span></div>`;
+  b += `<div class="dr-row"><span class="lbl">What the rule does</span><p style="margin:4px 0;font-size:13.5px">${esc(rule.explanation)}</p></div>`;
+  if (rule.status === 'draft') b += `<p class="muted" style="font-size:12.5px">Draft: the authority is written down and the licensed manual text has not been confirmed.</p>`;
+  // in this result
+  let run = '';
+  if (focus.step) run += `<p style="margin:4px 0;font-size:13.5px"><b>${esc(human(focus.step.step))}.</b> ${fmtMoney(focus.step.input)}${focus.step.factor != null ? ' x ' + focus.step.factor : ''} gives ${fmtMoney(focus.step.output)}${focus.step.state ? ' (' + esc(focus.step.state) + ')' : ''}</p>`;
+  if (focus.check) run += `<p style="margin:4px 0;font-size:13.5px"><b>${esc(human(focus.check.check_id))}: ${esc(human(focus.check.result))}.</b></p>${(focus.check.fields_read || []).length ? `<p class="muted" style="font-size:12.5px;margin:0">Facts it read: ${focus.check.fields_read.map(f => esc(f.field) + (f.status !== 'stated' ? ' (' + esc(f.status) + ')' : '') + (f.decisive ? ' (decisive)' : '')).join(', ')}</p>` : ''}`;
+  if (focus.outcome && result) run += `<p style="margin:4px 0;font-size:13.5px"><b>${esc(OUTCOMES[result.outcome.code] || result.outcome.code)}.</b> Reason code ${esc(result.outcome.reason_code)}</p>`;
+  if (entries.length) run += entries.slice(0, 6).map(t => `<div class="runentry"><div class="muted" style="font-size:12.5px">Version ${esc(t.version)} chosen by the ${esc(human((t.selected_by || {}).basis || ''))} ${esc((t.selected_by || {}).date || '')}</div>
+      <p style="margin:4px 0;font-size:13.5px">${esc(t.explanation || '')}</p>
+      ${(t.inputs || []).length ? `<div class="lbl">Facts it read</div><ul class="plain">${t.inputs.map(i => `<li><span class="mono">${esc(i.path)}</span>, ${i.values} value${i.values === 1 ? '' : 's'}${i.from ? ', ' + esc(i.from) + (i.to && i.to !== i.from ? ' to ' + esc(i.to) : '') : ''}${(i.documents || []).length ? ', from ' + i.documents.slice(0, 6).map(esc).join(', ') + (i.documents.length > 6 ? ' and ' + (i.documents.length - 6) + ' more' : '') : ''}</li>`).join('')}</ul>` : ''}
+      ${(t.parameters || []).length ? `<div class="lbl">Reference rows it read</div><ul class="plain">${t.parameters.slice(0, 10).map(p => `<li><span class="mono">${esc(p.table)}</span> ${esc(Object.values(p.key || {}).join(' '))}${p.value !== undefined ? ' = ' + esc(typeof p.value === 'object' ? JSON.stringify(p.value) : p.value) : ''}${p.effective_from ? ' <span class="muted">from ' + esc(p.effective_from) + '</span>' : ''}</li>`).join('')}${t.parameters.length > 10 ? `<li class="muted">and ${t.parameters.length - 10} more</li>` : ''}</ul>` : ''}
+      ${t.output && Object.keys(t.output).length ? `<div class="lbl">What it wrote</div><p class="mono" style="font-size:12.5px;margin:2px 0">${esc(obj(t.output))}</p>` : ''}</div>`).join('');
+  b += `<div class="dr-row"><span class="lbl">In this result</span>${run || '<p class="muted" style="font-size:13px;margin:4px 0">The rule did not run, or wrote nothing, in this result.</p>'}</div>`;
+  b += `<div class="dr-row"><span class="lbl">Where it comes from</span>${v.authority.map(a => `<p style="margin:4px 0;font-size:13px"><b>${esc(a.source)}.</b> ${esc(a.citation)}<br><span class="muted">${esc(a.edition)}. ${a.licence === 'licensed_reference_only' ? 'Licensed text, not reproduced here.' : 'Public.'}</span></p>`).join('')}</div>`;
+  b += `<div class="dr-row"><span class="lbl">What it reads</span>${v.inputs.length ? `<ul class="plain">${v.inputs.map(i => `<li><span class="mono">${esc(i.path)}</span>${i.required ? '' : ' <span class="muted">(optional)</span>'}</li>`).join('')}</ul>` : '<p class="muted" style="margin:4px 0;font-size:13px">No payload fact. It reads the results of earlier rules.</p>'}${v.parameters.length ? `<div class="lbl" style="margin-top:6px">Reference tables</div><p style="margin:4px 0">${v.parameters.map(p => `<a class="tag rel" target="_blank" rel="noopener" href="/docs.html#table-${esc(p.table)}">${esc(p.table)}</a>`).join(' ')}</p>` : ''}</div>`;
+  b += `<div class="dr-row"><span class="lbl">The rule record</span><dl class="rec">${row('Applies', rule.jurisdiction.states === 'all' ? 'All states (' + rule.jurisdiction.bureau + ')' : [].concat(rule.jurisdiction.states).join(', ') + ' (' + rule.jurisdiction.bureau + ')')}${row('Version', v.version + ' from ' + v.effective_from + (v.effective_to ? ' to ' + v.effective_to : ''))}${row('Function', rule.function)}${row('Depends on', (rule.depends_on || []).join(', '))}${row('Overrides', (rule.overrides || []).join(', '))}${row('Unit tests', v.tests.length)}${row('Owner', rule.owner)}</dl><a class="link-btn" target="_blank" rel="noopener" href="/docs.html#rule-${esc(rule.id)}">Open the whole record</a></div>`;
+  return { title: `${rule.id}. ${rule.title}`, body: b };
 }

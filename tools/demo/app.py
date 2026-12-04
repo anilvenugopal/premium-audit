@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.gzip import GZipMiddleware
-from demo import library as LIB, runs as RUNS, definitions as DEFS, docs as DOCS
+from demo import library as LIB, runs as RUNS, definitions as DEFS, docs as DOCS, rules as RULES
 
 app = FastAPI(title='Premium audit demonstration')
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -92,6 +92,42 @@ def case_sheet(item_id: str):
 
 @app.get('/api/definitions')
 def definitions(): return JSONResponse(DEFS.get())
+
+
+@app.get('/api/rules')
+def rules_index(): return RULES.index()
+
+
+@app.get('/api/rules/{rule_id}')
+def rule_record(rule_id: str):
+    r = RULES.record(rule_id)
+    if r is None: raise HTTPException(404, 'no such rule')
+    return r
+
+
+# ------------------------------------------------------------------ the documents of the method and of the engine, as Markdown
+PAGES = {'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md'), 'end-to-end-run': ('End-to-end run on the 24 inputs', 'docs/end-to-end-run.md'),
+         'rule-records': ('Rule records', 'reference/rules/README.md'), 'rule-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md'),
+         'reference-pack': ('The reference pack', 'reference/README.md'), 'reference-tables': ('The reference tables', 'reference/data/README.md'),
+         'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md'), 'specification': ('Enhancement specification, release 2', 'docs/premium-audit-enhancement-spec.md')}
+
+
+@app.get('/api/pages')
+def pages(): return [{'slug': k, 'title': v[0]} for k, v in PAGES.items()]
+
+
+@app.get('/api/tables')
+def tables(): return sorted(os.path.splitext(f)[0] for f in os.listdir(os.path.join(LIB.ROOT, 'reference', 'data')) if f.endswith('.md') and f != 'README.md')
+
+
+@app.get('/api/pages/{slug}')
+def page(slug: str):
+    if slug.startswith('table-'):
+        name = slug[6:]; path = os.path.join(LIB.ROOT, 'reference', 'data', os.path.basename(name) + '.md'); title = f'Reference table {name}'
+    elif slug in PAGES: title, rel = PAGES[slug]; path = os.path.join(LIB.ROOT, rel)
+    else: raise HTTPException(404, 'no such page')
+    if not os.path.isfile(path): raise HTTPException(404, 'no such page')
+    return {'slug': slug, 'title': title, 'markdown': open(path).read()}
 
 
 # ------------------------------------------------------------------ runs

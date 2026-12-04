@@ -21,3 +21,13 @@
 .textdoc{max-width:760px;background:var(--sheet);border:1px solid var(--rule);padding:18px 22px;font-size:14px;line-height:1.55;white-space:pre-wrap}
 .textdoc .hd{color:var(--ink-2);font-size:13px;border-bottom:1px solid var(--rule);margin-bottom:10px;padding-bottom:8px}
 @media (max-width:900px){.dwrap{grid-template-columns:1fr}.dside{border-right:0;border-bottom:1px solid var(--rule)}}
+.docs .dside{overflow:auto;max-height:calc(100vh - 60px);position:sticky;top:60px}
+.dside a{display:block;padding:3px 6px;color:var(--ink-2);text-decoration:none;border-radius:3px;font-size:13px}
+.dside a:hover{background:var(--box)}.dside a.on{background:var(--ink);color:var(--sheet)}
+.dside details{margin:2px 0}.dside summary{cursor:pointer;font-size:13px;padding:2px 0}
+.md .mdbody,.md .rulepage{max-width:920px}
+.mdbody h1{font-size:26px;letter-spacing:-.015em}.mdbody h2{font-size:20px;margin-top:30px;border-bottom:1px solid var(--rule);padding-bottom:4px}.mdbody h3{font-size:16px;margin-top:22px}
+.mdbody p,.mdbody li{font-size:14.5px;line-height:1.6}.mdbody code{font-family:var(--mono);font-size:12.5px;background:var(--box);padding:1px 5px;border-radius:3px}
+.mdbody pre{background:var(--box);border:1px solid var(--rule);padding:10px 14px;overflow:auto}.mdbody pre code{background:none;padding:0}
+.mdbody table td,.mdbody table th{font-size:13px;vertical-align:top;padding:6px 9px}
+.rulepage h1{font-size:22px}

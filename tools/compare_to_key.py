@@ -6,7 +6,7 @@ Money is compared to the cent. Run ids, fingerprints, trace text, reason codes a
 a label the case author wrote, and the data quality list is the author's record of the defects planted in the documents.
 A difference listed in tools/engine/accepted/<case>.json with a written reason is reported as accepted. Each note also says its kind: input_gap (the payload lacks a fact the key had), design_choice (the engine and the key follow different rules by design) or key_limitation (the key does not recompute something after an auditor's decision).
 """
-import os, sys, json, glob, argparse, fnmatch
+import os, sys, json, glob, argparse, fnmatch, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACCEPTED = os.path.join(ROOT, 'tools', 'engine', 'accepted')   # one file per case: c01.json holds a list of {path, reason}
 
@@ -15,7 +15,7 @@ def money(x): return None if x is None else round(float(x), 2)
 
 
 def view(res, keymap=None):
-    """The parts of a result that are compared."""
+    """The parts of a result that are compared. They include which rules ran and how many times, so a rule that runs in one route and writes nothing is still a difference."""
     keymap = keymap or {}
     pr = res['premium']
     items = {}
@@ -34,6 +34,7 @@ def view(res, keymap=None):
         'flags': sorted(f['flag'] for f in res['flags']),
         'requests': sorted(r['record_type'] for r in res['records_requests']),
         'steps': [(s['step'], money(s.get('output'))) for s in res['premium']['steps']],
+        'rules': dict(collections.Counter(t['rule_id'] for t in res['trace'])),         # which rules ran, and how many times
     }
 
 

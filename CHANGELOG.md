@@ -1192,3 +1192,24 @@ The server draws a PDF page with `pdftoppm` once and keeps it in `.demo_cache/`,
 **Citations all resolve.** A test checks every place that a payload value of the 23 audits says it was read from. All 2,253 cited PDF boxes lie inside their pages. All 22,571 sheet and CSV cells that carry the printed text hold that text. 2,291 cited cells have no printed text recorded, so only their existence is checked. 12 boxes are on photos. 11 values cite a Word file with no position, so they open the document as text.
 
 **Tests.** `tests/demo/test_documents.py` (9 tests, including the citation check), `viewer_check.mjs` (the address parameters, the place of a box, the grid, the text view) and one more step in `ui_check.mjs` that opens the origin of a W1 value and finds the link to the viewer at its cell.
+
+### 2026-12-04, the comparison counts the rules that ran
+
+Branch `release-2-demo`. Cases rebuilt: none. No premium, outcome, finding or key change.
+
+**Why.** W1's comparison showed no difference, yet the key's trace has 46 rules and the engine's 45. The comparison left the trace out, so a rule that ran in one route and wrote nothing could not show. It was a gap in the comparison and in the engine. The comparison now includes which rules ran and how often, and the demonstration's Compare tab says how many ran in each route.
+
+**What it found.** Six cases ran different sets of rules.
+
+| Case | Rule | In the key only, or the engine only | Resolution |
+| --- | --- | --- | --- |
+| W1, W12 | VERIFICATION-940-943 | Key only | Engine gap, fixed. The engine now reconciles each Form 940 in the payload with the pay of the same entity in the same year. The totals agree to the cent in both cases. The key's own check compared a total with itself |
+| W19 | APPEAL-AND-REAUDIT-WINDOWS | Key only | Engine gap, fixed. The engine runs it on a revised audit from the dispute date in the payload |
+| W1 | MULTIPLE-BASIC-CLASSES | Key only | Not fixed. The payload does not say what class each insured subcontractor's work is in. Accepted, input gap |
+| W10 | CLASSIFICATION-WORDING | Key only | Not fixed. The payload does not hold the activity the employer describes. Accepted, input gap |
+| W1, W18 | STANDARD-EXCEPTION-FIELD-DUTIES | Engine only | By design. The engine decides the class from the payload with the rule. The key holds the class in the case plan. Accepted, design choice |
+| W4 | DIVISION-OF-PAYROLL | Engine only | By design, as above. Accepted, design choice |
+
+**Rule explanations in the demonstration.** Each rule in "Rules that ran" has an information button. It opens the rule record (what it does, where it comes from, what it reads, the version, the unit tests) and what the rule did in this result: the version chosen and why, the facts it read with their documents, the reference rows it read and what it wrote. The same button is on the outcome, on each premium step (with its input, factor and output), on each check (with the facts it read), on the rules behind each finding and on a review item. Engine output, After decisions and Answer key each have "As a form" and "All fields". The engine output ends with a link to a page on how the engine works (`docs/engine-architecture.md`). Documentation pages are drawn from the Markdown files, the 100 rule records and the 42 reference table descriptions at `/docs.html`.
+
+**Tests.** 41 in `tests/demo/`, including a render of the rule explanation for every rule in every trace of the 23 results, and a check that the Markdown reader draws every table of four documents.
