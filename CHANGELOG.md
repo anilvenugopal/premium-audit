@@ -1397,3 +1397,11 @@ Changes this needed:
 - **Payload.** `operations.class_candidates` (new, schema 0.4): the classes offered for a business no class describes, each with a score of how closely its wording describes the business, as a derived value citing the lines that describe it. `policy.assigned_risk` and `rating_factors[].assessments` (the surcharge) were already in the schema.
 - **The answer key and the engine.** The rules `ASSIGNED-RISK` and `UNCLASSIFIED-BUSINESS` run. The surcharge is a premium step (`assessment`) after the experience modification, in the deposit as well. The rule record's sequence is 27 (was 190), with its history saying so. The audit clock runs for an assigned risk policy even when no notice was sent, and says whether the audit was inside the plan's deadline.
 - **Mercantile classification** runs as in W14 and confirms the class the insured reports.
+
+### 2026-12-04, demonstration: an example payload to upload, and a reason when matching cannot read one
+
+Cases rebuilt: none. Result changes: none.
+
+- **Example payload.** `docs/examples/upload-payload-minimal.json` is a small audit payload for trying Load a payload file: a Georgia workers' compensation policy for a sole proprietor with no workers. It was trimmed from the smallest library case until the payload schema, the audit and matching all still accepted it, and then given invented names and ids. It validates, runs to the minimum premium (1,296.00, no findings, no review items) and matches with no flags.
+- **Matching an uploaded payload.** A payload without `records.other_parties` passed the schema and the audit, and then matching failed with a server error. The matching step of an uploaded payload now answers 400 with the reason. A library case still raises the error, because for one it is a bug. `tests/demo/test_demo_api.py` uploads the example, runs it and checks the refusal.
+- **README.** It now covers how to start the demonstration, running the server from your own Python, using the screens, the resets, loading a payload, the setup and commands for the builder, the tests, and the layout.
