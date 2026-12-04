@@ -1280,3 +1280,18 @@ Changes this needed:
 - **The demonstration.** It lists every case in case order, so W30 appears between W24 and the next case with no change to the page. Tests that counted 23 or 24 inputs now count the cases in the folder.
 
 Checks: quality check, provenance check and the document check on W30 have no errors. The engine equals the key with no accepted difference. `run_checks`, the pipeline and 985 tests pass.
+
+### 2026-12-04, case W29: a New Jersey electrical contractor and the wage credit
+
+Cases rebuilt: W29 (new). Result changes: none to W1 to W23 and W30. W29: final premium 11,772.83, deposit 9,585.07, additional premium 2,187.76, outcome complete with additional premium, construction classification premium credit of 4 percent on the electrical class.
+
+Meadowlands Electrical Services, Inc. (Hackensack, classes 5190 and 8810, a six-month policy from 1 January to 1 July 2026, because a policy that runs the whole of 2026 cannot be audited by the date of this suite) takes part in the New Jersey construction classification premium adjustment program. Its electrical crew paid an average hourly wage of 41.60, above the 2026 qualifying wage of $38.00, so the credit of the $41 band applies to the manual premium of the class.
+
+Changes this needed:
+- **Reference pack.** New Jersey class 5190 and its rates for both years, added through `tools/build_reference_pack.py`.
+- **Payload.** `policy.wage_credit_program` (`CCPAP` or `PCCPAP`) says that the policy takes part in a program. It comes from the policy system record. Schema 0.4 gains the field and nothing else changes.
+- **The answer key and the engine.** The rule `CONSTRUCTION-WAGE-CREDIT` runs in the premium chain after the experience modification and before the standard premium, with the other charges, for a policy that takes part. Both routes work out the hours worked in each class from the payroll register (`workers[*].pay_components[*].hours` in the payload) and give the rule the class payroll, the hours and the manual premium. The overtime premium is already out of the payroll in a state that excludes it, so none is left for the rule to take out of the wage.
+- **The rule record.** Its sequence is 23 (was 100), which is where the project places the credit in the chain, and its input path is the hours of the pay entries. The record's history says so.
+- **Tests.** The tests that count the cases in the folder pass unchanged.
+
+Checks: quality check, provenance check and document check on W29 have no errors, the engine equals the key with no accepted difference, and the pipeline shows no open difference.

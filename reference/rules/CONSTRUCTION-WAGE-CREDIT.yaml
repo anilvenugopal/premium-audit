@@ -33,7 +33,7 @@ depends_on: []
 
 # The place of the rule among rules of its kind that no data dependency orders. Lower numbers run first. It keeps the
 # findings in every result in one documented order.
-sequence: 100
+sequence: 23
 
 # What the rule does, written for an auditor.
 explanation: 'Finds the average hourly wage of a construction class: payroll, less overtime premium where the program excludes it, divided by hours worked. A wage below the qualifying wage gets no credit. Otherwise the credit of the band the wage falls in applies to the manual premium of the class. The caller passes only the eligible construction classes.'
@@ -70,7 +70,7 @@ versions:
     # extraction confidence. when_missing: hold, skip, use_default or request_records.
     inputs:
     - name: classes
-      path: workers[*].class_assignments[*].hours
+      path: workers[*].pay_components[*].hours
       type: object
       required: true
       accepted_validity:
@@ -139,4 +139,10 @@ history:
   author: Claude Code
   approver: null
   reason: 'Release 2 work package 5: the rule is added to the answer key'
+  ticket: null
+- date: '2026-12-04'
+  change: Sequence changed from 100 to 23, so the credit runs in the premium chain after the experience modification and before the standard premium, and joins the charges the chain adds there
+  author: Claude Code
+  approver: null
+  reason: 'Release 2 work package 7, case W29: the rule is run by the answer key and the engine for a policy that takes part in the program. Position in the chain is a design decision of the project. The hours the rule reads are the hours of the regular and overtime straight pay entries, so the input path is now workers[*].pay_components[*].hours'
   ticket: null

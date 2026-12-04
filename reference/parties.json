@@ -2777,6 +2777,40 @@
    ],
    "send_to_matching": true,
    "phone": "(337) 555-0147"
+  },
+  {
+   "party_id": "ORG-0093",
+   "legal_name": "Meadowlands Electrical Services, Inc.",
+   "entity_type": "corporation",
+   "fein": "70-4418293",
+   "names": [
+    {
+     "name": "Meadowlands Electrical Services, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Meadowlands Electrical",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "62 Mercer Street",
+     "city": "Hackensack",
+     "state": "NJ",
+     "zip": "07601"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W29",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(201) 555-0132"
   }
  ],
  "people": [
@@ -4456,6 +4490,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0084",
+   "name": "Anthony Villano",
+   "names": [
+    {
+     "name": "Anthony Villano",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W29",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0085",
+   "name": "Denise Rutkowski",
+   "names": [
+    {
+     "name": "Denise Rutkowski",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W29",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5019,6 +5089,13 @@
   {
    "from": "PER-0082",
    "to": "ORG-0092",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0084",
+   "to": "ORG-0093",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"

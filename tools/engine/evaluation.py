@@ -78,6 +78,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
                   'line': pl.line, 'named_insureds': [n['entity_id'] for n in pol['named_insureds']], 'stop_gap_states': [val(s) for s in pol['stop_gap_states']], 'federal_endorsements': [val(f) for f in pol['federal_endorsements']],
                   'endorsements': [{'change_type': val(e['change_type']), 'waiver_type': val(e.get('waiver_type')), 'classes': [val(c) for c in e.get('classes') or []] or None, 'state': pl.state} for e in pol['endorsements']],
                   'estimates': [{'state': k[0], 'class_code': k[1], 'amount': str(v)} for k, v in self.estimates.items()]}
+        if pol.get('wage_credit_program') and val(pol['wage_credit_program']): policy['wage_credit_program'] = val(pol['wage_credit_program'])
         sch = pol.get('schedule_rating')
         if sch and val(sch.get('percent')) is not None: policy['schedule_rating'] = {'inception_percent': float(val(sch['percent']))}
         lim = pol.get('employers_liability_limits')
@@ -129,6 +130,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
             self.add_worker(w, offs.get(w['worker_id']), aud, held, work)
         self.add_off_register(work)
         self.add_contractor_exposure(aud, held, work)
+        self.class_hours = work.get('hours', {})
         return {k: m(v) for k, v in aud.items()}, held, work
 
     def officers(self):
@@ -182,6 +184,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
             if ent not in self.named: held_part, rated_part = amt, D(0)
             if in_pay and comp != 'tips':
                 if rated_part: parts[(st, cls, True)] = parts.get((st, cls, True), D(0)) + rated_part
+                if rated_part and comp in ('regular', 'overtime_straight') and c.get('hours') and val(c['hours']) is not None: work.setdefault('hours', {}); work['hours'][(st, cls)] = work['hours'].get((st, cls), D(0)) + dec(c['hours'])      # hours worked, for the average hourly wage of a construction class
                 if held_part: parts[(st, cls, False)] = parts.get((st, cls, False), D(0)) + held_part
             if comp == 'tips': continue          # tips are not paid through payroll. The tip credit, where the state counts it, is added below
             if comp not in ('regular', 'overtime_straight', 'overtime_premium', 'bonus', 'service_charge') and rated_part:   # bonus and service charge are columns of the register, in gross pay

@@ -30,7 +30,7 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-WC_CHARGES = ('SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+WC_CHARGES = ('CONSTRUCTION-WAGE-CREDIT', 'SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
 CHARGES = WC_CHARGES + ('GL-COVERAGE-PARTS',)                                                          # a general liability policy adds its coverage parts between the class premium and the minimum
 CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *WC_CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'GL-COVERAGE-PARTS', 'PS-GL-MINIMUM']}
 
@@ -143,6 +143,7 @@ class Evaluation:
         work['reclass'] = [(p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), None) for p in self.truth.people
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and f"{p['class'].get('finding', 'F3')}-{p['id']}" not in deferred and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
+        self.class_hours = work.get('hours', {})
         return {k: m(v) for k, v in aud.items()}, held, work
 
     def resolve_governing(self, work):
@@ -316,6 +317,10 @@ class Evaluation:
                 target[(state, c)] = target.get((state, c), D(0)) + part
         if rated:
             work['ot_premium'] += otp
+            hrs = sum((D(str(r.get('reg_hours', 0))) + D(str(r.get('ot_hours', 0))) for r in rows), D(0))      # hours worked, for the average hourly wage of a construction class
+            for state, sp in split(hrs, self.state_shares(p)).items():
+                if state in self.spec['policy'].get('stop_gap_states', []) or not self.covered_state(state): continue
+                for c, part in split(sp, shares(cls)).items(): work.setdefault('hours', {}); work['hours'][(state, c)] = work['hours'].get((state, c), D(0)) + part
             # the same split as the pay, so each finding knows its exposure by state and class
             for nm, val in (('ot_by', otp), ('tips_by', tip)):
                 if not val: continue
@@ -415,6 +420,16 @@ class Evaluation:
         if rid == 'SCHEDULE-RATING-AT-AUDIT':
             sch = pol.get('schedule_rating')
             return {'schedule': {'state': st, 'premium': ctx.vars['std'], 'inception_percent': sch['inception_percent'], **({'filing_allows_change': True, 'audit_percent': sch['audit_percent']} if sch.get('audit_percent') is not None else {})}} if sch else None
+        if rid == 'CONSTRUCTION-WAGE-CREDIT':
+            prog = pol.get('wage_credit_program')
+            if not prog: return None
+            hrs = getattr(self, 'class_hours', {}); out = []
+            for (s_, c_), v in sorted(exp.items()):
+                rows_ = self.pack.lookup('class_codes', self.as_of, state=s_, class_code=c_); ig = rows_[0]['industry_group'] if rows_ else None
+                if ig != 'Contracting': continue
+                # The overtime premium is already out of the audited payroll where the state excludes it, so none is left for the program to take out of the wage
+                out.append({'state': s_, 'program': prog, 'class_code': c_, 'payroll': v, 'hours': hrs.get((s_, c_), D(0)), 'overtime_premium': D(0), 'manual_premium': m(v / 100 * self.rate(s_, c_))})
+            return {'classes': out} if out else None
         if rid == 'INCREASED-LIMITS-CHARGE':
             lim = pol.get('employers_liability_limits')
             return {'limits': {'state': st, **lim, 'manual_premium': man}} if lim else None
@@ -432,7 +447,7 @@ class Evaluation:
         seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
         for c in new:
             ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
-            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
+            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors', 'construction_wage_credit') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
             _step(ctx, c['step'], state=c['state'], **({'input': float(c['input'])} if c['input'] is not None else {}), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, ref))
 
     def monthly_interim(self):

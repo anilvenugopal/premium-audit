@@ -1,0 +1,68 @@
+{
+  "account": {
+    "name": "Meadowlands Electrical Services, Inc.",
+    "producer": "Raritan Bay Insurance Agency"
+  },
+  "policy": {
+    "policy_number": "WC-NJ-7420615",
+    "line": "WC",
+    "carrier": "Allegheny Atlantic Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2026-01-01",
+        "expiration_date": "2026-07-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Meadowlands Electrical Services, Inc.",
+            "fein": "70-4418293",
+            "address": "62 Mercer Street",
+            "city": "Hackensack, NJ 07601"
+          }
+        ],
+        "states_3a": [
+          "NJ"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "NJ",
+            "city": "Hackensack"
+          }
+        ],
+        "wage_credit_program": "CCPAP",
+        "classes": [
+          {
+            "state": "NJ",
+            "class_code": "5190",
+            "basis": "payroll",
+            "estimated_exposure": "235000",
+            "rate": "4.211"
+          },
+          {
+            "state": "NJ",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "62000",
+            "rate": "0.211"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "NJ",
+            "experience_mod": "0.94",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

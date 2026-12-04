@@ -123,6 +123,7 @@ policy_r2 = {
  "deductible":obj({"amount":env(M),"percent":env(N),"evidence":EVIDENCE},desc="A deductible, as an amount or a percent"),
  "schedule_rating":obj({"percent":env(N),"evidence":EVIDENCE},desc="Schedule rating set at inception, a credit or a debit"),
  "assigned_risk":obj({"is_assigned_risk":env(B),"plan_name":env(S)},desc="Whether the policy is in the assigned risk plan, and the plan"),
+ "wage_credit_program":env(S,["CCPAP","PCCPAP"],desc="The construction classification premium credit program the policy takes part in, as the rating worksheet names it"),
  "carrier":env(S,desc="The insurer that wrote the policy, as the policy system holds it. The engine reads its rates and constants by carrier"),
 }
 del policy_r2["cancellation_detail"]
