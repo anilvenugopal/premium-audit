@@ -12,7 +12,7 @@ The demonstration runs each of the 24 inputs through the audit engine, the match
 tools/demo/start.sh
 ```
 
-The first run builds a container image, which takes a few minutes. Open http://127.0.0.1:8080 when it says it is ready. Stopping it deletes every run. `NO_CONTAINER=1 tools/demo/start.sh` runs it with the local Python instead, and `REBUILD=1` rebuilds the image after a change. The guide to the steps and the tabs is `docs/demonstration.md`, and the same pages are in the demonstration under View documentation.
+The first run builds a container image, which takes a few minutes. Open http://127.0.0.1:8080 when it says it is ready. Stopping it deletes every run. `NO_CONTAINER=1 tools/demo/start.sh` runs it from a virtual environment in `.venv` instead, and `REBUILD=1` rebuilds the image after a change. The guide to the steps and the tabs is `docs/demonstration.md`, and the same pages are in the demonstration under View documentation.
 
 ## Layout
 

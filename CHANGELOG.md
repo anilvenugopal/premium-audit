@@ -1345,3 +1345,7 @@ Changes this needed:
 - **The premium chain.** Both credit steps show: the credit the policy claims (5 percent of the manual premium, in the deposit as well) and its reversal when the certificate does not cover the audited period.
 - **Quality check.** "Taxicab Co." in a class description is not a company.
 - **Definitions.** The field guide has an entry for `exposure_units[].unit`, so every kind of value in the payloads still has a definition.
+
+### 2026-12-04, the start script without a container uses a virtual environment
+
+`tools/demo/start.sh` installed the requirements into the system Python when no container tool was found, which Debian and Ubuntu refuse (PEP 668). It now makes a virtual environment in `.venv` (ignored by git), installs `requirements-demo.txt` there, and runs `prepare.py` and the server from it. It warns when `pdftoppm` is missing and says to install `python3-venv` when the environment cannot be made. Checked from a fresh environment: 29 cases listed, including W25, W28, W29, W30 and W33.

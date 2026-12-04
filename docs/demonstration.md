@@ -10,7 +10,7 @@ One command starts it in a container, and builds the image the first time:
 tools/demo/start.sh
 ```
 
-The script uses podman or docker. With neither it installs `requirements-demo.txt`, runs `prepare.py` and starts the server with the local Python. The image holds the library, the engine and the built method page. Runs are written under `/data` inside the container, so stopping the container deletes them. Set `PORT` to use another port on this computer, `REBUILD=1` to rebuild the image after a change, or `NO_CONTAINER=1` to use the local Python.
+The script uses podman or docker. With neither it makes a virtual environment in `.venv`, installs `requirements-demo.txt` into it, runs `prepare.py` and starts the server. The image holds the library, the engine and the built method page. Runs are written under `/data` inside the container, so stopping the container deletes them. Set `PORT` to use another port on this computer, `REBUILD=1` to rebuild the image after a change, or `NO_CONTAINER=1` to use the local Python in a virtual environment.
 
 To start it without the script:
 

@@ -15,8 +15,12 @@ if [ -n "$ENGINE" ] && [ -z "$NO_CONTAINER" ]; then
   echo "The demonstration is ready at http://127.0.0.1:$PORT"
   exec "$ENGINE" run --rm -p "127.0.0.1:$PORT:8080" premium-audit-demo
 fi
-echo "No container tool found, or NO_CONTAINER is set. Running with the local Python."
-pip install -q -r requirements-demo.txt
-python tools/demo/prepare.py
+echo "No container tool found, or NO_CONTAINER is set. Running with a Python virtual environment in .venv."
+if ! command -v pdftoppm >/dev/null 2>&1; then echo "Warning: pdftoppm is not installed, so document pages will not draw. On Debian or Ubuntu: sudo apt install poppler-utils"; fi
+if [ ! -x .venv/bin/python ]; then
+  python3 -m venv .venv || { echo "Could not make a virtual environment. On Debian or Ubuntu: sudo apt install python3-venv"; exit 1; }
+fi
+.venv/bin/pip install -q -r requirements-demo.txt
+.venv/bin/python tools/demo/prepare.py
 echo "The demonstration is ready at http://127.0.0.1:$PORT"
-exec python tools/demo/serve.py --port "$PORT"
+exec .venv/bin/python tools/demo/serve.py --port "$PORT"
