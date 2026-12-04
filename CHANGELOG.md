@@ -10,3 +10,7 @@ Cases rebuilt: none. Result changes: none.
 - **Specification.** The release 2 specification is no longer served by the demonstration. The file stays in `docs/`.
 - **Documentation.** It now lists four pages: the demonstration guide, how the engine works, the end-to-end run and the coverage of the rules.
 - **Definitions.** The field guide has an entry for `jobsites[].project_type`, so every kind of value in the payloads still has a definition.
+
+### 2026-12-04, work package 7 complete: cases W25 to W36
+
+The twelve new cases are built: W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35 and W36. The suite has 34 audits and one application. Each case passes the quality, provenance and document checks, the engine equals the key on each, and the pipeline's matching files equal the key's. The project documents give the new counts.

@@ -1,6 +1,6 @@
 # The demonstration
 
-The demonstration runs each of the 24 inputs through the pipeline from its payload and shows every step. The answer key stays hidden until the presenter reveals it, and no step ever reads it.
+The demonstration runs each of the 35 inputs through the pipeline from its payload and shows every step. The answer key stays hidden until the presenter reveals it, and no step ever reads it.
 
 ## Starting it
 
@@ -21,9 +21,9 @@ python tools/demo/serve.py        then open http://127.0.0.1:8080
 
 `prepare.py` writes the key's result after each answer sheet's decisions for the seven cases that have a sheet, checks that the stored results exist, and builds the method page into `dist/`. The server must be stopped and started again after the code changes.
 
-## The 24 inputs
+## The 35 inputs
 
-Cases W1 to W23 are audits. W24 is a new business application: it has no audit, so it runs the two matching steps only. A payload file can also be loaded from the menu at the top right of the page. It is checked against the payload schema and runs as an audit or an application with no documents, no key and no answer sheet. The party master cannot be loaded. The matching service always reads the library's master.
+Cases W1 to W23 and W25 to W36 are audits. W24 is a new business application: it has no audit, so it runs the two matching steps only. A payload file can also be loaded from the menu at the top right of the page. It is checked against the payload schema and runs as an audit or an application with no documents, no key and no answer sheet. The party master cannot be loaded. The matching service always reads the library's master.
 
 ## The steps
 

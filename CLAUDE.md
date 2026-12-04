@@ -1,6 +1,6 @@
 # Premium audit cases
 
-Case files for an AI-assisted premium audit of US workers' compensation and general liability policies: 23 audit cases (W1 to W23) and one new business application (W24), each with the records an auditor receives, the carrier's system extracts, labels, the expected payload and result, the expected MDM request and response, and the expected party intelligence result. The method page in `site/` explains the method and shows every case.
+Case files for an AI-assisted premium audit of US workers' compensation and general liability policies: 34 audit cases (W1 to W23 and W25 to W36) and one new business application (W24), each with the records an auditor receives, the carrier's system extracts, labels, the expected payload and result, the expected MDM request and response, and the expected party intelligence result. The method page in `site/` explains the method and shows every case.
 
 ## Setup
 
@@ -28,7 +28,7 @@ The checks also use `pdftotext`, `pdftoppm`, `tesseract` and LibreOffice (`soffi
 | Run the payload engine on one case (reads the payload and the reference pack only) | `python tools/run_engine.py cases/<folder> [--decisions cases/<folder>/hitl.json]` |
 | Run the engine on every case, run the answer sheets, and print the 23-case table | `python tools/engine_batch.py --hitl --table` |
 | Compare an engine result with the answer key | `python tools/compare_to_key.py cases/<folder>` (or `--all`) |
-| Run the whole pipeline on the 24 inputs (audit, MDM request, MDM response, party intelligence), compare each step with the key, and print the table | `python tools/run_pipeline.py [--reuse-audit] --table` |
+| Run the whole pipeline on every input (audit, MDM request, MDM response, party intelligence), compare each step with the key, and print the table | `python tools/run_pipeline.py [--reuse-audit] --table` |
 | Build the method data (party networks and the knowledge tables) into dist/ | `python site/build.py` |
 | Prepare the library for the demonstration (the key after the answer sheets, the stored results, the method data in dist/) | `python tools/demo/prepare.py` |
 | Start the demonstration server on http://127.0.0.1:8080 | `python tools/demo/serve.py` |
