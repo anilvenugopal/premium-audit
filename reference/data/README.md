@@ -25,7 +25,7 @@ Each table below is a CSV file in this folder with a companion Markdown file tha
 | [gl_class_versions](gl_class_versions.md) | 0 | One row per class, revision and state | none yet |
 | [gl_classes](gl_classes.md) | 12 | One row per class code | F12, GL-AREA-ADMISSIONS-TOTAL-COST, GL-COVERAGE-PARTS |
 | [gl_coverage_charges](gl_coverage_charges.md) | 5 | One row per state, coverage part and effective period | GL-COVERAGE-PARTS |
-| [gl_loss_costs](gl_loss_costs.md) | 10 | One row per state, class and effective period | GL-COVERAGE-PARTS, PS-GL-CLASS |
+| [gl_loss_costs](gl_loss_costs.md) | 12 | One row per state, class and effective period | GL-COVERAGE-PARTS, PS-GL-CLASS |
 | [gl_sales_items](gl_sales_items.md) | 16 | One row per item and effective period | GL-GROSS-SALES |
 | [jurisdictions](jurisdictions.md) | 51 | One row per state | BUREAU-OVERRIDES, PS-TERRORISM |
 | [loss_costs](loss_costs.md) | 183 | One row per state, class code and effective period | DIVISION-OF-PAYROLL, INTERCHANGE-OF-LABOR, MULTIPLE-BASIC-CLASSES, PS-MANUAL, VOLUNTARY-COMPENSATION |

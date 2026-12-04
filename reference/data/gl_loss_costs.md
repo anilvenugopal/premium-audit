@@ -41,10 +41,10 @@ Code that names it: tools/builder/evaluate.py, tools/builder/rules_gl.py.
 
 ## What it holds now
 
-10 rows. States: MO, NC, NY.
+12 rows. States: MO, NC, NY.
 Effective dates run from 2024-01-01 to 2024-01-01.
-Verified: needs_licensed_confirmation 10.
-Most common sources: Near published levels (10 rows).
+Verified: design_decision 1, needs_licensed_confirmation 11.
+Most common sources: Near published levels (11 rows); Test value set by the project for case W32, with the test class. Replace it with the carrier loss cost (1 rows).
 
 ## Known gaps
 

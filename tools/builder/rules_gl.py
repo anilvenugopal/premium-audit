@@ -17,7 +17,7 @@ def gl_gross_sales(ctx, inputs, params):
     Goods moved to the insured's own store count at wholesale value. A rental receipt is deducted from the products and completed operations base only."""
     s = inputs['sales']; added = deducted = pco_deducted = D(0); corrected = 0
     for e in s['ledger']:
-        item = e['item']; row = _row(params, 'gl_sales_items', 'ALL', item=item)
+        item = e['item']; row = _row(params, 'gl_sales_items', 'ALL', item=item) or next((r for r in params.lookup('gl_sales_items', state='ALL') if r['item'].startswith(item)), None)      # a ledger prints the start of a long item, which names it
         if not row: _review(ctx, 'GL-GROSS-SALES', item[:40].replace(' ', '-'), f'The ledger item "{item}" is not in the Rule 24 table, so its treatment cannot be set'); continue
         amt = _d(e['wholesale_value']) if e.get('wholesale_value') is not None else _d(e['amount'])
         if item.startswith('Intercompany') and s.get('intercompany_endorsement'): continue          # an endorsement removes the line, and nothing is deducted for it
