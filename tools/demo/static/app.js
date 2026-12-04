@@ -31,9 +31,10 @@ async function output(name) { if (!(name in S.out)) { try { S.out[name] = await 
 // ---------------------------------------------------------------- the context the renderers read
 function context(extra) {
   const docs = Object.fromEntries(S.docs.map(d => [d.document_id, { file: d.file, type: d.type, rendering: d.rendering }]));
-  const upl = isUpload(S.id), pdf = id => /\.pdf$/i.test((docs[id] || {}).file || '');
+  const upl = isUpload(S.id);
   const loc = S.info && S.info.location || '';
-  return { id: S.id, key: S.id, insured: S.info.insured, city: loc, payload: S.payload, docs, docUrl: (id, s) => !upl && docs[id] ? `/api/cases/${S.id}/documents/${id}/file${s && s.page && pdf(id) ? '#page=' + s.page : ''}` : null, ...extra };
+  const viewer = (id, loc) => { const q = new URLSearchParams({ case: S.id, doc: id }); if (loc) { if (loc.page) q.set('page', loc.page); if (loc.box) q.set('box', loc.box.join(',')); if (loc.sheet) q.set('sheet', loc.sheet); if (loc.cells && loc.cells.length) q.set('cells', loc.cells.join(',')); if (loc.raw) q.set('raw', loc.raw); if (loc.label) q.set('label', loc.label); } return '/viewer.html?' + q; };
+  return { id: S.id, key: S.id, insured: S.info.insured, city: loc, payload: S.payload, docs, docUrl: (id, loc) => !upl && docs[id] ? viewer(id, loc) : null, ...extra };
 }
 function useContext(extra) { R.setContext(context(extra), S.defs); }
 
@@ -73,7 +74,7 @@ const banner = (text, cls) => `<div class="banner ${cls || ''}">${text}</div>`;
 async function drawTab() {
   const v = $('#view'); if (!v) return; const tab = S.tab; let h = '';
   try {
-    if (tab === 'docs') { useContext(); h = R.renderDocuments(S.docs, S.payload, id => `/api/cases/${S.id}/documents/${id}/file`); }
+    if (tab === 'docs') { useContext(); h = R.renderDocuments(S.docs, S.payload, id => `/viewer.html?case=${S.id}&doc=${id}`); }
     else if (tab === 'payload') {
       const form = S.info.kind === 'audit'; const mode = S.sub.payload || (form ? 'form' : 'all');
       const decidedView = ((S.run || {}).steps || {}).hitl && S.sub.pv === 'decided';

@@ -33,6 +33,12 @@ expect(!get('#pop').hidden && get('#pop').innerHTML.includes('The amount'), 'an 
 await click('#main', target('sub', { sub: 'payload:form' })); await click('#main', target('r', { r: '3' }));
 expect(get('#dr-body').innerHTML.includes('Where it came from') || get('#dr-body').innerHTML.includes('Status'), 'a value opens its origin');
 
+// a value read from a document links to the viewer at the cell it came from
+const RR = await import('../../tools/demo/static/js/render.js'); await click('#main', target('sub', { sub: 'payload:form' }));
+const idx = RR.getRegistry().findIndex(x => x.env && x.env.source && x.env.source.document_id && x.env.source.cell);
+expect(idx >= 0, 'W1 has a value read from a sheet'); await click('#main', target('r', { r: String(idx) }));
+expect(get('#dr-body').innerHTML.includes('/viewer.html?case=w1&amp;doc=D') && get('#dr-body').innerHTML.includes('cells='), 'the origin links to the viewer at the cell');
+
 await click('#cases', target('id', { id: 'w4' })); expect(main().includes('Bright Circuit') || main().includes('W4'), 'W4 loads');
 await click('#main', target('act', { act: 'audit' })); expect(view().includes('Final premium') && view().includes('Produced by the audit engine'), 'the engine output draws after the run');
 expect(!main().includes('Answer key</button>'), 'the answer key tab is not offered before the reveal');

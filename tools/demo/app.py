@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.gzip import GZipMiddleware
-from demo import library as LIB, runs as RUNS, definitions as DEFS
+from demo import library as LIB, runs as RUNS, definitions as DEFS, docs as DOCS
 
 app = FastAPI(title='Premium audit demonstration')
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -55,14 +55,33 @@ def case_payload(item_id: str): return JSONResponse(item(item_id).payload())
 def case_documents(item_id: str): return item(item_id).documents()
 
 
+@app.exception_handler(DOCS.DocError)
+def doc_error(request: Request, e: DOCS.DocError): return JSONResponse({'error': str(e)}, status_code=e.status)
+
+
 @app.get('/api/cases/{item_id}/documents/{document_id}/file')
 def case_document_file(item_id: str, document_id: str):
-    it = item(item_id)
-    doc = next((d for d in it.documents() if d['document_id'] == document_id), None)
-    if doc is None: raise HTTPException(404, 'no such document')
-    path = os.path.join(it.folder, 'documents', doc['container'])
-    if not os.path.isfile(path): raise HTTPException(404, 'the document file is not in the library')
-    return FileResponse(path, filename=doc['container'])
+    """The document itself. An attachment is taken out of the email that carries it."""
+    it = item(item_id); d = DOCS.find(it, document_id); data, name, kind = DOCS.content(it, d)
+    return Response(data, media_type=DOCS.MIME.get(kind, 'application/octet-stream'), headers={'Content-Disposition': f'inline; filename="{name.encode("ascii", "replace").decode()}"'})
+
+
+@app.get('/api/cases/{item_id}/documents/{document_id}/info')
+def case_document_info(item_id: str, document_id: str): return DOCS.info(item(item_id), document_id)
+
+
+@app.get('/api/cases/{item_id}/documents/{document_id}/page/{page}.png')
+def case_document_page(item_id: str, document_id: str, page: int, dpi: int = 110):
+    return Response(DOCS.page_png(item(item_id), document_id, page, max(50, min(dpi, 200))), media_type='image/png', headers={'Cache-Control': 'max-age=3600'})
+
+
+@app.get('/api/cases/{item_id}/documents/{document_id}/sheet')
+def case_document_sheet(item_id: str, document_id: str, sheet: str = None, cells: str = '', all: bool = False):
+    return DOCS.grid(item(item_id), document_id, sheet, [c for c in cells.split(',') if c], everything=all)
+
+
+@app.get('/api/cases/{item_id}/documents/{document_id}/text')
+def case_document_text(item_id: str, document_id: str): return DOCS.text(item(item_id), document_id)
 
 
 @app.get('/api/cases/{item_id}/sheet')

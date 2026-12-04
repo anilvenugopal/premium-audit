@@ -1172,3 +1172,23 @@ Branch `release-2-demo`. No result, premium or finding changes.
 - **Sparkle for a decided value.** A value extracted from a document keeps its filled sparkle. After an auditor's decision gives a value its period, or supplies the value, the sparkle is hollow, the box has a dashed border, and the origin popup says "Extracted from a document, then decided by an auditor". The payload tab offers "As received" and "After the auditor's decisions" once decisions are applied. The second view comes from `/api/runs/<case>/payload/effective`, which applies the decisions in memory as the engine does. The payload file in the run does not change. W17 has six such values (the period of the crew list, and four casual labor amounts). A confirmation, as in W2, changes no value.
 - **Payload form.** The records received table has the period each record covers. A line under the form names the sections it does not lay out (casual labor, for one), which the All fields view shows.
 - **Tests.** 28 in `tests/demo/`.
+
+### 2026-12-04, demonstration phase 3: the document viewer
+
+Branch `release-2-demo`. No result, premium or finding changes.
+
+**What was built.** A value read from a document opens in a new tab at the place it was read from (`tools/demo/static/viewer.html`, `js/viewer.js`). The origin popup of a value, each part of a summed value, and the Documents tab link to it.
+
+| Document | What the viewer shows |
+| --- | --- |
+| PDF, scanned or faxed PDF | The page as an image, with the cited box outlined, page controls and zoom. A citation with a page and no box shows the page. A page that is cited with no position at all opens at page 1 |
+| Spreadsheet or CSV file | A grid of the title and header rows and the rows around each cited cell, with the cells marked and the omitted rows counted. A button shows the whole sheet. A summed value marks every cell it was added from |
+| Phone photo | The photo with the cited box, in pixels of the photo, scaled to the size shown |
+| Word file, email | The text. The headers and attachments of an email are listed |
+| Attachment of an email | Taken out of the email and shown as the document it is, as the labels list it |
+
+The server draws a PDF page with `pdftoppm` once and keeps it in `.demo_cache/`, which git ignores.
+
+**Citations all resolve.** A test checks every place that a payload value of the 23 audits says it was read from. All 2,253 cited PDF boxes lie inside their pages. All 22,571 sheet and CSV cells that carry the printed text hold that text. 2,291 cited cells have no printed text recorded, so only their existence is checked. 12 boxes are on photos. 11 values cite a Word file with no position, so they open the document as text.
+
+**Tests.** `tests/demo/test_documents.py` (9 tests, including the citation check), `viewer_check.mjs` (the address parameters, the place of a box, the grid, the text view) and one more step in `ui_check.mjs` that opens the origin of a W1 value and finds the link to the viewer at its cell.

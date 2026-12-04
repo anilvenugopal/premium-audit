@@ -211,11 +211,17 @@ export function definitionCoverage(payload){
 }
 
 // ---------------------------------------------------------------- the origin of a value
+export function locFor(s, docId, label){
+  const parts = (s.parts && s.parts.length) ? s.parts.filter(x => x.document_id === docId) : (s.document_id === docId ? [s] : []); const first = parts[0] || s;
+  const cells = parts.filter(x => x.cell).map(x => x.cell);
+  return { page: first.page, box: first.box, sheet: (parts.find(x => x.sheet) || {}).sheet, cells, raw: first.raw, label };
+}
 const docUrl = (id, s) => current && current.docUrl ? current.docUrl(id, s) : null;
 function partRows(s){
   if (!s.parts || !s.parts.length) return '';
   const rows = s.parts.slice(0, 40).map(x => { const where = [x.sheet && 'sheet ' + x.sheet, x.cell && 'cell ' + x.cell, x.page && 'page ' + x.page, x.field && x.field, x.record_id && x.record_id].filter(Boolean).join(', ');
-    return `<tr><td>${esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
+    const u = x.document_id && docUrl(x.document_id) ? docUrl(x.document_id, locFor({ document_id: x.document_id, ...x }, x.document_id, 'Part')) : null;
+    return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.document_id)}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
   return `<div class="dr-row"><span class="lbl">Parts (${s.parts.length})</span><div class="tbl-wrap"><table class="parts"><thead><tr><th>Source</th><th>Where</th><th>As printed</th></tr></thead><tbody>${rows}</tbody></table></div>${s.parts.length > 40 ? `<p class="muted">First 40 of ${s.parts.length}.</p>` : ''}</div>`;
 }
 export function drawerContent(item){
@@ -247,7 +253,7 @@ export function drawerContent(item){
       if (s.box) b += `<p class="muted" style="font-size:12.5px;margin:-4px 0 14px">Box gives left, top, right and bottom in points from the top left of the page.</p>`;
       b += partRows(s);
       const ids = [...new Set([s.document_id, ...(s.parts || []).map(x => x.document_id)].filter(Boolean))];
-      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(docUrl(i, s))}">Open ${esc(i)}</a>` : '').join(' ');
+      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(docUrl(i, locFor(s, i, label)))}">Open ${esc(i)} at this value</a>` : '').join(' ');
       b += links ? `<div class="dr-row">${links}</div>` : (ids.length ? `<p class="muted" style="font-size:12.5px">The documents of this payload are not loaded in the demonstration, so the source cannot be opened.</p>` : '');
     }
   }
