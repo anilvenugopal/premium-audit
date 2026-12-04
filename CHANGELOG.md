@@ -1386,3 +1386,14 @@ Cases rebuilt: none. Result changes: none.
 - **New tab.** Every link to a document opens in a new browser tab and carries an arrow that says so.
 - **Missing packages.** A server whose Python lacked `pypdf` answered a document request with a 500 and a stack trace. The viewer now says which package is missing and to run `pip install -r requirements-demo.txt`, and the same for `openpyxl`, `pillow`, `python-docx` and the `pdftoppm` program. The status is 503.
 
+
+### 2026-12-04, case W36: a Georgia assigned risk retailer
+
+Cases rebuilt: W36 (new). Result changes: none to the other cases. W36: final premium 6,647.42, deposit 5,631.62, additional premium 1,015.80, outcome complete with additional premium, assigned risk surcharge of 15 percent, audit completed 10 days inside the assigned risk deadline.
+
+Peach Corner Home & Garden, Inc. (Duluth, classes 8017 and 8810, policy 1 March 2025 to 1 March 2026, in the Georgia assigned risk plan) sells in four departments and none gives more than half of its sales, so the rule for mercantile classification gives the class for retail stores not otherwise classified. A back-room framing and engraving business that no class describes is classed by the rule for such a business. The audit was completed on 20 May 2026, inside the 90 days the plan allows.
+
+Changes this needed:
+- **Payload.** `operations.class_candidates` (new, schema 0.4): the classes offered for a business no class describes, each with a score of how closely its wording describes the business, as a derived value citing the lines that describe it. `policy.assigned_risk` and `rating_factors[].assessments` (the surcharge) were already in the schema.
+- **The answer key and the engine.** The rules `ASSIGNED-RISK` and `UNCLASSIFIED-BUSINESS` run. The surcharge is a premium step (`assessment`) after the experience modification, in the deposit as well. The rule record's sequence is 27 (was 190), with its history saying so. The audit clock runs for an assigned risk policy even when no notice was sent, and says whether the audit was inside the plan's deadline.
+- **Mercantile classification** runs as in W14 and confirms the class the insured reports.

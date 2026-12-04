@@ -86,6 +86,10 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         eu = [{'state': val(u.get('state')) or pl.state, 'class_code': val(u.get('class_code')), 'unit': val(u['unit']), 'count': str(val(u['count']))} for u in p.get('exposure_units', []) if val(u.get('unit')) and val(u.get('count')) is not None]
         pcs = [{'type': val(c['type']), 'state': val(c.get('state')) or pl.state, 'from': val(c.get('certified_from')), 'to': val(c.get('certified_to'))} for c in pol.get('premium_credits', []) if val(c.get('type'))]
         if pcs: policy['premium_credits'] = pcs
+        arr_ = pol.get('assigned_risk')
+        if arr_ and val(arr_.get('is_assigned_risk')):
+            sf = next((val(a_['rate']) for a_ in rf.get('assessments', []) if 'assigned risk' in (val(a_['name']) or '').lower() and val(a_.get('rate')) is not None), None)
+            policy['assigned_risk'] = {'plan': val(arr_.get('plan_name')), 'surcharge_factor': str(sf) if sf is not None else None}
         ap = pol.get('audit_period')
         if ap and val(ap.get('from')) and val(ap.get('to')): policy['audit_period'] = {'from': val(ap['from']), 'to': val(ap['to'])}
         if pol.get('wage_credit_program') and val(pol['wage_credit_program']): policy['wage_credit_program'] = val(pol['wage_credit_program'])
@@ -100,6 +104,8 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         spec = {'policy': policy, 'carrier': pl.carrier, 'expected': {}, 'documents': [], 'tolerance': {},
                 'audit': {'audit_id': p['header']['audit_id'], 'engagement_id': p['header']['engagement_id'], 'completed_at': (pl.completed_on or str(pl.eff)) + 'T00:00:00Z', 'records_requested': [r['record_type'] for r in p['audit_workflow']['records_requested']],
                           'response': 'none' if self.no_response() else None}}
+        cc_ = [{'class_code': val(c_['class_code']), 'score': str(val(c_['score']))} for c_ in (p.get('operations') or {}).get('class_candidates', []) if val(c_.get('class_code')) and val(c_.get('score')) is not None]
+        if cc_: spec['unclassified'] = {'candidates': cc_}
         if eu: spec['exposure_units'] = eu      # counts of vehicles, volunteers or athlete weeks, which the state turns into payroll
         nt = p['audit_workflow'].get('notice')
         if nt and val(nt.get('sent_at')): spec['audit']['notice'] = {'sent_at': val(nt['sent_at']), 'method': val(nt.get('method'))}      # the notice of additional premium is checked against the state's deadline

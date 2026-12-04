@@ -249,9 +249,13 @@ def mdm(rid):
         res = audit_result(rid)
         if res is None: raise RunError('Run the audit first')
     p = json.load(open(payload_path(rid)))
-    when = RP.received(p, res); it = item_of(rid)
-    known, seen = RP.memory_before(it.folder if it else None, when)
-    req, resp, intel, bad, _, _ = RP.match_item(p, res, known, seen, when)
+    try:
+        when = RP.received(p, res); it = item_of(rid)
+        known, seen = RP.memory_before(it.folder if it else None, when)
+        req, resp, intel, bad, _, _ = RP.match_item(p, res, known, seen, when)
+    except (KeyError, TypeError, IndexError, ValueError) as e:
+        if st['source'] != 'upload': raise
+        raise RunError(f'Matching could not read this payload: {type(e).__name__} {e}. Matching reads the policy, the records (including records.other_parties) and the officers, so a payload with those parts left out cannot be matched.')
     for name, doc in (('mdm_request', req), ('mdm_response', resp), ('party_intelligence', intel)): _write(os.path.join(run_dir(rid), 'engine', name + '.json'), doc)
     st['steps']['mdm'] = {'at': now(), 'flags': len(intel['flags']), 'evidence_paths_not_found': len(bad)}; _save(rid, st); return st
 

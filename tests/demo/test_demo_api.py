@@ -188,3 +188,16 @@ def test_the_method_data_is_served_from_the_build(server):
     assert call(server, 'GET', '/examples')[0] == 404
     pages = [p['slug'] for p in ok(call(server, 'GET', '/api/pages'))]; assert 'demonstration' in pages
     page = ok(call(server, 'GET', '/api/pages/demonstration')); assert 'The demonstration' in page['markdown']
+
+
+def test_the_example_upload_payload_uploads_runs_and_matches(server):
+    import copy
+    path = os.path.join(ROOT, 'docs', 'examples', 'upload-payload-minimal.json'); doc = json.load(open(path))
+    st = ok(call(server, 'POST', '/api/runs/upload', doc)); rid = st['id']
+    assert st['kind'] == 'audit' and st['insured'] == 'Alex Example' and rid.startswith('upload-')
+    assert 'complete_zero_exposure' in ok(call(server, 'POST', f'/api/runs/{rid}/audit'))['steps']['audit']['line']
+    assert ok(call(server, 'POST', f'/api/runs/{rid}/mdm'))['steps']['mdm']['flags'] == 0
+    # a payload that leaves out what matching reads is refused with a reason, not a server error
+    broken = copy.deepcopy(doc); del broken['records']['other_parties']
+    rid2 = ok(call(server, 'POST', '/api/runs/upload', broken))['id']; ok(call(server, 'POST', f'/api/runs/{rid2}/audit'))
+    status, body = call(server, 'POST', f'/api/runs/{rid2}/mdm'); assert status == 400 and 'other_parties' in body['error']

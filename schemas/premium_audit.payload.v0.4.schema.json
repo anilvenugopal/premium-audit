@@ -2932,6 +2932,26 @@
             ]
           },
           "description": "Acres by farm operation"
+        },
+        "class_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "class_code": {
+                "$ref": "#/$defs/string_env"
+              },
+              "score": {
+                "$ref": "#/$defs/number_env"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "class_code",
+              "score"
+            ]
+          },
+          "description": "Classes offered for a business no class describes, each with how closely its wording describes the business"
         }
       },
       "additionalProperties": false,

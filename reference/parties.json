@@ -2947,6 +2947,40 @@
    ],
    "send_to_matching": true,
    "phone": "(770) 555-0126"
+  },
+  {
+   "party_id": "ORG-0098",
+   "legal_name": "Peach Corner Home & Garden, Inc.",
+   "entity_type": "corporation",
+   "fein": "70-8826143",
+   "names": [
+    {
+     "name": "Peach Corner Home & Garden, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Peach Corner Home & Garden",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "2907 Peachtree Industrial Boulevard",
+     "city": "Duluth",
+     "state": "GA",
+     "zip": "30096"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W36",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(678) 555-0139"
   }
  ],
  "people": [
@@ -4770,6 +4804,42 @@
     }
    ],
    "send_to_matching": false
+  },
+  {
+   "party_id": "PER-0092",
+   "name": "Garrett Linville",
+   "names": [
+    {
+     "name": "Garrett Linville",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W36",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0093",
+   "name": "Odessa Ramsaur",
+   "names": [
+    {
+     "name": "Odessa Ramsaur",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W36",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5361,6 +5431,13 @@
   {
    "from": "PER-0090",
    "to": "ORG-0096",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0092",
+   "to": "ORG-0098",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"

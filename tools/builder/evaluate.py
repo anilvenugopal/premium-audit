@@ -30,7 +30,7 @@ def catalogue():
     return _CATALOGUE
 
 # The rating steps that run in turn to price exposure. The primary run writes their steps and trace entries. A recomputation to size a finding runs them quietly.
-WC_CHARGES = ('CONSTRUCTION-WAGE-CREDIT', 'PREMIUM-CREDIT-VERIFICATION', 'SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
+WC_CHARGES = ('CONSTRUCTION-WAGE-CREDIT', 'PREMIUM-CREDIT-VERIFICATION', 'ASSIGNED-RISK', 'SCHEDULE-RATING-AT-AUDIT', 'INCREASED-LIMITS-CHARGE', 'WAIVER-OF-SUBROGATION-CHARGE')   # charges the premium chain adds between the experience modification and the standard premium, when the policy holds the fact
 CHARGES = WC_CHARGES + ('GL-COVERAGE-PARTS',)                                                          # a general liability policy adds its coverage parts between the class premium and the minimum
 CHAIN = {'WC': ['PS-MANUAL', 'PS-EXPERIENCE-MOD', *WC_CHARGES, 'PS-STANDARD', 'PS-DISCOUNT', 'PS-EXPENSE-CONSTANT', 'PS-TERRORISM', 'PS-MINIMUM'], 'GL': ['PS-GL-CLASS', 'GL-COVERAGE-PARTS', 'PS-GL-MINIMUM']}
 
@@ -457,6 +457,11 @@ class Evaluation:
                 # the credit the policy gave is the one the filing sets; the certificate must cover the audited period for it to stand
                 out.append({'state': c_['state'], 'type': c_['type'], 'percent': row[0]['percent'], 'certified_from': c_.get('from'), 'certified_to': c_.get('to'), 'period_start': str(self.truth.period_start), 'period_end': str(self.truth.period_end), 'manual_premium': man})
             return {'credits': out} if out else None
+        if rid == 'ASSIGNED-RISK':
+            ar = pol.get('assigned_risk')
+            if not ar: return None
+            return {'assigned': {'state': st, 'policy_end': pol['expiration'], 'audit_completed_on': self.spec['audit']['completed_at'][:10],
+                                 'surcharge_factor': D(str(ar['surcharge_factor'])), 'premium': ctx.vars['std']}}
         if rid == 'INCREASED-LIMITS-CHARGE':
             lim = pol.get('employers_liability_limits')
             return {'limits': {'state': st, **lim, 'manual_premium': man}} if lim else None
@@ -474,7 +479,7 @@ class Evaluation:
         seen = ctx.vars.get('charges_seen', 0); new = ctx.acc.get('charges', [])[seen:]; ctx.vars['charges_seen'] = seen + len(new)
         for c in new:
             ctx.vars['std'] = m(ctx.vars['std'] + c['amount'])
-            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors', 'construction_wage_credit', 'premium_credit') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
+            ref = c['reason'] if c['step'] in ('waiver_of_subrogation', 'gl_factors', 'construction_wage_credit', 'premium_credit', 'assessment') else 'Schedule rating' if c['step'] == 'schedule_rating' else 'Employers liability increased limits'
             _step(ctx, c['step'], state=c['state'], **({'input': float(c['input'])} if c['input'] is not None else {}), factor=float(c['factor']), output=float(ctx.vars['std']), rule=_ref(ctx, ref))
 
     def interim_billed(self, dep):
@@ -563,6 +568,7 @@ class Evaluation:
         cw = spec.get('classification_wording')
         if cw: self.engine.run('CLASSIFICATION-WORDING', ctx, assignments=[{'state': cw['state'], **a} for a in cw['assignments']])
         if spec.get('mercantile'): self.engine.run('MERCANTILE-CLASSIFICATION', ctx, mercantile={'state': spec['mercantile']['state'], 'receipts': [{'merchandise_type': r['merchandise_type'], 'wholesale': r['wholesale'], 'amount': D(str(r['amount']))} for r in spec['mercantile']['receipts']]})
+        if spec.get('unclassified'): self.engine.run('UNCLASSIFIED-BUSINESS', ctx, business={'state': spec['policy']['primary_state'], 'candidates': spec['unclassified']['candidates']})
         if spec.get('principal_business'): self.engine.run('PRINCIPAL-BUSINESS', ctx, classes=self.principal_classes(ctx))
         if spec.get('classification_timing') is not None: self.engine.run('CLASSIFICATION-CORRECTION-TIMING', ctx, corrections=self.timing_items(spec['classification_timing']))
         # A revised audit is made after the insured's dispute. The rule for windows checks that the dispute came inside the state's look-back limit.
@@ -687,10 +693,10 @@ class Evaluation:
 
     def clock_given(self, ctx):
         """The facts for AUDIT-CLOCK: the state, the end of the policy, the day the audit was completed and the day the notice of additional premium was sent. Only a case whose workflow records a notice asks for the check."""
-        n = self.spec['audit'].get('notice')
-        if not n: return {}
+        n = self.spec['audit'].get('notice'); ar = bool(self.spec['policy'].get('assigned_risk'))
+        if not n and not ar: return {}      # a notice is checked against the state's deadline, and an assigned risk audit against its own
         return {'clock': {'state': self.spec['policy']['primary_state'], 'policy_end': self.spec['policy']['expiration'], 'audit_completed_on': self.spec['audit']['completed_at'][:10],
-                          'notice_given_on': n['sent_at'], 'assigned_risk': bool(self.spec['policy'].get('assigned_risk'))}}
+                          'notice_given_on': n['sent_at'] if n else None, 'assigned_risk': ar}}
 
     def overrides(self):
         """The auditor decisions recorded for this case, as overrides of rule outputs. They never change a record or a parameter table."""

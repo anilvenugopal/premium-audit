@@ -1,0 +1,350 @@
+{
+  "header": {
+    "audit_id": "AUD-2026-900001",
+    "engagement_id": "ENG-2026-900001",
+    "policy_number": "WC-GA-0000001",
+    "line": "WC",
+    "audit_type": "mail",
+    "stage": "final",
+    "format_version": "0.4",
+    "profile": "premium_audit"
+  },
+  "policy": {
+    "named_insureds": [
+      {
+        "entity_id": "E1",
+        "name": {
+          "status": "stated",
+          "raw": "Alex Example",
+          "value": "Alex Example",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "other_names": [],
+        "fein": {
+          "status": "stated",
+          "raw": "12-3456789",
+          "value": "12-3456789",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "addresses": [
+          {
+            "use": "street",
+            "address": {
+              "status": "stated",
+              "raw": "100 Example Street, Gainesville, GA 30501",
+              "value": {
+                "street": "100 Example Street",
+                "city": "Gainesville",
+                "state": "GA",
+                "zip": "30501"
+              },
+              "confidence": null,
+              "source": {
+                "source_class": "policy_system",
+                "system_file": "systems/policy.json",
+                "record_id": "PP-1"
+              },
+              "valid": {
+                "kind": "period",
+                "basis": "system_record",
+                "from": "2025-03-01",
+                "to": "2026-02-28"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "period": {
+      "effective_date": {
+        "status": "stated",
+        "raw": "2025-03-01",
+        "value": "2025-03-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "expiration_date": {
+        "status": "stated",
+        "raw": "2026-03-01",
+        "value": "2026-03-01",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      }
+    },
+    "cancellation": {
+      "is_cancelled": {
+        "status": "stated",
+        "raw": "False",
+        "value": false,
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      }
+    },
+    "endorsements": [],
+    "states_3a": [
+      {
+        "status": "stated",
+        "raw": "GA",
+        "value": "GA",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      }
+    ],
+    "states_3c": {
+      "rule": {
+        "status": "stated",
+        "raw": "none",
+        "value": "none",
+        "confidence": null,
+        "source": {
+          "source_class": "policy_system",
+          "system_file": "systems/policy.json",
+          "record_id": "PP-1"
+        },
+        "valid": {
+          "kind": "period",
+          "basis": "system_record",
+          "from": "2025-03-01",
+          "to": "2026-02-28"
+        }
+      },
+      "states": []
+    },
+    "stop_gap_states": [],
+    "federal_endorsements": [],
+    "rating_plan": {
+      "status": "stated",
+      "value": "guaranteed_cost",
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      }
+    },
+    "estimated_exposure": [
+      {
+        "state": {
+          "status": "stated",
+          "raw": "GA",
+          "value": "GA",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "class_code": {
+          "status": "stated",
+          "raw": "5403",
+          "value": "5403",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "basis": {
+          "status": "stated",
+          "raw": "payroll",
+          "value": "payroll",
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "amount": {
+          "status": "stated",
+          "raw": "60000",
+          "value": 60000.0,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        },
+        "rate": {
+          "status": "stated",
+          "raw": "5.68",
+          "value": 5.68,
+          "confidence": null,
+          "source": {
+            "source_class": "policy_system",
+            "system_file": "systems/policy.json",
+            "record_id": "PP-1"
+          },
+          "valid": {
+            "kind": "period",
+            "basis": "system_record",
+            "from": "2025-03-01",
+            "to": "2026-02-28"
+          }
+        }
+      }
+    ],
+    "rating_factors": [],
+    "carrier": {
+      "status": "stated",
+      "value": "Peachstate Mutual Insurance Company",
+      "source": {
+        "source_class": "policy_system",
+        "system_file": "systems/policy.json",
+        "record_id": "PP-1"
+      }
+    }
+  },
+  "billing": {
+    "deposit_premium": {
+      "status": "stated",
+      "value": 3577.0,
+      "source": {
+        "source_class": "billing_system",
+        "system_file": "systems/billing.json",
+        "record_id": "INV-1"
+      }
+    },
+    "interim_adjustments": []
+  },
+  "audit_workflow": {
+    "records_requested": [],
+    "attempts": [],
+    "completed_on": {
+      "status": "stated",
+      "value": "2026-04-21",
+      "source": {
+        "source_class": "audit_workflow",
+        "system_file": "systems/audit_workflow.json",
+        "record_id": "AUD"
+      }
+    }
+  },
+  "records": {
+    "received": [],
+    "entities_in_records": [],
+    "other_parties": [],
+    "operations_description": {
+      "status": "stated",
+      "value": "Finish carpentry, trim and built-in cabinets",
+      "source": {
+        "source_class": "derived",
+        "formula": "A summary of the operations the records show",
+        "parts": [
+          {
+            "document_id": "D001",
+            "raw": "I am a finish carpenter and I work alone. I do trim, cabinets and built-ins for homeowners in Hall County.",
+            "page": 1,
+            "box": [
+              54,
+              115.5,
+              498.5,
+              128
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "payroll": [],
+    "sales": []
+  },
+  "workers": [],
+  "officers": [],
+  "subcontractors": [],
+  "payees_1099": [],
+  "casual_labor": [],
+  "leased_labor": [],
+  "jobsites": [],
+  "claims": [],
+  "timelines": []
+}
