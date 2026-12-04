@@ -1213,3 +1213,9 @@ Branch `release-2-demo`. Cases rebuilt: none. No premium, outcome, finding or ke
 **Rule explanations in the demonstration.** Each rule in "Rules that ran" has an information button. It opens the rule record (what it does, where it comes from, what it reads, the version, the unit tests) and what the rule did in this result: the version chosen and why, the facts it read with their documents, the reference rows it read and what it wrote. The same button is on the outcome, on each premium step (with its input, factor and output), on each check (with the facts it read), on the rules behind each finding and on a review item. Engine output, After decisions and Answer key each have "As a form" and "All fields". The engine output ends with a link to a page on how the engine works (`docs/engine-architecture.md`). Documentation pages are drawn from the Markdown files, the 100 rule records and the 42 reference table descriptions at `/docs.html`.
 
 **Tests.** 41 in `tests/demo/`, including a render of the rule explanation for every rule in every trace of the 23 results, and a check that the Markdown reader draws every table of four documents.
+
+### 2026-12-04, demonstration: a failed request is shown
+
+Cases rebuilt: none. Result changes: none.
+
+A server started before the rule and documentation routes were added returned "not found" for them. The rule button then showed only its tooltip and the documentation page stayed on "Loading." Both now show the error and say to restart the server. The fix is in `tools/demo/static/app.js` and `tools/demo/static/js/docs.js`. A fresh server returns every rule, page and table.

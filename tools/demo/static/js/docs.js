@@ -23,7 +23,9 @@ async function show() {
   } catch (e) { el.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
 }
 (async () => {
-  R.setContext({ docs: {}, docUrl: () => null }, await api('/api/definitions'));
-  [pages, rules, tables] = await Promise.all([api('/api/pages'), api('/api/rules'), api('/api/tables')]); await show();
+  try {
+    R.setContext({ docs: {}, docUrl: () => null }, await api('/api/definitions'));
+    [pages, rules, tables] = await Promise.all([api('/api/pages'), api('/api/rules'), api('/api/tables')]); await show();
+  } catch (e) { $('#page').innerHTML = `<div class="empty">The documentation could not be loaded: ${esc(e.message)}. If the server was started before the latest update, stop it and start it again with python tools/demo/serve.py.</div>`; }
 })();
 window.addEventListener('hashchange', show);

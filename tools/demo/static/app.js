@@ -165,7 +165,10 @@ async function openRule(btn) {
     if (btn.dataset.outcome) focus.outcome = true;
     const c = R.ruleDrawerContent(rule, res, focus); $('#dr-title').textContent = c.title; $('#dr-body').innerHTML = c.body;
     if (sel) sel.classList.remove('sel'); sel = null; $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open'); $('#dr-close').focus();
-  } catch (e) { S.msg = e.message; }
+  } catch (e) {
+    $('#dr-title').textContent = 'The rule could not be shown'; $('#dr-body').innerHTML = `<div class="msg">${esc(e.message)}. If the server was started before the latest update, stop it and start it again with python tools/demo/serve.py.</div>`;
+    $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open');
+  }
 }
 let sel = null;
 function openDrawer(item, el) {
