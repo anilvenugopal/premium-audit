@@ -18,6 +18,6 @@ The audit covers the days the policy ran: 1 October 2026 to 31 October 2026. The
 
 ## Expected results
 
-The audit period runs from the effective date to the day before the cancellation, and the rule for the audit period accepts it. The estimate and the premium are for the days the policy ran. The crew's average hourly wage is above the qualifying wage of $38.40 for policies effective from 1 October 2026, and falls in the $43.60 band, so the program credit is 13 percent of the class's manual premium. The certificate covers the audited period, so the safety committee credit stands and nothing is reversed.
+The audit period runs from the effective date to the day before the cancellation, and the rule for the audit period accepts it. The estimate and the premium are for the days the policy ran. The crew's average hourly wage is above the qualifying wage of $38.40 for policies effective from 1 October 2026, and falls in the $43.60 band, so the program credit is 13 percent of the class's manual premium. The policy claims the safety committee credit, 5 percent of the manual premium, and the deposit carries it. The certificate covers the audited period, so the credit stands and nothing is reversed.
 
 The insured cancelled and no pro rata endorsement is on the policy, so the cancellation is short rate. The state's short-rate table is not loaded, so the return premium of the cancellation cannot be priced by the audit. The outcome is complete with auditor review, and the auditor confirms the item.

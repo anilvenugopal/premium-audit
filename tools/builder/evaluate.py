@@ -411,10 +411,20 @@ class Evaluation:
         with (contextlib.nullcontext() if steps is not None else self.engine.quiet()):
             for rid in [r for r in self.engine.cat.order('premium_step') if r in CHAIN[self.line]]:
                 if rid not in CHARGES: self.engine.run(rid, ctx, exp=exp); continue
+                if rid == 'PREMIUM-CREDIT-VERIFICATION': self.claimed_credits(ctx)
                 given = self.charge_inputs(rid, ctx, exp)
                 if given: self.engine.run(rid, ctx, **given); self.apply_charges(ctx)
         if steps is not None: steps += ctx.acc['steps']
         return ctx.vars['std'], ctx.vars['fin']
+
+    def claimed_credits(self, ctx):
+        """The credits the policy claims that need proof at audit. The policy gives each at the percent the filing sets, on the manual premium, so the deposit carries it. The rule PREMIUM-CREDIT-VERIFICATION reverses it where the certificate does not cover the audited period."""
+        for c_ in self.spec['policy'].get('premium_credits') or []:
+            row = self.pack.lookup('premium_credits', self.as_of, state=c_['state'], type=c_['type'])
+            if not row: continue
+            ctx.acc.setdefault('charges', []).append({'rule': 'PREMIUM-CREDIT-VERIFICATION', 'step': 'premium_credit', 'state': c_['state'], 'class_code': None, 'input': ctx.vars.get('man'), 'factor': -D(str(row[0]['percent'])),
+                                                      'amount': -m(ctx.vars.get('man') * D(str(row[0]['percent'])) / 100), 'reason': f"The {c_['type'].replace('_', ' ')} credit the policy claims"})
+        self.apply_charges(ctx)
 
     def charge_inputs(self, rid, ctx, exp):
         """The facts a charge rule reads, from the policy record and the manual premium the chain has reached. None when the policy holds no such fact, and then no charge is made."""
@@ -438,7 +448,7 @@ class Evaluation:
             return {'classes': out} if out else None
         if rid == 'PREMIUM-CREDIT-VERIFICATION':
             cr = pol.get('premium_credits')
-            if not cr: return None
+            if not cr or exp is self.estimates or exp is getattr(self, 'annual_estimates', None): return None      # nobody verifies a credit at inception
             out = []
             for c_ in cr:
                 row = self.pack.lookup('premium_credits', self.as_of, state=c_['state'], type=c_['type'])

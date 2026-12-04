@@ -8,7 +8,7 @@
   "run": {
    "run_id": "engine",
    "completed_at": "2026-12-02T00:00:00Z",
-   "payload_fingerprint": "sha256:20cfa5c5a49f7faab36e7e5e034953002d5825d7a51a935d70897dfdcd6e9c20",
+   "payload_fingerprint": "sha256:01007096850f503f07e3e94f9b7f536132e7ac4704fd328595fa9e35ac26487a",
    "ruleset_fingerprint": "sha256:25f62877a8a88cc4b494c4a5a7f2f1db13954d6f0bc2132d014b1d97e1299eb1",
    "engine_version": "payload-engine-0.1",
    "model_calls": 0
@@ -310,16 +310,30 @@
    },
    {
     "order": 4,
-    "step": "standard_premium",
+    "step": "premium_credit",
     "state": "PA",
-    "output": 1762.06
+    "input": 2143.12,
+    "factor": -5.0,
+    "output": 1654.9,
+    "rule": {
+     "source": "Reference pack 2026.11.2",
+     "rule": "The safety committee credit the policy claims",
+     "state": "PA",
+     "edition_effective_date": "2026-04-01"
+    }
    },
    {
     "order": 5,
+    "step": "standard_premium",
+    "state": "PA",
+    "output": 1654.9
+   },
+   {
+    "order": 6,
     "step": "premium_discount",
     "state": "PA",
-    "input": 1762.06,
-    "output": 1762.06,
+    "input": 1654.9,
+    "output": 1654.9,
     "rule": {
      "source": "Reference pack 2026.11.2",
      "rule": "Premium discount, Type A",
@@ -328,11 +342,11 @@
     }
    },
    {
-    "order": 6,
+    "order": 7,
     "step": "expense_constant",
     "state": "PA",
-    "input": 1762.06,
-    "output": 1922.06,
+    "input": 1654.9,
+    "output": 1814.9,
     "rule": {
      "source": "Reference pack 2026.11.2",
      "rule": "Expense constant",
@@ -341,11 +355,11 @@
     }
    },
    {
-    "order": 7,
+    "order": 8,
     "step": "terrorism",
     "state": "PA",
-    "input": 1922.06,
-    "output": 1922.06,
+    "input": 1814.9,
+    "output": 1814.9,
     "rule": {
      "source": "Reference pack 2026.11.2",
      "rule": "Terrorism and catastrophe charges",
@@ -354,11 +368,11 @@
     }
    },
    {
-    "order": 8,
+    "order": 9,
     "step": "minimum_premium",
     "state": "PA",
-    "input": 1922.06,
-    "output": 1922.06,
+    "input": 1814.9,
+    "output": 1814.9,
     "rule": {
      "source": "Reference pack 2026.11.2",
      "rule": "Minimum premium",
@@ -367,24 +381,24 @@
     }
    }
   ],
-  "standard_premium": 1762.06,
-  "final_premium": 1922.06,
-  "deposit": 14335.99,
-  "interim_billed": -13118.41,
-  "adjustment": 704.48,
+  "standard_premium": 1654.9,
+  "final_premium": 1814.9,
+  "deposit": 13637.78,
+  "interim_billed": -12479.5,
+  "adjustment": 656.62,
   "reconciliation": {
-   "estimated_premium": 1399.49,
+   "estimated_premium": 1334.25,
    "steps": [
     {
      "order": 1,
      "kind": "finding",
      "ref": "F1",
      "description": "Payroll differences from the estimate not explained by other findings",
-     "amount": 522.57,
-     "running_total": 1922.06
+     "amount": 480.65,
+     "running_total": 1814.9
     }
    ],
-   "final_premium": 1922.06,
+   "final_premium": 1814.9,
    "residual": 0.0
   }
  },
@@ -1782,9 +1796,9 @@
    },
    "output": {
     "steps": 1,
-    "standard": "1762.06"
+    "standard": "1654.90"
    },
-   "explanation": "Standard premium 1762.06"
+   "explanation": "Standard premium 1654.90"
   },
   {
    "rule_id": "PS-DISCOUNT",
@@ -1950,9 +1964,9 @@
    "output": {
     "steps": 1,
     "minimum": "725.20",
-    "final": "1922.06"
+    "final": "1814.90"
    },
-   "explanation": "Minimum premium test gave final premium 1922.06"
+   "explanation": "Minimum premium test gave final premium 1814.90"
   },
   {
    "rule_id": "PS-RECONCILIATION",
@@ -2025,10 +2039,10 @@
    "output": {
     "code": "complete_auditor_review",
     "row": "1",
-    "due": "704.48",
+    "due": "656.62",
     "tolerance": "500.00"
    },
-   "explanation": "Outcome complete_auditor_review, by decision table row 1, with 704.48 due against a tolerance of 500.00"
+   "explanation": "Outcome complete_auditor_review, by decision table row 1, with 656.62 due against a tolerance of 500.00"
   },
   {
    "rule_id": "OUT-INCOMPLETE",

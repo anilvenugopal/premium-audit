@@ -8,8 +8,8 @@ A Pennsylvania mechanical contractor whose policy was cancelled by the insured a
 | Policy | WC-PA-613480, 2026-10-01 to 2027-10-01, states PA |
 | Carrier and agent | Allegheny Atlantic Insurance Company, through Brandywine Valley Insurance Agency |
 | Outcome | Complete, auditor review needed |
-| Final premium | 1,922.06, against a deposit of 14,335.99 |
-| Adjustment | 704.48 |
+| Final premium | 1,814.90, against a deposit of 13,637.78 |
+| Adjustment | 656.62 |
 | Files received | 8 files holding 8 documents |
 | Planted data quality issues | 1 |
 
@@ -22,10 +22,10 @@ Keystone Mechanical Services, Inc. installs and services heating, cooling and pi
 | Policy term | 1 October 2026 to 1 October 2027 |
 | Cancelled by the insured | 1 November 2026 |
 | Audit period | 1 October 2026 to 31 October 2026 |
-| Deposit billed | $14,335.99 for the whole term |
-| Return premium credited | $13,118.41, pro rata on the 334 unearned days |
+| Deposit billed | $13,637.78 for the whole term |
+| Return premium credited | $12,479.50, pro rata on the 334 unearned days |
 
-The audit covers only the days the policy ran, and the estimate is cut to the same days. The case tests three rules. The construction classification premium credit: the crew's average hourly wage is between $43.60 and $44.29, in the band that earns 13 percent. The safety committee credit: the certificate covers the audited period, so the credit stands and the rule reverses nothing. The cancellation method: the insured cancelled and the policy has no pro rata endorsement, so the return premium is short rate, but the short-rate table is not loaded, so the audit raises a review item and the outcome is auditor review.
+The audit covers only the days the policy ran, and the estimate is cut to the same days. The case tests three rules. The construction classification premium credit: the crew's average hourly wage is between $43.60 and $44.29, in the band that earns 13 percent. The safety committee credit: the policy claims 5 percent of the manual premium, and the certificate covers the audited period, so the credit stands and the rule reverses nothing. The cancellation method: the insured cancelled and the policy has no pro rata endorsement, so the return premium is short rate, but the short-rate table is not loaded, so the audit raises a review item and the outcome is auditor review.
 
 The case also shows that no 941 or state wage report exists yet for the month audited, because the fourth quarter return is not due until the end of January 2027. The audit rests on the payroll register and the payroll service's quarter-to-date summary.
 
@@ -97,11 +97,12 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | manual premium | PA |  |  | 2,143.12 |
 | experience mod | PA |  | 0.95 | 2,035.96 |
 | construction wage credit | PA |  | 13.0 | 1,762.06 |
-| standard premium | PA |  |  | 1,762.06 |
-| premium discount | PA |  |  | 1,762.06 |
-| expense constant | PA |  |  | 1,922.06 |
-| terrorism | PA |  |  | 1,922.06 |
-| minimum premium | PA |  |  | 1,922.06 |
+| premium credit | PA |  | -5.0 | 1,654.90 |
+| standard premium | PA |  |  | 1,654.90 |
+| premium discount | PA |  |  | 1,654.90 |
+| expense constant | PA |  |  | 1,814.90 |
+| terrorism | PA |  |  | 1,814.90 |
+| minimum premium | PA |  |  | 1,814.90 |
 
 ## Human review
 
@@ -145,21 +146,6 @@ The dates the safety committee certificate covers, read from the certificate:
   "certified_to": "2027-09-14"
 }
 ```
-
-## The quality check
-
-tools/quality_check.py checked 8 files and 589 labelled values.
-
-| Check | What it confirms | Errors | Warnings |
-| --- | --- | --- | --- |
-| files | Every file opens, and files and labels match | 0 | 0 |
-| labels | Each labelled value is in its file where the label says | 0 | 0 |
-| schemas | Payload and result validate | 0 | 0 |
-| provenance | Every value is traced | 0 | 0 |
-| parties | Every printed party fact is in the master | 0 | 0 |
-| dates | No printed date after the audit | 0 | 0 |
-| wording | No forbidden wording | 0 | 0 |
-| cross source | Claims, policy extract and information page agree with the master | 0 | 0 |
 
 ## The expected files
 
