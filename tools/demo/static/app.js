@@ -60,7 +60,7 @@ function parse() {
   const [a, b, c, d] = (qi >= 0 ? raw.slice(0, qi) : raw).split('/').filter(Boolean).map(decodeURIComponent);
   if (!a || (a === 'cases' && !b)) return { area: 'cases' };
   if (a === 'library') return { area: 'library' };
-  if (a === 'rules') return { area: 'rules', id: b };
+  if (a === 'rules') return { area: 'rules', id: b, q };
   if (a === 'data') return { area: 'data', table: b, q };
   if (a === 'method') return { area: 'method', sec: b || 'overview' };
   if (a === 'docs') return { area: 'docs', slug: b || D.DEFAULT };
@@ -72,8 +72,6 @@ const go = h => { if (location.hash === h) return route(); location.hash = h; };
 
 async function route() {
   const tok = ++S.tok, r = parse(); S.r = r; closeOverlay(); closeDrawer();
-  if (r.area === 'docs' && /^rule-/.test(r.slug)) return go('#/rules/' + encodeURIComponent(r.slug.slice(5)));
-  if (r.area === 'docs' && /^table-/.test(r.slug)) return go('#/data/' + encodeURIComponent(r.slug.slice(6)));
   if (r.legacy) { history.replaceState(null, '', hrefCase(r.id)); r.legacy = false; }
   try {
     if (!S.cases.length) await loadList();
@@ -83,8 +81,8 @@ async function route() {
     drawChrome(); drawPanel();
     if (r.area === 'cases') { if (!r.id) await showGrid(tok); else if (r.doc) await showViewer(r, tok); else await showCase(tok); }
     else if (r.area === 'library') await showLibrary(tok);
-    else if (r.area === 'rules') await (r.id ? showRule(r, tok) : showRules(tok));
-    else if (r.area === 'data') await (r.table ? showTable(r, tok) : showDataIndex(tok));
+    else if (r.area === 'rules') await (r.id ? showRule(r, tok) : showRules(r, tok));
+    else if (r.area === 'data') await (r.table ? showTable(r, tok) : showDataIndex(r, tok));
     else if (r.area === 'method') await showMethod(r, tok);
     else await showDocs(r, tok);
     if (tok === S.tok) drawChrome();
@@ -110,8 +108,9 @@ function drawChrome() {
     crumbs = r.doc ? `<a href="#/cases">Cases</a><span class="sep">/</span><a href="${hrefCase(r.id)}">${label}</a><span class="sep">/</span><a href="${hrefCase(r.id, 'inputs', 'documents')}">Documents</a><span class="sep">/</span><b>${esc(r.doc)}</b>` : `<a href="#/cases">Cases</a><span class="sep">/</span><b>${label}</b>`;
   }
   if (area === 'library') crumbs = '<b>Document library</b>';
-  if (area === 'rules') crumbs = r.id ? `<a href="#/rules">Rules</a><span class="sep">/</span><b>${esc(r.id)}</b>` : '<b>Rules</b>';
-  if (area === 'data') crumbs = r.table ? `<a href="#/data">Reference data</a><span class="sep">/</span><b>${esc(r.table)}</b>` : '<b>Reference data</b>';
+  const gd = guideOf(area, r.q);
+  if (area === 'rules') crumbs = gd ? `<a href="#/rules">Rules</a><span class="sep">/</span><b>${esc(gd[1])}</b>` : r.id ? `<a href="#/rules">Rules</a><span class="sep">/</span><b>${esc(r.id)}</b>` : '<b>Rules</b>';
+  if (area === 'data') crumbs = gd && !r.table ? `<a href="#/data">Reference data</a><span class="sep">/</span><b>${esc(gd[1])}</b>` : r.table ? `<a href="#/data">Reference data</a><span class="sep">/</span><b>${esc(r.table)}</b>` : '<b>Reference data</b>';
   if (area === 'method') crumbs = `<a href="#/method">Method</a><span class="sep">/</span><b>${esc((METHOD_NAV.find(m => m[0] === r.sec) || METHOD_NAV[0])[1])}</b>`;
   if (area === 'docs') crumbs = `<a href="#/docs">Documentation</a><span class="sep">/</span><b>${esc(D.titleOf(r.slug))}</b>`;
   $('#top').innerHTML = `<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
@@ -325,6 +324,12 @@ async function compareView(run, app) {
 }
 function syncForms() { document.querySelectorAll('.rv-form').forEach(f => { const d = (f.querySelector('input[type=radio][name$="-d"]:checked') || {}).value; f.querySelectorAll('.rv-extra').forEach(x => { x.hidden = x.dataset.for !== d; }); }); }
 
+// the guides that belong to the rules and to the reference data: [view, title, page]
+const GUIDES = { rules: [['records', 'Rule records', 'rules-guide'], ['expressions', 'The expression language', 'rules-expressions']], data: [['pack', 'The reference pack', 'data-pack']] };
+const guideOf = (area, q) => (GUIDES[area] || []).find(g => g[0] === new URLSearchParams(q || '').get('view'));
+const guideTabs = (area, cur) => `<div class="viewhead"><div class="seg" role="group" aria-label="View"><a href="#/${area}" ${!cur ? 'aria-current="true"' : ''}>${area === 'rules' ? 'All rules' : 'Tables'}</a>${GUIDES[area].map(([k, t]) => `<a href="#/${area}?view=${k}" ${cur === k ? 'aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</div></div>`;
+const guideBody = async slug => `<div class="card"><div class="card__body"><article class="mdbody md">${(await D.page(slug)).html}</article></div></div>`;
+
 // ---------------------------------------------------------------- the rules: every rule record in one grid, read from reference/rules
 const ensureRules = async () => { if (!S.rules.rows) S.rules.rows = await api('GET', '/api/rules'); };
 const appliesTo = x => x.states === 'all' ? 'All states' : [].concat(x.states).join(', ');
@@ -352,15 +357,17 @@ function drawRulesTable() {
       || `<tr class="plain"><td colspan="10"><div class="empty bare"><h3>No rule matches</h3><p>Change or clear the filters.</p><button class="btn" data-act="rclear">Clear filters</button></div></td></tr>`}</tbody></table>`;
   $('#rfoot').innerHTML = `<span>${rows.length ? `1 to ${rows.length} of ${rows.length}` : '0 rules'}</span><span class="faint">Select a rule to read its record</span>`;
 }
-async function showRules(tok) {
-  await ensureRules(); if (tok !== S.tok) return;
-  $('#main').innerHTML = `<div class="page"><h1>Rules</h1><p class="lede">${S.rules.rows.length} rules, read from the rule records in reference/rules. Each one says what it reads, what it writes, where it applies, where it comes from and how it has changed.</p>
-    <div class="card"><div class="gtool" id="rtool"></div><div class="tablewrap" id="rtable"></div><div class="gridfoot" id="rfoot"></div></div></div>`;
-  drawRulesControls(); drawRulesTable(); drawChrome(); $('#main').scrollTop = 0;
+async function showRules(r, tok) {
+  const g = guideOf('rules', r.q); await ensureRules(); if (tok !== S.tok) return;
+  let body = '<div class="card"><div class="gtool" id="rtool"></div><div class="tablewrap" id="rtable"></div><div class="gridfoot" id="rfoot"></div></div>';
+  if (g) { try { body = await guideBody(g[2]); } catch (e) { body = `<div class="empty">${esc(e.message)}</div>`; } if (tok !== S.tok) return; }
+  $('#main').innerHTML = `<div class="page"><h1>Rules</h1><p class="lede">${S.rules.rows.length} rules, read from the rule records in reference/rules. Each one says what it reads, what it writes, where it applies, where it comes from and how it has changed.</p>${guideTabs('rules', g && g[0])}${body}</div>`;
+  if (!g) { drawRulesControls(); drawRulesTable(); }
+  drawChrome(); $('#main').scrollTop = 0;
 }
 async function showRule(r, tok) {
   $('#main').innerHTML = '<p class="lp__note">Loading.</p>'; await ensureRules();
-  try { const p = await D.page('rule-' + r.id, S.defs); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, [], 'mdbody md', '<p><a class="linkbtn" href="#/rules">All rules</a></p>'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; }
+  try { const p = await D.rulePage(r.id, S.defs); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, [], 'mdbody md', '<p><a class="linkbtn" href="#/rules">All rules</a></p>'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; }
   catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">There is no rule ${esc(r.id)}.<br><br><a class="btn primary" href="#/rules">Open the rules</a></div></div>`; }
 }
 
@@ -370,15 +377,19 @@ function drawDataIndex() {
   const L = S.data, q = L.q.toLowerCase(), [k, d] = L.sort;
   const rows = L.list.filter(t => !q || (t.name + ' ' + t.description + ' ' + t.grain + ' ' + t.key.join(' ')).toLowerCase().includes(q)).sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k]).localeCompare(String(b[k]))) * d);
   const th = (key, t) => `<th data-act="dxsort" data-v="${key}" aria-sort="${k === key ? (d > 0 ? 'ascending' : 'descending') : 'none'}">${t}${k === key ? (d > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`;
-  $('#xtable').innerHTML = `<table class="cg"><thead><tr>${th('name', 'Table')}${th('description', 'What it holds')}<th>One row per</th><th>Key</th>${th('rows', 'Rows')}<th>Dated</th></tr></thead><tbody>
-    ${rows.map(t => `<tr data-act="otable" data-v="${esc(t.name)}" tabindex="0"><td><a href="#/data/${esc(t.name)}"><b class="mono">${esc(t.name)}</b></a></td><td>${esc(t.description)}</td><td class="faint">${esc(t.grain.replace(/^one row per /, ''))}</td><td class="mono wrapc">${esc(t.key.join(', '))}</td><td>${t.rows}</td><td>${t.effective_dated ? '<span class="badge tone-info">Dated</span>' : '<span class="faint">&ndash;</span>'}</td></tr>`).join('') || `<tr class="plain"><td colspan="6"><div class="empty bare"><h3>No table matches</h3><p>Change the search.</p></div></td></tr>`}</tbody></table>`;
+  const readBy = {}; for (const x of S.rules.rows || []) for (const t of x.tables) (readBy[t] ||= []).push(x.id);
+  const rules = t => { const r = readBy[t] || []; return r.length ? r.slice(0, 3).map(id => `<a href="#/rules/${encodeURIComponent(id)}">${esc(id)}</a>`).join(', ') + (r.length > 3 ? ` <span class="faint">and ${r.length - 3} more</span>` : '') : '<span class="faint">none yet</span>'; };
+  $('#xtable').innerHTML = `<table class="cg"><thead><tr>${th('name', 'Table')}${th('description', 'What it holds')}<th>One row per</th><th>Key</th>${th('rows', 'Rows')}<th>Dated</th><th>Read by rules</th></tr></thead><tbody>
+    ${rows.map(t => `<tr data-act="otable" data-v="${esc(t.name)}" tabindex="0"><td><a href="#/data/${esc(t.name)}"><b class="mono">${esc(t.name)}</b></a></td><td>${esc(t.description)}</td><td class="faint">${esc(t.grain.replace(/^one row per /, ''))}</td><td class="mono wrapc">${esc(t.key.join(', '))}</td><td>${t.rows}</td><td>${t.effective_dated ? '<span class="badge tone-info">Dated</span>' : '<span class="faint">&ndash;</span>'}</td><td class="mono wrapc">${rules(t.name)}</td></tr>`).join('') || `<tr class="plain"><td colspan="7"><div class="empty bare"><h3>No table matches</h3><p>Change the search.</p></div></td></tr>`}</tbody></table>`;
   $('#xfoot').innerHTML = `<span>${rows.length} of ${L.list.length} tables, ${rows.reduce((n, t) => n + t.rows, 0).toLocaleString('en-US')} rows</span><span class="faint">Select a table to see its rows</span>`;
 }
-async function showDataIndex(tok) {
-  await ensureDataList(); if (tok !== S.tok) return;
-  $('#main').innerHTML = `<div class="page"><h1>Reference data</h1><p class="lede">${S.data.list.length} tables of rates, limits, class definitions and rule values, read from reference/data. The audit engine reads these tables and nothing else besides the payload.</p>
-    <div class="card"><div class="gtool"><input class="input" id="dxq" placeholder="Search tables by name, content or key" value="${esc(S.data.q)}" aria-label="Search the tables"></div><div class="tablewrap" id="xtable"></div><div class="gridfoot" id="xfoot"></div></div></div>`;
-  drawDataIndex(); drawChrome(); $('#main').scrollTop = 0;
+async function showDataIndex(r, tok) {
+  const g = guideOf('data', r.q); await Promise.all([ensureDataList(), ensureRules()]); if (tok !== S.tok) return;
+  let body = `<div class="card"><div class="gtool"><input class="input" id="dxq" placeholder="Search tables by name, content or key" value="${esc(S.data.q)}" aria-label="Search the tables"></div><div class="tablewrap" id="xtable"></div><div class="gridfoot" id="xfoot"></div></div>`;
+  if (g) { try { body = await guideBody(g[2]); } catch (e) { body = `<div class="empty">${esc(e.message)}</div>`; } if (tok !== S.tok) return; }
+  $('#main').innerHTML = `<div class="page"><h1>Reference data</h1><p class="lede">${S.data.list.length} tables of rates, limits, class definitions and rule values, read from reference/data. The audit engine reads these tables and nothing else besides the payload.</p>${guideTabs('data', g && g[0])}${body}</div>`;
+  if (!g) drawDataIndex();
+  drawChrome(); $('#main').scrollTop = 0;
 }
 // the rows of one table
 const asOf = (r, d) => (!r.effective_from || r.effective_from <= d) && (!r.effective_to || d <= r.effective_to);
@@ -416,7 +427,7 @@ async function drawTableView(tok) {
   $('#dtabs').innerHTML = [['rows', 'Rows'], ['cols', 'Columns'], ['about', 'About this table']].map(([k, l]) => `<button data-act="dtab" data-v="${k}" aria-pressed="${L.view === k}">${l}</button>`).join('');
   if (L.view === 'rows') { box.innerHTML = '<div class="card"><div class="gtool" id="dtool"></div><div class="tablewrap" id="dtable"></div><div class="gridfoot" id="dfoot"></div></div>'; drawTableTools(); drawTableRows(); }
   else if (L.view === 'cols') box.innerHTML = `<div class="card"><div class="tablewrap"><table class="cg"><thead><tr><th>Column</th><th>Type</th><th>Required</th><th>Meaning</th><th>Unit</th><th>Code list</th></tr></thead><tbody>${t.columns.map(c => `<tr class="plain"><td class="mono"><b>${esc(c.name)}</b>${t.key.includes(c.name) ? ' <span class="badge tone-info">key</span>' : ''}</td><td>${esc(c.type || '')}</td><td>${c.required ? 'yes' : 'no'}</td><td class="wrapc">${esc(c.description || '')}</td><td>${esc(c.unit || '')}</td><td class="mono">${esc(c.code_list || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
-  else { box.innerHTML = '<p class="lp__note">Loading.</p>'; try { const p = await D.page('table-' + t.name, S.defs); if (tok === S.tok) box.innerHTML = `<div class="card"><div class="card__body"><article class="mdbody md">${p.html}</article></div></div>`; } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; } }
+  else { box.innerHTML = '<p class="lp__note">Loading.</p>'; try { const p = await D.page('table-' + t.name); if (tok === S.tok) box.innerHTML = `<div class="card"><div class="card__body"><article class="mdbody md">${p.html}</article></div></div>`; } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; } }
 }
 async function showTable(r, tok) {
   await ensureDataList(); const name = r.table; let t = S.data.cache[name];
@@ -475,7 +486,7 @@ const tocOf = html => [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/
 const reading = (title, html, toc, cls, before = '') => `<div class="reading"><article class="${cls}">${before}<h1>${esc(title)}</h1>${html}</article>${toc.length ? `<nav class="toc" aria-label="On this page"><h5>On this page</h5>${toc.map(t => `<a class="h${t.n}" data-scroll="${esc(t.id)}">${esc(t.text)}</a>`).join('')}</nav>` : ''}</div>`;
 async function showDocs(r, tok) {
   $('#main').innerHTML = '<p class="lp__note">Loading.</p>';
-  try { await D.load(); if (tok !== S.tok) return; drawPlist(); const p = await D.page(r.slug, S.defs); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, p.toc, 'mdbody md'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; drawChrome(); }
+  try { await D.load(); if (tok !== S.tok) return; drawPlist(); const p = await D.page(r.slug); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, p.toc, 'mdbody md'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; drawChrome(); }
   catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">The documentation could not be loaded: ${esc(e.message)}.</div></div>`; }
 }
 async function showMethod(r, tok) {
@@ -531,7 +542,8 @@ function paletteItems() {
   items.push(['Areas', 'Rules', '#/rules', ''], ['Areas', 'Reference data', '#/data', '']);
   all().forEach(c => items.push(['Cases', `${c.label}  ${c.insured}`, hrefCase(c.id), c.state]));
   METHOD_NAV.filter(m => m[0] !== 'networks' || S.presenter).forEach(([k, t]) => items.push(['Method', t, '#/method/' + k, '']));
-  D.D.pages.forEach(p => items.push(['Documentation', p.title, '#/docs/' + p.slug, '']));
+  D.D.pages.filter(p => p.area === 'docs').forEach(p => items.push(['Documentation', p.title, '#/docs/' + p.slug, '']));
+  for (const [area, gs] of Object.entries(GUIDES)) gs.forEach(([k, t]) => items.push([area === 'rules' ? 'Rules' : 'Reference data', t + ', guide', `#/${area}?view=${k}`, 'Guide']));
   (S.rules.rows || []).forEach(x => items.push(['Rules', `${x.id}  ${x.title}`, '#/rules/' + encodeURIComponent(x.id), R.human(x.kind)]));
   (S.data.list || []).forEach(t => items.push(['Reference data', t.name, '#/data/' + t.name, `${t.rows} rows`]));
   return items;

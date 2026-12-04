@@ -48,10 +48,10 @@ The page has a rail on the left with six areas.
 
 - **Cases.** A grid of every case with search, filters for state and progress, and saved-view tabs. Select a row to open a case. A left panel lists the cases by line.
 - **Document library.** Every document of every audit case in one list, with filters for case, type, form and legibility. A document opens in a new tab, and every link marked with an arrow does the same.
-- **Rules.** All the rules in one grid with filters. A rule opens as its full record, and the reference tables it reads link to the next area.
-- **Reference data.** Every reference table with its rows, filters, an as-of date and the meaning of each column. The rows are read from `reference/data` each time, never copied. In an engine result, each reference row a rule read is a link to that row.
+- **Rules.** All the rules in one grid with filters. A rule opens as its full record, and the reference tables it reads link to the next area. The guides to rule records and to the expression language are beside the grid.
+- **Reference data.** Every reference table with its rows, filters, an as-of date and the meaning of each column. The rows are read from `reference/data` each time, never copied. In an engine result, each reference row a rule read is a link to that row. The guides to the reference pack and to the tables are beside the list.
 - **Method.** The audit method in sections.
-- **Documentation.** The engine architecture, the end-to-end run, the guides and the specification.
+- **Documentation.** The demonstration guide, how the engine works, the end-to-end run and the coverage of the rules.
 
 A case has one bar of steps: Inputs (documents and payload), Audit, Review, Matching and Answer key. The button at the top right names the next step. Press Ctrl K to jump to any case, step, page or rule. Every view has its own address, so a refresh or a copied link returns to the same view.
 
@@ -121,7 +121,7 @@ applications/                   new business applications for the party matching
 reference/                      the reference pack (metadata, tables, rule records, loader) and parties.json, the party master
 schemas/                        payload, result, MDM request and response, party intelligence result, review decisions and rule record
 site/                           the method's knowledge tables and the script that builds the method data
-docs/                           the engine architecture, the end-to-end run, the demonstration guide, the specification, and examples/ (a payload to upload)
+docs/                           the engine architecture, the end-to-end run, the demonstration guide, the release 2 specification (not shown in the demonstration), and examples/ (a payload to upload)
 tests/                          the tests: demo, engine, hitl, rules and contract
 skills/                         instructions for AI agents: case-document-construction and case-data-quality
 baseline/                       the expected results of release 1, kept to compare changes

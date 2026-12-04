@@ -7,6 +7,8 @@ expect(s.includes('<h1 id="t">T</h1>') && s.includes('<b>bold</b>') && s.include
 expect(s.includes('<table>') && s.includes('<td>2</td>') && s.includes('<ul><li>one</li><li>two</li></ul>') && s.includes('<ol><li>first</li>'), 'a table and the lists');
 expect(s.includes('href="https://x.org"') && s.includes('href="#/data/loss_costs"') && s.includes('&lt;x&gt; raw'), 'links and the code block');
 expect(!M.render('<script>alert(1)</script>').html.includes('<script>') && !M.render('[x](javascript:alert(1))').html.includes('href'), 'a document cannot put markup or a script link in the page');
+const g = M.render('[r](rules/README.md) [e](../reference/rules/EXPRESSIONS.md) [p](reference/README.md) [c](../reference/data/class_codes.md)').html;
+expect(g.includes('href="#/rules?view=records"') && g.includes('href="#/rules?view=expressions"') && g.includes('href="#/data?view=pack"') && g.includes('href="#/data/class_codes"'), 'links to the guides and tables go to their areas');
 for (const f of ['docs/engine-architecture.md', 'docs/end-to-end-run.md', 'reference/rules/README.md', 'reference/data/loss_costs.md']) {
   const md = fs.readFileSync(path.join(root, f), 'utf8'); const out = M.render(md).html;
   const tables = (md.match(/^\|[ -:|]+\|\s*$/gm) || []).length;

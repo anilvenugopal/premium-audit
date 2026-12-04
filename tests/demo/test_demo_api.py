@@ -220,3 +220,12 @@ def test_the_rules_index_has_what_a_browser_filters_on(server):
     r = next(x for x in idx if x['id'] == 'PS-MANUAL')
     assert r['kind'] == 'premium_step' and r['status'] and r['owner'] and r['versions'] >= 1 and 'loss_costs' in r['tables']
     assert all({'id', 'title', 'kind', 'line', 'layer', 'status', 'states', 'tables'} <= set(x) for x in idx)
+
+
+def test_each_guide_has_its_own_slug_and_area(server):
+    pages = {p['slug']: p for p in ok(call(server, 'GET', '/api/pages'))}
+    assert not [s for s in pages if s.startswith(('rule-', 'table-'))], 'a page slug must not look like a rule or a table'
+    assert {s: p['area'] for s, p in pages.items() if p['area'] != 'docs'} == {'rules-guide': 'rules', 'rules-expressions': 'rules', 'data-pack': 'data'}
+    assert {p['area'] for p in pages.values()} == {'docs', 'rules', 'data'} and all(p['title'] for p in pages.values())
+    for slug in pages: assert ok(call(server, 'GET', f'/api/pages/{slug}'))['markdown'].startswith('#')
+    assert call(server, 'GET', '/api/pages/specification')[0] == 404

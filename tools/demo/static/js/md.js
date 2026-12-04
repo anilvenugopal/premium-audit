@@ -3,6 +3,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // a link in a document to another document of the project is turned into a link inside the viewer
 export function linkTarget(href) {
   if (/^https?:\/\//.test(href) || href.startsWith('#')) return href;
+  if (/(?:^|\/)rules\/README\.md$/.test(href)) return '#/rules?view=records';
+  if (/(?:^|\/)EXPRESSIONS\.md$/.test(href)) return '#/rules?view=expressions';
+  if (/(?:^|\/)reference\/README\.md$/.test(href)) return '#/data?view=pack';
   let m = href.match(/(?:^|\/)reference\/data\/([a-z0-9_]+)\.md$/) || href.match(/^([a-z0-9_]+)\.md$/); if (m && /data\//.test(href) || (m && href.indexOf('/') < 0 && false)) return '#/data/' + m[1];
   m = href.match(/engine-architecture\.md$/); if (m) return '#/docs/engine-architecture';
   m = href.match(/end-to-end-run\.md$/); if (m) return '#/docs/end-to-end-run';

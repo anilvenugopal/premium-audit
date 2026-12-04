@@ -108,12 +108,16 @@ await act('dclear'); const rows = (get('#dfoot').innerHTML.match(/of (\d+) rows/
 await fire('change', { id: 'dasof', value: '2025-06-01', dataset: {}, closest: () => null }); expect(!get('#dfoot').innerHTML.includes(`of ${rows} rows`) && get('#dfoot').innerHTML.includes(`(the table has ${rows})`), 'the as-of date keeps the rows in force on that day');
 await act('dtab', { v: 'cols' }); expect(get('#dview').innerHTML.includes('Meaning') && get('#dview').innerHTML.includes('per 100 of payroll'), 'the columns are described');
 await act('dtab', { v: 'about' }); expect(get('#dview').innerHTML.includes('What one row means'), 'the table description is read from its page');
-await goto('#/docs/rule-PS-MANUAL'); expect(location.hash === '#/rules/PS-MANUAL', 'an old rule link goes to the rule');
-await goto('#/docs/table-loss_costs'); expect(location.hash === '#/data/loss_costs', 'an old table link goes to the table');
+// the guides sit with what they describe, and Documentation keeps the documentation
+await goto('#/rules?view=records'); expect(get('#panel').hidden === true && main().includes('class="mdbody md"') && main().includes('aria-current="true">Rule records') && main().includes('explains how to read a record'), 'the guide to rule records opens in the rules area');
+await goto('#/rules?view=expressions'); expect(main().includes('applies_when') && get('#top').innerHTML.includes('The expression language'), 'the expression language guide opens in the rules area');
+await goto('#/data?view=pack'); expect(main().includes('Rates, rules and values') && main().includes('aria-current="true">The reference pack'), 'the reference pack guide opens in the reference data area');
+await goto('#/data'); expect(get('#xtable').innerHTML.includes('Read by rules') && get('#xtable').innerHTML.includes('href="#/rules/AUDIT-TYPE-CHECK"') && !get('#top').innerHTML.includes('reference tables'), 'the list of tables says which rules read each one');
+await goto('#/docs/engine-architecture'); expect(get('#plist').innerHTML.includes('How the audit engine works') && !/Rule records|expression language|reference pack|reference tables|specification/i.test(get('#plist').innerHTML), 'Documentation lists only the documentation pages');
 
 // the other areas, the jump palette, the presenter switch and old links
 await goto('#/method/overview'); expect(main().includes('class="mpage"') && main().includes('Estimate first') && get('#plist').innerHTML.includes('Party networks'), 'the method page draws inside the shell');
-await goto('#/docs/engine-architecture'); expect(main().includes('How the audit engine works') && get('#plist').innerHTML.includes('Rules'), 'the documentation draws inside the shell');
+await goto('#/docs/engine-architecture'); expect(main().includes('How the audit engine works') && get('#plist').innerHTML.includes('Pages'), 'the documentation draws inside the shell');
 await act('palette'); expect(overlay().includes('Jump to') && get('#plist').innerHTML.includes('W1'), 'the jump palette opens with the cases');
 await fire('keydown', Object.assign(T('x'), { key: 'Escape' }));
 await goto('#/cases/w4'); await act('presenter'); expect(get('#top').innerHTML.includes('aria-checked="false"') && !main().includes('Answer key'), 'with the presenter switch off the step bar has no answer key');

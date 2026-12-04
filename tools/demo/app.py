@@ -111,10 +111,11 @@ def rule_record(rule_id: str):
 
 
 # ------------------------------------------------------------------ the documents of the method and of the engine, as Markdown
-PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md'), 'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md'), 'end-to-end-run': ('End-to-end run on every case', 'docs/end-to-end-run.md'),
-         'rule-records': ('Rule records', 'reference/rules/README.md'), 'rule-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md'),
-         'reference-pack': ('The reference pack', 'reference/README.md'), 'reference-tables': ('The reference tables', 'reference/data/README.md'),
-         'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md'), 'specification': ('Enhancement specification, release 2', 'docs/premium-audit-enhancement-spec.md')}
+# slug: (title, file, area). The area is where the page is shown: the documentation, or the guide of the rules or of the reference data.
+PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md', 'docs'), 'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md', 'docs'),
+         'end-to-end-run': ('End-to-end run on every case', 'docs/end-to-end-run.md', 'docs'), 'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md', 'docs'),
+         'rules-guide': ('Rule records', 'reference/rules/README.md', 'rules'), 'rules-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md', 'rules'),
+         'data-pack': ('The reference pack', 'reference/README.md', 'data')}
 
 
 @app.get('/api/data')
@@ -129,7 +130,7 @@ def data_table(name: str):
 
 
 @app.get('/api/pages')
-def pages(): return [{'slug': k, 'title': v[0]} for k, v in PAGES.items()]
+def pages(): return [{'slug': k, 'title': v[0], 'area': v[2]} for k, v in PAGES.items()]
 
 
 @app.get('/api/tables')
@@ -140,7 +141,7 @@ def tables(): return sorted(os.path.splitext(f)[0] for f in os.listdir(os.path.j
 def page(slug: str):
     if slug.startswith('table-'):
         name = slug[6:]; path = os.path.join(LIB.ROOT, 'reference', 'data', os.path.basename(name) + '.md'); title = f'Reference table {name}'
-    elif slug in PAGES: title, rel = PAGES[slug]; path = os.path.join(LIB.ROOT, rel)
+    elif slug in PAGES: title, rel = PAGES[slug][:2]; path = os.path.join(LIB.ROOT, rel)
     else: raise HTTPException(404, 'no such page')
     if not os.path.isfile(path): raise HTTPException(404, 'no such page')
     return {'slug': slug, 'title': title, 'markdown': open(path).read()}
