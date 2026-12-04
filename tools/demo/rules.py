@@ -13,7 +13,9 @@ def load():
 
 
 def index():
-    return [{'id': r['id'], 'title': r['title'], 'kind': r['kind'], 'line': r['line'], 'layer': r['layer'], 'status': r['status']} for r in load().values()]
+    return [{'id': r['id'], 'title': r['title'], 'kind': r['kind'], 'line': r['line'], 'layer': r['layer'], 'status': r['status'], 'owner': r.get('owner'), 'sequence': r.get('sequence'),
+             'states': (r.get('jurisdiction') or {}).get('states', 'all'), 'bureau': (r.get('jurisdiction') or {}).get('bureau'), 'carrier_option': bool(r.get('carrier_option')),
+             'versions': len(r.get('versions') or []), 'tables': sorted({p['table'] for v in r.get('versions') or [] for p in v.get('parameters', [])})} for r in load().values()]
 
 
 def record(rule_id):

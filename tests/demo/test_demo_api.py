@@ -201,3 +201,22 @@ def test_the_example_upload_payload_uploads_runs_and_matches(server):
     broken = copy.deepcopy(doc); del broken['records']['other_parties']
     rid2 = ok(call(server, 'POST', '/api/runs/upload', broken))['id']; ok(call(server, 'POST', f'/api/runs/{rid2}/audit'))
     status, body = call(server, 'POST', f'/api/runs/{rid2}/mdm'); assert status == 400 and 'other_parties' in body['error']
+
+
+def test_the_reference_tables_are_read_from_their_files(server):
+    import csv
+    data = os.path.join(ROOT, 'reference', 'data')
+    lst = ok(call(server, 'GET', '/api/data')); assert [t['name'] for t in lst] == sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(data, 'schemas', '*.json')))
+    n = lambda name: sum(1 for _ in csv.DictReader(open(os.path.join(data, name + '.csv'), newline='', encoding='utf-8-sig')))
+    assert all(t['rows'] == n(t['name']) for t in lst)
+    t = ok(call(server, 'GET', '/api/data/loss_costs'))
+    assert len(t['rows']) == n('loss_costs') and t['key'] == ['state', 'class_code', 'effective_from'] and t['effective_dated']
+    assert any(c['name'] == 'value' and c['description'] and c.get('unit') for c in t['columns']) and set(t['rows'][0]) == {c['name'] for c in t['columns']}
+    assert call(server, 'GET', '/api/data/nothing')[0] == 404 and call(server, 'GET', '/api/data/..%2Fschemas%2Floss_costs')[0] == 404
+
+
+def test_the_rules_index_has_what_a_browser_filters_on(server):
+    idx = ok(call(server, 'GET', '/api/rules')); assert len(idx) >= 100
+    r = next(x for x in idx if x['id'] == 'PS-MANUAL')
+    assert r['kind'] == 'premium_step' and r['status'] and r['owner'] and r['versions'] >= 1 and 'loss_costs' in r['tables']
+    assert all({'id', 'title', 'kind', 'line', 'layer', 'status', 'states', 'tables'} <= set(x) for x in idx)

@@ -55,6 +55,7 @@ await click('[data-r]', { r: String(idx) }); expect(get('#dr-body').innerHTML.in
 await goto('#/cases/w4'); await act('audit');
 expect(location.hash === '#/cases/w4/audit' && view().includes('Final premium') && view().includes('Produced by the audit engine'), 'the engine output draws after the run');
 expect(view().includes('data-rule="DATE-CHECK"') && view().includes('data-rule="PS-MANUAL"') && view().includes('data-rule="CHK-SETUP"') && view().includes('#/docs/engine-architecture'), 'the engine output has information buttons for rules and the link to how the engine works');
+expect(view().includes('href="#/data/loss_costs?state='), 'the rules that ran link to the reference rows they read');
 await click('[data-rule]', { rule: 'PS-MANUAL', step: '0' }); expect(get('#dr-body').innerHTML.includes('What the rule does') && get('#dr-body').innerHTML.includes('In this result'), 'a premium step opens its rule');
 await click('[data-sub]', { sub: 'rv:all' }); expect(view().includes('class="tnode"'), 'the engine output as every field');
 await click('[data-sub]', { sub: 'rv:form' });
@@ -93,6 +94,22 @@ await fire('input', { id: 'lq', value: 'payroll register', closest: () => null }
 await fire('input', { id: 'lq', value: '', closest: () => null }); await fire('change', { dataset: { lsel: 'case' }, value: 'w2', closest: () => null });
 expect(get('#ltable').innerHTML.includes('>W2<') && !get('#ltable').innerHTML.includes('>W1<'), 'the case filter keeps one case');
 await act('lclear'); expect(get('#ltable').innerHTML.includes('>W1<'), 'clearing the filters brings every case back');
+
+// rules and reference data, read from their files
+await goto('#/rules'); expect(get('#panel').hidden === true && get('#rail').innerHTML.includes('Reference data') && get('#rail').innerHTML.includes('aria-label="Rules"'), 'the rules and the reference data are rail areas');
+expect(get('#rtable').innerHTML.split('data-act="orule"').length > 100 && get('#rtable').innerHTML.includes('PS-MANUAL') && get('#rtable').innerHTML.includes('href="#/data/loss_costs"'), 'the rules grid lists every rule with the tables it reads');
+expect(get('#rtool').innerHTML.includes('data-rsel="kind"') && !get('#rtool').innerHTML.includes('data-rsel="status"'), 'a filter appears only for a column with more than one value');
+await fire('input', { id: 'rlq', value: 'manual premium', closest: () => null }); expect(get('#rtable').innerHTML.includes('PS-MANUAL') && !get('#rtable').innerHTML.includes('AUDIT-CLOCK'), 'searching filters the rules');
+await act('rclear'); await goto('#/rules/PS-MANUAL'); expect(main().includes('Manual premium') && main().includes('href="#/data/loss_costs"') && !main().includes('In this result'), 'a rule page links to the tables it reads and has no result to speak of');
+await goto('#/data'); expect(get('#xtable').innerHTML.split('data-act="otable"').length > 42 && get('#xtable').innerHTML.includes('loss_costs') && get('#panel').hidden === true, 'the reference data index lists every table');
+await goto('#/data/loss_costs?state=GA&class_code=5551&effective_from=2025-03-01');
+expect(get('#dfoot').innerHTML.includes('1 to 1 of 1 rows') && get('#dtable').innerHTML.includes('11.50') && get('#plist').innerHTML.includes('loss_costs'), 'a link from a result opens the table at the row it read');
+await act('dclear'); expect(get('#dfoot').innerHTML.includes('of 183 rows'), 'clearing the filters shows every row of the table');
+await fire('change', { id: 'dasof', value: '2025-06-01', dataset: {}, closest: () => null }); expect(!get('#dfoot').innerHTML.includes('of 183 rows') && get('#dfoot').innerHTML.includes('(the table has 183)'), 'the as-of date keeps the rows in force on that day');
+await act('dtab', { v: 'cols' }); expect(get('#dview').innerHTML.includes('Meaning') && get('#dview').innerHTML.includes('per 100 of payroll'), 'the columns are described');
+await act('dtab', { v: 'about' }); expect(get('#dview').innerHTML.includes('What one row means'), 'the table description is read from its page');
+await goto('#/docs/rule-PS-MANUAL'); expect(location.hash === '#/rules/PS-MANUAL', 'an old rule link goes to the rule');
+await goto('#/docs/table-loss_costs'); expect(location.hash === '#/data/loss_costs', 'an old table link goes to the table');
 
 // the other areas, the jump palette, the presenter switch and old links
 await goto('#/method/overview'); expect(main().includes('class="mpage"') && main().includes('Estimate first') && get('#plist').innerHTML.includes('Party networks'), 'the method page draws inside the shell');
