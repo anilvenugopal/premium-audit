@@ -9,7 +9,7 @@
    "run_id": "engine",
    "completed_at": "2026-04-20T00:00:00Z",
    "payload_fingerprint": "sha256:e6d57cf6715f40712ba3115c176b8607d20a3b084d36843d9fa7becaac7e8f87",
-   "ruleset_fingerprint": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc",
+   "ruleset_fingerprint": "sha256:fbc0aba5de91df5fa994238c2ac3fe24de74bc8f6470b294798d42f7c04540db",
    "engine_version": "payload-engine-0.1",
    "model_calls": 0
   },
@@ -2067,13 +2067,16 @@
    "explanation": "Outcome check read its fields and raised outcome"
   },
   {
-   "rule_id": "GOVERNING-CLASS-ASSIGNMENT",
+   "rule_id": "STANDARD-EXCEPTION-FIELD-DUTIES",
    "version": "1.0",
    "inputs": [
     {
-     "path": "workers[*].class_assignments[*].class_code",
-     "values": 0,
-     "documents": []
+     "path": "workers[*].exception_support.field_duties",
+     "values": 2,
+     "documents": [
+      "D027",
+      "D028"
+     ]
     }
    ],
    "parameters": [
@@ -2092,14 +2095,6 @@
       "class_code": "8810",
       "effective_from": "2025-03-01"
      }
-    },
-    {
-     "table": "classification_rules",
-     "key": {
-      "state": "ALL",
-      "rule_id": "miscellaneous_employees_take_governing_class",
-      "effective_from": "2024-01-01"
-     }
     }
    ],
    "selected_by": {
@@ -2110,7 +2105,7 @@
     "adjustments": 2,
     "moved": "54600.00"
    },
-   "explanation": "Governing class: 54600.00 of miscellaneous payroll moved"
+   "explanation": "Standard exception that does not hold: 54600.00 of pay moved to the governing class"
   },
   {
    "rule_id": "PAYROLL-COMPONENT-TREATMENT",
@@ -3042,8 +3037,8 @@
   }
  ],
  "ruleset": {
-  "id": "RS-R2-0026",
-  "content_hash": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc"
+  "id": "RS-UNPUBLISHED",
+  "content_hash": "sha256:fbc0aba5de91df5fa994238c2ac3fe24de74bc8f6470b294798d42f7c04540db"
  },
  "date_check": {
   "audit_period": {

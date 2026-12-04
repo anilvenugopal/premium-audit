@@ -51,6 +51,7 @@ Rules that declare it as a parameter table:
 - OVERTIME-EXCLUSION, reading class_code, federal_flag, state
 - PRINCIPAL-BUSINESS, reading class_code, standard_exception, state
 - STANDARD-EXCEPTION-8748-DRAFTING, reading class_code, phraseology, state
+- STANDARD-EXCEPTION-FIELD-DUTIES, reading class_code, standard_exception, state
 - UNCLASSIFIED-BUSINESS, reading class_code, phraseology, state
 - USLH-LOADING, reading class_code, federal_flag, state
 

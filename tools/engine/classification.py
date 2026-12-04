@@ -8,9 +8,9 @@ What the payload shows, and the rule each fact sets running:
 | duties[].activity of own maintenance, cafeteria, container, clinic, printing, or new construction | GENERAL-INCLUSION-EXCLUSION |
 | duties[].role of draftsman or automobile salesperson | STANDARD-EXCEPTION-8748-DRAFTING |
 | duties[].activity of miscellaneous employee | GOVERNING-CLASS-ASSIGNMENT |
-| exception_support: the worker is reported in a standard exception class and does field work or has no separate work area | GOVERNING-CLASS-ASSIGNMENT. With time records by class the pay is divided by hours, without them the finding is F4 |
+| exception_support: the worker is reported in a standard exception class and does field work or has no separate work area | STANDARD-EXCEPTION-FIELD-DUTIES. With time records by class the pay is divided by hours, without them the worker takes the governing class and the finding is F4 |
 | class_assignments with hours in a class the worker is not reported in, one reported class | INTERCHANGE-OF-LABOR |
-| class_assignments with hours by class, two or more reported classes | Division of payroll by hours (engine function). With no records, the highest rated class takes all pay (F4) |
+| class_assignments with hours by class, two or more reported classes | DIVISION-OF-PAYROLL. With no records, the highest rated class takes all pay (F4) |
 | an endorsement that replaces one class with another, and a duty with a period that names new construction | The class of each pay entry follows the date of the entry. One finding for each run of entries in one class |
 
 Where a rule finds no class (no governing class exists, say), the worker stays in the class the insured reports and the rule raises a review item.
@@ -19,14 +19,16 @@ import datetime as dt
 from decimal import Decimal as D
 from types import SimpleNamespace
 import evaluate as EV
+import rules_class as RC
 from evaluate import Ctx, split, shares
 from money import m
 from engine.reader import val, dec
 
-EXCLUSION_ACTIVITIES = {'aviation', 'alterations', 'stevedoring', 'sawmill', 'day_care'}
-INCLUSION_ACTIVITIES = {'employee_cafeteria', 'own_container', 'own_clinic', 'own_maintenance', 'own_printing', 'new_construction'}
-STANDARD_ROLES = {'automobile_salesperson', 'draftsman'}
-MISC_ACTIVITY = 'miscellaneous_employee'
+# The duties each rule reads are named in the rules (rules_class.py). The engine routes a duty to the rule that names it.
+EXCLUSION_ACTIVITIES = set(RC.EXCLUSION_OPERATIONS)
+INCLUSION_ACTIVITIES = set(RC.INCLUSION_OPERATIONS) | {RC.NEW_CONSTRUCTION}
+STANDARD_ROLES = set(RC.STANDARD_ROLES)
+MISC_ACTIVITY = RC.MISCELLANEOUS_ACTIVITY
 
 
 def _first(sh): return sorted(shares(sh))[0]
@@ -181,6 +183,21 @@ class ClassificationMixin:
             if otp: p2['ot_by'] = {(st, c): v for c, v in split(otp, sh).items()}      # the overtime premium follows the pay into the audited classes, split as the key splits it
             return parts2, p2
 
+        def move_amounts(new_amounts, finding, rule, checks=None, missing=None):
+            """The same as move, for a rule that gives the amount in each class: the shares are the amounts as fractions of the pay."""
+            sh = {c: a / total for c, a in sorted(new_amounts.items()) if a}
+            return move(next(iter(sh)) if len(sh) == 1 else sh, finding, rule, checks, missing)
+
+        def divided(item, finding, rule, checks=None, missing=None):
+            """Runs DIVISION-OF-PAYROLL on one worker. The item stays in the work for the result, so the rule runs there with its trace and its review items."""
+            one = Ctx(self, {}, {}, {})
+            with self.engine.quiet(): self.engine.run('DIVISION-OF-PAYROLL', one, employees=[item])
+            work.setdefault('division', []).append(item)
+            if one.acc['review_items']: return parts, person        # the rule could not divide the pay and raises a review item with the work above
+            new = dict(by_class)
+            for adj in one.acc['adjustments']: new[adj['class_code']] = new.get(adj['class_code'], D(0)) + adj['amount']
+            return move_amounts(new, finding, rule, checks, missing)
+
         # ---- duties that name an activity or a role
         if kind in ('exclusion', 'inclusion', 'standard', 'miscellaneous'):
             first = reported[0]; gross = self._gross(w)
@@ -203,8 +220,14 @@ class ClassificationMixin:
         if fails and len(reported) == 1 and self._is_exception(st, reported[0]):
             records = self._records(w)
             if not records:
-                return self._governing(w, person, parts, total, st, ins, reported, self._gross(w), work, 'F4', '1-B-2-a Standard exception, clerical', move,
-                                       checks=[{'check': 'time records by task searched', 'result': 'failed'}], missing=[{'field': f'workers[{wid}].division_support.records_by_class', 'who_supplies': 'insured'}])
+                loc = self._location(w); es = w['exception_support']
+                item = {'employee_id': wid, 'state': st, 'class_code': reported[0], 'field_duties': val(es['field_duties']), 'separate_work_area': val(es.get('separated_work_area')), 'time_records': False,
+                        'pay': self._gross(w), 'location': loc or 'location', 'location_classes': [{'class_code': c, 'payroll': v} for c, v in sorted(self._location_payroll(loc, st, wid).items())]}
+                code = self._found('STANDARD-EXCEPTION-FIELD-DUTIES', employees=[item])
+                work.setdefault('field_duties', []).append(item)
+                if not code: return parts, person        # no governing class: the worker keeps the reported class and the rule raises the review item
+                return move(code, 'F4', '1-B-2-a Standard exception, clerical',
+                            [{'check': 'time records by task searched', 'result': 'failed'}], [{'field': f'workers[{wid}].division_support.records_by_class', 'who_supplies': 'insured'}])
 
         # ---- hours by class
         if len(hours) > 1 or (len(hours) == 1 and set(hours) != set(reported)):
@@ -224,17 +247,15 @@ class ClassificationMixin:
                     work.setdefault('interchange', []).append(item)
                     return move(new, 'F3', 'Interchange of labor: pay split by the hours in each class')
             elif len(reported) > 1 and records:
-                tot_h = sum((hours.get(c, D(0)) for c in reported), D(0))
-                if tot_h:
-                    new = {c: (hours.get(c, D(0)) / tot_h).quantize(D('0.000001')) for c in reported if hours.get(c, D(0))}
-                    return move(new if len(new) > 1 else next(iter(new)), 'F3', 'Division of payroll', [{'check': 'time records by task', 'result': 'passed'}])
+                item = {'employee_id': wid, 'state': st, 'reported_pay': dict(by_class), 'hours': {c: float(hours.get(c, D(0))) for c in reported}, 'time_records': True}
+                if sum(hours.get(c, D(0)) for c in reported):
+                    return divided(item, 'F3', 'Division of payroll', [{'check': 'time records by task', 'result': 'passed'}])
 
         # ---- reported in several classes with no time records: all pay goes to the highest rated class
         if len(reported) > 1 and self._records(w) is False:
-            top = max(reported, key=lambda c: self.rate(st, c))
-            if sum(1 for c in reported if self.rate(st, c) == self.rate(st, top)) == 1:
-                return move(top, 'F4', 'Division of payroll', [{'check': 'time records by task searched', 'result': 'failed', 'note': 'No records divide hours between the classes'}],
-                            [{'field': f'workers[{wid}].division_support.records_by_class', 'who_supplies': 'insured'}])
+            item = {'employee_id': wid, 'state': st, 'reported_pay': dict(by_class), 'hours': {}, 'time_records': False}
+            return divided(item, 'F4', 'Division of payroll', [{'check': 'time records by task searched', 'result': 'failed', 'note': 'No records divide hours between the classes'}],
+                           [{'field': f'workers[{wid}].division_support.records_by_class', 'who_supplies': 'insured'}])
 
         # ---- classes that change with the date: an endorsement that replaces a class, and dated new construction
         dated = self._dated_classes(w, st, reported, work, person, ins)

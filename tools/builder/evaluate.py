@@ -344,9 +344,14 @@ class Evaluation:
                 raise ValueError(f"{p['name']}: class {code} is the {r['dual_wage_side']} wage side, but the regular hourly wage {p['rate']} with records verified={verified} points to the other side")
 
     def audited_amount(self, p):
+        """The worker's payroll after the overtime premium is taken out: one third of overtime paid at time and a half, and one half of overtime paid at double time."""
         rows = self.truth.rows_for(person=p['id'], policy_only=True); gross = sum((r['gross'] for r in rows), D(0)); ot = sum((r['ot_pay'] for r in rows), D(0))
+        dbl = sum((r['bonus'] for r in rows if r.get('component') == 'double_time'), D(0))
         rule = self.pack.one('payroll_rules', self.as_of, state=p['state'], rule_id='overtime_premium_excluded')['value']
-        return m(gross - (m(ot / self.rp('overtime_premium_divisor')) if (rule == 'true' and p.get('overtime_shown_separately', True)) else D(0)))
+        if rule != 'true': return m(gross)
+        out = gross - (m(ot / self.rp('overtime_premium_divisor')) if p.get('overtime_shown_separately', True) else D(0))
+        if dbl: out -= m(dbl / D(str(self.pack.one('overtime_rules', self.as_of, state='ALL', rule_id='double_time_divisor')['value'])))
+        return m(out)
 
     def delta(self, aud, changes):
         """Final premium difference between the audited exposure and the exposure with the given changes undone.
@@ -497,7 +502,8 @@ class Evaluation:
         self.run_stage('date_check', ctx)
         self.run_stage('check', ctx, verifications=self.federal_forms() or None)
         self.run_stage('classification', ctx)
-        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange')):
+        for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange'),
+                                  ('STANDARD-EXCEPTION-FIELD-DUTIES', 'employees', 'field_duties'), ('DIVISION-OF-PAYROLL', 'employees', 'division')):
             if work.get(key): self.engine.run(rid, ctx, **{name: work[key]})
         ops = self.insured_subcontractor_operations() if spec.get('multiple_basic_classes') else []
         if ops: self.engine.run('MULTIPLE-BASIC-CLASSES', ctx, operations=ops)

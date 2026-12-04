@@ -42,6 +42,7 @@ The table is dated. A row applies to a policy when effective_from is on or befor
 
 Rules that declare it as a parameter table:
 
+- DIVISION-OF-PAYROLL, reading class_code, state, value
 - INTERCHANGE-OF-LABOR, reading class_code, state, value
 - MULTIPLE-BASIC-CLASSES, reading class_code, state, value
 - PS-MANUAL, reading class_code, state, value

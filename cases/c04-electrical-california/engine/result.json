@@ -9,7 +9,7 @@
    "run_id": "engine",
    "completed_at": "2026-10-29T00:00:00Z",
    "payload_fingerprint": "sha256:5d661530c75bcab620ff7fc521f0829188ff1af44e9e45e05d900e481ef7a3f9",
-   "ruleset_fingerprint": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc",
+   "ruleset_fingerprint": "sha256:fbc0aba5de91df5fa994238c2ac3fe24de74bc8f6470b294798d42f7c04540db",
    "engine_version": "payload-engine-0.1",
    "model_calls": 0
   },
@@ -3910,6 +3910,56 @@
    "explanation": "Outcome check read its fields and raised outcome"
   },
   {
+   "rule_id": "DIVISION-OF-PAYROLL",
+   "version": "1.0",
+   "inputs": [
+    {
+     "path": "workers[*].division_support.records_by_class",
+     "values": 8,
+     "from": "2025-07-01",
+     "to": "2026-09-30",
+     "documents": [
+      "D012"
+     ]
+    }
+   ],
+   "parameters": [
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "CA",
+      "class_code": "5140",
+      "effective_from": "2025-09-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "CA",
+      "class_code": "5190",
+      "effective_from": "2025-09-01"
+     }
+    },
+    {
+     "table": "loss_costs",
+     "key": {
+      "state": "CA",
+      "class_code": "5195",
+      "effective_from": "2025-09-01"
+     }
+    }
+   ],
+   "selected_by": {
+    "date": "2025-09-01",
+    "basis": "policy_effective_date"
+   },
+   "output": {
+    "adjustments": 14,
+    "moved": "774676.50"
+   },
+   "explanation": "Division of payroll: 774676.50 of pay divided between classes"
+  },
+  {
    "rule_id": "OVERTIME-EXCLUSION",
    "version": "1.0",
    "inputs": [
@@ -4853,8 +4903,8 @@
   }
  ],
  "ruleset": {
-  "id": "RS-R2-0026",
-  "content_hash": "sha256:f1d33055cde16284232904d80c6d997cf3dab48dd274188307c68ade5abd46bc"
+  "id": "RS-UNPUBLISHED",
+  "content_hash": "sha256:fbc0aba5de91df5fa994238c2ac3fe24de74bc8f6470b294798d42f7c04540db"
  },
  "date_check": {
   "audit_period": {

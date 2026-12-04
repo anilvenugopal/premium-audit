@@ -1,29 +1,5 @@
 [
  {
-  "path": "/findings/F3-1101/exposure_change",
-  "reason": "The key sizes this reclassification on the worker's gross pay less one third of overtime (audited_amount in tools/builder/evaluate.py). That amount keeps the double time pay that the audit removes from payroll in finding F8-DOUBLE_TIME, so the key moves more payroll between classes than the worker's audited payroll holds. The engine moves the audited payroll, after the double time pay is removed. The difference is the half of the double time pay that the worker's pay entries show: 1,296.00 of pay for worker 1101 and 1,248.00 for worker 1102."
- },
- {
-  "path": "/findings/F3-1101/premium_change",
-  "reason": "The key sizes this reclassification on the worker's gross pay less one third of overtime (audited_amount in tools/builder/evaluate.py). That amount keeps the double time pay that the audit removes from payroll in finding F8-DOUBLE_TIME, so the key moves more payroll between classes than the worker's audited payroll holds. The engine moves the audited payroll, after the double time pay is removed. The difference is the half of the double time pay that the worker's pay entries show: 1,296.00 of pay for worker 1101 and 1,248.00 for worker 1102."
- },
- {
-  "path": "/findings/F3-1103/exposure_change",
-  "reason": "The key sizes this reclassification on the worker's gross pay less one third of overtime (audited_amount in tools/builder/evaluate.py). That amount keeps the double time pay that the audit removes from payroll in finding F8-DOUBLE_TIME, so the key moves more payroll between classes than the worker's audited payroll holds. The engine moves the audited payroll, after the double time pay is removed. The difference is the half of the double time pay that the worker's pay entries show: 1,296.00 of pay for worker 1101 and 1,248.00 for worker 1102."
- },
- {
-  "path": "/findings/F3-1103/premium_change",
-  "reason": "The key sizes this reclassification on the worker's gross pay less one third of overtime (audited_amount in tools/builder/evaluate.py). That amount keeps the double time pay that the audit removes from payroll in finding F8-DOUBLE_TIME, so the key moves more payroll between classes than the worker's audited payroll holds. The engine moves the audited payroll, after the double time pay is removed. The difference is the half of the double time pay that the worker's pay entries show: 1,296.00 of pay for worker 1101 and 1,248.00 for worker 1102."
- },
- {
-  "path": "/findings/F4-1102/exposure_change",
-  "reason": "The key sizes this reclassification on the worker's gross pay less one third of overtime (audited_amount in tools/builder/evaluate.py). That amount keeps the double time pay that the audit removes from payroll in finding F8-DOUBLE_TIME, so the key moves more payroll between classes than the worker's audited payroll holds. The engine moves the audited payroll, after the double time pay is removed. The difference is the half of the double time pay that the worker's pay entries show: 1,296.00 of pay for worker 1101 and 1,248.00 for worker 1102."
- },
- {
-  "path": "/findings/F4-1102/premium_change",
-  "reason": "The key sizes this reclassification on the worker's gross pay less one third of overtime (audited_amount in tools/builder/evaluate.py). That amount keeps the double time pay that the audit removes from payroll in finding F8-DOUBLE_TIME, so the key moves more payroll between classes than the worker's audited payroll holds. The engine moves the audited payroll, after the double time pay is removed. The difference is the half of the double time pay that the worker's pay entries show: 1,296.00 of pay for worker 1101 and 1,248.00 for worker 1102."
- },
- {
   "path": "/requests",
   "reason": "The payroll register prints the overtime of two apprentices inside their regular hours: a check shows 90 regular hours and no overtime hours. The case author recorded this as a gap that needs a register that shows overtime by employee, and the key requests it. The payload keeps hours as totals of a run of checks, so the engine cannot see that single checks exceed the regular hours of a pay period."
  },

@@ -11,6 +11,7 @@ These rules use the operator `custom`: a bound function holds the calculation, b
 | CHK-OUTCOME | check | A check only declares the fields it reads. Its result comes from the findings that name it, so no operator describes it. |
 | CHK-SETUP | check | A check only declares the fields it reads. Its result comes from the findings that name it, so no operator describes it. |
 | CLASSIFICATION-WORDING | classification | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
+| DIVISION-OF-PAYROLL | classification | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
 | F-DECLARED | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
 | F10-FED | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
 | F10-STATE | finding | A finding reads several structures the answer key builds from the case, and writes a finding with its checks, flags and review items. No operator expresses that in one step. |
@@ -32,6 +33,7 @@ These rules use the operator `custom`: a bound function holds the calculation, b
 | PS-GL-HOLD | premium_step | The step reads a table by band, state or carrier in a way the generic operators do not yet cover, or records a value for later steps. |
 | PS-RECONCILIATION | premium_step | The step reads a table by band, state or carrier in a way the generic operators do not yet cover, or records a value for later steps. |
 | PS-STANDARD | premium_step | The step reads a table by band, state or carrier in a way the generic operators do not yet cover, or records a value for later steps. |
+| STANDARD-EXCEPTION-FIELD-DUTIES | classification | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
 | STATISTICAL-REPORT | outcome | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
 | UNCLASSIFIED-BUSINESS | classification | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |
 | ZERO-EXPOSURE | outcome | The rule weighs several facts and writes several results, or reads a table in a way no operator expresses. Its record explains it. |

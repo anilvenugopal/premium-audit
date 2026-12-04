@@ -1075,3 +1075,30 @@ Cases rebuilt: all 23 (W1 to W23). No premium, outcome, finding id or finding am
 **Not done.** W10's classification wording test runs in the key only. The engine does not run the dual wage check. Four rules the engine needs as records (division of payroll, the standard exception for clerical staff with field duties, a failed exception with no governing class, and duties to class) exist only as engine functions and have no rule records yet.
 
 **Tests.** 890 pass (135 new, in `tests/engine/`): the guard, the comparison with the key for every case, the answer sheets through the engine, and the engine routes for contractors, classification and general liability.
+
+### 2026-12-03, engine follow-up: the W4 amounts and the rules behind four classification behaviors
+
+Cases rebuilt: all 23 (W1 to W23). Only W4's result changes, as listed. No premium, outcome or finding id changes in any case.
+
+**W4, the key.** The key sized three reclassification findings on the worker's gross pay less one third of overtime. That amount kept the double time half that another finding (F8-DOUBLE_TIME) already removes. The key now removes it too, so each finding moves the payroll the audit holds. The engine already did this, so six of W4's eight accepted differences are gone (two remain: the request for a register that shows overtime by employee, and the completeness check that follows from it).
+
+| Finding | Exposure change before | after | Premium change before | after |
+| --- | --- | --- | --- | --- |
+| F3-1101 | 5,811.10 | 5,746.30 | 40.65 | 40.20 |
+| F4-1102 | 35,047.20 | 34,672.80 | 245.18 | 242.56 |
+| F3-1103 | 6,393.40 | 6,323.80 | -44.72 | -44.23 |
+
+The final premium stays 51,364.63. Three premium steps move by the same amounts and the last step absorbs the difference, so the steps still add to the final premium.
+
+**Rules behind the engine's classification behaviors.** Two new rule records (now 100) replace engine code. Both are drafts. Their authority is the primer and the coverage matrix, and the manual text needs licensed confirmation.
+
+| Behavior in the engine | Now |
+| --- | --- |
+| Pay divided by hours for a worker reported in several classes, and all pay to the highest rated class where no records divide the hours | DIVISION-OF-PAYROLL |
+| A standard exception class (clerical) that does not hold for a worker with field duties or no separate work area, and the worker then takes the governing class | STANDARD-EXCEPTION-FIELD-DUTIES |
+| No governing class exists, so the worker keeps the reported class and a review item is raised | The same rule and GOVERNING-CLASS-ASSIGNMENT, through one shared function, with the same review item as before |
+| Which rule reads which duty (aviation, own maintenance, draftsman, miscellaneous employee) | The sets of duties now live in the rules that read them (`tools/builder/rules_class.py`), and the engine imports them |
+
+The engine result is unchanged in every case: 23 of 23 with no open difference. The new rules appear in the trace of W1, W4 and W18. Each has ten unit tests.
+
+**Tests.** 910 pass (20 new).

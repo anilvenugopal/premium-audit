@@ -11,6 +11,14 @@ from rules import rule
 from rules_payroll import _row, _adjust, _review, _d
 
 
+# What each rule reads from a duty. The payload engine routes a worker's duties by these sets, so a duty is classified by the rule that names it.
+EXCLUSION_OPERATIONS = {'aviation': 'aviation', 'alterations': 'alteration', 'stevedoring': 'stevedoring', 'sawmill': 'sawmill', 'day_care': 'day care'}   # GENERAL-EXCLUSIONS: operation and the word in the class wording
+INCLUSION_OPERATIONS = {'employee_cafeteria', 'own_container', 'own_clinic', 'own_maintenance', 'own_printing'}                                    # GENERAL-INCLUSION-EXCLUSION: kept in the basic class
+NEW_CONSTRUCTION = 'new_construction'                                                                                                              # GENERAL-INCLUSION-EXCLUSION: classified separately
+STANDARD_ROLES = {'automobile_salesperson': '8748', 'draftsman': '8810'}                                                                           # STANDARD-EXCEPTION-8748-DRAFTING: role and class
+MISCELLANEOUS_ACTIVITY = 'miscellaneous_employee'                                                                                                  # GOVERNING-CLASS-ASSIGNMENT: takes the governing class
+
+
 def _class(params, state, code):
     """The class table row for the state and class, or None."""
     rows = params.lookup('class_codes', state=state, class_code=code)
@@ -40,6 +48,25 @@ def _highest_rated(params, state, codes):
     return best[0] if len(best) == 1 else None
 
 
+def _review_once(ctx, rule_id, key, text):
+    """A review item, once: two employees of one location with no governing class raise one item."""
+    if not any(i['item_id'] == f'RV-{rule_id}-{key}' for i in ctx.acc['review_items']): _review(ctx, rule_id, key, text)
+
+
+def _governing_class(ctx, params, st, name, classes):
+    """The governing class of a location: the class with the largest payroll that is not a standard exception. Returns the class, or None after writing the review item that says why there is none.
+    GOVERNING-CLASS-ASSIGNMENT and STANDARD-EXCEPTION-FIELD-DUTIES both read it, and the review items carry the name of GOVERNING-CLASS-ASSIGNMENT."""
+    cands = []
+    for c in classes:
+        row = _class(params, st, c['class_code'])
+        if not row: _review_once(ctx, 'GOVERNING-CLASS-ASSIGNMENT', f"{st}-{c['class_code']}", f"Class {c['class_code']} is not in the {st} class table, so the governing class of {name} cannot be found"); return None
+        if not _is_exception(row): cands.append((_d(c['payroll']), c['class_code']))
+    if not cands: _review_once(ctx, 'GOVERNING-CLASS-ASSIGNMENT', f'{name}-none', f'{name} has no class that is not a standard exception, so it has no governing class'); return None
+    top = max(p for p, _ in cands); best = sorted(c for p, c in cands if p == top)
+    if len(best) > 1: _review_once(ctx, 'GOVERNING-CLASS-ASSIGNMENT', f'{name}-tie', f"Classes {' and '.join(best)} have the same payroll at {name}, so the governing class needs a decision"); return None
+    return best[0]
+
+
 @rule('GOVERNING-CLASS-ASSIGNMENT')
 def governing_class_assignment(ctx, inputs, params):
     """Miscellaneous employees and working officers take the governing class of their location: the class with the largest payroll that is not a standard exception."""
@@ -48,17 +75,59 @@ def governing_class_assignment(ctx, inputs, params):
         st, name = loc['state'], loc.get('location', 'location')
         rule_row = _row(params, 'classification_rules', st, rule_id='miscellaneous_employees_take_governing_class')
         if not rule_row or rule_row['value'] != 'true': continue
-        cands = []
-        for c in loc['classes']:
-            row = _class(params, st, c['class_code'])
-            if not row: _review(ctx, 'GOVERNING-CLASS-ASSIGNMENT', f"{st}-{c['class_code']}", f"Class {c['class_code']} is not in the {st} class table, so the governing class of {name} cannot be found"); cands = None; break
-            if not _is_exception(row): cands.append((_d(c['payroll']), c['class_code']))
-        if cands is None: continue
-        if not cands: _review(ctx, 'GOVERNING-CLASS-ASSIGNMENT', f'{name}-none', f'{name} has no class that is not a standard exception, so it has no governing class'); continue
-        top = max(p for p, _ in cands); best = sorted(c for p, c in cands if p == top)
-        if len(best) > 1: _review(ctx, 'GOVERNING-CLASS-ASSIGNMENT', f'{name}-tie', f"Classes {' and '.join(best)} have the same payroll at {name}, so the governing class needs a decision"); continue
+        best = _governing_class(ctx, params, st, name, loc['classes'])
+        if best is None: continue
         for x in loc.get('miscellaneous', []):
-            moved += _d(x['amount']); _move(ctx, 'GOVERNING-CLASS-ASSIGNMENT', st, x['reported_class'], best[0], x['amount'], f'Miscellaneous employees take the governing class of {name}')
+            moved += _d(x['amount']); _move(ctx, 'GOVERNING-CLASS-ASSIGNMENT', st, x['reported_class'], best, x['amount'], f'Miscellaneous employees take the governing class of {name}')
+    return {'moved': m(moved)}
+
+
+def _split(amount, shares):
+    """Divides an amount by shares, in the order of the codes. The last share takes the rounding remainder."""
+    out, left, keys = {}, amount, list(shares)
+    for k in keys[:-1]: out[k] = m(amount * shares[k]); left -= out[k]
+    out[keys[-1]] = left
+    return out
+
+
+@rule('DIVISION-OF-PAYROLL')
+def division_of_payroll(ctx, inputs, params):
+    """Divides the pay of an employee reported in two or more classes. With time records, each class takes the share of the pay that its hours are of the total hours. Without records, the highest rated class takes all of the pay."""
+    moved = D(0)
+    for e in inputs['employees']:
+        st, eid = e['state'], e['employee_id']
+        reported = {c: _d(v) for c, v in sorted(e['reported_pay'].items())}; pay = sum(reported.values(), D(0))
+        if len(reported) < 2 or not pay: continue
+        if e.get('time_records'):
+            hours = {c: _d(e['hours'].get(c, 0)) for c in reported}; total = sum(hours.values(), D(0))
+            if total <= 0: _review(ctx, 'DIVISION-OF-PAYROLL', f'{st}-{eid}-hours', f'The time records of {eid} show no hours in the classes the employee is reported in, so the pay cannot be divided'); continue
+            new = _split(pay, {c: (h / total).quantize(D('0.000001')) for c, h in hours.items() if h}); why = 'Pay divided by the hours worked in each class'
+        else:
+            top = _highest_rated(params, st, sorted(reported))
+            if top is None: _review(ctx, 'DIVISION-OF-PAYROLL', f'{st}-{eid}-rate', f"The highest rated class among {', '.join(sorted(reported))} in {st} cannot be found from the loss costs"); continue
+            new = {top: pay}; why = 'No records divide the hours, so all pay goes to the highest rated class'
+        for c in sorted(set(reported) | set(new)):
+            amt = new.get(c, D(0)) - reported.get(c, D(0))
+            if amt: _adjust(ctx, 'DIVISION-OF-PAYROLL', st, c, amt, why)
+        moved += pay
+    return {'moved': m(moved)}
+
+
+@rule('STANDARD-EXCEPTION-FIELD-DUTIES')
+def standard_exception_field_duties(ctx, inputs, params):
+    """A standard exception class, such as clerical, holds only for an employee with no field duties and a separate work area. Where it does not hold and no time records divide the hours, the employee takes the governing class of the location."""
+    moved = D(0)
+    for e in inputs['employees']:
+        st, eid = e['state'], e['employee_id']
+        row = _class(params, st, e['class_code'])
+        if not row: _review(ctx, 'STANDARD-EXCEPTION-FIELD-DUTIES', f"{st}-{e['class_code']}", f"Class {e['class_code']} is not in the {st} class table"); continue
+        if not _is_exception(row): continue
+        if e.get('field_duties') is not True and e.get('separate_work_area') is not False: continue
+        if e.get('time_records'): continue      # the hours in each class divide the pay (DIVISION-OF-PAYROLL, INTERCHANGE-OF-LABOR)
+        name = e.get('location', 'location')
+        best = _governing_class(ctx, params, st, name, e['location_classes'])
+        if best is None: continue
+        moved += _d(e['pay']); _move(ctx, 'STANDARD-EXCEPTION-FIELD-DUTIES', st, e['class_code'], best, e['pay'], f'The standard exception does not hold, so the employee takes the governing class of {name}')
     return {'moved': m(moved)}
 
 
@@ -88,7 +157,7 @@ def interchange_of_labor(ctx, inputs, params):
 @rule('STANDARD-EXCEPTION-8748-DRAFTING')
 def standard_exception_8748_drafting(ctx, inputs, params):
     """Classifies automobile salespersons in 8748 and draftsmen in 8810, when the records support it."""
-    TARGET = {'automobile_salesperson': '8748', 'draftsman': '8810'}; moved = D(0)
+    TARGET = STANDARD_ROLES; moved = D(0)
     for e in inputs['employees']:
         target = TARGET.get(e['role'])
         if not target: continue
@@ -102,11 +171,11 @@ def standard_exception_8748_drafting(ctx, inputs, params):
 @rule('GENERAL-INCLUSION-EXCLUSION')
 def general_inclusion_exclusion(ctx, inputs, params):
     """Keeps an employee cafeteria, own containers, an own clinic, own maintenance and own printing in the basic class. New construction by the insured's own staff is classified separately."""
-    KEEP = {'employee_cafeteria', 'own_container', 'own_clinic', 'own_maintenance', 'own_printing'}; moved = D(0)
+    KEEP = INCLUSION_OPERATIONS; moved = D(0)
     for o in inputs['operations']:
         st = o['state']
         if o['operation'] in KEEP: target = o['basic_class']; why = 'A general inclusion stays in the basic class'
-        elif o['operation'] == 'new_construction':
+        elif o['operation'] == NEW_CONSTRUCTION:
             target = o.get('construction_class'); why = 'New construction by own staff is classified separately'
             if not target: _review(ctx, 'GENERAL-INCLUSION-EXCLUSION', f'{st}-new_construction', f'New construction in {st} needs the class of the construction work'); continue
         else: continue
@@ -118,7 +187,7 @@ def general_inclusion_exclusion(ctx, inputs, params):
 @rule('GENERAL-EXCLUSIONS')
 def general_exclusions(ctx, inputs, params):
     """Classifies aviation, alterations, stevedoring, sawmills and employer-operated day care separately, unless the wording of the basic class includes them."""
-    WORD = {'aviation': 'aviation', 'alterations': 'alteration', 'stevedoring': 'stevedoring', 'sawmill': 'sawmill', 'day_care': 'day care'}; moved = D(0)
+    WORD = EXCLUSION_OPERATIONS; moved = D(0)
     for o in inputs['operations']:
         word = WORD.get(o['operation'])
         if not word: continue

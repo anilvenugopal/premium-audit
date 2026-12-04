@@ -123,9 +123,9 @@ Every file is in the documents folder. A scanned bundle or an email holds severa
 | F8 Pay component error | F8-OT | confirmed | -18,996.75 | -928.29 |
 | F8 Pay component error | F8-DOUBLE_TIME | confirmed | -3,936.00 | -181.49 |
 | F7 Officer or owner error | F7-3001 | confirmed | -19,199.88 | -161.54 |
-| F3 Wrong classification | F3-1101 | confirmed | 5,811.10 | 40.65 |
-| F4 Unsupported split or exception class | F4-1102 | confirmed | 35,047.20 | 245.18 |
-| F3 Wrong classification | F3-1103 | confirmed | 6,393.40 | -44.72 |
+| F3 Wrong classification | F3-1101 | confirmed | 5,746.30 | 40.20 |
+| F4 Unsupported split or exception class | F4-1102 | confirmed | 34,672.80 | 242.56 |
+| F3 Wrong classification | F3-1103 | confirmed | 6,323.80 | -44.23 |
 | F4 Unsupported split or exception class | F4-1105 | confirmed | 35,460.00 | 248.07 |
 | F3 Wrong classification | F3-1201 | confirmed | 6,021.10 | 336.98 |
 | F4 Unsupported split or exception class | F4-1202 | confirmed | 18,432.00 | 1,031.55 |
