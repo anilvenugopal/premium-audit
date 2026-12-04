@@ -37,9 +37,10 @@ Cases W1 to W23 are audits. W24 is a new business application: it has no audit, 
 
 ## Finding your way
 
-The page is a shell of four regions. The rail on the left chooses an area: Cases, Method or Documentation. The left panel lists what is in the area. The top bar shows where you are and holds the jump box and the menu. The status bar at the bottom shows the run of the open case and whether the answer key is hidden or revealed.
+The page is a shell of four regions. The rail on the left chooses an area: Cases, Document library, Method or Documentation. The left panel lists what is in the area. The top bar shows where you are and holds the jump box and the menu. The status bar at the bottom shows the run of the open case and whether the answer key is hidden or revealed.
 
 - **Case list.** Cases opens a grid of every case with search, filters for state and progress, saved-view tabs and sortable columns. Each row shows how far the case has run and, once the engine has run, its outcome and final premium. Select a row to open the case.
+- **Document library.** Every document of every audit case in one list, with search and filters for case, type, form and legibility. Each row says how many payload values cite the document. A link marked with an arrow opens in a new browser tab. Every link to a document does the same, wherever it appears.
 - **Left panel in a case.** It lists every case by line, with a search box. A coloured dot shows how far each case has run. The button at its top collapses it to the case ids.
 - **Step bar.** Each case has one bar of steps: Inputs, Audit, Review, Matching and Answer key. Each step shows whether it is ready, running, done, waiting on you, or locked. The button at the top right of the case always names the next step.
 - **Views of a step.** A step with more than one view shows them as a group of buttons under the step bar. Options that change how a view is drawn, such as "As a form" or "All fields", sit at the right of the same row, beside the step's own action.
@@ -78,5 +79,7 @@ The page is a shell of four regions. The rail on the left chooses an area: Cases
 - The reviewer's decision on a flag in party intelligence is played by a rule: a high severity flag is confirmed and any other is noted.
 
 ## Method and documentation
+
+If the viewer reports a missing package, the Python that runs the server lacks one of the requirements. Run `pip install -r requirements-demo.txt` in that Python and restart the server. PDF pages are drawn with `pdftoppm`, from the poppler-utils package, which must be installed too.
 
 Method, in the rail, explains the audit method in its own sections. Documentation shows the engine architecture, the end-to-end run, the rule records, the reference tables and the specification, drawn from the files themselves. Both open inside the page. The older addresses `/method`, `/docs.html` and `/viewer.html` still work and lead to the same screens.

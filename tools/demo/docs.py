@@ -39,21 +39,24 @@ def _cache_file(data, suffix):
     return key, p
 
 
+def _need(module, package):
+    """A package the viewer needs. A server started without the requirements answers with the way to install them, not with a stack trace."""
+    try: return __import__(module, fromlist=['x'])
+    except ImportError: raise DocError(f'This server is missing the Python package {package}, which the document viewer needs. In the Python that runs the server, install the requirements with: pip install -r requirements-demo.txt. Then restart the server.', 503)
+
+
 def pdf_pages(data):
-    from pypdf import PdfReader
-    r = PdfReader(io.BytesIO(data))
+    r = _need('pypdf', 'pypdf').PdfReader(io.BytesIO(data))
     return [[round(float(p.mediabox.width), 1), round(float(p.mediabox.height), 1)] for p in r.pages]
 
 
 def sheet_names(data, kind):
     if kind == 'csv': return ['csv']
-    import openpyxl
-    return openpyxl.load_workbook(io.BytesIO(data), read_only=True).sheetnames
+    return _need('openpyxl', 'openpyxl').load_workbook(io.BytesIO(data), read_only=True).sheetnames
 
 
 def image_size(data):
-    from PIL import Image
-    return list(Image.open(io.BytesIO(data)).size)
+    return list(_need('PIL.Image', 'pillow').open(io.BytesIO(data)).size)
 
 
 def info(item, doc_id):
@@ -72,7 +75,8 @@ def page_png(item, doc_id, page, dpi=110):
     if not 1 <= page <= n: raise DocError(f'the document has {n} pages')
     key, pdf = _cache_file(data, '.pdf'); png = os.path.join(CACHE, f'{key}_p{page}_{dpi}.png')
     if not os.path.exists(png):
-        r = subprocess.run(['pdftoppm', '-f', str(page), '-l', str(page), '-r', str(dpi), '-png', '-singlefile', pdf, png[:-4]], capture_output=True)
+        try: r = subprocess.run(['pdftoppm', '-f', str(page), '-l', str(page), '-r', str(dpi), '-png', '-singlefile', pdf, png[:-4]], capture_output=True)
+        except FileNotFoundError: raise DocError('The viewer draws PDF pages with pdftoppm, which is part of the poppler-utils package. It is not installed on this server.', 503)
         if r.returncode or not os.path.exists(png): raise DocError('the page could not be drawn', 500)
     return open(png, 'rb').read()
 
@@ -117,7 +121,7 @@ def grid(item, doc_id, sheet=None, cells=(), around=4, everything=False):
         get = lambda r, c: rows[r - 1][c - 1] if r <= len(rows) and c <= len(rows[r - 1]) else ''
         max_row, max_col = len(rows), max((len(r) for r in rows), default=0); disp = lambda r, c: get(r, c); is_num = lambda r, c: bool(re.fullmatch(r'-?[\d,]+(\.\d+)?', get(r, c) or ''))
     elif kind == 'sheet':
-        import openpyxl
+        openpyxl = _need('openpyxl', 'openpyxl')
         wb = openpyxl.load_workbook(io.BytesIO(data)); names = wb.sheetnames; sheet = sheet if sheet in names else names[0]; ws = wb[sheet]
         max_row, max_col = ws.max_row, ws.max_column
         disp = lambda r, c: show(ws.cell(r, c)); is_num = lambda r, c: isinstance(ws.cell(r, c).value, (int, float)) and not isinstance(ws.cell(r, c).value, bool)
@@ -146,7 +150,7 @@ def cell_text(item, doc_id, sheet, ref):
 def text(item, doc_id):
     d = find(item, doc_id); data, name, kind = content(item, d)
     if kind == 'docx':
-        import docx
+        docx = _need('docx', 'python-docx')
         doc = docx.Document(io.BytesIO(data)); paras = [p.text for p in doc.paragraphs]
         for t in doc.tables: paras += ['  |  '.join(c.text for c in r.cells) for r in t.rows]
         return {'kind': 'docx', 'headers': {}, 'paragraphs': paras}
@@ -154,3 +158,36 @@ def text(item, doc_id):
         msg = email.message_from_bytes(data, policy=policy.default); body = msg.get_body(preferencelist=('plain', 'html'))
         return {'kind': 'email', 'headers': {k: str(msg[k]) for k in ('From', 'To', 'Cc', 'Date', 'Subject') if msg[k]}, 'paragraphs': (body.get_content() if body else '').splitlines(), 'attachments': [p.get_filename() for p in msg.walk() if p.get_filename()]}
     raise DocError('no text view for this kind of document', 400)
+
+
+# ---------------------------------------------------------------- the library: every document of every case in one list
+_library_cache = {}
+
+
+def _cited(payload):
+    """How many payload values cite each document."""
+    n = {}
+    def walk(o):
+        if isinstance(o, list):
+            for x in o: walk(x)
+        elif isinstance(o, dict):
+            if 'status' in o and 'value' in o:
+                s = o.get('source') or {}
+                for i in {s.get('document_id'), *[x.get('document_id') for x in s.get('parts') or []]} - {None}: n[i] = n.get(i, 0) + 1
+            else:
+                for v in o.values(): walk(v)
+    walk(payload); return n
+
+
+def library(items):
+    """One row per document: where it is, what it is, and how many payload values cite it. The documents are the inputs of the audit. No answer key is read."""
+    rows = []
+    for it in items:
+        if it.kind != 'audit' or not os.path.exists(it.labels_path): continue
+        stamp = (os.path.getmtime(it.labels_path), os.path.getmtime(it.payload_path))
+        if _library_cache.get(it.id, (None,))[0] != stamp:
+            p = it.payload(); got = {r['document_id']: r for r in (p.get('records') or {}).get('received', [])}; cited = _cited(p); s = it.summary()
+            _library_cache[it.id] = (stamp, [{'case': it.id, 'label': s['label'], 'insured': s['insured'], 'document_id': d['document_id'], 'file': d['file'], 'container': d['container'], 'type': d['type'],
+                                              'rendering': d['rendering'], 'pages': d['pages'], 'values': cited.get(d['document_id'], 0), 'legibility': ((got.get(d['document_id']) or {}).get('legibility') or {}).get('value')} for d in it.documents()])
+        rows += _library_cache[it.id][1]
+    return rows

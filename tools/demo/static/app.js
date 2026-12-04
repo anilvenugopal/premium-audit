@@ -12,6 +12,7 @@ const S = {
   cases: [], uploads: [], runs: {}, outcomes: {}, defs: null, r: { area: 'cases' }, tok: 0,
   presenter: pref('presenter', '1') === '1', large: pref('large', '0') === '1', mode: 'light',
   panel: { q: '', line: 'all', collapsed: pref('panel', '0') === '1' }, grid: { tab: 'all', q: '', sort: ['n', 1], state: '', progress: '' },
+  lib: { rows: null, q: '', case: '', type: '', form: '', leg: '', sort: ['n', 1], shown: 100 },
   id: null, info: null, run: null, payload: null, eff: null, docs: [], out: {}, key: null, review: null, sub: {}, busy: null, about: false, msg: ''
 };
 const all = () => [...S.cases, ...S.uploads];
@@ -56,6 +57,7 @@ function parse() {
   const raw = (location.hash || '').replace(/^#\/?/, ''), qi = raw.indexOf('?'), q = qi >= 0 ? raw.slice(qi + 1) : '';
   const [a, b, c, d] = (qi >= 0 ? raw.slice(0, qi) : raw).split('/').filter(Boolean).map(decodeURIComponent);
   if (!a || (a === 'cases' && !b)) return { area: 'cases' };
+  if (a === 'library') return { area: 'library' };
   if (a === 'method') return { area: 'method', sec: b || 'overview' };
   if (a === 'docs') return { area: 'docs', slug: b || D.DEFAULT };
   if (a === 'cases') return b && c === 'doc' && d ? { area: 'cases', id: b, doc: d, q } : { area: 'cases', id: b, step: c, view: d };
@@ -74,6 +76,7 @@ async function route() {
     if (r.area === 'cases' && r.id) { const st = stepsFor(), step = st.find(s => s.k === r.step) || st[0]; r.step = step.k; r.view = step.views.some(v => v[0] === r.view) ? r.view : step.views[0][0]; }
     drawChrome(); drawPanel();
     if (r.area === 'cases') { if (!r.id) await showGrid(tok); else if (r.doc) await showViewer(r, tok); else await showCase(tok); }
+    else if (r.area === 'library') await showLibrary(tok);
     else if (r.area === 'method') await showMethod(r, tok);
     else await showDocs(r, tok);
     if (tok === S.tok) drawChrome();
@@ -85,6 +88,7 @@ function drawChrome() {
   const r = S.r, area = r.area, c = S.info && r.id ? S.info : null;
   $('#rail').innerHTML = `<div class="brand" aria-hidden="true">PA</div>
     <a class="rail__btn ${area === 'cases' ? 'is-active' : ''}" href="#/cases" data-tip="Cases" aria-label="Cases" ${area === 'cases' ? 'aria-current="page"' : ''}>${ico('list', 'lg')}</a>
+    <a class="rail__btn ${area === 'library' ? 'is-active' : ''}" href="#/library" data-tip="Document library" aria-label="Document library" ${area === 'library' ? 'aria-current="page"' : ''}>${ico('folder', 'lg')}</a>
     <a class="rail__btn ${area === 'method' ? 'is-active' : ''}" href="#/method" data-tip="Method" aria-label="Method" ${area === 'method' ? 'aria-current="page"' : ''}>${ico('book', 'lg')}</a>
     <a class="rail__btn ${area === 'docs' ? 'is-active' : ''}" href="#/docs" data-tip="Documentation" aria-label="Documentation" ${area === 'docs' ? 'aria-current="page"' : ''}>${ico('doc', 'lg')}</a>
     <div class="rail__sp"></div>
@@ -95,13 +99,14 @@ function drawChrome() {
     const label = c ? `${esc(c.label)} ${esc(c.insured)}` : esc(r.id);
     crumbs = r.doc ? `<a href="#/cases">Cases</a><span class="sep">/</span><a href="${hrefCase(r.id)}">${label}</a><span class="sep">/</span><a href="${hrefCase(r.id, 'inputs', 'documents')}">Documents</a><span class="sep">/</span><b>${esc(r.doc)}</b>` : `<a href="#/cases">Cases</a><span class="sep">/</span><b>${label}</b>`;
   }
+  if (area === 'library') crumbs = '<b>Document library</b>';
   if (area === 'method') crumbs = `<a href="#/method">Method</a><span class="sep">/</span><b>${esc((METHOD_NAV.find(m => m[0] === r.sec) || METHOD_NAV[0])[1])}</b>`;
   if (area === 'docs') crumbs = `<a href="#/docs">Documentation</a><span class="sep">/</span><b>${esc(D.titleOf(r.slug))}</b>`;
   $('#top').innerHTML = `<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
     <button class="jump" data-act="palette" aria-label="Jump to a case, step or page">${ico('search')}<span>Jump to a case, step or page</span><kbd>Ctrl K</kbd></button>
     <div class="topbar__right"><button class="switch" role="switch" aria-checked="${S.presenter}" data-act="presenter"><i></i>Presenter tools</button><button class="iconbtn" data-act="menu" aria-label="More actions">${ico('sliders')}</button></div>`;
   const run = c ? S.run || { steps: {} } : null, st = (run && run.steps) || {}, open = c && S.review ? S.review.items.length - S.review.items.filter(i => i.decision).length : 0;
-  const left = c ? `<span>${esc(c.label)} · ${esc(c.insured)}</span><span>${c.kind === 'audit' ? (st.audit ? 'Audit done' + (S.review && S.review.items.length ? ` · ${S.review.items.length - open} of ${S.review.items.length} decisions` : '') : 'Audit not run') : 'Application'}${st.mdm ? ' · Matching done' : ''}</span>` : `<span>${all().length} cases</span>`;
+  const left = c ? `<span>${esc(c.label)} · ${esc(c.insured)}</span><span>${c.kind === 'audit' ? (st.audit ? 'Audit done' + (S.review && S.review.items.length ? ` · ${S.review.items.length - open} of ${S.review.items.length} decisions` : '') : 'Audit not run') : 'Application'}${st.mdm ? ' · Matching done' : ''}</span>` : area === 'library' ? `<span>${S.lib.rows ? S.lib.rows.length : 0} documents in ${S.cases.filter(x => x.kind === 'audit').length} cases</span>` : `<span>${all().length} cases</span>`;
   const key = S.presenter ? `<span class="keystate ${run && run.revealed ? 'open' : ''}">${ico(run && run.revealed ? 'alert' : 'lock')}${run && run.revealed ? 'Answer key revealed' : 'Answer key hidden'}</span>` : '';
   $('#status').innerHTML = `${left}<span class="sp"></span>${key}`;
 }
@@ -110,7 +115,7 @@ function drawChrome() {
 const reached = id => { const r = S.runs[id], st = (r && r.steps) || {}; return !r ? [0, 'Not started'] : r.revealed ? [4, 'Revealed'] : st.mdm ? [3, 'Matched'] : st.hitl ? [2, 'Reviewed'] : st.audit ? [1, 'Audited'] : [0, 'Not started']; };
 function drawPanel() {
   const r = S.r, p = $('#panel'); p.hidden = false; p.className = 'lpanel';
-  if (r.area === 'cases' && !r.id) { p.hidden = true; return; }
+  if ((r.area === 'cases' && (!r.id || r.doc)) || r.area === 'library') { p.hidden = true; return; }
   if (r.area === 'cases') {
     p.classList.toggle('collapsed', S.panel.collapsed);
     p.innerHTML = `<div class="lp__head"><span class="lp__title">Cases</span><button class="iconbtn" data-act="collapse" aria-label="${S.panel.collapsed ? 'Expand' : 'Collapse'} the case list">${ico('panel')}</button></div>
@@ -304,10 +309,42 @@ async function compareView(run, app) {
 }
 function syncForms() { document.querySelectorAll('.rv-form').forEach(f => { const d = (f.querySelector('input[type=radio][name$="-d"]:checked') || {}).value; f.querySelectorAll('.rv-extra').forEach(x => { x.hidden = x.dataset.for !== d; }); }); }
 
+// ---------------------------------------------------------------- the document library: every document of every case
+async function ensureLib() { if (!S.lib.rows) S.lib.rows = (await api('GET', '/api/documents')).map(x => ({ ...x, n: +x.case.slice(1) })); }
+function libRows() {
+  const L = S.lib, q = L.q.toLowerCase(), [k, d] = L.sort;
+  return L.rows.filter(x => (!L.case || x.case === L.case) && (!L.type || x.type === L.type) && (!L.form || x.rendering === L.form) && (!L.leg || (x.legibility || '') === L.leg)
+    && (!q || (x.label + ' ' + x.insured + ' ' + x.document_id + ' ' + x.file + ' ' + R.docTypeLabel(x.type)).toLowerCase().includes(q)))
+    .sort((a, b) => (typeof a[k] === 'number' ? a[k] - b[k] : String(a[k] ?? '').localeCompare(String(b[k] ?? ''))) * d || a.n - b.n || a.document_id.localeCompare(b.document_id));
+}
+function drawLibControls() {
+  const L = S.lib, uniq = f => [...new Set(L.rows.map(f).filter(Boolean))].sort(), cases = [...new Map(L.rows.map(x => [x.case, x])).values()].sort((a, b) => a.n - b.n);
+  const sel = (key, label, opts) => `<select class="pill" data-lsel="${key}" aria-label="${label}"><option value="">${label}</option>${opts.map(([v, t]) => `<option value="${esc(v)}" ${L[key] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  $('#ltool').innerHTML = `<input class="input" id="lq" placeholder="Search file, insured, case or type" value="${esc(L.q)}" aria-label="Search documents">
+    ${sel('case', 'Case', cases.map(x => [x.case, `${x.label} ${x.insured}`]))}${sel('type', 'Type', uniq(x => x.type).map(t => [t, R.docTypeLabel(t)]).sort((a, b) => a[1].localeCompare(b[1])))}
+    ${sel('form', 'Form', uniq(x => x.rendering).map(t => [t, t.replace('_', ' ')]))}${sel('leg', 'Legibility', uniq(x => x.legibility).map(t => [t, t]))}
+    ${L.q || L.case || L.type || L.form || L.leg ? '<button class="btn sm" data-act="lclear">Clear filters</button>' : ''}`;
+}
+function drawLibTable() {
+  const L = S.lib, rows = libRows(), shown = rows.slice(0, L.shown), [k, d] = L.sort;
+  const th = (key, t) => `<th data-act="lsort" data-v="${key}" aria-sort="${k === key ? (d > 0 ? 'ascending' : 'descending') : 'none'}">${t}${k === key ? (d > 0 ? ' &#9650;' : ' &#9660;') : ''}</th>`;
+  $('#ltable').innerHTML = `<table class="cg"><thead><tr>${th('n', 'Case')}${th('insured', 'Insured')}${th('document_id', 'Id')}${th('file', 'File')}${th('type', 'Type')}${th('rendering', 'Form')}${th('pages', 'Pages')}${th('values', 'Values')}${th('legibility', 'Legibility')}<th></th></tr></thead><tbody>
+    ${shown.map(x => `<tr class="plain"><td><a href="${hrefCase(x.case, 'inputs', 'documents')}"><b class="mono">${esc(x.label)}</b></a></td><td>${esc(x.insured)}</td><td class="mono">${esc(x.document_id)}</td><td>${esc(x.file)}${x.container !== x.file ? `<br><span class="faint">in ${esc(x.container)}</span>` : ''}</td><td>${esc(R.docTypeLabel(x.type))}</td><td>${esc(x.rendering.replace('_', ' '))}</td><td>${x.pages}</td><td>${x.values}</td><td>${esc(x.legibility || '')}</td><td><a class="btn sm" target="_blank" rel="noopener" href="${hrefCase(x.case, 'doc', x.document_id)}" title="Opens in a new tab">Open${R.EXT}</a></td></tr>`).join('')
+      || `<tr class="plain"><td colspan="10"><div class="empty bare"><h3>No document matches</h3><p>Change or clear the filters.</p><button class="btn" data-act="lclear">Clear filters</button></div></td></tr>`}</tbody></table>`;
+  $('#lfoot').innerHTML = `<span>${rows.length ? `1 to ${shown.length} of ${rows.length}` : '0 documents'}</span>${rows.length > shown.length ? `<button class="btn sm" data-act="lmore">Show ${Math.min(100, rows.length - shown.length)} more</button>` : '<span class="faint">The values column counts the payload values that cite the document</span>'}`;
+}
+async function showLibrary(tok) {
+  await ensureLib(); if (tok !== S.tok) return;
+  const n = S.lib.rows.length;
+  $('#main').innerHTML = `<div class="page"><h1>Document library</h1><p class="lede">${n} documents from ${new Set(S.lib.rows.map(x => x.case)).size} cases. A document opens in a new tab at the page it came from.</p>
+    <div class="card"><div class="gtool" id="ltool"></div><div class="tablewrap" id="ltable"></div><div class="gridfoot" id="lfoot"></div></div></div>`;
+  drawLibControls(); drawLibTable(); drawChrome(); $('#main').scrollTop = 0;
+}
+
 // ---------------------------------------------------------------- the document viewer, documentation and method inside the shell
 async function showViewer(r, tok) {
   const q = new URLSearchParams(r.q); q.set('case', r.id); q.set('doc', r.doc);
-  $('#main').innerHTML = `<div class="page"><div class="viewhead"><h2 id="vtitle">${esc(r.doc)}</h2><span class="grow"></span><a class="btn" href="${hrefCase(r.id, 'inputs', 'payload')}">${ico('left')} Back to the payload</a></div><div class="vwrap"><div class="vmain" id="doc"><p class="lp__note">Loading.</p></div><aside class="vside" id="side"></aside></div></div>`;
+  $('#main').innerHTML = `<div class="page"><div class="viewhead"><h2 id="vtitle">${esc(r.doc)}</h2><span class="grow"></span><a class="btn" href="${hrefCase(r.id, 'inputs', 'payload')}">Open the case</a></div><div class="vwrap"><div class="vmain" id="doc"><p class="lp__note">Loading.</p></div><aside class="vside" id="side"></aside></div></div>`;
   await mountViewer($('#doc'), $('#side'), q.toString(), info => { if (tok === S.tok && $('#vtitle')) $('#vtitle').textContent = `${info.document_id} ${info.file}`; });
 }
 const tocOf = html => [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(m => ({ n: 2, id: m[1], text: m[2].replace(/<[^>]+>/g, '') }));
@@ -366,6 +403,7 @@ const askReveal = () => modal({ title: 'Reveal the answer key', text: 'The key s
 function paletteItems() {
   const items = [], r = S.r;
   if (r.area === 'cases' && r.id && S.info) stepsFor().forEach(s => s.views.forEach(v => items.push([`Steps in ${S.info.label}`, `${s.t}: ${v[1]}`, hrefCase(S.id, s.k, v[0]), s.st === 'locked' && s.k !== 'key' ? 'locked' : '', s.st === 'locked' && s.k !== 'key'])));
+  items.push(['Areas', 'Document library', '#/library', ''], ['Areas', 'Case list', '#/cases', '']);
   all().forEach(c => items.push(['Cases', `${c.label}  ${c.insured}`, hrefCase(c.id), c.state]));
   METHOD_NAV.filter(m => m[0] !== 'networks' || S.presenter).forEach(([k, t]) => items.push(['Method', t, '#/method/' + k, '']));
   D.D.pages.forEach(p => items.push(['Documentation', p.title, '#/docs/' + p.slug, '']));
@@ -400,6 +438,9 @@ function onAct(el, e) {
   if (a === 'gclear') { S.grid = { ...S.grid, tab: 'all', q: '', state: '', progress: '' }; drawGridControls(); return drawGridTable(); }
   if (a === 'sort') { S.grid.sort = S.grid.sort[0] === v ? [v, -S.grid.sort[1]] : [v, 1]; return drawGridTable(); }
   if (a === 'open') return go(hrefCase(v));
+  if (a === 'lsort') { S.lib.sort = S.lib.sort[0] === v ? [v, -S.lib.sort[1]] : [v, 1]; return drawLibTable(); }
+  if (a === 'lmore') { S.lib.shown += 100; return drawLibTable(); }
+  if (a === 'lclear') { Object.assign(S.lib, { q: '', case: '', type: '', form: '', leg: '', shown: 100 }); drawLibControls(); return drawLibTable(); }
   if (a === 'about') { S.about = !S.about; return showCase(++S.tok); }
   if (a === 'next') return nextAct();
   if (a === 'reveal') return askReveal();
@@ -420,12 +461,14 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target; if (t.closest && t.closest('.rv-form')) syncForms();
+  if (t.dataset && t.dataset.lsel) { S.lib[t.dataset.lsel] = t.value; S.lib.shown = 100; drawLibControls(); drawLibTable(); }
   if (t.dataset && t.dataset.sel) { S.grid[t.dataset.sel] = t.value; drawGridControls(); drawGridTable(); }
 });
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'pq') { S.panel.q = t.value; drawPlist(); }
   else if (t.id === 'dq') { S.docsQ = t.value; drawPlist(); }
+  else if (t.id === 'lq') { S.lib.q = t.value; S.lib.shown = 100; drawLibTable(); }
   else if (t.id === 'gq') { S.grid.q = t.value; drawGridTable(); }
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.tnode') && d.open && !d.dataset.done) { d.dataset.done = '1'; d.querySelector('.tkids').innerHTML = R.treeChildren(+d.dataset.node); } }, true);

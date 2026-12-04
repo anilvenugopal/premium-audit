@@ -1,5 +1,7 @@
 // The case explorer's renderers. Each one turns JSON into an HTML string and touches no page. The tree shows every value of a payload.
 // The functions here are tested in node against every payload and result of the library.
+// the mark on a link that opens in a new tab
+export const EXT = '<svg class="i ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
 const SPARK = '<svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="currentColor" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SPARK_HOLLOW = '<svg class="spark hollow" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" d="M8 0.8l1.55 4.4 4.45 1.6-4.45 1.6L8 12.8 6.45 8.4 2 6.8l4.45-1.6z"/><path fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" d="M13.2 10.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
 const SYS = '<svg class="sysi" viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="3.2" rx="5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 3.2v7.6c0 1.1 2.2 2 5 2s5-.9 5-2V3.2M2 7c0 1.1 2.2 2 5 2s5-.9 5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
@@ -13,6 +15,7 @@ const DOC_TYPES = {"wc_information_page":"Information page","gl_declarations":"G
 export const fmtMoney = v => (v<0?'-':'') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export const human = k => { const s = String(k).replace(/_/g,' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+export const docTypeLabel = t => DOC_TYPES[t] || human(t);
 export const isEnv = o => o && typeof o === 'object' && !Array.isArray(o) && 'status' in o && 'value' in o;
 let current = null, registry = [], DEFS = {payload: {}, result: {}, rules_reading: {}, rule_titles: {}};
 
@@ -222,7 +225,7 @@ function partRows(s){
   if (!s.parts || !s.parts.length) return '';
   const rows = s.parts.slice(0, 40).map(x => { const where = [x.sheet && 'sheet ' + x.sheet, x.cell && 'cell ' + x.cell, x.page && 'page ' + x.page, x.field && x.field, x.record_id && x.record_id].filter(Boolean).join(', ');
     const u = x.document_id && docUrl(x.document_id) ? docUrl(x.document_id, locFor({ document_id: x.document_id, ...x }, x.document_id, 'Part')) : null;
-    return `<tr><td>${u ? `<a href="${esc(u)}">${esc(x.document_id)}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
+    return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" title="Opens in a new tab">${esc(x.document_id)}${EXT}</a>` : esc(x.document_id || x.system_file || '')}</td><td>${esc(where)}</td><td class="mono">${esc(x.raw ?? '')}</td></tr>`; }).join('');
   return `<div class="dr-row"><span class="lbl">Parts (${s.parts.length})</span><div class="tbl-wrap"><table class="parts"><thead><tr><th>Source</th><th>Where</th><th>As printed</th></tr></thead><tbody>${rows}</tbody></table></div>${s.parts.length > 40 ? `<p class="muted">First 40 of ${s.parts.length}.</p>` : ''}</div>`;
 }
 export function drawerContent(item){
@@ -254,7 +257,7 @@ export function drawerContent(item){
       if (s.box) b += `<p class="muted" style="font-size:12.5px;margin:-4px 0 14px">Box gives left, top, right and bottom in points from the top left of the page.</p>`;
       b += partRows(s);
       const ids = [...new Set([s.document_id, ...(s.parts || []).map(x => x.document_id)].filter(Boolean))];
-      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" href="${esc(docUrl(i, locFor(s, i, label)))}">Open ${esc(i)} at this value</a>` : '').join(' ');
+      const links = ids.map(i => docUrl(i) ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(docUrl(i, locFor(s, i, label)))}" title="Opens in a new tab">Open ${esc(i)} at this value${EXT}</a>` : '').join(' ');
       b += links ? `<div class="dr-row">${links}</div>` : (ids.length ? `<p class="muted" style="font-size:12.5px">The documents of this payload are not loaded in the demonstration, so the source cannot be opened.</p>` : '');
     }
   }
@@ -299,7 +302,7 @@ export function documentValueCounts(payload){
 }
 export function renderDocuments(list, payload, urlFor){
   const n = documentValueCounts(payload); const rec = Object.fromEntries(((payload.records || {}).received || []).map(r => [r.document_id, r]));
-  const rows = list.map(d => `<tr><td class="mono">${esc(d.document_id)}</td><td>${esc(d.file)}${d.container !== d.file ? `<br><span class="muted">in ${esc(d.container)}</span>` : ''}</td><td>${esc(DOC_TYPES[d.type] || human(d.type))}</td><td>${esc(d.rendering.replace('_', ' '))}</td><td class="num">${d.pages}</td><td class="num">${n[d.document_id] || 0}</td><td>${rec[d.document_id] && rec[d.document_id].legibility ? esc(val(rec[d.document_id].legibility) || '') : ''}</td><td>${urlFor ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(urlFor(d.document_id))}">Open</a>` : ''}</td></tr>`).join('');
+  const rows = list.map(d => `<tr><td class="mono">${esc(d.document_id)}</td><td>${esc(d.file)}${d.container !== d.file ? `<br><span class="muted">in ${esc(d.container)}</span>` : ''}</td><td>${esc(DOC_TYPES[d.type] || human(d.type))}</td><td>${esc(d.rendering.replace('_', ' '))}</td><td class="num">${d.pages}</td><td class="num">${n[d.document_id] || 0}</td><td>${rec[d.document_id] && rec[d.document_id].legibility ? esc(val(rec[d.document_id].legibility) || '') : ''}</td><td>${urlFor ? `<a class="link-btn" target="_blank" rel="noopener" href="${esc(urlFor(d.document_id))}" title="Opens in a new tab">Open${EXT}</a>` : ''}</td></tr>`).join('');
   return `<div class="panel"><h3>Documents received (${list.length})</h3><p class="muted">The audit records an auditor receives. Each payload value cites the document it was read from. The last count column is how many payload values cite each one.</p><div class="tbl-wrap"><table><thead><tr><th>Id</th><th>File</th><th>Type</th><th>Form</th><th class="num">Pages</th><th class="num">Values citing it</th><th>Legibility</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 

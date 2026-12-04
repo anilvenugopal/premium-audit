@@ -1378,3 +1378,11 @@ The demonstration page had four ways to move (a strip of case buttons, step card
 - **Theme.** Lattice's tokens, in light and dark, with the old colour names kept as aliases so the renderers did not change. IBM Plex is named first and falls back to system fonts.
 - **Tests.** `tests/demo/ui_check.mjs` is rewritten for the routes, and `site_check.mjs` draws every method section with no page.
 
+### 2026-12-04, demonstration: a document library, documents in a new tab, and a clear error for a missing package
+
+Cases rebuilt: none. Result changes: none.
+
+- **Document library.** A new area in the rail lists every document of every audit case (`GET /api/documents`) with search and filters for case, type, form and legibility, sortable columns, and the count of payload values that cite each document. It reads the labels and the payload and never the answer key.
+- **New tab.** Every link to a document opens in a new browser tab and carries an arrow that says so.
+- **Missing packages.** A server whose Python lacked `pypdf` answered a document request with a 500 and a stack trace. The viewer now says which package is missing and to run `pip install -r requirements-demo.txt`, and the same for `openpyxl`, `pillow`, `python-docx` and the `pdftoppm` program. The status is 503.
+

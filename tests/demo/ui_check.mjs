@@ -84,6 +84,16 @@ await goto('#/cases/w24/matching/relations'); expect(view().includes('Relationsh
 await act('reveal'); await act('confirm'); await goto('#/cases/w24/matching/patterns'); expect(view().includes('Same as the key'), 'with the key revealed each pattern says whether the key has it');
 await act('reset'); await act('confirm');
 
+// documents open in a new tab, with the arrow, and the library lists them all
+await goto('#/cases/w1/inputs/documents'); expect(view().includes('target="_blank"') && view().includes('class="i ext"') && view().includes('Opens in a new tab'), 'a document link opens a new tab and carries the arrow');
+await goto('#/library'); expect(get('#panel').hidden === true && get('#rail').innerHTML.includes('Document library') && main().includes('Document library'), 'the document library is its own area with no left panel');
+expect(get('#ltable').innerHTML.includes('href="#/cases/w1/doc/D001"') && get('#ltable').innerHTML.includes('target="_blank"') && get('#ltable').innerHTML.includes('class="i ext"'), 'each library row opens its document in a new tab with the arrow');
+expect(get('#lfoot').innerHTML.includes('of ') && get('#lfoot').innerHTML.includes('more'), 'the library shows the first rows and offers more');
+await fire('input', { id: 'lq', value: 'payroll register', closest: () => null }); expect(get('#ltable').innerHTML.includes('Payroll Register') && !get('#ltable').innerHTML.includes('audit records.pdf'), 'searching filters the library');
+await fire('input', { id: 'lq', value: '', closest: () => null }); await fire('change', { dataset: { lsel: 'case' }, value: 'w2', closest: () => null });
+expect(get('#ltable').innerHTML.includes('>W2<') && !get('#ltable').innerHTML.includes('>W1<'), 'the case filter keeps one case');
+await act('lclear'); expect(get('#ltable').innerHTML.includes('>W1<'), 'clearing the filters brings every case back');
+
 // the other areas, the jump palette, the presenter switch and old links
 await goto('#/method/overview'); expect(main().includes('class="mpage"') && main().includes('Estimate first') && get('#plist').innerHTML.includes('Party networks'), 'the method page draws inside the shell');
 await goto('#/docs/engine-architecture'); expect(main().includes('How the audit engine works') && get('#plist').innerHTML.includes('Rules'), 'the documentation draws inside the shell');

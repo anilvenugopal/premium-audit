@@ -8,6 +8,7 @@ button{cursor:pointer}
 a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
 :focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--r-sm)}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a svg.i.ext{width:13px;height:13px;margin-left:5px;vertical-align:-2px;opacity:.8}
 svg.i.lg{width:20px;height:20px}
 .faint{color:var(--text-3)}
 
@@ -214,3 +215,4 @@ a.step:hover{text-decoration:none;background:var(--surface-hover)}
   .toc{display:none} .vwrap{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+table.cg tr.plain{cursor:default} table.cg tr.plain:hover{background:none}

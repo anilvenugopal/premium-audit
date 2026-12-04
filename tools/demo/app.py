@@ -85,6 +85,10 @@ def case_document_sheet(item_id: str, document_id: str, sheet: str = None, cells
 def case_document_text(item_id: str, document_id: str): return DOCS.text(item(item_id), document_id)
 
 
+@app.get('/api/documents')
+def documents_library(): return DOCS.library(LIB.items())
+
+
 @app.get('/api/cases/{item_id}/sheet')
 def case_sheet(item_id: str):
     """The answer sheet that plays the auditor. It is shown to the presenter before it is applied. It is no input of the audit."""
