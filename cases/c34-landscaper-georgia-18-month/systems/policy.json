@@ -1,0 +1,71 @@
+{
+  "account": {
+    "name": "Dogwood Lawn & Landscape, Inc.",
+    "producer": "Caloosahatchee Insurance Group"
+  },
+  "policy": {
+    "policy_number": "WC-GA-9164028",
+    "line": "WC",
+    "carrier": "Peachstate Mutual Insurance Company",
+    "rating_plan": "guaranteed_cost",
+    "periods": [
+      {
+        "period_id": "PP-1",
+        "effective_date": "2025-03-01",
+        "expiration_date": "2026-09-01",
+        "cancelled": false,
+        "named_insureds": [
+          {
+            "entity_id": "E1",
+            "name": "Dogwood Lawn & Landscape, Inc.",
+            "fein": "18-7745203",
+            "address": "4260 Lawrenceville Highway",
+            "city": "Tucker, GA 30084"
+          }
+        ],
+        "states_3a": [
+          "GA"
+        ],
+        "states_3c": {
+          "rule": "none",
+          "states": []
+        },
+        "locations": [
+          {
+            "location_id": "L1",
+            "state": "GA",
+            "city": "Tucker"
+          }
+        ],
+        "long_term": {
+          "months": 18,
+          "fixed_rate": false
+        },
+        "classes": [
+          {
+            "state": "GA",
+            "class_code": "0042",
+            "basis": "payroll",
+            "estimated_exposure": "300000",
+            "rate": "4.26"
+          },
+          {
+            "state": "GA",
+            "class_code": "8810",
+            "basis": "payroll",
+            "estimated_exposure": "50000",
+            "rate": "0.14"
+          }
+        ],
+        "rating_factors": [
+          {
+            "state": "GA",
+            "experience_mod": "0.96",
+            "premium_discount_table": "type_a"
+          }
+        ],
+        "endorsements": []
+      }
+    ]
+  }
+}

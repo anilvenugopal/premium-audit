@@ -3083,6 +3083,40 @@
    ],
    "send_to_matching": true,
    "phone": "(828) 555-0121"
+  },
+  {
+   "party_id": "ORG-0102",
+   "legal_name": "Dogwood Lawn & Landscape, Inc.",
+   "entity_type": "corporation",
+   "fein": "18-7745203",
+   "names": [
+    {
+     "name": "Dogwood Lawn & Landscape, Inc.",
+     "use": "legal"
+    },
+    {
+     "name": "Dogwood Lawn & Landscape",
+     "use": "trade"
+    }
+   ],
+   "addresses": [
+    {
+     "use": "street",
+     "street": "4260 Lawrenceville Highway",
+     "city": "Tucker",
+     "state": "GA",
+     "zip": "30084"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W34",
+     "ref": "E1",
+     "role": "named_insured"
+    }
+   ],
+   "send_to_matching": true,
+   "phone": "(770) 555-0148"
   }
  ],
  "people": [
@@ -5032,6 +5066,42 @@
     }
    ],
    "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0099",
+   "name": "Hollis Merchant",
+   "names": [
+    {
+     "name": "Hollis Merchant",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W34",
+     "ref": "301",
+     "role": "officer"
+    }
+   ],
+   "send_to_matching": true
+  },
+  {
+   "party_id": "PER-0100",
+   "name": "Gwen Strickland",
+   "names": [
+    {
+     "name": "Gwen Strickland",
+     "use": "legal"
+    }
+   ],
+   "cases": [
+    {
+     "case": "W34",
+     "ref": "preparer",
+     "role": "employee"
+    }
+   ],
+   "send_to_matching": false
   }
  ],
  "links": [
@@ -5644,6 +5714,13 @@
   {
    "from": "PER-0096",
    "to": "ORG-0100",
+   "type": "officer_of",
+   "title": "President",
+   "visible_in": "audit_records"
+  },
+  {
+   "from": "PER-0099",
+   "to": "ORG-0102",
    "type": "officer_of",
    "title": "President",
    "visible_in": "audit_records"

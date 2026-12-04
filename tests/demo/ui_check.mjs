@@ -104,8 +104,8 @@ await act('rclear'); await goto('#/rules/PS-MANUAL'); expect(main().includes('Ma
 await goto('#/data'); expect(get('#xtable').innerHTML.split('data-act="otable"').length > 42 && get('#xtable').innerHTML.includes('loss_costs') && get('#panel').hidden === true, 'the reference data index lists every table');
 await goto('#/data/loss_costs?state=GA&class_code=5551&effective_from=2025-03-01');
 expect(get('#dfoot').innerHTML.includes('1 to 1 of 1 rows') && get('#dtable').innerHTML.includes('11.50') && get('#plist').innerHTML.includes('loss_costs'), 'a link from a result opens the table at the row it read');
-await act('dclear'); expect(get('#dfoot').innerHTML.includes('of 183 rows'), 'clearing the filters shows every row of the table');
-await fire('change', { id: 'dasof', value: '2025-06-01', dataset: {}, closest: () => null }); expect(!get('#dfoot').innerHTML.includes('of 183 rows') && get('#dfoot').innerHTML.includes('(the table has 183)'), 'the as-of date keeps the rows in force on that day');
+await act('dclear'); const rows = (get('#dfoot').innerHTML.match(/of (\d+) rows/) || [])[1]; expect(rows && +rows > 100, 'clearing the filters shows every row of the table');      // the count grows with each case that adds rates
+await fire('change', { id: 'dasof', value: '2025-06-01', dataset: {}, closest: () => null }); expect(!get('#dfoot').innerHTML.includes(`of ${rows} rows`) && get('#dfoot').innerHTML.includes(`(the table has ${rows})`), 'the as-of date keeps the rows in force on that day');
 await act('dtab', { v: 'cols' }); expect(get('#dview').innerHTML.includes('Meaning') && get('#dview').innerHTML.includes('per 100 of payroll'), 'the columns are described');
 await act('dtab', { v: 'about' }); expect(get('#dview').innerHTML.includes('What one row means'), 'the table description is read from its page');
 await goto('#/docs/rule-PS-MANUAL'); expect(location.hash === '#/rules/PS-MANUAL', 'an old rule link goes to the rule');

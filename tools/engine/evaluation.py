@@ -73,6 +73,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         self.engine = R.Engine(EV.catalogue(), self.pack, {'policy_effective_date': self.as_of},
                                {'state': pl.state, 'line': pl.line, 'rating_plan': self.spec['policy']['rating_plan'], 'noncompliant': self.spec['audit'].get('response') == 'none'})
         self.gaps = []
+        self.rating_units = self.long_term_units()
 
     # ---------------- the facts the rules read, from the payload
     def build_spec(self):
@@ -86,6 +87,8 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         eu = [{'state': val(u.get('state')) or pl.state, 'class_code': val(u.get('class_code')), 'unit': val(u['unit']), 'count': str(val(u['count']))} for u in p.get('exposure_units', []) if val(u.get('unit')) and val(u.get('count')) is not None]
         pcs = [{'type': val(c['type']), 'state': val(c.get('state')) or pl.state, 'from': val(c.get('certified_from')), 'to': val(c.get('certified_to'))} for c in pol.get('premium_credits', []) if val(c.get('type'))]
         if pcs: policy['premium_credits'] = pcs
+        lt_ = pol.get('long_term')
+        if lt_ and val(lt_.get('months')) is not None: policy['long_term'] = {'months': int(val(lt_['months'])), 'fixed_rate': bool(val(lt_.get('fixed_rate')))}
         arr_ = pol.get('assigned_risk')
         if arr_ and val(arr_.get('is_assigned_risk')):
             sf = next((val(a_['rate']) for a_ in rf.get('assessments', []) if 'assigned risk' in (val(a_['name']) or '').lower() and val(a_.get('rate')) is not None), None)
@@ -156,7 +159,21 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
         self.add_units(aud, work)
         self.add_farm(aud, work)
         self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}
+        self.unit_pay = self.pay_by_unit()
         return {k: m(v) for k, v in aud.items()}, held, work
+
+    def pay_by_unit(self):
+        """The gross pay of each class in each unit of a long policy, from the pay entries of the payload: the measure by which an audited exposure is shared between the units."""
+        if not getattr(self, 'rating_units', None): return {}
+        out = {}
+        for w in self.pl.p['workers']:
+            if w['entity_id'] not in self.named: continue
+            for c in w['pay_components']:
+                amt = dec(c['amount']); s = c['period_start']
+                if amt is None or c['component'] == 'tips' or not (str(self.pl.start) <= c['period_end'] and s <= str(self.pl.end)): continue
+                idx = next((i for i, u in enumerate(self.rating_units) if u['from'] <= s < u['to']), len(self.rating_units) - 1)
+                out.setdefault((c['state'], c['class_code']), [D(0)] * len(self.rating_units))[idx] += amt
+        return out
 
     def officers(self):
         """The officer record of each worker. An officer with no worker id is matched to a worker by name and entity."""

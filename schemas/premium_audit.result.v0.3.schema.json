@@ -453,6 +453,11 @@
               "state": {
                 "type": "string"
               },
+              "unit": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The 12 month unit of a long policy the step belongs to"
+              },
               "input": {
                 "type": "number"
               },
@@ -1684,6 +1689,33 @@
         "reason"
       ],
       "description": "Whether the state's audit clock lets the additional premium be collected"
+    },
+    "policy_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "rates_as_of": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "rates_as_of"
+        ]
+      },
+      "description": "The 12 month units a policy longer than one year is rated in, each priced as its own policy"
     },
     "cancellation": {
       "type": "object",

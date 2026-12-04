@@ -1,0 +1,678 @@
+{
+ "extras": [],
+ "claims": [],
+ "tolerance": {
+  "absolute": "500.00"
+ },
+ "self_audit_doc": "selfaudit",
+ "registration_doc": "sos",
+ "officer_source": "ex-rd",
+ "case": "W34",
+ "folder": "c34-landscaper-georgia-18-month",
+ "seed": 5234,
+ "carrier": "{{ORG-0012:legal_name}}",
+ "producer": "{{ORG-0079:legal_name}}",
+ "policy": {
+  "number": "WC-GA-9164028",
+  "effective": "2025-03-01",
+  "expiration": "2026-09-01",
+  "primary_state": "GA",
+  "states_3a": [
+   "GA"
+  ],
+  "states_3c": {
+   "rule": "none",
+   "states": []
+  },
+  "rating_plan": "guaranteed_cost",
+  "experience_mod": "0.96",
+  "named_insureds": [
+   "E1"
+  ],
+  "estimates": [
+   {
+    "state": "GA",
+    "class_code": "0042",
+    "amount": "300000"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "amount": "50000"
+   }
+  ],
+  "endorsements": [],
+  "long_term": {
+   "months": 18,
+   "fixed_rate": false
+  },
+  "federal_endorsements": []
+ },
+ "entities": [
+  {
+   "id": "E1",
+   "name": "{{ORG-0102:legal_name}}",
+   "trade": "{{ORG-0102:names.1}}",
+   "address": "{{ORG-0102:street.street}}",
+   "city": "{{ORG-0102:street.csz}}",
+   "state": "GA",
+   "ui_account": "2306117",
+   "area_code": 770,
+   "signer": "{{PER-0099:legal_name}}",
+   "signer_title": "President",
+   "preparer": "{{PER-0100:legal_name}}",
+   "ein": "{{ORG-0102:fein}}",
+   "phone": "{{ORG-0102:phone}}"
+  }
+ ],
+ "locations": [
+  {
+   "location_id": "L1",
+   "state": "GA",
+   "city": "Tucker"
+  }
+ ],
+ "state_forms": {
+  "GA": {
+   "agency": "GEORGIA DEPARTMENT OF LABOR",
+   "title": "EMPLOYER'S QUARTERLY TAX AND WAGE REPORT",
+   "form_id": "DOL-4N (R-2023)",
+   "taxable_wage_base": 9500,
+   "rate": 2.64
+  }
+ },
+ "pay_schedule": {
+  "first": "2025-03-07",
+  "last": "2026-08-28"
+ },
+ "overtime_hours": {
+  "default": 3
+ },
+ "people": [
+  {
+   "id": "100",
+   "name": "Darnell Whitfield",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 20.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Crew Leader",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "951-41-8820"
+  },
+  {
+   "id": "101",
+   "name": "Ricardo Salgado",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 16.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "956-46-3317"
+  },
+  {
+   "id": "102",
+   "name": "Tevin Marshall",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "948-42-5504"
+  },
+  {
+   "id": "103",
+   "name": "Hector Aguilar",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 15.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "962-47-1193"
+  },
+  {
+   "id": "104",
+   "name": "Brandon Teasley",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 16.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Mower Operator",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "954-43-7761"
+  },
+  {
+   "id": "105",
+   "name": "Shawna Ricks",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 15.0,
+   "state": "GA",
+   "location": "L1",
+   "title": "Landscape Laborer",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "946-40-9928"
+  },
+  {
+   "id": "106",
+   "name": "Omar Fuentes",
+   "entity": "E1",
+   "dept": "CREWS",
+   "kind": "hourly",
+   "rate": 18.5,
+   "state": "GA",
+   "location": "L1",
+   "title": "Irrigation Technician",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "field": true,
+   "ssn": "959-45-2276"
+  },
+  {
+   "id": "201",
+   "name": "{{PER-0100:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICE",
+   "kind": "salary",
+   "rate": 40000,
+   "state": "GA",
+   "location": "L1",
+   "title": "Office Manager",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "8810",
+    "audited": "8810"
+   },
+   "ssn": "944-48-6609"
+  },
+  {
+   "id": "301",
+   "name": "{{PER-0099:legal_name}}",
+   "entity": "E1",
+   "dept": "OFFICER",
+   "kind": "salary",
+   "rate": 60000,
+   "state": "GA",
+   "location": "L1",
+   "title": "President",
+   "hire": null,
+   "term": null,
+   "fed": 0.1,
+   "k401": 0.0,
+   "state_rate": 0.0549,
+   "class": {
+    "insured": "0042",
+    "audited": "0042"
+   },
+   "ssn": "953-49-0415",
+   "officer": {
+    "title": "President",
+    "entity_type": "corporation",
+    "owner_type": "executive_officer",
+    "election": "excluded"
+   }
+  }
+ ],
+ "underwriting": {
+  "submission_id": "SUB-2025-1322",
+  "operations_description": "Lawn care, planting and landscape maintenance for homes and property managers in DeKalb County, Georgia.",
+  "answers": {},
+  "officers": [
+   {
+    "name": "{{PER-0099:legal_name}}",
+    "title": "President",
+    "company": "{{ORG-0102:legal_name}}"
+   }
+  ]
+ },
+ "prior_audit": {
+  "period_start": "2024-03-01",
+  "period_end": "2025-03-01",
+  "exposure": [
+   {
+    "state": "GA",
+    "class_code": "0042",
+    "basis": "payroll",
+    "amount": "338700.00"
+   },
+   {
+    "state": "GA",
+    "class_code": "8810",
+    "basis": "payroll",
+    "amount": "36800.00"
+   }
+  ],
+  "findings": [],
+  "auditor_notes": "Payroll agreed with the records. No findings."
+ },
+ "audit": {
+  "audit_id": "AUD-2026-000793",
+  "engagement_id": "ENG-2026-000419",
+  "audit_type": "field",
+  "completed_at": "2026-10-20T00:00:00Z",
+  "records_received_date": "2026-10-02",
+  "requested_date": "2026-09-10",
+  "records_requested": [
+   "irs_941",
+   "state_ui_wage_report",
+   "payroll_register",
+   "officer_record",
+   "voluntary_audit_form"
+  ],
+  "attempts": [
+   {
+    "attempt_date": "2026-09-10",
+    "method": "email"
+   }
+  ]
+ },
+ "operations_description": "Lawn care, planting and landscape maintenance",
+ "operations_source": "cover",
+ "operations_evidence": [
+  [
+   "cover",
+   "para[5]"
+  ],
+  [
+   "cover",
+   "para[5]+1"
+  ]
+ ],
+ "expected": {
+  "reason_code": "eighteen_month_policy_rated_in_two_units"
+ },
+ "documents": [
+  {
+   "key": "cover",
+   "type": "correspondence",
+   "file": "Dogwood Lawn audit records.pdf",
+   "lines": [
+    "From: {{PER-0100:legal_name}} <gwen@dogwoodlawn.com>",
+    "Sent: Friday, October 2, 2026 11:25 AM",
+    "To: Premium Audit",
+    "Subject: Audit records",
+    "",
+    "Attached are the records for the policy that ran from March 1, 2025 to September 1, 2026. We were offered an eighteen month term when we changed carriers, so there is one audit for the whole term.",
+    "We mow, trim and plant for homeowners and property managers around Tucker and Stone Mountain. The quarterly reports, the payroll register and our payroll report form are attached.",
+    "{{PER-0100:legal_name}}",
+    "Office Manager"
+   ]
+  },
+  {
+   "key": "b",
+   "type": "bundle",
+   "file": "Dogwood Lawn 941s.pdf",
+   "treatment": "native",
+   "order": [
+    "941-2025-Q1",
+    "941-2025-Q2",
+    "941-2025-Q3",
+    "941-2025-Q4",
+    "941-2026-Q1",
+    "941-2026-Q2",
+    "941-2026-Q3"
+   ]
+  },
+  {
+   "key": "941-2025-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q1",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q2",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q3",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "941-2025-Q4",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2025-Q4",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q1",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q1",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q2",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q2",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "941-2026-Q3",
+   "type": "irs_941",
+   "entity": "E1",
+   "quarter": "2026-Q3",
+   "bundle": "Dogwood Lawn 941s.pdf"
+  },
+  {
+   "key": "brt",
+   "type": "bundle",
+   "file": "GA wage reports.pdf",
+   "treatment": "native",
+   "order": [
+    "ui-2025-Q1",
+    "ui-2025-Q2",
+    "ui-2025-Q3",
+    "ui-2025-Q4",
+    "ui-2026-Q1",
+    "ui-2026-Q2",
+    "ui-2026-Q3"
+   ]
+  },
+  {
+   "key": "ui-2025-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q1",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q2",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q3",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2025-Q4",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2025-Q4",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q1",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2026-Q1",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q2",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2026-Q2",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "ui-2026-Q3",
+   "type": "state_ui_wage_report",
+   "entity": "E1",
+   "state": "GA",
+   "quarter": "2026-Q3",
+   "bundle": "GA wage reports.pdf"
+  },
+  {
+   "key": "reg",
+   "type": "payroll_register_xlsx",
+   "entity": "E1",
+   "provider": "Peachtree Payroll Group",
+   "client_id": "PPG-6603",
+   "from": "2025-03-01",
+   "to": "2026-08-31",
+   "file": "Dogwood Lawn payroll register.xlsx"
+  },
+  {
+   "key": "selfaudit",
+   "type": "voluntary_audit_form",
+   "entity": "E1",
+   "file": "Payroll report form Dogwood Lawn.pdf",
+   "treatment": "scanned",
+   "form": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "carrier_addr": "Premium Audit Department  |  {{ORG-0012:mailing.street}}, Macon GA 31209",
+    "insured": "{{ORG-0102:legal_name}}",
+    "policy": "WC-GA-9164028",
+    "period": "03/01/2025 - 09/01/2026",
+    "class_rows": [
+     [
+      "GA",
+      "0042",
+      "Landscape gardening",
+      "Crews",
+      "see register"
+     ],
+     [
+      "GA",
+      "8810",
+      "Clerical",
+      "Office",
+      "40,000"
+     ]
+    ],
+    "officers": [
+     "{{PER-0099:legal_name}} - President - included - excluded"
+    ],
+    "subs": [],
+    "title": "Office Manager",
+    "date": "9/30/26"
+   }
+  },
+  {
+   "key": "pip",
+   "type": "policy_information_page",
+   "file": "Information page WC-GA-9164028.pdf",
+   "content": {
+    "carrier": "{{ORG-0012:legal_name}}",
+    "producer": "{{ORG-0079:legal_name}}",
+    "policy_number": "WC-GA-9164028",
+    "period_from": "03/01/2025",
+    "period_to": "09/01/2026",
+    "name": "{{ORG-0102:legal_name}}",
+    "fein": "{{ORG-0102:fein}}",
+    "address": "{{ORG-0102:street.street}}",
+    "city": "{{ORG-0102:street.csz}}",
+    "entity_type": "Corporation",
+    "states_3a": [
+     "GA"
+    ],
+    "states_3c": "None",
+    "el_limits": "$100,000 each accident / $500,000 policy limit / $100,000 each employee",
+    "rows": [],
+    "deposit": "12,345.94",
+    "forms": [
+     [
+      "WC 00 00 00 C",
+      "Workers Compensation and Employers Liability Insurance Policy"
+     ],
+     [
+      "WC 10 03 01",
+      "Georgia Amendatory Endorsement"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "sos",
+   "type": "business_registration",
+   "file": "GA annual registration Dogwood Lawn and Landscape 2026.pdf",
+   "content": {
+    "state_title": "Georgia Secretary of State, Corporations Division",
+    "form_title": "Annual Registration, Domestic Profit Corporation",
+    "control_number": "K441903372",
+    "jurisdiction": "Georgia",
+    "year": "2026",
+    "filed": "03/30/2026",
+    "name": "{{ORG-0102:legal_name}}",
+    "principal_address": "{{ORG-0102:street.street}}",
+    "principal_city": "{{ORG-0102:street.csz}}",
+    "agent_name": "{{PER-0099:legal_name}}",
+    "agent_address": "{{ORG-0102:street.street}}",
+    "agent_city": "{{ORG-0102:street.csz}}",
+    "officers": [
+     [
+      "{{PER-0099:legal_name}}",
+      "President",
+      "{{ORG-0102:street.street}}, {{ORG-0102:street.csz}}"
+     ],
+     [
+      "{{PER-0099:legal_name}}",
+      "Director",
+      "{{ORG-0102:street.street}}, {{ORG-0102:street.csz}}"
+     ]
+    ]
+   }
+  }
+ ],
+ "defects": [
+  {
+   "id": "DQ1",
+   "op": "duplicate_document",
+   "document": "ui-2026-Q1",
+   "file": "DOL-4N Q1 2026 copy.pdf",
+   "treatment": "faxed",
+   "description": "The first quarter 2026 Georgia wage report arrived twice, once by fax",
+   "resolution": "counted_once",
+   "payload_fields": [
+    "sources.payroll"
+   ]
+  }
+ ],
+ "narrative": "# Case W34: {{ORG-0102:names.1}}, Tucker, Georgia\n\nWorkers' compensation final audit, field audit. Policy WC-GA-9164028, 1 March 2025 to 1 September 2026, written by {{ORG-0012:legal_name}}. Georgia only (NCCI).\n\n## The insured's year\n\n{{ORG-0102:names.1}} mows, trims and plants for homeowners and property managers in DeKalb County (class 0042, with its office in 8810). When it changed carriers the carrier offered an 18 month term, so the policy runs 549 days, longer than one year and 16 days. The President is excluded. The policy estimated $300,000 of landscape payroll and $50,000 of clerical payroll for the 18 months.\n\nGeorgia changes its rates every 1 March. The 2025 edition was in force on the day the policy took effect, and the 2026 edition, with loss costs about 9 percent lower, took effect on 1 March 2026, the first day of the second year.\n\n## Defects in the records\n\n| Issue | What the records show |\n| --- | --- |\n| DQ1 | The first quarter 2026 Georgia wage report arrived twice, once by fax |\n\n## Expected results\n\nA policy longer than one year and 16 days is split into units of 12 months, and each unit is rated as its own policy. The first unit runs from 1 March 2025 to 1 March 2026, at the rates of 1 March 2025. The second runs from 1 March 2026 to 1 September 2026, at the rates of 1 March 2026. The audited payroll of each class is shared between the units by the pay of the checks in each, and the estimate is shared by the days of each. Each unit has its own manual premium, experience modification, discount, expense constant, terrorism charge and minimum premium, and the two premiums add up.\n\nLandscape payroll is higher than the estimate, so F1 raises an additional premium, and the overtime premium is excluded under F8. The outcome is complete with additional premium.\n",
+ "guide": {
+  "summary": "A Georgia landscaper on an 18 month policy, so the audit splits the policy into two 12 month units, rates each at the rates in force on its first day, and adds the two premiums.",
+  "scenario": "Dogwood Lawn & Landscape, Inc. has a workers' compensation policy with Peachstate Mutual Insurance Company from 1 March 2025 to 1 September 2026, 18 months. The case tests the rule for a policy longer than one year and 16 days.\n\n| Unit | From | To | Rates of | Payroll in the unit | Premium |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 1 March 2025 | 1 March 2026 | 1 March 2025 | $285,059.86 | $10,271.60 |\n| 2 | 1 March 2026 | 1 September 2026 | 1 March 2026 | $144,151.58 | $4,838.20 |\n\nThe audited payroll of $429,211.44 is shared between the units by the pay of the checks in each. Each unit runs the whole premium chain on its share: the manual premium at the carrier rate of its edition, the experience modification, the discount, the expense constant, the terrorism charge and the minimum premium. The two premiums, $15,109.80, are the final premium. The estimate of the policy is shared by the days of each unit, and the deposit of $12,345.94 is the premium of the two shares.\n\nThe result lists the units and marks each premium step with the unit it belongs to. The first quarter 2026 wage report arrived twice.",
+  "files": {
+   "cover": "The office manager's note with the records",
+   "941-2025-Q1": "Form 941, first quarter 2025, March only",
+   "941-2025-Q2": "Form 941, second quarter 2025",
+   "941-2025-Q3": "Form 941, third quarter 2025",
+   "941-2025-Q4": "Form 941, fourth quarter 2025",
+   "941-2026-Q1": "Form 941, first quarter 2026, which spans the start of the second unit",
+   "941-2026-Q2": "Form 941, second quarter 2026",
+   "941-2026-Q3": "Form 941, third quarter 2026, July and August",
+   "ui-2025-Q1": "Georgia wage report, first quarter 2025",
+   "ui-2025-Q2": "Georgia wage report, second quarter 2025",
+   "ui-2025-Q3": "Georgia wage report, third quarter 2025",
+   "ui-2025-Q4": "Georgia wage report, fourth quarter 2025",
+   "ui-2026-Q1": "Georgia wage report, first quarter 2026. Planted: it arrived twice",
+   "ui-2026-Q2": "Georgia wage report, second quarter 2026",
+   "ui-2026-Q3": "Georgia wage report, third quarter 2026",
+   "reg": "The payroll register for the 18 months",
+   "selfaudit": "The insured's payroll report. Scanned",
+   "pip": "The policy information page, 03/01/2025 to 09/01/2026",
+   "sos": "The Georgia annual registration, naming the President"
+  },
+  "provenance_examples": [
+   "Two values show W34's evidence.",
+   "",
+   "The units the policy is rated in:",
+   "",
+   "```json\n[\n  {\"from\": \"2025-03-01\", \"to\": \"2026-03-01\", \"rates_as_of\": \"2025-03-01\"},\n  {\"from\": \"2026-03-01\", \"to\": \"2026-09-01\", \"rates_as_of\": \"2026-03-01\"}\n]\n```",
+   "",
+   "The first premium step of each unit:",
+   "",
+   "```json\n[\n  {\"unit\": 1, \"step\": \"manual_premium\", \"input\": 285059.86, \"output\": 10495.55},\n  {\"unit\": 2, \"step\": \"manual_premium\", \"input\": 144151.58, \"output\": 4849.09}\n]\n```"
+  ]
+ }
+}

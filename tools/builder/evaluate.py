@@ -75,6 +75,7 @@ class Evaluation:
         self.named = {n if isinstance(n, str) else n['id'] for n in pol['named_insureds']}
         self.named_from = {n['id']: dt.date.fromisoformat(n['from']) for n in pol['named_insureds'] if isinstance(n, dict) and n.get('from')}
         self.estimates = {(e['state'], e['class_code']): D(e['amount']) for e in pol['estimates']}
+        self.rating_units = self.long_term_units()
         self.annual_estimates = dict(self.estimates)       # the deposit is billed on the estimate for the whole term
         if pol.get('cancellation') and self.spec['audit'].get('response') != 'none':
             # the estimate is for the whole term. A policy cancelled before its end is audited for the days it ran, so the estimate is cut to the same days
@@ -150,8 +151,21 @@ class Evaluation:
         work['reclass'] = [(p, self.audited_amount(p), shares(p['class']['insured']), shares(p['class']['audited']), None) for p in self.truth.people
                            if p['entity'] in self.named and not p['class'].get('audited_periods') and p.get('on_register') is not False and f"{p['class'].get('finding', 'F3')}-{p['id']}" not in deferred and shares(p['class']['insured']) != shares(p['class']['audited']) and not (p.get('officer') or {}).get('election') == 'excluded']
         work['reclass'] += work['reclass_periods']
-        self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}      # the average hourly wage of a class stays what the audit found when the premium is sized for a finding
+        self.class_hours = work.get('hours', {}); self.audited_payroll = {k: m(v) for k, v in aud.items()}
+        self.unit_pay = self.pay_by_unit()      # the average hourly wage of a class stays what the audit found when the premium is sized for a finding
         return {k: m(v) for k, v in aud.items()}, held, work
+
+    def pay_by_unit(self):
+        """The gross pay of each class in each unit of a long policy, from the checks: the measure by which an audited exposure is shared between the units."""
+        if not getattr(self, 'rating_units', None): return {}
+        out = {}
+        for p in self.truth.people:
+            if p['entity'] not in self.named: continue
+            for r in self.truth.rows_for(person=p['id'], policy_only=True):
+                idx = next((i for i, u in enumerate(self.rating_units) if u['from'] <= str(r['pay_date']) < u['to']), len(self.rating_units) - 1)
+                for code, sh in shares(p['class']['audited']).items():
+                    out.setdefault((p['state'], code), [D(0)] * len(self.rating_units))[idx] += r['gross'] * sh
+        return out
 
     def resolve_governing(self, work):
         """A worker whose audited class is a word takes the class a rule finds. The word governing takes the governing class of the worker's location (GOVERNING-CLASS-ASSIGNMENT, run over the
@@ -406,7 +420,46 @@ class Evaluation:
                               'rule': {'source': f"Reference pack {self.pack.meta['version']}", 'rule': 'Stop gap employers liability, Employers Liability Coverage Endorsement WC 00 03 03', 'state': state, 'edition_effective_date': str(self.as_of)}})
         return tot
 
+    def long_term_units(self):
+        """The 12 month units of a policy longer than one year and 16 days, from the rule LONG-TERM-POLICY-UNITS, run quietly. None for any other policy."""
+        pol = self.spec['policy']
+        if not pol.get('long_term'): return None
+        one = Ctx(self, {}, {}, {})
+        with self.engine.quiet(): self.engine.run('LONG-TERM-POLICY-UNITS', one, policy=self.long_term_given()['policy'])
+        return one.acc.get('policy_units')
+
+    def long_term_given(self):
+        pol = self.spec['policy']
+        return {'policy': {'start': pol['effective'], 'end': pol['expiration'], 'fixed_rate': bool((pol.get('long_term') or {}).get('fixed_rate'))}} if pol.get('long_term') else {}
+
+    def unit_shares_of(self, exp):
+        """The share of each class's exposure that falls in each unit: by the days of the units for an estimate, and by the class's pay in each unit for what the audit found."""
+        units = self.rating_units; days = [(dt.date.fromisoformat(u['to']) - dt.date.fromisoformat(u['from'])).days for u in units]; tot = sum(days)
+        by_days = [D(d) / D(tot) for d in days]; est = exp is self.estimates or exp is getattr(self, 'annual_estimates', None); aud = getattr(self, 'unit_pay', {})
+        out = {}
+        for k in exp:
+            pay = aud.get(k)
+            out[k] = by_days if est or not pay or not sum(pay) else [p_ / sum(pay) for p_ in pay]
+        return out
+
     def premium(self, exp, steps=None):
+        """The premium on an exposure. A policy longer than one year is rated as one policy for each 12 month unit: each unit takes its share of the exposure, and is priced at the rates, the experience modification, the discount, the expense constant and the minimum of its own first day. The premiums add up."""
+        if not getattr(self, 'rating_units', None): return self.premium_of(exp, steps)
+        shares = self.unit_shares_of(exp); n = len(self.rating_units); std = fin = D(0); used = {k: D(0) for k in exp}; keep = (self.as_of, dict(self.engine.dates))
+        try:
+            for i, u in enumerate(self.rating_units, start=1):
+                part = {}
+                for k, v in exp.items():
+                    amt = (v - used[k]) if i == n else m(v * shares[k][i - 1]); used[k] += amt; part[k] = amt
+                self.as_of = dt.date.fromisoformat(u['rates_as_of']); self.engine.dates['policy_effective_date'] = self.as_of
+                sub = [] if steps is not None else None
+                s_, f_ = self.premium_of({k: v for k, v in part.items() if v}, sub); std += s_; fin += f_
+                if steps is not None:
+                    for x in sub: steps.append(dict(x, order=len(steps) + 1, unit=i))
+        finally: self.as_of = keep[0]; self.engine.dates.update(keep[1])
+        return std, fin
+
+    def premium_of(self, exp, steps=None):
         """The premium on an exposure: the rating steps run in turn. With a list of steps the run is the primary one: each step is written to the
         list and the trace. Without one it is a recomputation, to size a finding, and runs quietly."""
         ctx = Ctx(self); ctx.vars['steps_on'] = steps is not None
@@ -560,7 +613,7 @@ class Evaluation:
         ctx.vars.update(ex=ex, noncompliant=noncompliant, dep=self.deposit(), interim=self.interim_billed(self.deposit()), date_check=date_check)
         self.engine.facts['has_stop_gap'] = bool(work.get('stop_gap') or spec['policy'].get('stop_gap_estimates'))
         self.run_stage('date_check', ctx)
-        self.run_stage('check', ctx, verifications=self.federal_forms() or None, **self.period_given(), **self.cancellation_given())
+        self.run_stage('check', ctx, verifications=self.federal_forms() or None, **self.period_given(), **self.cancellation_given(), **self.long_term_given())
         self.run_stage('classification', ctx)
         for rid, name, key in (('GOVERNING-CLASS-ASSIGNMENT', 'locations', 'governing'), ('GENERAL-INCLUSION-EXCLUSION', 'operations', 'inclusion'), ('GENERAL-EXCLUSIONS', 'operations', 'exclusion'), ('STANDARD-EXCEPTION-8748-DRAFTING', 'employees', 'standard'), ('INTERCHANGE-OF-LABOR', 'employees', 'interchange'),
                                   ('STANDARD-EXCEPTION-FIELD-DUTIES', 'employees', 'field_duties'), ('DIVISION-OF-PAYROLL', 'employees', 'division')):
@@ -771,7 +824,7 @@ class Evaluation:
          'ledger': {'by_check': [{'check_id': c, 'fields': [fr(x) for x in fl]} for c, _, fl in checks], 'by_finding': [{'instance_id': f['instance_id'], 'fields': []} for f in findings]},
          'model_contributions': [], 'review': self.review_block(code),
          'next_term_estimate': [{'state': s, 'class_code': c, 'basis': 'payroll', 'amount': float(val)} for (s, c), val in sorted(self.next_term(aud, work).items())],
-         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'noncompliance': dict(ctx.acc['noncompliance'], applied=bool(ctx.vars.get('noncompliant')), reason='The charge is removed because the records came and the audit was completed' if not ctx.vars.get('noncompliant') else 'The records did not come')} if ctx.acc.get('noncompliance') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
+         'trace': self.engine.trace, 'ruleset': self.engine.cat.ruleset(), **({'date_check': ctx.vars['date_check']} if ctx.vars.get('date_check') else {}), **({'statistical_report': ctx.acc['statistical_report']} if ctx.acc.get('statistical_report') else {}), **({'collectability': ctx.acc['collectability']} if ctx.acc.get('collectability') else {}), **({'cancellation': ctx.acc['cancellation']} if ctx.acc.get('cancellation') else {}), **({'policy_units': ctx.acc['policy_units']} if ctx.acc.get('policy_units') else {}), **({'noncompliance': dict(ctx.acc['noncompliance'], applied=bool(ctx.vars.get('noncompliant')), reason='The charge is removed because the records came and the audit was completed' if not ctx.vars.get('noncompliant') else 'The records did not come')} if ctx.acc.get('noncompliance') else {}), **({'classification_corrections': self.correction_records(ctx)} if ctx.acc.get('corrections') else {}), **({'overrides': self.overrides()} if self.overrides() else {})}, {'deposit': dep, 'final': fin, 'exposure': aud, 'held': held}
 
 def fmt_m(x): return f'{m(x):,.2f}'
 
