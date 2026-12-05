@@ -2,7 +2,25 @@
 
 The audit engine turns one payload into one audit result. It reads the payload and the reference pack and nothing else of a case. This page describes its parts, the order in which it runs the rules, and what happens to a fact on its way from the payload to the result.
 
-## What goes in and what comes out
+The demonstration shows a fuller version of this page at `#/docs/engine-architecture`, with a solution schematic, sequence diagrams, a class diagram, a flow for one rule and a live view of a rule record and its reference table. This file is the plain text version for readers of the repository.
+
+The diagram below shows the parts and what crosses between them.
+
+```mermaid
+flowchart LR
+  payload[Payload] --> engine
+  pack[Reference pack: rule records and tables] --> engine
+  profile[Rule set profile] --> engine
+  decisions[Auditor decisions] --> engine
+  engine[Audit engine] --> result[Audit result]
+  payload --> mdmreq[MDM request]
+  mdmreq --> mdm[MDM service]
+  mdm --> pi[Party intelligence]
+  result --> pi
+  pi --> flags[Flags and actions]
+```
+
+## Inputs and outputs of the audit engine
 
 | | What it is |
 | --- | --- |
@@ -13,7 +31,7 @@ The audit engine turns one payload into one audit result. It reads the payload a
 
 The engine does not read the documents, the answer key, the case plan or the labels. A guard in `tools/engine/guard.py` stops the run if it tries, and a test runs the engine on a copy of a case that holds only the payload.
 
-## The parts
+## Parts of the audit engine
 
 | Part | Where | What it does |
 | --- | --- | --- |
@@ -29,13 +47,13 @@ The engine does not read the documents, the answer key, the case plan or the lab
 | Guard | `tools/engine/guard.py` | Refuses any read of a case file other than the payload |
 | Runner | `tools/engine/run.py`, `tools/run_engine.py` | Applies an auditor's decisions to the facts in memory, runs the evaluation, adds citations and the payload fingerprint, and writes the result |
 
-## The order a run follows
+## Order of one engine run
 
-1. **Read the payload.** The payload is read once. It is not changed.
-2. **Apply decisions.** If an auditor's decisions are given, a period assigned to a record with no date is put on every fact of that record, and a conflict the auditor settled is no longer a conflict. This happens in memory.
-3. **Build the exposure.** The evaluation works through each worker's pay components, applies the state's overtime and component rules, the officers' limits and the tip credit, classifies the pay, and adds contractors, leased labor, vehicles and other states. Pay that belongs to an entity not on the policy is held apart.
-4. **Run the rules by stage.** The rule runner runs the stages below in order. Within a stage it follows each rule's dependencies, then its sequence number, then its id.
-5. **Assemble the result.** Findings become the reconciliation from the premium at the estimates to the final premium. Every cited fact is attached with its source. The trace lists each rule that ran, with the version chosen, the facts it read, the table rows it read and what it wrote.
+1. The payload is read once. It is not changed.
+2. If an auditor's decisions are given, a period assigned to a record with no date is put on every fact of that record, and a conflict the auditor settled is no longer a conflict. This happens in memory.
+3. The evaluation works through each worker's pay components, applies the state's overtime and component rules, the officers' limits and the tip credit, classifies the pay, and adds contractors, leased labor, vehicles and other states. Pay that belongs to an entity not on the policy is held apart.
+4. The rule runner runs the stages below in order. Within a stage it follows each rule's dependencies, then its sequence number, then its id.
+5. Findings become the reconciliation from the premium at the estimates to the final premium. Every cited fact is attached with its source. The trace lists each rule that ran, with the version chosen, the facts it read, the table rows it read and what it wrote.
 
 | Stage | Rules | What the stage decides |
 | --- | --- | --- |
@@ -48,16 +66,16 @@ The engine does not read the documents, the answer key, the case plan or the lab
 | Outcome | 7 | The outcome code, the records to request, the hold for review, the non-compliant outcome and the first unit statistical report |
 | Collectability | 2 | Whether the audit and notice deadlines were met, and when a return premium is due |
 
-## What a rule is
+## Rule records, functions and table rows
 
 A rule is a record, a function and some table rows. The record says what the rule is and where it comes from. The function holds the calculation. The tables hold every number. Changing a rate changes a table row. Changing a method changes a function and the record's version.
 
-- **Version by date.** A rule can have several versions. The runner picks the version whose dates contain the selection date, usually the policy effective date.
-- **Table access.** A rule may read only the tables its record lists, and only the rows for its state and date. The runner refuses any other read.
-- **No guessing.** Where a rule cannot conclude, it writes a review item. It does not choose a value.
-- **Authority.** Each record cites its source. The records written for this release are drafts: the primer is cited with a hash of its text, and the licensed manual text is cited by rule number and still needs confirmation.
+- A rule can have several versions. The runner picks the version whose dates contain the selection date, usually the policy effective date.
+- A rule may read only the tables its record lists, and only the rows for its state and date. The runner refuses any other read.
+- Where a rule cannot conclude, it writes a review item. It does not choose a value.
+- Each record cites its source. The records written for this release are drafts: the primer is cited with a hash of its text, and the licensed manual text is cited by rule number and still needs confirmation.
 
-## Configuration and functions
+## Configuration and code in the audit engine
 
 | Kind | Examples | Where |
 | --- | --- | --- |
@@ -66,20 +84,20 @@ A rule is a record, a function and some table rows. The record says what the rul
 | Method | How overtime premium is removed, how a standard exception fails, how pay is divided by hours | Rule functions, one per rule |
 | Order and control | The stage order, the version choice, table access, the trace | Rule runner |
 
-## Review by a person
+## Review of an audit by a person
 
 Where the engine cannot conclude, it writes a review item and sends the audit to an auditor. There are three decisions an auditor can take: assign a period to a record with no date, say which of two conflicting statements holds, or confirm an item as it stands. The decision is recorded as an override in the result. A decision changes the facts the date check reads. It never changes a rule or a table.
 
-## Two routes to one result
+## Key route and engine route compared
 
 The answer key computes the same result from the case plan, and the engine computes it from the payload. They share the rule functions, the rule records, the premium chain and the result assembly, so a difference between them comes from the front end: the facts the payload carries, or a rule choice. The comparison covers the premium, the findings, the checks, the review items, the records requests and which rules ran and how often. It lists each difference with a written note and the kind of note: the payload lacks a fact the key had (input gap), the two routes follow different rules by design (design choice), or the key does not recompute something after a decision (key limitation). Notes exist for W1, W4, W7, W10, W13, W17 and W18.
 
-## After the audit
+## Matching and party intelligence after the audit
 
-The audit sets the premium. Two steps follow it, and neither changes the premium. The matching service answers who is who from the payload's parties. Party intelligence reads that answer, the audit result and the flags raised before, and decides the patterns and the actions. See the end-to-end run page for the steps and the result on the 24 inputs.
+The audit sets the premium. Matching and party intelligence follow it, and neither changes the premium. The matching service answers who is who from the payload's parties. Party intelligence reads that answer, the audit result and the flags raised before, and decides the patterns and the actions. See the end-to-end run page for the steps and the result on each input.
 
-## Not covered
+## Limits of the audit engine
 
 - The engine does not run the dual wage check.
-- Two rules run in the key and not in the engine, because the payload lacks the fact they need: the class of each insured subcontractor's own work (MULTIPLE-BASIC-CLASSES, W1) and the activity an employer describes for a class (CLASSIFICATION-WORDING, W10). Neither changes a premium or a finding.
+- The rules MULTIPLE-BASIC-CLASSES (W1) and CLASSIFICATION-WORDING (W10) run in the key and not in the engine, because the payload lacks the fact they need. The first needs the class of each insured subcontractor's own work and the second needs the activity an employer describes for a class. Neither changes a premium or a finding.
 - A request for records that depends on how a document is laid out, such as overtime printed inside regular hours, cannot be raised from totals in the payload.

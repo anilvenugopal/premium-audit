@@ -2,6 +2,7 @@
 import { render } from './md.js';
 import * as R from './render.js';
 import { api } from './api.js';
+import { engineDoc } from './engine_doc.js';
 const esc = R.esc;
 export const D = { pages: [], loaded: false };
 let loading = null;
@@ -20,6 +21,7 @@ export function panelHtml(cur, q = '') {
 
 // a Markdown page: {title, html, toc}. The page's own first heading is the page title, so the shell does not repeat it.
 export async function page(slug) {
+  if (slug === 'engine-architecture') return engineDoc();   // this page is drawn from script, with figures, and is not read from Markdown
   const p = await api('GET', '/api/pages/' + encodeURIComponent(slug)); const r = render(p.markdown);
   return { title: p.title, toc: r.toc, html: r.html.replace(/^<h1[^>]*>.*?<\/h1>\s*/, '') };
 }

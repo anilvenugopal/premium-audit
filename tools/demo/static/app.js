@@ -486,7 +486,7 @@ const tocOf = html => [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/
 const reading = (title, html, toc, cls, before = '') => `<div class="reading"><article class="${cls}">${before}<h1>${esc(title)}</h1>${html}</article>${toc.length ? `<nav class="toc" aria-label="On this page"><h5>On this page</h5>${toc.map(t => `<a class="h${t.n}" data-scroll="${esc(t.id)}">${esc(t.text)}</a>`).join('')}</nav>` : ''}</div>`;
 async function showDocs(r, tok) {
   $('#main').innerHTML = '<p class="lp__note">Loading.</p>';
-  try { await D.load(); if (tok !== S.tok) return; drawPlist(); const p = await D.page(r.slug); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, p.toc, 'mdbody md'); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; drawChrome(); }
+  try { await D.load(); if (tok !== S.tok) return; drawPlist(); const p = await D.page(r.slug); if (tok !== S.tok) return; $('#main').innerHTML = reading(p.title, p.html, p.toc, 'mdbody md'); if (p.mount) p.mount($('#main')); $('#main').scrollTop = 0; document.title = p.title + ' | Premium audit demonstration'; drawChrome(); }
   catch (e) { $('#main').innerHTML = `<div class="page"><div class="empty">The documentation could not be loaded: ${esc(e.message)}.</div></div>`; }
 }
 async function showMethod(r, tok) {
