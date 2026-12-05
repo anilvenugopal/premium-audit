@@ -121,7 +121,7 @@ applications/                   new business applications for the party matching
 reference/                      the reference pack (metadata, tables, rule records, loader) and parties.json, the party master
 schemas/                        payload, result, MDM request and response, party intelligence result, review decisions and rule record
 site/                           the method's knowledge tables and the script that builds the method data
-docs/                           the engine architecture, the end-to-end run, the demonstration guide, the release 2 specification (not shown in the demonstration), and examples/ (a payload to upload)
+docs/                           the engine architecture, the end-to-end run, the demonstration guide, premium-audit-documentation.html (the whole documentation and the case catalog as one file), the release 2 specification (not shown in the demonstration), and examples/ (a payload to upload)
 tests/                          the tests: demo, engine, hitl, rules and contract
 skills/                         instructions for AI agents: case-document-construction and case-data-quality
 baseline/                       the expected results of release 1, kept to compare changes

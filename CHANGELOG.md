@@ -1,3 +1,11 @@
+### 2026-12-05, docs: the project documentation as one HTML file
+
+Cases rebuilt: none. Result changes: none.
+
+- `docs/premium-audit-documentation.html` holds the audit method, the working of the engine with its ten figures, the end-to-end run, the coverage of the rules, the demonstration guide and a catalog of the 35 audit cases and the application. It is one file with its styles and figures inside, and opens in any browser.
+- The file is a snapshot of the demonstration's pages and of each case guide and expected files on 5 December 2026. It does not update when they change.
+- The links in the file point to sections of the file. The interactive parts of the demonstration, such as the live rule view and the step controls, are left out.
+
 
 
 ### 2026-12-05, demonstration: Help is one page, opened from the top bar
