@@ -99,5 +99,5 @@ The audit sets the premium. Matching and party intelligence follow it, and neith
 ## Limits of the audit engine
 
 - The engine does not run the dual wage check.
-- The rules MULTIPLE-BASIC-CLASSES (W1) and CLASSIFICATION-WORDING (W10) run in the key and not in the engine, because the payload lacks the fact they need. The first needs the class of each insured subcontractor's own work and the second needs the activity an employer describes for a class. Neither changes a premium or a finding.
+- The answer key for W1 and W10 applies the rules MULTIPLE-BASIC-CLASSES and CLASSIFICATION-WORDING, and the engine cannot, because the payload lacks the fact each rule needs. The first needs the class of each insured subcontractor's own work and the second needs the activity an employer describes for a class. The engine result is still produced from the payload alone, and neither rule changes a premium or a finding in those cases. The page in the demonstration lists these and the other gaps with what would have to be built.
 - A request for records that depends on how a document is laid out, such as overtime printed inside regular hours, cannot be raised from totals in the payload.

@@ -4,11 +4,14 @@
 
 Cases rebuilt: none. Result changes: none.
 
-- The page is now drawn from script (`js/engine_doc.js`, `js/engine_draw.js`, `css/engine_doc.css`) with inline figures that follow the light and dark themes. Each figure can be enlarged.
-- It holds ten figures: the context of the engine, the solution schematic (each box opens to show where it lives, what it reads and writes), a sequence of one run, a flow for one rule, a sequence for a rule that cannot conclude, the states of a review item, a class diagram, the premium chain, the key route against the engine route, and the matching steps.
-- A live view loads a real rule record, its versions and its reference tables from the API, and shows the version and table row the engine would pick for a policy effective on a date the reader enters.
-- A table lists where each behaviour is configured and which parts are code.
-- `docs/engine-architecture.md` stays as the plain text version for readers of the repository, with a diagram and sentence-case headings that name their subject.
+- The page is drawn from script (`js/engine_doc.js`, `js/engine_draw.js`, `css/engine_doc.css`) with inline figures that follow the light and dark themes. Each figure can be enlarged.
+- A table of terms defines every project term at first use, with a real example: payload, value envelope, rule record, stage, version, selection date, applies_when, when_missing, depends_on, sequence, rule set profile, finding, check, rule id prefixes (PS-, CHK-, OUT-, F, RV-), review item, auditor decision, override, trace and answer key.
+- The rule set profile is described as four on or off switches for optional rules, each named with its rule. It was described before as choices between two readings, which was wrong.
+- A section on review items and auditor decisions says what an item is, where the three kinds come from (RV-DATE-, RV-CONFLICT- and rule items), who answers (a person in the role the item names, through the Review tab or the case's `hitl.json`), what a decision record holds, what each of the three decisions does, and that decisions are applied in memory on a second run.
+- A worked example follows the New York weekly pay cap from the payload to the premium. A live view loads any rule record, its versions and its tables from the API and highlights the version and row chosen for a date.
+- Ten figures: context, solution schematic (each box opens to a detail panel), a sequence of one run, a flow for one rule, a sequence for a rule that cannot conclude, the states of a review item, a class diagram, the premium chain, the key route against the engine route, and the matching steps.
+- "Limits of the engine" is a table of seven limits, each with what it means, what the engine does today and what would have to be built. It states that the answer key plays no part in producing a result.
+- `docs/engine-architecture.md` stays as the plain text version, with a diagram, sentence-case headings that name their subject and no bold lead-ins.
 
 ### 2026-12-04, demonstration: Documentation holds documentation only
 

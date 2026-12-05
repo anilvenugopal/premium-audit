@@ -67,7 +67,7 @@ export function seq({ parts, msgs, frames = [], w = 1000, top = 66, gap = 31 }) 
   });
   frames.forEach(f => {
     const x1 = X(f.from) - cw / 2 + 10, x2 = X(f.to) + cw / 2 - 10, y1 = Y(f.a - 1) - 17, y2 = Y(f.b - 1) + 12;
-    s += `<g><rect class="ed-frame" x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4"/><text class="ed-ftag" x="${x2 - 6}" y="${y1 + 12}" text-anchor="end">${esc(f.tag)}</text></g>`;
+    s += `<g><rect class="ed-frame" x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4"/><text class="ed-ftag" x="${f.anchor === 'start' ? x1 + 6 : x2 - 6}" y="${y1 + 12}" text-anchor="${f.anchor === 'start' ? 'start' : 'end'}">${esc(f.tag)}</text></g>`;
   });
   msgs.forEach((m, i) => {
     const y = Y(i), a = X(m.from), b = X(m.to), lab = `${i + 1}. ${m.text}`;
