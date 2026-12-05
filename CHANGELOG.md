@@ -1,3 +1,9 @@
+### 2026-12-05, repository: license
+
+Cases rebuilt: none. Result changes: none.
+
+- `LICENSE` holds the GNU Affero General Public License version 3, the same text and copyright line as the agent-harness repository. The README names it.
+
 ### 2026-12-05, docs: the project documentation as one HTML file
 
 Cases rebuilt: none. Result changes: none.

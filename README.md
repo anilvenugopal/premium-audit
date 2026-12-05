@@ -163,3 +163,7 @@ A change to the builder can change every case. After one, rebuild the cases it t
 - Rates and rules come from the shared reference pack, which follows the structure of the licensed rating data. Each value is a public fact, a modelled value or a deliberately edited public fact, as its row records.
 - Every company and person printed in a document is in `reference/parties.json`. Names are invented, and a real company's name is replaced.
 - Every expected payload and result validates against the schemas.
+
+## License
+
+AGPL-3.0, see [LICENSE](LICENSE).
