@@ -4,7 +4,7 @@ import * as R from './render.js';
 import { api } from './api.js';
 import { DEFS, fig, node, frame, edge, text, diamond, uml, seq, steps } from './engine_draw.js';
 const esc = R.esc;
-export const TITLE = 'How the audit engine works';
+export const TITLE = 'Working of the engine';
 
 // ---------------------------------------------------------------- the parts of the solution schematic, opened by a click
 const PARTS = {
@@ -361,7 +361,6 @@ const h2 = id => `<h2 id="${id}">${esc(HEAD.find(h => h[0] === id)[1])}</h2>`;
 
 function body() {
   return `<div class="ed">${DEFS}
-<nav class="ed-toc" aria-label="On this page">${HEAD.map(h => `<a data-scroll="${h[0]}">${esc(h[1])}</a>`).join('')}</nav>
 ${h2('overview')}
 <p>The audit engine reads the facts of one workers compensation or general liability audit and works out the audit result: what the premium should have been, why it differs from the estimate, and what still needs a person. It reads two things. The payload is a file that holds the facts of the audit. The reference pack holds the rules and the numbers, as <span data-count="rules">100</span> rule records and <span data-count="tables">42</span> reference tables. The engine makes no model calls and keeps no state between runs.</p>
 <p>A rule record is a YAML file that says when one rule applies, which facts and tables it may read and what it writes. A reference table is a CSV file of rates, limits and class codes, and each row carries the dates it applies to. A rule function is a Python function that does the calculation for one rule and is named in its record. The rates, limits and class codes are in the tables, and the states and dates a rule applies to are in its record. The engine loads the records, orders them, chooses a version by date, hands each function only the table rows its record lists and collects what the functions write.</p>
@@ -619,5 +618,5 @@ async function wireLive(root) {
 
 export function engineDoc() {
   const html = body();
-  return { title: TITLE, toc: [], html, mount(root) { try { wireParts(root); wireSteps(root); wireBig(root); } catch (e) { console.error(e); } wireLive(root).catch(e => console.error(e)); } };
+  return { title: TITLE, toc: HEAD.map(h => ({ id: h[0], text: h[1] })), html, mount(root) { try { wireParts(root); wireSteps(root); wireBig(root); } catch (e) { console.error(e); } wireLive(root).catch(e => console.error(e)); } };
 }

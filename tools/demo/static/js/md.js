@@ -7,8 +7,10 @@ export function linkTarget(href) {
   if (/(?:^|\/)EXPRESSIONS\.md$/.test(href)) return '#/rules?view=expressions';
   if (/(?:^|\/)reference\/README\.md$/.test(href)) return '#/data?view=pack';
   let m = href.match(/(?:^|\/)reference\/data\/([a-z0-9_]+)\.md$/) || href.match(/^([a-z0-9_]+)\.md$/); if (m && /data\//.test(href) || (m && href.indexOf('/') < 0 && false)) return '#/data/' + m[1];
-  m = href.match(/engine-architecture\.md$/); if (m) return '#/docs/engine-architecture';
-  m = href.match(/end-to-end-run\.md$/); if (m) return '#/docs/end-to-end-run';
+  m = href.match(/engine-architecture\.md$/); if (m) return '#/help/engine';
+  m = href.match(/end-to-end-run\.md$/); if (m) return '#/help/end-to-end';
+  m = href.match(/premium-audit-coverage-matrix\.md$/); if (m) return '#/help/coverage';
+  m = href.match(/(?:^|\/)demonstration\.md$/); if (m) return '#/help/running';
   return null;
 }
 export function inline(t) {

@@ -1,11 +1,11 @@
 /* The engine architecture page: figures drawn as inline SVG, the step lists beside them and the live rule viewer. Colours come from tokens.css only. */
 .ed{max-width:none}
-.reading article:has(> .ed),.md .mdbody:has(> .ed){max-width:none}
-.ed>p,.ed>ul,.ed>table,.ed>h2,.ed>.ed-lead{max-width:800px}
+.reading article.help{max-width:1100px}
+.ed>p,.ed>ul,.ed>table,.ed>h3,.ed>ol,.ed>pre{max-width:800px}
 .ed-toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 18px;max-width:1000px}
 .ed-toc a{font-size:12.5px;padding:3px 10px;border:1px solid var(--border);border-radius:var(--r-pill);color:var(--text-2);cursor:pointer;background:var(--surface-panel)}
 .ed-toc a:hover{border-color:var(--brand);color:var(--text);text-decoration:none}
-.ed h2{scroll-margin-top:12px}
+.ed h3{scroll-margin-top:12px}
 .ed p,.ed li{font-size:14.5px;line-height:1.6}
 .ed code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface-recessed);padding:1px 5px;border-radius:3px}
 .ed table{border-collapse:collapse;width:100%;margin:10px 0 18px}
@@ -120,3 +120,15 @@ ol.ed-steps li span.d{font-size:13.5px;line-height:1.55}
 .ed>ol{max-width:800px;padding-left:22px}
 .ed>ol li{margin:0 0 6px}
 .ed pre{max-width:800px;background:var(--surface-recessed);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px;overflow:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.5}
+
+/* the help page: four sections in one page */
+.help .hsec{margin:0 0 56px;scroll-margin-top:12px}
+.help .hsec__title{font-size:26px;letter-spacing:-.015em;margin:8px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border-strong)}
+.help .hsec h3{font-size:20px;margin-top:30px;border-bottom:1px solid var(--border);padding-bottom:4px}
+.help .hsec h4{font-size:16px;margin-top:22px}
+.help .hsec-md{max-width:860px}
+.pitem.sub{padding-left:38px;font-size:12.5px;color:var(--text-2)}
+.pitem.sub.is-active{color:var(--text)}
+.iconbtn.is-active{background:var(--surface-selected);color:var(--brand)}
+.pitem.sub .nm{white-space:normal}
+.pitem[data-scroll] .nm{white-space:normal}

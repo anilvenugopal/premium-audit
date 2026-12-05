@@ -7,7 +7,7 @@ class El {
   set innerHTML(v) { this._html = String(v); } get innerHTML() { return this._html; }
   addEventListener(t, f) { (handlers[this.id] ||= {})[t] = f; }
   setAttribute(k, v) { this.attrs[k] = v; } getAttribute(k) { return this.attrs[k]; }
-  querySelector() { return new El('child'); } focus() {} click() {} getBoundingClientRect() { return { left: 10, bottom: 10, right: 40 }; }
+  querySelector() { return new El('child'); } querySelectorAll() { return []; } focus() {} click() {} getBoundingClientRect() { return { left: 10, bottom: 10, right: 40 }; }
 }
 const get = sel => els[sel] ||= new El(sel);
 let hash = '';
@@ -54,7 +54,7 @@ await click('[data-r]', { r: String(idx) }); expect(get('#dr-body').innerHTML.in
 // the audit, and the answer key staying hidden
 await goto('#/cases/w4'); await act('audit');
 expect(location.hash === '#/cases/w4/audit' && view().includes('Final premium') && view().includes('Produced by the audit engine'), 'the engine output draws after the run');
-expect(view().includes('data-rule="DATE-CHECK"') && view().includes('data-rule="PS-MANUAL"') && view().includes('data-rule="CHK-SETUP"') && view().includes('#/docs/engine-architecture'), 'the engine output has information buttons for rules and the link to how the engine works');
+expect(view().includes('data-rule="DATE-CHECK"') && view().includes('data-rule="PS-MANUAL"') && view().includes('data-rule="CHK-SETUP"') && view().includes('#/help/engine'), 'the engine output has information buttons for rules and the link to how the engine works');
 expect(view().includes('href="#/data/loss_costs?state='), 'the rules that ran link to the reference rows they read');
 await click('[data-rule]', { rule: 'PS-MANUAL', step: '0' }); expect(get('#dr-body').innerHTML.includes('What the rule does') && get('#dr-body').innerHTML.includes('In this result'), 'a premium step opens its rule');
 await click('[data-sub]', { sub: 'rv:all' }); expect(view().includes('class="tnode"'), 'the engine output as every field');
@@ -113,11 +113,12 @@ await goto('#/rules?view=records'); expect(get('#panel').hidden === true && main
 await goto('#/rules?view=expressions'); expect(main().includes('applies_when') && get('#top').innerHTML.includes('The expression language'), 'the expression language guide opens in the rules area');
 await goto('#/data?view=pack'); expect(main().includes('Rates, rules and values') && main().includes('aria-current="true">The reference pack'), 'the reference pack guide opens in the reference data area');
 await goto('#/data'); expect(get('#xtable').innerHTML.includes('Read by rules') && get('#xtable').innerHTML.includes('href="#/rules/AUDIT-TYPE-CHECK"') && !get('#top').innerHTML.includes('reference tables'), 'the list of tables says which rules read each one');
-await goto('#/docs/engine-architecture'); expect(get('#plist').innerHTML.includes('How the audit engine works') && !/Rule records|expression language|reference pack|reference tables|specification/i.test(get('#plist').innerHTML), 'Documentation lists only the documentation pages');
+await goto('#/help'); expect(['Working of the engine', 'End-to-end run on every case', 'Coverage of the rules in the manual', 'Running this demonstration'].every(t => get('#plist').innerHTML.includes(t)) && !/Rule records|expression language|reference pack|reference tables|specification/i.test(get('#plist').innerHTML), 'Help lists its four sections and no guide of the rules or the data');
 
 // the other areas, the jump palette, the presenter switch and old links
 await goto('#/method/overview'); expect(main().includes('class="mpage"') && main().includes('Estimate first') && get('#plist').innerHTML.includes('Party networks'), 'the method page draws inside the shell');
-await goto('#/docs/engine-architecture'); expect(main().includes('How the audit engine works') && get('#plist').innerHTML.includes('Pages'), 'the documentation draws inside the shell');
+await goto('#/help'); expect(main().includes('id="helpdoc"') && main().includes('id="engine"') && main().includes('id="end-to-end"') && main().includes('id="coverage"') && main().includes('id="running"') && main().includes('Working of the engine') && get('#top').innerHTML.includes('href="#/help"') && !get('#rail').innerHTML.includes('Documentation'), 'Help is one page of four sections, opened from the top bar and not from the rail');
+await goto('#/docs/engine-architecture'); expect(location.hash === '#/help/engine' && get('#plist').innerHTML.includes('aria-current="true"'), 'the old documentation address leads to the help page');
 await act('palette'); expect(overlay().includes('Jump to') && get('#plist').innerHTML.includes('W1'), 'the jump palette opens with the cases');
 await fire('keydown', Object.assign(T('x'), { key: 'Escape' }));
 await goto('#/cases/w4'); await act('presenter'); expect(get('#top').innerHTML.includes('aria-checked="false"') && !main().includes('Answer key'), 'with the presenter switch off the step bar has no answer key');

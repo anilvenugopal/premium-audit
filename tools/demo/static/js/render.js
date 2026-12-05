@@ -177,7 +177,7 @@ export function renderResult(){
     <div class="panel"><h3>Checks in order</h3><div class="checks">${checks}</div></div>
     ${reqs?`<div class="panel"><h3>Records requested</h3>${reqs}</div>`:''}</div></div>`;
   html += renderRun(r);
-  html += `<p class="howlink"><a class="link-btn" href="#/docs/engine-architecture">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
+  html += `<p class="howlink"><a class="link-btn" href="#/help/engine">How the engine works: its parts, the order it runs the rules in, and where each fact goes</a></p>`;
   return html;
 }
 

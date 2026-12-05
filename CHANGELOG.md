@@ -1,5 +1,16 @@
 
 
+### 2026-12-05, demonstration: Help is one page, opened from the top bar
+
+Cases rebuilt: none. Result changes: none.
+
+- The Documentation item is gone from the rail. A help icon at the top right of every page opens `#/help`.
+- Help is one page of four sections: Working of the engine, End-to-end run on every case, Coverage of the rules in the manual and Running this demonstration. The left panel lists the sections. The section in view opens to show its headings, and scrolling keeps the panel, the crumbs and the address in step.
+- The old addresses `#/docs` and `#/docs/<page>` lead to the matching section. Links between documents lead to the sections too.
+- The first section is the engine page drawn from script. The other three are the Markdown files, read from the files, with their headings lowered one level and their ids prefixed by the section.
+- The files `docs/engine-architecture.md` and `docs/demonstration.md` are retitled to match the section names. The guides of the rules and of the reference data keep their own areas.
+- `tests/demo/ui_check.mjs` checks the four sections, the top bar icon, the missing rail item and the old address.
+
 ### 2026-12-05, demonstration: the page "How the audit engine works" is rebuilt
 
 Cases rebuilt: none. Result changes: none.

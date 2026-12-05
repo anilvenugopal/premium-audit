@@ -1,8 +1,8 @@
-# How the audit engine works
+# Working of the engine
 
 The audit engine turns one payload into one audit result. It reads the payload and the reference pack and nothing else of a case. This page describes its parts, the order in which it runs the rules, and what happens to a fact on its way from the payload to the result.
 
-The demonstration shows a fuller version of this page at `#/docs/engine-architecture`, with a solution schematic, sequence diagrams, a class diagram, a flow for one rule and a live view of a rule record and its reference table. This file is the plain text version for readers of the repository.
+The demonstration shows a fuller version of this page at `#/help/engine`, with a solution schematic, sequence diagrams, a class diagram, a flow for one rule and a live view of a rule record and its reference table. This file is the plain text version for readers of the repository.
 
 The diagram below shows the parts and what crosses between them.
 

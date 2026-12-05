@@ -112,7 +112,7 @@ def rule_record(rule_id: str):
 
 # ------------------------------------------------------------------ the documents of the method and of the engine, as Markdown
 # slug: (title, file, area). The area is where the page is shown: the documentation, or the guide of the rules or of the reference data.
-PAGES = {'demonstration': ('The demonstration', 'docs/demonstration.md', 'docs'), 'engine-architecture': ('How the audit engine works', 'docs/engine-architecture.md', 'docs'),
+PAGES = {'demonstration': ('Running this demonstration', 'docs/demonstration.md', 'docs'), 'engine-architecture': ('Working of the engine', 'docs/engine-architecture.md', 'docs'),
          'end-to-end-run': ('End-to-end run on every case', 'docs/end-to-end-run.md', 'docs'), 'coverage-matrix': ('Coverage of the rules in the manual', 'docs/premium-audit-coverage-matrix.md', 'docs'),
          'rules-guide': ('Rule records', 'reference/rules/README.md', 'rules'), 'rules-expressions': ('The expression language of a rule', 'reference/rules/EXPRESSIONS.md', 'rules'),
          'data-pack': ('The reference pack', 'reference/README.md', 'data')}
@@ -161,7 +161,7 @@ def method_page(): return RedirectResponse('/#/method', status_code=307)
 
 # links to the pages the shell replaced still work
 @app.get('/docs.html')
-def old_docs_page(): return RedirectResponse('/#/docs', status_code=307)
+def old_docs_page(): return RedirectResponse('/#/help', status_code=307)
 
 
 @app.get('/viewer.html')

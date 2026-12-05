@@ -166,7 +166,7 @@ def test_a_rule_record_and_the_documentation_pages_are_served(server):
     r = ok(call(server, 'GET', '/api/rules/DIVISION-OF-PAYROLL')); assert r['status'] == 'draft' and r['versions'][0]['parameters'][0]['table'] == 'loss_costs' and r['versions'][0]['authority']
     assert call(server, 'GET', '/api/rules/NOPE')[0] == 404
     assert any(p['slug'] == 'engine-architecture' for p in ok(call(server, 'GET', '/api/pages')))
-    assert '# How the audit engine works' in ok(call(server, 'GET', '/api/pages/engine-architecture'))['markdown']
+    assert '# Working of the engine' in ok(call(server, 'GET', '/api/pages/engine-architecture'))['markdown']
     assert len(ok(call(server, 'GET', '/api/tables'))) == 42 and '# loss_costs' in ok(call(server, 'GET', '/api/pages/table-loss_costs'))['markdown']
     assert call(server, 'GET', '/api/pages/nothing')[0] == 404 and call(server, 'GET', '/docs.html', raw=True)[0] == 200
 

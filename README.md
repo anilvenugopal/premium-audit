@@ -51,7 +51,7 @@ The page has a rail on the left with six areas.
 - **Rules.** All the rules in one grid with filters. A rule opens as its full record, and the reference tables it reads link to the next area. The guides to rule records and to the expression language are beside the grid.
 - **Reference data.** Every reference table with its rows, filters, an as-of date and the meaning of each column. The rows are read from `reference/data` each time, never copied. In an engine result, each reference row a rule read is a link to that row. The guides to the reference pack and to the tables are beside the list.
 - **Method.** The audit method in sections.
-- **Documentation.** The demonstration guide, how the engine works, the end-to-end run and the coverage of the rules.
+- **Help.** The icon at the top right opens one page of four sections: how the engine works, the end-to-end run, the coverage of the rules and the demonstration guide.
 
 A case has one bar of steps: Inputs (documents and payload), Audit, Review, Matching and Answer key. The button at the top right names the next step. Press Ctrl K to jump to any case, step, page or rule. Every view has its own address, so a refresh or a copied link returns to the same view.
 
@@ -61,7 +61,7 @@ The Presenter tools switch in the top bar is on by default. Off, it hides the an
 
 **Loading your own payload.** Choose Load a payload file from the menu. `docs/examples/upload-payload-minimal.json` is a small audit payload for trying it: a Georgia workers' compensation policy for a sole proprietor with no workers. It validates against the payload schema and runs through the audit (the minimum premium) and matching. It has no documents, no answer key and no answer sheet. `applications/w24-cactus-corner-grocery/application.json` is a new business application that runs the matching steps only. An uploaded audit payload is checked against `schemas/premium_audit.payload.v0.4.schema.json`.
 
-The guide to the steps and views is `docs/demonstration.md`, and the same pages are in the Documentation area.
+The guide to the steps and views is `docs/demonstration.md`, and the same text is in the Help page.
 
 ## Setup for the case builder and the checks
 

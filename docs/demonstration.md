@@ -1,4 +1,4 @@
-# The demonstration
+# Running this demonstration
 
 The demonstration runs each of the 35 inputs through the pipeline from its payload and shows every step. The answer key stays hidden until the presenter reveals it, and no step ever reads it.
 
@@ -37,7 +37,7 @@ Cases W1 to W23 and W25 to W36 are audits. W24 is a new business application: it
 
 ## Finding your way
 
-The page is a shell of four regions. The rail on the left chooses an area: Cases, Document library, Rules, Reference data, Method or Documentation. The left panel lists what is in the area. The top bar shows where you are and holds the jump box and the menu. The status bar at the bottom shows the run of the open case and whether the answer key is hidden or revealed.
+The page is a shell of four regions. The rail on the left chooses an area: Cases, Document library, Rules, Reference data or Method. The left panel lists what is in the area. The top bar shows where you are and holds the jump box, the help icon and the menu. The help icon at the top right opens the help page. The status bar at the bottom shows the run of the open case and whether the answer key is hidden or revealed.
 
 - **Case list.** Cases opens a grid of every case with search, filters for state and progress, saved-view tabs and sortable columns. Each row shows how far the case has run and, once the engine has run, its outcome and final premium. Select a row to open the case.
 - **Document library.** Every document of every audit case in one list, with search and filters for case, type, form and legibility. Each row says how many payload values cite the document. A link marked with an arrow opens in a new browser tab. Every link to a document does the same, wherever it appears.
@@ -46,7 +46,7 @@ The page is a shell of four regions. The rail on the left chooses an area: Cases
 - **Left panel in a case.** It lists every case by line, with a search box. A coloured dot shows how far each case has run. The button at its top collapses it to the case ids.
 - **Step bar.** Each case has one bar of steps: Inputs, Audit, Review, Matching and Answer key. Each step shows whether it is ready, running, done, waiting on you, or locked. The button at the top right of the case always names the next step.
 - **Views of a step.** A step with more than one view shows them as a group of buttons under the step bar. Options that change how a view is drawn, such as "As a form" or "All fields", sit at the right of the same row, beside the step's own action.
-- **Jump box.** Press Ctrl K anywhere to jump to a case, a step of the open case, a method section, a documentation page or a rule.
+- **Jump box.** Press Ctrl K anywhere to jump to a case, a step of the open case, a method section, a section of the help page or a rule.
 - **Presenter tools.** The switch in the top bar is on by default. Switched off, it hides the answer key step, the comparison, the answer sheet buttons and Reset all runs. The method section on party networks is hidden too. Use it when business users work in the page alone.
 - **Menu.** The menu at the top right holds large text for projectors, loading a payload file, resetting the open run and resetting all runs. Both resets ask for confirmation.
 - **Links.** Every view has its own address, such as `#/cases/w2/review/items`, so the back button, a refresh and a copied link all return to the same view.
@@ -80,8 +80,8 @@ The page is a shell of four regions. The rail on the left chooses an area: Cases
 - The engine, the matching service and party intelligence read only their inputs. `tests/engine/test_guard.py`, `tests/engine/test_matching_engine.py` and `tests/demo/` check this.
 - The reviewer's decision on a flag in party intelligence is played by a rule: a high severity flag is confirmed and any other is noted.
 
-## Method and documentation
+## Method and help
 
 If the viewer reports a missing package, the Python that runs the server lacks one of the requirements. Run `pip install -r requirements-demo.txt` in that Python and restart the server. PDF pages are drawn with `pdftoppm`, from the poppler-utils package, which must be installed too.
 
-Method, in the rail, explains the audit method in its own sections. Documentation holds the general pages: the demonstration guide, how the audit engine works, the end-to-end run and the coverage of the rules in the manual. The guides to the rules and to the reference data are in their own areas. The older addresses `/method`, `/docs.html` and `/viewer.html` still work and lead to the same screens.
+Method, in the rail, explains the audit method in its own sections. The help page, opened with the help icon at the top right, is one page of four sections: how the audit engine works, the end-to-end run on every case, the coverage of the rules in the manual and this guide. The left panel lists the sections and the headings of the one in view. The guides to the rules and to the reference data are in their own areas. The older addresses `/method`, `/docs.html`, `/viewer.html` and `#/docs/<page>` still work and lead to the same screens.
