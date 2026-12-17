@@ -1,6 +1,6 @@
 # Premium audit primer, extract of the sections the rule records cite
 
-Source: "Premium audit primer for workers' compensation and general liability", by Anil Venugopal, 14 November 2026, kept in Claude Docs. This file holds the sections that the rule records in `reference/rules/` cite as their authority, verbatim and under their original numbers. The rest of the primer (business case, market analysis, document and extraction design, glossary and source list) is not copied here.
+Source: "Premium audit primer for workers' compensation and general liability", by Anil Venugopal, 14 November 2026, kept in Product Documantation. This file holds the sections that the rule records in `reference/rules/` cite as their authority, verbatim and under their original numbers. The rest of the primer (business case, market analysis, document and extraction design, glossary and source list) is not copied here.
 
 Each rule record cites a section by its number and gives a text hash. The hash is the SHA-256 of the section's text, from its heading line to the line before the next heading of the same or a higher level, with line ends as in this file. `tools/rule_catalogue_check.py` recomputes the hashes, so a change to this file that changes a cited section shows up as a mismatch in the records that cite it.
 
