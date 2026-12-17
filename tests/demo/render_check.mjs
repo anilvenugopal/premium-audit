@@ -22,7 +22,13 @@ for (const f of files) {
     for (const rp of ['expected/result.json', 'engine/result.json']) {
       const r = JSON.parse(fs.readFileSync(path.join(f.dir, rp)));
       R.setContext({ id: f.id, insured: ni.name.value, docs, docUrl: () => null, payload: p, result: r, key: f.id }, defs);
-      const html = R.renderResult(); out.result_html += html.length; out.rule_buttons += (html.match(/data-rule=/g) || []).length;
+      const html = R.renderResult(); out.result_html += html.length;
+      // the premium walk: one row for each reconciliation step between the two totals, and the steps add up to the change
+      const rc = r.premium.reconciliation, rowsN = (html.match(/class="wf-row/g) || []).length;
+      if (rowsN !== (rc.steps.length ? rc.steps.length + 2 : 0)) throw new Error('the premium walk has ' + rowsN + ' rows for ' + rc.steps.length + ' steps');
+      if (Math.abs(rc.estimated_premium + rc.steps.reduce((a, x) => a + x.amount, 0) - rc.final_premium) > 0.02) throw new Error('the reconciliation steps do not add up');
+      const walk = rowsN ? html.slice(html.indexOf('wf-panel'), html.indexOf('class="cols"')) : ''; if (/undefined|NaN|\[object/.test(walk)) throw new Error('the premium walk shows a broken value');
+      out.walk_rows = (out.walk_rows || 0) + rowsN; out.rule_buttons += (html.match(/data-rule=/g) || []).length;
       for (const id of new Set(r.trace.map(t => t.rule_id))) { if (!rules[id]) throw new Error('no rule record for ' + id); R.ruleDrawerContent(rules[id], r, {}); out.rule_panels++; }
       R.renderTree(r); for (let i = 0; i < 40; i++) R.treeChildren(i);
     }

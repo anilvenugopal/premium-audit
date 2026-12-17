@@ -132,6 +132,45 @@ export function renderPayload(){
   return html;
 }
 
+// The walk from the premium on the estimate to the premium on the records, one bar for each step of the engine's reconciliation. The steps are read from the result and the bars are drawn on one scale. A step that is a finding opens that finding when it is clicked.
+const signed = v => (v >= 0 ? '+' : '-') + fmtMoney(Math.abs(v));
+function walkScale(totals){
+  const hi0 = Math.max(...totals), lo0 = Math.min(...totals);
+  const span = Math.max(hi0 - lo0, Math.abs(hi0) * 0.02, 1), mag = Math.pow(10, Math.floor(Math.log10(span)));
+  const lo = Math.max(0, Math.floor((lo0 - span * 0.35) / mag) * mag), hi = hi0 + span * 0.05;
+  return { lo, hi, at: v => (v - lo) / (hi - lo) * 100 };
+}
+function walkTarget(r, s){
+  let i = r.findings.findIndex(x => x.instance_id === s.ref);
+  if (i < 0){ const all = r.findings.map((x, k) => [x, k]).filter(([x]) => x.finding_id === s.ref); if (all.length === 1) i = all[0][1]; }
+  return i;
+}
+export function premiumWalk(r){
+  const rc = r.premium && r.premium.reconciliation; if (!rc || !rc.steps || !rc.steps.length) return '';
+  const start = rc.estimated_premium, end = rc.final_premium;
+  const sc = walkScale([start, ...rc.steps.map(s => s.running_total)]);
+  const track = (a, b, cls) => `<span class="wf-track" aria-hidden="true"><span class="wf-bar ${cls}" style="left:${sc.at(Math.min(a, b)).toFixed(2)}%;width:${Math.max(Math.abs(sc.at(b) - sc.at(a)), 0.7).toFixed(2)}%"></span></span>`;
+  const rows = [`<li><div class="wf-row tot"><span class="wf-lab"><b>Premium on the estimate</b><span>The estimated exposure, priced with this audit's rates</span></span>${track(sc.lo, start, 'is')}<span class="wf-num"><b>${fmtMoney(start)}</b></span></div></li>`];
+  let prev = start;
+  for (const s of rc.steps){
+    const isF = s.kind === 'finding', fid = isF ? String(s.ref).split('-')[0] : '', k = isF ? walkTarget(r, s) : -1, x = k >= 0 ? r.findings[k] : null;
+    const name = isF ? (FINDINGS[fid] || human(s.ref)) : human(s.ref);
+    const where = x ? [x.class_code ? 'class ' + x.class_code : '', x.state || ''].filter(Boolean).join(', ') : '';
+    // Two descriptions begin with "Carrier rule:", which names the audience. The page drops that lead.
+    const why = String(s.description || '').replace(/^Carrier rule:\s*/, ''), why1 = why.charAt(0).toUpperCase() + why.slice(1);
+    const lab = `<span class="wf-lab"><b>${isF ? `<i class="fid">${esc(String(s.ref))}</i> ` : ''}${esc(name)}${where ? ` <small>${esc(where)}</small>` : ''}</b><span>${esc(why1)}</span></span>`;
+    const body = `${lab}${track(prev, s.running_total, s.amount >= 0 ? 'up' : 'dn')}<span class="wf-num ${s.amount >= 0 ? 'up' : 'dn'}"><b>${signed(s.amount)}</b><span>${fmtMoney(s.running_total)}</span></span>`;
+    rows.push(k >= 0 ? `<li><button type="button" class="wf-row go" data-go="f${k}" title="Open this finding">${body}</button></li>` : `<li><div class="wf-row">${body}</div></li>`);
+    prev = s.running_total;
+  }
+  rows.push(`<li><div class="wf-row tot"><span class="wf-lab"><b>Premium on the records</b><span>After every step above</span></span>${track(sc.lo, end, 'au')}<span class="wf-num"><b>${fmtMoney(end)}</b></span></div></li>`);
+  const dep = r.premium.deposit, redo = Math.abs(start - dep) > 0.005;
+  const note = (sc.lo > 0 ? `The scale starts at ${sc.lo.toLocaleString('en-US')}, so the steps can be seen. ` : '') + (redo ? `The policy records show a deposit of ${fmtMoney(dep)}. The audit prices the estimate again and gets ${fmtMoney(start)}, so the bars start from that figure. The amount due above is the final premium less the deposit and the interim billing.` : '');
+  return `<div class="panel wf-panel"><h3>How the premium moved</h3><p class="wf-intro">Each step is one finding or charge, applied in turn through the premium steps. Each bar starts where the one above it ended. A red bar adds premium and a green bar takes premium off. Select a finding to open it.</p>
+    <div class="bar-key"><span><i style="border:1.5px solid var(--ink-3)"></i>Premium on the estimate</span><span><i style="background:var(--up)"></i>Adds premium</span><span><i style="background:var(--down)"></i>Takes premium off</span><span><i style="background:var(--ink)"></i>Premium on the records</span></div>
+    <ol class="wf">${rows.join('')}</ol>${note ? `<p class="wf-note">${esc(note)}</p>` : ''}</div>`;
+}
+
 export function renderResult(){
   const c = current, r = c.result, pr = r.premium;
   registry = [];
@@ -152,6 +191,7 @@ export function renderResult(){
   if (r.outcome.review_items.length){
     html += `<div class="panel" style="margin-top:18px"><h3>For review</h3>${r.outcome.review_items.map(i=>`<p style="margin:6px 0">${esc(i.text)} <span class="tag">${esc(human(i.who_confirms))}</span>${ruleBtn(ruleOfItem(i.item_id))}</p>`).join('')}</div>`;
   }
+  html += premiumWalk(r);
   // findings
   let f = r.findings.length ? r.findings.map((x,i)=>{
     const d = x.direction, ex = x.exposure_change, pc = x.premium_change;

@@ -635,6 +635,7 @@ document.addEventListener('click', e => {
   if ((x = c('[data-r]'))) return openDrawer(R.getRegistry()[+x.dataset.r], x);
   if ((x = c('.row-btn'))) { const y = document.getElementById(x.dataset.row), open = y.hidden; y.hidden = !open; x.setAttribute('aria-expanded', String(open)); return; }
   if ((x = c('.fh'))) { const f = document.getElementById(x.dataset.f); f.classList.toggle('open'); x.setAttribute('aria-expanded', String(f.classList.contains('open'))); return; }
+  if ((x = c('[data-go]'))) { const f = document.getElementById(x.dataset.go); if (f) { f.classList.add('open'); const h = f.querySelector('.fh'); if (h) h.setAttribute('aria-expanded', 'true'); f.scrollIntoView({ block: 'center' }); } return; }
   if ((x = c('[data-scroll]'))) { e.preventDefault(); const el = document.getElementById(x.dataset.scroll); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); helpFocus(x.dataset.scroll); return; }
   if (!c('.info') && !c('#pop')) $('#pop').hidden = true;
 });

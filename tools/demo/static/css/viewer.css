@@ -126,7 +126,30 @@ tr:last-child td{border-bottom:0}
 .kind{font-weight:600;font-size:12px}
 .life{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ai-wash);border-radius:4px;padding:10px 14px;margin-top:14px;font-size:13.5px}
 .link-btn{border:1px solid var(--ai);background:var(--sheet);color:var(--ai);font-weight:600;border-radius:4px;padding:4px 10px;cursor:pointer}
+.wf-panel{margin-top:18px}
+.wf-intro{margin:0 0 6px;font-size:13.5px;color:var(--ink-2);max-width:80ch}
+.wf{list-style:none;margin:6px 0 0;padding:0}
+.wf-row{display:grid;grid-template-columns:minmax(190px,1.25fr) minmax(0,2.5fr) 120px;gap:16px;align-items:center;width:100%;padding:8px 8px;border:0;border-top:1px solid var(--rule-2);background:none;font:inherit;color:inherit;text-align:left;border-radius:0}
+button.wf-row{cursor:pointer}
+button.wf-row:hover{background:var(--surface-hover)}
+.wf-row.tot{background:var(--box)}
+.wf-lab b{display:block;font-size:13.5px;line-height:1.35}
+.wf-lab small{font-weight:400;color:var(--ink-3);font-size:12px}
+.wf-lab>span{display:block;font-size:12px;color:var(--ink-3);line-height:1.35;margin-top:1px}
+.wf-lab .fid{font-size:11.5px;padding:1px 6px;margin-right:4px;font-style:normal;vertical-align:1px}
+.wf-track{position:relative;display:block;height:16px;background:linear-gradient(var(--rule-2),var(--rule-2)) center/100% 1px no-repeat}
+.wf-bar{position:absolute;top:1px;height:14px;border-radius:2px}
+.wf-bar.is{left:0!important;background:transparent;border:1.5px solid var(--ink-3)}
+.wf-bar.au{left:0!important;background:var(--ink)}
+.wf-bar.up{background:var(--up)} .wf-bar.dn{background:var(--down)}
+.wf-num{text-align:right;font-variant-numeric:tabular-nums;line-height:1.35}
+.wf-num b{display:block;font-size:13.5px}
+.wf-num>span{display:block;font-size:12px;color:var(--ink-3)}
+.wf-num.up b{color:var(--up)} .wf-num.dn b{color:var(--down)}
+.wf-note{margin:10px 0 0;font-size:12.5px;color:var(--ink-3);max-width:90ch}
 @media (max-width:900px){
+  .wf-row{grid-template-columns:minmax(0,1fr) 110px}
+  .wf-track{grid-column:1 / -1;order:3}
   .verdict,.cols{grid-template-columns:1fr}
   .money{grid-template-columns:repeat(2,minmax(0,1fr))}
   .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
