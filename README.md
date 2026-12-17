@@ -166,4 +166,6 @@ A change to the builder can change every case. After one, rebuild the cases it t
 
 ## License
 
-AGPL-3.0, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE). You may use, change and redistribute this work, including in commercial products, if you keep the copyright notice and the [NOTICE](NOTICE) file with it. To cite it, use [CITATION.cff](CITATION.cff).
+
+The license covers the work in this repository. It does not give rights in anyone else's material. Some reference tables are modelled on secondary sources, and each row says whether its value is a public fact, a modelled value or an edited public fact.

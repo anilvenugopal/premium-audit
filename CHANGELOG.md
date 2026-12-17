@@ -1,3 +1,12 @@
+### 2026-12-17, repository: license changed to Apache 2.0
+
+Cases rebuilt: none. Result changes: none.
+
+- `LICENSE` now holds the Apache License, Version 2.0, in place of the GNU Affero General Public License version 3. Copies already distributed stay under the license they were distributed with.
+- `NOTICE` holds the attribution that the license requires a redistribution to keep.
+- `CITATION.cff` gives the citation for the work.
+- The README license section names the new license and the limit of what it covers.
+
 ### 2026-12-05, repository: license
 
 Cases rebuilt: none. Result changes: none.
