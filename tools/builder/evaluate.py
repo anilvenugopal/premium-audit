@@ -1246,7 +1246,7 @@ def f11_entity(ctx, inputs, params):
             ctx.acc['wwc'].append({'target': f'F11-{ent}-GAP', 'field': 'policy.endorsements', 'current_status': 'stated', 'change': f"Endorsement effective from the acquisition date", 'effect': f"{fmt_m(tot)} of held payroll is rated"})
             continue
         ctx.acc['findings'].append({'instance_id': f'F11-{ent}', 'finding_id': 'F11', 'status': 'indeterminate', 'direction': 'up', 'exposure_change': float(m(tot)), 'rule': ctx.rr('Named insured and other entities'),
-                         'cited_facts': [], 'checks_before_raising': [{'check': 'matched by employer identification number', 'result': 'failed', 'note': f"{e['name']} is not a named insured"}, {'check': 'common ownership', 'result': 'passed'}],
+                         'cited_facts': [], 'checks_before_raising': [{'check': 'matched by employer identification number', 'result': 'failed', 'note': f"{e['name']} is not a named insured"}],
                          'missing_signals': [{'field': 'policy.named_insureds', 'who_supplies': 'carrier'}]})
         ctx.acc['flags'].append({'flag': 'coverage_gap', 'reason': f"{e['name']} employs workers under its own employer number and is not a named insured", 'finding_instances': [f'F11-{ent}']})
         ctx.acc['review_items'].append({'item_id': f'RV-{ent}', 'text': f"Confirm whether {e['name']} should be added as a named insured, and from what date", 'field': 'policy.named_insureds', 'finding_instance': f'F11-{ent}', 'who_confirms': 'underwriting'})

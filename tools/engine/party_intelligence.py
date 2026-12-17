@@ -59,6 +59,15 @@ def _date(events, kind):
     return min((e['date'] for e in events if e['event'] == kind), default=None)
 
 
+HISTORY = {'insured_active': 'has been insured on the book since {d}', 'policy_cancelled': 'had its policy cancelled on {d}', 'dissolved': 'was dissolved on {d}'}
+
+
+def _history(events):
+    """What happened to the earlier company, in date order, in the words of each recorded event."""
+    parts = [HISTORY.get(e['event'], 'has the event ' + e['event'].replace('_', ' ') + ' on {d}').format(d=e['date']) for e in sorted(events, key=lambda e: e['date'])]
+    return parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+
+
 def _successor(P, a, b):
     """The party a and the party b are a predecessor and a successor when b was formed on or after the day a first appears on the book."""
     ea, eb = P.dated(a), P.dated(b)
@@ -87,7 +96,7 @@ def decide(req, resp, audit=None, prior_flags=None):
         if succ:
             kind = 'successor_evasion'; pre, suc = succ
             chain = sorted(({'party': x, 'event': e['event'], 'date': e['date']} for x in (a, b) for e in P.dated(x)), key=lambda e: e['date'])
-            why = f"{P.label(suc)} was formed on {_date(P.dated(suc), 'formed')} at the same address and under the same officer as {P.label(pre)}, which has been on the book since {min(e['date'] for e in P.dated(pre))}"
+            why = f"{P.label(suc)} was formed on {_date(P.dated(suc), 'formed')} at the same address and under the same officer as {P.label(pre)}, which {_history(P.dated(pre))}"
         elif undeclared and (P.subcontractor(a) or P.subcontractor(b)):
             kind = 'undeclared_affiliation'; why = 'The same officer leads the insured and a subcontractor that the insured pays, and the records do not say so'
         elif 'ownership' in signals:
