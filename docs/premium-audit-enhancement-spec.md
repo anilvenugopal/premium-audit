@@ -33,7 +33,7 @@ Decision of 3 December 2026: the engine that reads only the payload and the refe
 - The governance and architecture gaps from the coverage matrix, G39 to G45. They cover the AI systems program, information security and privacy, accuracy measurement, performance, integration and failure handling, the auditor's workbench, and the architecture documentation. They are documents and controls, not case suite code, and go into a separate governance and architecture document.
 - Licensed manual content. Values that come from NCCI, ISO or bureau manuals behind a licence are loaded only where a public filing or bureau page states them. Every other value is marked `needs_licensed_confirmation`.
 - The claims classifier, the document extractors and the MDM service.
-- Updates to the Product Documantation outside the repository (data requirements workbook, schema guide, primer, work plan). Work package 11 lists what must change in them. That work is done in a claude.ai session.
+- Updates to the Anil Venugopal outside the repository (data requirements workbook, schema guide, primer, work plan). Work package 11 lists what must change in them. That work is done in a claude.ai session.
 
 ## Alternatives considered for release 2
 
@@ -766,7 +766,7 @@ Update `README.md`, `CLAUDE.md` (new commands, new tables) and `reference/COVERA
 
 ## Documents outside the repository (work package 11)
 
-These are Product Documantation and are updated in a claude.ai session after the code is merged:
+These are Anil Venugopal and are updated in a claude.ai session after the code is merged:
 
 | Document | Change |
 | --- | --- |
