@@ -30,9 +30,10 @@
             "enum": [
               "assign_period",
               "resolve_conflict",
-              "confirm"
+              "confirm",
+              "decline"
             ],
-            "description": "assign_period gives a record with no date the period an auditor decided. resolve_conflict says which of two conflicting statements is right. confirm closes the item and changes nothing"
+            "description": "assign_period gives a record with no date the period an auditor decided. resolve_conflict says which of two conflicting statements is right. confirm closes the item and changes nothing. decline records that the auditor does not confirm the item: it stays open, the review decision becomes rejected, and the reason is kept as an override. The premium does not change"
           },
           "period": {
             "type": "object",

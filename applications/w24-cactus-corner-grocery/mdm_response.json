@@ -93,7 +93,7 @@
    "evidence": [
     {
      "fact": "Same street address",
-     "street": "2731eastmainstreet",
+     "address": "2731 East Main Street",
      "source": "secretary_of_state"
     }
    ]
@@ -106,7 +106,11 @@
    "confidence": 0.8,
    "evidence": [
     {
-     "fact": "Names share their leading words",
+     "fact": "Legal names begin with the same two words",
+     "shared_words": [
+      "Cactus",
+      "Corner"
+     ],
      "names": [
       "Cactus Corner Market, Inc.",
       "Cactus Corner Grocery LLC"

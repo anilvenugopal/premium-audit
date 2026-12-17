@@ -408,7 +408,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
     def overrides(self):
         return [{'rule_id': d['rule_id'], 'item_id': d['item_id'], 'original_output': d['original_output'], 'new_output': d['new_output'], 'auditor': d['decided_by'], 'decided_on': d['decided_on'], 'reason': d['reason']} for d in self.decisions]
 
-    def answered(self): return {d['item_id'] for d in self.decisions}
+    def answered(self): return {d['item_id'] for d in self.decisions if d['decision'] != 'decline'}   # an item the auditor did not confirm stays open
 
     def review_block(self, code):
         ds = self.decisions
@@ -416,7 +416,7 @@ class PayloadEvaluation(ContractorMixin, ClassificationMixin, Evaluation):
             req = code == 'complete_auditor_review' and self.line == 'WC'
             return {'required': req, 'reviewer': None, 'decision': 'pending' if req else 'not_required', 'decided_at': None, 'reason': None}
         last = ds[-1]
-        return {'required': True, 'reviewer': last['decided_by'], 'decision': 'amended' if any(d['decision'] != 'confirm' for d in ds) else 'accepted', 'decided_at': last['decided_on'] + 'T00:00:00Z', 'reason': last['reason']}
+        return {'required': True, 'reviewer': last['decided_by'], 'decision': 'rejected' if any(d['decision'] == 'decline' for d in ds) else 'amended' if any(d['decision'] != 'confirm' for d in ds) else 'accepted', 'decided_at': last['decided_on'] + 'T00:00:00Z', 'reason': last['reason']}
 
     def month_payroll(self, month):
         """Payroll of named insureds on checks dated in a month, before officer limits, with the overtime premium left out where the state leaves it out. Tips are not paid through payroll."""

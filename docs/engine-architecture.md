@@ -86,7 +86,7 @@ A rule is a record, a function and some table rows. The record says what the rul
 
 ## Review of an audit by a person
 
-Where the engine cannot conclude, it writes a review item and sends the audit to an auditor. There are three decisions an auditor can take: assign a period to a record with no date, say which of two conflicting statements holds, or confirm an item as it stands. The decision is recorded as an override in the result. A decision changes the facts the date check reads. It never changes a rule or a table.
+Where the engine cannot conclude, it writes a review item and sends the audit to an auditor. There are four decisions an auditor can take: assign a period to a record with no date, say which of two conflicting statements holds, confirm an item as it stands, or decline to confirm it. A confirmed item closes. A declined item stays open, the review decision in the result becomes rejected, and the reason is kept. The premium does not change in either case. The decision is recorded as an override in the result. A decision changes the facts the date check reads. It never changes a rule or a table.
 
 ## Key route and engine route compared
 

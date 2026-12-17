@@ -62,6 +62,6 @@ def run_case(folder, profile=None, decisions=None):
     for d in decisions:
         if d['item_id'] not in items: raise SystemExit(f"{d['item_id']}: the engine lists no such review item. It lists {sorted(items)}")
         new = (f"The record covers {d['period']['from']} to {d['period']['to']}, as decided by {d['decided_by']}" if d['decision'] == 'assign_period'
-               else f"The {d['use']} statement holds, as decided by {d['decided_by']}" if d['decision'] == 'resolve_conflict' else 'Confirmed as it stands, with no change to the result')
+               else f"The {d['use']} statement holds, as decided by {d['decided_by']}" if d['decision'] == 'resolve_conflict' else f"Not confirmed by {d['decided_by']}. The item stays open and the result does not change" if d['decision'] == 'decline' else 'Confirmed as it stands, with no change to the result')
         plan.append(dict(d, rule_id='DATE-CHECK', original_output=items[d['item_id']], new_output=new))
     return _run(folder, profile, plan)

@@ -36,6 +36,7 @@ def apply(folder, build=False, quiet=False):
     for d in data['decisions']:
         iid = d['item_id']; item = items.get(iid) or (answered.get(iid) and {'text': answered[iid]['original_output']})
         if not item: out.append(f'  {iid}: no such review item. The result lists {sorted(items)}'); continue
+        if d['decision'] == 'decline': out.append(f'  {iid}: the answer key has no decline. Only the demonstration records one'); continue
         rec = {'item_id': iid, 'decision': d['decision'], 'decided_by': d['decided_by'], 'decided_on': d['decided_on'], 'reason': d['reason'], 'original_output': item['text']}
         if d['decision'] == 'assign_period':
             if not iid.startswith('RV-DATE-'): out.append(f'  {iid}: assign_period answers an item about a record with no date'); continue

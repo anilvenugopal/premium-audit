@@ -1,7 +1,7 @@
 """The matching service, as the audit pipeline calls it: a request in, an MDM response out.
 
 The service stands in for a master data service. It holds the party master (reference/parties.json): organizations, people, registry entries and the links between
-them that a registry, the carrier's book or the audit records show. It reads a request and answers who is who: each party resolved to a master record, the parties found
+them that a registry, the book of policies or the audit records show. It reads a request and answers who is who: each party resolved to a master record, the parties found
 beyond the request, the relationships between parties and the pairs that are different parties.
 
 It does not decide what a relationship means. The master also holds a file of the groups of related parties with the pattern, the action and the history each group
@@ -61,9 +61,15 @@ class Master:
         a = next((a for a in p.get('addresses', []) if a.get('street')), None)
         return norm((a or {}).get('street') or p.get('street'))
 
+    def address_of(self, pid):
+        """The street as the registry prints it, for display. street_of gives the form used to compare two streets."""
+        p = self.parties.get(pid, {})
+        a = next((a for a in p.get('addresses', []) if a.get('street')), None)
+        return (a or {}).get('street') or p.get('street')
+
     def events_of(self, pid): return [dict(e) for e in self.parties.get(pid, {}).get('events', [])]
 
-    def insured_by_carrier(self, pid): return any(c['role'] in INSURED_ROLES for c in self.parties.get(pid, {}).get('cases', []))
+    def insured_on_book(self, pid): return any(c['role'] in INSURED_ROLES for c in self.parties.get(pid, {}).get('cases', []))
 
 
 def respond(req, master=None):
@@ -116,7 +122,7 @@ def respond(req, master=None):
         item = {k: v for k, v in {'mdm_party_id': mdm(pid), 'kind': 'person' if pid.startswith('PER') else 'organization', 'name': p.get('legal_name') or p.get('name'),
                                   'source': source, 'status': p.get('status'), 'formed': p.get('formed') or (p.get('registry') or {}).get('formed')}.items() if v}
         if M.events_of(pid): item['events'] = M.events_of(pid)
-        if source == 'carrier_book' and not pid.startswith('PER'): item['carrier_book'] = {'insured': M.insured_by_carrier(pid)}
+        if source == 'carrier_book' and not pid.startswith('PER'): item['carrier_book'] = {'insured': M.insured_on_book(pid)}
         found.append(item)
     for l in M.links:
         ends = {l['from'], l['to']}
@@ -155,12 +161,12 @@ def respond(req, master=None):
                                   'evidence': [{'owner': P[own['from']].get('legal_name'), 'owned': P[own['to']].get('legal_name'), 'source': 'public_registry' if 'public_registry' in own.get('visible_in', '') else 'audit_records'}]})
                 if M.street_of(a) and M.street_of(a) == M.street_of(b):
                     cross.append({'party_a': ref(a), 'party_b': ref(b), 'signal': 'address_continuity', 'declared': False, 'confidence': 0.9,
-                                  'evidence': [{'fact': 'Same street address', 'street': M.street_of(a), 'source': 'secretary_of_state'}]})
+                                  'evidence': [{'fact': 'Same street address', 'address': M.address_of(a), 'source': 'secretary_of_state'}]})
                     for x in (a, b):
                         if ref(x) in pp and 'address_continuity' not in pp[ref(x)]['signals']: pp[ref(x)]['signals'].append('address_continuity')
                 na, nb = (P[a].get('legal_name') or '').split(), (P[b].get('legal_name') or '').split()
                 if na[:2] and na[:2] == nb[:2]:
                     cross.append({'party_a': ref(a), 'party_b': ref(b), 'signal': 'name_similarity', 'declared': False, 'confidence': 0.8,
-                                  'evidence': [{'fact': 'Names share their leading words', 'names': [P[a]['legal_name'], P[b]['legal_name']]}]})
+                                  'evidence': [{'fact': 'Legal names begin with the same two words', 'shared_words': na[:2], 'names': [P[a]['legal_name'], P[b]['legal_name']]}]})
     return {'response_id': req['request_id'].replace('REQ', 'RSP'), 'request_id': req['request_id'], 'case_id': req['case_id'], 'format_version': MDM_FORMAT,
             'sources_searched': SOURCES, 'per_party': per_party, 'found_parties': found, 'relationships': cross, 'distinctions': distinctions}

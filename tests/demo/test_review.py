@@ -8,14 +8,14 @@ def test_the_review_lists_each_item_with_what_may_be_decided_and_the_sheet_sugge
     ok(call(server, 'POST', '/api/runs/w13/audit')); r = ok(call(server, 'GET', '/api/runs/w13/review'))
     by = {i['item_id']: i for i in r['items']}
     assert set(by) == {'RV-CONFLICT-E2-title-1', 'RV-E2-GAP'}
-    c = by['RV-CONFLICT-E2-title-1']; assert c['allowed'] == ['resolve_conflict', 'confirm'] and c['sheet']['use'] == 'later' and c['decision'] is None
+    c = by['RV-CONFLICT-E2-title-1']; assert c['allowed'] == ['resolve_conflict', 'confirm', 'decline'] and c['sheet']['use'] == 'later' and c['decision'] is None
     assert c['context']['earlier']['value']['holder'] == 'Robert Lindqvist' and c['context']['later']['value']['holder'] == 'Dale Hartmann'
-    assert by['RV-E2-GAP']['allowed'] == ['confirm'] and r['effect'] is None and r['applied'] == 0
+    assert by['RV-E2-GAP']['allowed'] == ['confirm', 'decline'] and r['effect'] is None and r['applied'] == 0
 
 
 def test_a_dated_item_shows_the_record_and_the_policy_period(server):
     ok(call(server, 'POST', '/api/runs/w17/audit')); r = ok(call(server, 'GET', '/api/runs/w17/review'))
-    d = next(i for i in r['items'] if i['kind'] == 'date'); assert d['allowed'] == ['assign_period', 'confirm'] and d['context']['policy_period']['from'] and d['context']['document_id']
+    d = next(i for i in r['items'] if i['kind'] == 'date'); assert d['allowed'] == ['assign_period', 'confirm', 'decline'] and d['context']['policy_period']['from'] and d['context']['document_id']
 
 
 def test_decisions_are_taken_one_at_a_time_and_can_be_taken_back(server):
@@ -32,7 +32,7 @@ def test_decisions_are_taken_one_at_a_time_and_can_be_taken_back(server):
 
 def test_a_decision_the_item_does_not_allow_is_refused(server):
     ok(call(server, 'POST', '/api/runs/w13/audit'))
-    r = call(server, 'POST', '/api/runs/w13/hitl/decide', dict(item_id='RV-E2-GAP', decision='resolve_conflict', use='later', **D)); assert r[0] == 400 and 'can be answered with confirm' in r[1]['error']
+    r = call(server, 'POST', '/api/runs/w13/hitl/decide', dict(item_id='RV-E2-GAP', decision='resolve_conflict', use='later', **D)); assert r[0] == 400 and 'can be answered with confirm or decline' in r[1]['error']
     assert call(server, 'POST', '/api/runs/w13/hitl/decide', dict(item_id='RV-NONE', decision='confirm', **D))[0] == 400
     assert call(server, 'POST', '/api/runs/w17/audit') and call(server, 'POST', '/api/runs/w17/hitl/decide', dict(item_id='RV-F2', decision='confirm', **D))[0] == 200
 
@@ -59,3 +59,16 @@ def test_an_uploaded_payload_gets_manual_decisions_only(server):
     assert call(server, 'POST', f'/api/runs/{rid}/hitl/sheet')[0] == 400
     ok(call(server, 'POST', f'/api/runs/{rid}/hitl/decide', dict(item_id='RV-E2-GAP', decision='confirm', **D)))
     assert ok(call(server, 'GET', f'/api/runs/{rid}/review'))['effect']['items_left'] == ['RV-CONFLICT-E2-title-1']
+
+
+def test_an_item_can_be_declined_and_then_it_stays_open_with_the_reason_kept(server):
+    ok(call(server, 'POST', '/api/runs/w13/audit'))
+    ok(call(server, 'POST', '/api/runs/w13/hitl/decide', dict(item_id='RV-E2-GAP', decision='decline', **dict(D, reason='Underwriting has not decided'))))
+    r = ok(call(server, 'GET', '/api/runs/w13/review')); item = next(i for i in r['items'] if i['item_id'] == 'RV-E2-GAP')
+    assert item['decision']['decision'] == 'decline' and 'RV-E2-GAP' in r['effect']['items_left']
+    assert r['effect']['premium_before'] == r['effect']['premium_after'] and r['effect']['outcome_before'] == r['effect']['outcome_after']
+    after = ok(call(server, 'GET', '/api/runs/w13/output/hitl_result'))
+    assert after['review']['decision'] == 'rejected' and after['review']['reason'] == 'Underwriting has not decided'
+    assert [o['item_id'] for o in after['overrides']] == ['RV-E2-GAP'] and after['overrides'][0]['new_output'].startswith('Not confirmed')
+    ok(call(server, 'POST', '/api/runs/w13/hitl/decide', dict(item_id='RV-E2-GAP', decision='confirm', **D)))
+    r = ok(call(server, 'GET', '/api/runs/w13/review')); assert 'RV-E2-GAP' not in r['effect']['items_left']

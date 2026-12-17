@@ -1,6 +1,6 @@
 # Premium audit cases
 
-Case files for an AI-assisted premium audit of US workers' compensation and general liability policies: 34 audit cases (W1 to W23 and W25 to W36) and one new business application (W24), each with the records an auditor receives, the carrier's system extracts, labels, the expected payload and result, the expected MDM request and response, and the expected party intelligence result. The method page in `site/` explains the method and shows every case.
+Case files for an AI-assisted premium audit of US workers' compensation and general liability policies: 35 audit cases (W1 to W23 and W25 to W36) and one new business application (W24), each with the records an auditor receives, the carrier's system extracts, labels, the expected payload and result, the expected MDM request and response, and the expected party intelligence result. The method page in `site/` explains the method and shows every case.
 
 ## Setup
 

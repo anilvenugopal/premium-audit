@@ -8,12 +8,12 @@ The decisions, one for each pair of related parties, in this order:
 
 | Facts of the pair | Pattern | Severity | Action |
 | --- | --- | --- | --- |
-| Same officer and same address, and one party was formed after the other became known to the carrier | successor_evasion | high | refer_underwriting for a new business or renewal request or an audit that is already non compliant, otherwise hold_for_auditor |
+| Same officer and same address, and one party was formed after the other was first on the book | successor_evasion | high | refer_underwriting for a new business or renewal request or an audit that is already non compliant, otherwise hold_for_auditor |
 | Same officer, not declared, and one party is a subcontractor of the other | undeclared_affiliation | high | the same as above |
 | One party owns the other, and one of them sponsors the wrap-up program of a project the insured works on | project_entity | info | none |
 | One party owns the other | holding_company | info | none |
-| Same officer, and both parties are insured by the carrier | officer_network | info | none |
-| Same officer, and one party is not insured by the carrier | family_enterprise | info | aggregate_exposure_for_underwriting |
+| Same officer, and both parties are insured on the book | officer_network | info | none |
+| Same officer, and one party is not insured on the book | family_enterprise | info | aggregate_exposure_for_underwriting |
 
 A flag is previously reported when the same pattern between the same parties was raised before. The flag number is made from the pattern and the master ids of its parties.
 """
@@ -60,7 +60,7 @@ def _date(events, kind):
 
 
 def _successor(P, a, b):
-    """The party a and the party b are a predecessor and a successor when b was formed on or after the day the carrier first knew of a."""
+    """The party a and the party b are a predecessor and a successor when b was formed on or after the day a first appears on the book."""
     ea, eb = P.dated(a), P.dated(b)
     for x, y, ex, ey in ((a, b, ea, eb), (b, a, eb, ea)):
         formed = _date(ey, 'formed')
@@ -87,7 +87,7 @@ def decide(req, resp, audit=None, prior_flags=None):
         if succ:
             kind = 'successor_evasion'; pre, suc = succ
             chain = sorted(({'party': x, 'event': e['event'], 'date': e['date']} for x in (a, b) for e in P.dated(x)), key=lambda e: e['date'])
-            why = f"{P.label(suc)} was formed on {_date(P.dated(suc), 'formed')} at the same address and under the same officer as {P.label(pre)}, which the carrier knew from {min(e['date'] for e in P.dated(pre))}"
+            why = f"{P.label(suc)} was formed on {_date(P.dated(suc), 'formed')} at the same address and under the same officer as {P.label(pre)}, which has been on the book since {min(e['date'] for e in P.dated(pre))}"
         elif undeclared and (P.subcontractor(a) or P.subcontractor(b)):
             kind = 'undeclared_affiliation'; why = 'The same officer leads the insured and a subcontractor that the insured pays, and the records do not say so'
         elif 'ownership' in signals:
@@ -97,9 +97,9 @@ def decide(req, resp, audit=None, prior_flags=None):
             else:
                 kind = 'holding_company'; why = f"{own['evidence'][0]['owner']} owns {own['evidence'][0]['owned']}"
         elif overlap and P.insured(a) and P.insured(b):
-            kind = 'officer_network'; why = 'The same officer leads two insureds of the carrier'
+            kind = 'officer_network'; why = 'The same officer leads two insureds on the book'
         elif overlap:
-            kind = 'family_enterprise'; why = f"The same officer leads {P.label(a)} and {P.label(b)}, and one of them is not insured by the carrier"
+            kind = 'family_enterprise'; why = f"The same officer leads {P.label(a)} and {P.label(b)}, and one of them is not insured on the book"
         if not kind: continue
         parties = [a, b] + ([person] if person else [])
         fid = flag_id(kind, [P.master_id(x) for x in parties])

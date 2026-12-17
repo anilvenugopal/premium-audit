@@ -145,7 +145,7 @@ def hitl(rid, count=None, decisions=None):
 
 def _kind_of_item(iid):
     return 'date' if iid.startswith('RV-DATE-') else 'conflict' if iid.startswith('RV-CONFLICT-') else 'confirm'
-ALLOWED = {'date': ['assign_period', 'confirm'], 'conflict': ['resolve_conflict', 'confirm'], 'confirm': ['confirm']}
+ALLOWED = {'date': ['assign_period', 'confirm', 'decline'], 'conflict': ['resolve_conflict', 'confirm', 'decline'], 'confirm': ['confirm', 'decline']}
 
 
 def _ids(rid, ds):

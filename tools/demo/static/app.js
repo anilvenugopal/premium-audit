@@ -285,7 +285,7 @@ async function viewOf(k, v) {
   }
   if (k === 'review' && v === 'items') {
     if (!st.audit) return { body: emptyBox('Review items appear after the audit', 'Run the engine first.', `<a class="btn primary" href="${hrefCase(S.id, 'audit')}">Go to Audit</a>`) };
-    if (!S.review || !S.review.items.length) return { body: emptyBox('Nothing for a person to decide', 'The engine raised no review items for this case.') };
+    if (!S.review || !S.review.items.length) return { body: emptyBox('Nothing for you to decide', 'The engine reached a conclusion on every point, so it raised no review items for this case.') };
     useContext(); const n = i.sheet_size || 0, more = S.review.items.some(x => x.sheet && !x.decision);
     return { right: S.presenter && n ? `<button class="btn sm" data-act="hitl-next" ${more ? '' : 'disabled'}>Apply next from the answer sheet</button><button class="btn sm" data-act="hitl-all" ${more ? '' : 'disabled'}>Apply all</button>` : '', body: R.renderReview(S.review) };
   }

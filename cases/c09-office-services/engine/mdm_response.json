@@ -90,7 +90,7 @@
    "evidence": [
     {
      "fact": "Same street address",
-     "street": "901eastbyrdstreetsuite1100",
+     "address": "901 East Byrd Street, Suite 1100",
      "source": "secretary_of_state"
     }
    ]
@@ -103,7 +103,11 @@
    "confidence": 0.8,
    "evidence": [
     {
-     "fact": "Names share their leading words",
+     "fact": "Legal names begin with the same two words",
+     "shared_words": [
+      "Commonwealth",
+      "Office"
+     ],
      "names": [
       "Commonwealth Office Solutions, Inc.",
       "Commonwealth Office Partners LLC"
